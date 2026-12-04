@@ -1,0 +1,967 @@
+\chapter{Full-solution dynamic estimation: NFXP, MPEC, and the Rust bus model}
+\label{ch:rust-bus}\label{ch:rust}\label{ch:rust-full}\label{ch:rust-bus-gold}
+\chaptercode{11}
+\input{../results/ch11/flagship/results.tex}
+\input{../results/ch11/flagship/publication_tables.tex}
+
+\section{The archive, the teaching extract, and replacement support}
+\label{sec:ch11-opening}
+\label{sec:ch11-provenance}
+\label{sec:ch11-data}
+
+\lettrine{T}{he} maintenance archive described by \citet{Rust1987} followed the Madison Metro bus fleet from December 1974 (or the subsequent purchase date for newer vehicles) through May 1985. Each month contributes an odometer reading, while a maintenance diary records visits to the company shop and the components repaired or replaced.
+
+Harold Zurcher, the superintendent of maintenance, faced the recurring decision behind those entries: an engine could remain in service with ordinary maintenance and advance to a higher mileage state next month, or it could be overhauled or replaced at a large current cost and return to a low-mileage state.
+
+Although the archive shows actions and mileage, it does not directly reveal the operating-cost curve Zurcher perceived, the value he placed on avoiding future failures, or the continuation value of a rebuilt engine. A high-mileage replacement could reflect sharply rising current maintenance cost, yet it could equally reflect a modest current cost combined with an unfavorable future path, while persistent differences across buses can produce a third account.
+
+Even so, the monthly sequence leaves empirical traces that a structural model can exploit. State transitions record how mileage evolves after keep and replace, while the distribution of replacement decisions across states records where the two actions approach indifference. Moreover, repeated observations within a bus reveal persistence, whereas differences across bus groups warn that a single transition law or payoff function may not fit the entire fleet. These traces can be organized as a finite-state likelihood\idx{finite-state likelihood}: nested fixed point\idx{nested fixed point} (NFXP) solves the Bellman equation\idx{bellman equation} inside the estimator, whereas mathematical programming with equilibrium constraints\idx{mathematical programming with equilibrium constraints} (MPEC) imposes it as an explicit constraint. The two methods thus organize the same maintained economic restriction through distinct numerical architectures.
+
+The estimation sample selects bus groups 1 through 4 and discretizes mileage into 90 states. Align each replacement indicator with its decision month, reconstruct the post-replacement increment, and drop each bus's first row when no within-bus lag is available. These operations define the sample in Table~\ref{tab:ch11-binned-record}.
+
+\begin{databox}{Data source and sample construction}
+\citet{Rust1987} describes 162 Madison Metro buses observed from December 1974 to May 1985. The estimation panel uses the 104 buses in groups 1--4. Aligning actions and within-bus transitions leaves 8,156 usable monthly decision rows and 60 replacement months. Mileage is discretized into 90 states; the engine state resets before the next increment after replacement. Table~\ref{tab:ch11-binned-record} reports the resulting state-bin counts. The estimates below and the policy-iteration comparisons in Chapter~\ref{ch:ccp-methods} use this same processed panel.
+\end{databox}
+
+That processing convention determines both the replacement events and the state support available to the estimator. In Table~\ref{tab:ch11-binned-record}, the overall replacement fraction is 0.00736: nearly all likelihood contributions favor keeping the engine, leaving direct evidence on the replacement margin concentrated in a small set of months. \Cref{fig:ch11-rust-extract} and \Cref{tab:ch11-binned-record} organize those observations into ten-state mileage bins with 95\% Wilson intervals, showing where the panel is dense and where a raw replacement rate rests on only a handful of decisions.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/rust/rust_data_state_distribution.pdf}
+\caption{Observed processed teaching extract. Both histograms use the ten-state bins of Table~\ref{tab:ch11-binned-record}. The upper panel counts all decisions; the lower panel counts replacement months and labels each bin, including zeros. No density smoothing is applied.}
+\label{fig:ch11-rust-extract}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Observed processed teaching extract.} Binned replacement fractions with 95\% Wilson intervals: 104 buses, 8,156 decisions, and 60 replacements}
+\label{tab:ch11-binned-record}
+\begin{tabular}{lrrcc}
+\toprule
+State bin & Decisions & Replacements & Fraction & 95\% Wilson interval \\
+\midrule
+0 to 9   & 2,196 & 0  & 0.0000 & [0.0000, 0.0017] \\
+10 to 19 & 1,872 & 0  & 0.0000 & [0.0000, 0.0020] \\
+20 to 29 & 1,428 & 6  & 0.0042 & [0.0019, 0.0091] \\
+30 to 39 & 1,110 & 13 & 0.0117 & [0.0069, 0.0199] \\
+40 to 49 & 871   & 18 & 0.0207 & [0.0131, 0.0324] \\
+50 to 59 & 446   & 16 & 0.0359 & [0.0222, 0.0575] \\
+60 to 69 & 206   & 4  & 0.0194 & [0.0076, 0.0489] \\
+70 to 79 & 27    & 3  & 0.1111 & [0.0385, 0.2806] \\
+80 to 89 & 0     & 0  & ---    & --- \\
+\midrule
+Total & 8,156 & 60 & 0.00736 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The replacement fraction drops from the 50 to 59 bin to the 60 to 69 bin before rising in the highest occupied bin, yet those upper two bins contain only four and three replacements, leaving sparse empirical support at high mileage. Although dynamic restrictions pool information across states, precision still rests on the observed replacement events.
+
+\section{The maintained model and its identifying restrictions}
+\label{sec:ch11-model}
+\label{sec:ch11-identification}
+\label{sec:ch11-likelihood}
+
+The observed state is \(X_t\in\{0,1,\ldots,89\}\).
+It indexes discretized mileage since the last engine replacement.
+The action \(D_t=0\) means keep and \(D_t=1\) means replace.
+
+The replacement-cost specification uses deterministic flow utilities
+\begin{align}
+  u_0(x;\theta)&=\underbrace{-0.001cx}_{\text{mileage cost}}, \label{eq:ch11-keep-utility}\labelalias{eq:ch14-flow-utility}{eq:ch11-keep-utility}\\
+  u_1(x;\theta)&=\underbrace{-RC}_{\text{replacement cost}}, \label{eq:ch11-replace-utility}
+\end{align}
+with \(\theta=(RC,c)^{\top}\).
+The replacement cost\idx{replacement cost} \(RC\) and maintenance slope \(c\) are measured in the utility scale fixed by the transitory shock normalization.
+They are not untransformed accounting dollars.
+
+Mileage increments are estimated from the processed panel.
+Under keep, an increment is added to the current state and the result is capped at state 89.
+Under replace, the state first resets and the new increment is added from the bottom of the grid.
+These rules form transition matrices \(P_0\) and \(P_1\).
+With the common increment $J_{t+1}$ independent of the current state and action under this specification, the construction is
+\begin{equation}
+ X_{t+1}=\min\{(1-D_t)X_t+J_{t+1},89\},
+ \qquad \Prb(J_{t+1}=j\mid X_t,D_t)=\pi_j.
+ \label{eq:ch11-transition-law}\labelalias{eq:ch14-transition}{eq:ch11-transition-law}
+\end{equation}
+
+
+The empirical increment frequencies estimated from this panel are
+\begin{equation}
+  \widehat\pi
+  =(0.348823,\ 0.639407,\ 0.011770,\ 0.000000),
+  \label{eq:ch11-transition-frequencies}
+\end{equation}
+for discretized increments 0 through 3, with no remaining mass in the catch-all category in this extract.
+They are first-step estimates, not known physical laws.
+
+At each decision the manager observes mileage and the current action-specific shocks, chooses keep or replace, and receives the flow payoff. Mileage then advances under the corresponding transition matrix. Conditional on the current state and action, the next-state innovation is independent of the current shocks; new shocks are independent over time and actions. The model fixes \(\beta=0.9999\) and uses additive Type-I extreme-value shocks with unit scale and the centered location convention of Chapter~\ref{ch:dynamic-programming}.
+Let \(V_\theta(x)\) be the integrated value before the current shocks are observed.
+The choice-specific values are
+\begin{align}
+  v_0(x;\theta,V_\theta)
+  &=\underbrace{u_0(x;\theta)}_{\text{keep payoff}}+\underbrace{\beta(P_0V_\theta)(x)}_{\text{continuation}}, \label{eq:ch11-vkeep}\labelalias{eq:ch14-cv0}{eq:ch11-vkeep}\\
+  v_1(x;\theta,V_\theta)
+  &=\underbrace{u_1(x;\theta)}_{\text{replace payoff}}+\underbrace{\beta(P_1V_\theta)(x)}_{\text{continuation}}. \label{eq:ch11-vreplace}\labelalias{eq:ch14-cv1}{eq:ch11-vreplace}
+\end{align}
+The Bellman fixed point satisfies
+\begin{equation}
+  V_\theta(x)
+  =
+  \underbrace{\log\left[
+    \exp\{v_0(x;\theta,V_\theta)\}
+    +\exp\{v_1(x;\theta,V_\theta)\}
+  \right]}_{\text{value before current shocks}}.
+  \label{eq:ch11-bellman}\labelalias{eq:ch14-logsum}{eq:ch11-bellman}
+\end{equation}
+The conditional probability of keep is
+\begin{equation}
+  p_0(x;\theta)
+  =
+  \underbrace{\frac{\exp\{v_0(x;\theta,V_\theta)\}}
+  {\exp\{v_0(x;\theta,V_\theta)\}+\exp\{v_1(x;\theta,V_\theta)\}}}_{\text{keep choice rule}},
+  \label{eq:ch11-pkeep}\labelalias{eq:ch14-ccp}{eq:ch11-pkeep}
+\end{equation}
+and \(p_1(x;\theta)=1-p_0(x;\theta)\).
+
+The distinction from Chapter~\ref{ch:dynamic-programming} is the source of the primitives. There we chose costs and transitions to display a mechanism. Here we estimate increment frequencies from the panel, then estimate the two costs through the choice likelihood with discounting and the shock specification held fixed.
+
+The observed transition record and the observed decisions perform different jobs.
+Conditional independence and a sufficient state allow the reconstructed increment distribution to be estimated on the support of the processed panel.
+The reset rule turns that distribution into action-specific transition matrices, which tell the model how today's action changes tomorrow's state.
+They do not identify \(RC\) or \(c\) by themselves.
+
+Under the extreme-value distribution,
+\begin{equation}
+  \log\frac{p_0(x)}{p_1(x)}
+  =
+  \underbrace{u_0(x;\theta)-u_1(x;\theta)}_{\text{current payoff gap}}
+  +\underbrace{\beta\{P_0(x,\cdot)-P_1(x,\cdot)\}V_\theta}_{\text{continuation gap}}.
+  \label{eq:ch11-value-difference}
+\end{equation}
+Variation in replacement behavior across mileage states can separate a fixed replacement cost from a maintenance cost that changes with \(x\).
+The separation uses the payoff functions, the transition law, the fixed discount factor, and the shock normalization together.
+
+\begin{proposition}[A rank condition for the maintained model]
+\label{prop:ch11-rank}
+Suppose \(P_0\), \(P_1\), and \(\beta\) are known, every population conditional choice probability (CCP) is interior, and the flow utilities are affine in a \(k\)-vector \(\theta\).
+For the population policy \(p\), write the stacked model value differences as
+\begin{equation}
+  \delta^p=\underbrace{b(p)}_{\text{known policy term}}+\underbrace{A(p)\theta}_{\text{cost contribution}}.
+  \label{eq:ch11-rank-system}
+\end{equation}
+If \(A(p)\) has column rank \(k\), then \(\theta\) is point identified from the population CCPs and transition laws within this maintained model and its utility normalizations.
+\end{proposition}
+
+\begin{proof}
+Population CCPs identify the stacked log-odds and therefore \(\delta^p\).
+For a fixed policy, its value is affine in \(\theta\) because policy evaluation solves a linear system whose transition matrix does not depend on \(\theta\).
+To make the affine system explicit, let \(S=|\mathcal X|\) and write \(u_d=a_d+Z_d\theta\), where \(a_d\) is \(S\times1\) and \(Z_d\) is \(S\times k\). Define
+\[
+\begin{aligned}
+ a^p&=\sum_d\operatorname{diag}(p_d)a_d,&
+ Z^p&=\sum_d\operatorname{diag}(p_d)Z_d,&
+ R^p&=(I-\beta P^p)^{-1},\\
+ V_\theta^p&=R^p\{a^p+H(p)\}+R^pZ^p\theta.
+\end{aligned}
+\]
+Stack keep-minus-replace differences, so \(\delta^p(x)=\log\!\left\{\frac{p_0(x)}{p_1(x)}\right\}\). Substitution of the policy value yields
+\[
+\begin{aligned}
+ b(p)&=a_0-a_1+\beta(P_0-P_1)R^p\{a^p+H(p)\},\\
+ A(p)&=Z_0-Z_1+\beta(P_0-P_1)R^pZ^p.
+\end{aligned}
+\]
+Thus \(b(p)\) is \(S\times1\), \(A(p)\) is \(S\times k\), and \(\delta^p=b(p)+A(p)\theta\). In the two-cost model, the row of \(Z_0\) at mileage \(x\) is \((0,-0.001x)\), and the row of \(Z_1\) is \((-1,0)\), for \(\theta=(RC,c)^\top\).
+Full column rank gives at most one solution for \(\theta\), and correct specification supplies that solution.
+\end{proof}
+
+The proposition uses the fixed shock scale and \(\beta\). Statistical precision additionally depends on the 60 observed replacements and their mileage support.
+If the two columns of \(A(p)\) are nearly collinear over states that the data occupy, the population model can be identified while the processed sample supplies little separation.
+
+The two-step estimator estimates the transition frequencies first and holds them fixed when estimating \((RC,c)\).
+Conditional on the states, the average choice log-likelihood is
+\begin{equation}
+  \ell_N(\theta)
+  =
+  \frac{1}{N}
+  \sum_{i=1}^{M}\sum_{t\in\mathcal T_i}
+  \left[
+    \underbrace{(1-D_{it})\log p_0(X_{it};\theta)}_{\text{keep contribution}}
+    +\underbrace{D_{it}\log p_1(X_{it};\theta)}_{\text{replace contribution}}
+  \right],
+  \label{eq:ch11-choice-likelihood}
+\end{equation}
+where \(M=104\) buses and \(N=8{,}156\) usable decisions in the teaching extract.
+
+Estimation proceeds by two-step partial maximum likelihood. Rather than modeling the full joint distribution of transitions and initial states, the partial likelihood conditions on the recorded states and the first-step transition law, so standard errors must carry first-step transition uncertainty through into the choice stage. Left and right censoring, the restriction to bus groups 1 through 4, and the month assigned to each replacement together define the observation process on which that likelihood rests.
+
+\section{NFXP and MPEC under a common likelihood}
+\label{sec:ch11-nfxp}
+\label{sec:ch11-mpec}
+
+Nested fixed point estimation places \(\theta\) in an outer optimization.
+At every candidate value, an inner routine solves \cref{eq:ch11-bellman}, forms the CCPs, and returns the likelihood:
+\begin{equation}
+  \widehat\theta_{\mathrm{NFXP}}
+  =
+  \argmax_{\theta\in\ThetaSpace}
+  \underbrace{\ell_N(\theta,V_\theta)}_{\text{solved-model criterion}}
+  \quad\text{subject to}\quad
+  V_\theta=\mathcal T_\theta V_\theta.
+  \label{eq:ch11-nfxp}
+\end{equation}
+
+Keep two stopping records: the Bellman residual measures whether the value vector satisfies the recursion, and the outer score\idx{outer score} measures local stationarity of the likelihood with respect to the costs.
+Both must be inspected alongside the optimizer's status message.
+
+At \(\beta=0.9999\), the residual bound from Chapter~\ref{ch:dynamic-programming} multiplies a Bellman residual by 10,000.
+The inner solver therefore combines successive approximation\idx{successive approximation} with guarded Newton--Kantorovich steps and checks the final residual independently.
+Warm starts use the preceding value solution as the next candidate's initial vector.
+
+At a current iterate $V^k$, put $F(V)=V-\mathcal T_\theta V$ and $r^k=\mathcal T_\theta V^k-V^k=-F(V^k)$. Differentiating the log-sum in \cref{eq:ch11-bellman} weights the action-specific derivatives by their current choice probabilities:
+\[
+ \begin{aligned}
+ D_V\mathcal T_\theta(V^k)
+ &=\beta\{\operatorname{diag}(p_0^k)P_0+
+              \operatorname{diag}(p_1^k)P_1\}\\
+ &:=\beta P^k,\qquad D_VF(V^k)=I-\beta P^k.
+ \end{aligned}
+\]
+Each row of $P^k$ sums to one, so $\|\beta P^k\|_\infty=\beta<1$. The Neumann-series result of Chapter~\ref{ch:dynamic-programming} therefore makes $I-\beta P^k$ invertible. The first-order expansion $F(V^k+\delta)\simeq F(V^k)+(I-\beta P^k)\delta$ is zero at the Newton correction, giving
+\begin{equation}
+ \begin{aligned}
+ (I-\beta P^k)\underbrace{\delta^k}_{\text{value correction}}
+ &=\underbrace{r^k}_{\text{Bellman residual}},\\
+ V^{k+1}&=V^k+\delta^k.
+ \end{aligned}
+ \label{eq:ch11-newton-step}\labelalias{eq:ch14-nk-step}{eq:ch11-newton-step}
+\end{equation}
+The matrix is $90\times90$, and both $r^k$ and $\delta^k$ have 90 entries. Solve this linear system without forming its inverse. Local quadratic convergence requires a sufficiently close starting value and the usual smoothness conditions; the guarded implementation accepts a step only after checking its residual.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/rust/rust_bellman_convergence.pdf}
+\caption{\textbf{Method schematic.} Convergence at the estimated parameters with \(\beta=0.9999\). The first 250 pure successive-approximation steps show its slow decay. The hybrid method begins with successive approximation, then switches to Newton--Kantorovich. The transition estimates and sample are those in Table~\ref{tab:ch11-binned-record}.}
+\label{fig:ch11-bellman-convergence}
+\end{figure}
+
+The value function is an implicit function of the parameters.
+Let \(F(V,\theta):=V-\mathcal T_\theta V\).
+Let \(J_\theta=\frac{\partial V_\theta}{\partial\theta^\top}\), an \(S\times2\) matrix. The total derivative of \(F(V_\theta,\theta)=0\) is
+\[
+ J_\theta-D_V\mathcal T_\theta(V_\theta)J_\theta
+       -D_\theta\mathcal T_\theta(V_\theta)=0.
+\]
+The last derivative holds the candidate value fixed, while the middle term carries its response to costs. Differentiating log-sum-exp weights each action's value derivative by its CCP, so
+\[
+ D_V\mathcal T_\theta
+ =\beta\{\operatorname{diag}(p_0)P_0+
+                  \operatorname{diag}(p_1)P_1\}.
+\]
+This \(S\times S\) matrix has sup norm \(\beta<1\); hence the matrix multiplying \(J_\theta\) is invertible by the Neumann-series argument of Chapter~\ref{ch:dynamic-programming}. Moving the fixed-value parameter derivative to the right gives the following result.
+
+At a differentiable fixed point,
+\begin{equation}
+  \frac{\partial V_\theta}{\partial\theta^{\top}}
+  =
+  \left[I-D_V\mathcal T_\theta(V_\theta)\right]^{-1}
+  \underbrace{D_\theta \mathcal T_\theta(V_\theta)}_{\text{direct parameter effect}}.
+  \label{eq:ch11-implicit-derivative}
+\end{equation}
+The implementation uses this derivative to form the outer score.
+Automatic differentiation\idx{automatic differentiation} supplies an independent implementation check for the Jacobian. The state definition and identifying restrictions are assessed using the maintenance records and model assumptions.
+
+MPEC treats the value vector as an optimization variable and writes the Bellman equation as an equality constraint \citep{SuJudd2012}:
+\begin{equation}
+  (\widehat\theta_{\mathrm{MPEC}},\widehat V)
+  =
+  \argmax_{\theta,V}\ell_N(\theta,V)
+  \quad\text{subject to}\quad
+  \underbrace{V-\mathcal T_\theta V}_{\text{Bellman constraint}}=0.
+  \label{eq:ch11-mpec}
+\end{equation}
+The optimization problem has more variables and an explicit nonlinear constraint.
+It no longer asks an inner routine to finish a fixed-point solve before every objective evaluation.
+
+\begin{proposition}[Global equivalence of the two formulations]
+\label{prop:ch11-nfxp-mpec-equivalence}
+Suppose \(\mathcal T_\theta\) has a unique fixed point for every \(\theta\in\ThetaSpace\), and NFXP and MPEC use the same parameter space and sample likelihood.
+The set of global NFXP maximizers equals the projection onto \(\theta\) of the set of global MPEC solutions.
+\end{proposition}
+
+\begin{proof}
+For every \(\theta\), uniqueness supplies one feasible value vector \(V_\theta\).
+Every MPEC feasible point is therefore \((\theta,V_\theta)\), and every NFXP candidate corresponds to one MPEC feasible point.
+The two objectives agree on that common graph, so their global maximizing parameter sets agree.
+\end{proof}
+
+Runtime depends on analytic derivatives, scaling, starting values, linear algebra, and solver tolerances; meaningful algorithm comparisons must hold both the economic model and numerical accuracy targets fixed \citep{NocedalWright2006}.
+
+\section{Numerical agreement and whole-bus uncertainty}
+\label{sec:ch11-numerical-record}
+\label{sec:ch11-inference}
+
+Using the 90-state specification, \(\beta=0.9999\), the transition frequencies in \cref{eq:ch11-transition-frequencies}, and the processed teaching extract, the current implementation returns the checkpoint in \cref{tab:ch11-estimates}.
+The two columns are cost-index estimates under the unit extreme-value shock scale.
+
+\begin{table}[!ht]
+\centering
+\caption{\textbf{Observed processed teaching extract.} Matched point estimates and whole-bus NFXP uncertainty for the panel in Table~\ref{tab:ch11-binned-record}}
+\label{tab:ch11-estimates}
+\small
+\textit{A. Matched numerical checkpoint}\par\smallskip
+\begin{tabular}{lrrrl}
+\toprule
+Method & \(\widehat{RC}\) & \(\widehat c\) & \(-\ell_N\) & Dynamic condition \\
+\midrule
+NFXP & 9.7557 & 2.6276 & 0.03681341 & Bellman residual \(8.80\times10^{-11}\) \\
+MPEC & 9.7557 & 2.6276 & 0.03681341 & Constraint residual \(2.27\times10^{-13}\) \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\textit{B. Cost indices: whole-bus NFXP bootstrap}\par\smallskip
+\begin{tabular}{lrrrrr}
+\toprule
+Parameter & Estimate & Bootstrap SD & 2.5\% & 97.5\% & Valid draws \\
+\midrule
+\RustFlagshipParameterRows
+\bottomrule
+\end{tabular}
+\par\medskip
+\textit{C. Replacement rates, state weights and paired gaps}\par\smallskip
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xrrrrr@{}}
+\toprule
+Quantity & Estimate & Bootstrap SD & 2.5\% & 97.5\% & Valid draws \\
+\midrule
+\RustFlagshipFitRows
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize
+Panels B--C use \RustFlagshipAttempted{} attempted whole-bus draws, re-estimating transitions and costs. SD is the empirical bootstrap standard deviation; interval endpoints are ordinary percentiles. Rate and gap definitions appear in \cref{sec:ch11-state-reweighting}. MPEC supplies the point-estimation check in Panel A.
+\end{minipage}
+\end{table}
+
+That numerical agreement verifies two implementations of the same optimization problem, consistent with \cref{prop:ch11-nfxp-mpec-equivalence} when both solvers locate the same optimum, whereas assessing the payoff specification and state definition requires separate empirical checks. The table omits runtime because single-machine timings mix algorithm, code, solver, derivative, and hardware differences.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/rust/rust_replacement_probability.pdf}
+\caption{\textbf{Observed processed teaching extract.} The upper panel shows the fitted replacement policy \(p_1(x;\widehat\theta)\) and its 95\% pointwise ordinary-percentile band from \RustFlagshipPolicyValid{} valid whole-bus draws. The lower panel places the same fitted line against observed state frequencies. The shaded state range beyond 77 has no observed decisions; its fitted policy and band rely on the maintained model. The band propagates transition and cost estimation under the fixed parser, discretization and payoff specification. Coverage refers to each individual state. The transition estimates and sample are those in Table~\ref{tab:ch11-binned-record}.}
+\label{fig:ch11-replacement-probability}
+\end{figure}
+
+Monthly observations within a bus are not independent cross-sectional draws.
+Let \(\ell_i(\theta)\) denote bus \(i\)'s sum of monthly log-likelihood contributions and \(s_i(\theta)=\frac{\partial\ell_i(\theta)}{\partial\theta}\) its cluster score.
+With \(M\) buses, a cluster sandwich variance has the form
+\begin{equation}
+  \widehat{\operatorname{Var}}(\widehat\theta)
+  =
+  \frac{1}{M}
+  \widehat H^{-1}
+  \left\{
+    \underbrace{\frac{1}{M}\sum_{i=1}^{M}
+    \widehat s_i\widehat s_i^{\top}}_{\text{bus-score covariance}}
+  \right\}
+  \widehat H^{-1},
+  \label{eq:ch11-cluster-variance}
+\end{equation}
+where \(\widehat H\) is the curvature matrix under the same cluster normalization. For an interior regular estimate, take \(\widehat H=-M^{-1}\sum_i\frac{\partial s_i(\widehat\theta)}{\partial\theta^\top}\). A Taylor expansion of the mean score gives
+\[
+ \sqrt M(\widehat\theta-\theta_0)
+ \approx H^{-1}\frac{1}{\sqrt M}\sum_i s_i(\theta_0).
+\]
+Independent buses imply that the covariance of the normalized sum is the bus-score covariance. Estimating it by \(M^{-1}\sum_i\widehat s_i\widehat s_i^\top\) and dividing by \(M\) yields the displayed covariance of \(\widehat\theta\). The Hessian is symmetric under the likelihood regularity conditions, so its inverse equals its inverse transpose. This derivation treats the supplied transition law as fixed; the following correction restores its estimated status.
+
+The variance expression must be augmented or jointly formulated for the first-step transition estimates.
+A bus-level bootstrap gives a direct alternative: sample buses with replacement, rebuild the transition frequencies, reestimate the payoff parameters, and recompute the policy target in every draw.
+Resampling monthly rows independently would break the within-bus path.
+
+The calculation in \cref{tab:ch11-estimates} draws whole raw histories under the pooled bus sampling scheme. Duplicate histories receive distinct identifiers before the canonical parser aligns decisions, reconstructs increments and drops each copy's first row. Every draw re-estimates the transition frequencies and both cost indices, then re-solves the policy and each reported replacement-cost scenario. The fixed draw matrix and restart histories make each bootstrap fit recoverable.
+
+All \RustFlagshipAttempted{} attempted draws meet the declared parameter and target checks. A candidate is accepted only with a raw mean-score infinity norm at most \(10^{-8}\), an independently evaluated Bellman residual at most \(2\times10^{-10}\), and no observed choice probability at or below the likelihood's \(10^{-14}\) floor. The primary start requires the three additional fixed starts in \RustFlagshipRestarts{} draws, yielding \RustFlagshipCandidates{} recorded candidate optimizations. These checks use the original solver and optimizer tolerances; an optimizer's success flag is recorded separately from numerical acceptance.
+
+The bootstrap standard deviations and ordinary percentile endpoints in \cref{tab:ch11-estimates} propagate first-step transition uncertainty and within-bus variation through the fixed observation convention \citep{CameronMiller2015,NeweyMcFadden1994}. Their inferential interpretation maintains independent buses, the pooled model and regular estimation at its population target. The procedure conditions on the parser and fixed discounting; a different defensible decision alignment or mileage grid defines a separate sensitivity analysis. A precision comparison with NPL also requires its own complete estimation pipeline and the covariance between estimates on the same buses.
+
+\section{Replacement-cost experiments and the stationary fit}
+\label{sec:ch11-counterfactual}
+\label{sec:ch11-state-reweighting}
+\label{sec:ch11-failure}
+\label{sec:ch11-established}
+
+The fitted model can ask how its own stationary behavior changes when the replacement-cost index changes.
+For each scenario, the Bellman equation is solved again.
+The new CCPs form the induced transition matrix
+\begin{equation}
+  P^\pi
+  =
+  \underbrace{\operatorname{diag}(p_0)P_0}_{\text{keep transitions}}
+  +\underbrace{\operatorname{diag}(p_1)P_1}_{\text{replace transitions}}.
+  \label{eq:ch11-induced-transition}
+\end{equation}
+Its invariant distribution \(\mu\) satisfies \(\mu^{\top}=\mu^{\top}P^\pi\).
+The stationary replacement rate is \(\sum_x\mu(x)p_1(x)\).
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Observed processed teaching extract.} Stationary cost scenarios and the state-composition diagnosis}
+\label{tab:ch11-counterfactual}
+\small
+\textit{A. Re-solved cost scenarios and 95\% percentile intervals}\par\smallskip
+\begin{tabular}{lrrr}
+\toprule
+Scenario & \(RC\) & Replacement rate & Mean mileage \\
+\midrule
+\RustFlagshipScenarioCompactRows
+\bottomrule
+\end{tabular}
+\par\medskip
+\textit{B. Baseline state weights, conditional fit and gap contributions}\par\smallskip
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+States & Decisions & \(\nu_b\) & \(\mu_b\) & \(\bar D_b\) & \(\bar p_{1b}^{\nu}\) & \(1000C_b\) & \(1000F_b\) \\
+\midrule
+\RustFlagshipBinFitRows
+\bottomrule
+\end{tabular}}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize
+Panel A uses \RustFlagshipScenarioValid{} valid draws for every scenario target. Within a draw, maintenance and transitions are held fixed as its replacement cost changes; transition uncertainty varies across draws. Mileage uses the existing zero-based state scale. Panel B defines \(C_b\) and \(F_b\) in \cref{sec:ch11-state-reweighting}; displayed contributions are per 1,000 decisions. Dashes mark undefined conditional averages in an empty sample bin. Summation uses unrounded quantities.
+\end{minipage}
+\end{table}
+
+Within the model, a lower replacement cost moves replacement earlier and lowers stationary mileage.
+The stationary baseline rate differs from the raw sample fraction. To locate that difference, we can first keep the fitted policy fixed and change only its state weights.
+
+Let \(\nu(x)\) be the share of processed decisions at state \(x\), and retain \(\mu(x)\) for the fitted model's invariant state mass. Three rates distinguish state composition from conditional fit:
+\[
+ r_{\mu}=\sum_x\mu(x)p_1(x),\qquad
+ r_{\nu}=\sum_x\nu(x)p_1(x),\qquad
+ r_D=\frac{1}{N}\sum_{i,t}D_{it}.
+\]
+The first two average exactly the same policy. Their difference therefore measures state reweighting. The third uses observed actions. Subtracting and adding \(r_{\nu}\) gives
+\[
+ r_{\mu}-r_D=(r_{\mu}-r_{\nu})+(r_{\nu}-r_D),\qquad
+ \operatorname{TV}(\mu,\nu)=\frac{1}{2}\sum_x|\mu(x)-\nu(x)|.
+\]
+Each draw recomputes these objects from its own histories, transitions and fitted policy. Panel C of \cref{tab:ch11-estimates} uses the same \RustFlagshipFitValid{} valid draws for the three rates and their paired differences. Percentiles of those differences are computed draw by draw; subtracting separately reported interval endpoints would discard their dependence.
+
+At the retained estimate, the stationary rate is \RustFlagshipStationaryRate{}, the sample-weighted fitted rate is \RustFlagshipSampleRate{}, and the observed fraction is \RustFlagshipObservedRate{}. The state-weight component, \RustFlagshipCompositionGap{}, accounts for most of the stationary-to-record difference; the sample-weighted conditional-fit component is \RustFlagshipConditionalGap{}. The fitted invariant distribution assigns less mass to the first two mileage bins and more to higher bins than the sample does. Changing those weights raises the average replacement probability even with the policy held fixed.
+
+Panel B of \cref{tab:ch11-counterfactual} preserves all nine bins. For a bin \(b\), \(\nu_b=\sum_{x\in b}\nu(x)\), \(\mu_b=\sum_{x\in b}\mu(x)\), \(\bar D_b\) is its observed replacement fraction, and \(\bar p_{1b}^{\nu}=\nu_b^{-1}\sum_{x\in b}\nu(x)p_1(x)\) when \(\nu_b>0\). Its contributions to the two gaps are
+\[
+ C_b=\sum_{x\in b}\{\mu(x)-\nu(x)\}p_1(x),\qquad
+ F_b=\sum_{x\in b}\nu(x)p_1(x)-\frac{1}{N}\sum_{i,t:X_{it}\in b}D_{it}.
+\]
+Their sums recover the aggregate components. The small aggregate conditional-fit gap conceals offsetting discrepancies across bins. The final bin has positive model-implied stationary mass and no sample decisions, so its observed and sample-weighted conditional averages remain undefined. The comparison locates state-weight and conditional-fit differences under the maintained model; calendar changes, censoring and omitted bus condition would require further evidence to explain them.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/rust/rust_counterfactual_rc.pdf}
+\caption{\textbf{Observed processed teaching extract.} The stationary replacement rate falls as the replacement-cost multiplier rises. At each multiplier, the Bellman equation and invariant state distribution are recomputed while the remaining estimated primitives are held fixed. The baseline and the 20\% cost changes appear in \cref{tab:ch11-counterfactual}. The transition estimates and sample are those in Table~\ref{tab:ch11-binned-record}.}
+\label{fig:ch11-counterfactual}
+\end{figure}
+
+The curve holds the retained maintenance slope and transition law fixed across its cost experiments. The table's intervals repeat those experiments within each bus draw, propagating uncertainty in both estimated stages while maintaining \(\beta\), the payoff form and the shock distribution. A procurement evaluation would also need the policy's effects on utilization, engine technology and other omitted channels.
+
+Mileage alone may omit persistent engine condition or route assignment; if those unobserved factors influence both current replacement and future mileage accumulation, conditional independence fails and the fitted maintenance slope can absorb state dependence generated by omitted heterogeneity. Utilization can also reflect endogenous choices, since a bus assigned to a shorter route accumulates mileage more slowly and route assignment may itself respond to engine condition—so treating mileage increments as exogenous conditional only on current mileage misses part of the maintenance policy. Moreover, the processed action hinges on time alignment: shifting a replacement indicator by a single month changes which mileage state pairs with the decision and how the next increment is reconstructed, a convention that warrants direct auditing against the raw maintenance coding.
+
+Because rare replacements make the likelihood sensitive to functional form and the high-state bins in \cref{tab:ch11-binned-record} have wide intervals, a smooth fitted policy in the upper tail comes largely from the linear cost specification and the transition model. Similarly, a stationary counterfactual asks the fitted Markov chain to run long enough to forget its initial distribution; because fleet composition, technology, workshop capacity, and engine prices can change before that limit is reached, the invariant distribution answers a long-run question only under their maintained stability.
+
+Aligned histories estimate transition frequencies, while replacement behavior across mileage states supplies the variation that separates the two cost indices under the fixed discount factor, normalized shocks, and rank restrictions established above. The conditional likelihood produces a fitted policy, and the whole-bus bootstrap carries both estimated stages into parameter, policy, and cost-scenario uncertainty. Yet turning the raw Madison Metro maintenance ledger into a reproducible estimation benchmark requires an explicit data contract governing decision alignment, mileage-since-replacement reconstruction, and solver derivatives. Because an approximate value alters action probabilities and an inaccurate derivative alters the optimizer's path, comparing NFXP, MPEC, and renewal-based CCP methods requires holding that observation convention and numerical standard fixed, as we now detail.
+
+\section{The data contract and nested likelihood calculation}
+\label{sec:ch14-model-full}
+\label{sec:ch14-nfxp-architecture}
+
+The replacement model is given by the flow utilities in \cref{eq:ch11-keep-utility,eq:ch11-replace-utility}, the transition construction in Section~\ref{sec:ch11-likelihood}, and the value and choice equations \cref{eq:ch11-vkeep,eq:ch11-vreplace,eq:ch11-bellman,eq:ch11-pkeep}. We retain $\theta=(RC,c)^\top$, pre-decision mileage $X_t$, observed action $D_t$, and the integrated value $V_\theta$. The first-stage transition law is fixed during payoff-likelihood maximization. The running cost is $C(x;c)=0.001cx$, with $c$ denoting its slope coefficient.
+
+An observation must identify the bus, the decision month, the mileage state $X_t\in\{0,\ldots,89\}$, and $D_t\in\{0,1\}$, where zero means keep and one means replace. The action belongs to the current decision month. The manager observes current shocks before choosing; these shocks are integrated out of the observed-choice likelihood. A replacement resets engine mileage before the next increment is drawn, and the lifetime odometer can continue accumulating. Mixing those mileage measures or shifting the action by one month changes the estimated transition law.
+
+Construct a lag only within the same bus, align the action with its decision, and cap transitions that exceed the final state. Under the maintained common increment law, pool the reconstructed increments across states and actions. If $n_j$ counts usable increments in category $j$, estimate
+\begin{equation}
+ \widehat\pi_j
+ =\frac{\underbrace{n_j}_{\text{increments in category }j}}
+ {\underbrace{\sum_k n_k}_{\text{all usable increments}}}.
+ \label{eq:ch14-transition-count-contract}
+\end{equation}
+The reset and capping rules turn this common distribution into the two action-specific matrices.
+The categories must exhaust the permitted increments, including the residual final category; the resulting transition rows sum to one. A first observation with no within-bus lag contributes no transition count. Table~\ref{tab:ch11-binned-record} gives the sample and event counts that these operations must reproduce. The payoff routines then take that common panel and those common transition estimates as inputs.
+
+Mean-zero, unit-scale Gumbel shocks and $\beta=0.9999$ retain the conventions established in Section~\ref{sec:ch11-model}, while the Bellman residual bound in Proposition~\ref{prop:ch10-residual-bound} determines the precision needed for the inner solve. The additional tasks are to carry that solve into likelihood derivatives, impose the same restrictions in MPEC, and evaluate the generated objects used by CCP estimators.
+
+The shared data contract\idx{data contract} next determines the nested solve and derivative calculation.
+
+The NFXP construction in \cref{sec:ch11-nfxp} searches over the structural parameters $\theta = (RC, c)$ and solves for $V_\theta$ at each candidate $\theta$. On the matched bus extract, the substantive computational questions concern the accuracy of that inner solution and the derivative it supplies to the likelihood.
+
+Given $\hat{P}$ estimated from the transition frequencies, the log-likelihood for the choice data is:
+\begin{equation}
+  \ell(\theta) = \sum_{i=1}^{n} \sum_{t=1}^{T_i}
+    \underbrace{\log p(D_{it} \mid X_{it}; \theta, V_\theta)}_{\text{observed-choice contribution}},
+  \label{eq:ch14-loglik}
+\end{equation}
+where $p(a \mid x; \theta, V_\theta) = \sigma(v(a,x;\theta) - v(\bar{a},x;\theta))$ with $\sigma$ the logistic function and $\bar{a}$ denoting the other action. The outer optimizer maximizes $\ell(\theta)$ over $\theta$.
+
+The hybrid solver uses the Newton--Kantorovich update \eqref{eq:ch11-newton-step}, whose derivation is in Section~\ref{sec:ch11-nfxp}. The same Bellman residual must certify both formulations. At $\beta=0.9999$, dividing that residual by $1-\beta$ magnifies it by 10,000; Figure~\ref{fig:ch14-errorbound} shows how this conversion changes with discounting.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../results/ch14/errorbound.pdf}
+\caption{\textbf{Method schematic.} Successive-approximation certified value-error bounds computed from the Bellman residual divided by $1-\beta$ for five discount factors. Each curve certifies an upper bound on value error at the recorded residual.}
+\label{fig:ch14-errorbound}
+\end{figure}
+\FloatBarrier
+
+The value function is an implicit function of $\theta$: $V_\theta = \mathcal T_\theta V_\theta$. Applying the derivative established in \eqref{eq:ch11-implicit-derivative} with respect to $\theta$ gives
+\begin{equation}
+  \frac{\partial V_\theta}{\partial \theta^\top}
+  = \underbrace{(I - \beta \hat{P}_\theta)^{-1}}_{\text{value propagation}} \frac{\partial (\mathcal T_\theta V_\theta)}{\partial \theta^\top}.
+  \label{eq:ch14-implicit-derivative}
+\end{equation}
+The outer log-likelihood gradient is then:
+\begin{equation}
+  \frac{\partial\ell(\theta)}{\partial\theta^\top}
+  = \sum_{i,t} \left[
+      \frac{\partial \log p(D_{it} \mid X_{it}; \theta)}{\partial \theta^\top}
+      + \frac{\partial \log p(D_{it} \mid X_{it}; \theta)}{\partial V_\theta}
+        \cdot \frac{\partial V_\theta}{\partial \theta^\top}
+    \right].
+  \label{eq:ch14-score}
+\end{equation}
+The first derivative on the right holds $V_\theta$ fixed and is $1\times2$. The value derivative is $1\times90$, and $\frac{\partial V_\theta}{\partial\theta^\top}$ is $90\times2$, so their product is another $1\times2$ row. The displayed row score is the transpose of the column gradient $\nabla_\theta\ell$. In the implicit derivative\idx{implicit derivative} above, $\frac{\partial(\mathcal T_\theta V_\theta)}{\partial\theta^\top}$ likewise means the partial derivative with the value argument fixed.
+
+At the exact nested solution, this score includes the response of continuation values to the costs. Each gradient evaluation solves one additional linear system with the same matrix used by Newton--Kantorovich.
+
+MPEC optimizes the conditional likelihood over both $\theta$ and a value vector, subject to $V=\mathcal T_\theta V$. NFXP substitutes the unique solution of that restriction into the same objective. Proposition~\ref{prop:ch11-nfxp-mpec-equivalence} establishes their equivalence over the feasible parameter and value pairs; numerical agreement also requires matching transition estimates, shock centering, parameter bounds, and objective scaling.
+
+For MPEC, inspect the constraint residual and constrained optimality conditions. For NFXP, inspect the Bellman residual and the outer score. In either formulation a residual $r=\mathcal T V-V$ gives the bound $\|V-V_\theta\|_\infty\leq\frac{\|r\|_\infty}{1-\beta}$. Likelihood sensitivity can require tighter accuracy than a visually stable policy curve. Figure~\ref{fig:ch14-sparsity} displays the constraint derivative and a separate illustrative second-derivative stencil.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\textwidth]{../results/ch14/sparsity.pdf}
+\caption{\textbf{Method schematic.} Sparsity patterns on a ten-point mileage grid. Panels (a) and (b): the actual MPEC constraint Jacobian (95 nonzero entries for this grid/calibration) and an illustrative second-derivative stencil with 72 entries. Panels (c) and (d): the transition matrices conditional on keeping and replacing. Panels (e) and (f): the Frechet derivatives of the Bellman operator in integrated-value and expected-value form. Panel (b) is a teaching stencil; the likelihood Hessian requires its own derivative calculation.}
+\label{fig:ch14-sparsity}
+\end{figure}
+\FloatBarrier
+
+At convergence, the inner solution should satisfy $\|\mathcal T V_\theta - V_\theta\|_\infty < \varepsilon_{\text{inner}}$, for example at $10^{-10}$, and the outer optimizer should report $\|\nabla_\theta \ell\| < \varepsilon_{\text{outer}}$. The unique value should be invariant to its starting vector $V^0$ up to numerical precision. Matched NFXP and MPEC objectives and estimates should agree to the accuracy implied by their recorded tolerances (Proposition~\ref{prop:ch11-nfxp-mpec-equivalence}); a negative-definite Hessian supports a regular interior maximum.
+
+These checks diagnose different objects. Dependence of the inner solution on its initial value points to solver failure, since the Bellman fixed point is unique. Dependence of the parameter estimates on outer starting values may indicate local optima or weak curvature. NFXP--MPEC disagreement calls for checking equilibrium tolerances, objective conventions, and each optimizer's termination before comparing local optima. Boundary solutions instead require the corresponding constrained optimality checks.
+
+\section{Renewal, CCP estimation, and payoff identification}
+\label{sec:ch14-ccp-two-step}
+\label{sec:ch14-identification-full}
+
+Chapter~\ref{ch:ccp-methods} establishes probability inversion in Proposition~\ref{prop:ch12-inversion} and quantifies its boundary sensitivity in Proposition~\ref{prop:ch12-logodds-sensitivity}. In this implementation its input is an estimated replacement probability at each mileage state. Renewal's computational gain therefore has to be assessed alongside the support and sampling error of that input.
+
+In the Rust model with $|\mathcal{A}| = 2$, the conditional choice probability $p(x) = \Prb(a=1 \mid x)$ can be estimated by the sample frequency of replacements in state $x$:
+\begin{equation}
+  \hat{p}(x) = \underbrace{\frac{\sum_{i,t} \mathbf{1}\{D_{it}=1, X_{it}=x\}}{\sum_{i,t} \mathbf{1}\{X_{it}=x\}}}_{\text{within-state replacement share}}.
+  \label{eq:ch14-ccp-step1}
+\end{equation}
+The frequency estimator requires adequate support in each state cell. On the panel in Table~\ref{tab:ch11-binned-record}, some high-mileage states have very few observations, making $\hat{p}(x)$ imprecise in the tail. A polynomial or spline logit, or a penalized estimator, can pool information across states. An unpenalized saturated logit with state dummies reproduces the cell frequencies and does not smooth empty or separated cells.
+
+For interior population CCPs $p(x)=\Prb(a=1\mid x)$, the maintained logit restriction gives:
+\begin{equation}
+  v(1,x;\theta) - v(0,x;\theta)
+  = \underbrace{\log p(x) - \log(1 - p(x))}_{\text{replacement log odds}}
+  = \text{logit}(p(x)).
+  \label{eq:ch14-hm-inversion}
+\end{equation}
+The continuation-value difference can be expressed in terms of the CCPs and the transition law as:
+\begin{equation}
+  \begin{aligned}
+  &\beta \sum_{x'} [V_\theta(x') - V_\theta(0)]
+        [P(x' \mid x, 1) - P(x' \mid x, 0)]\\
+  &= \beta \sum_{x'} \underbrace{\Delta V_{\mathrm{CCP}}(x'; p)}_{\text{CCP-implied relative value}}
+        [P(x' \mid x, 1) - P(x' \mid x, 0)].
+  \end{aligned}
+  \label{eq:ch14-hm-continuation}
+\end{equation}
+The subtraction is valid because both transition rows sum to one:
+\[
+ \sum_{x'}\{P(x'\mid x,1)-P(x'\mid x,0)\}=0.
+\]
+Multiplying this zero by $V_\theta(0)$ and subtracting it from the original continuation difference yields the left side of the displayed equality.
+
+Here $\Delta V_{\mathrm{CCP}}(x; p)$ denotes the CCP-implied relative optimal value. Under the maintained Rust/logit restriction, it equals $V_\theta(x)-V_\theta(0)$; it is not the value of an arbitrary fixed policy. In the Rust model replacement resets mileage to a distribution that does not depend on the current state, so $v(1,x)$ is the same in every state. The logsum representation then gives $V_\theta(x) = v(1,x) - \log p(x)$, hence
+\[
+  \Delta V_{\mathrm{CCP}}(x; p) = \log p(0) - \log p(x)
+\]
+is expressible entirely in terms of the population CCPs. Indeed, $p(x)=\exp\{v(1,x)-V_\theta(x)\}$ implies $V_\theta(x)=v(1,x)-\log p(x)$. Subtracting its state-zero counterpart cancels the state-invariant replacement value:
+\[
+ V_\theta(x)-V_\theta(0)
+ =\{v(1,x)-v(1,0)\}-\log p(x)+\log p(0)
+ =\log p(0)-\log p(x).
+\]
+This cancellation uses the constant replacement payoff and common reset distribution together.
+
+Substituting \eqref{eq:ch14-hm-inversion} and \eqref{eq:ch14-hm-continuation}, the population structural payoff restriction becomes:
+\begin{equation}
+  \begin{aligned}
+  &\underbrace{-RC}_{\text{replacement cost}}
+   +\underbrace{C(x;c)}_{\text{avoided running cost}}\\
+  &\quad+\beta \sum_{x'} \Delta V_{\mathrm{CCP}}(x'; p)
+       [P(x' \mid x,1) - P(x' \mid x,0)]
+   =\text{logit}(p(x)).
+  \end{aligned}
+  \label{eq:ch14-ccp-moment}
+\end{equation}
+Replacing $p$ and $P$ by their first-stage estimates gives sample residuals in $(RC, c)$ for each state $x$. Sampling error means that these residuals need not all be zero at the estimated parameters. With more states than parameters, the system supplies more candidate moment restrictions than payoff parameters. Weighted least squares on the inverted equations is linear in $(RC,c)$ and has a closed-form solution under full column rank. For the linear least-squares construction, put the estimated continuation term on the data side. At each retained state define
+\[
+\begin{aligned}
+ y_x&=\operatorname{logit}\hat p(x)
+       -\beta\sum_{x'}\Delta V_{\mathrm{CCP}}(x';\hat p)
+                 \{\hat P(x'\mid x,1)-\hat P(x'\mid x,0)\},\\
+ B_x&=(-1,\;0.001x),\qquad \theta=(RC,c)^\top.
+\end{aligned}
+\]
+Stacking gives an $m\times1$ vector $y$ and an $m\times2$ design $B$ for $m$ retained states. With a declared symmetric positive-definite $m\times m$ weight $W$, the interior unconstrained first-order condition is
+\[
+ \begin{aligned}
+ -2B^\top W(y-B\theta)&=0\\
+ \Longrightarrow\quad (B^\top WB)\theta&=B^\top Wy\\
+ \Longrightarrow\quad \hat\theta&=(B^\top WB)^{-1}B^\top Wy.
+ \end{aligned}
+\]
+Full column rank of $B$ makes $B^\top WB$ invertible. If parameter restrictions bind, minimize the same quadratic subject to the parameter restrictions. For pseudo-likelihood estimation, evaluate the policy by the same linear solve and optimize the resulting nonlinear parameter criterion.
+
+Consistency requires supported interior CCPs, a consistent first stage, the maintained transition and payoff restrictions, and identification of the second-stage parameters. The transition law here is estimated separately. For transition observations to contain direct information about payoff parameters, the two blocks must share parameters. A generic inversion-based GMM estimator can lose efficiency relative to a correctly specified likelihood. First-order comparisons concern asymptotic precision; finite-sample precision can differ. For the regular single-agent policy-iteration construction of \citet{AguirregabiriaMira2002}, the zero-Jacobian property makes the $K$-stage pseudo-likelihood estimators first-order equivalent to conditional maximum likelihood, including $K=1$.
+
+For a two-step estimator of a $k$-vector $\theta$, write its $k$-dimensional estimating-equation contribution as $g_i(\theta,\pi)$ and let $\varphi_{1i}$ be the influence function\idx{influence function} of the first-stage estimate. Using the two-step expansion in \cref{eq:ch12-two-step-expansion}, if $A=\E[\frac{\partial g_i}{\partial\theta^\top}]$ is nonsingular and $C=\E[\frac{\partial g_i}{\partial\pi^\top}]$, then
+\begin{equation}
+  \operatorname{Avar}\!\left(\sqrt n(\hat\theta-\theta_0)\right)
+  =A^{-1}\operatorname{Var}\!\left(\underbrace{g_i+C\varphi_{1i}}_{\text{combined stage influence}}\right)A^{-\top}.
+  \label{eq:ch14-murphy-topel}
+\end{equation}
+For overidentified GMM, apply this expression to the $k$-dimensional first-order conditions, not to the rectangular derivative of the raw moments. The variance includes covariance terms when the stages use the same observations. Resampling complete bus histories and repeating every stage provides an alternative when independent buses are the sampling units.
+
+A large state space or slow Bellman iteration can make CCP evaluation attractive. Sparse cells, smoothing bias, and shared payoff/transition parameters can instead favor a full-solution likelihood. A common sample, matching model restrictions, and agent-level uncertainty estimates make these trade-offs measurable.
+
+Figure~\ref{fig:ch14-npl-sim} checks policy-map and Bellman fixed points on a common simulated panel. It also records the last outer evaluation, allowing a reader to distinguish that iterate from the independently solved fixed points.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{../results/ch14/npl_sim.pdf}
+\caption{\textbf{Simulated data.} NPL Monte Carlo results from 5,000 simulated buses over 119 periods. The curves are the initial flexible-logit CCP, the last NPL outer-loop evaluation, the fixed point of the policy-iteration operator $\Psi$, and the fixed point of the Bellman operator $\mathcal T$. The two fixed points agree to twelve decimal places.}
+\label{fig:ch14-npl-sim}
+\end{figure}
+\FloatBarrier
+
+The renewal representation\idx{renewal representation} also makes the supported variation identifying the two costs explicit.
+
+The maintained Rust specification contains two payoff parameters: the replacement cost $RC$ and the maintenance cost coefficient $c$. Both enter the value function through the flow utility, and both affect the conditional choice probabilities. The identification argument rests on three elements: the logit shock assumption, the transition law, and the variation in mileage states.
+
+On their supported states, the data identify the conditional choice probability $p(a=1 \mid x)$ at each state $x$, the transition law $P(x' \mid x, a)$, and the joint distribution of $(x_t, a_t)$ over time. The logit shock assumption then implies that the log-odds $\log p(1 \mid x) - \log p(0 \mid x)$ equal the choice-specific value difference $v(1,x) - v(0,x)$.
+
+At $x=0$, keeping and replacing induce the same transition distribution in this specification and $c(0)=0$. Their continuation values therefore cancel exactly, giving $v(1,0)-v(0,0)=-RC$. Supported low-mileage choice probabilities consequently reveal $RC$ through the negative log-odds. Rare replacements at low mileage can make that information imprecise in a finite sample.
+
+Renewal gives a fuller identification argument without relying only on state zero. Let $p(x)=p(1\mid x)$ and $\Delta V_{\mathrm{CCP}}(x)=\log p(0)-\log p(x)$ as in the renewal representation of Section~\ref{sec:ch14-ccp-two-step}. Conditional on a known $\beta$ and transition law, the data imply
+\[
+  \operatorname{logit}p(x)-\beta\sum_{x'}\Delta V_{\mathrm{CCP}}(x')\{P(x'\mid x,1)-P(x'\mid x,0)\}
+  =-RC+0.001c x.
+\]
+\begin{proposition}[Identification in the maintained Rust model]\label{prop:ch14-identification}
+Suppose the shock scale is fixed, the reset payoff has the stated form, $\beta$ and the transition law are known, and interior CCPs are known on the states needed to evaluate the continuation terms. If the regressors $(1,x)$ have rank two on the supported states, $(RC,c)$ is point-identified by these equations.
+\end{proposition}
+\begin{proof}
+The CCPs and the stated continuation law determine the left side of the
+preceding equation. If two admissible payoff vectors produce that same
+object, their differences obey
+\(-\Delta RC+0.001x\Delta c=0\) at every supported state.
+Rank two implies two distinct supported mileage values \(x_1,x_2\).
+Subtracting their restrictions gives
+\(0.001(x_2-x_1)\Delta c=0\), hence
+\(\Delta c=0\), and either original restriction then gives
+\(\Delta RC=0\). Correct specification supplies the parameter vector
+whose uniqueness this argument establishes.
+\end{proof}
+Merely observing two interior CCPs is insufficient when the continuation values depend on unsupported states or the payoff function is unrestricted.
+
+The calibration $\beta=0.9999$ fixes discounting in the executed bus estimates. Estimating $\beta$ instead would add a parameter whose observable effects can resemble changes in costs. A local identification check must include its derivative in the payoff-to-CCP sensitivity matrix; joint identification requires full rank of this expanded sensitivity matrix. Profile likelihoods and their sensitivity to the cost specification can reveal weak information about discounting.
+
+A separate observational equivalence concerns payoff and shock scale. Multiplying every payoff and the Gumbel scale by the same positive number rescales values while preserving choice probabilities, with $\beta$ unchanged. Unit Gumbel scale fixes relative payoff units. Discounting requires its own identifying variation. General nonparametric results in \citet{Magnac2002} require additional payoff and exclusion restrictions\idx{exclusion restriction}. Known horizon variation or supported changes that affect continuation incentives differently from current costs can help, when their own effects are modeled.
+
+The analysis maintains a linear cost specification, $C(x;c) = 0.001c x$. A nonlinear cost function would change the shape of the replacement probability curve across mileage states. In a regular local rank argument, the number of free payoff parameters cannot exceed the number of independent identifying restrictions; equality permits exact identification when the derivative has full column rank. A 90-state grid offers up to 90 candidate conditional-choice restrictions. Their independent identifying content depends on visited-state support, shared continuation terms, estimated transitions, and derivative rank.
+
+\section{Reoptimized values and welfare comparisons}
+\label{sec:ch14-welfare}
+
+A change in replacement or maintenance costs changes expected lifetime utility after the replacement policy is reoptimized.
+
+Under the Type I extreme-value shock assumption, the expected lifetime utility starting from state $x$ is:
+\begin{equation}
+  W(x; \theta) = V_\theta(x; \theta),
+  \label{eq:ch14-welfare-value}
+\end{equation}
+where $V_\theta(x; \theta)$ is the integrated value function at the optimal policy. This includes the expectation over future shocks and state transitions. The value function is measured in normalized utility units. Converting utility units into dollars requires a separate cost-to-dollar mapping.
+
+Suppose a policy change shifts the replacement cost from $RC^0$ to $RC^1$. The compensating variation $\Delta(x; \theta)$ starting from state $x$ satisfies:
+\begin{equation}
+  V_\theta(x; \theta, RC^0) + \underbrace{\Delta}_{\text{utility gain}} = V_\theta(x; \theta, RC^1),
+  \label{eq:ch14-cv}
+\end{equation}
+so $\Delta = V_\theta(x; \theta, RC^1) - V_\theta(x; \theta, RC^0)$. This can be computed by re-solving the Bellman equation under the new parameters.
+
+The difference $\Delta$ is an expected utility gain. If a dollar of a lump-sum transfer raises utility by a separately identified constant $\alpha$, its monetary equivalent is $\frac{\Delta}{\alpha}$. A constant transfer paid in every period has equivalent flow amount $\frac{(1-\beta)\Delta}{\alpha}$. The book reports utility differences; a monetary calculation additionally needs an identified or externally supplied $\alpha$.
+
+Fix the transition law and reoptimize the counterfactual policy. Compute the compensating variation $\Delta(x; \theta)$ separately for each starting state. The gains reflect when cost savings arrive: a bus likely to replace soon can receive the saving sooner than a bus likely to keep its current engine.
+
+For a policy experiment applied to an existing fleet, average the state-specific gain over its common pre-policy distribution $\mu^0$:
+\begin{equation}
+  \bar\Delta(\theta)=\sum_x\underbrace{\mu^0(x)}_{\text{initial fleet weight}}\{\underbrace{V_\theta(x;\theta,RC^1)-V_\theta(x;\theta,RC^0)}_{\text{reoptimized utility gain}}\}.
+  \label{eq:ch14-aggregate-welfare}
+\end{equation}
+A comparison of separate stationary economies instead recomputes each policy's stationary distribution and reports $\sum_x\mu^1(x)V^1(x)-\sum_x\mu^0(x)V^0(x)$. That comparison changes the starting population as well as the policy, so it answers a different question. Both experiments maintain the payoff technology, transition law, and shock distribution and reoptimize behavior under the new restriction.
+
+A natural policy question is whether a mandatory replacement rule, requiring replacement whenever mileage exceeds some threshold $\bar x$, improves or reduces welfare relative to Zurcher's estimated optimal policy. The mandatory rule constrains the action space; under it, $a_t = 1$ whenever $x_t \geq \bar x$ regardless of the private shock.
+
+To evaluate this, solve the Bellman equation under the constrained action space and compute $V_\theta^{\text{forced}}(x; \theta)$. The welfare change is $\Delta_{\text{forced}}(x; \theta) = V_\theta^{\text{forced}}(x;\theta) - V_\theta(x;\theta)$, which will be non-positive because the constraint cannot improve on the unconstrained optimum. The size of the welfare loss depends on how well the threshold rule approximates the optimal policy.
+
+\section{Extensions of the replacement model}
+\label{sec:ch14-extensions}
+\label{sec:ch14-investigation-established}
+
+The Rust specification combines a single agent, a binary decision, mileage, and i.i.d.\ taste shocks. Each extension below changes a stated part of that specification and traces the resulting identification and computational requirements.
+
+First, expanding the action set retains the single-agent information structure. The binary replacement decision extends to $|\mathcal{A}| > 2$ without altering the Bellman structure.
+If Zurcher could choose among no repair, partial overhaul, and full replacement, the integrated value function becomes
+\begin{equation}
+  V_\theta(x) = \log \sum_{a \in \mathcal{A}} \exp\bigl\{v(a,x;\theta)\bigr\},
+\end{equation}
+and each CCP follows the multinomial logit formula.
+The identification requirement tightens: CCP inversion\idx{ccp inversion} gives $(|\mathcal{A}|-1)\cdot|\mathcal{X}|$ value-difference restrictions when all states and actions are supported. Recovering flow payoffs needs a baseline-payoff restriction as well as discounting and transition restrictions. A state-dependent baseline payoff is not an innocuous normalization in a dynamic model, because it changes continuation incentives. Rank determines which parameters can be learned from the restrictions.
+Parameters beyond those restrictions require additional identifying variation, such as cost data, input prices, or natural experiments.
+
+Persistent type differences instead change the history likelihood and the number of value functions. If bus type $k$ is permanent, with initial mixing probability $\pi_k$, the likelihood must mix complete histories:
+\begin{equation}
+ L_i(\theta)=\sum_{k=1}^K\underbrace{\pi_k}_{\text{type weight}}\underbrace{\prod_tp_k(D_{it}\mid X_{it};\theta_k)}_{\text{whole-history contribution}},
+\end{equation}
+conditional on the initial state, with transition factors added when they vary by type. Mixing a period's CCP with the same unconditional weights and then multiplying over periods would redraw type every month. The weights conditional on later states and past choices are posterior type probabilities. The NFXP inner loop solves one value function per type; CCP approaches can use EM and panel-history restrictions as in \citet{ArcidiaconoMiller2011}. Identification additionally requires sufficiently distinct history distributions, supported initial states, and a normalization of the type labels.
+
+The state representation supplies another extension. Discretizing mileage into 90 states is a computational approximation.
+With continuous states such as assets, accumulated experience, or a price index, grid-based value iteration scales poorly: doubling the grid refinement multiplies computation by roughly the state dimension's power.
+
+Chapter~\ref{ch:ddcc} develops DC-EGM for models with a continuous control such as saving. EGM requires an invertible Euler condition; a bus replacement model\idx{bus replacement model} with continuous mileage and only keep/replace actions has no savings control, so removing replacement does not turn mileage into an endogenous asset grid. Its continuation values can instead be approximated by interpolation and numerical integration over mileage increments. With observed continuous states, the conditional choice likelihood remains a sum of log CCPs at observations; numerical integration evaluates stochastic continuation values, and a latent-state likelihood integrates over the unobserved state.
+
+A finite retirement date changes the horizon as well as the state representation. The infinite-horizon formulation is suitable when the bus fleet is replenished continuously and the replacement problem is genuinely stationary.
+If buses are retired after a known date, use time-specific integrated values and a stated terminal scrap function $S(x)$:
+\begin{equation}
+ \begin{gathered}
+ V_{T+1}(x)=\underbrace{S(x)}_{\text{terminal scrap value}},\\
+ V_t(x)=\E_{\varepsilon_t}\max_a\left\{
+ \begin{aligned}
+ &u(a,x;\theta)+\varepsilon_t(a)\\
+ &\quad+\underbrace{\beta\sum_{x'}V_{t+1}(x')P(x'\mid x,a)}_{\text{next-period value}}
+ \end{aligned}\right\}.
+ \end{gathered}
+\end{equation}
+The shock expectation belongs outside the maximum. Backward induction replaces stationary fixed-point iteration, and calendar time enters the policy. The number of periods must match the data frequency: ten years of monthly decisions is 120 periods.
+
+Persistent unobservables alter the maintained information process. The i.i.d.\ shock assumption rules out persistent unobserved cost shifters such as a mechanic's skill, a depot's maintenance practices, or a batch of defective parts.
+\citet{Rust1994} discusses conditions under which serial correlation in the unobservable is identified and shows that the identification argument used for the i.i.d.\ case breaks down without additional restrictions.
+The difficulty is that a serially correlated unobservable becomes a state variable, and since it is unobserved by the researcher, the likelihood no longer has a closed form under the logit shock assumption.
+
+\citet{Norets2009} develops a Bayesian computational approach for dynamic discrete choice\idx{dynamic discrete choice} with serially correlated unobservables.
+Integrating out a persistent latent state is more demanding than the i.i.d.\ case and requires an explicit transition law for that state. The analysis assumes that law in place of the independence restriction.
+For most applications, the practical advice is to test whether residual serial correlation in the estimated CCPs is economically large before committing to the more complex estimator.
+
+When these extensions change the estimation criterion, the estimated policy can also supply profitable-deviation restrictions. In the BBL construction of \citet{BajariBenkardLevin2007}, simulate the baseline policy and specified deviations with common draws, then reject payoff parameters under which a deviation raises expected value. Figure~\ref{fig:ch14-bbl} checks that criterion in the bus model.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../results/ch14/bbl.pdf}
+\caption{\textbf{Simulated data.} The BBL moment-inequality criterion for the bus problem. Panel (a) draws the first-stage policy and the forty threshold perturbations that form the inequalities. Panel (b) draws the criterion over a $20\times 20$ grid of replacement and operating cost parameters; the marker is the true $(c, RC)$ pair, at which the criterion equals zero.}
+\label{fig:ch14-bbl}
+\end{figure}
+\FloatBarrier
+
+MSM instead compares moments from the solved model with sample moments. Figure~\ref{fig:ch14-msm} uses mileage distributions and a known simulated generating parameter. Identification depends on the moment map's parameter sensitivity; simulation and sampling uncertainty belong in the covariance calculation.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../results/ch14/msm.pdf}
+\caption{\textbf{Simulated data.} The method of simulated moments for the bus problem. Panel (a) overlays the solution-based mileage moments with the moments tabulated from 1,000 simulated bus histories of 1,000 periods each. Panel (b) draws the MSM criterion over a $20\times 20$ grid centered on the true parameters (marker).}
+\label{fig:ch14-msm}
+\end{figure}
+\FloatBarrier
+
+
+
+Across all formulations, estimation methods must be compared on the same reconstructed data, payoff units, and accuracy targets. The whole-bus uncertainty calculation in Section~\ref{sec:ch11-inference} supplies a reference for the maintained cost model, whereas the renewal restrictions explain what a policy-based alternative can recover from the same record. Even so, a stable numerical checkpoint must still be read against sparse replacement support and the utility scale used for welfare. Chapter~\ref{ch:ccp-methods} advances this comparison by developing conditional choice probability inversion, fixed-policy evaluation, and iterative policy updating.
+
+\section{Exercises}
+\label{sec:ch11-exercises}\label{exercises:ch11}
+
+\subsection*{Interpretation}
+
+  \begin{exercise}\label{ex:ch11:01}
+ Write three sentences that distinguish the historical archive, the empirical focus in the paper, and the processed teaching extract in Table~\ref{tab:ch11-binned-record}.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch11:02}
+ Explain why 60 replacement months can create weak finite-sample information without proving population nonidentification.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch11:03}
+ Interpret \(RC\) and \(c\) in \cref{eq:ch11-keep-utility,eq:ch11-replace-utility}. Why are they not directly dollar amounts?
+
+\end{exercise}
+\begin{exercise}\label{ex:ch11:04}
+ Give one example in which mileage transitions fail the conditional independence restriction even though their empirical frequencies are estimated precisely.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch11:05}
+ Explain why matching NFXP and MPEC estimates are evidence about implementation but not evidence that mileage is a sufficient state.
+
+\end{exercise}
+
+\subsection*{Derivation}
+
+  \begin{exercise}\label{ex:ch11:06}
+ Derive the dynamic logit probability in \cref{eq:ch11-pkeep} from the Type-I extreme-value shock specification.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch11:07}
+ Show how a fixed replacement cost and a mileage slope enter the two columns of \(A(p)\) in \cref{eq:ch11-rank-system}. Describe a state distribution that makes the columns difficult to separate.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch11:08}
+ Derive the implicit derivative in \cref{eq:ch11-implicit-derivative} from \(V_\theta-\mathcal T_\theta V_\theta=0\).
+
+\end{exercise}
+\begin{exercise}\label{ex:ch11:09}
+ Prove \cref{prop:ch11-nfxp-mpec-equivalence}. Then list two numerical failures that do not contradict it.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch11:10}
+ Starting from bus-level scores, derive the cluster sandwich form in \cref{eq:ch11-cluster-variance}. State how first-step transition estimation changes the calculation.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch11:11}
+ Derive the stationary replacement rate under \cref{eq:ch11-induced-transition}.
+
+\end{exercise}
+
+\subsection*{Computation and reproducibility}
+
+  \begin{exercise}\label{ex:ch11:12}
+ Starting only from the retained raw bus archive, reproduce the sample counts in Table~\ref{tab:ch11-binned-record} and the transition frequencies in \cref{eq:ch11-transition-frequencies}. Record every transformation. 
+
+\end{exercise}
+\begin{exercise}\label{ex:ch11:13}
+ Reproduce \cref{fig:ch11-rust-extract} and \cref{tab:ch11-binned-record}. Verify that the interval calculation uses the declared Wilson formula and bin denominators.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch11:14}
+ Run the bus-model test suite. Map each assertion to a data, transition, Bellman, likelihood, MPEC, or derivative claim. 
+
+\end{exercise}
+\begin{exercise}\label{ex:ch11:15}
+ Reestimate NFXP at Bellman tolerances \(10^{-6},10^{-8},10^{-10},10^{-12}\). Report the final score and residual as well as the parameter estimates.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch11:16}
+ Start MPEC from several feasible and infeasible value vectors. Compare objective values and constraint residuals without turning elapsed time into a general algorithm ranking.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch11:17}
+ Reproduce \cref{tab:ch11-counterfactual}. Verify \(\mu^{\top}P^\pi=\mu^{\top}\) and recompute the Bellman equation in every scenario.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch11:18}
+ Reproduce the whole-bus bootstrap in \cref{sec:ch11-inference}, including transition estimation, payoff estimation, policy bands and the replacement-cost scenarios. Audit duplicate histories, rejected candidates and target denominators. Explain how uncertainty under the fixed parser differs from sensitivity to alternative raw-data transformations.
+
+\end{exercise}
+
+\label{sec:ch14-exercises}
+
+\subsection*{Concepts}
+
+\begin{exercise}[Observational equivalence]\label{ex:ch11:19}
+Let $\sigma$ denote the scale of the extreme-value shocks, so that the conditional choice probabilities are $\Prb(d\mid x)=\frac{\exp\left(\frac{V_d(x)}{\sigma}\right)}{\sum_{d'}\exp\left(\frac{V_{d'}(x)}{\sigma}\right)}$ and the value function solves
+\[
+ V(x)=\sigma\log\sum_d\exp\left[\frac{u_d(x)+\beta\,\mathbb{E}V(x'\mid x,d)}{\sigma}\right].
+\] Show that multiplying \emph{every} per-period payoff (hence both $RC$ and $c$) by the same positive constant $\lambda>1$ while multiplying $\sigma$ by $\lambda$ leaves the conditional choice probabilities exactly unchanged and rescales $V$ by $\lambda$, with $\beta$ held fixed. Then explain why the usual normalization of Gumbel scale $\sigma=1$ (variance $\frac{\pi^{2}}{6}$) rules out rescaling payoffs alone, and what this implies for identification of the scale of the utility function relative to the shock scale.
+\end{exercise}
+
+\subsection*{Algebra and identification}
+
+\begin{exercise}[Identification with unknown discount factor]\label{ex:ch11:20}
+Suppose $\beta$ is unknown and must be estimated. A researcher proposes identifying $\beta$ by exploiting variation in the bus replacement cost across two cities: city A with $RC^A$ and city B with $RC^B \neq RC^A$. Under what conditions does this variation identify $\beta$? What maintained assumptions are required, and what would falsify them?
+\end{exercise}
+
+\begin{exercise}[Renewal and identical transitions]\label{ex:ch11:21}
+In the Rust model, replacement resets the engine-mileage state to a distribution independent of its current level. Suppose instead that both actions have the same transition row at every state. Show that the continuation difference cancels and that $\operatorname{logit}p(x)=-RC+0.001cx$. State the support and rank needed to identify the payoff coefficients. Explain why changing only the replacement row to a point mass at current mileage is a different counterfactual.
+\end{exercise}
+
+\subsection*{Computation}
+
+\begin{exercise}[Newton--Kantorovich convergence]\label{ex:ch11:22}
+Starting from $V^0 = 0$, run 10 steps of successive approximation and 5 steps of Newton--Kantorovich, and plot the Bellman residual $\|\mathcal T V^k - V^k\|_\infty$ at each iteration. Use the estimated parameters $\hat{RC} = 9.76$, $\hat c = 2.63$, $\beta = 0.9999$, $n_{\text{states}} = 90$, and the transition probabilities estimated from the data.
+\end{exercise}
+
+\begin{exercise}[NFXP vs MPEC agreement]\label{ex:ch11:23}
+Implement both NFXP and MPEC estimators on the 90-state model. Compare their log-likelihoods and parameter estimates at common tolerances. State the number of digits supported by objective accuracy and local conditioning rather than imposing agreement by rounding. Report the Bellman residual at the NFXP solution and the constraint residual at the MPEC solution.
+\end{exercise}
+
+\begin{exercise}[CCP estimator]\label{ex:ch11:24}
+Implement the two-step CCP estimator. Use visited-state frequencies or a state-dummy logit, diagnosing boundary cells and separation. Wilson intervals are a binomial descriptive benchmark; assess within-bus dependence separately. Compare point estimates with NFXP and estimate bus-level standard errors for both stages. Report the ratios without assuming that either method has a smaller finite-sample standard error.
+\end{exercise}
+
+\begin{exercise}[Unobserved heterogeneity]\label{ex:ch11:25}
+Extend the model to allow for two latent types: type-H buses with higher maintenance cost ($2\hat c$) and type-L buses with lower maintenance cost ($0.5\hat c$). Using the EM algorithm, estimate the mixing probability and type-specific replacement costs. How do the estimates and model fit compare to the homogeneous model?
+\end{exercise}
+
+\begin{exercise}[Audit of the retained replacement outputs]\label{ex:ch11:26}
+The retained Chapter 11 outputs tabulate the fitted replacement probability at every mileage state together with the cell counts, and report stationary outcomes for a grid of replacement-cost multipliers.
+\begin{enumerate}[label=(\alph*)]
+ \item At state zero the keep and replace transition rows coincide and the running cost is zero, so the log-odds identify $-RC$. Recover $RC$ from the fitted replacement probability at state zero and compare it with the recorded nested-fixed-point value $9.755719$.
+ \item Report the total number of recorded decisions, the overall empirical replacement rate, the replacement rate implied by the fitted frequencies, the number of states with zero observed replacements, and the number of unvisited states. Explain why an unmodified frequency first stage cannot deliver the state-zero log-odds used in part (a).
+ \item For replacement-cost multipliers $0.75$ and $0.90$, report the proportional change in the stationary replacement rate and the change in mean mileage relative to the unit multiplier. Compute the elasticity of the replacement rate with respect to the cost multiplier between $0.90$ and $1.00$, and state which reported quantities are reoptimized equilibrium responses.
+\end{enumerate}
+
+\end{exercise}
+
+\subsection*{Research design}
+
+\begin{exercise}[Mandatory replacement rule]\label{ex:ch11:27}
+Compute the welfare loss (in normalized utility units, averaged over the pre-policy stationary distribution) from imposing a mandatory replacement rule that requires replacement whenever $x_t \geq 70$. Compare to the estimated optimal policy. Does the mandatory rule perform better for a transit agency that faces political pressure to keep buses in good condition?
+\end{exercise}
+
+\begin{exercise}[The data contract as a design choice]\label{ex:ch11:28}
+The estimation contract fixes the decision date, the mileage state, and the transition rule. 
+\begin{enumerate}[label=(\alph*)]
+ \item For each of three alternative conventions---recording the state after rather than before the decision, aligning a replacement with the increment that follows it, and using the lifetime odometer rather than engine mileage---state how the estimated transition law or likelihood changes, and which fitted quantity would reveal the error.
+ \item A second depot records its buses separately. Explain how to extend the estimation to both depots and what additional identifying evidence the split supplies or lacks.
+ \item State the diagnostic you would use to decide whether unobserved maintenance cost is serially correlated, and what the model must add before estimating that extension.
+\end{enumerate}
+\end{exercise}
+
+\chapteranswers{11}
+
+\section{Notes and further reading}
+\label{sec:ch11-reading}
+
+\citet{Rust1987} connects the Madison Metro archive to a regenerative replacement model and a nested fixed-point likelihood. The archive description and original sample design are the reference against which a processed extract must be interpreted. \citet{Rust1996} broadens the numerical treatment, making it possible to separate a choice of solution method from the empirical restrictions behind the bus model.
+
+\citet{SuJudd2012} expose the model's equilibrium conditions inside constrained optimization. Read with \citet{NocedalWright2006}, this formulation gives a basis for comparing constraint residuals, derivatives, scaling, and local optimality under matched accuracy requirements. Numerical agreement between formulations remains an implementation check.
+
+\citet{NeweyMcFadden1994} supply the extremum and multi-step framework needed to carry estimated transitions into payoff uncertainty. The bus application makes the sampling unit concrete: complete histories preserve the dependence and first-step reconstruction on which the reported bootstrap rests.
+
+
+
+
+\citet{Rust1987} provides the model, maintenance-data description, and original empirical analysis. The data contract in Section~\ref{sec:ch14-model-full} documents the processed extract used here. \citet{Rust1994} develops the nested fixed-point architecture.
+
+\citet{SuJudd2012} formulate structural estimation as constrained optimization. \citet{IskhakovEtAl2016} compare NFXP and MPEC implementations and explain how derivative calculations, tolerances, and solver design affect their performance. These papers provide a framework for the matched diagnostics in Section~\ref{sec:ch14-nfxp-architecture}.
+
+\citet{HotzMiller1993} introduce CCP inversion, \citet{AguirregabiriaMira2002} develop policy-iteration estimation, and \citet{ArcidiaconoMiller2011} extend CCP methods to finite unobserved heterogeneity. \citet{BajariBenkardLevin2007} use estimated policies and profitable-deviation inequalities for second-stage estimation.
+
+\citet{Magnac2002} analyze identification under general payoff and discounting restrictions. The parametric model in Section~\ref{sec:ch14-identification-full} combines logit shocks, linear maintenance costs, a known transition law, and a normalized shock scale; its identification argument depends on those restrictions.
+
+For continuous-control problems, \citet{Carroll2006} introduces EGM, \citet{IskhakovEtAl2017} develop DC-EGM, and \citet{DruedahlJorgensen2017} treat multidimensional nonconvex problems. Chapter~\ref{ch:ddcc} explains the Euler conditions and envelope operations these methods use.\footnote{For estimation, use the complete bus-estimation entry point. The numerical modules in the shared bus-module directory implement the estimators and diagnostics developed above; the demonstration scripts export their figure data to the retained bus-output directory.}

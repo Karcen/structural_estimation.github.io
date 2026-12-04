@@ -1,0 +1,31 @@
+{
+  "evidence": "Simulated data",
+  "exercise": "10.17",
+  "scenarios": [
+    {
+      "bellman_residual": 9.388045896230324e-13,
+      "cost": 3.2,
+      "mean_state": 3.467603744294816,
+      "p0": 0.0534472349960097,
+      "replacement_rate": 0.1586085157084545,
+      "stationary_residual": 1.3877787807814457e-16
+    },
+    {
+      "bellman_residual": 9.130474154517287e-13,
+      "cost": 4.0,
+      "mean_state": 4.114819210976904,
+      "p0": 0.026617521180324975,
+      "replacement_rate": 0.13033871102187433,
+      "stationary_residual": 1.942890293094024e-16
+    },
+    {
+      "bellman_residual": 9.272582701669307e-13,
+      "cost": 4.8,
+      "mean_state": 4.7169186323371015,
+      "p0": 0.01299508386243789,
+      "replacement_rate": 0.11129982835638509,
+      "stationary_residual": 8.326672684688674e-17
+    }
+  ],
+  "seed": 20262022
+}

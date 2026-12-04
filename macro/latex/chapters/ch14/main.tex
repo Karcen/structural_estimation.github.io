@@ -1,0 +1,276 @@
+\chapter{Nonlinear filtering and particle methods}\label{ch:14}\chaptercode{14}
+
+\lettrine[lines=2]{A}{} large output innovation enters the data file as a single number, yet it could signal either a transitory shock or a persistent surge in latent volatility—two accounts with very different implications for the next forecast. Tracking such learning requires propagating the entire conditional state distribution, including heavy tails and multiple peaks, from one release to the next.
+
+For nonlinear policy rules, stochastic volatility, or binding constraints, the conditional state distribution can be asymmetric or multimodal. Particle methods represent it with weighted state draws, propagate them through the economic transition, and update their weights as measurements arrive. Independent runs reveal the simulation variation of this approximation. Measuring that variation is part of the likelihood calculation when filtering is nested inside parameter estimation.
+
+\begin{learningobjectives}
+\begin{itemize}
+\item Write the nonlinear filtering recursion as prediction followed by Bayes updating.
+\item Derive importance weights, effective sample size, and the bootstrap particle likelihood.
+\item Explain resampling, path degeneracy, and the unbiased-likelihood condition for particle Metropolis--Hastings.
+\item Validate a particle implementation against exact filters before applying it to a nonlinear economic model.
+\end{itemize}
+\end{learningobjectives}
+
+\section{The filtering problem beyond Gaussianity}
+
+Let $f_\theta(x_t\mid x_{t-1})$ be a Markov transition density and $g_\theta(y_t\mid x_t)$ an observation density. Given an initial distribution $\pi_0$, the predictive and filtered densities satisfy
+\begin{align}
+ \pi_{t|t-1}(x)&=\int f_\theta(x\mid z)\pi_{t-1|t-1}(z)\,dz,
+ \label{eq:14-predict}\\
+ p_\theta(y_t\mid y_{1:t-1})&=\int g_\theta(y_t\mid x)
+                                  \pi_{t|t-1}(x)\,dx,
+ \label{eq:14-predictive-density}\\
+ \pi_{t|t}(x)&=\frac{g_\theta(y_t\mid x)\pi_{t|t-1}(x)}
+ {p_\theta(y_t\mid y_{1:t-1})}.\label{eq:14-update}
+\end{align}
+These are exact probability identities. Their integrals rarely remain in a finite-dimensional family for nonlinear models. The Kalman recursion is a special case in which Gaussianity closes the calculation.
+
+When households observe productivity and the researcher sees noisy output, filtering measures the researcher's uncertainty about the opportunities households already know. When households also learn about productivity, their beliefs enter their choices and become equilibrium state variables. The economic solution includes that belief update before the researcher filters its measurements.
+
+First-order perturbation followed by a Kalman filter approximates both the economic law and its observation distribution. A particle filter applied to a nonlinear solution approximates the filtering integrals for that solution. Its likelihood inherits any error in the economic decision rules. Nonlinear filtering extends the linear-Gaussian framework of Chapter~\ref{ch:11}; nonlinear structural likelihood applications are discussed by \citet{FernandezVillaverdeRubioRamirez2007}, and the particle-filter foundation by \citet{GordonSalmondSmith1993}.
+
+Consider $x\sim N(0,P)$ and a measurement $y=x^2+\nu$, with independent Gaussian noise. A positive observation with small measurement noise indicates that $|x|$ is near $\sqrt y$. Symmetry fixes the posterior mean at zero. For sufficiently informative positive measurements, the density has separated peaks near the two possible state signs. The observation changes beliefs about magnitude without revealing sign.
+
+An extended Kalman filter linearizes the observation function around the predictive mean. At zero, the derivative of $x^2$ is zero, so this local approximation yields zero state-measurement covariance and no update. The exact observation density contains magnitude information that the zero-loading linearization omits. A particle representation can retain both signs and update their magnitudes, provided the particles cover the relevant regions.
+
+A similar issue arises in stochastic volatility. For $y_t=\exp(\frac{h_t}{2})\eta_t$ with standard normal $\eta_t$, the conditional mean of $y_t$ is zero for every volatility state. The magnitude of an observation informs $h_t$ through its variance. A filter based only on a local mean-measurement relationship can miss that information. Recasting the observation as $\log y_t^2$ produces a different nonlinear and non-Gaussian error structure that also needs a justified likelihood.
+
+The nonlinear filter is a probability distribution over the state after conditioning on the recorded history. The economic state itself can include household beliefs when agents learn, installed capital when investment is predetermined, or a volatility process when shock risk changes. Its transition density must be the one implied by the solved model and the declared information structure. The particle approximation integrates the supplied state law, whose economic variables are determined by the model.
+
+The prediction equation follows by the law of total probability. Conditional on $x_{t-1}=z$, the Markov assumption makes the next-state density $f_\theta(x\mid z)$ independent of earlier observations. Integrating it against the previous filtering distribution gives the predictive state density. Multiplying by the observation density and integrating gives the predictive observation density. Dividing their joint density by that positive predictive probability gives Bayes updating. The order determines which information the proposal may use and which density correction is needed afterward.
+
+An observation can reveal state magnitude without revealing sign. In the squared-state example, let the predictive density be symmetric and the measurement error variance shrink toward zero around a positive observed $y$. The compatible states approach $\sqrt y$ and $-\sqrt y$. Their posterior weights are equal under symmetry. The conditional mean is zero, and the conditional second moment approaches $y$. A local update based on the observation derivative at a zero predictive mean has zero loading and leaves its Gaussian approximation unchanged. The full observation therefore contains variance and shape information that this local representation omits.
+
+This example also shows why a mean estimate alone is an incomplete filtering diagnostic. A symmetric particle cloud can report a mean near zero under both a well-represented two-peak posterior and a diffuse poorly updated distribution. Compare conditional variances, quantiles, probabilities of economic regions, and multimodality when those features matter. For a borrowing constraint, the probability of being near the boundary can distinguish nonlinear policy responses across two filters with similar mean wealth. The chosen diagnostic should follow the state feature used in the economic calculation.
+
+Observation support matters before numerical integration. A deterministic measurement with zero error can place the posterior on a lower-dimensional surface. A bootstrap proposal from a continuous transition then hits that exact surface with probability zero, so an ordinary observation density with respect to full-dimensional measurement volume is unavailable. An appropriate change of variables, conditional proposal, or supported likelihood is needed. Adding a positive measurement variance creates a different experiment and can regularize it when that error has an economic measurement interpretation.
+
+Let the solved transition be $x_t=F(x_{t-1},\varepsilon_t;\theta)$ and the numerical decision rule be $\widetilde F$. A filter using $\widetilde F$ integrates the observation law generated by that approximation. Even infinitely many particles leave its decision-rule error in place. Compare the economic solution with analytic or finer-domain benchmarks, then compare the filter with an exact probability calculation where available. The two stages locate solution and integration discrepancies separately.
+
+\section{Importance sampling and sequential weights}
+
+For a target proportional to $h(x)$, choose $q(x)$ positive everywhere $h$ has positive mass. Draw $x^i\sim q$, assign $w^i=\frac{h(x^i)}{q(x^i)}$, and normalize to $W^i=\frac{w^i}{\sum_jw^j}$. The weighted sum $\sum_iW^i\varphi(x^i)$ then approximates the target expectation under the corresponding integration conditions. The support premise ensures that every target region can enter the sample; increasing the draw count improves integration within that premise.
+
+Sequential importance sampling applies this calculation to histories. Extend particle $x_{0:t-1}^i$ using $q_\theta(x_t\mid x_{t-1}^i,y_t)$. Without resampling at this step, its incremental unnormalized weight is
+\begin{equation}\label{eq:14-general-weight}
+ w_t^i=W_{t-1}^i
+ \frac{f_\theta(x_t^i\mid x_{t-1}^i)
+       g_\theta(y_t\mid x_t^i)}
+      {q_\theta(x_t^i\mid x_{t-1}^i,y_t)}.
+\end{equation}
+The sum of these weights estimates the current predictive density. An observation-guided proposal concentrates draws in states compatible with the measurement. Its density in the denominator corrects for that concentration.
+
+The bootstrap proposal is simply the model transition $q=f$. Its importance ratio reduces to the observation density. This makes implementation straightforward when simulation from the nonlinear economic law is easy. It can be inefficient if observations are very informative, because few transition draws may land near the states consistent with the measurement.
+
+Initialize $N$ particles independently from $\pi_0$ and assign weight $\frac1N$. In the version that resamples after every observation, propagate the equally weighted ancestors through $f_\theta$ at each date, evaluate $w_t^i=g_\theta(y_t\mid x_t^i)$, and compute
+\begin{equation}\label{eq:14-bootstrap}
+ \widehat z_t=\frac1N\sum_iw_t^i,\qquad
+ W_t^i=\frac{w_t^i}{\sum_jw_t^j},\qquad
+ \widehat L_T=\prod_{t=1}^T\widehat z_t.
+\end{equation}
+Use the weighted particles for the current filtered distribution. Then draw ancestor indices with probabilities $W_t^i$ and copy those particles to provide equally weighted inputs for the next date. Resampling after the last observation is unnecessary for evaluating the likelihood.
+
+Resampling reallocates computation toward states that explain the observation. If $N_i$ is the number of offspring of particle $i$, an unbiased resampling scheme satisfies $\E[N_i\mid W_t]=NW_t^i$. Multinomial resampling draws each ancestor independently. Stratified and residual methods also preserve expected offspring and reduce some components of resampling variation. The target filtering distribution is common to these resampling methods; their offspring variance determines their efficiency differences.
+
+A common diagnostic is
+\begin{equation}\label{eq:14-ess}
+ N_{\mathrm{eff},t}=\frac1{\sum_i(W_t^i)^2}.
+\end{equation}
+It ranges from one to $N$. Equal weights give $N$; one dominant particle gives nearly one. This diagnostic measures concentration of the normalized weights before resampling. Equal weights immediately after resampling can coexist with many identical particles. Adaptive resampling applies the operation only when weight concentration exceeds a declared threshold and must use the corresponding weighted predictive-density formula between resampling dates.
+
+Ordinary importance sampling exposes the distinction between normalized expectations and normalizing constants. If $Z=\int h(x)\,dx$ and $x^i$ are independent draws from a covering proposal $q$, then $\widehat Z=\frac1N\sum_i\frac{h(x^i)}{q(x^i)}$ is unbiased when the integral exists. The numerator estimate $\frac1N\sum_i\frac{h(x^i)\varphi(x^i)}{q(x^i)}$ is unbiased for the unnormalized integral of $\varphi$. Dividing the two estimates produces the normalized weighted mean. A ratio of random variables generally lacks an exact finite-sample expectation identity. Consistency follows under appropriate laws of large numbers and a positive normalizing constant.
+
+The ideal proposal for estimating a nonnegative normalizing constant is proportional to $h$ itself. To verify the variance statement, the second moment of its importance weight is $\int\frac{h(x)^2}{q(x)}\,dx$. Cauchy--Schwarz gives
+\[
+ \left(\int h(x)\,dx\right)^2
+ \leq\left(\int\frac{h(x)^2}{q(x)}\,dx\right)\left(\int q(x)\,dx\right).
+\]
+Since the final factor is one, the second moment is at least $Z^2$. Equality holds when $q$ is proportional to $h$, producing the constant weight $Z$. In filtering, the ancestor-specific observation-adapted proposal applies this calculation conditionally on the ancestor state.
+
+The particle approximation has two sources of randomness at a resampling date. Propagation draws a new state from its transition or proposal. Resampling allocates descendants to weighted ancestors. Under multinomial resampling, the offspring counts have conditional means $NW_i$, variances $NW_i(1-W_i)$, and negative cross-covariances $-NW_iW_j$. These identities preserve the expected weighted empirical measure. For a region of total weight $p$, independent multinomial draws leave no descendant with probability $(1-p)^N$.
+
+Systematic resampling can be described using one uniform draw. Partition the unit interval by cumulative normalized weights. Draw $U\sim\operatorname{Uniform}(0,\frac1N)$ and place the $N$ points $U+\frac jN$, for $j=0,\ldots,N-1$. Each point selects the interval containing it. The expected number in an interval is $N$ times its length, preserving expected offspring. The resulting counts are dependent, and their variance properties depend on the weights and ordering. Compare resampling methods under a declared criterion and particle ordering.
+
+The weight effective sample size can be written as
+\[
+ N_{\mathrm{eff}}=\frac{(\sum_iw_i)^2}{\sum_iw_i^2}.
+\]
+It is invariant to multiplying all weights by the same positive constant. Cauchy--Schwarz gives an upper bound of $N$, attained at equal weights. Nonnegative weights give a lower bound of one. The statistic measures concentration before resampling. Immediately after resampling, equal weights can belong to many copies of one ancestor. Distinct-state counts or ancestry counts address that separate loss of diversity.
+
+Adaptive resampling retains the previous normalized weights between resampling dates. If no resampling occurs, the next incremental weights include $W_{t-1}^i$. Their sum estimates the predictive density under the current weighted approximation. Replacing that sum with an unweighted mean of observation densities is correct only after ancestors have equal weights under the corresponding algorithm. The likelihood estimator must record the actual sequence of weighted and resampled steps. Check the retained predictive-density factors separately from the normalized state summaries.
+
+When informative measurements constrain different state directions, their joint density can concentrate in a small predictive region. A bootstrap cloud drawn before seeing the measurements can place few particles there. Proposals that use the current measurement guide draws into that region and correct for their actual sampling densities. Analytically integrating a conditionally Gaussian block reduces the remaining particle dimension. Both operations improve integration of the specified observation law.
+
+\section{An unbiased likelihood and a biased log likelihood}
+
+For fixed observations and parameters, assume finite relevant integrals, a covering transition or corrected proposal, independently initialized particles from the declared initial law, and unbiased resampling. The complete likelihood estimator's unbiasedness can be proved through an unnormalized measure. Let $\widehat L_t$ be the product of retained predictive-density estimates and let $\widehat\pi_t(\varphi)=\sum_iW_t^i\varphi(x_t^i)$. Define $\widehat\gamma_t(\varphi)=\widehat L_t\widehat\pi_t(\varphi)$. For the bootstrap filter resampling at every step, condition on the weighted cloud through date $t-1$. Unbiased offspring and transition propagation give
+\[
+ \E[\widehat\gamma_t(\varphi)\mid\text{previous cloud}]
+ =\widehat L_{t-1}\sum_iW_{t-1}^i
+ \int f_\theta(x\mid x_{t-1}^i)
+       g_\theta(y_t\mid x)\varphi(x)\,dx.
+\]
+The right side is the previous unnormalized empirical measure applied to the transition-observation operator. Induction over $t$, starting with independent initial particles from the declared initial law, yields the exact unnormalized integral in expectation. Setting $\varphi=1$ proves $\E\widehat L_t=L_t$.
+
+Take expectations over the full sequence of particle draws in the induction. A particular previous cloud approximates the predictive integral, and its realized value can differ from the exact filter. The unnormalized induction preserves linearity across those random clouds, establishing unbiasedness of the product likelihood over complete filter runs.
+
+The nonnegative particle normalizing-constant estimate satisfies
+\begin{equation}\label{eq:14-unbiased}
+ \E[\widehat L_T(\theta)]=L_T(\theta).
+\end{equation}
+The expectation is over particle propagation and resampling for fixed observations and parameters. The normalized particle estimate of a filtering expectation generally has finite-$N$ bias. Conditional on a realized particle cloud, incremental densities approximate its predictive integral. The exact expectation identity concerns the complete unnormalized recursion \citep{DelMoral2004,AndrieuDoucetHolenstein2010}.
+
+Jensen's inequality gives $\E[\log\widehat L_T]\leq\log L_T$ when the relevant expectations exist. Thus unbiased likelihood estimation does not imply unbiased log-likelihood estimation. Optimization of a noisy log likelihood requires a design that controls this variation. The maximizing noise realization can otherwise be mistaken for a parameter value with better fit.
+
+Under favorable mixing and regularity conditions, increasing particle count reduces likelihood variation, and longer samples commonly require more particles to maintain a comparable log-likelihood accuracy. The precise rate depends on the model and proposal. Determine the required count by repeated evaluations at fixed parameter values, including values away from a posterior mode. A filter that works at one benign parameter need not work throughout the estimation region.
+
+A log-likelihood bias approximation can be obtained under a small relative-error condition. Write $\widehat L=L(1+\delta)$ with $\E\delta=0$ and $\delta>-1$. If higher-order Taylor remainders are controlled, $\log(1+\delta)=\delta-\frac12\delta^2+\cdots$ gives
+\[
+ \E\log\widehat L\simeq\log L-\frac12\Var(\delta).
+\]
+In this local approximation, Jensen's inequality supplies the exact direction whenever the log expectation exists. A rare extremely large likelihood estimate can dominate the mean in levels and make finite-run averages unstable. Assess likelihood unbiasedness through level estimates and log-likelihood bias through log estimates.
+
+Repeated evaluations at a fixed parameter separate particle noise from parameter uncertainty. Run independent filters and compute the distribution of log-likelihood estimates, predictive factors, and selected state summaries. Repeat at several economically admissible parameters, including regions with high persistence or small measurement noise. The required particle count can vary over the parameter domain. A count adequate at a posterior mode can fail along a profile or in a prior tail that a sampler proposes.
+
+Noisy maximization has a selection problem. Among many candidate parameters evaluated with independent Monte Carlo noise, the largest observed criterion can reflect a favorable noise realization. Sharing random numbers can smooth local comparisons under a justified simulation construction, and more particles can reduce the variability. Final candidates should be reevaluated with independent filter runs and a larger simulation budget before differences are interpreted as likelihood evidence. The statistical target remains the exact specified likelihood; the numerical procedure must establish sufficient accuracy for the comparison.
+
+For a linear Gaussian benchmark, evaluate the likelihood independently with the Kalman filter. Divide each particle likelihood by that exact value by exponentiating the log difference. Under unbiasedness, the relative-likelihood average targets one; its dispersion measures computational uncertainty. The average log ratio generally lies below zero. Comparing both summaries on the same independent runs distinguishes likelihood unbiasedness from log-likelihood bias.
+
+\section{Worked nonlinear example: stochastic volatility}
+
+\begin{example}[A latent variance state]\label{example:14-sv}
+Consider
+\begin{align}
+ h_t&=\mu+\rho(h_{t-1}-\mu)+\sigma_h\varepsilon_t,
+ &|\rho|&<1,\label{eq:14-sv-transition}\\
+ y_t&=\exp(\frac{h_t}{2})\eta_t,
+ &\varepsilon_t,\eta_t&\sim N(0,1),\label{eq:14-sv-measurement}
+\end{align}
+with independent disturbances. A stationary initialization uses $h_0\sim N(\mu,\frac{\sigma_h^2}{1-\rho^2})$. For a proposed state $h$, the log observation weight is
+\begin{equation}\label{eq:14-sv-weight}
+ \log g(y_t\mid h)=-\frac12[\log(2\pi)+h+y_t^2e^{-h}].
+\end{equation}
+Large absolute observations shift weight toward higher-variance states, whereas small realizations favor lower variance; thus the zero-mean observation density updates volatility beliefs solely through state-dependent dispersion.
+\end{example}
+
+For an observation with $y_t\neq0$, differentiate its log weight with respect to $h$ to obtain $-\frac12+\frac{y_t^2e^{-h}}2$. Setting the derivative to zero locates the observation-likelihood maximum at $h=\log y_t^2$. Combine that likelihood with the predictive state density to obtain the filtering mode. A persistent prior state can thereby temper the response to one isolated large observation.
+
+Compute weights on the log scale. Subtract the largest log weight $a_t$, exponentiate the centered values, normalize, and calculate $\log\widehat z_t=a_t+\log\sum_i\exp(\log w_t^i-a_t)-\log N$. This log-sum-exp calculation prevents underflow when every raw observation density is tiny. If all log weights are nonfinite, diagnose the proposal, data scale, or model support before continuing.
+
+The observation distribution also determines the scale of the volatility state. Multiplying every observation by a constant shifts the log-variance location by twice the logarithm of that constant. A percent-return series and a decimal-return series therefore represent the same fluctuations with different values of $\mu$. Preserve the observation units and transform priors accordingly before comparing parameter estimates across implementations. This scaling check is separate from particle-count accuracy and can be verified analytically.
+
+For a state taking values in $\{1,2\}$, filtering requires no numerical integration. Let $P_{ij}=\Pr(x_t=j\mid x_{t-1}=i)$ and let $a_{t-1,i}$ be the previous filtered probabilities. The predictive probability is $b_{t,j}=\sum_i a_{t-1,i}P_{ij}$. If the observation density in state $j$ is $g_j(y_t)$, its predictive density is $z_t=\sum_j b_{t,j}g_j(y_t)$ and the updated probability is $a_{t,j}=\frac{b_{t,j}g_j(y_t)}{z_t}$. Multiplying the $z_t$ values gives the exact likelihood.
+
+This small model tests more than whether normalized weights sum to one. Weight normalization is compatible with an erroneous transition matrix or an incorrect observation calendar, so those operations require separate checks. Compare filtered state probabilities and the complete likelihood with the exact recursion over many independent particle runs. A regime with small predictive probability and high observation likelihood provides a useful stress test: a finite particle cloud can contain no draw from that regime. The benchmark reveals that failure directly.
+
+The bootstrap proposal's inefficiency can be understood from a conditional calculation. For an ancestor $z$, define its observation predictive density
+\begin{equation}\label{eq:14-ancestor-predictive}
+ m_t(z)=\int f_\theta(x\mid z)g_\theta(y_t\mid x)\,dx.
+\end{equation}
+The observation-adapted proposal is $q_t^\star(x\mid z,y_t)=\frac{f_\theta(x\mid z)g_\theta(y_t\mid x)}{m_t(z)}$. Substituting it into the importance ratio leaves the constant $m_t(z)$ for that ancestor. Conditional on the ancestor, proposal variation in the incremental weight disappears. This is the local variance-minimizing proposal when the required density and sampling operations are available.
+
+Different ancestors can have different $m_t(z)$, so the observation also changes their descendant probabilities. An auxiliary particle filter can first favor ancestors according to their predicted observation fit and then apply the appropriate correction. Its likelihood estimator must retain the normalizing factors from both stages. Dropping those factors changes the likelihood used in parameter inference and can be difficult to detect from filtered plots alone.
+
+For a finite-state benchmark, the adapted proposal is available exactly by normalizing transition probabilities times the state-specific observation density. In a nonlinear continuous model, $m_t(z)$ may be as difficult to compute as the original filtering integral. A local Gaussian approximation can guide a proposal when its actual proposal density is evaluated in the weights and its support covers the target. With the proposal correction retained, the guide changes computational efficiency for the stated observation law.
+
+The curse of dimensionality remains. When a high-dimensional observation strongly restricts many state coordinates, a bootstrap cloud may place almost no particles near the relevant region. Adding more particles can then be expensive without yielding stable likelihoods. Exploiting conditionally linear Gaussian blocks, better proposals, or an economically justified lower-dimensional state can be more effective. Any reduced representation should preserve the information needed for the policy question and be validated against a less approximate benchmark where possible.
+
+Stochastic volatility has a measurement density that learns from magnitude. For a Gaussian observation with variance $e^h$, its density is $\frac{1}{\sqrt{2\pi e^h}}\exp[-\frac{y^2}{2e^h}]$. Taking logs gives the stated weight. Differentiation yields score $\frac12(y^2e^{-h}-1)$ and curvature $-\frac12y^2e^{-h}$. At nonzero $y$, the observation likelihood is maximized where the variance equals the observed square. At zero $y$, the likelihood grows as variance tends to zero; the predictive state density then matters for a proper filtering distribution.
+
+The conditional mean of the observation is zero for every $h$. Its conditional variance changes exponentially with $h$, and a large absolute observation favors larger variance states. A local mean-measurement filter has no derivative through which to register this information. A density-weighting method incorporates it directly. A transformed observation $\log y^2=h+\log\eta^2$ supplies an additive measurement equation, and its error follows a log chi-square distribution. A Gaussian approximation to that error creates a new approximation that should be evaluated against the original observation density.
+
+Units determine the volatility-location parameter. If $\widetilde y=cy$ with positive $c$, then $\log\widetilde y^2=2\log c+\log y^2$. The corresponding variance state is $\widetilde h=h+2\log c$, and its stationary mean becomes $\widetilde\mu=\mu+2\log c$. Persistence and innovation scale in the state equation remain unchanged under this constant shift. A prior on $\mu$ therefore needs the matching location conversion. Retaining the same numerical prior after converting decimal returns to percentages expresses a different prior on economic volatility.
+
+The finite-state benchmark admits both exact filtering and an exact adapted proposal. Given ancestor state $i$, its predictive observation factor is $m_t(i)=\sum_jP_{ij}g_j(y_t)$. The adapted proposal assigns probability $q_t(j\mid i,y_t)=\frac{P_{ij}g_j(y_t)}{m_t(i)}$. Its incremental importance ratio is $m_t(i)$ for every sampled destination. The remaining ancestor variation can be addressed by first selecting ancestors with probability proportional to their previous weight times $m_t(i)$. In this fully adapted finite-state calculation, all required normalizing factors can be evaluated explicitly.
+
+A continuous nonlinear model rarely supplies the adapted density in closed form. A Gaussian approximation can guide a proposal near its likely measurement-compatible states. The algorithm must evaluate the actual proposal density and preserve positive support wherever the target has mass. An overly narrow proposal can miss a secondary posterior peak. A mixture proposal combining a guided component with a transition component can provide broader support when its complete mixture density is used in the weight. Assess its computational benefit through repeated likelihood accuracy under the common economic probability model.
+
+Conditional integration can reduce particle dimension. Suppose a nonlinear state $h_t$ drives a subsystem that is linear Gaussian conditional on the entire $h$ history. Each particle can carry $h$ and the exact conditional mean and covariance of the linear subsystem. The observation contribution is then obtained by a conditional Kalman update. Integrating that subsystem analytically removes its sampling variation conditional on each nonlinear trajectory. With the specified conditional transition, observation timing, and importance weights, iterated integration preserves the same joint density.
+
+If the maintained experiment includes heavy-tailed measurement errors, specify that density before interpreting an outlier. An unusually large record then distributes posterior weight differently between recording error and a high-volatility state. Filter both specified models on the same sample, units, and explicit priors, and compare their predictions under the chosen assessment criterion.
+
+\input{chapters/ch14/particle_variance.tex}
+
+\section{Particle parameter estimation and smoothing}
+
+Derive the pseudo-marginal transition on the particle-randomness space. Let $U$ denote all propagation and resampling randomness with density or probability law $m_\theta(u)$. Suppose $\widehat L(\theta,u)\geq0$ and $\int\widehat L(\theta,u)m_\theta(u)\,du=L(\theta)$. Use a proper parameter prior with finite positive evidence $Z$. Define the extended target
+\begin{equation}\label{eq:14-rev-extended-target}
+ \widetilde\pi(\theta,u\mid y)
+ =\frac{\widehat L(\theta,u)\pi(\theta)m_\theta(u)}{Z}.
+\end{equation}
+Integrating out $u$ recovers the exact parameter posterior. Propose $\theta^\star$ from $q$ and then draw $u^\star$ from $m_{\theta^\star}$. In the Metropolis ratio, the two simulation-law factors cancel with their proposal probabilities. The remaining ratio uses the estimated likelihoods, prior densities, and reverse-forward parameter proposals.
+
+In a pseudo-marginal chain, the likelihood random variables travel with the parameter as part of the current state. Their conditional law for $U$ is tilted by $\widehat L(\theta,U)$ relative to $m_\theta$. On rejection, retain both the parameter and that likelihood estimate. This preserves the extended target used in the cancellation proof. An unusually high accepted estimate can then keep the chain at that state because ordinary subsequent estimates receive low acceptance probabilities.
+
+Finite particle count therefore affects efficiency through the distribution of estimated likelihood ratios. A nonnegative unbiased estimator supplies the exact target argument, and irreducibility, recurrence, and adequate exploration remain necessary for useful sampling. More particles reduce some Monte Carlo variation at additional computational cost. Better proposals can reduce it at fixed count. The quantity to optimize computationally is accurate posterior summaries per unit of work, evaluated for the economic functionals of interest.
+
+Particle Metropolis--Hastings augments the state of an MCMC chain with the random draws generated inside the particle filter: at each proposed parameter, the sampler runs a fresh filter and inserts the nonnegative unbiased likelihood estimate into the acceptance ratio. Under the corresponding extended target, any finite particle count preserves the exact posterior as the invariant parameter marginal \citep{AndrieuDoucetHolenstein2010}, while the choice of particle count governs computational efficiency—whose finite-run precision should be verified using functional Monte Carlo errors alongside repeated fixed-parameter likelihood evaluations.
+
+Filtering particles at a late date can have very few distinct early ancestors. Repeated resampling eliminates old genealogies, producing path degeneracy. Accurate current-state filtering can coexist with a poor estimate of the entire historical path. Backward simulation, particle smoothers, and particle Gibbs methods address this problem with additional computation and assumptions. Assess historical-path accuracy through ancestor diversity and the chosen smoothing calculation.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{../results/figures/particle_filter.pdf}
+\caption{A particle filter checked against an exact linear Gaussian benchmark with simulated observations. The left panel compares particle and Kalman filtered means. The right panel shows log-likelihood errors across twelve independent particle runs. The two panels assess state estimates and likelihood accuracy under the declared simulated Gaussian law.}\label{fig:14-particle}
+\end{figure}
+
+Smoothing requires information about past states after later observations arrive. Under the hidden Markov structure, the backward conditional density is proportional to $\pi_t(x_t)f(x_{t+1}\mid x_t)$ for a fixed next state. With particles at date $t$, backward sampling weights are therefore proportional to $W_t^if(x_{t+1}^\star\mid x_t^i)$. Begin with a draw from the final weighted cloud and sample backward using these weights. This method can reconnect to earlier particles without following only the stored forward genealogy. Its finite-cloud result approximates the smoothing distribution.
+
+Genealogical path degeneracy is different from current weight collapse. Repeated resampling can leave many current particles whose early ancestors are identical. Current-state estimates can remain accurate because new transitions replenish local diversity. An early-state path estimate then has little retained ancestral support. Track the number of distinct ancestors at selected lags when historical paths matter. A fixed-lag smoother limits the backward information window and creates a lag-truncation approximation whose size depends on the model's forgetting behavior.
+
+For a nonlinear historical decomposition, define the shock interventions and reference histories before assigning contributions. Re-solve the transition under those counterfactuals while preserving its economic identity. The resulting contributions depend on that specified comparison path. A linear benchmark supplies an exact additive check; the nonlinear extension requires its own counterfactual definition.
+
+\section{Python workshop: exact benchmarks before nonlinear estimation}
+
+Begin with a hidden Markov model whose transition is a $2\times2$ matrix and whose observation density is known in each state. Matrix prediction and density-weighted renormalization give an exact filter. Compare its state probabilities and likelihood with particle estimates as $N$ increases. Independent repetitions measure the integration dispersion around the exact answer.
+
+Next run a bootstrap particle filter on the linear Gaussian model from Chapter~\ref{ch:11}. Compare repeated likelihood estimates with the exact Kalman likelihood in levels, using stable rescaling when necessary. A separate comparison of the mean log likelihood with the exact log likelihood measures the Jensen bias described above. Check that simulated resampling offspring have the required conditional means and that every date's normalized weights sum to one.
+
+Finally implement the stochastic-volatility example. Specify the particle count, resampling rule, and observation units. Plot weight concentration and distinct ancestor counts alongside the filtered state. Evaluate the likelihood repeatedly at a fixed parameter before attempting MCMC. Increase $N$ until the accuracy is adequate for the intended inferential comparison, then inspect effective sample sizes for volatility persistence and predictive tail probabilities.
+
+The first workshop comparison should use a two-state model with known transition probabilities and state-specific observation densities. Compute the exact predictive probabilities, likelihood factors, and posterior probabilities at every date. Run independent particle filters and compare the same objects. Alter the regime probabilities and measurement precision to create both ordinary and concentrated-weight cases.
+
+The second comparison uses a linear Gaussian state model with the exact Kalman density. Retain log-likelihood differences for stable comparison and their exponentiated relative likelihoods when finite. Check offspring expectations separately from filtering accuracy. A mean-preserving resampling routine can have unfavorable finite-run variance; a correct normalization can coexist with a wrong transition matrix. Independent checks locate which identity failed.
+
+For stochastic volatility, record the observation units, stationary initial law, particle count, proposal, resampling threshold, and retained state summary. Evaluate the likelihood repeatedly at a fixed parameter before attempting parameter MCMC. The variation of those evaluations is a computational diagnostic conditional on the same dataset. Posterior state bands represent economic uncertainty under the model, and chain Monte Carlo errors represent numerical uncertainty in their summaries.
+
+A particle method extends the range of observation laws that can be evaluated numerically. Its validity follows from density ratios, probability transport, and retained normalizing constants. Its practical accuracy follows from coverage of relevant states and controlled simulation variation. The real business cycle application that follows returns to an exact Gaussian observation calculation so that the complete equilibrium-to-estimation chain can be examined before additional nonlinear mechanisms are imposed.
+
+Hold the observed sample fixed and reproduce Section~\ref{sec:14-particle-variance-workshop} with 100, 500 and 2,000 particles. Measure log-likelihood variance across independent filter repetitions, then compare its movement with reciprocal-particle scaling. Repeating the experiment quantifies the Monte Carlo precision of that variance comparison.
+
+\input{chapters/ch14/teaching_figure.tex}
+
+\section{Further reading}
+
+\citet{GordonSalmondSmith1993} introduce the bootstrap filtering approach. \citet{DoucetDeFreitasGordon2001} and \citet{DelMoral2004} develop sequential Monte Carlo methods and their probability foundations. \citet{FernandezVillaverdeRubioRamirez2007} apply nonlinear likelihood methods to DSGE models. \citet{AndrieuDoucetHolenstein2010} establish particle MCMC methods.
+
+\section{Exercises}\label{exercises:ch14}
+\begin{exercise}[Importance weights]\label{ex:14-1}\exercisetag{D}{2}
+Derive \eqref{eq:14-general-weight} from the ratio of a target path density to a proposal path density. Explain why the transition density cancels for a bootstrap proposal and why using an observation-guided proposal without its density correction changes the target.
+\end{exercise}
+\begin{exercise}[Resampling and diversity]\label{ex:14-2}\exercisetag{D}{1}
+Four particles have normalized weights $(0.1,0.2,0.3,0.4)$. Calculate their weight effective sample size and expected offspring under multinomial resampling. If a distinct region has total weight $p$, what is the probability that it receives no offspring among $N$ multinomial draws?
+\end{exercise}
+\begin{exercise}[Likelihood unbiasedness]\label{ex:14-3}\exercisetag{D}{2}
+For a bootstrap filter with one particle and two observations, show directly that the expected product of observation weights equals the exact two-observation likelihood. Explain why the same identity does not imply an unbiased log likelihood.
+\end{exercise}
+\begin{exercise}[Volatility information]\label{ex:14-4}\exercisetag{D}{2}
+Derive \eqref{eq:14-sv-weight}, its derivative with respect to $h$, and the maximizing $h$ for a nonzero observation. Explain why a filter that only updates using the conditional mean of $y_t$ can fail to learn volatility, and distinguish the one-observation likelihood maximum from the posterior mode.
+\end{exercise}
+
+\begin{exercise}[The optimal one-step proposal]\label{ex:14-5}\exercisetag{D}{2}
+For fixed ancestor $z$, derive the proposal proportional to $f(x\mid z)g(y\mid x)$ and show that its importance weight is constant across destination draws. Use Cauchy--Schwarz to establish its minimum conditional weight variance. Explain which ancestor variation remains.
+\end{exercise}
+\begin{exercise}[An extended posterior]\label{ex:14-6}\exercisetag{D}{3}
+Let $\widehat L(\theta,U)$ be nonnegative and unbiased under simulation law $m_\theta$. Derive the parameter marginal of \eqref{eq:14-rev-extended-target} and its Metropolis ratio when a new $U$ is generated at each proposed parameter. Explain why refreshing the current likelihood on rejection changes the algorithm.
+\end{exercise}
+\begin{exercise}[Volatility units]\label{ex:14-7}\exercisetag{D}{2}
+If the stochastic-volatility observation is converted to $\widetilde y=cy$ for positive $c$, derive the corresponding state and parameter transformation. Show how the observation density changes with units and state which prior-location change preserves the same economic prior.
+\end{exercise}
+\begin{exercise}[Backward particle probabilities]\label{ex:14-8}\exercisetag{D}{2}
+For a hidden Markov model derive $p(x_t\mid x_{t+1},y_{1:T})\propto p(x_t\mid y_{1:t})f(x_{t+1}\mid x_t)$. Give the resulting particle backward weights. Explain why equally weighted current particles do not establish diverse early histories and identify a diagnostic for that separate problem.
+\end{exercise}
+
+\chapteranswers{14}

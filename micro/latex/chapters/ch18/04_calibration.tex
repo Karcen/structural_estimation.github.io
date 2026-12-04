@@ -1,0 +1,40 @@
+\section{Benchmark accounts, calibration, and identification}
+\label{sec:ch21-calibration}
+
+Calibration\idx{calibration} starts from a benchmark in which every payment has a recipient and every account balances. Parameter values are then chosen to reproduce that benchmark under the stated model. Responses to a policy change depend on elasticities and restrictions that a single balanced matrix cannot determine.
+
+The social accounting matrix\idx{social accounting matrix} (SAM) is a square matrix whose rows and columns correspond to sectors, factors, and institutional agents (households, government, rest of world). Entry $(r, c)$ records the payment from column agent $c$ to row agent $r$ in a benchmark year, and the SAM is balanced: for each agent, total receipts equal total payments.
+
+Table \ref{tab:ge-sam} illustrates a three-account SAM for a simple economy with one production sector, one household, and a government. The production sector pays wages to households, collects tariff revenue for government, and earns profits redistributed to households. Government spends on public goods financed by tariffs and taxes.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Method schematic.} A three-account social accounting matrix. Rows are receipts, columns are payments.}
+\label{tab:ge-sam}
+\begin{tabular}{lrrrr}
+\toprule
+ & Production & Household & Government & Total \\
+\midrule
+Production & 0 & 135 & 35 & 170 \\
+Household & 150 & 0 & 0 & 150 \\
+Government & 20 & 15 & 0 & 35 \\
+\midrule
+Total & 170 & 150 & 35 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The benchmark year represents a typical equilibrium, neither a recession nor an exceptional boom. National accounts, input-output tables and household income surveys are assembled into the SAM format. Parameters are then chosen so that the model's equilibrium reproduces the SAM exactly. In a Cobb-Douglas production function $Y_s = A_s K_s^{\alpha_s} L_s^{1-\alpha_s}$, the factor share $\alpha_s$ comes directly from the capital-labor income split. With CES utility, expenditure shares calibrate preference weights conditional on benchmark prices and a specified substitution elasticity; they equal those weights only under the corresponding price normalization. Government accounts supply tax and tariff rates directly. Substitution, trade and labor-supply elasticities need separate evidence, such as microeconomic studies, gravity equations or quasi-experimental variation. Re-solving at these parameter values checks reproduction of the matrix, and a discrepancy points to parameter assignment or bookkeeping before a policy change is introduced.
+
+Exact benchmark replication verifies the accounting at the chosen parameters. Statistical uncertainty and specification tests require a sampling model and independent variation; fitting the balanced matrix by construction supplies neither.
+
+When the model has parameters not identified by the SAM, notably substitution elasticities, estimation via simulated method of moments\idx{simulated method of moments} (SMM) provides an alternative. The researcher selects moments $m(data)$ that are informative about the parameters of interest, such as labor supply responses to wage variation or import demand responses to tariff changes. The SMM estimator minimizes the weighted distance between the data moments and the corresponding model moments:
+\begin{equation}
+    \hat{\theta} = \arg\min_\theta \underbrace{\left[m(data) - m(\theta)\right]^\top W \left[m(data) - m(\theta)\right]}_{\text{weighted moment distance}},
+    \label{eq:ge-smm}
+\end{equation}
+where $W$ is a weighting matrix\idx{weighting matrix}. When the number of moments exceeds the number of parameters, the overidentifying restrictions can be tested with a Hansen $J$-test. Standard errors for $\hat{\theta}$ are computed by the delta method or by bootstrap.
+
+Calibration and SMM can be combined: calibrate parameters exactly identified from the SAM and estimate the remaining parameters by matching additional microeconomic moments, an approach common in quantitative trade models \citep{CaliendoParro2015} and dynamic fiscal models \citep{AltigEtAl2001}.
+
+Identification\idx{identification} in GE models follows the same logic as in the single-agent models of earlier chapters (Chapter~\ref{ch:identification}). A parameter is identified if different values of the parameter imply different predictions for some observable moment. In a static one-sector model, the elasticity of substitution between capital and labor is identified from variation in relative factor prices across time or across industries. In a two-sector model with a factor intensity reversal, the same variation may not separately identify the elasticities in each sector.

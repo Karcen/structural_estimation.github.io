@@ -1,0 +1,69 @@
+{
+  "adaptation": "Change only selection probability using the same shocks, equilibrium sets and uniforms.",
+  "markets": 100000,
+  "profiles": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "selection_probabilities": [
+    0.8,
+    0.2
+  ],
+  "frequencies": [
+    [
+      0.22794,
+      0.44522,
+      0.28837,
+      0.03847
+    ],
+    [
+      0.22794,
+      0.38425,
+      0.34934,
+      0.03847
+    ]
+  ],
+  "realized_profile_difference": [
+    0.0,
+    -0.060970000000000024,
+    0.06096999999999997,
+    0.0
+  ],
+  "conditional_expected_difference": [
+    0.0,
+    -0.06174,
+    0.06174,
+    0.0
+  ],
+  "multiplicity": 0.1029,
+  "paired_difference_MCSE": 0.0007566586524471674,
+  "service_probability": 0.77206,
+  "mean_count": 0.81053,
+  "count_invariance_violations": 0,
+  "limitation": "Randomized profile differences need not equal their conditional expectation; the count is exactly unchanged.",
+  "evidence": "Simulated data",
+  "exercise": "9.15",
+  "seed": 20261920,
+  "canonical": "Retained repository task and outputs are separate.",
+  "source_sha256": "0c2bc83f72a6aeda0ff2fbb74b5be3f20b67a5d93d3e02b1ad6efc1f4e7fb9f8",
+  "runtime_seconds": 0.12296524998964742,
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.18.1"
+  }
+}

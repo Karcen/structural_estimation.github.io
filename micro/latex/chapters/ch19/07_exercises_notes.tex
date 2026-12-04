@@ -1,0 +1,115 @@
+\section{Exercises}
+\label{exercises:ch19}
+\label{sec:ch23-exercises-notes}
+
+Start with a signal-plus-noise model whose state and observation distributions are known, so that simulated truth provides a check on filtering, smoothing and likelihood evaluation. The output-gap exercise requires an actual data vintage and an observation law consistent with the transformed series.
+
+\subsection*{Concepts}
+
+\begin{exercise}[Information sets and innovation diagnostics]\label{ex:ch19:01}
+Using Sections~\ref{sec:ch23-filtering-smoothing}--\ref{sec:ch23-kalman}, classify by information
+set the predicted mean $a_{t|t-1}$, the filtered mean $a_{t|t}$, the smoothed mean $a_{t|T}$, and
+the standardized innovation $e_t=C_t^{-1}v_t$. (a) State which are available to a real-time
+policymaker at $t$ and which use later observations. (b) State the distribution of $e_t$ at the
+true parameters under correct specification, and the two dependence properties the diagnostics
+check. (c) Explain why a Jarque--Bera rejection computed after estimation need not invalidate the
+economic model, naming two explanations to check first. (d) Relate
+\eqref{eq:ch23-variance-diagnostic} to the two windows it compares, and state its reference
+distribution at known parameters.
+\end{exercise}
+
+\subsection*{Algebra and identification}
+
+\begin{exercise}[Units and identification in the stochastic-volatility model]\label{ex:ch19:02}
+The stochastic-volatility model \eqref{eq:sv-obs}--\eqref{eq:sv-state} is written for returns in
+their measured units. (a) Show that replacing $y_t$ by $c\,y_t$, $c>0$, is absorbed by
+$\mu\mapsto\mu+2\log c$, leaving $\phi$ and $\sigma_\varepsilon$ unchanged. (b) Show that the
+stationary variance of $h_t$ is $\frac{\sigma_\varepsilon^2}{1-\phi^2}$ and that $\E[y_t^2]$ depends on
+$\mu$ as well as on $\phi$ and $\sigma_\varepsilon$. (c) Explain why $\mu$ is identified only
+relative to the declared return units, and what the researcher must record. (d) Explain why the
+log-chi-squared observation error prevents the linear Gaussian likelihood from being exact.
+\end{exercise}
+
+\subsection*{Computation}
+
+\begin{exercise}[Kalman filter for AR(1) plus noise]
+\label{ex:ch19:03}
+Consider the signal-plus-noise model: $y_t = \alpha_t + \eta_t$ with $\eta_t \sim \mathcal{N}(0, \sigma_\eta^2)$, and $\alpha_t = \phi \alpha_{t-1} + \varepsilon_t$ with $\varepsilon_t \sim \mathcal{N}(0, \sigma_\varepsilon^2)$, $|\phi| < 1$.
+\begin{enumerate}[label=(\alph*)]
+    \item Write the model in state-space form \eqref{eq:ch23-ss-observation}--\eqref{eq:ch23-ss-transition}, identifying $Z$, $T$, $R$, $H$, $Q$.
+    \item Initialize the filter with the unconditional mean $a_{1|0} = 0$ and unconditional variance $P_{1|0} = \frac{\sigma_\varepsilon^2}{1-\phi^2}$. Run the Kalman filter recursion \eqref{eq:kf-predict-state}--\eqref{eq:kf-update-cov}, in the notation of Section~\ref{sec:ch23-filtering-smoothing}, for $T = 100$ observations simulated with $\phi = 0.8$, $\sigma_\varepsilon = 1$, $\sigma_\eta = 0.5$ and seed 20260905.
+    \item Plot the filtered state $a_{t|t}$ against the true state $\alpha_t$ and the observation $y_t$. Compare squared errors and variation of the paths. Explain how conditioning reduces expected mean-square error while leaving realized pointwise comparisons uncertain.
+    \item As $\sigma_\eta \to 0$, the filtered state should approach $y_t$. As $\sigma_\eta \to \infty$, it should approach the prior mean. Verify both limits numerically by setting $\sigma_\eta = 0.01$ and $\sigma_\eta = 100$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Implement the Kalman smoother]
+\label{ex:ch19:04}
+Continue from Exercise~\ref{ex:ch23:03} using the same simulated data and parameters.
+\begin{enumerate}[label=(\alph*)]
+    \item Implement the Rauch--Tung--Striebel smoother using the filtered states, predicted covariances and backward gains; compare its means with the information-vector recursion \eqref{eq:ks-r}--\eqref{eq:ks-smooth-mean}. Compute the smoothed state $a_{t|T}$ and the smoothed covariance $P_{t|T}$ for $t = 1, \ldots, T$.
+    \item Plot the smoothed state against the filtered state and the true state. Compare squared errors over the sample. Future information reduces conditional mean-square error in expectation; an individual realized smoothed estimate can be farther from the truth. At $t=T$, the smoothed and filtered estimates coincide exactly.
+    \item Compare $P_{t|t}$ and $P_{t|T}$. Verify that $P_{t|T} \leq P_{t|t}$ for all $t$. By how much does smoothing reduce variance at $t = 1$ versus $t = \frac{T}{2}$ versus $t = T$?
+    \item Recover the disturbance smoother $\hat{\varepsilon}_t = \E[\varepsilon_t \mid Y_T]$. Verify that its sample sum has mean zero, $\E[\sum_{t=1}^T \hat{\varepsilon}_t] = 0$, and derive $\mathrm{Var}(\E[\sum_t\varepsilon_t\mid Y_T])\le T\sigma_\varepsilon^2$ under independent zero-mean innovations. A realized smoothed sum need not be zero; its magnitude depends on the observation design.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Particle-filter likelihood against the Kalman benchmark]\label{ex:ch19:05}
+Take the model and data of Exercise~\ref{ex:ch23:03}, with $\phi=0.8$, $\sigma_\varepsilon=1$,
+$\sigma_\eta=0.5$, $T=100$ and data seed $20260905$. (a) Compute the exact log-likelihood with the
+Kalman filter. (b) Run the bootstrap particle filter with $N=100$ and $N=1000$ and 100 particle
+seeds $20261101$--$20261200$; report the mean and standard deviation of $\log\hat L$, the mean
+likelihood ratio $\frac{\hat L}{L}$ with its Monte Carlo standard error, and the mean effective sample
+size. (c) Compare $\log$ of the mean $\hat L$ with the exact log-likelihood, and the mean of
+$\log\hat L$ with $\log L$; explain why the comparisons differ. (d) Explain why the Kalman
+likelihood is an exact oracle here and what changes in the stochastic-volatility model of
+Exercise~\ref{ex:ch23:06}.
+\end{exercise}
+
+\begin{exercise}[Particle filter for stochastic volatility]
+\label{ex:ch19:06}
+Implement a bootstrap particle filter for the stochastic volatility model \eqref{eq:sv-obs}--\eqref{eq:sv-state} with $N = 100$ particles.
+\begin{enumerate}[label=(\alph*)]
+    \item Simulate $T = 500$ daily returns with $\mu = -0.5$ (mean log-variance in the simulated return units), $\phi = 0.95$, $\sigma_\varepsilon = 0.2$ and seed 20260905. Plot the simulated returns and the true log-variance path.
+    \item Implement the three-step bootstrap particle filter: propagate particles through \eqref{eq:sv-state}, compute importance weights from the observation density, and resample. Plot the filtered log-variance estimate $N^{-1}\sum_i h_t^{(i)}$ against the true path.
+    \item Evaluate the particle filter log-likelihood \eqref{eq:pf-likelihood} at the true parameters $(\mu, \phi, \sigma_\varepsilon) = (-0.5, 0.95, 0.2)$. Compare this value (averaged over five different random seeds) to the likelihood from a high-accuracy benchmark. The Kim--Shephard--Chib mixture is an approximation and is not an exact likelihood oracle; averaging log likelihoods does not remove the Jensen bias of a noisy unbiased likelihood estimator.
+    \item Declare proper priors and parameter support, then implement a PMMH loop with 5,000 iterations using the particle filter inside the acceptance step \eqref{eq:pmmh-accept}. Use a random-walk proposal with covariance $\text{diag}(0.1, 0.02, 0.05)^2$. Report posterior means and 90\% credible intervals for $(\mu, \phi, \sigma_\varepsilon)$. Do they include the true values?
+\end{enumerate}
+\end{exercise}
+
+\subsection*{Research design}
+
+\begin{exercise}[Estimate the output gap model with MLE]
+\label{ex:ch19:07}
+Implement the bivariate output gap model of Section~\ref{sec:ch23-applications}, equations \eqref{eq:gap-obs}--\eqref{eq:gap-cycle}, extended to include inflation as a second observable.
+\begin{enumerate}[label=(\alph*)]
+    \item Download FRED quarterly data for U.S. real GDP (GDPC1) and GDP deflator inflation (GDPDEF) from 1960Q1 to 2019Q4. Use log real GDP levels for the level observation equation as written; using growth instead requires differencing the observation equation and augmenting the state and measurement-error process. Record the data vintage and align inflation frequency with the Phillips-curve measurement equation.
+    \item Write the four-equation model in state-space form. Identify the state vector, system matrices, and parameter vector $\theta = (\phi_1, \phi_2, \lambda, \sigma_y, \sigma_g, \sigma_c, \sigma_\pi)$.
+    \item Maximize the Kalman filter log-likelihood \eqref{eq:kf-loglik} using \codepath{scipy.optimize.minimize} with method \texttt{L-BFGS-B}. Report the MLE estimates and standard errors from the numerical Hessian.
+    \item Plot the smoothed output gap $\hat{c}_{t|T}$ from 1960 to 2019. Does the estimated gap turn negative during the 1982, 2001, and 2008--09 recessions? Compare your estimates to those of the Congressional Budget Office (CBO) output gap.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Real-time audit of the output-gap estimates]\label{ex:ch19:08}
+Design a real-time evaluation of the output-gap model in Section~\ref{sec:ch23-applications}:
+(a) the data vintage and transformation record needed at each evaluation date; (b) whether
+parameters are held at a pre-estimated value or re-estimated at each vintage, and how the two
+information sets differ; (c) the filtered-versus-smoothed comparison to report, and why a revision
+of the estimated gap is not evidence of a structural change; (d) the diagnostics and records that
+would let an independent replicator reproduce the real-time path.
+\end{exercise}
+
+\chapteranswers{19}
+
+\section{Notes and further reading}
+\label{sec:ch23-notes}
+
+\citet{Kalman1960} derives the linear Gaussian filtering recursion. \citet{Harvey1989} and \citet{Hamilton1994} bring state-space representations into econometrics, while \citet{DurbinKoopman2012} develop exact diffuse initialization, disturbance smoothing and simulation smoothing. \citet{AnsleyKohn1985} and \citet{DeJong1991} treat incompletely specified initial conditions. These are the appropriate starting points for the nonstationary output-gap model.
+
+\citet{KimNelson1999} develop classical and Bayesian state-space inference with regime changes. Conditional on parameters, simulation smoothers draw latent paths; conditional on those paths, parameter updates use the specified transition and observation laws \citep{CarterKohn1994,DeJongShephard1995}. Conjugate updates apply only where those laws and priors support them.
+
+\citet{GordonSalmondSmith1993} introduce the bootstrap particle filter. \citet{DelMoral2004} develops its Feynman--Kac foundations, and \citet{DoucetDeFreitasGordon2001} collect algorithms and applications. \citet{PittShephard1999} use auxiliary weights to anticipate informative observations. \citet{AndrieuDoucetHolenstein2010} construct particle MCMC with the correct augmented target.
+
+The stochastic-volatility likelihood and its approximations are studied by \citet{HarveyRuizShephard1994}, \citet{JacquierPolsonRossi1994} and \citet{KimShephardChib1998}. Their observation equations and Gaussian-mixture approximations explain the distinction between exact conditional filtering and approximation to a non-Gaussian return law.
+
+\citet{Harvey1985} and \citet{Clark1987} develop unobserved trend-cycle models. \citet{LaubachWilliams2003} add a time-varying natural rate of interest. \citet{OrphanidesVanNorden2002} examine the reliability of real-time output gaps, making the data vintage and conditioning information central to policy interpretation.

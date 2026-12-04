@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Repeated-sample variance and normal-interval coverage. Simulated data.}
+\label{tab:ch04-mc-coverage}
+\begin{tabular}{llrrrr}
+\toprule
+Estimator & Coefficient & Emp. SD & Mean SE$^2$ & Coverage & MCSE \\
+\midrule
+MLE & asc1 & 0.0394 & 0.00145 & 0.934 & 0.008 \\
+MLE & asc2 & 0.0724 & 0.00497 & 0.934 & 0.008 \\
+MLE & match & 0.0127 & 0.00015 & 0.957 & 0.006 \\
+MLE & price & 0.0872 & 0.00708 & 0.935 & 0.008 \\
+GMM & asc1 & 0.0427 & 0.00178 & 0.949 & 0.007 \\
+GMM & asc2 & 0.0765 & 0.00580 & 0.942 & 0.007 \\
+GMM & match & 0.0133 & 0.00017 & 0.946 & 0.007 \\
+GMM & price & 0.0909 & 0.00796 & 0.944 & 0.007 \\
+SMM & asc1 & 0.0869 & 0.00726 & 0.942 & 0.007 \\
+SMM & asc2 & 0.1517 & 0.02238 & 0.939 & 0.008 \\
+SMM & match & 0.0325 & 0.00102 & 0.940 & 0.008 \\
+SMM & price & 0.1833 & 0.03274 & 0.944 & 0.007 \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.96\linewidth}\footnotesize
+Each of 1000 attempts uses $N=R=20,000$; all three estimators receive the same person records. Coverage is conditional on a valid interior interval. The accompanying text gives valid denominators and operational coverage; failures are retained. Mean SE$^2$ averages estimated variances, not standard errors.
+\end{minipage}
+\end{table}

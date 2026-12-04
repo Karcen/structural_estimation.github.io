@@ -1,0 +1,31 @@
+\section{From a policy environment to a recorded choice}
+\label{sec:ch01-structural-objects}
+\label{sec:ch01-model-to-data}
+
+
+Consider an agent who chooses \(a\) from a feasible set \(\mathcal A(e)\). The policy environment\idx{policy environment} \(e\) can enter payoffs, constraints, information, or the feasible set. Let \(\theta\) collect the objects the model proposes to carry across environments, and let \(\varepsilon\) collect variables observed by the agent and absent from the researcher's information. A static choice problem can be written as
+\begin{equation}
+  a(e,\theta,\varepsilon)
+  \in
+  \argmax_{a\in\mathcal A(e)}
+  \underbrace{u(a,e,\theta,\varepsilon)}_{\text{payoff from action}}.
+  \label{eq:ch01-choice-problem}
+\end{equation}
+
+\begin{definition}[Policy environment]
+A policy environment \(e\in\mathcal E\) specifies the policy rules and other external conditions that the analysis allows to change.
+\end{definition}
+
+\begin{definition}[Structural object relative to \(\mathcal E\)]
+An object is structural relative to a class of policy environments \(\mathcal E\) when the analysis treats it as invariant while policies vary within \(\mathcal E\).
+\end{definition}
+
+The policy class\idx{policy class} specifies which objects the exercise holds stable. Calling an object a primitive commits the model to its stability over that class and requires support for that restriction. A price can be fixed by regulation in one exercise and determined by firm optimization in another. A taste distribution can remain stable for a nearby fare change and change when a policy alters population composition.
+
+A small model with a stated policy class and invariance assumptions can support a defined target. Adding parameters helps only if the model also specifies the closure, information structure, and observation process needed to connect them to data.
+
+The fare example also needs a closure rule: the baseline decision rule is incomplete if service quality responds to fare revenue. The model then needs a rule for service frequency, a budget condition, or another source of closure. In a market model, closure may come from firm pricing and market clearing. In a game, it includes an equilibrium concept and possibly an equilibrium-selection rule. Later chapters introduce these objects where they are used.
+
+\begin{warningbox}{Outcomes are not automatically primitives}
+Prices, market shares, entry decisions, and state distributions are usually outcomes of the maintained environment. A counterfactual should recompute an outcome when the policy changes an equation that determines it.
+\end{warningbox}

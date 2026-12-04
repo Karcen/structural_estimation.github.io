@@ -1,0 +1,144 @@
+\section{Chapter 01: Structural questions and policy experiments}\label{answers:ch01}
+\begin{referenceanswer}{01.1}
+The percentage changes use different denominators. With positive baseline output $\bar Y$ and purchases $\bar G$, the stated changes imply
+\[
+ \Delta Y=0.004\bar Y,\qquad \Delta G=0.02\bar G.
+\]
+Both quantities are flows over the same period in common goods units. The impact multiplier is consequently
+\[
+ \frac{\Delta Y}{\Delta G}
+ =\frac{0.004\bar Y}{0.02\bar G}
+ =0.2\frac{\bar Y}{\bar G}
+ =0.2\frac{1}{0.2}=1.
+\]
+The ratio $\frac{0.4}{2}=0.2$ is a ratio of proportional responses, with each proportional response scaled by its own baseline. Multiplying by $\frac{\bar Y}{\bar G}$ converts it to an output increment per unit of purchases. The common period and goods units make this an impact multiplier. A cumulative calculation uses the later response paths in the same units.
+
+
+The baseline purchase share is an economic input to this conversion. Holding the proportional responses fixed and reducing that share would increase the goods-unit multiplier because the same percentage purchase change would represent fewer goods. This dependence is why a graph of normalized impulse responses should retain the steady-state shares used to convert it. If a cumulative multiplier is required, perform the conversion on the discounted sums of goods-unit changes; an average of period-by-period multipliers generally uses different weights and need not equal their cumulative ratio.
+\end{referenceanswer}
+\begin{referenceanswer}{01.2}
+Assume $A>0$, $\varphi>0$, positive consumption, lump-sum financing, and unconstrained nonnegative labor with an interior optimum. The household maximizes $\log c-\frac{n^{1+\varphi}}{1+\varphi}$ at wage $A$. Its first-order condition is $\frac{A}{c}=n^\varphi$. Feasibility gives $c=An-g=y-g$ and $n=\frac{y}{A}$. Substituting these two expressions into the labor condition and multiplying by $A^\varphi(y-g)$ gives
+\[
+ (y-g)y^\varphi=A^{1+\varphi}.
+\]
+Differentiate with respect to $g$ at fixed $A$:
+\[
+ (y_g-1)y^\varphi+(y-g)\varphi y^{\varphi-1}y_g=0.
+\]
+Collecting terms and dividing by the positive $y^{\varphi-1}$ yields $[y+\varphi(y-g)]y_g=y$. Hence $y_g=\frac{1}{1+\varphi(1-\frac{g}{y})}$, which lies between zero and one because $y>g$.
+
+For welfare, add differentiable service utility $v(g)$. An interior optimum requires zero welfare derivative; a positive-to-negative derivative crossing or appropriate concavity makes stationarity sufficient for a local maximum. Differentiate the maximized objective along the equilibrium labor choice:
+\[
+ \frac{dU}{dg}
+ =\left(\frac{A}{c}-n^\varphi\right)n_g-\frac{1}{c}+v'(g)
+ =v'(g)-\frac{1}{c}.
+\]
+The household labor condition removes the first term. An interior optimum for purchases therefore satisfies $v'(g)=\frac{1}{c}$. When $v'(g)<\frac{1}{c}$, the marginal purchase lowers welfare. The multiplier measures additional production; the welfare derivative values both public services and the private resources used to provide them.
+
+
+The first-order labor condition also gives the response of consumption and hours: $c_g=y_g-1<0$ and $n_g=\frac{y_g}{A}>0$. Hence output expansion and consumption contraction are jointly implied by this wealth-effect mechanism.
+\end{referenceanswer}
+\begin{referenceanswer}{01.3}
+Use the stated independent shocks and $1-bd\ne0$. Their common equilibrium amplification cancels from the covariance ratio. With $d=0.25$, $b=0.5$, and both shock variances equal to one,
+\[
+ \frac{\Cov(y,g)}{\Var(g)}
+ =\frac{0.25+0.5}{0.25^2+1}
+ =\frac{\frac34}{\frac{17}{16}}
+ =\frac{12}{17}\simeq0.7059.
+\]
+The regression combines the productivity-driven component of spending with the autonomous fiscal component. Its population value exceeds the structural partial response $b=0.5$ for these assigned coefficients.
+
+For the ideal instrument, impose $\Cov(z,a)=0$ and $\Cov(z,\eta)\ne0$. Applying covariance to the solved system gives
+\[
+ \Cov(z,y)=\frac{b\Cov(z,\eta)}{1-bd},\qquad
+ \Cov(z,g)=\frac{\Cov(z,\eta)}{1-bd}.
+\]
+Their ratio equals $b=0.5$. The orthogonality condition removes the productivity channel. The relevance condition supplies a nonzero denominator. A sample ratio can be imprecise when this covariance is small, so the population algebra and a finite-sample precision assessment answer separate questions.
+
+
+The feedback factor $1-bd$ scales output and purchase variances and affects finite-sample precision. Its common factor cancels from the population covariance ratios. A recovery study should solve the simultaneous system before drawing regression conclusions, record the condition $1-bd\ne0$, and test the original two equations on every generated observation. That separates the statistical slope calculation from the equilibrium mapping that generated its inputs.
+\end{referenceanswer}
+\begin{referenceanswer}{01.4}
+The observable law fixes $\theta_1\theta_2=2$ on the positive parameter domain. Choose $a=\theta_1>0$. Every observationally equivalent pair can then be written as $(a,\frac{2}{a})$, and every such pair satisfies the restriction. The equivalence set is therefore
+\[
+ \mathcal I=\left\{\left(a,\frac{2}{a}\right):a>0\right\}.
+\]
+The first policy object is $3\theta_1\theta_2=6$ at every point in $\mathcal I$, so that policy object is point identified. The sum is $h(a)=a+\frac{2}{a}$. Its derivative is $h'(a)=1-\frac{2}{a^2}$ and its second derivative is $h''(a)=\frac{4}{a^3}>0$. It reaches its unique minimum at $a=\sqrt2$, where its value is $2\sqrt2$. As $a$ approaches zero or increases without bound, the sum increases without bound. Continuity gives the identified range $[2\sqrt2,\infty)$.
+
+The example establishes identification of one policy quantity alongside set identification of another. Selecting a single value of $a$ without additional evidence would select a representation or impose an economic restriction, depending on the meaning of the parameters. It would add no information to the historical observable law itself.
+
+
+The lower endpoint of the sum has a direct symmetry interpretation: it occurs where the two positive parameters are equal. Observations of the product cannot distinguish any movement that raises one factor and lowers the other by the reciprocal scale. A policy that changes the product by a known amount remains evaluable from that object alone. A policy whose consequences depend separately on either factor requires additional information or an explicit range of outcomes over the equivalence set. The policy functional determines whether the equivalence set supplies a point value or an outcome range.
+\end{referenceanswer}
+\begin{referenceanswer}{01.5}
+Take covariances of the reduced equations with the proxy. Finite second moments and $1-bd\ne0$ give
+\[
+ \Cov(z,y)=\frac{\kappa+b\lambda}{1-bd},\qquad
+ \Cov(z,g)=\frac{d\kappa+\lambda}{1-bd}.
+\]
+The relevance condition is $d\kappa+\lambda\ne0$. Under a law of large numbers for the sample covariances, the instrumental-variable estimate converges to
+\[
+ b_{\mathrm{IV}}=\frac{\kappa+b\lambda}{d\kappa+\lambda}.
+\]
+Subtract $b$ using a common denominator:
+\[
+ b_{\mathrm{IV}}-b
+ =\frac{\kappa+b\lambda-bd\kappa-b\lambda}{d\kappa+\lambda}
+ =\frac{(1-bd)\kappa}{d\kappa+\lambda}.
+\]
+A larger sample estimates this same ratio more precisely when the law of the proxy is unchanged. To remove its population discrepancy under the maintained equilibrium, the proxy must satisfy the orthogonality condition $\kappa=0$ with nonzero $\lambda$. A sequence of improved proxies could also make the discrepancy vanish if its exclusion error decreases relative to the relevance denominator. Increasing the number of observations on an unchanged invalid proxy leaves that error term intact.
+
+
+A relevant proxy with exclusion error can even produce a sign change if its numerator and denominator have different signs. No general direction of bias follows without signs and magnitudes for the proxy covariances and feedback. The displayed expression supplies the needed comparative calculation for any assigned design. Reporting a small sampling standard error around this limit would describe precision about the proxy-based population ratio. It would leave the discrepancy from the structural coefficient equal to the derived term.
+\end{referenceanswer}
+\begin{referenceanswer}{01.6}
+Divide the date-$t$ government budget by $R^{t+1}$:
+\[
+ \frac{B_{t+1}}{R^{t+1}}-\frac{B_t}{R^t}
+ =\frac{G_t-T_t}{R^{t+1}}.
+\]
+Summing dates zero through $H$ cancels the intermediate debt terms and gives
+\[
+ \sum_{t=0}^{H}\frac{T_t-G_t}{R^{t+1}}
+ =B_0-\frac{B_{H+1}}{R^{H+1}}.
+\]
+For unchanged inherited debt, subtract baseline from reform. If the reform raises discounted purchases and leaves all taxes unchanged, it raises discounted terminal debt by the same amount. Erasing that liability at the terminal date supplies a transfer equal to its discounted value. The transfer is borne by whichever sector would otherwise hold or finance the liability, so discarding the term changes the policy closure.
+
+A reform that preserves lifetime financing must satisfy the difference restriction $\lim_{H\to\infty}\frac{\Delta B_{H+1}}{R^{H+1}}=0$. Together with the budget, it requires the present value of additional revenue to equal the present value of additional purchases. In a finite calculation the analyst can append a specified tax tail that services terminal debt, impose the corresponding present-value terminal value, or extend the horizon until a justified debt-adjustment rule delivers the required tail. The choice must implement the financing regime named in the question.
+
+
+The terminal transfer can be measured without choosing a utility function. It is the difference between the reform and baseline discounted liability remaining after the last simulated period. A household welfare effect additionally depends on who holds the debt and who pays the tax tail. Recording both the terminal balance and its ownership makes the proposed policy closure concrete. If a solver imposes a terminal steady state with unchanged debt, the intervening fiscal rule must generate the necessary surplus adjustment; a terminal equality alone does not specify which taxes produced it.
+\end{referenceanswer}
+\begin{referenceanswer}{01.7}
+Solve the quadratic and select the nonnegative root on $\tau\geq0$:
+\[
+ x(\tau)=\frac{-1+\sqrt{1+4\tau}}{2}.
+\]
+The other root is negative. Direct differentiation gives $x_\tau=\frac{1}{\sqrt{1+4\tau}}$. Differentiating the original equation gives $(2x+1)x_\tau=1$, so
+\[
+ x_\tau=\frac{1}{2x+1}.
+\]
+Substitution of the equilibrium root confirms equality of the two calculations. The implicit-function condition is $F_x=2x+1\ne0$, satisfied throughout the chosen domain.
+
+Holding the feedback term $x^2$ fixed leaves $dx=d\tau$ in the remaining linear term and yields a partial response of one. The full equilibrium response includes the derivative $2x\,dx$ of the feedback term. For $\tau>0$, it is smaller than one because $x>0$ and the denominator $2x+1$ exceeds one. At $\tau=0$, the two derivatives agree because the feedback derivative vanishes at $x=0$. The exercise identifies the exact equation omitted by the fixed-feedback calculation.
+
+
+For a finite policy change, the derivative gives only the local slope. The exact root permits an independent finite comparison $x(\tau_1)-x(\tau_0)$. Integrating $\frac{1}{\sqrt{1+4\tau}}$ from $\tau_0$ to $\tau_1$ reproduces that difference. As $\tau$ rises, the derivative declines because the equilibrium feedback becomes stronger. This exact benchmark checks an implementation of implicit differentiation and shows when multiplying one baseline slope by a large policy change gives an inaccurate finite response.
+\end{referenceanswer}
+\begin{referenceanswer}{01.8}
+Let $D_r=W_{1r}-W_{0r}$ in replication $r$, with independent replications and finite second moments. Within a replication, the variance identity gives
+\[
+ \Var(D_r)=v_1+v_0-2c.
+\]
+For the average $\bar D=\frac{1}{R}\sum_{r=1}^R D_r$, independence across replications yields
+\[
+ \Var(\bar D)=\frac{v_1+v_0-2c}{R}.
+\]
+Independent regime simulations set the within-replication covariance to zero and give variance $\frac{v_1+v_0}{R}$. Using common disturbances reduces this variance by $\frac{2c}{R}$ when $c>0$, leaves it unchanged when $c=0$, and increases it when $c<0$.
+
+The comparison concerns the stochastic error in a numerical average conditional on the assigned model, parameter vector, and policy experiment. It preserves each regime's own marginal shock and outcome distribution. Sampling uncertainty about the estimated parameters requires a separate repetition over observed samples or parameter draws. Changing policy information or financing defines a different economic experiment. Common random numbers preserve the paired simulation design for each specified experiment. The variance formula measures precision of the specified simulation difference.
+
+
+An independent replication uses an exogenous draw independent of other replications and shared by the two policy calculations within that replication. This distinction is necessary for the variance to divide by $R$. If replications reused the same shock path, the average would not acquire the stated precision gain. The covariance can be estimated from paired outcomes, and a Monte Carlo standard error can be attached to the paired average. That diagnostic reports numerical variation in the computed policy comparison under its maintained model.
+\end{referenceanswer}
+\answerexerciseslink{01}

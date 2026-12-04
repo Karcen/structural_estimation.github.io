@@ -1,0 +1,71 @@
+The same label, GDP, can refer to different vintages of revised national accounts. The same survey family can appear in five SCF imputation records. Provenance\idx{provenance} identifies the exact inputs and the access route before cleaning or estimation begins. Public, licensed and proprietary files require different records, even when the downstream estimator is identical.\footnote{The retained SCF inputs and extracts are publicly obtainable from the documented source, and their redistribution-rights review remains pending. Their acquisition record establishes provenance, not distribution authority. Repository and access records are collected in Appendix~\ref{app:reproducibility}.}
+
+For data available through a public API or download link, the
+replication package should include retrieval code. Examples include FRED macroeconomic
+series, Census Bureau tabulations, BLS microdata, and IPUMS extracts. When redistribution is permitted, archive the exact input vintage or identify a trusted permanent archive. The script retrieves the canonical URL, records the access date, and computes the downloaded file's SHA-256 hash. Comparing that digest with the archived value distinguishes reproduction of the fixed input from acquisition of a new vintage. A mismatch must halt replacement of the archived file, leaving the changed candidate available for inspection under its own record.
+
+Public datasets are revised. BLS releases revised
+employment figures; Census updates its tabulations; FRED series are backdated when seasonal
+adjustment methodologies change. A replicator who downloads BLS series a year after the
+original analysis may obtain different numbers. The hash documents exactly which vintage of
+the data was used, so a replicator who encounters a mismatch knows to seek the archived
+version before questioning the code.
+
+A download checker can read the archived source URL and full hash from a provenance record supplied as its command-line input. The following method schematic checks a temporary download against that record and installs it only after the hash matches. A mismatch leaves any archived input unchanged.
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small,breaklines=true,frame=none]
+import datetime, hashlib, json, pathlib, sys, tempfile
+import urllib.request
+
+record = json.loads(pathlib.Path(sys.argv[1]).read_text())
+output = pathlib.Path(record["raw_path"])
+output.parent.mkdir(parents=True, exist_ok=True)
+with tempfile.TemporaryDirectory(dir=output.parent) as temp_dir:
+    candidate = pathlib.Path(temp_dir) / "download"
+    urllib.request.urlretrieve(record["source_url"], candidate)
+    actual = hashlib.sha256(candidate.read_bytes()).hexdigest()
+    check = {
+        "retrieved_utc": datetime.datetime.now(
+            datetime.timezone.utc).isoformat(),
+        "source_url": record["source_url"],
+        "actual_sha256": actual,
+        "expected_sha256": record["sha256"]
+    }
+    output.with_suffix(output.suffix + ".check.json").write_text(
+        json.dumps(check, indent=2))
+    if actual != record["sha256"]:
+        raise SystemExit("Input differs from the archived vintage")
+    candidate.replace(output)
+\end{lstlisting}
+
+For IPUMS and similar data distributors that require a user account, the download script
+should document the exact extract definition, including sample, variables, and case
+selection, so a replicator can recreate the extract. Some distributors provide extract sharing links; use
+them.
+
+Access restrictions attach to the particular files. Public-use NLS, PSID, and SIPP files and restricted geocoded or linked versions can have different access and redistribution terms. Restricted Census microdata require their designated access process. Document the exact files and their applicable terms.
+
+Licensed-data records identify the dataset's name and version, observational universe, exact variable names and use agreement. The access route specifies where to apply, required credentials, approximate processing time and permitted analysis location; restricted Census work, for example, requires a Federal Statistical Research Data Center. These records let an independent researcher request the same files under the applicable terms.
+
+Synthetic files with the same names, types and plausible distributions allow interfaces and output structure to be checked while access to actual observations is pending. They contain no empirical records. This relatively small preparation can expose a code failure before a replicator completes a data application.
+
+For firm records, scanner data, credit card transaction data, and other data obtained under
+nondisclosure agreement, access may require an independent agreement with the original source.
+The package must provide two things: a verification path and a disclosure.
+
+The verification path identifies who can check the actual results and under what access conditions. Summary statistics and perturbation exercises provide diagnostics. Reproducing the estimate requires the inputs used in estimation. Options
+include: contacting the data provider to request access for verification purposes (some
+data providers have a process for this); providing summary statistics that a replicator
+with independent access to similar data could match; or providing a discussion of robustness
+of results to perturbations of the data that establishes the results are not artifacts of
+a single observation or a coding choice.
+
+A nondisclosure agreement's sharing restriction belongs in the data statement, with enough source detail for an editor or referee to assess reliability and the available verification route. That disclosure defines the access conditions under which the empirical result can be checked.
+
+For public data that can legally be redistributed, the preferred practice is to archive
+the raw data directly in the replication package. Provenance metadata belong in a documented record, for example a README in the
+raw-data directory that records source URL, access date, and SHA-256 hash.
+This is safer than a download script for data from sources that may change their
+APIs, require registration, or go offline. The tradeoff is package size; for large datasets,
+a download script with a stored hash is the practical alternative.
+
+Raw inputs and cleaning code establish how the processed sample was constructed. Re-running estimation on a saved processed file checks that stage only; it leaves any unrecorded cleaning decisions unresolved.

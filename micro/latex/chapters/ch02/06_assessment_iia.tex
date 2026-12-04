@@ -1,0 +1,63 @@
+\section{Substitution, aggregation, and what share fit establishes}
+\label{sec:ch02-assessment-iia}
+\label{sec:ch02-share-inversion}
+
+
+The observed shares and mean fitted probabilities agree to numerical precision.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Simulated data.} Observed, fitted, and counterfactual shares, \(N=20{,}000\), seed 20260831}
+\label{tab:ch02-share-fit}
+\input{../results/ch02/mnl_share_table.tex}
+\end{table}
+
+The two alternative constants make aggregate share balance part of the score conditions. The match checks those conditions in the implementation. Assessment of policy substitution requires an additional comparison.
+
+Calibration\idx{calibration} provides a more detailed in-sample check. For each alternative, \cref{fig:ch02-calibration} sorts fitted probabilities into ten equal-count groups and compares the mean fitted probability with the realized choice frequency.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{../results/ch02/mnl_calibration.pdf}
+\caption{\textbf{Simulated data.} Calibration by fitted-probability decile, \(N=20{,}000\), seed 20260831. Each plotted bin contains 2,000 simulated people.}
+\label{fig:ch02-calibration}
+\end{figure}
+
+The MNL formula also imposes a substitution restriction. For any two alternatives \(j\) and \(k\),
+\begin{equation}
+  \frac{P_{ij}}{P_{ik}}
+  =
+  \exp(\underbrace{V_{ij}-V_{ik}}_{\text{pairwise utility difference}}).
+  \label{eq:ch02-iia-odds}
+\end{equation}
+The odds between \(j\) and \(k\) do not depend on the attributes or availability of a third alternative. This is the independence of irrelevant alternatives\idx{independence of irrelevant alternatives}, or IIA, property.
+
+For the first simulated person at the data-generating coefficient,
+\[
+  \frac{P_{i1}}{P_{i0}}
+  =
+  \frac{0.46890674}{0.36214730}
+  =1.294796.
+\]
+After alternative 2 is removed and the remaining probabilities are renormalized, they become approximately \((0.435769,0.564231)\). Their odds remain 1.294796.
+
+With common price coefficient \(\beta_p<0\), the probability derivatives are
+\begin{equation}
+  \frac{\partial P_{ik}}{\partial p_{ij}}
+  =
+  \underbrace{\beta_p}_{\text{price slope}} P_{ik}
+  \left(\underbrace{\ind\{k=j\}-P_{ij}}_{\text{own or cross response}}\right).
+  \label{eq:ch02-price-derivatives}
+\end{equation}
+When alternative 1 becomes more expensive, probability flows to the other alternatives in proportion to their existing probabilities. \Cref{fig:ch02-iia-response} changes only that price for the first simulated person. The odds between alternatives 0 and 2 remain fixed.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.80\textwidth]{../results/ch02/mnl_iia_response.pdf}
+\caption{\textbf{Simulated data.} MNL price response for person 1, using the fitted coefficient from \(N=20{,}000\), seed 20260831. Only the price of alternative 1 changes.}
+\label{fig:ch02-iia-response}
+\end{figure}
+
+IIA is unsuitable whenever unobserved utility components correlate across similar alternatives. Although the current simulator draws choices from MNL probabilities—and an exercise later in the chapter injects a common shock to two alternatives to compare fitted shares against substitution errors—detecting correlated tastes in practice requires data with suitable cross-alternative variation. Nested logit, multinomial probit, and random-coefficients logit relax the shock or preference structure in different ways; Chapter~\ref{ch:blp-demand} develops the random-coefficients approach.
+
+The 1975 BART comparison illustrates the consequence. Adding the new rail modes could leave the predicted BART total close to its observed share while allocating too much substitution within the broader transit group. Whether the fixed odds restriction is adequate depends on which of these outcomes the policy uses.

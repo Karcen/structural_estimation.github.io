@@ -1,0 +1,33 @@
+Moving from \(e^0\) to \(e^1\), the fare model maintains fare sensitivity, the choice set, service quality, the shock distribution, and the population aggregation rule as specified below. \citet{Marschak1953} framed policy prediction around structures that remain usable under contemplated changes. \citet{Lucas1976} showed why behavioral relationships tied to one policy rule can fail under another.
+
+The main assumptions behind the fare exercise can be recorded before estimation.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Method schematic.} Assumption ledger for the artificial fare experiment}
+\label{tab:ch01-assumption-ledger}
+\small
+\begin{tabularx}{\textwidth}{@{}
+  >{\raggedright\arraybackslash}p{0.19\textwidth}
+  >{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}X@{}}
+\toprule
+Maintained assumption & Role in the calculation & Evidence that could inform it & Consequence of failure \\
+\midrule
+Stable fare sensitivity & Carries \(\beta\) into the new fare & Nearby fare variation or comparable environments & Ridership, receipts, and welfare change \\
+Fixed choice set & Preserves the same decision problem & Policy implementation records & Substitution occurs among the wrong alternatives \\
+Fixed service quality & Separates fare from service & Frequency, reliability, and capacity records & The estimated fare response absorbs quality changes \\
+Stable shock distribution & Preserves the probability map & Holdout environments and specification checks & Choice probabilities and welfare change \\
+Comparable population & Preserves the aggregation rule & Sampling and population records & Aggregate shares mix behavior with composition \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Use the final column to plan sensitivity checks: change a contested object and examine the calculation that depends on it.
+
+The narrow fare example treats the new fare as externally set and recomputes choice probabilities. A richer policy may require more closure. If service frequency depends on revenue, the counterfactual must solve the budget and service rule together with demand. If congestion changes travel time, the policy changes an attribute that enters utility. If firms set prices, the model must solve their pricing problem. The counterfactual calculation follows the equations that the policy changes.
+
+\begin{methodbox}{Policy invariance is part of the claim}
+State the policy class over which each estimated object is held fixed, and give the economic reason for maintaining that invariance.
+\end{methodbox}

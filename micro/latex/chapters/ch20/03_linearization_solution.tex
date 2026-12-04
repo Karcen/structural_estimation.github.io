@@ -1,0 +1,51 @@
+\section{Local approximation and rational-expectations solution}
+\label{sec:dsge-linearization}
+
+To follow a monetary innovation through consumption, inflation and the policy rate, approximate the nonlinear equilibrium near its deterministic steady state. The approximation converts household and pricing conditions into a linear expectational system with consistent timing for shocks, predetermined states and forward-looking choices.
+
+The non-stochastic steady state sets $\E_t[\cdot] = \cdot$, drops time subscripts, and imposes $\pi = 0$ (zero-inflation steady state), $A = 1$ (normalized technology) and no shocks. From the Euler equation \eqref{eq:dsge-euler} with $\pi = 0$,
+\begin{equation}
+1 = \beta(1+\bar{i}) \quad \Rightarrow \quad \bar{i} = \frac{1}{\beta} - 1.
+\label{eq:dsge-ss-interest}
+\end{equation}
+Goods and production clearing fix $\bar n=\bar c=\bar y$; labor supply \eqref{eq:dsge-labor-supply} and the flexible-price markup condition then determine $\bar w$ and $\bar n$, with closed forms in Exercise~\ref{ex:ch20:24}.
+
+For log-linearization, write $\widehat{x}_t \equiv \log\!\left(\frac{x_t}{\bar{x}}\right) \approx \frac{x_t-\bar{x}}{\bar{x}}$ for a variable with steady value $\bar x$, use $\pi_t$ directly for inflation, and write the gross-rate log deviation as $\widehat i_t=\log[\frac{1+i_t}{1+\bar i}]$.
+
+Start with the household Euler condition \eqref{eq:dsge-euler}. Using $c_t=\bar c\exp(\widehat c_t)$ and $1+i_t=(1+\bar i)\exp(\widehat i_t)$, a first-order expansion and $\beta(1+\bar i)=1$ give
+\begin{equation}
+ \widehat c_t=\underbrace{\E_t\widehat c_{t+1}}_{\text{expected consumption}}-\underbrace{\frac{1}{\gamma}(\widehat i_t-\E_t\pi_{t+1})}_{\text{real-rate effect}}.
+ \label{eq:dsge-lin-euler}
+\end{equation}
+An unscaled net-rate deviation instead requires the coefficient $\frac{1}{\gamma(1+\bar i)}$, with the same coordinate change applied to the policy rule.
+
+Price setting enters through the NKPC \eqref{eq:dsge-nkpc}, already log-linear. Log-linearizing labor supply \eqref{eq:dsge-labor-supply}, production $y_t=A_t n_t$ and clearing $c_t=y_t$ gives real marginal cost $\widehat{mc}_t=(\gamma+\varphi)\widehat{y}_t-(1+\varphi)\widehat{a}_t$.
+
+The policy rule in gross-rate log coordinates rescales \eqref{eq:dsge-taylor-rule} by subtracting $\bar i$ and dividing by $1+\bar i$. Define
+\[
+ \widetilde\phi_\pi=\frac{\phi_\pi}{1+\bar i},\qquad
+ \widetilde\phi_y=\frac{\phi_y}{1+\bar i},\qquad
+ \widetilde\varepsilon_t^m=\frac{\varepsilon_t^m}{1+\bar i},\qquad
+ \widetilde\sigma_m=\frac{\sigma_m}{1+\bar i};
+\]
+since $\widehat i_t=\frac{i_t-\bar i}{1+\bar i}$ to first order, the rule keeps its form in the rescaled coefficients. The log-linearized technology process supplies the persistent exogenous state $\widehat{a}_t = \rho_a \widehat{a}_{t-1} + \varepsilon_t^a$.
+
+Collecting these relations, the linearized model is:
+\begin{align}
+\widehat{y}_t &= \E_t[\widehat{y}_{t+1}] - \frac{1}{\gamma}(\widehat{i}_t - \E_t[\pi_{t+1}]), \label{eq:dsge-system-is}\\
+\pi_t &= \beta\E_t[\pi_{t+1}] + \kappa[(\gamma + \varphi)\widehat{y}_t - (1+\varphi)\widehat{a}_t], \label{eq:dsge-system-pc}\\
+\widehat{i}_t &= \rho_i \widehat{i}_{t-1} + (1-\rho_i)[\widetilde\phi_\pi \pi_t + \widetilde\phi_y \widehat{y}_t] + \widetilde\varepsilon_t^m, \label{eq:dsge-system-mp}\\
+\widehat{a}_t &= \rho_a \widehat{a}_{t-1} + \varepsilon_t^a. \label{eq:dsge-system-tech}
+\end{align}
+Four endogenous variables $(\widehat{y}_t, \pi_t, \widehat{i}_t, \widehat{a}_t)$ and two shocks $(\varepsilon_t^a, \widetilde\varepsilon_t^m)$ form a system of linear expectational difference equations. The primitive policy parameters remain in the net-rate units of \eqref{eq:dsge-taylor-rule}; the solver uses their rescaled values. The separately specified reduced NK checkpoint defines its own rate and shock coordinates; see Section~\ref{sec:dsge-simulated}.
+
+The solution is a policy function mapping states to controls plus a law of motion for states. A solved state must contain every contemporaneous exogenous innovation affecting controls, so using only technology and lagged interest omits the direct monetary-policy innovation. Use $\mathbf{s}_t=(\widehat a_t,\widehat i_{t-1},\widetilde\varepsilon_t^m,\varepsilon_t^p)^\top$, setting the last shock to zero when absent. A solution has the form
+\begin{align}
+ \mathbf{s}_{t+1}&=\underbrace{T \mathbf{s}_t}_{\text{inherited state}}+\underbrace{R\varepsilon_{t+1}}_{\text{new innovations}},\label{eq:dsge-solution-state}\\
+ \mathbf{c}_t&=\underbrace{Z\mathbf{s}_t}_{\text{solved controls}},\qquad \mathbf{c}_t=(\widehat y_t,\pi_t,\widehat i_t)^\top.\label{eq:dsge-solution-control}
+\end{align}
+The next technology state follows its AR(1), next lagged interest equals the current solved interest, and the next transitory shocks are new innovations. QZ-based methods such as \citet{Sims2002} and \citet{Klein2000} separate the system's stable and unstable components while checking existence and uniqueness. Undetermined coefficients can solve this small model with a guess that includes the current shock loadings.
+
+For the generalized-Schur solution, the matrix pencil must be regular and have no root on the unit circle. Under the regularity conditions of \citet{BlanchardKahn1980}, a unique nonexplosive rational-expectations solution requires the unstable-root count to equal the number of forward-looking variables and the stable solution subspace to project nonsingularly onto predetermined states. The rank condition associates each initial predetermined state with one stable solution for its response to the innovations. In the three-equation New Keynesian model, $\widehat{y}_t$ and $\pi_t$ are the two jump variables; $\widehat{a}_t$ and $\widehat{i}_{t-1}$ are predetermined states. Determinacy\idx{determinacy} requires two unstable roots together with these rank and regularity conditions.
+
+When $\widetilde\phi_\pi<1$ in the basic rule without smoothing or output feedback, the gross-rate log deviation rises less than one-for-one with inflation, so the real-rate deviation falls. In net-rate units this threshold is $\phi_\pi<1+\bar i$, and the response can produce indeterminacy unless output feedback compensates. This configuration describes U.S. policy in the 1970s, the mechanism \citet{ClaridaGaliGertler2000} examine; their post-Volcker estimates imply stronger inflation feedback.

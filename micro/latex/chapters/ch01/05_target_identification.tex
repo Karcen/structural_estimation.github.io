@@ -1,0 +1,44 @@
+\section{Identifying a target across policy environments}
+\label{sec:ch01-target-identification}
+\label{sec:ch01-invariance}
+\label{sec:ch01-evidence-scope}
+
+
+Let \(P_0\) denote the population distribution of the observables in the baseline environment \(e^0\). A model indexed by \(\theta\in\Theta\) implies a distribution \(P_{\theta,e^0}\).
+
+Two structures are observationally equivalent when they predict the same distribution of observed choices. The fare record then leaves both available for a policy calculation; Definition~\ref{def:ch03-observational-equivalence} gives the formal statement. Collect all structures that match the baseline law in
+\begin{equation}
+  \Theta_I(P_0)
+  :=\underbrace{\{\theta\in\Theta:P_{\theta,e^0}=P_0\}}_{\text{structures matching the data}}.
+  \label{eq:ch01-identified-set}
+\end{equation}
+This is the identified set\idx{identified set}. A singleton determines the parameter. A larger set determines a policy outcome whenever that outcome is constant across its members. Definition~\ref{def:ch03-identified-set} makes the maintained assumptions explicit.
+
+Parameter identification\idx{identification} can be stronger than the policy question requires. Let \(\tau(\theta,e^1)\) denote the target implied by structure \(\theta\) in the proposed environment. The target identified set is
+\begin{equation}
+  \mathcal T_I(e^1;P_0)
+  :=
+  \{\underbrace{\tau(\theta,e^1)}_{\text{policy outcome}}:\theta\in\Theta_I(P_0)\}.
+  \label{eq:ch01-target-identified-set}
+\end{equation}
+The target is point identified when every observationally equivalent structure gives the same value of \(\tau\). If two structures fit the baseline distribution and imply different policy outcomes, the baseline distribution does not point identify that outcome.
+
+The identified set concerns the population distribution. A finite sample and a numerical implementation introduce the separate problems in \cref{tab:ch01-three-flatness-problems}.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Method schematic.} Three reasons an empirical criterion can look flat}
+\label{tab:ch01-three-flatness-problems}
+\small
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+Problem & Meaning & Appropriate question \\
+\midrule
+Population nonidentification & Distinct structures induce the same distribution of observables & Which restriction or variation separates them? \\
+Limited sample information & An injective population mapping can coexist with little sample information in a direction & How uncertain is the target at the current sample size and support? \\
+Numerical instability & The implemented objective or solver fails to resolve a direction reliably & Do scaling, derivatives, tolerances, or alternative algorithms change the result? \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+To interpret a unique number returned by software, first determine which row of the table describes the unresolved problem. Chapter~\ref{ch:identification} develops the population argument; Chapters~\ref{ch:estimation} and~\ref{ch:computation-uncertainty} examine sample estimation and computation.

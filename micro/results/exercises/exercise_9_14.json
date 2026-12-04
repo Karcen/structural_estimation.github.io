@@ -1,0 +1,95 @@
+{
+  "adaptation": "Same 100000-market design with mapped fallback shocks and an independent selection stream.",
+  "markets": 100000,
+  "kappa": [
+    0.15,
+    -0.05
+  ],
+  "delta": 0.9,
+  "selection_probability": 0.8,
+  "selection_seed": [
+    20261919,
+    1
+  ],
+  "profiles": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "lower": [
+    0.2289,
+    0.36168,
+    0.26783,
+    0.03848
+  ],
+  "selected": [
+    0.2289,
+    0.44383,
+    0.28879,
+    0.03848
+  ],
+  "upper": [
+    0.2289,
+    0.46479,
+    0.37094,
+    0.03848
+  ],
+  "analytic_lower": [
+    0.2289718511413629,
+    0.3609959550956025,
+    0.2683704941458055,
+    0.038765997013134386
+  ],
+  "analytic_upper": [
+    0.2289718511413629,
+    0.4638916576996972,
+    0.3712661967499002,
+    0.038765997013134386
+  ],
+  "analytic_selected": [
+    0.2289718511413629,
+    0.44331251717887826,
+    0.28894963466662443,
+    0.038765997013134386
+  ],
+  "selected_MCSE": [
+    0.0013285510528391448,
+    0.0015711299472036043,
+    0.0014331445701672948,
+    0.0006082704135497632
+  ],
+  "selected_minus_population": [
+    -7.185114136290527e-05,
+    0.0005174828211217397,
+    -0.00015963466662444192,
+    -0.0002859970131343856
+  ],
+  "multiplicity": 0.10311,
+  "event_inclusion_violations": 0,
+  "shocks_sha256": "aff686b202bbada3b435d8b8cb6e733464934c53ca8ce85f025bbaf9c17a59f8",
+  "limitation": "Finite-sample event inclusion is exact on these common markets; probability approximation still has Monte Carlo error.",
+  "evidence": "Simulated data",
+  "exercise": "9.14",
+  "seed": 20261919,
+  "canonical": "Retained repository task and outputs are separate.",
+  "source_sha256": "f97292ba469984bca8d21319a682d4847e01abf5800c9010786c067c90bb2efd",
+  "runtime_seconds": 0.11558458299259655,
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.18.1"
+  }
+}

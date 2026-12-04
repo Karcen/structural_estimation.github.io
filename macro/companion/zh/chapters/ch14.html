@@ -1,0 +1,279 @@
+<!doctype html>
+
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="宏观经济学结构估计教材：正文、习题、参考答案与 Python 交互实验。"><title>非线性滤波与粒子方法 | 宏观经济学中的结构估计</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="../../assets/vendor/katex/katex.min.js"></script><script defer src="../../assets/locale.js"></script><script defer src="../../assets/reader.js"></script>
+</head><body class="reader-page" data-chapter="14"><a class="skip-link" href="ch14.html#main">跳至正文</a>
+<header class="mobile-bar"><button class="icon-button" data-open-nav aria-controls="reading-sidebar" aria-expanded="false">目录</button><a href="../index.html">宏观经济学</a><a href="../../../interactive_html/index.html?lang=zh">课程</a><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch14.html">English</a></header>
+<aside class="reading-sidebar" id="reading-sidebar" aria-label="教材导航">
+  <div class="sidebar-top"><a class="book-home" href="../index.html">宏观经济学中的 <br><span>结构估计</span></a><button class="nav-close icon-button" type="button" data-close-nav aria-label="关闭教材导航">×</button></div>
+  <div class="sidebar-language"><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch14.html">English</a></div><label class="nav-search-label" for="nav-search">查找章节</label><input class="nav-search" id="nav-search" type="search" placeholder="章名或篇名" autocomplete="off" data-nav-search>
+  <p class="visually-hidden" role="status" data-nav-status></p><nav class="chapter-navigation" aria-label="章节"><details class="nav-part"><summary>问题、测量与均衡</summary><ol><li data-nav-item data-search="Structural questions and policy experiments Questions, measurement, and equilibrium 结构问题与政策实验 问题、测量与均衡 结构研究的对象 一个财政实验的完整推导 为什么均衡观测需要识别限制 从证据到估计后的实验 闭合政策预算与选择证据 数值工作坊：先恢复参数，再进行应用 延伸阅读 习题 参考文献"><a href="ch01.html"><span class="nav-number">01</span><span>结构问题与政策实验</span></a></li><li data-nav-item data-search="Macroeconomic data and measurement Questions, measurement, and equilibrium 宏观数据与测量 问题、测量与均衡 模型的核算边界 存量、流量与时间单位 构造的状态：资本与生产率 观测方程是一种统计模型 趋势、周期与信息日期 数值工作坊：测量审计 延伸阅读 习题 参考文献"><a href="ch02.html"><span class="nav-number">02</span><span>宏观数据与测量</span></a></li><li data-nav-item data-search="Growth and dynamic optimization Questions, measurement, and equilibrium 增长与动态优化 问题、测量与均衡 资源、增长与收敛 最优储蓄与无穷远处的边界 递归选择与精确解 增长、税收与平稳数量的识别内容 连续时间与数值步长 数值工作坊：三项独立求解核对 延伸阅读 习题 参考文献"><a href="ch03.html"><span class="nav-number">03</span><span>增长与动态优化</span></a></li><li data-nav-item data-search="Competitive equilibrium, welfare, and generations Questions, measurement, and equilibrium 竞争均衡、福利与世代 问题、测量与均衡 竞争交易与资源核算 私人状态与递归一致性 效率、社会权重与福利单位 有限寿命、储蓄与代际政策 分配归宿与政策总体 数值工作坊：均衡与世代核算 延伸阅读 习题 参考文献"><a href="ch04.html"><span class="nav-number">04</span><span>竞争均衡、福利与世代</span></a></li><li data-nav-item data-search="Uncertainty and recursive macroeconomics Questions, measurement, and equilibrium 不确定性与递归宏观经济学 问题、测量与均衡 信息、可容许计划与充分状态 概率转移与平稳风险 状态依存选择、资产价格与保险 贝尔曼迭代与数值证书 精确增长、预防性储蓄与可观测风险 数值工作坊：已知答案的期望计算 延伸阅读 习题 参考文献"><a href="ch05.html"><span class="nav-number">05</span><span>不确定性与递归宏观经济学</span></a></li></ol></details><details class="nav-part"><summary>宏观经济模型求解</summary><ol><li data-nav-item data-search="Local solutions and determinacy Solving macroeconomic models 局部解与均衡确定性 宏观经济模型求解 时序、稳态与导数单位 稳定路径与投影条件 广义矩阵束 RBC 政策与归一化脉冲反应 可观测矩与近似阶数 数值工作坊：先求解，再检验近似 延伸阅读 习题 参考文献"><a href="ch06.html"><span class="nav-number">06</span><span>局部解与均衡确定性</span></a></li><li data-nav-item data-search="Global methods and endogenous grids Solving macroeconomic models 全局方法与内生网格 宏观经济模型求解 储蓄问题与数值定义域 近似、政策评价与政策改进 内生节点与借贷约束分支 条件风险与期望精度 决策误差与估计误差 数值工作坊：控制精度的方法比较 延伸阅读 习题 参考文献"><a href="ch07.html"><span class="nav-number">07</span><span>全局方法与内生网格</span></a></li><li data-nav-item data-search="Transition paths and occasionally binding constraints Solving macroeconomic models 转移路径与偶尔绑定约束 宏观经济模型求解 宣布、继承状态与实验 有限边值问题与尾部 打靶法、稀疏系统与延续法 不可逆性与资本边际价值 互补区域、识别与价格 数值工作坊：求解路径与不等式 延伸阅读 习题 参考文献"><a href="ch08.html"><span class="nav-number">08</span><span>转移路径与偶尔绑定约束</span></a></li></ol></details><details class="nav-part" open><summary>识别与统计推断</summary><ol><li data-nav-item data-search="Identification in structural macroeconomics Identification and statistical inference 结构宏观经济学中的识别 识别与统计推断 识别的对象是观测规律 联立决定的财政例子 完整的观测等价 局部导数与弱信息 弱识别与矩反演置信集合 测量、冲击与政策不变性 Python 工作坊：诊断脊线 延伸阅读 习题 参考文献"><a href="ch09.html"><span class="nav-number">09</span><span>结构宏观经济学中的识别</span></a></li><li data-nav-item data-search="Calibration, GMM, and simulated moments Identification and statistical inference 校准、广义矩估计与模拟矩 识别与统计推断 校准是一个经济逆问题 从经济限制到 GMM 模拟矩方法 间接推断与目标选择 Python 实践：受控的矩实验 用最小距离法匹配脉冲响应 RBC与新凯恩斯模型的受控比较 延伸阅读 习题 参考文献"><a href="ch10.html"><span class="nav-number">10</span><span>校准、广义矩估计与模拟矩</span></a></li><li data-nav-item data-search="State-space models and the Kalman likelihood Identification and statistical inference 状态空间模型与卡尔曼似然 识别与统计推断 从均衡动态到测量 预测与高斯条件分布 新息似然 预测及预测不确定性的来源 平滑使用完整样本 Python实践：似然与学习检验 延伸阅读 习题 参考文献"><a href="ch11.html"><span class="nav-number">11</span><span>状态空间模型与卡尔曼似然</span></a></li><li data-nav-item data-search="Maximum likelihood and frequentist uncertainty Identification and statistical inference 最大似然与频率学派不确定性 识别与统计推断 最大化的是哪个概率模型？ 结构模型的求逆需要雅可比 寻找并核对最大值 剖面、边界与自助法推断 嵌套求解与约束估计 Python实践：可复现的恢复研究 延伸阅读 习题 参考文献"><a href="ch12.html"><span class="nav-number">12</span><span>最大似然与频率学派不确定性</span></a></li><li data-nav-item data-search="Bayesian estimation and posterior diagnostics Identification and statistical inference 贝叶斯估计与后验诊断 识别与统计推断 后验及其经济支撑集 先验、单位与变换 从后验比率得到Metropolis–Hastings 预测检验与识别 后验政策分析与模型证据 边际似然的精确先验宽度实验 Python实践：从精确后验到RBC后验 延伸阅读 习题 参考文献"><a href="ch13.html"><span class="nav-number">13</span><span>贝叶斯估计与后验诊断</span></a></li><li data-nav-item data-search="Nonlinear filtering and particle methods Identification and statistical inference 非线性滤波与粒子方法 识别与统计推断 超出高斯分布的滤波问题 重要性采样与序贯权重 无偏似然与有偏对数似然 非线性详例：随机波动率 固定样本下的粒子对数似然方差测量 粒子参数估计与平滑 Python实践：非线性估计之前的精确基准 延伸阅读 习题 参考文献"><a href="ch14.html" aria-current="page"><span class="nav-number">14</span><span>非线性滤波与粒子方法</span></a></li></ol></details><details class="nav-part"><summary>结构宏观经济应用</summary><ol><li data-nav-item data-search="An estimated real business cycle model Structural macroeconomic applications 一个估计的真实经济周期模型 结构宏观经济应用 经济实验及其来源 稳态与增长约定 推导局部解 测量、恢复与识别 Python实践：求解、模拟、估计与评估 恢复与历史预测的数值证据 使用模拟测量的最大似然 独立模拟样本的后验 观测测量与留出预测 延伸阅读 习题 参考文献"><a href="ch15.html"><span class="nav-number">15</span><span>一个估计的真实经济周期模型</span></a></li><li data-nav-item data-search="New Keynesian models and monetary policy Structural macroeconomic applications 新凯恩斯模型与货币政策 结构宏观经济应用 RBC均衡框架的扩展 价格设定与菲利普斯曲线 政策规则与局部均衡确定性 什么识别货币政策参数？ 政策比较、福利与利率下限 Python实践：系数、根与干预 实践：估计简化三方程系统 延伸阅读 习题 参考文献"><a href="ch16.html"><span class="nav-number">16</span><span>新凯恩斯模型与货币政策</span></a></li><li data-nav-item data-search="Fiscal policy and the composition of public spending Structural macroeconomic applications 财政政策与公共支出构成 结构宏观经济应用 财政实验及其核算 偏好与公共服务价值 搜寻、工资支出与匹配剩余 可比乘数与再配置 教学经济中的生产性投资 识别与Python执行 延伸阅读 习题 参考文献"><a href="ch17.html"><span class="nav-number">17</span><span>财政政策与公共支出构成</span></a></li><li data-nav-item data-search="Deterministic policy experiments and Japan Structural macroeconomic applications 确定性政策实验与日本 结构宏观经济应用 历史实验、信息与继承状态 家庭价值、工时与税收日期 匹配流量、职位销毁与议价 作为双边界均衡的转移 定义并解释政策比较 Python执行与转移检验 延伸阅读 习题 参考文献"><a href="ch18.html"><span class="nav-number">18</span><span>确定性政策实验与日本</span></a></li><li data-nav-item data-search="Growth, development, and business cycle accounting Structural macroeconomic applications 增长、发展与经济周期核算 结构宏观经济应用 生产边界与残差生产率 增长与发展分解 投资价格与安装资本 原型楔子与条件实验 测量与机制评估 Python 执行与独立核算检查 延伸阅读 习题 参考文献"><a href="ch19.html"><span class="nav-number">19</span><span>增长、发展与经济周期核算</span></a></li><li data-nav-item data-search="Search, matching, and labor market estimation Structural macroeconomic applications 搜寻、匹配与劳动市场估计 结构宏观经济应用 劳动市场对象、风险率与匹配 价值、议价与稳态进入 比较静态与招聘效率 转移证据与结构识别 动态价值与财政干预 Python执行与闭式基准 延伸阅读 习题 参考文献"><a href="ch20.html"><span class="nav-number">20</span><span>搜寻、匹配与劳动市场估计</span></a></li></ol></details><details class="nav-part"><summary>异质性与分布动态</summary><ol><li data-nav-item data-search="Incomplete markets and household heterogeneity Heterogeneity and distributional dynamics 不完全市场与家庭异质性 异质性与分布动态 家庭风险、资产与市场机会 最优储蓄、约束与预防性动机 内生网格与经济误差检查 稳态债券与资本市场均衡 家庭证据与结构识别 Python执行与精确储蓄比较 延伸阅读 习题 参考文献"><a href="ch21.html"><span class="nav-number">21</span><span>不完全市场与家庭异质性</span></a></li><li data-nav-item data-search="Stationary distributions and aggregate transitions Heterogeneity and distributional dynamics 稳态分布与总量转移 异质性与分布动态 人口输运与矩保持 稳态、混合与残差证书 分布统计量与比较静态 已宣布改革与均衡转移路径 原始人群的转移福利 Python执行与分布检查 延伸阅读 习题 参考文献"><a href="ch22.html"><span class="nav-number">22</span><span>稳态分布与总量转移</span></a></li><li data-nav-item data-search="Aggregate risk and the Krusell--Smith method Heterogeneity and distributional dynamics"><a href="ch23.html"><span class="nav-number">23</span><span>总量风险与Krusell–Smith方法</span></a></li><li data-nav-item data-search="Sequence-space methods and HANK Heterogeneity and distributional dynamics 序列空间方法与HANK 异质性与分布动态 逐期家庭反应与消息 分布导数与假消息构造 均衡组合与资本时序 单资产货币经济及财政账户 传导渠道与结构推断 Python执行与局部均衡精度 延伸阅读 习题 参考文献"><a href="ch24.html"><span class="nav-number">24</span><span>序列空间方法与HANK</span></a></li><li data-nav-item data-search="Firm dynamics, misallocation, and environmental policy Heterogeneity and distributional dynamics 企业动态、资源错配与环境政策 异质性与分布动态 给定价格的生产与继续经营决策 进入、占用测度与行业规模 再配置基准与生产率计量 环境收费、技术采用与财政归宿 调度约束与可再生能源进入价值 估计、实现与政策比较 不可逆采用、选择与企业面板信息 延伸阅读 习题 参考文献"><a href="ch25.html"><span class="nav-number">25</span><span>企业动态、资源错配与环境政策</span></a></li></ol></details><details class="nav-part"><summary>敏感性、政策评估与可复现性</summary><ol><li data-nav-item data-search="Derivatives, sensitivity, and surrogate models Sensitivity, policy assessment, and reproducibility 导数、敏感性与代理模型 敏感性、政策评估与可复现性 均衡映射与求导对象 残差、近似与经济精度预算 有限扰动与受控求导 自动导数、不动点与有效约束 近似误差如何进入估计与政策 代理与最终决策精度 均衡曲率与政策决策精度 延伸阅读 习题 参考文献"><a href="ch26.html"><span class="nav-number">26</span><span>导数、敏感性与代理模型</span></a></li><li data-nav-item data-search="Model assessment and policy uncertainty Sensitivity, policy assessment, and reproducibility 模型评估与政策不确定性 敏感性、政策评估与可复现性 哪些观测能评估拟合模型？ 预测分布与诊断比较 政策不变性与报告效应的识别 状态、冲击、参数与模型不确定性 预期损失、遗憾与信息价值 遵循证据的政策评估 明确有界模型模糊性下的政策选择 延伸阅读 习题 参考文献"><a href="ch27.html"><span class="nav-number">27</span><span>模型评估与政策不确定性</span></a></li><li data-nav-item data-search="Reproducible structural macroeconomics Sensitivity, policy assessment, and reproducibility 可复现的结构宏观经济学 敏感性、政策评估与可复现性 结果及其依赖结构 快照、日期与观测定义 移植时序、单位与频率 嵌套计算与可复现随机设计 独立检查与比较容差 重建与扩展研究记录 从投资决策到政策报告的完整解析基准 延伸阅读 习题 参考文献"><a href="ch28.html"><span class="nav-number">28</span><span>可复现的结构宏观经济学</span></a></li></ol></details></nav>
+  <nav class="reference-navigation" aria-label="参考资料"><h2>参考资料</h2><ul><li><a href="../appendices/mathematical-certificates.html">数学误差界及其适用范围</a></li><li><a href="../appendices/computational-record.html">计算实验</a></li><li><a href="../appendices/python-guide.html">使用与修改 Python 配套程序</a></li><li><a href="../appendices/references.html">参考文献</a></li><li><a href="../../../interactive_html/index.html?lang=zh">交互课程</a></li></ul></nav>
+</aside><button class="nav-scrim" data-close-nav aria-label="关闭教材导航" tabindex="-1"></button>
+<div class="reader-layout"><main class="reading-main" id="main"><header class="chapter-heading" id="ch:14"><p class="chapter-identity">第 14 章</p><h1>非线性滤波与粒子方法</h1><nav class="page-resources" aria-label="本页资源"><a href="../../../book/Structural_Estimation_in_Macroeconomics.pdf#page=257" title="在教材 PDF 中打开本节">PDF 第 225 页</a> <a href="../answers/ch14.html">参考答案</a> <a href="../../../notebooks/03_filtering.ipynb" download>Python 笔记本</a> <a href="../../../latex/chapters/ch14/main.tex">LaTeX 源文件</a></nav></header>
+<article class="manuscript"><p>一项较大的产出新息作为单个数字进入数据文件，但它既可能源自一次暂时性大冲击，也可能信号着潜在波动率的持续飙升——这两种解释对下一步预测具有截然不同的含义。追踪这种学习过程需要把包含厚尾与多峰在内的完整条件状态分布从一期发布传递到下一期。</p>
+<p>在非线性政策规则、随机波动率或绑定约束下，条件状态分布可能是不对称或多峰的。粒子方法用加权状态抽样表示该分布，将其沿经济转移规律向前传播，并在测量到来时更新权重。独立运行揭示这一近似的模拟变异。当滤波嵌套在参数估计内部时，度量该变异是似然计算的一部分。</p>
+<div class="learningobjectives">
+<div class="block-title">
+<p><strong>学习目标</strong></p>
+</div>
+<ul>
+<li><p>将非线性滤波递推写成预测与随后贝叶斯更新两步。</p></li>
+<li><p>推导重要性权重、有效样本量与自助粒子似然。</p></li>
+<li><p>解释重采样、路径退化与粒子Metropolis–Hastings所需的无偏似然条件。</p></li>
+<li><p>先以精确滤波器验证粒子实现，再应用于非线性经济模型。</p></li>
+</ul>
+</div>
+<h2 id="the-filtering-problem-beyond-gaussianity"><span class="section-number">14.1</span> 超出高斯分布的滤波问题</h2>
+<p>令 <span class="math inline">\(f_\theta(x_t\mid x_{t-1})\)</span> 为马尔可夫转移密度，<span class="math inline">\(g_\theta(y_t\mid x_t)\)</span> 为观测密度。给定初始分布 <span class="math inline">\(\pi_0\)</span>，预测密度与滤波密度满足 <span class="equation-wrap"><span class="math-anchor" id="eq:14-predict"></span><span class="math-anchor" id="eq:14-predictive-density"></span><span class="math-anchor" id="eq:14-update"></span><span class="math display">\[\begin{align}
+ \pi_{t|t-1}(x)&amp;=\int f_\theta(x\mid z)\pi_{t-1|t-1}(z)\,dz,
+ \tag{14.1}\\
+ p_\theta(y_t\mid y_{1:t-1})&amp;=\int g_\theta(y_t\mid x)
+                                  \pi_{t|t-1}(x)\,dx,
+ \tag{14.2}\\
+ \pi_{t|t}(x)&amp;=\frac{g_\theta(y_t\mid x)\pi_{t|t-1}(x)}
+ {p_\theta(y_t\mid y_{1:t-1})}.\tag{14.3}
+\end{align}\]</span></span>。这些是精确概率恒等式。在非线性模型中，积分结果很少仍属于某个有限维分布族。卡尔曼递推是高斯性使计算封闭的特例。</p>
+<p>当家庭观察到生产率而研究者只能看到含噪产出时，滤波度量的是研究者对家庭已知机会的不确定性。当家庭也需要学习生产率时，其信念进入自身选择并成为均衡状态变量。经济解在研究者对测量值进行滤波之前，就已包含这一信念更新。</p>
+<p>一阶摄动加卡尔曼滤波，同时近似经济规律与观测分布。对非线性解使用粒子滤波，是近似该解的滤波积分。其似然继承经济决策规则中的任何误差。非线性滤波扩展了第 <a href="ch11.html#ch:11" data-reference-type="ref" data-reference="ch:11" title="Printed PDF page 171">11</a> 章的线性高斯框架；<span class="citation" data-cites="FernandezVillaverdeRubioRamirez2007">Fernández-Villaverde and Rubio-Ramírez (<a href="ch14.html#ref-FernandezVillaverdeRubioRamirez2007" role="doc-biblioref">2007</a>)</span> 讨论非线性结构似然应用，<span class="citation" data-cites="GordonSalmondSmith1993">Gordon et al. (<a href="ch14.html#ref-GordonSalmondSmith1993" role="doc-biblioref">1993</a>)</span> 讨论粒子滤波基础。</p>
+<p>考虑 <span class="math inline">\(x\sim N(0,P)\)</span> 及测量 <span class="math inline">\(y=x^2+\nu\)</span>，噪声为独立高斯。测量噪声较小时，正观测表明 <span class="math inline">\(|x|\)</span> 接近 <span class="math inline">\(\sqrt y\)</span>。对称性使后验均值固定为零。正测量足够有信息时，密度在状态两种可能符号附近具有分离峰值。观测改变对幅度的信念，不揭示符号。</p>
+<p>扩展卡尔曼滤波器在预测均值附近线性化观测函数。在零点，<span class="math inline">\(x^2\)</span> 的导数为零，因此这一局部近似给出零状态测量协方差，不发生更新。精确观测密度含有零载荷线性化所遗漏的幅度信息。只要粒子覆盖相关区域，粒子表示就能保留两种符号并更新其幅度。</p>
+<p>随机波动率中也出现类似问题。对 <span class="math inline">\(y_t=\exp(\frac{h_t}{2})\eta_t\)</span>，其中 <span class="math inline">\(\eta_t\)</span> 为标准正态变量，每个波动率状态下 <span class="math inline">\(y_t\)</span> 的条件均值均为零。观测幅度通过方差提供关于 <span class="math inline">\(h_t\)</span> 的信息。仅基于局部均值测量关系的滤波器可能遗漏这一信息。将观测改写为 <span class="math inline">\(\log y_t^2\)</span>，会产生另一种非线性、非高斯误差结构，同样需要有依据的似然。</p>
+<p>非线性滤波器给出以记录历史为条件的状态概率分布。经济状态本身可以包含主体学习时的家庭信念、投资预定时的已安装资本，或冲击风险变化时的波动率过程。其转移密度必须由已求解模型和指定信息结构隐含。粒子近似对给定状态规律积分，其中经济变量由模型决定。</p>
+<p>预测方程来自全概率法则。给定 <span class="math inline">\(x_{t-1}=z\)</span>，马尔可夫假设使下一期状态密度 <span class="math inline">\(f_\theta(x\mid z)\)</span> 与更早观测独立。将其对上一期滤波分布积分，得到预测状态密度。乘以观测密度并积分，得到预测观测密度。将联合密度除以该正预测概率，得到贝叶斯更新。这一顺序决定提议可以使用哪些信息，以及随后需要怎样的密度修正。</p>
+<p>观测可以揭示状态幅度，同时不揭示符号。在状态平方例子中，设预测密度对称，测量误差方差围绕某个正观测 <span class="math inline">\(y\)</span> 趋零。相容状态趋近 <span class="math inline">\(\sqrt y\)</span> 和 <span class="math inline">\(-\sqrt y\)</span>。在对称性下，两者后验权重相等。条件均值为零，条件二阶矩趋近 <span class="math inline">\(y\)</span>。在零预测均值处，基于观测导数的局部更新载荷为零，保留原高斯近似不变。因此，完整观测包含该局部表示遗漏的方差与形状信息。</p>
+<p>这一例子也说明，仅有均值估计不足以诊断滤波。表示良好的双峰后验与更新不足的分散分布，其对称粒子群都可以报告接近零的均值。相关特征具有经济意义时，应比较条件方差、分位数、经济区域的概率及多峰性。对借贷约束，两个滤波器的财富均值相近时，接近边界的概率可以区分非线性政策响应。所选诊断应对应经济计算使用的状态特征。</p>
+<p>数值积分之前，观测支撑集就有作用。零误差的确定性测量可以将后验置于低维曲面上。从连续转移分布抽样的自助提议以零概率命中该精确曲面，因此不存在相对于满维测量体积的常规观测密度。需要适当的变量变换、条件提议或支撑集上的似然。加入正测量方差会创造另一个实验；该误差具有经济测量解释时，可以起到正则化作用。</p>
+<p>设求解得到的转移为 <span class="math inline">\(x_t=F(x_{t-1},\varepsilon_t;\theta)\)</span>，数值决策规则为 <span class="math inline">\(\widetilde F\)</span>。使用 <span class="math inline">\(\widetilde F\)</span> 的滤波器对该近似所生成的观测规律进行积分。即便使用无穷多个粒子，决策规则误差依然存在。先将经济解与解析基准或更密网格基准比较，再在可行时将滤波器与精确概率计算比较。这两个阶段分别定位求解误差与积分误差。</p>
+<h2 id="importance-sampling-and-sequential-weights"><span class="section-number">14.2</span> 重要性采样与序贯权重</h2>
+<p>对于与 <span class="math inline">\(h(x)\)</span> 成比例的目标分布，选取 <span class="math inline">\(q(x)\)</span> 使其在 <span class="math inline">\(h\)</span> 具有正质量的所有位置均为正值。抽取 <span class="math inline">\(x^i\sim q\)</span>，赋权 <span class="math inline">\(w^i=\frac{h(x^i)}{q(x^i)}\)</span>，并归一化为 <span class="math inline">\(W^i=\frac{w^i}{\sum_jw^j}\)</span>。在相应积分条件下，加权和 <span class="math inline">\(\sum_iW^i\varphi(x^i)\)</span> 近似目标期望。支撑集前提保证每个目标区域都能进入样本；在该前提下，增加抽样数量可以改善积分精度。</p>
+<p>序贯重要性采样将这一计算用于历史路径。扩展粒子 <span class="math inline">\(x_{0:t-1}^i\)</span>，使用提议 <span class="math inline">\(q_\theta(x_t\mid x_{t-1}^i,y_t)\)</span>。这一步不重采样时，其增量未归一化权重为 <span class="equation-wrap"><span class="math-anchor" id="eq:14-general-weight"></span><span class="math display">\[\begin{equation}
+\tag{14.4}
+ w_t^i=W_{t-1}^i
+ \frac{f_\theta(x_t^i\mid x_{t-1}^i)
+       g_\theta(y_t\mid x_t^i)}
+      {q_\theta(x_t^i\mid x_{t-1}^i,y_t)}.
+\end{equation}\]</span></span>。权重之和估计当期预测密度。观测引导提议使抽样集中于与测量相容的状态。分母中的提议密度修正这一集中。</p>
+<p>自助提议就是模型转移 <span class="math inline">\(q=f\)</span>。其重要性比率化为观测密度。当非线性经济规律容易模拟时，实现很直接。观测信息很强时，这种方法可能低效，因为很少转移抽样会落在与测量相容的状态附近。</p>
+<p>独立初始化 <span class="math inline">\(N\)</span> 个服从 <span class="math inline">\(\pi_0\)</span> 的粒子，并赋予权重 <span class="math inline">\(\frac1N\)</span>。在每次观测后都重采样的版本中，每个日期将等权重的父代粒子经 <span class="math inline">\(f_\theta\)</span> 传播，计算 <span class="math inline">\(w_t^i=g_\theta(y_t\mid x_t^i)\)</span>，并求出 <span class="equation-wrap"><span class="math-anchor" id="eq:14-bootstrap"></span><span class="math display">\[\begin{equation}
+\tag{14.5}
+ \widehat z_t=\frac1N\sum_iw_t^i,\qquad
+ W_t^i=\frac{w_t^i}{\sum_jw_t^j},\qquad
+ \widehat L_T=\prod_{t=1}^T\widehat z_t.
+\end{equation}\]</span></span> 用加权粒子表示当期滤波分布。随后按概率 <span class="math inline">\(W_t^i\)</span> 抽取父代索引并复制这些粒子，为下一日期提供等权重输入。计算似然时无需在最后一次观测后重采样。</p>
+<p>重采样将计算资源重新分配给能解释观测的状态。若 <span class="math inline">\(N_i\)</span> 是粒子 <span class="math inline">\(i\)</span> 的后代数量，无偏重采样方案满足 <span class="math inline">\(\E[N_i\mid W_t]=NW_t^i\)</span>。多项式重采样独立抽取每个祖先。分层法与残差法也保留期望后代数，并减少某些重采样波动。这些重采样方法具有相同目标滤波分布；后代方差决定其效率差异。</p>
+<p>常用诊断为 <span class="equation-wrap"><span class="math-anchor" id="eq:14-ess"></span><span class="math display">\[\begin{equation}
+\tag{14.6}
+ N_{\mathrm{eff},t}=\frac1{\sum_i(W_t^i)^2}.
+\end{equation}\]</span></span>。其范围为一到 <span class="math inline">\(N\)</span>。等权时得到 <span class="math inline">\(N\)</span>；单个粒子占主导时接近一。该诊断衡量重采样之前归一化权重的集中程度。重采样后立即出现的等权，可以与大量相同粒子同时存在。自适应重采样仅在权重集中超过指定阈值时执行，且在重采样日期之间必须使用相应的加权预测密度公式。</p>
+<p>常规重要性采样揭示归一化期望与归一化常数的区别。若 <span class="math inline">\(Z=\int h(x)\,dx\)</span>，且 <span class="math inline">\(x^i\)</span> 是来自覆盖提议 <span class="math inline">\(q\)</span> 的独立抽样，则积分存在时 <span class="math inline">\(\widehat Z=\frac1N\sum_i\frac{h(x^i)}{q(x^i)}\)</span> 无偏。分子估计 <span class="math inline">\(\frac1N\sum_i\frac{h(x^i)\varphi(x^i)}{q(x^i)}\)</span> 对 <span class="math inline">\(\varphi\)</span> 的未归一化积分无偏。两项估计相除得到归一化加权均值。随机变量的比率通常没有精确的有限样本期望恒等式。一致性来自适当大数定律和正归一化常数。</p>
+<p>估计非负归一化常数的理想提议正比于 <span class="math inline">\(h\)</span> 本身。为验证方差结论，其重要性权重二阶矩为 <span class="math inline">\(\int\frac{h(x)^2}{q(x)}\,dx\)</span>。柯西–施瓦茨不等式给出 <span class="math display">\[\left(\int h(x)\,dx\right)^2
+ \leq\left(\int\frac{h(x)^2}{q(x)}\,dx\right)\left(\int q(x)\,dx\right).\]</span>。最后一个因子为一，因此二阶矩至少为 <span class="math inline">\(Z^2\)</span>。当 <span class="math inline">\(q\)</span> 正比于 <span class="math inline">\(h\)</span> 时取等号，权重恒为 <span class="math inline">\(Z\)</span>。滤波中的祖先特定观测适应提议，给定祖先状态后应用这一计算。</p>
+<p>在重采样日期，粒子近似具有两个随机来源。传播从转移或提议中抽取新状态。重采样为加权祖先分配后代。多项式重采样下，后代数量的条件均值为 <span class="math inline">\(NW_i\)</span>，方差为 <span class="math inline">\(NW_i(1-W_i)\)</span>，负交叉协方差为 <span class="math inline">\(-NW_iW_j\)</span>。这些恒等式保留加权经验测度的期望。对总权重为 <span class="math inline">\(p\)</span> 的区域，独立多项式抽样不留下任何后代的概率为 <span class="math inline">\((1-p)^N\)</span>。</p>
+<p>系统重采样可以用一次均匀抽样描述。按累计归一化权重划分单位区间。抽取 <span class="math inline">\(U\sim\operatorname{Uniform}(0,\frac1N)\)</span>，放置 <span class="math inline">\(N\)</span> 个点 <span class="math inline">\(U+\frac jN\)</span>，其中 <span class="math inline">\(j=0,\ldots,N-1\)</span>。每个点选择包含它的区间。一个区间中的期望点数等于其长度乘以 <span class="math inline">\(N\)</span>，因而保留期望后代数。所得数量相互依赖，方差性质取决于权重与排序。比较重采样方法时，应指定准则与粒子排序。</p>
+<p>权重有效样本量可写为 <span class="math display">\[N_{\mathrm{eff}}=\frac{(\sum_iw_i)^2}{\sum_iw_i^2}.\]</span>。全部权重同乘一个正常数不会改变它。柯西–施瓦茨不等式给出上界 <span class="math inline">\(N\)</span>，在等权时达到。非负权重给出下界一。该统计量衡量重采样之前的集中程度。重采样之后，等权可以对应同一祖先的许多副本。不同状态数量或祖先数量衡量这一额外的多样性损失。</p>
+<p>自适应重采样在重采样日期之间保留上一期归一化权重。若不重采样，下一期增量权重包含 <span class="math inline">\(W_{t-1}^i\)</span>。其和估计当前加权近似下的预测密度。仅当相应算法中的祖先具有等权时，才能用观测密度的非加权均值替代该和。似然估计器必须记录实际的加权与重采样步骤序列。应分别核对保留的预测密度因子和归一化状态汇总。</p>
+<p>当信息含量较高的测量约束不同状态方向时，其联合密度可能集中在较小的预测区域内。在看到测量值之前抽取的自举粒子云可能很少落入该区域。利用当期测量的提议分布将抽样引导至该区域，并对其实际抽样密度加以修正。解析积分条件高斯模块可以降低剩余粒子维度。这两种操作都能改善指定观测规律的积分效果。</p>
+<h2 id="an-unbiased-likelihood-and-a-biased-log-likelihood"><span class="section-number">14.3</span> 无偏似然与有偏对数似然</h2>
+<p>固定观测与参数，假设相关积分有限、转移覆盖目标或提议得到修正、粒子从指定初始分布独立初始化，且重采样无偏。完整似然估计量的无偏性可通过未归一化测度证明。令 <span class="math inline">\(\widehat L_t\)</span> 为保留的预测密度估计之积，并令 <span class="math inline">\(\widehat\pi_t(\varphi)=\sum_iW_t^i\varphi(x_t^i)\)</span>。定义 <span class="math inline">\(\widehat\gamma_t(\varphi)=\widehat L_t\widehat\pi_t(\varphi)\)</span>。对每步均重采样的自助滤波器，以截至日期 <span class="math inline">\(t-1\)</span> 的加权粒子群为条件。无偏后代数与转移传播给出 <span class="math display">\[\E[\widehat\gamma_t(\varphi)\mid\text{previous cloud}]
+ =\widehat L_{t-1}\sum_iW_{t-1}^i
+ \int f_\theta(x\mid x_{t-1}^i)
+       g_\theta(y_t\mid x)\varphi(x)\,dx.\]</span>。右侧是将转移观测算子作用于上一期未归一化经验测度的结果。从指定初始分布的独立初始粒子开始，对 <span class="math inline">\(t\)</span> 归纳，可在期望上得到精确未归一化积分。令 <span class="math inline">\(\varphi=1\)</span> 即证明 <span class="math inline">\(\E\widehat L_t=L_t\)</span>。</p>
+<p>在归纳过程中对完整粒子抽样序列取期望。某一给定的前期粒子云近似预测积分，其实现值可能不同于精确滤波。未归一化归纳在这些随机粒子云之间保持线性，从而保证完整滤波运行所得乘积似然的无偏性。</p>
+<p>非负粒子归一化常数估计满足 <span class="equation-wrap"><span class="math-anchor" id="eq:14-unbiased"></span><span class="math display">\[\begin{equation}
+\tag{14.7}
+ \E[\widehat L_T(\theta)]=L_T(\theta).
+\end{equation}\]</span></span>。期望在固定观测和参数下，对粒子传播与重采样取。归一化的滤波期望粒子估计通常具有有限 <span class="math inline">\(N\)</span> 偏差。给定某次实现的粒子群，增量密度近似该群的预测积分。精确期望恒等式针对完整的未归一化递推 <span class="citation" data-cites="DelMoral2004 AndrieuDoucetHolenstein2010">(<a href="ch14.html#ref-DelMoral2004" role="doc-biblioref">Del Moral 2004</a>; <a href="ch14.html#ref-AndrieuDoucetHolenstein2010" role="doc-biblioref">Andrieu et al. 2010</a>)</span>。</p>
+<p>相关期望存在时，詹森不等式给出 <span class="math inline">\(\E[\log\widehat L_T]\leq\log L_T\)</span>。因此，无偏似然估计不代表无偏对数似然估计。优化含噪对数似然需要控制这一波动的设计。否则，最大化噪声实现可能被误认为拟合更好的参数值。</p>
+<p>在良好混合与正则条件下，增加粒子数会减少似然波动；更长样本通常需要更多粒子，才能保持相近对数似然精度。具体速率取决于模型与提议。应在固定参数值处重复求值来确定所需数量，包括偏离后验众数的参数值。在一个有利参数处有效的滤波器，无需在整个估计区域内都有效。</p>
+<p>在小相对误差条件下，可以得到对数似然偏误的近似。记 <span class="math inline">\(\widehat L=L(1+\delta)\)</span>，其中 <span class="math inline">\(\E\delta=0\)</span> 且 <span class="math inline">\(\delta&gt;-1\)</span>。若高阶泰勒余项受控，则 <span class="math inline">\(\log(1+\delta)=\delta-\frac12\delta^2+\cdots\)</span> 给出 <span class="math display">\[\E\log\widehat L\simeq\log L-\frac12\Var(\delta).\]</span> 在这一局部近似中，只要对数期望存在，琴生不等式就给出确切方向。罕见的极大似然估计可能主导水平值均值，使有限次运行的均值不稳定。应通过水平估计评估似然无偏性，通过对数估计评估对数似然偏误。</p>
+<p>固定参数处的重复求值将粒子噪声与参数不确定性区分开来。运行独立滤波器，计算对数似然估计、预测因子和选定状态汇总的分布。在若干经济可行参数处重复，包括高持续性或小测量噪声区域。所需粒子数可以随参数域变化。在后验众数处足够的数量，可能沿剖面或在采样器提议的先验尾部失效。</p>
+<p>含噪最大化存在选择问题。许多候选参数在独立蒙特卡洛噪声下求值时，最大的观测准则可能反映有利的噪声实现。在有依据的模拟构造下共享随机数可以平滑局部比较，增加粒子数可以降低波动。将差异解释为似然证据之前，应使用独立滤波运行与更大模拟预算重新计算最终候选值。统计目标仍为精确的指定似然；数值程序必须为比较确立充分精度。</p>
+<p>对于线性高斯基准，使用卡尔曼滤波器独立计算似然。通过对数差取指数，将每个粒子似然除以该精确值。在无偏性下，相对似然均值以一为目标；其离散度度量计算不确定性。对数比率均值通常低于零。在同一组独立运行上比较这两个统计量，可以区分似然无偏性与对数似然偏误。</p>
+<h2 id="worked-nonlinear-example-stochastic-volatility"><span class="section-number">14.4</span> 非线性详例：随机波动率</h2>
+<div class="example">
+<div class="block-title">
+<p><strong>例 14.1（潜在方差状态）。</strong></p>
+</div>
+<p><span id="example:14-sv" data-label="example:14-sv"></span> 考虑 <span class="equation-wrap"><span class="math-anchor" id="eq:14-sv-transition"></span><span class="math-anchor" id="eq:14-sv-measurement"></span><span class="math display">\[\begin{align}
+ h_t&amp;=\mu+\rho(h_{t-1}-\mu)+\sigma_h\varepsilon_t,
+ &amp;|\rho|&amp;&lt;1,\tag{14.8}\\
+ y_t&amp;=\exp(\frac{h_t}{2})\eta_t,
+ &amp;\varepsilon_t,\eta_t&amp;\sim N(0,1),\tag{14.9}
+\end{align}\]</span></span>，扰动相互独立。平稳初始化使用 <span class="math inline">\(h_0\sim N(\mu,\frac{\sigma_h^2}{1-\rho^2})\)</span>。对候选状态 <span class="math inline">\(h\)</span>，对数观测权重为 <span class="equation-wrap"><span class="math-anchor" id="eq:14-sv-weight"></span><span class="math display">\[\begin{equation}
+\tag{14.10}
+ \log g(y_t\mid h)=-\frac12[\log(2\pi)+h+y_t^2e^{-h}].
+\end{equation}\]</span></span>。绝对值较大的观测将权重移向更高方差的状态，而较小实现偏向更低方差；因此零均值观测密度完全通过依赖状态的离散度来更新波动率信念。</p>
+</div>
+<p>对于满足 <span class="math inline">\(y_t\neq0\)</span> 的观测，将其对数权重对 <span class="math inline">\(h\)</span> 求导可得 <span class="math inline">\(-\frac12+\frac{y_t^2e^{-h}}2\)</span>。令导数为零，可将观测似然极大值定位在 <span class="math inline">\(h=\log y_t^2\)</span>。将该似然与预测状态密度结合，即可得到滤波众数。持续的先验状态由此可以缓和对单个孤立大观测的响应。</p>
+<p>在对数尺度上计算权重。减去最大对数权重 <span class="math inline">\(a_t\)</span>，对中心化值取指数、归一化，并计算 <span class="math inline">\(\log\widehat z_t=a_t+\log\sum_i\exp(\log w_t^i-a_t)-\log N\)</span>。每个原始观测密度都很小时，这种log-sum-exp计算可以防止下溢。若全部对数权重均非有限，应先诊断提议、数据尺度或模型支撑集，再继续计算。</p>
+<p>观测分布也决定波动率状态的尺度。将每个观测乘以常数，会使对数方差位置平移该常数对数的两倍。因此，百分比收益率序列与小数收益率序列，用不同的 <span class="math inline">\(\mu\)</span> 值表示相同波动。比较不同实现的参数估计之前，应保留观测单位并相应变换先验。这一尺度核对独立于粒子数精度，可以解析验证。</p>
+<p>对取值于 <span class="math inline">\(\{1,2\}\)</span> 的状态，滤波无需数值积分。令 <span class="math inline">\(P_{ij}=\Pr(x_t=j\mid x_{t-1}=i)\)</span>，并令 <span class="math inline">\(a_{t-1,i}\)</span> 为上一期滤波概率。预测概率为 <span class="math inline">\(b_{t,j}=\sum_i a_{t-1,i}P_{ij}\)</span>。若状态 <span class="math inline">\(j\)</span> 下的观测密度为 <span class="math inline">\(g_j(y_t)\)</span>，其预测密度为 <span class="math inline">\(z_t=\sum_j b_{t,j}g_j(y_t)\)</span>，更新后概率为 <span class="math inline">\(a_{t,j}=\frac{b_{t,j}g_j(y_t)}{z_t}\)</span>。将各个 <span class="math inline">\(z_t\)</span> 值相乘，得到精确似然。</p>
+<p>这一小模型检验的内容超出归一化权重之和是否为一。转移矩阵或观测日历错误时，权重仍可归一化，因此这些操作需要分别核对。在多次独立粒子运行中，将滤波状态概率与完整似然和精确递推比较。预测概率小、观测似然高的制度提供有用的压力测试：有限粒子群可能没有任何来自该制度的抽样。基准可以直接揭示这一失败。</p>
+<p>自助提议的低效可以通过条件计算理解。对祖先 <span class="math inline">\(z\)</span>，定义其观测预测密度 <span class="equation-wrap"><span class="math-anchor" id="eq:14-ancestor-predictive"></span><span class="math display">\[\begin{equation}
+\tag{14.11}
+ m_t(z)=\int f_\theta(x\mid z)g_\theta(y_t\mid x)\,dx.
+\end{equation}\]</span></span>。观测适应提议为 <span class="math inline">\(q_t^\star(x\mid z,y_t)=\frac{f_\theta(x\mid z)g_\theta(y_t\mid x)}{m_t(z)}\)</span>。将其代入重要性比率，对该祖先只剩常数 <span class="math inline">\(m_t(z)\)</span>。给定祖先后，增量权重中的提议波动消失。当所需密度与采样操作可用时，这是局部方差最小化提议。</p>
+<p>不同祖先可以具有不同 <span class="math inline">\(m_t(z)\)</span>，因此观测也改变其后代概率。辅助粒子滤波器可以先根据预测观测拟合偏向某些祖先，再施加适当修正。其似然估计器必须保留两个阶段的归一化因子。删除这些因子会改变参数推断使用的似然，仅从滤波图中可能很难发现。</p>
+<p>有限状态基准中，将转移概率乘以状态特定观测密度再归一化，即可精确得到适应提议。在非线性连续模型中，<span class="math inline">\(m_t(z)\)</span> 可能与原始滤波积分同样难算。若权重中计算实际提议密度，且支撑集覆盖目标，局部高斯近似可以引导提议。保留提议修正后，引导改变的是指定观测分布下的计算效率。</p>
+<p>维数灾难仍然存在。高维观测强烈约束许多状态坐标时，自助粒子群可能几乎没有粒子落在相关区域附近。此时增加粒子会很昂贵，且未必产生稳定似然。利用条件线性高斯块、更好的提议，或有经济依据的低维状态，可以更有效。任何约简表示都应保留政策问题所需的信息，并在可能时与近似程度较低的基准核对。</p>
+<p>随机波动率具有从幅度学习的测量密度。对方差为 <span class="math inline">\(e^h\)</span> 的高斯观测，其密度为 <span class="math inline">\(\frac{1}{\sqrt{2\pi e^h}}\exp[-\frac{y^2}{2e^h}]\)</span>。取对数得到所述权重。求导得到得分 <span class="math inline">\(\frac12(y^2e^{-h}-1)\)</span> 和曲率 <span class="math inline">\(-\frac12y^2e^{-h}\)</span>。在非零 <span class="math inline">\(y\)</span> 下，观测似然在方差等于观测平方时最大。在 <span class="math inline">\(y\)</span> 为零时，似然随方差趋零而增长；此时，预测状态密度决定滤波分布能否适当归一化。</p>
+<p>每个 <span class="math inline">\(h\)</span> 下，观测条件均值均为零。其条件方差随 <span class="math inline">\(h\)</span> 指数变化，绝对值较大的观测偏向更高方差状态。局部均值测量滤波器没有能够记录这一信息的导数。密度赋权方法直接纳入该信息。变换观测 <span class="math inline">\(\log y^2=h+\log\eta^2\)</span> 给出加性观测方程，其误差服从对数卡方分布。对该误差作高斯近似会增加一项近似，应与原始观测密度比较评估。</p>
+<p>单位决定波动率位置参数。若 <span class="math inline">\(\widetilde y=cy\)</span> 且 <span class="math inline">\(c\)</span> 为正，则 <span class="math inline">\(\log\widetilde y^2=2\log c+\log y^2\)</span>。相应方差状态为 <span class="math inline">\(\widetilde h=h+2\log c\)</span>，其平稳均值变为 <span class="math inline">\(\widetilde\mu=\mu+2\log c\)</span>。在这一常数平移下，状态方程的持续性和新息尺度保持不变。因此，<span class="math inline">\(\mu\)</span> 的先验需要匹配的位置转换。将小数收益率转换为百分比后仍使用相同数值先验，表达的是另一种经济波动率先验。</p>
+<p>有限状态基准同时允许精确滤波与精确适应提议。给定祖先状态 <span class="math inline">\(i\)</span>，其预测观测因子为 <span class="math inline">\(m_t(i)=\sum_jP_{ij}g_j(y_t)\)</span>。适应提议赋予概率 <span class="math inline">\(q_t(j\mid i,y_t)=\frac{P_{ij}g_j(y_t)}{m_t(i)}\)</span>。对每个抽到的目标状态，其增量重要性比率均为 <span class="math inline">\(m_t(i)\)</span>。可先按前期权重乘以 <span class="math inline">\(m_t(i)\)</span> 成比例的概率选择祖先，处理剩余祖先波动。在这一完全适应的有限状态计算中，所需全部归一化因子都可显式求值。</p>
+<p>连续非线性模型很少提供闭式适应密度。高斯近似可以在较可能与测量相容的状态附近引导提议。算法必须计算实际提议密度，并在目标有质量的所有位置保留正支撑。过窄提议会遗漏次要后验峰。若在权重中使用完整混合密度，将引导分量与转移分量结合的混合提议可以提供更广支撑。应在共同经济概率模型下，通过重复似然精度评估其计算收益。</p>
+<p>条件积分可以降低粒子维数。设非线性状态 <span class="math inline">\(h_t\)</span> 驱动某个子系统，该子系统在给定完整 <span class="math inline">\(h\)</span> 历史时为线性高斯。每个粒子可以携带 <span class="math inline">\(h\)</span>，以及线性子系统的精确条件均值和协方差。观测贡献通过条件卡尔曼更新得到。解析积分该子系统，会消除给定每条非线性轨迹后的相应采样波动。在指定条件转移、观测时序与重要性权重下，迭代积分保留同一联合密度。</p>
+<p>若所维持的实验包含厚尾测量误差，应在解释异常值之前明确该密度。异常大的记录随后会在记录误差与高波动率状态之间重新分配后验权重。在相同样本、单位和明确先验下对两个指定模型进行滤波，并在所选评估准则下比较其预测。</p>
+<h3 id="sec:14-particle-variance-workshop"><span class="section-number">14.4.1</span> 固定样本下的粒子对数似然方差测量</h3>
+<p>这一实验衡量给定一个模拟非线性样本和一个已知参数向量时的蒙特卡洛波动。设 <span class="math display">\[h_t=-.5+.95(h_{t-1}+.5)+.2\varepsilon_t,\qquad
+ y_t=\exp\!\left(\frac{h_t}{2}\right)\eta_t,\]</span>，新息相互独立且服从标准正态分布，<span class="math inline">\(h_0\sim N(-.5,\frac{.2^2}{1-.95^2})\)</span> 为平稳状态。在日期 <span class="math inline">\(0,\ldots,119\)</span> 生成观测，所有滤波运行均使用同一历史。目标为 <span class="math inline">\(\Var_U[\log\widehat L_N(y;\theta,U)\mid y,\theta]\)</span>，其中 <span class="math inline">\(U\)</span> 包含粒子初始化、传播和重采样抽样。无偏初始化与多项式重采样使 <span class="math inline">\(\widehat L_N\)</span> 成为似然的无偏非负估计量。对数凹性给出 <span class="math inline">\(\E_U\log\widehat L_N\leq\log L\)</span>；所报告统计量针对这一固定数据实验下的对数估计方差。</p>
+<p>对每个 <span class="math inline">\(N\in\{100,500,2000\}\)</span>，运行400个独立自助滤波器。从同一平稳分布初始化粒子，以初始日期观测密度为初始粒子赋权，在每个非最终观测之后作多项式重采样，并通过转移传播选定状态。每个日期使用log-sum-exp保留 <span class="math inline">\(\log(\frac1N\sum_i g(y_t\mid h_t^i))\)</span>，再将这些对数增量相加。1,200个估计来自独立滤波运行。样本方差为 <span class="math display">\[s^2_{\log\widehat L}
+ =\frac1{R-1}\sum_{r=1}^{R}
+  (\log\widehat L_N^{(r)}-\overline{\log\widehat L_N})^2,
+ \qquad R=400.\]</span>。为评估该方差估计的蒙特卡洛精度，对400个独立对数估计重抽样2,000次。所示区间包含这些自助方差的2.5和97.5百分位数，描述蒙特卡洛方差计算的不确定性。</p>
+<div class="center">
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(s^2_{\log\widehat L}\)</span></th>
+<th style="text-align: right;">MC 95%区间</th>
+<th style="text-align: right;"><span class="math inline">\(Ns^2_{\log\widehat L}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0.57678</td>
+<td style="text-align: right;">[0.49535, 0.66090]</td>
+<td style="text-align: right;">57.678</td>
+</tr>
+<tr>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">0.12931</td>
+<td style="text-align: right;">[0.11054, 0.14967]</td>
+<td style="text-align: right;">64.657</td>
+</tr>
+<tr>
+<td style="text-align: right;">2000</td>
+<td style="text-align: right;">0.02993</td>
+<td style="text-align: right;">[0.02535, 0.03443]</td>
+<td style="text-align: right;">59.869</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>估计的对数方差由 <span class="math inline">\(0.57678\)</span>（对应 <span class="math inline">\(N=100\)</span>）降至 <span class="math inline">\(0.02993\)</span>（对应 <span class="math inline">\(N=2000\)</span>），相差 <span class="math inline">\(19.27\)</span> 倍。对应的 <span class="math inline">\(Ns^2_{\log\widehat L}\)</span> 值为 <span class="math inline">\(57.678\)</span>、<span class="math inline">\(64.657\)</span> 和 <span class="math inline">\(59.869\)</span>。因此，该实验量化了指定样本和参数向量下粒子预算对对数密度噪声的影响。重复独立运行直接揭示这一噪声，为后续似然比较采用的粒子数提供数值依据。</p>
+<h2 id="particle-parameter-estimation-and-smoothing"><span class="section-number">14.5</span> 粒子参数估计与平滑</h2>
+<p>在粒子随机性空间上推导伪边际转移。令 <span class="math inline">\(U\)</span> 表示全部传播与重采样随机性，其密度或概率分布为 <span class="math inline">\(m_\theta(u)\)</span>。假设 <span class="math inline">\(\widehat L(\theta,u)\geq0\)</span> 且 <span class="math inline">\(\int\widehat L(\theta,u)m_\theta(u)\,du=L(\theta)\)</span>。采用适当参数先验，证据 <span class="math inline">\(Z\)</span> 有限且为正。定义扩展目标 <span class="equation-wrap"><span class="math-anchor" id="eq:14-rev-extended-target"></span><span class="math display">\[\begin{equation}
+\tag{14.12}
+ \widetilde\pi(\theta,u\mid y)
+ =\frac{\widehat L(\theta,u)\pi(\theta)m_\theta(u)}{Z}.
+\end{equation}\]</span></span>。积分消去 <span class="math inline">\(u\)</span>，恢复精确参数后验。提议 <span class="math inline">\(\theta^\star\)</span>，其分布为 <span class="math inline">\(q\)</span>，再抽取 <span class="math inline">\(u^\star\)</span>，其分布为 <span class="math inline">\(m_{\theta^\star}\)</span>。在Metropolis比率中，两个模拟分布因子与各自提议概率约去。剩余比率使用估计似然、先验密度和逆向正向参数提议。</p>
+<p>在伪边际链中，似然随机变量作为当前状态的一部分随参数一同转移。其在 <span class="math inline">\(U\)</span> 下的条件分布被 <span class="math inline">\(\widehat L(\theta,U)\)</span> 相对于 <span class="math inline">\(m_\theta\)</span> 倾斜。遭遇拒绝时，同时保留参数和该似然估计。这保持了约去证明所使用的增广目标分布。异常高的已接受估计随后可能使链停留在该状态，因为后续常规估计获得的接受概率较低。</p>
+<p>因此，有限粒子数通过估计似然比的分布影响效率。非负无偏估计量提供精确目标论证；有用的采样仍需要不可约性、常返性与充分探索。增加粒子会以额外计算成本减少某些蒙特卡洛波动。更好的提议可以在粒子数不变时减少波动。计算上应优化每单位工作量所得后验汇总的精度，并针对所关注的经济函数评估。</p>
+<p>粒子 Metropolis–Hastings 将 MCMC 链的状态扩展为包含粒子滤波器内部生成的随机抽样：在每个候选参数处重新运行一次滤波器，并将非负无偏似然估计代入接受率。在相应的扩展目标下，任何有限粒子数都会将精确后验保留为不变参数边际分布 <span class="citation" data-cites="AndrieuDoucetHolenstein2010">(<a href="ch14.html#ref-AndrieuDoucetHolenstein2010" role="doc-biblioref">Andrieu et al. 2010</a>)</span>，而粒子数的选择决定了计算效率——其有限次运行精度应当通过函数蒙特卡洛误差及固定参数下的重复似然求值来核验。</p>
+<p>较晚日期的滤波粒子可能只有很少不同的早期祖先。重复重采样消除旧谱系，造成路径退化。准确的当前状态滤波，可以与较差的完整历史路径估计并存。后向模拟、粒子平滑器与粒子吉布斯方法，通过额外计算与假设处理这一问题。应根据祖先多样性与所选平滑计算评估历史路径精度。</p>
+<figure id="fig:14-particle" data-latex-placement="tbp">
+<img src="../../../results/figures/particle_filter.svg" alt="在给定的模拟线性高斯模型下，用精确解检验粒子滤波。左图比较粒子滤波与卡尔曼滤波均值，右图给出十二次独立运行粒子滤波所得的对数似然误差。两图分别衡量状态估计和似然计算的准确程度。">
+<figcaption><strong>图 14.1。</strong> 使用模拟观测，将粒子滤波器与精确线性高斯基准核对。左图比较粒子滤波与卡尔曼滤波的均值。右图显示十二次独立粒子运行的对数似然误差。两图分别在指定模拟高斯分布下评估状态估计与似然精度。</figcaption>
+</figure>
+<p>平滑需要在以后观测到来后获得关于过去状态的信息。在隐马尔可夫结构下，固定下一期状态，后向条件密度正比于 <span class="math inline">\(\pi_t(x_t)f(x_{t+1}\mid x_t)\)</span>。因此，使用日期 <span class="math inline">\(t\)</span> 的粒子时，后向采样权重正比于 <span class="math inline">\(W_t^if(x_{t+1}^\star\mid x_t^i)\)</span>。先从最终加权粒子群抽样，再按这些权重向后抽样。该方法可以重新连接早期粒子，无需只沿已保存的正向谱系回溯。其有限粒子群结果近似平滑分布。</p>
+<p>谱系路径退化不同于当期权重坍缩。重复重采样会使许多当期粒子拥有相同早期祖先。新转移补充局部多样性，因此当前状态估计可以保持准确。此时，早期状态路径估计保留的祖先支撑很少。历史路径有意义时，应跟踪若干选定滞后处不同祖先的数量。固定滞后平滑器限制后向信息窗口，引入滞后截断近似，其大小取决于模型的遗忘性质。</p>
+<p>进行非线性历史分解时，应在分配贡献之前定义冲击干预和参考历史。在保持经济恒等式的同时，在这些反事实下重新求解转移过程。所得贡献取决于所指定的比较路径。线性基准提供精确的可加性检验；非线性扩展则需要各自的反事实定义。</p>
+<h2 id="python-workshop-exact-benchmarks-before-nonlinear-estimation"><span class="section-number">14.6</span> Python实践：非线性估计之前的精确基准</h2>
+<p>从转移矩阵为 <span class="math inline">\(2\times2\)</span>、各状态下观测密度已知的隐马尔可夫模型开始。矩阵预测与密度加权重新归一化给出精确滤波器。随着 <span class="math inline">\(N\)</span> 增加，将其状态概率和似然与粒子估计进行比较。独立重复运行度量围绕精确解的积分离散度。</p>
+<p>随后，对第 <a href="ch11.html#ch:11" data-reference-type="ref" data-reference="ch:11" title="Printed PDF page 171">11</a> 章的线性高斯模型运行自助粒子滤波器。将重复似然水平估计与精确卡尔曼似然比较，必要时采用稳定的重新缩放。另将平均对数似然与精确对数似然比较，以衡量上述詹森偏差。核对模拟重采样后代数是否具有要求的条件均值，以及每个日期的归一化权重之和是否为一。</p>
+<p>最后实现随机波动率示例。明确粒子数量、重采样规则和观测单位。将权重集中度与不同父代数量同滤波状态一并绘制。在尝试MCMC之前，先在固定参数处重复计算似然。增加 <span class="math inline">\(N\)</span> 直至精度满足预期推断比较的要求，再检查波动率持续性与预测尾部概率的有效样本量。</p>
+<p>实践的首项比较应使用转移概率与状态特定观测密度均已知的两状态模型。计算每个日期的精确预测概率、似然因子与后验概率。运行独立粒子滤波器，比较相同对象。改变制度概率和测量精度，构造常规与权重高度集中的两类情形。</p>
+<p>第二项比较使用具有精确卡尔曼密度的线性高斯状态模型。保留对数似然差异，以进行稳定比较；相对似然取指数后为有限值时，也保留该值。后代期望与滤波精度应分别核对。保留均值的重采样程序可以具有不利的有限运行方差；正确归一化可以与错误转移矩阵并存。独立检验可定位哪个恒等式失效。</p>
+<p>对于随机波动率模型，记录观测单位、平稳初始分布、粒子数量、提议分布、重采样阈值和保留的状态摘要。在尝试参数MCMC之前，先在固定参数处重复计算似然。这些计算结果的变异是给定同一数据集下的计算诊断。后验状态区间带表示模型下的经济不确定性，链蒙特卡洛误差则表示其摘要统计量的数值不确定性。</p>
+<p>粒子方法扩展了可数值求值的观测分布范围。其有效性来自密度比率、概率传输及所保留的归一化常数。其实用精度来自相关状态的覆盖与受控模拟波动。接下来的真实经济周期应用回到精确高斯观测计算，以便在加入其他非线性机制之前，检查从均衡到估计的完整链条。</p>
+<p>保持观测样本固定，分别使用 100、500 和 2,000 个粒子重现第 <a href="ch14.html#sec:14-particle-variance-workshop" data-reference-type="ref" data-reference="sec:14-particle-variance-workshop" title="Printed PDF page 236">14.4.1</a> 节。度量独立滤波重复运行之间的对数似然方差，再将其变化与粒子数倒数缩放规律比较。重复该实验可以量化这一方差比较的蒙特卡洛精度。</p>
+<figure id="fig:round2-14" data-latex-placement="tbp">
+<img src="../../../results/figures/particle_estimate_dispersion.svg" alt="模拟数据：同一随机波动率样本下独立粒子滤波的对数似然。每个粒子数包含 400 次独立滤波运行。箱体跨越四分位距，中心线显示中位数，须线延伸至 1.5 倍四分位距内的最极端观测，圆点显示其余运行。">
+<figcaption><strong>图 14.2。</strong> 模拟数据：同一随机波动率样本下独立粒子滤波的对数似然。每个粒子数设置包含 400 次独立滤波运行。箱体跨越四分位距，中心线显示中位数。须线延伸至 1.5 倍四分位距内的最极端观测值。散点显示其余运行结果。</figcaption>
+</figure>
+<h2 id="further-reading"><span class="section-number">14.7</span> 延伸阅读</h2>
+<p><span class="citation" data-cites="GordonSalmondSmith1993">Gordon et al. (<a href="ch14.html#ref-GordonSalmondSmith1993" role="doc-biblioref">1993</a>)</span> 引入自助滤波方法。<span class="citation" data-cites="DoucetDeFreitasGordon2001">Doucet et al. (<a href="ch14.html#ref-DoucetDeFreitasGordon2001" role="doc-biblioref">2001</a>)</span> 和 <span class="citation" data-cites="DelMoral2004">Del Moral (<a href="ch14.html#ref-DelMoral2004" role="doc-biblioref">2004</a>)</span> 发展序贯蒙特卡洛方法及其概率基础。<span class="citation" data-cites="FernandezVillaverdeRubioRamirez2007">Fernández-Villaverde and Rubio-Ramírez (<a href="ch14.html#ref-FernandezVillaverdeRubioRamirez2007" role="doc-biblioref">2007</a>)</span> 将非线性似然方法应用于DSGE模型。<span class="citation" data-cites="AndrieuDoucetHolenstein2010">Andrieu et al. (<a href="ch14.html#ref-AndrieuDoucetHolenstein2010" role="doc-biblioref">2010</a>)</span> 确立粒子MCMC方法。</p>
+<h2 id="exercises:ch14"><span class="section-number">14.8</span> 习题</h2>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 14.1（重要性权重）。</strong></p>
+</div>
+<p><span id="ex:14-1" data-label="ex:14-1"></span><span class="sans-serif">[D] 难度 2</span> 从目标路径密度与提议路径密度之比推导 <a href="ch14.html#eq:14-general-weight" data-reference-type="eqref" data-reference="eq:14-general-weight" title="Printed PDF page 228">(14.4)</a>。解释自助提议为什么约去转移密度，以及使用观测引导提议时，遗漏密度修正为什么会改变目标。</p>
+<p><a href="../answers/ch14.html#answer:14-1" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 14.2（重采样与多样性）。</strong></p>
+</div>
+<p><span id="ex:14-2" data-label="ex:14-2"></span><span class="sans-serif">[D] 难度 1</span> 四个粒子的归一化权重为 <span class="math inline">\((0.1,0.2,0.3,0.4)\)</span>。计算权重有效样本量及多项式重采样下的期望后代数。若某个单独区域总权重为 <span class="math inline">\(p\)</span>，在 <span class="math inline">\(N\)</span> 次多项式抽样中没有任何后代的概率是多少？</p>
+<p><a href="../answers/ch14.html#answer:14-2" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 14.3（似然无偏性）。</strong></p>
+</div>
+<p><span id="ex:14-3" data-label="ex:14-3"></span><span class="sans-serif">[D] 难度 2</span> 对只有一个粒子、两项观测的自助滤波器，直接证明观测权重乘积的期望等于精确的双观测似然。解释这一恒等式为什么不代表对数似然无偏。</p>
+<p><a href="../answers/ch14.html#answer:14-3" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 14.4（波动率信息）。</strong></p>
+</div>
+<p><span id="ex:14-4" data-label="ex:14-4"></span><span class="sans-serif">[D] 难度 2</span> 推导 <a href="ch14.html#eq:14-sv-weight" data-reference-type="eqref" data-reference="eq:14-sv-weight" title="Printed PDF page 233">(14.10)</a>、其对 <span class="math inline">\(h\)</span> 的导数，以及非零观测下使其最大的 <span class="math inline">\(h\)</span>。解释仅用 <span class="math inline">\(y_t\)</span> 条件均值更新的滤波器为什么可能无法学习波动率，并区分单次观测似然最大值与后验众数。</p>
+<p><a href="../answers/ch14.html#answer:14-4" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 14.5（最优一步提议）。</strong></p>
+</div>
+<p><span id="ex:14-5" data-label="ex:14-5"></span><span class="sans-serif">[D] 难度 2</span> 固定祖先 <span class="math inline">\(z\)</span>，推导正比于 <span class="math inline">\(f(x\mid z)g(y\mid x)\)</span> 的提议，证明其重要性权重在不同目标状态抽样间恒定。用柯西–施瓦茨不等式证明其条件权重方差最小。解释还剩下哪种祖先波动。</p>
+<p><a href="../answers/ch14.html#answer:14-5" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 14.6（扩展后验）。</strong></p>
+</div>
+<p><span id="ex:14-6" data-label="ex:14-6"></span><span class="sans-serif">[D] 难度 3</span> 设 <span class="math inline">\(\widehat L(\theta,U)\)</span> 非负且在模拟分布 <span class="math inline">\(m_\theta\)</span> 下无偏。推导 <a href="ch14.html#eq:14-rev-extended-target" data-reference-type="eqref" data-reference="eq:14-rev-extended-target" title="Printed PDF page 237">(14.12)</a> 的参数边际，以及每个候选参数处生成新 <span class="math inline">\(U\)</span> 时的Metropolis比率。解释拒绝时刷新当前似然为什么改变算法。</p>
+<p><a href="../answers/ch14.html#answer:14-6" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 14.7（波动率单位）。</strong></p>
+</div>
+<p><span id="ex:14-7" data-label="ex:14-7"></span><span class="sans-serif">[D] 难度 2</span> 若随机波动率观测转换为 <span class="math inline">\(\widetilde y=cy\)</span>，其中 <span class="math inline">\(c\)</span> 为正，推导相应状态与参数变换。说明观测密度如何随单位变化，以及先验位置作何变化才能保留相同经济先验。</p>
+<p><a href="../answers/ch14.html#answer:14-7" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 14.8（后向粒子概率）。</strong></p>
+</div>
+<p><span id="ex:14-8" data-label="ex:14-8"></span><span class="sans-serif">[D] 难度 2</span> 对隐马尔可夫模型推导 <span class="math inline">\(p(x_t\mid x_{t+1},y_{1:T})\propto p(x_t\mid y_{1:t})f(x_{t+1}\mid x_t)\)</span>。给出所得粒子后向权重。解释为什么当期粒子等权不足以确立早期历史多样，并为这一独立问题指定诊断。</p>
+<p><a href="../answers/ch14.html#answer:14-8" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<p><a href="../answers/ch14.html#answers:ch14">阅读参考答案。</a></p>
+<h2 class="unnumbered" id="bibliography">参考文献</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-AndrieuDoucetHolenstein2010" class="csl-entry" role="listitem">
+Andrieu, Christophe, Arnaud Doucet, and Roman Holenstein. 2010. <span>“Particle <span>Markov</span> Chain <span>Monte Carlo</span> Methods.”</span> <em>Journal of the Royal Statistical Society: Series B (Statistical Methodology)</em> 72 (3): 269–342. <a href="https://doi.org/10.1111/j.1467-9868.2009.00736.x">https://doi.org/10.1111/j.1467-9868.2009.00736.x</a>.
+</div>
+<div id="ref-DelMoral2004" class="csl-entry" role="listitem">
+Del Moral, Pierre. 2004. <em>Feynman–Kac Formulae: Genealogical and Interacting Particle Systems with Applications</em>. Springer. <a href="https://doi.org/10.1007/978-1-4684-9393-1">https://doi.org/10.1007/978-1-4684-9393-1</a>.
+</div>
+<div id="ref-DoucetDeFreitasGordon2001" class="csl-entry" role="listitem">
+Doucet, Arnaud, Nando de Freitas, and Neil Gordon, eds. 2001. <em>Sequential <span>Monte Carlo</span> Methods in Practice</em>. Springer. <a href="https://doi.org/10.1007/978-1-4757-3437-9">https://doi.org/10.1007/978-1-4757-3437-9</a>.
+</div>
+<div id="ref-FernandezVillaverdeRubioRamirez2007" class="csl-entry" role="listitem">
+Fernández-Villaverde, Jesús, and Juan F. Rubio-Ramírez. 2007. <span>“Estimating Macroeconomic Models: A Likelihood Approach.”</span> <em>Review of Economic Studies</em> 74 (4): 1059–87. <a href="https://doi.org/10.1111/j.1467-937x.2007.00437.x">https://doi.org/10.1111/j.1467-937x.2007.00437.x</a>.
+</div>
+<div id="ref-GordonSalmondSmith1993" class="csl-entry" role="listitem">
+Gordon, N. J., D. J. Salmond, and A. F. M. Smith. 1993. <span>“Novel Approach to Nonlinear/Non-<span>Gaussian</span> <span>Bayesian</span> State Estimation.”</span> <em>IEE Proceedings F (Radar and Signal Processing)</em> 140 (2). <a href="https://doi.org/10.1049/ip-f-2.1993.0015">https://doi.org/10.1049/ip-f-2.1993.0015</a>.
+</div>
+</div>
+</article>
+<nav class="page-turns" aria-label="继续阅读"><a rel="prev" href="ch13.html"><span>上一章</span>贝叶斯估计与后验诊断</a><a rel="next" href="ch15.html"><span>下一章</span>一个估计的真实经济周期模型</a></nav><footer class="reader-footer"><a href="../index.html">全部章节</a><a href="ch14.html#main">返回顶部</a><p>支持中英文与离线阅读。</p><div class="creator-credit"><span class="credit-lead">由</span> <strong>Jiacheng Zheng</strong><span class="credit-suffix"> 制作</span> <a href="https://karcen.github.io/zhengjiacheng.github.io/" target="_blank" rel="noopener"><strong>联系我</strong></a></div></footer></main>
+<aside class="on-this-page" aria-label="本页目录"><h2>本页目录</h2><nav><ol><li class="toc-level-2"><a href="ch14.html#the-filtering-problem-beyond-gaussianity">超出高斯分布的滤波问题</a></li><li class="toc-level-2"><a href="ch14.html#importance-sampling-and-sequential-weights">重要性采样与序贯权重</a></li><li class="toc-level-2"><a href="ch14.html#an-unbiased-likelihood-and-a-biased-log-likelihood">无偏似然与有偏对数似然</a></li><li class="toc-level-2"><a href="ch14.html#worked-nonlinear-example-stochastic-volatility">非线性详例：随机波动率</a></li><li class="toc-level-3"><a href="ch14.html#sec:14-particle-variance-workshop">固定样本下的粒子对数似然方差测量</a></li><li class="toc-level-2"><a href="ch14.html#particle-parameter-estimation-and-smoothing">粒子参数估计与平滑</a></li><li class="toc-level-2"><a href="ch14.html#python-workshop-exact-benchmarks-before-nonlinear-estimation">Python实践：非线性估计之前的精确基准</a></li><li class="toc-level-2"><a href="ch14.html#further-reading">延伸阅读</a></li><li class="toc-level-2"><a href="ch14.html#exercises:ch14">习题</a></li><li class="toc-level-2"><a href="ch14.html#bibliography">参考文献</a></li></ol></nav></aside></div><p class="visually-hidden" id="reader-status" role="status" aria-live="polite"></p></body></html>

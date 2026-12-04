@@ -1,0 +1,51 @@
+\section{Euler conditions and the endogenous grid}
+\label{sec:ch16-conditional-continuous}
+\label{sec:ch16-eem-algorithm}
+
+Fix the discrete action $d$ and a state $x$. The agent solves:
+\begin{equation}
+  \max_{c \in \mathcal{C}(d)} \left\{ \underbrace{u(d, c, x; \theta)}_{\text{flow utility}} + \underbrace{\beta \E[V^*(x') \mid x, d, c]}_{\text{continuation}} \right\}.
+  \label{eq:ch16-cont-problem}
+\end{equation}
+Under the differentiable transition representation in \cref{sec:ch16-model-timing}, an interior solution satisfies:
+\begin{equation}
+  \underbrace{\frac{\partial u}{\partial c}(d, c, x; \theta)}_{\text{current marginal payoff}} + \beta \E\left[\frac{\partial V^*}{\partial x'}(x') \cdot \frac{\partial x'}{\partial c} \,\bigg|\, x, d, c\right] = 0.
+  \label{eq:ch16-foc-cont}
+\end{equation}
+In the canonical savings model with $d \in \{0,1\}$ denoting employment status and $c_t = a_{t+1}$ (next-period assets) as the continuous choice, the state transition is $x_{t+1} = c_t$ directly, so $\frac{\partial x'}{\partial c} = 1$. The first-order condition then becomes the Euler equation\idx{euler equation}:
+\begin{equation}
+  \underbrace{-\frac{\partial u}{\partial c}(d, c, x; \theta)}_{\text{marginal saving cost}} = \beta \E\left[\frac{\partial V^*}{\partial a}(a') \,\bigg|\, x, d, c\right].
+  \label{eq:ch16-euler}
+\end{equation}
+The left side is the marginal utility cost of saving one more unit today (foregone consumption). Because $u$ is here written as a function of the continuous choice $c = a'$, $\frac{\partial u}{\partial c}$ is negative and $-\frac{\partial u}{\partial c}$ is the marginal utility of the foregone current consumption. For this savings representation, substitute $x'=a'=c$ and $\frac{\partial a'}{\partial c}=1$ into the preceding condition to obtain $u_c+\beta\E[V^*_a]=0$. Moving $u_c$ across the equality gives the displayed Euler equation. If exogenous variables $z'$ remain in the state, their transition is still integrated conditional on current $z$; it is only the asset coordinate that equals the control.
+
+The right side is the expected marginal value of an additional unit of assets tomorrow. At the optimum these are equal.
+
+A direct approach to solving equation~(\ref{eq:ch16-foc-cont}) is to fix a grid $\{x^1, \ldots, x^n\}$ on the state space, compute $V^*$ on this grid, and then solve the first-order condition numerically for $c^*(d, x^j)$ at each grid point. Each function evaluation requires interpolating $V^*$ and its derivative, and the root-finding step must be repeated for every grid point and every discrete action at every iteration of the value function algorithm.
+
+This direct approach is computationally expensive because fixing the grid on $x$ requires a numerical root-finding step for $c^*$ at every grid point. For models in which $x_{t+1} = c_t$ (so that the savings choice equals the next-period endogenous state), \citet{Carroll2006} showed that the problem can instead be inverted: fix a grid of post-decision states $c$ and recover the current state $x$ that makes each $c$ optimal. This inversion yields the endogenous grid method (EGM)\idx{endogenous grid method}, which replaces repeated root-finding with direct function evaluation.
+
+Suppose the state transition is $x_{t+1} = c_t$ when $d_t = 1$ (the agent chooses next-period assets directly), and the state is $(a_t, z_t)$ where $a_t$ are current assets and $z_t$ are exogenous variables. The first-order condition~(\ref{eq:ch16-euler}) for the continuous choice gives:
+\begin{equation}
+  \underbrace{-\frac{\partial u}{\partial c}(d, c, x; \theta)}_{\text{marginal saving cost}} = \beta \E[\frac{\partial V^*}{\partial a}(c, z') \mid z],
+  \label{eq:ch16-egm-foc}
+\end{equation}
+where the right-hand side is evaluated at $a' = c$ (next-period assets equal current savings choice).
+
+Fix a grid $\{c^1, \ldots, c^n\}$ on the continuous action space. At each $c^j$, the current iterate of $V^*$ supplies the expected marginal value $\text{RHS}^j = \beta \E[\frac{\partial V^*}{\partial a}(c^j, z') \mid z]$. Solving $-u_c(d,c^j,x^j;\theta)=\text{RHS}^j$ for $x^j$ while holding $c^j=a'^j$ fixed gives the current state at which $c^j$ is optimal. The pair $(x^j, c^j)$ then lies on the policy for this continuation approximation. The inversion is an evaluation when the inverse is available in closed form or cheaply tabulated, as when $u$ is concave in consumption and $c$ maps to current consumption through the budget constraint. The result is an endogenous grid $\{x^j\}$ at which the Euler condition holds for the current numerical continuation approximation. This inversion removes pointwise root searches; quadrature and interpolation determine the remaining numerical error.
+
+The endogenous grid $\{x^j\}$ is not a fixed Cartesian grid; it depends on the current iterate of $V^*$ and shifts across value function iterations. To evaluate $c^*(x)$ at an arbitrary query point $x$, one must interpolate the pairs $\{(x^j, c^j)\}$. On a monotone endogenous-grid branch, standard one-dimensional linear or cubic interpolation applies directly.
+
+On an interval $[\underline c,\overline c]$, a differentiable conditional objective has the necessary first-order conditions
+\[
+\begin{aligned}
+ F_{d,c}(c;x)+\lambda_L-\lambda_U&=0,\\
+ \lambda_L(c-\underline c)=0,\qquad
+ \lambda_U(\overline c-c)&=0,\qquad \lambda_L,\lambda_U\geq0.
+\end{aligned}
+\]
+Thus an interior candidate has $F_{d,c}=0$, a lower-bound candidate has $F_{d,c}\leq0$, and an upper-bound candidate has $F_{d,c}\geq0$. These are local necessary conditions; nonconcavity still requires comparing candidate values. At kinks, use the relevant one-sided changes in the original objective.
+
+At a borrowing constraint\idx{borrowing constraint}, add the constrained consumption branch and check its Euler inequality; extrapolating an unconstrained rule is not generally a solution. In a deterministic discrete-choice limit, branch crossings can produce a value kink. Positive extreme-value scale smooths that crossing when the branches are differentiable, while concavity and a monotone conditional endogenous grid remain separate properties. Section~\ref{sec:ch16-eem-algorithm} compares competing continuous-policy segments and the constrained alternatives before forming the discrete-choice logsum.
+
+The basic EGM requires an invertible marginal-utility condition and a resource relation from which the current asset state can be recovered. In the canonical savings model, the Euler equation gives consumption at a fixed next-asset point, and the budget constraint gives current assets. The transition itself need not be inverted. If no inexpensive inverse exists, numerical inversion can recover part of the computational gain. A continuous choice that changes the future shock law also changes the continuation derivative; any EGM adaptation must account for that distributional effect.

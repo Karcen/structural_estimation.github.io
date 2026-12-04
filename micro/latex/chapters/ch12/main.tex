@@ -1,0 +1,848 @@
+\chapter{Conditional choice probabilities, two-step estimation, and policy iteration}
+\label{ch:ccp-methods}\label{ch:ccp}\label{ch:ccp-policy-iteration}
+\chaptercode{12}
+
+\section{Observed probabilities and recovered value differences}
+\label{sec:ch12-opening}
+\label{sec:ch12-policy-object}
+\label{sec:ch12-inversion}
+\label{sec:ch12-worked-bin}
+
+\lettrine{T}{he} highest occupied mileage bin in the processed Madison teaching extract contains 27 monthly decisions, three of which are replacements. Although its observed replacement fraction of 0.1111 lies far above the fraction in the middle of the mileage distribution, the corresponding 95\% Wilson interval runs from 0.0385 to 0.2806.
+
+Meanwhile, the two lowest bins contain thousands of decisions and no replacements at all, leaving several accounts possible. The population replacement probability may rise sharply at high mileage, yet the final bin's fraction may also be high simply because 27 observations leave substantial sampling variation, or because a coarse state pools buses with different histories, routes, or mechanical conditions. Because a smooth structural curve can pass through this record under any of those accounts, distinguishing them requires examining the number of decisions behind each probability, the neighboring-state pattern, within-bus histories, post-action transitions, and stability under alternative state definitions. An empirical probability becomes a structural value comparison only under maintained restrictions.
+
+\citet{HotzMiller1993} supplied a direct way to make that conversion explicit: treat conditional choice probabilities (CCPs) as intermediate structural objects that reveal choice-specific value differences under a maintained shock distribution. Part of the optimal policy can then be estimated before the payoff parameters are chosen, providing an input to the remaining dynamic calculation.
+
+To recover a value comparison from these frequencies, first specify the population policy and the shocks that generate it.
+
+Let the finite state be \(X_t\in\mathcal X\) and the action be
+\(D_t\in\mathcal D=\{0,1,\ldots,J\}\).
+Action 0 is the reference action.
+The deterministic choice-specific value is
+\begin{equation}
+  v_d(x;\theta,V)
+  =
+  \underbrace{u_d(x;\theta)}_{\text{current payoff}}
+  +\underbrace{\beta\sum_{x'}P_d(x,x')V(x')}_{\text{continuation}}.
+  \label{eq:ch12-choice-specific-value}
+\end{equation}
+
+Assume additive Type-I extreme-value shocks with common scale one, conditional independence, and a state sufficient for future payoffs and transitions.
+The optimal CCP is
+\begin{equation}
+  p_d(x;\theta)
+  =
+  \underbrace{\frac{\exp\{v_d(x;\theta,V_\theta)\}}
+  {\sum_{j\in\mathcal D}\exp\{v_j(x;\theta,V_\theta)\}}}_{\text{dynamic logit rule}}.
+  \label{eq:ch12-softmax}\labelalias{eq:ch15-logit-ccp}{eq:ch12-softmax}
+\end{equation}
+
+The policy is a population conditional probability; the cell frequency in a finite sample estimates it only under a particular state partition and sampling design.
+When the state is continuous or high dimensional, a parametric model, sieve, kernel, tree, or another probability estimator must replace raw frequencies.
+
+\begin{databox}{The code boundary}
+The canonical CCP implementation provides probability inversion\idx{probability inversion}, policy-induced transitions, fixed-policy evaluation, a best-response map, and policy iteration for a finite-state binary model.
+Its scope ends with those transformations.
+A complete empirical estimator would also require a first-stage probability model, smoothing or trimming rules, a second-stage criterion, and an uncertainty calculation.
+\end{databox}
+
+The maintained softmax representation permits an explicit inversion of relative values.
+
+Divide the CCP for action \(d\) by the CCP for the reference action.
+The common softmax denominator cancels:
+\begin{equation}
+  \frac{p_d(x)}{p_0(x)}
+  =
+  \exp\{v_d(x)-v_0(x)\}.
+  \label{eq:ch12-odds}
+\end{equation}
+Taking logs gives
+\begin{equation}
+  \Delta v_d(x)
+  :=
+  v_d(x)-v_0(x)
+  =
+  \underbrace{\log p_d(x)-\log p_0(x)}_{\text{observable log odds}}.
+  \label{eq:ch12-hm-inversion}\labelalias{eq:ch15-system-inversion}{eq:ch12-hm-inversion}
+\end{equation}
+
+\begin{proposition}[CCPs identify relative choice-specific values]
+\label{prop:ch12-inversion}
+At a state \(x\), suppose every CCP is strictly between zero and one, the probabilities sum to one, and the additive shocks follow the maintained unit-scale Type-I extreme-value distribution.
+Then the CCP vector uniquely determines every value difference \(v_d(x)-v_0(x)\).
+It does not determine a common additive level shared by all choice-specific values.
+\end{proposition}
+
+\begin{proof}
+Equation \eqref{eq:ch12-odds} gives one odds ratio for every nonreference action.
+Its logarithm yields the stated difference.
+Adding the same number to all choice-specific values changes neither the odds ratios nor the CCPs, so their common level remains unrestricted by current choices.
+\end{proof}
+
+For a binary keep-replace decision, let \(p_1(x)\) be the replacement probability.
+Then
+\begin{equation}
+  v_1(x)-v_0(x)
+  =
+  \log\frac{p_1(x)}{1-p_1(x)}.
+  \label{eq:ch12-binary-inversion}\labelalias{eq:ch15-hm-inversion}{eq:ch12-binary-inversion}
+\end{equation}
+The recovered difference combines current replacement cost with the future value of resetting mileage. Separating them requires the transition law and restrictions on payoffs.
+
+The sparse final bus bin illustrates what that inversion does to sampling variation.
+
+Using the final binned frequency as if it were a CCP gives
+\begin{equation}
+  \widehat{\Delta v}
+  =
+  \log\frac{\frac{3}{27}}{\frac{24}{27}}
+  =
+  -2.0794.
+  \label{eq:ch12-last-bin-logodds}
+\end{equation}
+Because log-odds is monotone, transforming the Wilson endpoints gives
+\[
+  [-3.2173,-0.9416].
+\]
+The transformed interval is descriptive for one pooled bin.
+It is not a confidence interval for a replacement-cost parameter.
+
+The derivative quantifies how probability error enters that value comparison.
+
+\begin{proposition}[Local amplification by log-odds]
+\label{prop:ch12-logodds-sensitivity}
+For \(p\in(0,1)\), let \(\Delta v(p)=\log\!\left(\frac{p}{1-p}\right)\).
+Then
+\begin{equation}
+  \frac{\partial\Delta v(p)}{\partial p}
+  =
+  \frac{1}{p(1-p)}.
+  \label{eq:ch12-logodds-derivative}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The chain rule gives
+\[
+ \frac{\mathrm d}{\mathrm dp}\{\log p-\log(1-p)\}
+ =\frac{1}{p}-\frac{-1}{1-p}
+ =\frac{1-p+p}{p(1-p)}
+ =\frac{1}{p(1-p)}.
+\]
+Both logarithms and their derivatives are finite on \(p\in(0,1)\).
+\end{proof}
+
+The local amplification factor rises sharply near the boundary—from 4 at \(p=0.5\) to about 10.1 at \(p=0.1111\) and roughly 101 at \(p=0.01\)—so the same probability error produces a much larger value-difference error when choices are rare. At the boundary itself, a raw cell frequency of zero sends log-odds to minus infinity: clipping at 0.001 yields \(-6.9068\), whereas clipping at 0.01 yields \(-4.5951\). Because the analyst's floor dictates that finite value, it must be declared explicitly and varied in sensitivity checks.
+
+\section{Fixed-policy values and an implementation check}
+\label{sec:ch12-policy-evaluation}
+\label{sec:ch12-two-state-check}
+
+Inversion yields value differences, not the value level needed to price future states.
+The second ingredient is policy evaluation.
+Let \(p_d(x)\) be a fixed interior policy and define its induced transition matrix
+\begin{equation}
+  P^p(x,x')
+  :=
+  \underbrace{\sum_{d\in\mathcal D}p_d(x)P_d(x,x')}_{\text{policy-weighted transition}}.
+  \label{eq:ch12-policy-transition}
+\end{equation}
+Under the extreme-value normalization, define
+\begin{equation}
+  H(p)(x)
+  :=
+  -\sum_{d\in\mathcal D}p_d(x)\log p_d(x).
+  \label{eq:ch12-entropy}
+\end{equation}
+Use the shock-based policy rule from \cref{sec:ch10-policy-iteration}: after observing the extreme-value shocks, the agent chooses \(d\) to maximize \(\log p_d(x)+\varepsilon_d\). Under the centered location convention, its conditional selected-shock mean is \(-\log p_d(x)\), whose policy average is \(H(p)\). The entropy adjustment depends on this selection rule; independent random assignment of actions would omit it.
+The expected one-period return under this rule is
+\begin{equation}
+  r^p(x;\theta)
+  :=
+  \underbrace{\sum_dp_d(x)u_d(x;\theta)}_{\text{mean flow payoff}}+\underbrace{H(p)(x)}_{\text{selected shocks}}.
+  \label{eq:ch12-policy-return}
+\end{equation}
+
+The value of following \(p\) from now on solves
+\begin{equation}
+  V_\theta^p
+  =
+  \underbrace{r_\theta^p}_{\text{selected flow return}}+\underbrace{\beta P^pV_\theta^p}_{\text{continuation}}.
+  \label{eq:ch12-policy-bellman}
+\end{equation}
+
+\begin{proposition}[Unique fixed-policy value]
+\label{prop:ch12-policy-value}
+If \(P^p\) is row stochastic and \(\beta\in(0,1)\), then
+\begin{equation}
+  V_\theta^p
+  =
+  (I-\beta P^p)^{-1}r_\theta^p
+  \label{eq:ch12-policy-value}
+\end{equation}
+is the unique solution to \cref{eq:ch12-policy-bellman}.
+\end{proposition}
+
+\begin{proof}
+Row stochasticity gives \(\lVert P^p\rVert_\infty=1\). Thus
+\(\sum_{s=0}^{\infty}\beta^s(P^p)^s\) converges in operator norm, bounded
+termwise by the scalar geometric series \(\sum_{s=0}^{\infty}\beta^s\).
+For its partial sum \(S_K\), cancellation gives
+\[
+ (I-\beta P^p)S_K=S_K(I-\beta P^p)
+ =I-\beta^{K+1}(P^p)^{K+1}.
+\]
+The remainder has norm at most \(\beta^{K+1}\to0\), so the series limit
+is the two-sided inverse of \(I-\beta P^p\), as in
+\cref{sec:ch10-policy-iteration}. Rearrange \cref{eq:ch12-policy-bellman}
+as \((I-\beta P^p)V_\theta^p=r_\theta^p\) and multiply by this inverse
+to obtain \cref{eq:ch12-policy-value}. Any two solutions differ by a
+vector \(w=\beta P^pw\), so
+\(\lVert w\rVert_\infty\leq\beta\lVert w\rVert_\infty\), forcing
+\(w=0\).
+\end{proof}
+
+In the Neumann series, each power \((P^p)^s\) propagates current states \(s\) periods forward under the fixed policy.
+Policy evaluation sums the discounted flow payoffs and shock surplus along those future state distributions.
+
+Known primitives allow the policy-evaluation and improvement operations to be checked separately from estimation.
+
+The numerical example has two states and two actions.
+Its keep transitions are
+\[
+  P_0=
+  \begin{pmatrix}
+  0.8&0.2\\
+  0.1&0.9
+  \end{pmatrix},
+  \qquad
+  P_1=
+  \begin{pmatrix}
+  0.95&0.05\\
+  0.7&0.3
+  \end{pmatrix},
+\]
+with \(u_0=(0,-0.6)^{\top}\), \(u_1=(-2,-1.2)^{\top}\), and \(\beta=0.92\) in an artificial calculation, not a reduction of the bus panel.
+
+Evaluating the trial replacement policy \(p_1=(0.2,0.7)^{\top}\) gives
+\(V^p=(-0.1386,-0.8514)^{\top}\), with the linear-system residual equal to zero at displayed precision.
+One policy-improvement step gives replacement probabilities
+\((0.1299,0.4486)^{\top}\).
+The original trial policy is therefore not a best-response fixed point.
+
+Starting instead from \(p_1=(0.5,0.5)^{\top}\), the tested policy-iteration routine reaches
+\[
+  p_1^\star=(0.126993,\ 0.422811)^{\top}
+\]
+in six updates and returns a policy residual below \(6\times10^{-17}\).
+This exercise checks policy evaluation and improvement for known artificial primitives.
+It estimates no payoff parameter.
+
+\section{Payoff estimation, policy updates, and uncertainty}
+\label{sec:ch12-two-step}
+\label{sec:ch12-inference}
+\label{sec:ch12-npl}
+\label{sec:ch12-method-routes}
+
+Suppose flow utility is linear in parameters:
+\begin{equation}
+  u_d(x;\theta)=\underbrace{z_d(x)^{\top}\theta}_{\text{payoff index}}.
+  \label{eq:ch12-linear-utility}
+\end{equation}
+Given a first-stage policy \(p\), define
+\[
+  Z^p(x):=\sum_dp_d(x)z_d(x).
+\]
+Policy value becomes
+\begin{equation}
+  V_\theta^p
+  =
+  (I-\beta P^p)^{-1}\{\underbrace{Z^p\theta}_{\text{mean flow payoff}}+\underbrace{H(p)}_{\text{mean selected shock}}\}.
+  \label{eq:ch12-linear-policy-value}
+\end{equation}
+The policy value is affine in \(\theta\).
+
+For every nonreference action, optimality requires the inverted value difference to equal the structural difference:
+\begin{equation}
+  \log\frac{p_d(x)}{p_0(x)}
+  =
+  \underbrace{u_d(x;\theta)-u_0(x;\theta)}_{\text{flow payoff gap}}
+  +\underbrace{\beta\{P_d(x,\cdot)-P_0(x,\cdot)\}V_\theta^p}_{\text{continuation gap}}.
+  \label{eq:ch12-second-step-restriction}
+\end{equation}
+The substitution can be written row by row. Let \(S=|\mathcal X|\), let \(\theta\) have \(k\) entries, and let the \(S\times k\) matrix \(Z^p\) have row \(Z^p(x)^\top\). Write \(R^p=(I-\beta P^p)^{-1}\) and \(\Delta P_d(x)=P_d(x,\cdot)-P_0(x,\cdot)\), a \(1\times S\) row. For a supported state-action pair,
+\[
+\begin{aligned}
+ \delta_d(x)
+ &=\{z_d(x)-z_0(x)\}^\top\theta
+       +\beta\Delta P_d(x)R^p\{Z^p\theta+H(p)\}\\
+ &=\underbrace{\beta\Delta P_d(x)R^pH(p)}_{\text{shock contribution}}
+   +\underbrace{\left[\{z_d(x)-z_0(x)\}^\top+
+         \beta\Delta P_d(x)R^pZ^p\right]\theta}_{\text{payoff contribution}}.
+\end{aligned}
+\]
+Every term on the first line is a scalar. The bracket on the second line is a \(1\times k\) row; stacking these rows defines \(A\), and stacking the shock terms defines \(b\).
+
+Stack these restrictions over actions and supported states.
+With linear utility, they can be written
+\begin{equation}
+  \underbrace{\delta(p)}_{\text{inverted values}}=\underbrace{b(p,P)}_{\text{shock contribution}}+\underbrace{A(p,P)\theta}_{\text{payoff contribution}}.
+  \label{eq:ch12-linear-system}
+\end{equation}
+
+Let \(\widehat p\) and \(\widehat P\) be first-stage estimates.
+A minimum-distance second step is
+\begin{equation}
+  \widehat\theta_{\mathrm{CCP}}
+  =
+  \argmin_{\theta\in\ThetaSpace}
+  \left[
+    \widehat\delta-\widehat b-\widehat A\theta
+  \right]^{\top}
+  \underbrace{W_N}_{\text{distance weights}}
+  \left[
+    \widehat\delta-\widehat b-\widehat A\theta
+  \right],
+  \label{eq:ch12-ccp-estimator}
+\end{equation}
+where \(W_N\) is a declared positive definite weighting matrix.
+CCP estimators based on pseudo-likelihood\idx{pseudo-likelihood} or simulated continuation objects specify their corresponding second-stage criterion.
+
+\begin{proposition}[Identification in the linear CCP representation]
+\label{prop:ch12-rank}
+Fix the utility scale, utility location, discount factor, and shock distribution.
+Let \(p^\star\) and \(\mathcal P^\star=\{P_d^\star:d\in\mathcal D\}\) denote the population policy and action-specific transition laws.
+If \(A(p^\star,\mathcal P^\star)\) in \cref{eq:ch12-linear-system} has full column rank, then \(\theta\) is point identified from those population objects within the maintained model.
+If a nonzero vector \(a\) satisfies \(A(p^\star,\mathcal P^\star)a=0\), the CCP restrictions cannot distinguish \(\theta\) from \(\theta+a\) whenever both belong to the maintained parameter space.
+\end{proposition}
+
+\begin{proof}
+Full column rank makes the linear system have at most one parameter solution.
+If \(a\) lies in the null space, then
+\(A(\theta+a)=A\theta\), so the same value differences satisfy both parameter vectors.
+\end{proof}
+
+Identification of \(\theta\) comes from full-column-rank variation in current payoff shifters and action-specific continuation values over supported states, while sampling error in the estimated probabilities and transitions enters the second-stage payoff estimate through the affine system.
+
+Write the first-stage object as \(\eta=(p,P)\) and the second-stage sample condition as
+\begin{equation}
+  \widehat g_N(\widehat\theta,\widehat\eta)=0.
+  \label{eq:ch12-generated-condition}
+\end{equation}
+An expansion around the population values gives
+\begin{equation}
+  0
+  \approx
+  \widehat g_N(\theta_0,\eta_0)
+  +\underbrace{G_\theta(\widehat\theta-\theta_0)}_{\text{parameter response}}
+  +\underbrace{G_\eta(\widehat\eta-\eta_0)}_{\text{first-stage error}}.
+  \label{eq:ch12-two-step-expansion}
+\end{equation}
+The expansion follows by adding and subtracting the condition at \((\theta_0,\eta_0)\), then taking its first derivative in each argument. When the estimating equation has \(k\) entries and \(G_\theta\) is nonsingular,
+\[
+ \sqrt N(\widehat\theta-\theta_0)
+ \approx-G_\theta^{-1}\left\{
+  \sqrt N\widehat g_N(\theta_0,\eta_0)+
+  G_\eta\sqrt N(\widehat\eta-\eta_0)\right\}.
+\]
+Here \(G_\theta\) is \(k\times k\); if the nuisance vector has \(q\) entries, \(G_\eta\) is \(k\times q\). With overidentified moments, apply the expansion to their \(k\)-dimensional first-order conditions. Covariance between the two terms inside braces remains when both stages use the same histories.
+
+The last term transmits CCP and transition error into the payoff estimate.
+Near a probability boundary, \cref{eq:ch12-logodds-derivative} can make that transmission large.
+
+A parametric first stage can be handled by stacking its score with the second-stage conditions.
+A full bootstrap can instead repeat the entire sequence: resample decision makers, reconstruct the panel objects, estimate transitions and CCPs, apply all trimming or smoothing rules, estimate \(\theta\), and recompute the target.
+Fixing \(\widehat p\) while bootstrapping only the second step omits the uncertainty most visible in the sparse cells.
+
+The resampling unit follows the sampling process.
+For the bus application, each bus is a cluster, and its monthly rows resample together.
+With only 104 clusters and 60 replacement months, finite-sample behavior also deserves direct investigation.
+Apply general extremum theory to the two-step expansion\idx{two-step expansion} using the implemented first-stage influence function \citep{NeweyMcFadden1994}.
+
+The first-stage policy can also be updated after payoff estimation, giving a sequence of linked estimation problems.
+
+A two-step estimator\idx{two-step estimation} holds the first-stage policy fixed while estimating \(\theta\).
+The nested pseudo-likelihood\idx{nested pseudo-likelihood} (NPL) algorithm alternates parameter estimation and policy updating \citep{AguirregabiriaMira2002}.
+Let \(\Psi(\theta,p)\) denote the current optimal-response CCP obtained after evaluating future behavior under policy \(p\).
+Starting from \(p^{(0)}\), one iteration computes
+\begin{align}
+  \theta^{(k)}
+  &=
+  \argmax_{\theta}\underbrace{Q_N(\theta,p^{(k-1)})}_{\text{fixed-policy criterion}}, \label{eq:ch12-npl-parameter}\\
+  p^{(k)}
+  &=
+  \underbrace{\Psi(\theta^{(k)},p^{(k-1)})}_{\text{policy improvement}}. \label{eq:ch12-npl-policy}
+\end{align}
+
+At an NPL fixed point, the parameter maximizes the pseudo-likelihood given the policy, and the policy reproduces itself under the model's best-response map\idx{best-response map}.
+Small parameter changes do not certify that condition.
+The implementation must also report a policy residual such as
+\(\lVert p^{(k)}-\Psi(\theta^{(k)},p^{(k)})\rVert_\infty\).
+
+The routine in the canonical CCP implementation performs policy iteration\idx{policy iteration} with fixed payoffs in an artificial model, checking the policy-update logic before we apply iterative payoff and policy updating to the processed bus data in Section~\ref{sec:ch15-ccp-recap}.
+
+Policy updates can now be compared with the solution restrictions used by NFXP and MPEC.
+
+Nested fixed point (NFXP), mathematical programming with equilibrium constraints (MPEC), and CCP methods share states, actions, and transitions; each route carries the dynamic restriction through a different numerical object.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{../results/shared/dynamic_method_routes.pdf}
+\caption{\textbf{Method schematic.} NFXP nests a Bellman solve inside parameter search. MPEC treats values as optimization variables and imposes the Bellman equation as a constraint. CCP methods estimate policy probabilities, invert value differences, and evaluate a fixed policy before a second structural step. The diagram contains no runtime measurements and no empirical estimator ranking. The local CCP helper code is a policy-evaluation demonstration, not a complete estimator.}
+\label{fig:ch12-method-routes}
+\end{figure}
+
+\begin{center}
+\begin{tabularx}{0.96\textwidth}{@{}>{\raggedright\arraybackslash}p{0.14\textwidth}*{3}{>{\raggedright\arraybackslash}X}@{}}
+\toprule
+Route & Dynamic restriction & Main computed object & Diagnostic that cannot be skipped \\
+\midrule
+NFXP & Solve optimal Bellman equation at each \(\theta\) & \(V_\theta\) inside likelihood & Bellman residual and outer score \\
+MPEC & Impose Bellman equation as equality constraints & Joint \((\theta,V)\) & Constraint residual and optimality conditions \\
+Two-step CCP & Estimate policy, then evaluate it & \((\widehat p,\widehat P,V_\theta^{\widehat p})\) & Probability support and first-stage sensitivity \\
+NPL & Alternate payoff and policy updates & \((\theta^{(k)},p^{(k)})\) & Parameter and policy fixed-point residuals \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+NFXP and MPEC are mathematically equivalent whenever they impose the same unique Bellman fixed point and attain global optima, as established in Chapter~\ref{ch:rust-bus} \citep{SuJudd2012}. By contrast, two-step CCP alters the sample criterion by substituting generated first-stage policies, and NPL adds repeated policy updates; finite-sample estimates can therefore differ across procedures even when all start from the exact same structural specification. Any meaningful runtime comparison must likewise hold the state space, sample, derivatives, solver tolerances, and target fixed.
+
+\section{Counterfactual reoptimization and empirical support}
+\label{sec:ch12-counterfactual}
+\label{sec:ch12-failure}
+\label{sec:ch12-established}
+
+Suppose a CCP estimator has recovered payoff parameters and the policy lowers replacement cost.
+The first-stage policy \(\widehat p\) describes behavior in the observed environment; it is not a policy-invariant primitive.
+
+Let the counterfactual payoffs and transitions be \(u_d^{cf}\) and \(P_d^{cf}\).
+The counterfactual policy must satisfy
+\begin{equation}
+  p^{cf}
+  =
+  \underbrace{\Psi(\widehat\theta,p^{cf};u^{cf},P^{cf})}_{\text{counterfactual optimal response}}.
+  \label{eq:ch12-counterfactual-policy}
+\end{equation}
+Equivalently, the analyst can solve the counterfactual Bellman equation directly and form new CCPs.
+Holding \(\widehat p\) fixed would calculate the value of forcing the old behavior under new payoffs, not the effect of the policy on optimal replacement.
+
+Once \(p^{cf}\) is found, its induced transition matrix yields the counterfactual state path and, under ergodicity, a new invariant distribution.
+Uncertainty should carry the first-stage, payoff, and transition estimates through that calculation.
+
+An empirical CCP estimate or bus counterfactual requires a specified first stage, second-stage estimator, and uncertainty pipeline.
+The local numerical checkpoint solves policy evaluation at known primitives.
+
+The counterfactual calculation inherits the support and information requirements of the original CCP stage.
+
+Sparse state-action support can leave zero cells where direct log-odds inversion is undefined, so clipping, pooling, or smoothing generates finite probabilities only by imposing shape restrictions beyond the local data. Even with dense support, the state variable may remain insufficient: if persistent bus condition is omitted, the observed CCP mixes policies across vehicles with different continuation values, and inverting that mixture need not recover the value difference of any underlying type.
+
+The extreme-value distribution carries more than computational convenience: it supplies the specific log-odds inversion and entropy adjustment, and a different shock distribution changes both objects. Consequently, first-stage diagnostics must target probability errors after log-odds and counterfactual propagation. In a sample with rare replacements, a classifier can predict keep almost everywhere and achieve high raw accuracy while estimating small replacement probabilities poorly enough to destabilize structural values. Whereas a small policy-evaluation residual verifies the linear solve, empirical provenance, payoff identification, and counterfactual reoptimization require separate checks.
+
+Because any probability floor, pooled state, or smoothing rule enters the recovered value comparison with an amplification factor that grows near the boundary, the final-bin value difference of \(-2.0794\) must be read alongside its transformed interval and the three replacements behind it. Once supported interior CCPs and transitions are supplied, policy evaluation reduces the dynamic calculation to a linear solve, and a second-stage criterion with full-rank payoff restrictions turns that representation into an estimator. We now extend this two-step framework to iterative policy updating (NPL), establish its zero-Jacobian asymptotic properties, and compare eight-update NPL directly against NFXP on the processed Madison Metro panel.
+
+\section{Policy evaluation and iterative payoff estimation}
+\label{sec:ch15-ccp-recap}
+\label{sec:ch15-policy-iteration}
+\label{sec:ch15-npl}
+
+The logit probabilities in \cref{eq:ch12-softmax} and the Hotz--Miller inversion in \cref{eq:ch12-hm-inversion} recover relative action values on the interior of the probability simplex. This chapter takes those restrictions as given and asks how to evaluate a trial policy and improve it at successive payoff estimates. The distinction between a policy's own value and the optimal value becomes essential here.
+
+The values used by the estimator must also satisfy
+\begin{equation}
+ V^*(x)=\sum_a p(a\mid x)[v(a,x)\underbrace{-\log p(a\mid x)}_{\text{mean selected shock}}],
+ \label{eq:ch15-system-vf}
+\end{equation}
+\begin{equation}
+ v(a,x)=\underbrace{\bar u(a,x;\theta)}_{\text{flow payoff}}+\underbrace{\beta\sum_{x'}V^*(x')P(x'\mid x,a)}_{\text{continuation}}.
+ \label{eq:ch15-system-bellman}
+\end{equation}
+The shocks have mean zero, with location $-\gamma_E$ and $\gamma_E\simeq0.5772$. Equation~\eqref{eq:ch15-system-vf} contains value levels as well as probabilities: an empirical CCP\idx{conditional choice probability} vector alone does not recover absolute values. Policy evaluation\idx{policy evaluation} supplies the missing levels at each candidate payoff parameter, together with the transition law and the expected selected shocks. The Rust policy-evaluation implementation uses the same centered convention.
+
+The remaining estimation questions concern the estimated policy's support, the linear solve's accuracy, and the score obtained after updating that policy. Sampling uncertainty enters through both CCPs and estimated transitions. Renewal or finite-dependence restrictions can simplify the continuation calculation further, as in the bus example.
+
+The inversion becomes computationally useful once the value of a supplied policy can be evaluated at each candidate payoff.
+
+In Section~\ref{sec:ch12-policy-evaluation}, policy evaluation supplied continuation values after the first-stage probabilities were estimated. Repeated policy updates use the same linear solve at changing candidate payoffs, so its accuracy and conditioning now affect every pseudo-likelihood maximization.
+
+Let $p: \mathcal{X} \to \Delta(\mathcal{A})$ be a behavioral policy that maps each state to a probability distribution over actions. The policy need not be optimal. In estimation, $p$ typically comes from the first-stage CCP estimates. These probabilities describe behavior in the observed environment; at a candidate $\theta$, they can differ from the model's optimal policy.
+
+Given a discount factor $\beta \in (0,1)$, the value of policy $p$ at state $x$ is defined as the expected discounted sum of flow payoffs\idx{flow payoff} when the agent follows $p$ indefinitely:
+\begin{equation}
+  V^p(x) = \E\!\left[\sum_{t=0}^{\infty} \underbrace{\beta^t u(a_t, x_t)}_{\text{discounted selected payoff}} \;\Big|\; x_0 = x,\; a_t \sim p(\cdot \mid x_t)\right],
+  \label{eq:ch15-policy-value-def}
+\end{equation}
+where the expectation integrates over both the stochastic state transitions and, if flow payoffs contain additive shocks, the shock realizations. A policy specified only by unconditional action frequencies must also specify how actions depend on the private shocks. In the logit representation below, a CCP vector is implemented by a threshold rule with value indices proportional to its log probabilities. Drawing the action independently of the shocks would give a different expected payoff.
+
+Define the policy evaluation operator $\mathcal{E}[p]$ as the map from flow payoffs to policy values. Under standard regularity conditions, $V^p$ satisfies the linear Bellman equation\idx{bellman equation}:
+\begin{equation}
+  V^p(x) = \underbrace{u^p(x)}_{\text{selected flow return}} + \underbrace{\beta \sum_{x'} P^p(x' \mid x)\, V^p(x')}_{\text{continuation}},
+  \label{eq:ch15-policy-bellman}
+\end{equation}
+where $u^p(x)$ includes both the deterministic payoff and the expected \emph{selected} private shock under the policy at state $x$, and $P^p(x' \mid x) = \sum_a p(a \mid x)\, P(x' \mid x, a)$ is the $p$-weighted transition probability from $x$ to $x'$.
+
+Stacking across all states, \eqref{eq:ch15-policy-bellman} becomes a matrix equation:
+\begin{equation}
+  V^p = \underbrace{u^p}_{\text{selected flow return}} + \underbrace{\beta P^p V^p}_{\text{continuation}},
+  \label{eq:ch15-policy-matrix}
+\end{equation}
+where $V^p$ and $u^p$ are $|\mathcal{X}|$-vectors and $P^p$ is the $|\mathcal{X}| \times |\mathcal{X}|$ matrix with $(x, x')$ entry $P^p(x' \mid x)$.
+
+Rearranging \eqref{eq:ch15-policy-matrix} gives the linear solution
+\begin{equation}
+  (I - \beta P^p)\, V^p = u^p \implies V^p = (I - \beta P^p)^{-1} u^p.
+  \label{eq:ch15-policy-linear-solve}
+\end{equation}
+The matrix $(I - \beta P^p)$ is invertible whenever $\beta < 1$ and $P^p$ is a stochastic matrix, because the spectral radius of $\beta P^p$ is strictly less than one. The operator $\mathcal{E}[p]: u^p \mapsto (I - \beta P^p)^{-1} u^p$ is the policy evaluation operator.
+
+Linear policy evaluation depends on state dimension, sparsity and conditioning. As $\beta$ approaches one, the matrix can become ill-conditioned; inspect its conditioning and linear-system residual. Solving for $V^*$ requires the fixed point of the nonlinear Bellman operator $\mathcal{T}$ and generally requires iteration until convergence. Solving for $V^p$ requires a single linear system. For moderate finite state spaces, this calculation removes nonlinear iteration. The Rust and CCPTools companions use centered Gumbel shocks and flow rewards that omit $\gamma_E$.
+
+When shocks are mean-zero Type I extreme value with scale one, the expected flow payoff under the logit policy $p(a \mid x)$ is obtained by integrating out the $\varepsilon$ shocks:
+\begin{equation}
+  u^p(x) = \sum_a p(a \mid x)\,\bar{u}(a, x; \theta) + \sum_a p(a \mid x)\log\frac{1}{p(a \mid x)},
+  \label{eq:ch15-ev-flow}
+\end{equation}
+or more compactly, using the entropy representation:
+\begin{equation}
+  u^p(x) = \underbrace{\sum_a p(a \mid x)\,\bar{u}(a, x; \theta)}_{\text{mean flow payoff}} \underbrace{- \sum_a p(a \mid x)\log p(a \mid x)}_{\text{selected shocks}}.
+  \label{eq:ch15-ev-flow-entropy}
+\end{equation}
+The entropy term depends only on the CCPs and not on $\theta$, so only the deterministic-payoff term requires knowledge of the structural parameters. This separability allows the two-step estimator\idx{two-step estimation} to plug in first-stage CCP estimates for the continuation value while estimating $\theta$.
+
+Repeating that evaluation while updating both payoffs and probabilities gives the NPL algorithm.
+
+The nested pseudo-likelihood (NPL)\idx{nested pseudo-likelihood} algorithm of \citet{AguirregabiriaMira2002} alternates parameter optimization with policy updates. Each candidate payoff is evaluated under the previous policy, and the maximizing payoff induces the next policy. Fixed finite iteration counts can have the same first-order distribution in the regular single-agent model; the updates address finite-sample internal consistency as well as computation.
+
+Let $\hat{p}^{(0)}(a \mid x)$ denote initial CCP estimates from a consistent first stage, such as supported sample frequencies or a correctly specified state-dummy logit. At iteration $k = 1, 2, \ldots$, each candidate $\theta$ is evaluated holding $\hat{p}^{(k-1)}$ fixed. The policy $\hat{p}^{(k-1)}$ induces the flow payoff vector $u^{(k-1)}(\theta)$ and transition matrix $P^{(k-1)}$, so its value is obtained from
+\begin{equation}
+  V^{(k)}(\theta) = (I - \beta P^{(k-1)})^{-1} \underbrace{u^{(k-1)}(\theta)}_{\text{candidate flow return}}.
+  \label{eq:ch15-npl-eval}
+\end{equation}
+
+The candidate value $V^{(k)}(\theta)$ enters the current optimal-response probabilities and their pseudo-log-likelihood:
+\begin{equation}
+  \ell^{(k)}(\theta) = \sum_{i,t} \sum_a \underbrace{\mathbf{1}\{a_{it}=a\}}_{\text{observed action}} \underbrace{\log \tilde{p}^{(k)}(a \mid x_{it}; \theta)}_{\text{optimal-response log probability}},
+  \label{eq:ch15-npl-plik}
+\end{equation}
+where $\tilde{p}^{(k)}(a \mid x; \theta) \propto \exp(\bar{u}(a, x; \theta) + \beta \sum_{x'} V^{(k)}(x';\theta) P(x' \mid x, a))$. Maximize over $\theta$:
+\begin{equation}
+  \hat{\theta}^{(k)} = \arg\max_\theta\; \underbrace{\ell^{(k)}(\theta)}_{\text{pseudo-likelihood criterion}}.
+  \label{eq:ch15-npl-max}
+\end{equation}
+
+The maximizing payoff $\hat{\theta}^{(k)}$ and its evaluated value $V^{(k)}(\hat{\theta}^{(k)})$ then determine the updated CCPs:
+\begin{equation}
+  \hat{p}^{(k)}(a \mid x) = \underbrace{\tilde{p}^{(k)}(a \mid x;\, \hat{\theta}^{(k)})}_{\text{updated optimal response}}.
+  \label{eq:ch15-npl-update}
+\end{equation}
+
+Iteration stops once $\|\hat{p}^{(k)} - \hat{p}^{(k-1)}\| < \epsilon$ for the declared tolerance $\epsilon$.
+
+Define the NPL map\idx{npl map} $\Lambda: \mathcal{P} \to \mathcal{P}$ on the space of CCP vectors by $\Lambda(\hat{p}) = \tilde{p}(\cdot;\, \hat{\theta}(\hat{p}))$, where $\hat{\theta}(\hat{p})$ is the pseudo-MLE obtained holding $\hat{p}$ fixed in the policy evaluation step. A fixed point of $\Lambda$ satisfies $\hat{p}^* = \Lambda(\hat{p}^*)$: the CCP estimates that come out of the pseudo-likelihood maximization are the same as the ones that went in.
+
+At a regular interior fixed point in the single-agent model, the policy-evaluation derivative with respect to CCPs vanishes at the optimum. Consequently the pseudo-likelihood score agrees with the full conditional-likelihood score. To see the policy-evaluation derivative, perturb an interior policy in a direction $\mathrm dp_a(x)$ satisfying $\sum_a\mathrm dp_a(x)=0$ at every state. Differentiating its linear evaluation equation at fixed $\theta$ gives
+\[
+ (I-\beta P^p)\,\mathrm dV^p
+ =\sum_a\mathrm dp_a\odot
+   \{\bar u_a+\beta P_aV^p-\log p_a-1\}.
+\]
+The $-\log p_a-1$ term is the derivative of $-p_a\log p_a$. At an optimal policy, $\bar u_a+\beta P_aV^p=v_a$ and $\log p_a=v_a-V^*$, so the expression in braces is $V^*-1$ for every action. Hence
+\[
+ (I-\beta P^p)\,\mathrm dV^p
+ =(V^*-1)\odot\sum_a\mathrm dp_a=0,
+ \qquad \mathrm dV^p=0.
+\]
+The inverse exists for $\beta<1$. The single-agent improvement map depends on the trial policy only through this evaluated continuation value, so its derivative in feasible policy directions is zero at the optimum. This is the zero-Jacobian property\idx{zero-jacobian property} established by \citet{AguirregabiriaMira2002}. Check the pseudo-likelihood block's maximizing conditions and compare full likelihood values across starts at a converged NPL policy. The zero-Jacobian argument uses the single-agent optimality conditions; games also contain rivals' CCP effects on payoffs.
+
+The $K=1$ policy-iteration\idx{policy iteration} pseudo-likelihood estimator uses one consistent first-stage CCP vector and one parameter optimization. Further iterations improve finite-sample internal consistency between the policy and the payoffs. Their number and convergence behavior depend on the model, starting policy, and stopping rule. Report the final policy-map residual with the iteration count.
+
+\section{Identification and sampling uncertainty}
+\label{sec:ch15-consistency-efficiency}
+\label{sec:ch15-identification-ccp}
+
+The NPL algorithm produces a family of estimators indexed by the number of iterations $K$. Consistency and first-order equivalence depend on the maintained single-agent model and the regularity conditions below.
+
+With a correctly specified, identified population criterion, uniform objective convergence, and regular policy evaluation, consistency of the first-stage CCPs supports consistency of the $K=1$ estimator. This follows directly from the structure of the pseudo-likelihood. Since $\hat{p}^{(0)}(a \mid x) \xrightarrow{p} p_0(a \mid x)$ as $n \to \infty$, where $p_0$ denotes the true CCP, the policy evaluation step produces $V^{(1)} \xrightarrow{p} V^*$ under $\theta_0$. The sample objective converges uniformly to the population pseudo-likelihood evaluated at $p_0$. Its unique maximizer is $\theta_0$ under the stated identification\idx{identification} condition, so the argmax theorem gives consistency.
+
+More generally, if $\hat{p}^{(0)}$ is consistent, then $\hat{\theta}^{(k)}$ is consistent for every $k \geq 1$. The argument is by induction: consistency of $\hat{\theta}^{(k)}$ implies consistency of $\hat{p}^{(k)}$ via the continuity of the logit map, which in turn implies consistency of $\hat{\theta}^{(k+1)}$. The induction base is the $K=1$ case established above.
+
+In the regular single-agent construction of \citet{AguirregabiriaMira2002}, every fixed finite $K\geq1$ has the same first-order asymptotic distribution as conditional maximum likelihood. The reason is the zero derivative of the policy mapping with respect to the initial CCPs at the true optimal policy. Additional iterations can change finite-sample bias and precision without producing a monotone asymptotic efficiency ordering. Generic inversion-based GMM estimators and dynamic-game NPL estimators require their own variance arguments.
+
+The expansion in \cref{eq:ch12-two-step-expansion} applies to the stacked estimating equations. For a $k$-dimensional second-stage estimating equation $g_i$, a nonsingular parameter derivative $A$, and first-stage influence function $\varphi_{1i}$, it gives
+\begin{equation}
+  \hat\Sigma_{\mathrm{MT}}
+  =A^{-1}\widehat{\operatorname{Var}}(\underbrace{g_i+C\varphi_{1i}}_{\text{combined stage influence}})A^{-\top},
+  \label{eq:ch15-murphy-topel}
+\end{equation}
+for the asymptotic covariance of $\sqrt n(\hat\theta-\theta_0)$, where $A=\E[\frac{\partial g_i}{\partial\theta^\top}]$ and $C=\E[\frac{\partial g_i}{\partial\pi^\top}]$. For overidentified GMM, $g_i$ here is the contribution to the $k$-dimensional first-order conditions. Divide by $n$ for the covariance of $\hat\theta$. This expression retains covariance between the stages when they use the same sample. In the special zero-Jacobian case the leading CCP contribution vanishes. Estimated transitions and other nuisance parameters retain their own influence terms.
+
+Bootstrap\idx{bootstrap} resampling at the bus or firm level provides an alternative that requires less analytical work under the maintained sampling and dependence assumptions. The procedure resamples entire buses (not individual observations), re-estimates both stages on each bootstrap sample, and uses the empirical distribution of $\hat{\theta}^*_b - \hat{\theta}$ across bootstrap replications to construct confidence intervals. Bus resampling preserves within-bus dependence. Its validity additionally maintains independence across buses; fleet-wide shocks would call for another sampling argument.
+
+On the Madison Metro panel in Table~\ref{tab:ch11-binned-record}, bootstrap standard errors are feasible. The stacked variance and a valid bootstrap target the same asymptotic uncertainty under their shared conditions. Check finite-sample agreement directly, and repeat every estimated stage at the selected iteration count in the bootstrap.
+
+The executed NFXP bootstrap in Chapter~\ref{ch:rust} repeats transition and cost estimation on complete bus histories. It supplies a reference uncertainty calculation for the same extract. An NPL comparison must additionally repeat first-stage CCP estimation and the selected policy updates on those histories, then retain the paired NPL--NFXP differences.
+
+The consistency argument depends on whether the record can estimate the probabilities used in policy evaluation.
+
+The Madison record has many keep decisions and few replacements. A CCP first stage has to recover the small replacement probabilities from that uneven support before inversion or policy updating can discipline the payoff parameters.
+
+A consistent first stage must recover the CCPs needed by the second-stage restrictions and their continuation values. Supported cell frequencies are one route; a correctly specified parametric probability model or a justified pooling rule is another. In the Rust model with 90 mileage states, the frequency estimate on a visited state is the sample proportion of engine replacements:
+\begin{equation}
+  \hat{p}(x) = \underbrace{\frac{\#\{(i,t): a_{it}=1,\, x_{it}=x\}}{\#\{(i,t): x_{it}=x\}}}_{\text{within-state replacement share}}.
+  \label{eq:ch15-freq-ccp}
+\end{equation}
+With the sample in Table~\ref{tab:ch11-binned-record} spread over 90 states and a low replacement rate, many high-mileage states have few replacements. Consistency on a fixed supported cell requires its count to grow. An unvisited cell supplies no frequency estimate, and a small visited cell can have imprecise log odds.
+
+With a finite state space of moderate size, the sample-frequency estimator is tractable. The situation changes rapidly when the state space expands. Suppose the model includes $d$ continuous state variables. Partitioning each dimension into $m$ bins produces $m^d$ cells; maintaining a fixed number of observations per cell requires a sample size that grows as $m^d$. This is the curse of dimensionality\idx{curse of dimensionality} for nonparametric first-stage estimation.
+
+Kernel methods borrow observations from neighboring states to smooth the cell-specific estimate:
+\begin{equation}
+  \hat{p}(a \mid x) = \underbrace{\frac{\sum_{i,t} K_h(x_{it} - x)\, \mathbf{1}\{a_{it}=a\}}{\sum_{i,t} K_h(x_{it} - x)}}_{\text{locally weighted action share}},
+  \label{eq:ch15-kernel-ccp}
+\end{equation}
+where $K_h$ is a kernel with bandwidth $h$. Sieve methods approximate $p(a \mid x)$ by a flexible parametric family, polynomials, splines, or neural networks, whose complexity grows with the sample size. Both approaches introduce a bias-variance tradeoff governed by the smoothing or complexity parameter, and both require the researcher to specify how this parameter scales with $n$.
+
+An unpenalized logit with one dummy per state reproduces interior cell frequencies. It leaves unvisited cells unidentified and has no finite maximizing index in a cell with only one action. Pooling through a lower-dimensional basis or an explicit penalty produces interior probabilities under the restrictions of that basis or penalty. Those restrictions help determine the first-stage target. Consistency requires the corresponding index specification or a justified sequence of increasingly flexible approximations.
+
+At states where $\hat{p}(a \mid x) = 0$ or $\hat{p}(a \mid x) = 1$, the log-odds inversion \eqref{eq:ch12-binary-inversion} is undefined. A finite-sample cell with no replacement or only replacements can still have an interior population CCP and informative likelihood contributions. Inversion then depends on the rule used to supply an interior estimate. Trimming those states from the estimation sample is a common solution; alternatively, a small-sample correction such as $\hat{p}(x) = \frac{r+\alpha}{n_x+2\alpha}$ with $\alpha > 0$ avoids exact zeros and ones while preserving approximate consistency.
+
+Structural identification requires an injective payoff-to-CCP mapping on supported states after fixing utility scale, discounting, and the transition law. Mileage variation supplies the regressors in the renewal argument of Chapter~\ref{ch:rust-bus}, whereas exclusions provide additional restrictions in richer models. A finite-dimensional specification can also be identified by the supported state variation and its structural rank. A covariate coefficient can be learned from variation across states, so absence of variation within an exact state cell is not itself an identification failure. First-stage support and structural rank are separate requirements.
+
+\section{Policy updates on the observed Rust extract}
+\label{sec:ch15-applications}
+\label{sec:ch15-investigation-established}
+
+The illustration uses the processed Madison Metro panel in Table~\ref{tab:ch11-binned-record} and its 90-state mileage grid. The paired scripts and notebooks estimate the transition probabilities on this extract, fix $\beta=0.9999$, and use the same $0.001cx$ running-cost convention and unit shock scale for both methods.
+
+The canonical bus-estimation routine estimates a polynomial logit, which pools information across mileage states. Raw sample frequencies require visited cells. A saturated state-dummy logit reproduces interior cell frequencies and can have separation or unidentified unvisited cells; smoothing requires an explicit pooling or regularization rule. State that rule and measure its sampling variance and misspecification sensitivity on the stated design.
+
+At each policy-update round the reward, including the selected-shock entropy term, and the policy value are recomputed for every candidate $\theta$. Policy evaluation is a linear solve conditional on the current policy; it is not an optimal Bellman solve.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Observed processed teaching extract.} Executed canonical checkpoints on the same processed extract}
+\label{tab:ch15-estimates}
+\begin{tabular}{lrrr}
+\hline
+Method & $\widehat{RC}$ & $\hat c$ & Mean log likelihood \\
+\hline
+NFXP & 9.755719 & 2.627614 & $-0.036813409900$ \\
+NPL, eight updates & 9.755724 & 2.627616 & $-0.036813409900$ \\
+\hline
+\end{tabular}
+\end{table}
+
+{\raggedright
+Table~\ref{tab:ch15-estimates} is generated from the recorded outputs of the matched NFXP checkpoint and the matched NPL checkpoint. The eighth update has a successive CCP change of $1.24\times10^{-6}$. The two checkpoints document objective agreement and a stopping diagnostic for this matched run. A precision comparison additionally requires bus-level covariance estimates.
+\par}
+
+An efficiency or speed comparison must hold the observations, transition estimator, discount factor, payoff scale, optimization tolerances and sampling units fixed. Report optimizer status, the final policy-map and Bellman residuals, measured model-solve costs, and bus-level uncertainty. A comparison in standard-error units must account for the dependence between estimates computed on the same buses. Policy counterfactuals require a new optimal policy; holding observed first-stage CCPs fixed changes the question.
+
+Chapter~\ref{ch:rust} reports whole-bus NFXP parameter and policy intervals. Those intervals describe NFXP's two estimated stages under the retained parser. The matched NPL checkpoint here still lacks the covariance needed to express its difference from NFXP in standard-error units.
+
+
+
+The successive-policy change is a stopping diagnostic for the recorded eight-update bus run. Its attained likelihood is close to NFXP. A comparison in standard-error units still needs the paired NPL--NFXP covariance on complete bus histories, alongside Chapter~\ref{ch:rust}'s NFXP uncertainty. The single-agent zero-Jacobian argument supports regular fixed-$K$ inference; it leaves finite-sample stopping choices and strategic interactions to their own evidence. In Chapter~\ref{chap:dynamic-games}, rivals' policies change the environment being evaluated, so that distinction enters the payoff restrictions themselves.
+
+\section{Exercises}
+\label{sec:ch12-exercises}\label{exercises:ch12}
+
+\subsection*{Interpretation}
+
+  \begin{exercise}\label{ex:ch12:01}
+ Explain why the fraction \(\frac{3}{27}\) is not, by itself, evidence of a sharply rising population replacement policy.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch12:02}
+ Distinguish a population CCP, a cell-frequency estimator, and a clipped first-stage probability.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch12:03}
+ Explain why Hotz--Miller inversion recovers a value difference but not a replacement-cost parameter.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch12:04}
+ A classifier predicts keep correctly for 99.3\% of bus-months. Explain why this accuracy measure can conceal a poor CCP first stage.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch12:05}
+ State what policy evaluation computes when the supplied policy is not optimal for the candidate payoff parameters.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch12:06}
+ Explain why holding the observed CCP fixed after changing replacement cost answers the wrong counterfactual question.
+
+\end{exercise}
+
+\subsection*{Derivation}
+
+  \begin{exercise}\label{ex:ch12:07}
+ Derive \cref{eq:ch12-hm-inversion} for \(J+1\) actions and prove \cref{prop:ch12-inversion}.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch12:08}
+ Transform the final-bin Wilson interval through log-odds and verify the values in \cref{sec:ch12-worked-bin}.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch12:09}
+ Prove \cref{prop:ch12-policy-value} using the Neumann series and interpret the \(s\)th term.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch12:10}
+ Starting from \cref{eq:ch12-linear-policy-value}, derive the matrix \(A(p,P)\) for a binary replacement model with a fixed cost and a linear mileage slope.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch12:11}
+ Prove \cref{prop:ch12-rank}. Construct a two-parameter example in which the columns of \(A\) are collinear.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch12:12}
+ Derive the expansion in \cref{eq:ch12-two-step-expansion} and identify the term omitted when first-stage CCPs are treated as known.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch12:13}
+ Write the NPL fixed-point conditions and explain why a small change in \(\theta^{(k)}\) does not imply a small policy residual.
+
+\end{exercise}
+
+\subsection*{Computation and reproducibility}
+
+  \begin{exercise}\label{ex:ch12:14}
+ Run the CCP test suite. Match each test to inversion, transition construction, policy evaluation, policy improvement, or boundary sensitivity. 
+
+\end{exercise}
+\begin{exercise}\label{ex:ch12:15}
+ Reproduce the two-state values and probabilities in \cref{sec:ch12-two-state-check}. Change \(\beta\) from 0.92 to 0.99 and compare the policy-evaluation sensitivity.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch12:16}
+{\raggedright
+ Using the retained bus-bin record, compare raw-frequency inversion with three declared smoothing or clipping rules. Plot the resulting value differences and retain bin counts. \par}
+
+\end{exercise}
+\begin{exercise}\label{ex:ch12:17}
+ Reproduce \cref{fig:ch12-method-routes}. Confirm that no runtime or parameter estimate enters the figure's source data.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch12:18}
+ Specify a full two-step CCP estimator for the processed bus panel. Specify the first stage, transition estimator, second-stage criterion, weighting matrix, and bus-level bootstrap.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch12:19}
+ On simulated data with known primitives, implement the estimator from the previous exercise. Check parameter recovery, policy-evaluation residuals, and coverage separately.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch12:20}
+ Use the simulated model to compare NFXP and two-step CCP counterfactuals under increasing sample sizes. Hold the economic model fixed and report first-stage sensitivity rather than only elapsed time.
+
+\end{exercise}
+
+\label{sec:ch15-exercises}
+
+\subsection*{Concepts}
+
+\begin{exercise}[What policy evaluation delivers]\label{ex:ch12:21}
+Let $p$ be an observed behavioral policy and $V^p$ its value from \eqref{eq:ch15-policy-linear-solve}. 
+\begin{enumerate}[label=(\alph*)]
+ \item Explain what $V^p$ includes and why the flow return $u^p$ in \eqref{eq:ch15-ev-flow-entropy} contains both the deterministic payoff and the selected-shock entropy term.
+ \item Explain why exogenous action randomization with the same unconditional action frequencies would have a different expected flow payoff.
+ \item State the relation between $V^p$ and $V^*$ when $p$ is the optimal policy, and explain why holding estimated first-stage CCPs fixed for a counterfactual answers a different question from re-solving the model.
+ \item At a fixed point of the NPL map, which object is internally consistent, and what does that imply for an estimate returned after a finite number of updates?
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Reading the matched checkpoint]\label{ex:ch12:22}
+Table~\ref{tab:ch15-estimates} reports a nested-fixed-point checkpoint and an eight-update NPL checkpoint computed on the same extract with matched transitions, discount factor, payoff scale, and optimization settings.
+\begin{enumerate}[label=(\alph*)]
+ \item What does their agreement establish about the two implementations?
+ \item What does it not establish about sampling uncertainty, about first-order equivalence for finite $K$, or about counterfactuals?
+ \item State the additional calculation needed to answer each of those three questions, and explain why a comparison expressed in standard-error units must account for the dependence between estimates computed on the same buses.
+\end{enumerate}
+\end{exercise}
+
+\subsection*{Algebra and identification}
+
+\begin{exercise}[Policy evaluation as a linear system]\label{ex:ch12:23}
+Let $\mathcal{X} = \{1, \ldots, S\}$, $\beta \in (0,1)$, and $p$ a fixed behavioral policy. Show that the policy value function $V^p$ defined by \eqref{eq:ch15-policy-value-def} satisfies $(I - \beta P^p) V^p = u^p$, where $P^p$ is the $S \times S$ matrix with $(s, s')$ entry $\sum_a p(a \mid s) P(s' \mid s, a)$ and $u^p$ is the $S$-vector with entry $s$ equal to $\sum_a p(a\mid s)\bar u(a,s;\theta)-\sum_a p(a\mid s)\log p(a\mid s)$ under a mean-zero unit-scale Gumbel threshold rule. Distinguish this from exogenous action randomization independent of private shocks. Argue that $(I - \beta P^p)$ is invertible and that the solution is unique. What goes wrong if $\beta = 1$? How does the argument change if the Markov chain under $p$ is not irreducible?
+\end{exercise}
+
+\begin{exercise}[NPL fixed-point condition]\label{ex:ch12:24}
+Let $\Lambda: \mathcal{P} \to \mathcal{P}$ be the NPL map defined by one round of policy evaluation and pseudo-likelihood maximization: $\Lambda(p) = \tilde{p}(\cdot; \hat{\theta}(p))$, where $\hat{\theta}(p)$ maximizes $\ell(\theta; V^p)$ and $V^p = (I - \beta P^p)^{-1} u^p(\theta)$. Write out the first-order conditions of the pseudo-likelihood maximization step. Show that at a fixed point $p^* = \Lambda(p^*)$, the first-order conditions coincide with those of the full maximum likelihood estimator. What is the role of the Envelope Theorem in this derivation? Under what conditions on the payoff function $\bar{u}$ does the pseudo-likelihood have a unique maximizer for each $p$?
+\end{exercise}
+
+\begin{exercise}[Consistency of the $K=1$ CCP estimator]\label{ex:ch12:25}
+Let $\hat{p}^{(0)}$ be a first-stage estimator satisfying $\hat{p}^{(0)}(a \mid x) \xrightarrow{p} p_0(a \mid x)$ as $n \to \infty$, where $p_0$ is the true conditional choice probability under $\theta_0$. Let $\hat{\theta}^{(1)}$ be the pseudo-MLE from one round of policy evaluation at $\hat{p}^{(0)}$. Provide a sketch proof that $\hat{\theta}^{(1)} \xrightarrow{p} \theta_0$. Your argument should identify (a) the population objective function that $\hat{\theta}^{(1)}$ targets in the limit, (b) why that population objective is uniquely maximized at $\theta_0$ under identification, and (c) how the consistency of $\hat{p}^{(0)}$ is used. Where does the argument break down if the model is misspecified?
+\end{exercise}
+
+\begin{exercise}[Two-step variance and the zero-Jacobian property]\label{ex:ch12:26}
+Let $\pi$ collect the first-stage CCP estimates with influence function $\varphi_{1i}$, and write the second-stage estimating-equation contribution as $g_i(\theta,\pi)$.
+\begin{enumerate}[label=(\alph*)]
+ \item Starting from the two-step expansion \eqref{eq:ch12-two-step-expansion}, derive the asymptotic covariance in \eqref{eq:ch15-murphy-topel}.
+ \item Show that in the regular single-agent construction the derivative of the pseudo-likelihood score with respect to the first-stage policy vanishes at the true optimal policy, so the leading first-stage contribution drops out of $C$.
+ \item Explain why estimated transitions can still contribute to first-stage uncertainty, and why finite-sample precision can differ across iteration counts $K$ even though every fixed finite $K$ shares the first-order distribution.
+ \item State why the argument does not extend to dynamic games without additional conditions.
+\end{enumerate}
+\end{exercise}
+
+\subsection*{Computation}
+
+\begin{exercise}[NPL convergence on the Rust data]\label{ex:ch12:27}
+Using the Madison Metro panel in Table~\ref{tab:ch11-binned-record} (90 mileage states, $\beta=0.9999$), implement the NPL algorithm with the following initialization: estimate $\hat{p}^{(0)}$ by a logit regression on visited-state dummies, recording how separated or unvisited cells are regularized. Compare with the canonical polynomial-logit initialization.
+\begin{enumerate}
+  \item[(a)] Report $\hat{\theta}^{(k)} = (\widehat{RC}^{(k)}, \hat c^{(k)})$ for $k = 1, 2, 3, 4, 5$.
+  \item[(b)] Plot successive CCP changes and the final policy-map residual. Assess whether this particular run supports geometric convergence; do not assume a global rate.
+  \item[(c)] Compare NPL and NFXP on the same extract and settings, using Table~\ref{tab:ch15-estimates} as a numerical checkpoint. Estimate bus-level uncertainty for their difference before making a standard-error comparison.
+  \item[(d)] How does the number of iterations to convergence change if you initialize with $\hat{p}^{(0)}(a \mid x) = 0.5$ for all $x$? What does this tell you about the sensitivity of NPL to initialization?
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Audit of the retained synthetic NPL run]\label{ex:ch12:28}
+The retained Chapter 12 outputs contain the update trace of the synthetic five-player NPL design, whose generating fixed cost is $-1.9$ and whose market-size coefficient is $1.0$, together with twenty paired replications of the ten-update and initial two-step estimates of the first firm's fixed cost.
+\begin{enumerate}[label=(\alph*)]
+ \item From the trace, report the successive changes in each coefficient, the successive-change ratios where the run is still contracting, and the final distance to the generating values.
+ \item Assess whether the last five updates support geometric convergence, and state what a small successive change does and does not measure.
+ \item From the replications, compute the mean and standard deviation of the paired ten-update-minus-two-step difference, the paired $t$ statistic, and the mean absolute error of each estimator against the generating fixed cost.
+ \item State whether these numbers establish a first-order efficiency ranking, and what the single-agent equivalence result would require that this design does not supply.
+\end{enumerate}
+
+\end{exercise}
+
+\subsection*{Research design}
+
+\begin{exercise}[Convergence and divergence of NPL]\label{ex:ch12:29}
+For a continuously differentiable, single-valued NPL map, a Jacobian with spectral radius below one gives local attraction and contraction in a suitable equivalent norm. A spectral radius above one implies local instability; the unit-root case requires higher-order analysis. Discuss conditions under which NPL may fail to converge.
+\begin{enumerate}
+  \item[(a)] Consider a model with two states and one binary action. Write out $\Lambda$ explicitly and derive the Jacobian. For what parameter values is the spectral radius greater than one?
+  \item[(b)] \citet{AguirregabiriaMira2002} discuss the possibility of multiple fixed points. Explain how this arises and what it implies for the interpretation of converged NPL estimates.
+  \item[(c)] Propose a modified initialization strategy that reduces the risk of converging to a spurious fixed point. How would you detect whether a fixed point corresponds to the global MLE rather than a local solution?
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[First-stage support and trimming]\label{ex:ch12:30}
+The Madison extract in Table~\ref{tab:ch11-binned-record} has few replacements over its 90 mileage states.
+\begin{enumerate}[label=(\alph*)]
+ \item For raw cell frequencies, a saturated state-dummy logit, a polynomial logit, and kernel smoothing, state the support problem each faces and the explicit repair.
+ \item Design a sensitivity plan for the trimming or smoothing parameter: state what to re-estimate, what to report, and how the second-stage target changes with the rule.
+ \item Explain why first-stage support and structural identification are separate requirements, and give one feature of the design that would strengthen the second.
+\end{enumerate}
+\end{exercise}
+
+\chapteranswers{12}
+
+\section{Notes and further reading}
+\label{sec:ch12-reading}
+
+\citet{HotzMiller1993} make the mapping from conditional choices to relative values explicit, giving empirical traction whenever supported probabilities and transitions can be estimated reliably. Building on that insight, \citet{AguirregabiriaMira2002} establish the single-agent policy-iteration estimator (NPL) and its zero-Jacobian property, distinguishing a fixed first-stage probability estimate from a policy that reproduces itself under iterated best responses—though fixed-$K$ first-order equivalence should be kept distinct from finite-sample precision and iterative convergence. Their dynamic-game extension in \citet{AguirregabiriaMira2007} requires separate equilibrium and inference conditions, while \citet{KasaharaShimotsu2012} characterize the local derivative governing coupled parameter-and-policy contraction around a solution.
+
+For broader comparison across estimators, \citet{Rust1987} and \citet{SuJudd2012} enforce the same dynamic optimality restrictions through nested fixed points and equality constraints, while \citet{NeweyMcFadden1994} supply the general large-sample theory for generated first-stage objects. \citet{PesendorferSchmidtDengler2008} cast equilibrium restrictions as asymptotic least squares, and \citet{ArcidiaconoMiller2011} extend CCP estimation to unobserved heterogeneity and finite dependence, showing why inverting an unconditional mixture as a homogeneous logit is generally invalid when permanent types are present.
+
+\citet{Rust1994} reviews dynamic discrete-choice identification and computation. \citet{PakesOstrovskyBerry2007} and \citet{BajariBenkardLevin2007} use policy-based restrictions in dynamic games, developed in Chapter~\ref{chap:dynamic-games}. \citet{ArcidiaconoEllickson2011} discuss finite dependence beyond a renewal model.
+
+The synthetic multi-player adaptation uses five players, first-stage frequency or flexible-logit probabilities, and $K$-step conditional-logit pseudo-likelihood. Its paired companion uses twenty replications of forty markets and twenty periods. Its policy-evaluation step retains the rounded Euler term $\gamma_E\simeq0.5772$ in the selected-shock reward: $\gamma_E-\sum_a p(a\mid x)\log p(a\mid x)$. The internal shock-value component therefore uses an uncentered origin. A common additive value level cancels from action-value differences in the population equations; the recorded finite-optimizer outputs retain this implementation convention. Figure~\ref{fig:ch15-npl-mc} reports those trajectories and estimates.\footnote{The policy-iteration implementation and shared bus routines are in the shared bus-module directory.} 
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../results/ch15/npl_mc.pdf}
+\caption{\textbf{Simulated data.} NPL Monte Carlo from the teaching adaptation. Panel (a) tracks the fixed-cost and market-size coefficients across ten updates for one replication; dashed horizontal lines show their true values. Panel (b) compares the initial two-step ($K=0$) and ten-update estimates of the first firm's fixed cost across twenty replications. The plotted endpoint is the tenth policy update.}
+\label{fig:ch15-npl-mc}
+\end{figure}

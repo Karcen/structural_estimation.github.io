@@ -1,0 +1,357 @@
+\chapter{State-space models and the Kalman likelihood}\label{ch:11}\chaptercode{11}
+
+\lettrine[lines=2]{A}{} central bank receives an output release after households and firms have already acted on their productivity information, forcing the analyst to infer the underlying economic state backward from noisy measurements. As each subsequent release arrives, a state-space model updates beliefs recursively and carries that latent-state uncertainty forward from one date to the next.
+
+Given a solved economy and a specified initial distribution, the state-space representation separates latent capital, productivity, and policy disturbances from recorded expenditure and prices. Its measurement equation describes the noise and delay in the records. Under linear Gaussian laws, the Kalman filter updates the conditional state distribution as each observation arrives and evaluates its predictive density exactly. Multiplying those densities gives the history's likelihood.
+
+\begin{learningobjectives}
+\begin{itemize}
+\item Translate a solved equilibrium into a state transition and measurement system with consistent timing.
+\item Derive the prediction, innovation, and updating equations from Gaussian conditioning.
+\item Evaluate a likelihood with stable matrix factorizations and explicit initial conditions.
+\item Distinguish filtering, forecasting, and smoothing, and handle missing observations without replacing them by zero.
+\end{itemize}
+\end{learningobjectives}
+
+\clearpage
+\section{From equilibrium dynamics to measurements}
+
+Use the convention
+\begin{align}
+ x_t&=A(\theta)x_{t-1}+B(\theta)\varepsilon_t,
+ &\varepsilon_t&\sim N(0,Q(\theta)),\label{eq:11-transition}\\
+ y_t&=d(\theta)+C(\theta)x_t+\nu_t,
+ &\nu_t&\sim N(0,R(\theta)).\label{eq:11-measurement}
+\end{align}
+The state has dimension $n$ and the observation dimension is $m$. Assume disturbances are independent across dates and between the two equations, and independent of the Gaussian initial state. Let $\Omega=BQB'$. The model may contain deterministic regressors in $d_t$; a constant $d$ suffices for the derivations below. A different timing convention is permissible if every transition, measurement, and likelihood contribution follows it.
+
+In the equilibrium solution, predetermined capital $k_t$ and the current exogenous state $z_t$ occupy different positions in the decision sequence. Their aligned transitions and control rules form the state $x_t$. Production observed at $t$ uses $k_t$; loading it on $k_{t+1}$ moves the stock to another economic date. Cross-covariances and inferred shocks expose that timing change even when the simulated series looks smooth.
+
+Measurements are economic equations. A log deviation $\widehat y_t=\log\frac{Y_t}{\bar Y}$ differs from an annualized growth rate $400\Delta\log Y_t$. If $x_t$ describes log deviations, growth measurements require a difference, often implemented by augmenting the state with its lag. The intercept must restore the mean growth removed in the solution. Measurement errors should represent a specified discrepancy, such as imperfect measurement or a deliberately limited model, and their units must match the data.
+
+Given the solved economic equilibrium and its specified measurement law, the filter computes conditional state beliefs and prediction densities.
+
+The state vector must contain enough information to predict the next state and the current observation under the maintained law. In an economy with installed capital and persistent technology, a useful state is $x_t=(\widehat k_t,z_t)'$, where capital is predetermined and $z_t$ is observed by firms before production. If policy coefficients give $\widehat c_t=h_c'x_t$ and $\widehat\ell_t=h_\ell'x_t$, the production identity gives another loading $h_y'$. Stacking these loadings constructs the observation matrix $C$. Its rows have the same economic units as their corresponding data series. A price-growth series generally needs a different row and intercept from a log output level.
+
+A shift of the transition index requires a matching change in the measurement timing. With $x_{t+1}=Ax_t+B\varepsilon_{t+1}$ and $y_t=Cx_t+\nu_t$, the innovation $\varepsilon_{t+1}$ first enters next period's state. Writing a routine that predicts $x_t$ from $x_{t-1}$ is equivalent after consistent relabeling. Multiplying the current observation row by $A$ with its disturbance term held fixed defines a different model. A timing table identifying the predetermined state, newly revealed innovations, current controls, and recorded measurements prevents such discrepancies before likelihood evaluation.
+
+A growth measurement requires its own state construction. Suppose a model solves a stationary log deviation $v_t=Hx_t$, and observed quarterly log growth is $\mu+v_t-v_{t-1}$. Define $X_t=(x_t',x_{t-1}')'$. Then
+\begin{equation}\label{eq:11-rev-growth-state}
+ X_t=\begin{pmatrix}A&0\\I&0\end{pmatrix}X_{t-1}
+ +\begin{pmatrix}B\\0\end{pmatrix}\varepsilon_t,
+ \qquad y_t=\mu+(H,-H)X_t+\nu_t.
+\end{equation}
+Each block has an explicit dimension: the transition is $2n\times2n$, its shock loading is $2n\times r$, and the measurement row is $1\times2n$. The lag is retained because growth depends on two adjacent states. The initial covariance must respect their joint distribution; drawing the two state blocks independently would change the first growth distribution.
+
+The error process also follows from the measurement definition. If recorded log levels have independent errors $\omega_t$, differencing produces $\omega_t-\omega_{t-1}$ with variance $2\Var(\omega_t)$ and lag-one covariance $-\Var(\omega_t)$. An independent growth-error specification is a separate maintained model. Either representation can be used when its economic interpretation is stated. The state can be augmented to carry the lagged level error when the differenced-level model is intended.
+
+With exact output, consumption, investment, and public-purchase measurements, the resource identity restricts every recorded date. The four coordinates then occupy a lower-dimensional support. A measurement model with independent accounting errors adds independent variation and can produce a full-dimensional density. Those variances also determine how much of the fit is attributed to economic shocks.
+
+\section{Prediction and Gaussian conditioning}
+
+Let $\mathcal Y_t=\sigma(y_1,\ldots,y_t)$ be the econometrician's information. Write
+\[
+ a_{t|t}=\E[x_t\mid\mathcal Y_t],\qquad
+ P_{t|t}=\Var(x_t\mid\mathcal Y_t).
+\]
+Given the previous filtered distribution, the transition implies
+\begin{equation}\label{eq:11-predict}
+ a_{t|t-1}=Aa_{t-1|t-1},\qquad
+ P_{t|t-1}=AP_{t-1|t-1}A'+\Omega.
+\end{equation}
+The innovation and its conditional covariance are
+\begin{equation}\label{eq:11-innovation}
+ e_t=y_t-d-Ca_{t|t-1},\qquad
+ F_t=CP_{t|t-1}C'+R.
+\end{equation}
+The innovation is the part of the observation that the entire past could not predict under the model. It includes uncertainty about the current state and measurement noise. It is generally a combination of several economic shocks.
+
+At dates with positive-definite $F_t$, condition on $\mathcal Y_{t-1}$. The joint covariance of $(x_t,y_t)$ is
+\begin{equation}\label{eq:11-joint}
+ \begin{pmatrix}
+ P_{t|t-1}&P_{t|t-1}C'\\
+ CP_{t|t-1}&F_t
+ \end{pmatrix}.
+\end{equation}
+The conditional Gaussian formula can be proved by constructing a residual orthogonal to the measurement. Given past data, let the state error be $u=x-a$ with covariance $P$, the centered observation be $e=Cu+\nu$ with covariance $F= CPC'+R$, and $\Cov(u,e)=PC'$. Define $r=u-PC'F^{-1}e$. Its cross-covariance with $e$ is
+\[
+ \Cov(r,e)=PC'-PC'F^{-1}F=0.
+\]
+The pair $(r,e)$ is jointly Gaussian, so zero cross-covariance implies independence. Its mean is zero and covariance is $P-PC'F^{-1}CP$. Conditional on the observation, $e$ is fixed and the residual retains this distribution. Hence the state mean is $a+PC'F^{-1}e$ and its conditional covariance is the stated matrix. This construction identifies the particular Gaussian assumption that turns a linear projection into the exact conditional expectation.
+
+Gaussian conditioning gives the Kalman gain and update
+\begin{align}
+ K_t&=P_{t|t-1}C'F_t^{-1},\label{eq:11-gain}\\
+ a_{t|t}&=a_{t|t-1}+K_te_t,\label{eq:11-update-mean}\\
+ P_{t|t}&=P_{t|t-1}-K_tF_tK_t'.\label{eq:11-update-cov}
+\end{align}
+The covariance reduction is positive semidefinite. Learning can leave a direction unchanged when it has zero covariance with the current measurement. A noisy series informs each state direction that covaries with its measurement.
+
+\begin{proposition}[Gaussian filtering]\label{prop:11-exact}
+For the transition and measurement system above, a Gaussian initial state and positive-definite innovation covariances imply that the recursion returns the exact conditional mean and covariance at every date.
+\end{proposition}
+\begin{proof}
+The initial distribution is Gaussian by assumption. A linear transformation plus independent Gaussian noise makes the predictive state Gaussian. The observation is jointly Gaussian with that state, with covariance \eqref{eq:11-joint}. The conditional Gaussian formula yields \eqref{eq:11-update-mean} and \eqref{eq:11-update-cov}. This provides the Gaussian input for the next prediction, completing the induction.
+\end{proof}
+
+Under appropriate second-moment conditions, the same recursion computes a linear least-squares state estimate without Gaussian disturbances. Evaluating a Gaussian density in that setting yields a quasi-likelihood, even though the exact nonlinear conditional mean can differ from the filter's mean; \citet{Kalman1960} and \citet{DurbinKoopman2012} develop the assumptions underlying both interpretations.
+
+\begin{example}[How much does a noisy observation change the state?]\label{example:11-learning}
+Suppose the prior predictive state is $x\mid\mathcal Y_{t-1}\sim N(2,4)$ and the measurement is $y=x+\nu$, with independent $\nu\sim N(0,1)$. For the observed value $y=5$, the gain is $\frac45$, the posterior mean is $2+\frac45\,3=\frac{22}{5}$, and the posterior variance is $4-\frac{16}{5}=\frac45$. These are exact arithmetic consequences of the specified teaching example.
+\end{example}
+
+Positive observation noise gives the measured value a gain below one, producing the stated partial mean adjustment. If measurement variance tends to zero, the gain tends to one and the state becomes known from this measurement. If it becomes very large, the gain tends to zero and the observation contributes little information. Prior state uncertainty matters just as much: a highly uncertain prior gives a moderately noisy observation substantial influence.
+
+In a scalar stationary AR(1) with transition coefficient $\rho$, innovation variance $q$, and measurement variance $r$, the covariance recursion is
+\begin{equation}\label{eq:11-scalar-riccati}
+ P^-_t=\rho^2P_{t-1}+q,\qquad
+ P_t=\frac{rP^-_t}{P^-_t+r}.
+\end{equation}
+A time-invariant solution satisfies
+\begin{equation}\label{eq:11-riccati-polynomial}
+ \rho^2P^2+(q+r-r\rho^2)P-rq=0.
+\end{equation}
+Its nonnegative root describes the eventual precision of real-time learning under stable conditions. Positive process and measurement variances leave continuing current-state uncertainty as new innovations arrive each period.
+
+The dimensions verify every multiplication. The innovation has dimension $m$, $F$ is $m\times m$, and the gain $K=PC'F^{-1}$ is $n\times m$. The product $Ke$ is an $n$-vector in state units. The covariance reduction $KFK'$ is $n\times n$ and positive semidefinite. For any direction $v$, its reduction is $(K'v)'F(K'v)\geq0$. A direction orthogonal to all measurement covariance loadings has $K'v=0$ and receives no current covariance reduction. Correlation among states can allow an observation of one variable to reduce uncertainty about another.
+
+The scalar example also follows by completing the square. A predictive state $N(a,P)$ and observation $y=cx+\nu$ with $\nu\sim N(0,r)$ give a conditional kernel
+\[
+ \exp\left[-\frac12\left\{\frac{(x-a)^2}{P}
+ +\frac{(y-cx)^2}{r}\right\}\right].
+\]
+Collecting the quadratic coefficient gives posterior precision $\frac1P+\frac{c^2}{r}$ and variance $P^+=\frac{Pr}{c^2P+r}$. The linear coefficient gives mean $a+\frac{Pc}{c^2P+r}(y-ca)$. The gain carries inverse measurement units, so rescaling $y$ and $c$ by the same factor leaves the inferred state unchanged when $r$ is rescaled by its square. This identity supplies a useful unit-conversion check for a multivariate implementation.
+
+For the stationary scalar variance recursion, put $b=q+r-r\rho^2$. With $q,r>0$ and $|\rho|<1$, $b>0$. If $\rho\neq0$, the positive root of the Riccati polynomial is
+\[
+ P=\frac{-b+\sqrt{b^2+4\rho^2rq}}{2\rho^2}
+   =\frac{2rq}{b+\sqrt{b^2+4\rho^2rq}}.
+\]
+The second expression follows by multiplying by the conjugate and avoids subtracting nearly equal positive numbers. At $\rho=0$, direct substitution gives $P=\frac{rq}{q+r}$. A numerical routine should treat this limit smoothly. The filtered variance remains positive because a new process innovation and positive measurement noise leave unresolved current-state uncertainty every period.
+
+For conditionally independent measurement errors and an invertible predictive covariance $P$, each scalar observation adds $\frac{c_jc_j'}{r_j}$ to precision. With $P$ invertible, the final precision is $P^{-1}+\sum_j\frac{c_jc_j'}{r_j}$ regardless of assimilation order. Intermediate state means and scalar predictive densities follow the chosen sequence, and their density product reconstructs the joint update. Correlated errors require whitening or the full covariance before using this scalar argument.
+
+\section{The innovation likelihood}
+
+The probability chain rule factors the joint density into $p(y_{1:T}\mid\theta)=\prod_t p(y_t\mid\mathcal Y_{t-1},\theta)$. In the Gaussian model each factor is $N(d+Ca_{t|t-1},F_t)$, so
+\begin{equation}\label{eq:11-loglik}
+ \ell_T(\theta)=-\frac12\sum_{t=1}^T
+ \left[m\log(2\pi)+\log|F_t|+e_t'F_t^{-1}e_t\right].
+\end{equation}
+Both the forecast errors and their variances depend on the parameters. The quadratic term measures forecast errors in predictive-variance units, and the log determinant penalizes diffuse forecasts. Their combination rewards concentration compatible with the observed errors.
+
+At each observation date, factor the predictive covariance as $F_t=L_tL_t'$. Solve $L_tz_t=e_t$, obtain the quadratic term as $z_t'z_t$, and calculate the log determinant from $2\sum_j\log L_{t,jj}$. Matrix solves also recover the gain. These operations keep the calculation tied to a positive-definite density and make a factorization failure visible where it occurs. Covariance propagation, parameter support, and observation rank then supply the corresponding diagnostic checks.
+
+For covariance updating, an algebraically equivalent form is
+\begin{equation}\label{eq:11-joseph}
+ P_{t|t}=(I-K_tC)P_{t|t-1}(I-K_tC)'+K_tRK_t'.
+\end{equation}
+This Joseph form preserves positive semidefiniteness more reliably in floating-point arithmetic. Symmetrizing by $\frac{P+P'}{2}$ removes small asymmetric rounding errors. A substantively negative eigenvalue requires correction of the covariance calculation or model specification. Square-root filters provide another route when systems are poorly scaled.
+
+If the transition is stable, an unconditional stationary initialization uses mean zero and solves the discrete Lyapunov equation
+\begin{equation}\label{eq:11-lyapunov}
+ P_0=AP_0A'+\Omega.
+\end{equation}
+The covariance is a property of the candidate parameter vector, so it must be recomputed during estimation. Fixing it at the covariance for the starting parameter silently changes the likelihood. When the initial capital stock is known, condition on its recorded value and assign uncertainty to the remaining states. The economic initial condition determines which calculation is appropriate.
+
+Unit roots prevent a finite unconditional stationary covariance. Exact diffuse initialization or an explicitly specified finite prior is then needed \citep{AnsleyKohn1985,DurbinKoopman2012}. An arbitrarily huge variance is an approximation whose early likelihood contributions can be sensitive to its size. Dropping early observations also changes the experiment. Whichever convention is chosen should be used consistently across estimation, simulation recovery, and model comparison.
+
+Missing-data selection is valid for an exogenous or ignorable observation pattern under the maintained model. If a statistical agency does not report an observation on a known calendar, the selection matrix removes that row for the current likelihood contribution. If reporting probability depends on the unobserved state after conditioning on recorded information, absence itself contains information. A model of that reporting mechanism must then enter the likelihood.
+
+For missing data, let $M_t$ select the observed entries. Replace $(y_t,d,C,R)$ by $(M_ty_t,M_td,M_tC,M_tRM_t')$ at that date and use the reduced observation dimension in the likelihood. When nothing is observed, perform only the prediction step. Interpolating a missing series and treating it as precisely observed creates information that the original data do not contain.
+
+Exact accounting relations can make a measurement distribution singular. If a series is defined as the sum of two other exactly measured series already in the system, it adds no independent observation. A regular multivariate density in the full coordinate space does not exist. One can remove the redundant measurement, formulate the density on its support, or introduce a justified measurement-error model. Adding a small constant to the covariance is a model change unless it merely compensates for a quantified rounding error.
+
+Observability concerns whether a state can be recovered from a sequence of noiseless measurements. The matrix with rows stacked as $C,CA,\ldots,CA^{n-1}$ has full column rank for a fully observable pair. Statistical filtering can remain useful with some unobservable states if their effects are irrelevant or their dynamics stable. Observability of states also does not guarantee identification of the economic parameters that produced $(A,B,C)$.
+
+The innovation likelihood is also a factorization of a block covariance matrix. For a short Gaussian history, stack $Y=(y_1',\ldots,y_T')'$, its mean $d_Y$, and covariance $\Sigma_Y$. The direct log density uses $\log|\Sigma_Y|$ and $(Y-d_Y)'\Sigma_Y^{-1}(Y-d_Y)$. Successive conditioning triangularizes this same Gaussian system. Its determinant decomposes as $|\Sigma_Y|=\prod_t|F_t|$, and its quadratic form decomposes as $\sum_te_t'F_t^{-1}e_t$. This identity supplies an independent benchmark because the direct calculation uses no recursive state update.
+
+The determinant identity follows from block elimination. For a joint covariance $\left(\begin{smallmatrix}\Sigma_{11}&\Sigma_{12}\\\Sigma_{21}&\Sigma_{22}\end{smallmatrix}\right)$ with invertible $\Sigma_{11}$, subtract $\Sigma_{21}\Sigma_{11}^{-1}$ times the first block row from the second. The determinant becomes $|\Sigma_{11}|\,|\Sigma_{22}-\Sigma_{21}\Sigma_{11}^{-1}\Sigma_{12}|$. The second factor is the conditional covariance. Repeating the argument one date at a time gives the product of innovation determinants. The matching quadratic decomposition follows by completing the conditional Gaussian square at each step.
+
+A stable transition has a well-defined stationary covariance when its shock covariance is finite. If the spectral radius of $A$ is below one, the series
+\begin{equation}\label{eq:11-rev-stationary-series}
+ P_0=\sum_{j=0}^\infty A^j\Omega(A^j)'
+\end{equation}
+converges. In finite dimension, stability gives a matrix-norm bound by a constant times a geometrically decaying sequence after allowing a rate above the spectral radius. Substitution shifts the series by one term and proves $P_0=AP_0A'+\Omega$. For uniqueness, the difference of two solutions satisfies $D=A^kD(A^k)'$ for every $k$. Stability makes its norm tend to zero, giving $D=0$. The covariance therefore depends on each candidate transition and innovation law used during estimation.
+
+A unit-root state requires a different initialization premise. For the scalar random walk $x_t=x_{t-1}+w_t$ with positive innovation variance, a finite stationary variance would satisfy $P=P+q$, an impossibility. An explicitly specified finite prior produces an ordinary likelihood conditional on that prior. Exact diffuse methods handle an initially unspecified level through a separate limiting construction \citep{AnsleyKohn1985,DurbinKoopman2012}. Setting a large finite variance approximates a particular limit and can alter early likelihood terms. A likelihood comparison needs the same declared initialization treatment across candidate models.
+
+When no measurement is available at a date, the distribution evolves through the transition alone. The uncertainty covariance adds the new process covariance, and the likelihood has no observation-density contribution for that date under ignorable missingness. A program that inserts zero in place of a missing value performs a genuine update toward zero and spuriously reduces covariance. In a persistent model that artificial information propagates for many dates. A missingness benchmark should therefore compare the selected-row filter with a direct Gaussian density of precisely the observed entries.
+
+For an exact singular measurement or a negative proposed variance, a regular positive-definite predictive density is unavailable. Unstable propagation and poorly scaled coordinates can also cause Cholesky failure numerically. Diagnose the cause in the model's units before changing the calculation. A consistent state rescaling preserves the observation law. Adding a diagonal constant to $F_t$ extends that law with an error variance and requires the extension's stated economic interpretation.
+
+\section{Forecasts and the sources of predictive uncertainty}
+
+Forecast covariance separates the uncertainty already present in the filtered state from future innovations. Iterate the transition $h$ times:
+\[
+ x_{t+h}=A^hx_t+\sum_{j=0}^{h-1}A^j w_{t+h-j},
+ \qquad w_s=B\varepsilon_s.
+\]
+Conditional on data through $t$, future innovations have zero means, are mutually independent, and are independent of the filtered state. Taking covariance removes cross terms and gives the forecast formula below. A forecast of the recorded observation additionally multiplies by $C$ on both sides and adds $R$. A forecast of an aggregate sum of several future observations needs their cross-covariances; summing marginal forecast variances alone omits the persistence linking them.
+
+After filtering through date $t$, the $h$-period-ahead state forecast is $A^ha_{t|t}$. For $h\geq1$, its covariance is
+\begin{equation}\label{eq:11-forecast-covariance}
+ P_{t+h|t}=A^hP_{t|t}(A^h)'
+ +\sum_{j=0}^{h-1}A^j\Omega(A^j)'.
+\end{equation}
+The first term propagates uncertainty about today's state. The sum adds future process disturbances that no current observation can reveal. Multiplying by $C$ and $C'$ and adding $R$ gives the predictive covariance of a future observation. A forecast interval for the latent state omits the measurement-noise term and therefore answers a different question from an interval for recorded output.
+
+When $A$ is stable, the forecast gradually loses the contribution of current filtered-state uncertainty and approaches the unconditional distribution. Better current measurements chiefly narrow short-horizon forecasts. Future innovations continue to supply process uncertainty at every horizon, and persistence delays the loss of initial-state information. The decomposition locates which part of forecast accuracy a new measurement can improve.
+
+All these covariances condition on the parameters. If parameters are estimated imprecisely, mixing forecasts over their sampling distribution or posterior adds another source of variation. The law of total variance separates average conditional forecast variance from variance of conditional forecast means. Ignoring the latter can make long-horizon intervals too narrow, particularly when small persistence differences imply very different accumulated responses.
+
+For correlated transition and measurement disturbances, let $S$ denote their contemporaneous cross-covariance and require a valid joint covariance. The block matrix $\left(\begin{smallmatrix}\Omega&S\\S'&R\end{smallmatrix}\right)$ must be positive semidefinite. If $R$ is positive definite, this requires $\Omega-SR^{-1}S'$ positive semidefinite by the Schur complement. An arbitrary correlation parameter can violate this restriction and fail to define any Gaussian disturbance law. A factor parameterization of the joint covariance enforces a coherent domain before the modified conditioning equations are used.
+
+For a measurement system with correlated transition and measurement disturbances, their cross-covariance enters the conditioning formula. Suppose the contemporaneous state innovation $w_t$ and measurement error $\nu_t$ have covariance $S$, with $x_t=Ax_{t-1}+w_t$ and otherwise independent past disturbances. Then conditional on past measurements,
+\begin{equation}\label{eq:11-correlated}
+ \Cov(x_t,y_t)=P_{t|t-1}C'+S,\qquad
+ F_t=CP_{t|t-1}C'+R+CS+S'C'.
+\end{equation}
+The gain uses this modified cross-covariance and predictive variance. The updated covariance subtracts the cross-covariance times $F_t^{-1}$ times its transpose. Using the independent-noise formula in this setting discards the information carried by the correlation and evaluates the wrong density.
+
+Such correlations can arise when a recorded growth rate includes a contemporaneous shock also present in the state transition. They can also emerge from temporal aggregation. An explicit augmentation of the state sometimes restores an independent-noise representation. The appropriate representation follows from the data-generation and timing equations; it should not be chosen merely because a particular filter routine expects diagonal measurement noise.
+
+For the noiseless deterministic recovery calculation, consider two latent components and one observation. Let $A=\operatorname{diag}(a,b)$ and $C=(1,1)$. Current data only reveal their sum. The two-date observability matrix has rows $(1,1)$ and $(a,b)$, with determinant $b-a$. If the components have different dynamics, subsequent noiseless measurements can distinguish them in the deterministic system. If $a=b$, only their sum is observable through this measurement. With noisy data and recurring innovations, the distinct roots provide different dynamic patterns for statistical learning about the two components.
+
+Distinct known roots can make state coordinates observable, and unknown shock variances or loadings can remain observationally equivalent. A parameter controlling the law of an observable sum can also be identified when its individual latent components are unrecoverable. The filter computes conditional beliefs under a specified representation; Chapter~\ref{ch:09}'s identification analysis determines what the observations can distinguish about that representation's economic parameters.
+
+For a scalar autoregression, the variance of the cumulative future state can be computed by its innovation loadings. Define $S_h=\sum_{j=1}^h x_{t+j}$. Its loading on $x_t$ is $\sum_{j=1}^h\rho^j$. The innovation at $t+r$ has loading $\sum_{j=r}^h\rho^{j-r}$. Therefore
+\begin{equation}\label{eq:11-rev-cumulative-forecast}
+ \Var(S_h\mid\mathcal Y_t)
+ =\left(\sum_{j=1}^h\rho^j\right)^2P_{t|t}
+ +q\sum_{r=1}^h
+ \left(\sum_{j=r}^h\rho^{j-r}\right)^2.
+\end{equation}
+This formula matters for cumulative output losses and debt-revenue projections. Positive persistence causes one shock to affect several dates in the sum. The square of its cumulative loading captures that joint effect.
+
+Conditional parameter uncertainty enters through a different integration. With a posterior distribution for $\theta$, let $m_\theta$ and $V_\theta$ denote the state or observation forecast mean and covariance under that parameter and its filtered state distribution. The law of total covariance gives
+\[
+ \Var(Y^{\mathrm{future}}\mid\mathcal Y_t)
+ =\E[V_\theta\mid\mathcal Y_t]
+  +\Var(m_\theta\mid\mathcal Y_t).
+\]
+The first term averages conditional uncertainty and the second measures changes in the forecast mean across parameters. The filter must be run consistently with each parameter draw because the filtered current state also changes. A mixture with a single fixed fitted state omits the parameter-dependent filtering pathway.
+
+State observability concerns the noiseless deterministic propagation experiment. With unknown initial state and no new shocks, measurements $Cx_0,CAx_0,\ldots,CA^{n-1}x_0$ identify $x_0$ if the stacked observability matrix has full column rank. In a stochastic filtering experiment, new disturbances arrive and observations contain noise. Full rank then supports recoverability of state effects through time, and positive residual covariance can remain.
+
+For a real-time evaluation, collect the releases, delays, and vintages available at each decision date. Filtering that record reconstructs the state implied by contemporary information. Later revisions can be modeled as further measurements and can update the historical state. Smoothing the final revised record then gives a retrospective history under a larger information set. The chronology of the records determines which state estimate belongs in the policy calculation.
+
+\section{Smoothing uses the complete sample}
+
+Filtering conditions on data through $t$; smoothing conditions on data through $T$. Save filtered and predictive moments in the forward pass. For nonsingular $P_{t+1|t}$, the backward recursion is
+\begin{align}
+ J_t&=P_{t|t}A'P_{t+1|t}^{-1},\label{eq:11-smooth-gain}\\
+ a_{t|T}&=a_{t|t}+J_t(a_{t+1|T}-a_{t+1|t}),\label{eq:11-smooth-mean}\\
+ P_{t|T}&=P_{t|t}+J_t(P_{t+1|T}-P_{t+1|t})J_t'.\label{eq:11-smooth-cov}
+\end{align}
+Initialize the backward pass with the final filtered moments. Future observations revise beliefs about past states because those states helped generate subsequent outcomes \citep{RauchTungStriebel1965}.
+
+Fix $\theta$ when constructing conditional state bands. For retrospective productivity, smooth the complete sample and revised observations; for a decision-date evaluation, filter the then-available releases. To incorporate parameter uncertainty, repeat the corresponding calculation over its sampling distribution or posterior.
+
+Historical disturbance decompositions require an additional calculation beyond smoothing states. A state combines its inherited initial value with accumulated innovations, so changes in its smoothed path cannot simply be labeled new shocks. Recover disturbance expectations using their joint conditional distribution and preserve the initial-state contribution. Summing the resulting components should reconstruct the fitted observable under the same measurement equation.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{../results/figures/kalman_filter.pdf}
+\caption{Simulated latent-state learning. The true latent path, filtered mean, and 90-percent conditional band illustrate the Kalman recursion under a calibrated statistical model. The latent path is known from the simulation design; the plotted comparison omits the simulated observations used by the filter.}\label{fig:11-kalman}
+\end{figure}
+
+The backward smoother follows from a second Gaussian conditioning problem. Given data through $t$, the joint distribution of $(x_t,x_{t+1})$ has means $(a_{t|t},a_{t+1|t})$ and cross-covariance $P_{t|t}A'$. Conditioning on $x_{t+1}$ gives
+\[
+ \E[x_t\mid x_{t+1},\mathcal Y_t]
+ =a_{t|t}+J_t(x_{t+1}-a_{t+1|t}),
+ \qquad J_t=P_{t|t}A'P_{t+1|t}^{-1}.
+\]
+The Markov transition and independent future measurement errors imply that future observations affect $x_t$ through $x_{t+1}$ after conditioning on the current history. Taking the expectation of this expression given the complete sample replaces $x_{t+1}$ by $a_{t+1|T}$ and gives the mean recursion.
+
+Its covariance recursion uses total covariance. Conditional on $x_{t+1}$, the residual covariance is $P_{t|t}-J_tP_{t+1|t}J_t'$. Variation in the conditional mean over the smoothed distribution of $x_{t+1}$ adds $J_tP_{t+1|T}J_t'$. Their sum is
+\[
+ P_{t|T}=P_{t|t}
+ +J_t(P_{t+1|T}-P_{t+1|t})J_t'.
+\]
+The terminal smoothed distribution equals the terminal filtered distribution because their conditioning information is then the same. A backward pass computes earlier distributions in reverse date order and uses quantities saved during the forward filter.
+
+In a reduced state representation with deterministic coordinates, a singular predictive covariance can coexist with positive-definite measurement innovation covariances. A smoother then uses conditioning on the appropriate support or a reduced stochastic state.
+
+Historical innovation recovery can be formulated independently for a short sample. Stack the initial state and structural disturbances into a Gaussian vector $z$ with covariance $V_z$, and write the observation history as $Y=d+Lz+\nu$. Conditional Gaussian theory gives
+\[
+ \E[z\mid Y]=V_zL'(LV_zL'+R_Y)^{-1}(Y-d).
+\]
+Each block of this conditional mean corresponds to an initial condition or a dated innovation. Propagating those blocks through the solved equilibrium reconstructs the fitted observable. This direct formula is expensive for a long sample and provides a useful benchmark for recursive disturbance smoothers. It also explains why a change in the smoothed state mixes inherited dynamics and current innovations.
+
+A decomposition of historical output should retain its initial-state contribution. For a stable system, the conditional fitted state can be written as $A^t\E[x_0\mid Y]+\sum_{j=1}^tA^{t-j}B\E[\varepsilon_j\mid Y]$. Multiplying by the output loading gives additive model components. If shocks are correlated, their naming and orthogonalization require the structural covariance convention. The structural covariance and identifying restrictions in Chapter~\ref{ch:09} assign economic names to the additive components.
+
+The state estimator has an exact mean-squared-error interpretation under Gaussianity. Conditional expectation minimizes expected squared error among all measurable functions of the observed history. For any candidate estimator $b(\mathcal Y_t)$, write $x_t-b=(x_t-a_{t|t})+(a_{t|t}-b)$. The cross term has conditional mean zero because $\E[x_t-a_{t|t}\mid\mathcal Y_t]=0$. Therefore
+\[
+ \E[\|x_t-b\|^2\mid\mathcal Y_t]
+ =\operatorname{tr}P_{t|t}+\|a_{t|t}-b\|^2.
+\]
+The minimizing estimator is the conditional mean. Gaussianity makes the Kalman mean equal to that conditional mean in the linear system. With non-Gaussian disturbances, a linear projection can retain a minimum-error property within a restricted linear class and have a different nonlinear conditional mean.
+
+The innovation sequence is orthogonal to the observed past under the specified model. Since $e_t=y_t-\E[y_t\mid\mathcal Y_{t-1}]$, for any integrable past-measurable vector $z_{t-1}$,
+\[
+ \E[e_tz_{t-1}']
+ =\E[\E(e_t\mid\mathcal Y_{t-1})z_{t-1}']=0.
+\]
+Under known parameters and the linear Gaussian model with a predetermined observation pattern, whitening by the innovation Cholesky factor gives standard normal conditional distributions. Their factorization supplies independent standard normal innovations across dates. The result concerns the true maintained parameter and specified initial law. Fitting the parameters on the same sample changes the finite-sample distribution of residual diagnostics and can be reproduced in a simulation under the fitted model.
+
+A measurement-unit transformation supplies another exact check. Let $D$ be an invertible matrix converting observations to a different scale, with $\widetilde y=Dy$, $\widetilde d=Dd$, $\widetilde C=DC$, and $\widetilde R=DRD'$. The transformed innovation is $De$ and its covariance is $DFD'$. The quadratic form remains $e'F^{-1}e$. The determinant gains $|D|^2$, so the transformed log density differs by $-\log|D|$ per fully observed date. Posterior state moments remain the same because the gain and innovation transformations cancel. A scale change that alters the fitted states signals inconsistent conversion of a measurement matrix or noise variance.
+
+Independent repeated measurements can be used to assess the value of data quality in a static benchmark. For a common scalar state with prior precision $P^{-1}$ and $J$ measurements with loading one and variance $r$, the posterior precision is $P^{-1}+\frac{J}{r}$. Its variance tends to zero as $J$ increases. The dynamic autoregression has a new process innovation each period, so past measurements are not repeated independent measurements of the same unchanged object. The Riccati limit remains positive when both current process and measurement variances are positive. This comparison explains the difference between learning a fixed parameter and tracking a changing economic state.
+
+The information calendar can create correlated errors across individually precise releases. A first estimate and a revised estimate of the same quarterly output share the latent quantity and may share source errors. Treating their errors as independent can count a common reporting component twice. A joint release model can include the common component as a state or a correlated observation error. Its covariance restrictions must then be maintained in both the filter and the likelihood. The additional release contributes information according to its conditional error covariance after earlier releases are taken into account.
+
+The same principle applies to constructed variables. A productivity residual computed from output, capital, and hours contains their measurement errors. Including that residual alongside those same series as an independent productivity measurement can duplicate information and induce error correlation. The model should derive its measurement equation from the construction, including common disturbances. A statistical fit that treats the residual as independently observed can sharply reduce reported state uncertainty through an unsupported independence premise.
+
+Forecast interval interpretation requires the target to be explicit. A conditional interval for latent output excludes measurement error. An interval for the next release includes its error process. An interval for a later revised estimate can have a different variance and covariance with current information. Parameter uncertainty and model sensitivity add separate layers. A figure should state which object its band describes, so that a reduction in a filter covariance is interpreted as improved inference about that object under the maintained system.
+
+In a known model, compare the filter with a direct joint density, transformed measurement units, selected missing observations, and exact mean-squared-error identities. Agreement checks likelihood algebra, scaling, information selection, and conditional estimation in turn. With those operations established, an observed-data application can assess predictions using its stated measurement definitions and information dates.
+
+\section{Python workshop: likelihood and learning checks}
+
+Generate a scalar autoregressive state and independent Gaussian recording errors. Pass only the measured series into separate prediction, observation-update, and likelihood routines, retaining vector dimensions even in this scalar case. Keep the latent path for evaluation after filtering. Comparing the estimated states with that known path then tests the teaching experiment without giving the filter information absent from its observation system.
+
+Verify the first observation against direct Gaussian conditioning and check a short sample against a direct multivariate normal density constructed from its unconditional covariance. The two log likelihoods should agree to numerical tolerance under the same initial distribution. This comparison tests timing, log determinants, and the initial-state treatment jointly. It is more informative than checking whether a plotted estimate appears smooth.
+
+Run the smoother and compare mean squared errors of the observed, filtered, and smoothed series over repeated simulated samples. The covariance comparison concerns expected squared error under the maintained model. An individual realized squared error can increase when later observations arrive. Remove selected observations and verify that the update disappears on those dates. Finally inspect standardized innovations $L_t^{-1}e_t$ for residual serial dependence and variance changes. Persistent structure in them points to a transition, measurement, or distributional assumption that the fitted model has left unexplained.
+
+A short-sample likelihood benchmark can be built from the model covariance alone. Compute $\Cov(x_t,x_s)=A^{t-s}P_0$ for $t\geq s$ under stationary initialization, construct all observation covariance blocks, add independent measurement-error blocks on the diagonal, and evaluate the direct multivariate normal density. Compare its determinant and quadratic form separately with the innovation sums. Separating the two comparisons can locate an error in variance normalization, innovation timing, or the log-determinant calculation.
+
+A second benchmark evaluates information accumulation. In a static state model with repeated independent noisy measurements, posterior precision must equal prior precision plus the sum of measurement precisions. In a dynamic model with positive process variance, new innovations prevent that static precision from accumulating without bound about the current state. Comparing these two cases tests whether the implementation adds process noise at the correct date.
+
+A missing-data experiment should preserve the retained observation mask in simulation and estimation. Remove selected entries, run the row-selection filter, and compare with the direct density of the remaining observation vector. For a completely missing date the filtered output should equal the predictive output. For a fully observed date the selected system should equal the original system. These are deterministic identities of the declared likelihood and can be checked without attributing economic meaning to a fitted parameter.
+
+With the initial law and observation model specified, filtering supplies a density for the solved economy, latent-state estimates, and conditional state uncertainty. Chapter~\ref{ch:12} evaluates that density across parameter proposals. Each proposal changes the steady state, equilibrium coefficients, and initial covariance as well as the filtering recursion. The likelihood used by estimation follows the entire change in the model.
+
+\section{Further reading}
+
+\citet{Kalman1960} develops recursive linear filtering. \citet{DurbinKoopman2012} provide a systematic state-space treatment, including diffuse initialization, smoothing, and missing observations. \citet{Hamilton1994} connects filtering to time-series likelihoods. \citet{AnSchorfheide2007} explain how the Kalman likelihood enters structural macroeconomic estimation.
+
+\section{Exercises}\label{exercises:ch11}
+\begin{exercise}[One observation]\label{ex:11-1}\exercisetag{D}{2}
+Let the predictive state be $N(a,P)$ and $y=cx+\nu$ with independent $\nu\sim N(0,r)$, $r>0$. Derive the posterior mean and variance, the one-observation log likelihood, and the limit as $r\downarrow0$ when $c\neq0$.
+\end{exercise}
+\begin{exercise}[The stationary covariance]\label{ex:11-2}\exercisetag{D}{2}
+For a scalar AR(1), derive its unconditional variance and the steady filtered-covariance polynomial \eqref{eq:11-riccati-polynomial}. Determine the filtered variance when $\rho=0$ and explain why it remains positive when $q,r>0$.
+\end{exercise}
+\begin{exercise}[Missing and redundant observations]\label{ex:11-3}\exercisetag{D}{2}
+Suppose $y_{1t}=x_t+\nu_{1t}$ and $y_{2t}=2x_t+\nu_{2t}$ with independent measurement errors of variances $r_1,r_2>0$. Write the innovation covariance when both observations are present and when only the second is present. What happens if $r_1=r_2=0$?
+\end{exercise}
+\begin{exercise}[A two-date smoother]\label{ex:11-4}\exercisetag{D}{2}
+Suppose $x_1\mid y_1\sim N(a,P)$, $x_2=\rho x_1+\varepsilon_2$ with innovation variance $q$, and $y_2=x_2+\nu_2$ with measurement variance $r$. Derive $\E[x_1\mid y_1,y_2]$ and its variance directly by conditioning. Show that the result agrees with the backward smoother.
+\end{exercise}
+
+\begin{exercise}[Sequential measurements]\label{ex:11-5}\exercisetag{D}{2}
+A static scalar state has prior $N(a,P)$ and two conditionally independent measurements $y_j=c_jx+\nu_j$, with variances $r_j>0$. Derive its posterior precision and mean by completing the square. Show that two sequential scalar Kalman updates give the same answer in either order.
+\end{exercise}
+\begin{exercise}[Growth and measurement error]\label{ex:11-6}\exercisetag{D}{2}
+Derive the augmented system \eqref{eq:11-rev-growth-state}. If independent log-level measurement errors have variance $r$, compute the variance and lag-one covariance of their growth errors. Give a state augmentation that preserves that dependence.
+\end{exercise}
+\begin{exercise}[A stationary covariance certificate]\label{ex:11-7}\exercisetag{D}{3}
+For stable $A$ and positive-semidefinite $\Omega$, prove that the convergent series in \eqref{eq:11-rev-stationary-series} solves the Lyapunov equation and is its unique solution. Explain how an approximate covariance's Lyapunov residual differs from a likelihood error.
+\end{exercise}
+\begin{exercise}[Cumulative forecasts]\label{ex:11-8}\exercisetag{D}{2}
+For $x_{t+1}=\rho x_t+\varepsilon_{t+1}$ and a filtered variance $P$, derive the conditional variance of $x_{t+1}+x_{t+2}$. Compare it with the sum of the two marginal forecast variances and identify the missing covariance term.
+\end{exercise}
+
+\chapteranswers{11}

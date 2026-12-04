@@ -1,0 +1,23 @@
+Changing trend volatility or cycle persistence changes how the filter explains the same GDP history. Maximum likelihood\idx{maximum likelihood} chooses those parameters through the prediction-error density; Bayesian inference also incorporates a declared prior. Both depend on the same observation and initial-state laws, and neither can separate parameters that those laws make observationally equivalent.
+
+The MLE $\hat{\theta}$ maximizes the log-likelihood \eqref{eq:kf-loglik} over the parameter space $\ThetaSpace$:
+\begin{equation}
+    \hat{\theta} = \arg\max_{\theta \in \ThetaSpace} \log L(\theta; Y_T).
+    \label{eq:ss-mle}
+\end{equation}
+The likelihood is evaluated by running the Kalman filter at each candidate $\theta$, collecting the innovations $v_t$ and their covariances $F_t$, and computing the sum in \eqref{eq:kf-loglik}. Gradient-based optimization (BFGS, L-BFGS-B) is efficient when analytic or numerical gradients of the likelihood with respect to $\theta$ are available. For richer models with 10--30 parameters, the likelihood surface can have multiple local maxima. Start optimization from several random initial points or from calibrated starting values.
+
+Standard errors for $\hat{\theta}$ are computed from the inverse of the observed Fisher information matrix, $-\nabla^2 \log L(\hat{\theta}; Y_T)$, which can be approximated numerically using finite differences of the log-likelihood. A score\idx{score} sandwich with the dependence correction of \citet{NeweyWest1987} supplies uncertainty for the pseudo-true parameter under its regularity conditions.
+
+Bayesian inference treats $\theta$ as a random variable with a prior distribution $p(\theta)$. Given the data $Y_T$, the posterior is
+\begin{equation}
+    p(\theta \mid Y_T) \propto L(\theta; Y_T) \cdot p(\theta).
+    \label{eq:ss-posterior}
+\end{equation}
+Under identification and suitable regularity conditions the posterior concentrates around the likelihood optimum as the sample grows; in finite samples it balances the likelihood with the prior. Priors encode information from microeconomic studies, institutional knowledge, or parameter bounds (variances must be positive; autoregressive coefficients must lie in $(-1, 1)$ for stationarity).
+
+The random-walk Metropolis--Hastings (RWMH) algorithm samples from \eqref{eq:ss-posterior}. It is the algorithm used in Chapter~\ref{ch:dsge}; both cases use a Kalman likelihood for a linear Gaussian model, with structural parameters restricting the system matrices differently.
+
+The RWMH loop of Chapter~\ref{ch:dsge} applies with the present state-space likelihood. From $\theta^{(s)}$, propose $\theta^* = \theta^{(s)} + c \Sigma^{\frac{1}{2}} z$ with $z \sim \mathcal{N}(0, I)$, proposal covariance $\Sigma$ and scale $c$. Its acceptance probability is $\alpha = \min\left\{1,\, \frac{L(\theta^*; Y_T) p(\theta^*)}{L(\theta^{(s)}; Y_T) p(\theta^{(s)})}\right\}$. A draw $u \sim \text{Uniform}(0,1)$ sets $\theta^{(s+1)} = \theta^*$ when $u < \alpha$ and otherwise retains $\theta^{(s+1)} = \theta^{(s)}$. The proposal covariance $\Sigma$ can use the inverse Hessian of $-\log L(\hat{\theta}; Y_T)$, with a 20\%--40\% acceptance range as an initial tuning choice.
+
+After running RWMH, no single diagnostic proves convergence to the posterior. Trace plots display $\theta_k^{(s)}$ over draws $s$, and a converged chain should look like a stationary series with no visible trend. The autocorrelation function of each $\theta_k^{(s)}$ measures how many draws are needed for approximate independence; the effective sample size (ESS) is $\frac{S}{1 + 2\sum_{j=1}^\infty \rho_j}$, where $\rho_j$ is the lag-$j$ autocorrelation. The Gelman--Rubin statistic $\hat{R}$ compares within-chain to between-chain variance across dispersed chains; values above 1.1 signal non-convergence. For a model with five to fifteen parameters, an ESS of 5--15\% and $\hat R<1.05$ are reporting examples, not expected guarantees.

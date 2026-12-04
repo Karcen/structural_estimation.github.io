@@ -1,0 +1,20 @@
+\section{Solution checkpoints and conditional FRED evidence}
+\label{sec:dsge-simulated}
+\label{sec:dsge-real}
+
+A known-parameter simulation can isolate a solution error from an estimation error. The supplied reduced NK checkpoint tests the IS, pricing and rule equations together, while a separate calibrated RBC model supplies the figure below. In the NK code, \texttt{sigma} denotes the inverse intertemporal elasticity written as $\gamma$ here.
+
+The canonical RBC implementation solves a log-linear equilibrium with capital accumulation and persistent technology and government-spending shocks. Figure~\ref{fig:dsge-rbc-irf} reports its calibrated impulse responses, with output, consumption, investment and labor measured as deviations from the RBC steady state after technology and spending innovations.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.92\textwidth]{rbc_irf}
+\caption{\textbf{Simulated data.} Calibrated RBC impulse responses to technology and government-spending innovations from the supplied linear solver. Responses use unit innovations in the stated state normalization and display deviations from the RBC steady state.}
+\label{fig:dsge-rbc-irf}
+\end{figure}
+
+The reduced NK checkpoint solves an IS curve, Phillips curve and smoothed Taylor rule, with seven coordinates: output, inflation, the current rate, three persistent shocks and the lagged rate. It eliminates the static rate equation before ordered generalized-Schur decomposition, selects the four-dimensional stable manifold, and checks residuals in the original seven equations. The third non-policy shock is a reduced-form cost-push shock, so the checkpoint does not implement the Calvo and preference specification above. Independent tests check a closed-form no-smoothing solution, equilibrium residuals, determinacy failure, impact shocks and lagged-rate timing. 
+
+The RBC calibration uses technology persistence $0.97$, government-spending persistence $0.989$, capital share $0.33$, investment/output $0.25$, capital/output $10.4$ and government-spending share $0.2038$, with the discount and depreciation parameters derived from stated growth and ratio targets. The figure uses unit innovations in the solver's state normalization, not estimated shock standard deviations. 
+
+To recover parameters from simulated data, solve the stated equilibrium equations with an explicit preference shock and verify determinacy, then use the same state timing, observation units and initialization in simulation and likelihood evaluation. Compare the filter likelihood with an independent Gaussian benchmark before estimating, and report bias, dispersion, numerical failures, prior sensitivity and sampling diagnostics across independent replications. A true parameter inside one posterior interval is a useful check, not a proof of identification or coverage.

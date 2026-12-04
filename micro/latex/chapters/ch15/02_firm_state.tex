@@ -1,0 +1,52 @@
+The manager observes productivity before committing resources; the panel observes those resources and the plant's subsequent survival. A dynamic optimization model connects the two information sets through installed capital, the timing of input choices and the law governing future productivity.
+
+At the beginning of period $t$, plant $i$ is characterized by two state variables\idx{state variable}: its current
+capital stock $K_{it}$ and its current productivity $\omega_{it}$. Capital is predetermined: it
+was installed in prior periods and cannot be adjusted instantaneously because of adjustment costs
+or delivery lags. Productivity is observed by the plant manager at the start of the period and is
+absent from the econometrician's data.
+
+Capital accumulates according to the standard law of motion:
+
+\begin{equation}
+  \label{eq:ch19-capital-lom}
+  K_{i,t+1} = \underbrace{(1 - \delta) K_{it}}_{\text{undepreciated capital}} + \underbrace{I_{it}}_{\text{new investment}},
+\end{equation}
+
+where $\delta \in (0,1)$ is the depreciation rate and $I_{it} \geq 0$ is investment in period $t$.
+Investment chosen in period $t$ becomes productive capital in period $t+1$, so current capital is
+not affected by current investment. This one-period delivery lag is a standard assumption that
+separates the investment decision from the current production decision and generates the
+predetermined character of $K_{it}$.
+
+Productivity follows a first-order Markov process. A convenient teaching specialization of the first-order Markov assumption is an AR(1) for log productivity:
+
+\begin{equation}
+  \label{eq:ch19-omega-ar1}
+  \omega_{i,t+1} = \underbrace{\rho \omega_{it}}_{\text{persistent component}} + \underbrace{\eta_{i,t+1}}_{\text{new productivity shock}},
+\end{equation}
+
+where $\rho \in (0,1)$ governs persistence and $\eta_{i,t+1}$ is an innovation that is mean-zero
+and independent of information available at date $t$. The additional exogenous-productivity restriction in this AR(1) assumes that $\omega_{i,t+1}$ is independent of $K_{it}$, $I_{it}$, and
+$L_{it}$ conditional on $\omega_{it}$. This conditional independence\idx{conditional independence} is the basis for the GMM
+moment conditions\idx{moment condition} used to recover the capital coefficient.
+
+More general specifications allow the transition to be nonlinear or to depend on the plant's
+investment history, capturing learning-by-doing or technology adoption. The proxy-variable method can estimate a nonlinear conditional mean; an AR(1) is an additional restriction, not the identifying content of the Markov assumption itself.
+
+At the beginning of period $t$, the plant observes its current state $(K_{it},\omega_{it})$ and chooses whether to continue production, $D_{it}=1$, or shut down permanently, $D_{it}=0$. Exit yields scrap value\idx{scrap value} $\Phi$ and ends the problem. Conditional on continuing, the plant chooses $I_{it}\geq0$ to maximize expected discounted future profits. The exit and investment policies thus come from the same date-$t$ decision problem, with investment implemented only on its continuation branch.
+
+The variable $D_{it}$ denotes the current operating choice, while $S_{it}$ denotes observation in $t+1$, as defined in Section~\ref{sec:ch19-industry-dynamics}. If the plant operates, it chooses a flexible
+input, labor $L_{it}$ or materials $M_{it}$, to maximize current-period profits given the
+chosen capital and realized productivity. Flexible inputs are chosen after productivity is observed,
+so their optimal levels are functions of $(K_{it}, \omega_{it})$. This timing distinguishes flexible
+inputs from capital: capital is predetermined, while labor is chosen with full information about
+current productivity.
+
+The two state variables play different roles in the plant's decision problem. Capital $K_{it}$
+determines the plant's production capacity and future capital stock for any investment choice.
+It is directly observed by the econometrician. Productivity $\omega_{it}$ shifts the production
+function and therefore current profits, the value of continuation, and the optimal level of
+flexible inputs. It enters the plant's information and remains unobserved by the econometrician, so estimation must account for it.
+
+On the continuation branch, maintain $V_K>0$ and $V_\omega>0$ and a fixed scrap value $\Phi$. A plant compares continuation value $V(K_{it}, \omega_{it})$ with that scrap value. Raising $K_{it}$ increases continuation value, so restoring equality at the exit threshold requires lower $\omega_{it}$. A high-capital plant can therefore operate at a productivity $\omega_{it}$ at which a low-capital plant exits. This threshold selects relatively many low-productivity, low-capital plants out of the operating sample. The effect on an OLS coefficient still depends on endogenous input choice and on the covariance after other inputs have been partialled out. Threshold monotonicity alone supplies no universal bias sign.

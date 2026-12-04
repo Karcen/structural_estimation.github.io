@@ -1,0 +1,43 @@
+The substitution restriction also appears when a market is observed only through aggregate shares. Recovering utilities in that setting requires a different observation structure from the person-level sample. Suppose every consumer in one homogeneous market faces common mean utilities \(\delta_j\). Introduce a genuine outside option\idx{outside option} \(j=0\) and normalize \(\delta_0=0\). The market shares are
+\begin{equation}
+  s_j
+  =
+  \underbrace{\frac{e^{\delta_j}}
+       {1+\sum_{k=1}^{J}e^{\delta_k}}}_{\text{inside choice probability}},
+  \qquad
+  s_0
+  =
+  \underbrace{\frac{1}
+       {1+\sum_{k=1}^{J}e^{\delta_k}}}_{\text{outside choice probability}}.
+  \label{eq:ch02-homogeneous-shares}
+\end{equation}
+Taking the ratio with the outside share gives
+\begin{equation}
+  \delta_j
+  =
+  \underbrace{\log s_j}_{\text{inside log share}}-\underbrace{\log s_0}_{\text{outside log share}}.
+  \label{eq:ch02-share-inversion}
+\end{equation}
+
+\begin{proposition}[Simple logit share inversion]
+\label{prop:ch02-share-inversion}
+If \(s_0,s_1,\ldots,s_J\) are strictly positive and sum to one, \cref{eq:ch02-share-inversion} uniquely recovers the normalized mean utilities.
+\end{proposition}
+
+\begin{proof}
+\Cref{eq:ch02-homogeneous-shares} implies \(\frac{s_j}{s_0}=e^{\delta_j}\). Taking logs gives \cref{eq:ch02-share-inversion}. The exponential function is one-to-one.
+\end{proof}
+
+For \((s_0,s_1,s_2)=(0.5,0.3,0.2)\),
+\[
+  \delta_1=\log(0.3)-\log(0.5)=-0.510826
+\]
+and
+\[
+  \delta_2=\log(0.2)-\log(0.5)=-0.916291.
+\]
+The inverse reproduces the input shares to machine precision.\footnote{The functions \codepath{invert_shares} and \codepath{logit_shares} implement the inverse and probability map.}
+
+With finite sample counts, an observed share can be zero when the population probability is positive. Its logarithm is undefined. Adding a small number makes the logarithm finite and ties the inferred mean utility to the smoothing rule. Chapter~\ref{ch:blp-demand} returns to zero shares, unobserved product quality, endogenous prices and numerical inversion in the BLP model.
+
+The closed-form inversion should not be applied directly to \cref{tab:ch02-sample}. That sample has person-specific match quality and prices, while \cref{eq:ch02-homogeneous-shares} assumes common mean utilities within one market.

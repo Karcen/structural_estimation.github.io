@@ -1,0 +1,77 @@
+\section{Estimation, sampling, and derivative validation}
+\label{sec:ch25-estimation-inference}
+\label{sec:ch25-validation}
+\label{sec:ch25-what-established}
+
+In a smooth parameter region with an accurate inner solution, a verified BLP gradient can guide the criterion optimizer and a verified posterior score can guide Hamiltonian Monte Carlo. Their computational benefit should be measured on the implemented objective, including line-search evaluations or every leapfrog step.
+
+
+The L-BFGS algorithm \citep{Nocedal1980} is a quasi-Newton method that
+maintains an inverse-Hessian approximation using the $m$ most recent pairs of
+parameter steps and gradient differences, where $m$ is typically 5 to 20. Its updates are low-rank corrections to a scaled initial matrix. At each iteration $k$, it
+minimizes the negative log-likelihood and computes a search direction
+\begin{equation}
+    p_k = -\underbrace{H_k^{-1}}_{\text{curvature scaling}} \underbrace{\nabla Q(\theta_k)}_{\text{criterion slope}},
+\end{equation}
+where $Q$ in this minimization formula denotes the negative log-likelihood and $H_k^{-1}$ is its current inverse Hessian approximation, and then performs
+a line search to find a step length $\alpha_k$ satisfying the Wolfe conditions.
+Line search can require several objective and gradient evaluations per iteration.
+
+For a smooth BLP objective with $d = 20$ nonlinear parameters, compare L-BFGS and Nelder--Mead from the same starts at matched objective and inner-solver accuracy. Count full nonlinear solves separately from derivative evaluation, linear algebra and line searches. An analytic or reverse-mode implicit gradient can reuse the converged inner solution, so $O(1)$ full nonlinear model solves can suffice per gradient. The comparison then uses measured total work and attained optimality.
+
+The \texttt{L-BFGS-B} variant \citep{ByrdLuNocedalZhu1995} handles box constraints
+$\theta_{\min} \leq \theta \leq \theta_{\max}$ directly, which is natural for
+structural parameters with known bounds (discount factors, variance components,
+scale parameters). Returning the criterion and gradient together lets an implementation reuse the
+same model solution. SciPy also accepts separate objective and gradient callables.
+
+
+Bayesian inference for structural models requires drawing from the posterior
+$p(\theta \mid y) \propto p(y \mid \theta) \pi(\theta)$. Random-walk
+Metropolis--Hastings (RWMH) uses local random-walk proposals. Its acceptance and effective sample size depend on the target geometry and proposal tuning. High-dimensional scaling results apply to their stated target classes and tuning regimes \citep{GelmanRobertsGilks1996}; a cost comparison based on a universal $O(d^2)$ law has no such specification.
+
+Hamiltonian Monte Carlo\idx{hamiltonian monte carlo} (HMC) \citep{Neal2011} uses the gradient of the
+log-posterior to propose moves that travel long distances in parameter space
+while maintaining a high acceptance rate. It introduces an auxiliary momentum
+variable $r \in \R^d$ and simulates Hamiltonian dynamics on the joint
+state $(r, \theta)$:
+\begin{equation}
+    \frac{d\theta}{dt} = r, \quad
+    \frac{dr}{dt} = \underbrace{\nabla_\theta \log p(\theta \mid y)}_{\text{posterior force}}.
+\end{equation}
+These equations use a unit mass matrix and Hamiltonian $H(\theta,r)=-\log p(\theta\mid y)+\frac{1}{2}r^\top r$, with a fresh $r\sim\mathcal N(0,I_d)$. For one leapfrog step, the momentum receives a half update before and after the position update:
+\[
+\begin{aligned}
+ r_{\frac{1}{2}}&=r_0+\frac{\varepsilon}{2}\nabla_\theta\log p(\theta_0\mid y),\\
+ \theta_1&=\theta_0+\varepsilon r_{\frac{1}{2}},\\
+ r_1&=r_{\frac{1}{2}}+\frac{\varepsilon}{2}\nabla_\theta\log p(\theta_1\mid y).
+\end{aligned}
+\]
+Each HMC step simulates these dynamics for $L$ leapfrog steps of size $\varepsilon$,
+producing a proposal far from the current state in the direction of high posterior
+density. The proposal is accepted with probability $\min(1, \exp(-\Delta H))$,
+where $\Delta H$ is the change in the Hamiltonian due to numerical integration
+error. In the limit of exact dynamics ($\varepsilon \to 0$), every proposal is
+accepted.
+
+High-dimensional scaling results such as \citet{BeskosEtAl2013} assume particular product targets and tuning regimes. They do not supply a universal solve-count ratio for a correlated structural posterior. Compare effective sample size per second, including every leapfrog gradient, on the actual target.
+
+For a hypothetical HMC cost budget, take $L = 20$ leapfrog steps per proposal and assume one gradient costs $3\times$ a forward model solve, with the initial gradient already available. The trajectory then costs roughly $60\times$ one solve. At an assumed 0.1-second solve time, this gives 6 seconds per proposal. Multiply this budget by the proposed chain length, such as $10^4$ to $10^5$, and measure the implemented sampler's effective sample size per second before choosing the run length.
+
+
+\citet{HerbstSchorfheide2014} document the mixing properties of RWMH for DSGE
+estimation and show that chains must be long to achieve adequate effective sample
+sizes. An HMC implementation of the same model requires analytic or automatic
+derivatives of the Kalman filter likelihood with respect to the structural parameters.
+For a linearized DSGE, the state transition matrices are smooth functions of
+$\theta$ and their derivatives can be computed by automatic differentiation
+through the perturbation solution. A speed comparison requires an implemented sampler and measured effective sample size per second. No $10\times$ improvement is established by the supplied scalar implicit-gradient benchmark.
+
+
+The No-U-Turn Sampler (NUTS) \citep{HoffmanGelman2014} is an adaptive extension of HMC
+that automatically tunes the number of leapfrog steps $L$ to avoid doubling back
+on itself, eliminating the need to tune $L$ manually. NUTS is implemented in Stan
+\citep{StanDevTeam2023}, which accepts arbitrary differentiable log-posterior functions written
+in the Stan modeling language and computes gradients via reverse-mode AD. For structural
+models expressed in Stan's language, this automates posterior sampling and gradient
+evaluation, with the runtime and memory cost of automatic differentiation.

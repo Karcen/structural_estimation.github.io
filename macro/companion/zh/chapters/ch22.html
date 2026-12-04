@@ -1,0 +1,227 @@
+<!doctype html>
+
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="宏观经济学结构估计教材：正文、习题、参考答案与 Python 交互实验。"><title>稳态分布与总量转移 | 宏观经济学中的结构估计</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="../../assets/vendor/katex/katex.min.js"></script><script defer src="../../assets/locale.js"></script><script defer src="../../assets/reader.js"></script>
+</head><body class="reader-page" data-chapter="22"><a class="skip-link" href="ch22.html#main">跳至正文</a>
+<header class="mobile-bar"><button class="icon-button" data-open-nav aria-controls="reading-sidebar" aria-expanded="false">目录</button><a href="../index.html">宏观经济学</a><a href="../../../interactive_html/index.html?lang=zh">课程</a><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch22.html">English</a></header>
+<aside class="reading-sidebar" id="reading-sidebar" aria-label="教材导航">
+  <div class="sidebar-top"><a class="book-home" href="../index.html">宏观经济学中的 <br><span>结构估计</span></a><button class="nav-close icon-button" type="button" data-close-nav aria-label="关闭教材导航">×</button></div>
+  <div class="sidebar-language"><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch22.html">English</a></div><label class="nav-search-label" for="nav-search">查找章节</label><input class="nav-search" id="nav-search" type="search" placeholder="章名或篇名" autocomplete="off" data-nav-search>
+  <p class="visually-hidden" role="status" data-nav-status></p><nav class="chapter-navigation" aria-label="章节"><details class="nav-part"><summary>问题、测量与均衡</summary><ol><li data-nav-item data-search="Structural questions and policy experiments Questions, measurement, and equilibrium 结构问题与政策实验 问题、测量与均衡 结构研究的对象 一个财政实验的完整推导 为什么均衡观测需要识别限制 从证据到估计后的实验 闭合政策预算与选择证据 数值工作坊：先恢复参数，再进行应用 延伸阅读 习题 参考文献"><a href="ch01.html"><span class="nav-number">01</span><span>结构问题与政策实验</span></a></li><li data-nav-item data-search="Macroeconomic data and measurement Questions, measurement, and equilibrium 宏观数据与测量 问题、测量与均衡 模型的核算边界 存量、流量与时间单位 构造的状态：资本与生产率 观测方程是一种统计模型 趋势、周期与信息日期 数值工作坊：测量审计 延伸阅读 习题 参考文献"><a href="ch02.html"><span class="nav-number">02</span><span>宏观数据与测量</span></a></li><li data-nav-item data-search="Growth and dynamic optimization Questions, measurement, and equilibrium 增长与动态优化 问题、测量与均衡 资源、增长与收敛 最优储蓄与无穷远处的边界 递归选择与精确解 增长、税收与平稳数量的识别内容 连续时间与数值步长 数值工作坊：三项独立求解核对 延伸阅读 习题 参考文献"><a href="ch03.html"><span class="nav-number">03</span><span>增长与动态优化</span></a></li><li data-nav-item data-search="Competitive equilibrium, welfare, and generations Questions, measurement, and equilibrium 竞争均衡、福利与世代 问题、测量与均衡 竞争交易与资源核算 私人状态与递归一致性 效率、社会权重与福利单位 有限寿命、储蓄与代际政策 分配归宿与政策总体 数值工作坊：均衡与世代核算 延伸阅读 习题 参考文献"><a href="ch04.html"><span class="nav-number">04</span><span>竞争均衡、福利与世代</span></a></li><li data-nav-item data-search="Uncertainty and recursive macroeconomics Questions, measurement, and equilibrium 不确定性与递归宏观经济学 问题、测量与均衡 信息、可容许计划与充分状态 概率转移与平稳风险 状态依存选择、资产价格与保险 贝尔曼迭代与数值证书 精确增长、预防性储蓄与可观测风险 数值工作坊：已知答案的期望计算 延伸阅读 习题 参考文献"><a href="ch05.html"><span class="nav-number">05</span><span>不确定性与递归宏观经济学</span></a></li></ol></details><details class="nav-part"><summary>宏观经济模型求解</summary><ol><li data-nav-item data-search="Local solutions and determinacy Solving macroeconomic models 局部解与均衡确定性 宏观经济模型求解 时序、稳态与导数单位 稳定路径与投影条件 广义矩阵束 RBC 政策与归一化脉冲反应 可观测矩与近似阶数 数值工作坊：先求解，再检验近似 延伸阅读 习题 参考文献"><a href="ch06.html"><span class="nav-number">06</span><span>局部解与均衡确定性</span></a></li><li data-nav-item data-search="Global methods and endogenous grids Solving macroeconomic models 全局方法与内生网格 宏观经济模型求解 储蓄问题与数值定义域 近似、政策评价与政策改进 内生节点与借贷约束分支 条件风险与期望精度 决策误差与估计误差 数值工作坊：控制精度的方法比较 延伸阅读 习题 参考文献"><a href="ch07.html"><span class="nav-number">07</span><span>全局方法与内生网格</span></a></li><li data-nav-item data-search="Transition paths and occasionally binding constraints Solving macroeconomic models 转移路径与偶尔绑定约束 宏观经济模型求解 宣布、继承状态与实验 有限边值问题与尾部 打靶法、稀疏系统与延续法 不可逆性与资本边际价值 互补区域、识别与价格 数值工作坊：求解路径与不等式 延伸阅读 习题 参考文献"><a href="ch08.html"><span class="nav-number">08</span><span>转移路径与偶尔绑定约束</span></a></li></ol></details><details class="nav-part"><summary>识别与统计推断</summary><ol><li data-nav-item data-search="Identification in structural macroeconomics Identification and statistical inference 结构宏观经济学中的识别 识别与统计推断 识别的对象是观测规律 联立决定的财政例子 完整的观测等价 局部导数与弱信息 弱识别与矩反演置信集合 测量、冲击与政策不变性 Python 工作坊：诊断脊线 延伸阅读 习题 参考文献"><a href="ch09.html"><span class="nav-number">09</span><span>结构宏观经济学中的识别</span></a></li><li data-nav-item data-search="Calibration, GMM, and simulated moments Identification and statistical inference 校准、广义矩估计与模拟矩 识别与统计推断 校准是一个经济逆问题 从经济限制到 GMM 模拟矩方法 间接推断与目标选择 Python 实践：受控的矩实验 用最小距离法匹配脉冲响应 RBC与新凯恩斯模型的受控比较 延伸阅读 习题 参考文献"><a href="ch10.html"><span class="nav-number">10</span><span>校准、广义矩估计与模拟矩</span></a></li><li data-nav-item data-search="State-space models and the Kalman likelihood Identification and statistical inference 状态空间模型与卡尔曼似然 识别与统计推断 从均衡动态到测量 预测与高斯条件分布 新息似然 预测及预测不确定性的来源 平滑使用完整样本 Python实践：似然与学习检验 延伸阅读 习题 参考文献"><a href="ch11.html"><span class="nav-number">11</span><span>状态空间模型与卡尔曼似然</span></a></li><li data-nav-item data-search="Maximum likelihood and frequentist uncertainty Identification and statistical inference 最大似然与频率学派不确定性 识别与统计推断 最大化的是哪个概率模型？ 结构模型的求逆需要雅可比 寻找并核对最大值 剖面、边界与自助法推断 嵌套求解与约束估计 Python实践：可复现的恢复研究 延伸阅读 习题 参考文献"><a href="ch12.html"><span class="nav-number">12</span><span>最大似然与频率学派不确定性</span></a></li><li data-nav-item data-search="Bayesian estimation and posterior diagnostics Identification and statistical inference 贝叶斯估计与后验诊断 识别与统计推断 后验及其经济支撑集 先验、单位与变换 从后验比率得到Metropolis–Hastings 预测检验与识别 后验政策分析与模型证据 边际似然的精确先验宽度实验 Python实践：从精确后验到RBC后验 延伸阅读 习题 参考文献"><a href="ch13.html"><span class="nav-number">13</span><span>贝叶斯估计与后验诊断</span></a></li><li data-nav-item data-search="Nonlinear filtering and particle methods Identification and statistical inference 非线性滤波与粒子方法 识别与统计推断 超出高斯分布的滤波问题 重要性采样与序贯权重 无偏似然与有偏对数似然 非线性详例：随机波动率 固定样本下的粒子对数似然方差测量 粒子参数估计与平滑 Python实践：非线性估计之前的精确基准 延伸阅读 习题 参考文献"><a href="ch14.html"><span class="nav-number">14</span><span>非线性滤波与粒子方法</span></a></li></ol></details><details class="nav-part"><summary>结构宏观经济应用</summary><ol><li data-nav-item data-search="An estimated real business cycle model Structural macroeconomic applications 一个估计的真实经济周期模型 结构宏观经济应用 经济实验及其来源 稳态与增长约定 推导局部解 测量、恢复与识别 Python实践：求解、模拟、估计与评估 恢复与历史预测的数值证据 使用模拟测量的最大似然 独立模拟样本的后验 观测测量与留出预测 延伸阅读 习题 参考文献"><a href="ch15.html"><span class="nav-number">15</span><span>一个估计的真实经济周期模型</span></a></li><li data-nav-item data-search="New Keynesian models and monetary policy Structural macroeconomic applications 新凯恩斯模型与货币政策 结构宏观经济应用 RBC均衡框架的扩展 价格设定与菲利普斯曲线 政策规则与局部均衡确定性 什么识别货币政策参数？ 政策比较、福利与利率下限 Python实践：系数、根与干预 实践：估计简化三方程系统 延伸阅读 习题 参考文献"><a href="ch16.html"><span class="nav-number">16</span><span>新凯恩斯模型与货币政策</span></a></li><li data-nav-item data-search="Fiscal policy and the composition of public spending Structural macroeconomic applications 财政政策与公共支出构成 结构宏观经济应用 财政实验及其核算 偏好与公共服务价值 搜寻、工资支出与匹配剩余 可比乘数与再配置 教学经济中的生产性投资 识别与Python执行 延伸阅读 习题 参考文献"><a href="ch17.html"><span class="nav-number">17</span><span>财政政策与公共支出构成</span></a></li><li data-nav-item data-search="Deterministic policy experiments and Japan Structural macroeconomic applications 确定性政策实验与日本 结构宏观经济应用 历史实验、信息与继承状态 家庭价值、工时与税收日期 匹配流量、职位销毁与议价 作为双边界均衡的转移 定义并解释政策比较 Python执行与转移检验 延伸阅读 习题 参考文献"><a href="ch18.html"><span class="nav-number">18</span><span>确定性政策实验与日本</span></a></li><li data-nav-item data-search="Growth, development, and business cycle accounting Structural macroeconomic applications 增长、发展与经济周期核算 结构宏观经济应用 生产边界与残差生产率 增长与发展分解 投资价格与安装资本 原型楔子与条件实验 测量与机制评估 Python 执行与独立核算检查 延伸阅读 习题 参考文献"><a href="ch19.html"><span class="nav-number">19</span><span>增长、发展与经济周期核算</span></a></li><li data-nav-item data-search="Search, matching, and labor market estimation Structural macroeconomic applications 搜寻、匹配与劳动市场估计 结构宏观经济应用 劳动市场对象、风险率与匹配 价值、议价与稳态进入 比较静态与招聘效率 转移证据与结构识别 动态价值与财政干预 Python执行与闭式基准 延伸阅读 习题 参考文献"><a href="ch20.html"><span class="nav-number">20</span><span>搜寻、匹配与劳动市场估计</span></a></li></ol></details><details class="nav-part" open><summary>异质性与分布动态</summary><ol><li data-nav-item data-search="Incomplete markets and household heterogeneity Heterogeneity and distributional dynamics 不完全市场与家庭异质性 异质性与分布动态 家庭风险、资产与市场机会 最优储蓄、约束与预防性动机 内生网格与经济误差检查 稳态债券与资本市场均衡 家庭证据与结构识别 Python执行与精确储蓄比较 延伸阅读 习题 参考文献"><a href="ch21.html"><span class="nav-number">21</span><span>不完全市场与家庭异质性</span></a></li><li data-nav-item data-search="Stationary distributions and aggregate transitions Heterogeneity and distributional dynamics 稳态分布与总量转移 异质性与分布动态 人口输运与矩保持 稳态、混合与残差证书 分布统计量与比较静态 已宣布改革与均衡转移路径 原始人群的转移福利 Python执行与分布检查 延伸阅读 习题 参考文献"><a href="ch22.html" aria-current="page"><span class="nav-number">22</span><span>稳态分布与总量转移</span></a></li><li data-nav-item data-search="Aggregate risk and the Krusell--Smith method Heterogeneity and distributional dynamics"><a href="ch23.html"><span class="nav-number">23</span><span>总量风险与Krusell–Smith方法</span></a></li><li data-nav-item data-search="Sequence-space methods and HANK Heterogeneity and distributional dynamics 序列空间方法与HANK 异质性与分布动态 逐期家庭反应与消息 分布导数与假消息构造 均衡组合与资本时序 单资产货币经济及财政账户 传导渠道与结构推断 Python执行与局部均衡精度 延伸阅读 习题 参考文献"><a href="ch24.html"><span class="nav-number">24</span><span>序列空间方法与HANK</span></a></li><li data-nav-item data-search="Firm dynamics, misallocation, and environmental policy Heterogeneity and distributional dynamics 企业动态、资源错配与环境政策 异质性与分布动态 给定价格的生产与继续经营决策 进入、占用测度与行业规模 再配置基准与生产率计量 环境收费、技术采用与财政归宿 调度约束与可再生能源进入价值 估计、实现与政策比较 不可逆采用、选择与企业面板信息 延伸阅读 习题 参考文献"><a href="ch25.html"><span class="nav-number">25</span><span>企业动态、资源错配与环境政策</span></a></li></ol></details><details class="nav-part"><summary>敏感性、政策评估与可复现性</summary><ol><li data-nav-item data-search="Derivatives, sensitivity, and surrogate models Sensitivity, policy assessment, and reproducibility 导数、敏感性与代理模型 敏感性、政策评估与可复现性 均衡映射与求导对象 残差、近似与经济精度预算 有限扰动与受控求导 自动导数、不动点与有效约束 近似误差如何进入估计与政策 代理与最终决策精度 均衡曲率与政策决策精度 延伸阅读 习题 参考文献"><a href="ch26.html"><span class="nav-number">26</span><span>导数、敏感性与代理模型</span></a></li><li data-nav-item data-search="Model assessment and policy uncertainty Sensitivity, policy assessment, and reproducibility 模型评估与政策不确定性 敏感性、政策评估与可复现性 哪些观测能评估拟合模型？ 预测分布与诊断比较 政策不变性与报告效应的识别 状态、冲击、参数与模型不确定性 预期损失、遗憾与信息价值 遵循证据的政策评估 明确有界模型模糊性下的政策选择 延伸阅读 习题 参考文献"><a href="ch27.html"><span class="nav-number">27</span><span>模型评估与政策不确定性</span></a></li><li data-nav-item data-search="Reproducible structural macroeconomics Sensitivity, policy assessment, and reproducibility 可复现的结构宏观经济学 敏感性、政策评估与可复现性 结果及其依赖结构 快照、日期与观测定义 移植时序、单位与频率 嵌套计算与可复现随机设计 独立检查与比较容差 重建与扩展研究记录 从投资决策到政策报告的完整解析基准 延伸阅读 习题 参考文献"><a href="ch28.html"><span class="nav-number">28</span><span>可复现的结构宏观经济学</span></a></li></ol></details></nav>
+  <nav class="reference-navigation" aria-label="参考资料"><h2>参考资料</h2><ul><li><a href="../appendices/mathematical-certificates.html">数学误差界及其适用范围</a></li><li><a href="../appendices/computational-record.html">计算实验</a></li><li><a href="../appendices/python-guide.html">使用与修改 Python 配套程序</a></li><li><a href="../appendices/references.html">参考文献</a></li><li><a href="../../../interactive_html/index.html?lang=zh">交互课程</a></li></ul></nav>
+</aside><button class="nav-scrim" data-close-nav aria-label="关闭教材导航" tabindex="-1"></button>
+<div class="reader-layout"><main class="reading-main" id="main"><header class="chapter-heading" id="ch:22"><p class="chapter-identity">第 22 章</p><h1>稳态分布与总量转移</h1><nav class="page-resources" aria-label="本页资源"><a href="../../../book/Structural_Estimation_in_Macroeconomics.pdf#page=423" title="在教材 PDF 中打开本节">PDF 第 391 页</a> <a href="../answers/ch22.html">参考答案</a> <a href="../../../notebooks/06_heterogeneity.ipynb" download>Python 笔记本</a> <a href="../../../latex/chapters/ch22/main.tex">LaTeX 源文件</a></nav></header>
+<article class="manuscript"><p>家庭在给定当期工资和利率的条件下选择明天的资产，但到下一期时，不同家庭已将各自的资产选择带过了不同的收入实现。人口在这些状态之间的落位决定了总资本、消费、税收收入与福利权重——因此评估任何政策改革都既要追踪储蓄规则的即时变化，也要追踪家庭随后在财富分布上的流动。</p>
+<div class="learningobjectives">
+<div class="block-title">
+<p><strong>学习目标</strong></p>
+</div>
+<p>由家庭政策构造保持质量的分布算子；刻画稳态与收敛；连同标准化对不变分布求导；通过向后与向前递推求解可预期政策转移；以共同初始人群评价福利。</p>
+</div>
+<h2 id="population-transport-and-moment-preservation"><span class="section-number">22.1</span> 人口输运与矩保持</h2>
+<p>储蓄政策给出各状态家庭选择，分布给出相应人口权重，两者共同决定总储蓄与总消费。转移期间，分布记录累积历史：当前财富反映过去收入与储蓄决策，因此财富分布尚未达到新稳态形状前，政策变化就可改变消费。</p>
+<p>给定家庭储蓄政策与收入转移，分布方法将人口质量输运为总资产需求<span class="citation" data-cites="Young2010">(<a href="ch22.html#ref-Young2010" role="doc-biblioref">Young 2010</a>)</span>。本章构造这一算子，并将其用于稳态与改革动态。转移支付在宣布时改变消费与储蓄，随后的分布与价格则反映这些选择。</p>
+<p>稳态计算与转移计算回答不同政策问题。比较两个稳态，是比较两种不同财富头寸人群的长期结果。今天宣布的改革影响今天持有资产的人，包括调整期间受损者。评价他们需要完整转移和明确初始分布。</p>
+<p>资产位于节点<span class="math inline">\(a_1&lt;\cdots&lt;a_N\)</span>，收入取值<span class="math inline">\(e_1,\ldots,e_J\)</span>。当前状态<span class="math inline">\((a_i,e_j)\)</span>下，家庭选择<span class="math inline">\(g(a_i,e_j)\)</span>。收入过程具有行转移概率<span class="math inline">\(P_{jk}\)</span>。所选资产位于相邻节点之间，即<span class="math inline">\(a_\ell\leq g\leq a_{\ell+1}\)</span>时，用权重<span class="equation-wrap"><span class="math-anchor" id="eq:22-lottery"></span><span class="math display">\[\begin{equation}
+\tag{22.1}
+\omega=\frac{a_{\ell+1}-g}{a_{\ell+1}-a_\ell},\qquad
+1-\omega=\frac{g-a_\ell}{a_{\ell+1}-a_\ell}.
+\end{equation}\]</span></span>分配下一期质量。行转移矩阵<span class="math inline">\(Q\)</span>将当前质量送至<span class="math inline">\((a_\ell,e_k)\)</span>的概率为<span class="math inline">\(\omega P_{jk}\)</span>，送至<span class="math inline">\((a_{\ell+1},e_k)\)</span>的概率为<span class="math inline">\((1-\omega)P_{jk}\)</span>。每行和为一，各元素非负。</p>
+<p>插值权重保持给定当前状态的第一资产矩：<span class="math inline">\(\omega a_\ell+(1-\omega)a_{\ell+1}=g\)</span>。有限网格算子将下一期资产分配至两个节点，因此在确定选择周围引入人为离散度。保持总资产确定了第一矩；改变后的离散度影响非线性统计量。细化分布网格对受限份额、基尼系数或非线性税基的影响，可能大于对平均资产的影响。</p>
+<p>将分布储存为列向量<span class="math inline">\(d\)</span>，则有<span class="equation-wrap"><span class="math-anchor" id="eq:22-forward"></span><span class="math display">\[\begin{equation}
+\tag{22.2}
+d_{t+1}=Q_t^{\mathsf T}d_t,\qquad \boldsymbol 1^{\mathsf T}d_t=1.
+\end{equation}\]</span></span>常见编程错误是对行随机矩阵使用<span class="math inline">\(Qd\)</span>，此时未必保持总质量。每次向前推进后检查标准化，并将错误追溯至转移或状态排序。重新标准化会掩盖目的状态遗漏、资产选择裁剪，或政策与分布数组的状态排序不匹配。</p>
+<p>彩票构造保持一个特定矩，并以已知方式改变其他矩。设相邻资产节点为<span class="math inline">\(\ell&lt;h\)</span>，精确选择为<span class="math inline">\(g\in[\ell,h]\)</span>。高节点概率为<span class="math inline">\(p=\frac{g-\ell}{h-\ell}\)</span>，低节点概率为<span class="math inline">\(1-p\)</span>，均值为<span class="math inline">\((1-p)\ell+ph=g\)</span>，条件方差为<span class="equation-wrap"><span class="math-anchor" id="eq:22-rev-lottery-variance"></span><span class="math display">\[\begin{equation}
+\tag{22.3}
+ (1-p)(\ell-g)^2+p(h-g)^2=(g-\ell)(h-g).
+\end{equation}\]</span></span>将<span class="math inline">\(p\)</span>代入两个平方距离项，提出<span class="math inline">\((g-\ell)(h-g)\)</span>，使用<span class="math inline">\((g-\ell)+(h-g)=h-\ell\)</span>得到等式。方差在两个端点为零，区间内至多为<span class="math inline">\(\frac{(h-\ell)^2}{4}\)</span>。这精确衡量该离散化行引入的人为离散度。</p>
+<p>对凸函数<span class="math inline">\(\psi\)</span>，詹森不等式给出<span class="math inline">\((1-p)\psi(\ell)+p\psi(h)\geq\psi(g)\)</span>。因此，给定当前状态，彩票弱提高凸资产统计量。若<span class="math inline">\(\psi\)</span>二次可微，区间上满足<span class="math inline">\(|\psi''|\leq M\)</span>，在<span class="math inline">\(g\)</span>附近泰勒展开，保均值使一阶项相消，绝对插值误差由<span class="math inline">\(\frac M2(g-\ell)(h-g)\)</span>约束，至多为<span class="math inline">\(\frac{M(h-\ell)^2}{8}\)</span>。因此，在经济上重要的曲率附近细化网格，可在平均资产变化不大时改善非线性统计量。</p>
+<p>资产彩票与收入结合，需要给定当前状态及所有影响流动性动作的条件收入转移。基准中，收入转移只取决于当前收入，独立于插值彩票。每一行将资产权重与<span class="math inline">\(P_{jk}\)</span>的乘积分配到各目的状态。收入流动若取决于所选资产或就业选择，动作特定条件矩阵给出目的收入概率。无条件概率相乘会消除经济模型引入的依赖。</p>
+<p>矩阵方向由起点和终点标签决定。元素<span class="math inline">\(Q_{ij}\)</span>是到终点<span class="math inline">\(j\)</span>的概率，条件为起点<span class="math inline">\(i\)</span>。当前质量为列向量<span class="math inline">\(d\)</span>时，终点<span class="math inline">\(j\)</span>收到<span class="math inline">\(\sum_iQ_{ij}d_i\)</span>，即第<span class="math inline">\(j\)</span>个分量，整体为<span class="math inline">\(Q^{\mathsf T}d\)</span>。对终点求和得到<span class="math inline">\(\sum_i d_i\sum_jQ_{ij}=\sum_id_i\)</span>。非负元素保持质量非负。在把算子应用于大量人群前，可先对单一起点检验这些代数性质。</p>
+<p>状态排序属于数值定义。一种排列先堆叠低收入的全部资产节点，再堆叠高收入节点；另一种在每个资产节点交替收入状态。政策、概率、价值向量和总量权重采用同一顺序时，两种均有效。错误置换保持行和，同时改变接收概率的状态。单状态转移检验和第一资产矩检验可识别预定目的状态是否收到相应概率。</p>
+<p>在将所选资产分配至分布节点之前，应检查政策是否位于网格内部。超出网格的选择若被移至端点，会改变意愿储蓄并可能在顶端节点累积人为质量。扩展定义域并比较意愿选择、端点质量与总量结果；将经济借款下界与数值上限分开记录。此时稳态性质与单位总质量刻画的才是实际被近似的政策。</p>
+<h2 id="stationarity-mixing-and-residual-certificates"><span class="section-number">22.2</span> 稳态、混合与残差证书</h2>
+<p>不变分布满足<span class="equation-wrap"><span class="math-anchor" id="eq:22-stationary"></span><span class="math display">\[\begin{equation}
+\tag{22.4}
+(I-Q^{\mathsf T})d=0,\qquad
+\boldsymbol 1^{\mathsf T}d=1,\qquad d\geq0.
+\end{equation}\]</span></span>有限不可约链具有一个不变分布；非周期性进一步确保任意初始分布收敛。含一个闭常返类和暂态状态的链也有唯一不变分布。政策诱导链常含不可达资产区域，因此要求每个网格节点均不可约过强。存在多个闭类时，稳态结果可依赖初始人群。</p>
+<p>向前迭代反复应用<span class="math inline">\(Q^{\mathsf T}\)</span>，易于实现，在混合快时表现良好。单位特征值以外的某个特征值接近一时，收敛可能缓慢。另一方法求解标准化线性系统。若<span class="math inline">\(u\)</span>为任意概率向量且不变分布唯一，则有<span class="equation-wrap"><span class="math-anchor" id="eq:22-normalized"></span><span class="math display">\[\begin{equation}
+\tag{22.5}
+[I-Q^{\mathsf T}+u\boldsymbol 1^{\mathsf T}]d=u.
+\end{equation}\]</span></span>左乘<span class="math inline">\(\boldsymbol 1^{\mathsf T}\)</span>施加标准化，留下稳态方程。大资产网格可用稀疏求解器，避免构造稠密转移矩阵。</p>
+<p>对固定离散链，保持政策和资产网格不变，假设分布算子在某范数下对零质量向量以因子<span class="math inline">\(\rho&lt;1\)</span>压缩，则不变分布误差满足<span class="equation-wrap"><span class="math-anchor" id="eq:22-errorbound"></span><span class="math display">\[\begin{equation}
+\tag{22.6}
+\|\widehat d-d^*\|\leq
+\frac{\|Q^{\mathsf T}\widehat d-\widehat d\|}{1-\rho}.
+\end{equation}\]</span></span>证明将误差写为残差加压缩误差并整理。混合慢时，小残差可对应更大分布误差。若若干步后才压缩，将论证用于算子该次幂。政策和网格细化另行评估固定链对经济模型的近似。</p>
+<p>当不变方向唯一时，设<span class="math inline">\(A=I-Q^{\mathsf T}\)</span>并选择概率向量<span class="math inline">\(u\)</span>。若<span class="math inline">\(d\)</span>满足<span class="math inline">\((A+u\boldsymbol1^{\mathsf T})d=u\)</span>，左乘<span class="math inline">\(\boldsymbol1^{\mathsf T}\)</span>可利用<span class="math inline">\(Q\boldsymbol1=\boldsymbol1\)</span>消去<span class="math inline">\(\boldsymbol1^{\mathsf T}A\)</span>并得到<span class="math inline">\(\boldsymbol1^{\mathsf T}d=1\)</span>；代回即得<span class="math inline">\(Ad=0\)</span>。反之，标准化的不变分布满足该方阵系统。齐次解的总质量为零且位于唯一不变方向上，因此必为零。以上步骤确立了标准化稳态系统的非奇异性。</p>
+<p>显式压缩系数可提供总变差度量下的分布误差证书。对于行随机有限矩阵，定义<span class="math display">\[\delta(Q)=\frac12\max_{i,j}\sum_k|Q_{ik}-Q_{jk}|.\]</span>系数<span class="math inline">\(\delta(Q)\)</span>衡量任意两行之间的最大总变差距离。对于概率向量<span class="math inline">\(d,e\)</span>，转移满足<span class="math inline">\(\|Q^{\mathsf T}(d-e)\|_1\leq\delta(Q)\|d-e\|_1\)</span>。理解该界的一种方式是将零质量向量分解为总质量相等的正部和负部，将两部分标准化为概率向量，再比较它们的行混合；任意两个行混合之间的距离受最大成对行距离约束。若<span class="math inline">\(\delta(Q)&lt;1\)</span>，不变分布迭代具有压缩性，且<a href="ch22.html#eq:22-errorbound" data-reference-type="eqref" data-reference="eq:22-errorbound" title="Printed PDF page 394">(22.6)</a>中的残差证书以该系数成立。</p>
+<p>一步系数等于一的链，若某次幂具有重叠目的概率，仍可在多步后混合。有些起点的单期目的支持不相交；幂<span class="math inline">\(Q^m\)</span>可有重叠支持，系数低于一。将残差界用于该幂得到<span class="math inline">\(\|\widehat d-d^*\|_1\leq\frac{\|(Q^{\mathsf T})^m\widehat d-\widehat d\|_1}{1-\delta(Q^m)}\)</span>。该检查区分缺少一步重叠和真正不混合。大网格中，精确计算最坏行系数可能昂贵，因此只有实际确立所声称系数后，才能报告该界。</p>
+<p>双状态链明确区分唯一性与收敛。非单位特征值为<span class="math inline">\(\lambda_2=1-p-q\)</span>。在<span class="math inline">\(0&lt;p,q&lt;1\)</span>下，其绝对值小于一，偏离不变人群的部分几何衰减。在<span class="math inline">\(p=q=1\)</span>下，不变质量唯一，偏离以负一特征值交替。在<span class="math inline">\(p=q=0\)</span>下，每个分布都不变。这些精确有限状态分类，为稳态程序解释停止准则提供有用单元检验。</p>
+<p>对于同一稳态算子，分别求解稀疏线性系统并向前迭代人口分布，在比较结果之前先检查各自的稳态残差、总质量与符号。微小负元素需结合容差和条件数加以评估；显著的负质量则表明概率解无效。若采用截断并重新标准化，须对该改变后的向量重新评估稳态残差；两者一致即可为不变人口提供独立的数值检验。</p>
+<h2 id="distributional-statistics-and-comparative-statics"><span class="section-number">22.3</span> 分布统计量与比较静态</h2>
+<p>总资产为<span class="math inline">\(K=\sum_{ij}a_i d_{ij}\)</span>，总消费为<span class="math inline">\(C=\sum_{ij}c_{ij}d_{ij}\)</span>。均值要求质量标准化，条件矩要求在条件群体内重新标准化。受限份额计算当前储蓄选择等于借款限额的家庭。收入实现使家庭离开限额时，两类群体可以不同。</p>
+<p>对平滑参数<span class="math inline">\(\vartheta\)</span>，采用可微且不变方向局部唯一的转移矩阵。对稳态求导：<span class="equation-wrap"><span class="math-anchor" id="eq:22-stationaryderivative"></span><span class="math display">\[\begin{equation}
+\tag{22.7}
+(I-Q^{\mathsf T})d_\vartheta
+=Q_\vartheta^{\mathsf T}d,\qquad
+\boldsymbol 1^{\mathsf T}d_\vartheta=0.
+\end{equation}\]</span></span>未标准化矩阵奇异，因为分布和为一。导数属于零质量子空间；转移行始终和为一，使右侧总质量为零。用零和限制替换一条方程，或采用标准化系统，得到该标准化子空间上的导数。</p>
+<p>对消费，有<span class="equation-wrap"><span class="math-anchor" id="eq:22-momentderivative"></span><span class="math display">\[\begin{equation}
+\tag{22.8}
+C_\vartheta=\sum_{ij}(c_\vartheta)_{ij}d_{ij}
++\sum_{ij}c_{ij}(d_\vartheta)_{ij}.
+\end{equation}\]</span></span>第一项在固定人口权重下改变行为，第二项改变权重。除非价格已包含在<span class="math inline">\(\vartheta\)</span>对政策与转移的作用中，否则均衡还产生价格反应。固定利率定义家庭模块导数；求解市场清算加入均衡价格导数。</p>
+<p>在经济借款阈值处，机制切换可以产生具有经济含义的政策折点；在分布网格的内部节点处，切换彩票区间则可能产生数值折点。结合基础约束条件比较网格细化下的方向导数，即可判定某一阈值究竟属于家庭机会集，还是属于人口输运的有限表示。</p>
+<p>两个经济可具有相同不变财富分布，家庭在状态间的流动不同。双状态例中，将两个转移概率乘以同一因子，保持比值<span class="math inline">\(\frac pq\)</span>和稳态份额，改变第二特征值和财富位置持续期。帮助当前低财富家庭的政策，在两经济中可有不同转移及福利效应。</p>
+<p>这一区分具有实证意义。重复截面衡量各期分布；面板追踪同一家庭，提供个体转移观测。考虑流失与测量误差后，面板可揭示流动性。嘈杂财富报告会夸大分位间移动；选择性流失会恰好移除收入或债务不稳定的家庭。因此，利用财富流动的结构估计同时需要观测过程与经济转移。</p>
+<p>总量收敛也会掩盖异质持续性。设分布扰动为线性化转移的特征向量，特征值接近一。若资产加权和为零，平均资本沿该方向几乎不变；扰动仍可改变借款约束附近质量、税基或边际效用加权消费。因此，仅检查资本路径会遗漏对福利或其他政策重要的缓慢调整分量。</p>
+<p>实用细化比较分布的多个投影：平均资产、选择借款限额的份额、低端消费统计，以及当前与终端质量间距离。每项均有经济理由。全局距离按范数为所有纳入状态加权；总量矩将分布投影到一个结果。比较多个政策相关投影，揭示单个统计量可遗漏的构成。数值问题是未解决分布方向是否改变所声称政策结果。</p>
+<p>报告已宣布改革的异质效应时，保留零时点家庭分组。此后是否属于低财富群体本身内生。改革前后比较不同人，会使构成变化看似原始贫困者改善。固定初始群体和状态或有价值，使研究者能够区分这种变化与最初暴露于政策人群的境遇。</p>
+<p>稳态导数可以在标准化子空间上计算。设<span class="math inline">\(Q(\vartheta)\)</span>可微、不变分布在局部唯一且标准化系统保持非奇异。对<span class="math inline">\(d=Q^{\mathsf T}d\)</span>求导得<span class="math inline">\((I-Q^{\mathsf T})d_\vartheta=Q_\vartheta^{\mathsf T}d\)</span>；对总质量求导得<span class="math inline">\(\boldsymbol1^{\mathsf T}d_\vartheta=0\)</span>。在左侧加上<span class="math inline">\(u\boldsymbol1^{\mathsf T}d_\vartheta=0\)</span>并求解<span class="equation-wrap"><span class="math-anchor" id="eq:22-rev-normalized-derivative"></span><span class="math display">\[\begin{equation}
+\tag{22.9}
+ d_\vartheta=(I-Q^{\mathsf T}+u\boldsymbol1^{\mathsf T})^{-1}
+ Q_\vartheta^{\mathsf T}d.
+\end{equation}\]</span></span>由于转移概率在任意参数下均加总为一，<span class="math inline">\(Q_\vartheta\)</span>的行和为零，使右侧成为零质量强迫项。</p>
+<p>同一系统提供两种离散稳态规律的精确比较。设<span class="math inline">\(d_0\)</span>在<span class="math inline">\(Q_0\)</span>下不变，<span class="math inline">\(d_1\)</span>在<span class="math inline">\(Q_1\)</span>下不变，两者均标准化，且标准化<span class="math inline">\(Q_1\)</span>系统非奇异。稳态方程相减得到<span class="math inline">\((I-Q_1^{\mathsf T})(d_1-d_0)=(Q_1^{\mathsf T}-Q_0^{\mathsf T})d_0\)</span>。差的质量为零，因此标准化逆将强迫项映射为<span class="math inline">\(d_1-d_0\)</span>。混合缓慢的矩阵可将政策引起的微小转移行变化，放大为显著稳态再分配。因此，该逆的条件性与比较静态具有经济联系。</p>
+<p>总量统计也有政策与权重反应。对两个有限配置<span class="math inline">\((c_0,d_0)\)</span>和<span class="math inline">\((c_1,d_1)\)</span>，有<span class="math display">\[C_1-C_0=(c_1-c_0)^{\mathsf T}d_0
+ +c_0^{\mathsf T}(d_1-d_0)
+ +(c_1-c_0)^{\mathsf T}(d_1-d_0).\]</span>第一项在基准权重下改变行为，第二项在基准政策下改变权重，第三项是交互项。删除最后一项属于局部一阶近似。对称有限分解将交互项各分一半给两个边际。均分保持精确加总，并赋予各分量行为或分布含义。</p>
+<p>不平等统计需要自身定义域。资产水平非负、均值<span class="math inline">\(K\)</span>为正且质量标准化时，有限基尼系数为<span class="math inline">\(\frac1{2K}\sum_{i,j}d_id_j|a_i-a_j|\)</span>。分子平均两个独立抽取家庭的绝对差，分母用平均资产的两倍缩放。若资产可为负，解释和可能范围须另行讨论；通常零到一的界不再由非负性推出。因此，报告基尼系数应同时说明资产概念及负头寸处理。</p>
+<p>按精确或已说明的数值边界规则，由储蓄政策定义受限份额<span class="math inline">\(\sum_id_i\boldsymbol1\{g_i=\underline a\}\)</span>。当前处于最低节点的家庭，可在高收入实现后选择高于边界的储蓄；较高当前节点的家庭可耗用资产并选择边界。因此，最低节点状态质量与选择限额份额衡量不同对象。这一区分影响转移反应及政策折点附近网格分辨率验证。</p>
+<p>固定政策下，设<span class="math inline">\(Q^{\mathsf T}v=\lambda v\)</span>且<span class="math inline">\(\boldsymbol1^{\mathsf T}v=0\)</span>。沿<span class="math inline">\(v\)</span>的初始质量变化按<span class="math inline">\(\lambda^tv\)</span>演化，对资本贡献<span class="math inline">\(a^{\mathsf T}v\lambda^t\)</span>，对消费贡献<span class="math inline">\(c^{\mathsf T}v\lambda^t\)</span>。当<span class="math inline">\(a^{\mathsf T}v=0\)</span>且<span class="math inline">\(c^{\mathsf T}v\ne0\)</span>时，资本保持不变而消费发生变动。因此，慢模态的重要性取决于其在所报告统计量上的载荷。</p>
+<h2 id="announced-reforms-and-equilibrium-transition-paths"><span class="section-number">22.4</span> 已宣布改革与均衡转移路径</h2>
+<p>对于连续时间转移动态，<span class="citation" data-cites="AchdouEtAl2022">Achdou et al. (<a href="ch22.html#ref-AchdouEtAl2022" role="doc-biblioref">2022</a>)</span>将前向人口方程与后向家庭方程联立求解。</p>
+<p>假设经济始于稳态，分布为<span class="math inline">\(d_0\)</span>，资本为<span class="math inline">\(K_0\)</span>。零时点意外宣布永久税收或技术改革，此后沿已知路径实施。实验全过程中，宣布的总量路径已知；个体收入继续遵循随机转移。家庭储蓄时知道未来价格，各自把价格视为给定。</p>
+<p>零时点继承初始资本。在<span class="math inline">\(t\)</span>期，价格取决于<span class="math inline">\(K_t\)</span>、当期技术与劳动。观察到<span class="math inline">\(e_t\)</span>及政策宣布后，家庭选择消费与<span class="math inline">\(a_{t+1}\)</span>；式<a href="ch22.html#eq:22-forward" data-reference-type="eqref" data-reference="eq:22-forward" title="Printed PDF page 392">(22.2)</a>将其选择输运为下一期人口。商品、劳动、资产和公共预算进而闭合逐期经济。税制改革则设定为其融资的转移、税收或债务调整规则。</p>
+<p>计算采用家庭向后递推和分布向前递推。先求新稳态均衡及续接价值，选较远终点并猜测中间资本或价格路径，固定初始资本。给定猜测价格和终端续接，向后求家庭政策。从同一<span class="math inline">\(d_0\)</span>向前传播分布，计算隐含资本。更新试验路径，直至每个内部日期的资产市场残差足够小。</p>
+<p>一种实现采用阻尼时间路径迭代，另一种用牛顿或拟牛顿法求解堆叠残差；若终端条件一致，两者求解的是同一组经济方程。改变<span class="math inline">\(K_0\)</span>的路径更新会抹去初始分布遗产；在每一时点都使用稳态分布的前向传递则会抹去转移动态。</p>
+<p>采用稳态终端续接时，要求期末人群与政策接近该环境。延长期限，检查早期消费、投资和福利的变化。将终端分布与家庭政策连同资本一起检查，评估续接近似。</p>
+<p>缓慢的财富调整可能需要比产出更长的续接尾部。分布算子接近一的特征值刻画了缓慢衰减的构成效应：若该方向在资产均值上的载荷很小，总资本可以更快收敛，而其在福利和不平等上的载荷则决定了对相应报告的贡献。除总量路径残差外，至少应保存一项分布距离，并在比较平均资本的同时比较借款约束附近的政策。</p>
+<p>资源核算提供另一项检查。最简单生产经济中，有<span class="math inline">\(C_t+K_{t+1}-(1-\delta)K_t=Y_t\)</span>；存在政府购买时加<span class="math inline">\(G_t\)</span>，存在调整成本时加相应资源使用。转移改变个体预算，支付与接收账户合并后在商品使用中相消。逐期资源残差有助于定位仅凭资产市场清算可能遗漏的错误回报约定或财政项。</p>
+<p>转移收敛也取决于更新方向。提高猜测资本改变工资与回报，可改变许多未来日期的储蓄。某项校准中有效的固定阻尼因子，税改后可能引起振荡。降低阻尼、按残差范数线搜索或使用序列空间导数，可改善计算。收敛后仍须检查原始非线性均衡。</p>
+<p>后向传递与前向传递求解不同的条件对象。在猜测的价格路径下，后向传递利用终端续接为每个家庭状态和时点求出最优消费与储蓄；前向传递保持这些规则固定，推动初始质量经由诱发的转移向前演化，输出各下一时点的意愿总资产。均衡要求这些资产在计入财政项后等于试算生产资本或设定的金融债权供给。</p>
+<p>市场残差应按资产日期标记。日期<span class="math inline">\(t\)</span>的政策<span class="math inline">\(g_t\)</span>选择<span class="math inline">\(a_{t+1}\)</span>。对<span class="math inline">\(d_t\)</span>积分得到下一期资产；传播<span class="math inline">\(d_{t+1}=Q_t^{\mathsf T}d_t\)</span>在保持第一矩的输运下给出同一资产均值。单资产封闭生产经济中，两者都应与<span class="math inline">\(K_{t+1}\)</span>比较。零时点均值<span class="math inline">\(K_0\)</span>来自<span class="math inline">\(d_0\)</span>，已固定。若将日期<span class="math inline">\(t\)</span>希望持有的下一期资产与<span class="math inline">\(K_t\)</span>比较，就使市场错位一期，求解另一条转移。</p>
+<p>完整转移还含资源限制：在市场清算下，由正确汇总的个体与公共预算推出。重建它可提供独立诊断。按原商品单位重建<span class="math inline">\(C_t\)</span>、投资<span class="math inline">\(K_{t+1}-(1-\delta)K_t\)</span>、购买及所有调整成本，其和应等于产出。转移影响谁消费，在私人公共总资源中相消；政府债务利息在计入支付者融资后同样相消。预算检查独立于数值资产清算残差，评估回报约定。</p>
+<p>在配套代码的局部均衡实验中，保持初始稳态人口和固定工资不变，施加给定的回报路径，向后求解家庭选择并向前输运质量以获得意愿资产。第<a href="ch24.html#ch:24" data-reference-type="ref" data-reference="ch:24" title="Printed PDF page 423">24</a>章在此基础上加入线性资本市场闭合；非线性改革则在每一时点将这些家庭与分布方程同企业价格及财政规则联立求解。</p>
+<h2 id="transition-welfare-for-the-original-population"><span class="section-number">22.5</span> 原始人群的转移福利</h2>
+<p>设<span class="math inline">\(V^{\mathrm{reform}}_0(a,e)\)</span>为宣布及其转移下的价值，<span class="math inline">\(V^{\mathrm{base}}(a,e)\)</span>为留在原稳态经济的价值。在原始状态与权重<span class="math inline">\(d_0\)</span>比较两者。若按改革后新稳态分布平均改革价值，评价的是按改革长期财富位置重新加权的人群。</p>
+<p>在对数效用和设定基准下，将消费按<span class="math inline">\(1+\lambda&gt;0\)</span>缩放并固定其他基准效用项，每一时点增加<span class="math inline">\(\log(1+\lambda)\)</span>，其贴现和为<span class="math inline">\(\frac{\log(1+\lambda)}{1-\beta}\)</span>。令该增量等于改革带来的价值增益，即得式<a href="ch22.html#eq:22-cev" data-reference-type="eqref" data-reference="eq:22-cev" title="Printed PDF page 401">(22.10)</a>。若仅在CES复合项内部缩放私人消费，则直接在该效用函数下求解其等价补偿。缩放定义决定了所报告的补偿概念。</p>
+<p>对数消费效用中，比例缩放消费时固定其他效用项，状态特定消费等价收益<span class="math inline">\(\lambda(a,e)\)</span>满足<span class="equation-wrap"><span class="math-anchor" id="eq:22-cev"></span><span class="math display">\[\begin{equation}
+\tag{22.10}
+\lambda(a,e)=\exp\{(1-\beta)[V^{\mathrm{reform}}_0(a,e)-V^{\mathrm{base}}(a,e)]\}-1.
+\end{equation}\]</span></span>它缩放该初始状态的整条基准消费流。价值差若包含闲暇或公共服务效用变化，应定义比例消费实验缩放哪些效用分量。价值比较使用该规则与全部政策诱发效用变化。非对数偏好下，应由相应效用缩放方程推导等价量。</p>
+<p>指数变换非线性，因此平均各状态百分比等价量，不同于将平均价值差变成一个共同消费等价量。须说明报告哪种统计。按初始流动财富分组提供固定比较；按最终财富分组可混合政策诱发移动与福利差异。功利主义平均按已说明人口权重报告收益；状态特定收益评估哪些模型家庭受益；帕累托比较检查该人群每个成员。</p>
+<p>纯CRRA消费效用<span class="math inline">\(u(c)=\frac{c^{1-\sigma}}{1-\sigma}\)</span>、<span class="math inline">\(\sigma\ne1\)</span>下，正消费路径乘以<span class="math inline">\(1+\lambda\)</span>，预期价值乘以<span class="math inline">\((1+\lambda)^{1-\sigma}\)</span>。两种价值只涉及该效用且比值为正时，状态特定等价量为<span class="math inline">\((\frac{V_1}{V_0})^{\frac1{1-\sigma}}-1\)</span>。将公式用于依赖消费的价值分量，并一致处理标准化常数。加常数改变原始价值，选择保持不变。其他标准化或分量下，直接解规定效用缩放方程得到等价量。</p>
+<p>共同等价量与个体等价量均值回答不同问题。设<span class="math inline">\(\Delta V_i\)</span>为初始权重<span class="math inline">\(d_{0i}\)</span>下各状态对数效用价值收益。共同等价量为<span class="math inline">\(\exp\{(1-\beta)\sum_id_{0i}\Delta V_i\}-1\)</span>，个体等价量均值为<span class="math inline">\(\sum_id_{0i}[\exp\{(1-\beta)\Delta V_i\}-1]\)</span>。指数函数凸，使第二项弱大于第一项。所有正权重初始状态的价值收益相同时取等。该凸性比较使用固定初始福利权重。</p>
+<p>追踪最初暴露于改革的家庭，需要按零时点资产或收入对其进行分组并保持成员固定，再在该初始条件分布上对价值增益积分。相比之下，按终端资产分组描述的是调整之后由谁占据各个财富位置，回答的是关于另一群人口的问题。</p>
+<div class="example">
+<div class="block-title">
+<p><strong>例22.1。</strong></p>
+</div>
+<p><span id="ex:22-worked" data-label="ex:22-worked"></span>考虑低、高财富状态的构造转移矩阵<span class="math display">\[Q=\begin{pmatrix}1-p&amp;p\\q&amp;1-q\end{pmatrix},\qquad 0&lt;p,q&lt;1.\]</span>稳态意味着<span class="math inline">\(p d_L=q d_H\)</span>，因此<span class="math inline">\(d_H=\frac p{p+q}\)</span>和<span class="math inline">\(d_L=\frac q{p+q}\)</span>。财富水平为<span class="math inline">\(a_L=0\)</span>与<span class="math inline">\(a_H=2\)</span>时，总资产为<span class="math inline">\(K=\frac{2p}{p+q}\)</span>。固定<span class="math inline">\(q\)</span>，有<span class="math inline">\(K_p=\frac{2q}{(p+q)^2}\)</span>。</p>
+<p>改革前取<span class="math inline">\(p=0.1\)</span>与<span class="math inline">\(q=0.2\)</span>，随后将<span class="math inline">\(p\)</span>永久改为<span class="math inline">\(0.2\)</span>。初始高状态份额为<span class="math inline">\(\frac13\)</span>，新稳态份额为<span class="math inline">\(\frac12\)</span>。宣布后，有<span class="math display">\[d_{H,t}=\frac12+\left(\frac13-\frac12\right)(0.6)^t.\]</span>新转移矩阵立即作用于继承的分布，连续应用使分布逐渐趋向新不变规律。零时点直接替换成新不变分布，会制造实际运动规律中不存在的资产瞬间跳跃。</p>
+</div>
+<h2 id="python-execution-and-distributional-checks"><span class="section-number">22.6</span> Python执行与分布检查</h2>
+<p>将<span class="math inline">\(Q\)</span>构造为稀疏行随机矩阵。检验各行和、概率符号及条件第一矩保持。分别用向前迭代和标准化线性系统求<span class="math inline">\(d\)</span>。两法应在所述容差内一致；数值失效方式不同，使比较具有信息。质量保持而资产排序错误的算子可通过行和检验；作用于已知单状态，能检查目的映射。</p>
+<p>在固定工资和初始稳态人口下，宣布一次暂时性的回报上升，从续接条件向后求解家庭选择，再用这些选择推动人口向前演化。配套代码中的资产路径记录了该外加价格序列下的意愿储蓄，从而在给定的固定价格实验内分离出家庭行为与人口传播。</p>
+<p>扩展练习在完整Aiyagari经济中求永久生产率或税收变化。分别保存初始和终端稳态对象，更新试验资本路径，按日期记录资产市场和资源残差。采用更长时限、更细分布网格重算。该扩展使用上文完整均衡迭代，决定自身价格和财政路径。</p>
+<p>解释时，将消费变化分解为初始权重下政策变化与权重改变的效应。有限变化保留交互项，因此采用明确顺序或对称归因。按初始资产分组，比较家庭稳态福利与转移福利。比较将宣布日福利结果归因于各原始家庭群体经历的转移。</p>
+<figure id="fig:22-distribution" data-latex-placement="tbp">
+<img src="../../../results/figures/wealth_distribution.svg" alt="给定校准的不完全市场经济中的稳态财富分布。网格和插值会影响分布的数值近似，对其准确性的检查与市场出清检查分开进行。">
+<figcaption><strong>图22.1。</strong>校准不完全市场经济的稳态财富分布。网格与插值选择影响数值分布，须与均衡清算分别检查。</figcaption>
+</figure>
+<figure id="fig:22-transition" data-latex-placement="tbp">
+<img src="../../../results/figures/ha_transition.svg" alt="在工资固定的局部均衡设定下，宣布暂时提高资产收益率，并计算家庭部门的过渡路径。给定这些价格，从后向前求解家庭决策，再从前向后推进分布，得到家庭意愿持有的资产。">
+<figcaption><strong>图22.2。</strong>已宣布临时回报提高后的校准局部均衡家庭转移，工资固定。外加价格下，家庭向后决策和分布向前传播决定希望持有的资产。</figcaption>
+</figure>
+<p>转移实验可直接检查政策与权重区分。保存每个日期的基准与改革消费规则、分布，用上述精确有限分解计算第一政策项、第一分布项及交互项，确认总和等于独立计算的总消费差。这些项识别逐期反应多少来自共同权重下的决策改变，多少来自人群演变。数值精度取决于家庭网格与分布算子，应按所研究统计量细化。</p>
+<p>稳态敏感性方面，将标准化系统导数与独立求得稳态分布的中心差分比较。两次求解应对齐状态与标准化，选取保持同一经济机制区间的步长，并检查导数总质量为零。内部网格节点处导数急变可能来自彩票插值。细化网格或评价单侧扰动，有助于区分该数值特征与约束状态的真实变化。</p>
+<p>进行福利敏感性检验时，保留相同的初始人口和终端政策并延长时限，比较状态特定的价值增益、其共同消费等价以及增益在各初始群体间的分布。带有效用载荷的慢分布模态，即便在其产出和资本投影已变得很小时，仍可能继续影响福利。</p>
+<p>改革的输运规律将变化后的家庭选择传导至总量与福利计算所使用的逐期权重。第<a href="ch23.html#ch:23" data-reference-type="ref" data-reference="ch:23" title="Printed PDF page 407">23</a>章加入共同总量冲击，使下一期价格取决于所到达的人口分布。以该冲击为条件，输运规律依然适用，但家庭在选择当期储蓄时必须预测其价格后果。</p>
+<figure id="fig:round2-22" data-latex-placement="tbp">
+<img src="../../../results/figures/constraint_mass_transition.svg" alt="模拟模型结果：沿已宣布局部均衡收益率路径选择借款上限的人口比例。工资固定且初始分布平稳，家庭策略与质量随时间变化。">
+<figcaption><strong>图 22.3.</strong> 模拟模型结果：沿已宣布局部均衡回报路径选择借款上限的人口比例。工资固定且初始分布为稳态；家庭政策与人口质量随时间变化。</figcaption>
+</figure>
+<h2 id="further-reading"><span class="section-number">22.7</span> 延伸阅读</h2>
+<p><span class="citation" data-cites="Young2010">Young (<a href="ch22.html#ref-Young2010" role="doc-biblioref">2010</a>)</span>发展异质性主体模型基于分布的模拟方法。<span class="citation" data-cites="Reiter2009">Reiter (<a href="ch22.html#ref-Reiter2009" role="doc-biblioref">2009</a>)</span>结合分布近似与摄动。<span class="citation" data-cites="BoppartKrusellMitman2018">Boppart et al. (<a href="ch22.html#ref-BoppartKrusellMitman2018" role="doc-biblioref">2018</a>)</span>将确定性转移反应连接到局部总量导数。</p>
+<h2 id="exercises:ch22"><span class="section-number">22.8</span> 习题</h2>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题22.1。</strong></p>
+</div>
+<p><span id="ex:22-1" data-label="ex:22-1"></span><span class="sans-serif">[D] 难度1</span> 家庭选择资产<span class="math inline">\(g=1.3\)</span>，网格为<span class="math inline">\(\{0,1,2\}\)</span>，下一期收入以概率<span class="math inline">\(0.4\)</span>和<span class="math inline">\(0.6\)</span>分别为低、高。列出全部非零下一状态概率，核对其和与条件第一资产矩，计算人为条件资产方差。</p>
+<p><a href="../answers/ch22.html#answer:22-1" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题22.2。</strong></p>
+</div>
+<p><span id="ex:22-2" data-label="ex:22-2"></span><span class="sans-serif">[D] 难度2</span> 对已解示例的双状态矩阵，推导不变分布及其对<span class="math inline">\(p\)</span>的导数，求第二特征值。解释<span class="math inline">\(p=q=0\)</span>和<span class="math inline">\(p=q=1\)</span>两种情形。</p>
+<p><a href="../answers/ch22.html#answer:22-2" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题22.3。</strong></p>
+</div>
+<p><span id="ex:22-3" data-label="ex:22-3"></span><span class="sans-serif">[D] 难度2</span> 在压缩假设下证明残差界<a href="ch22.html#eq:22-errorbound" data-reference-type="eqref" data-reference="eq:22-errorbound" title="Printed PDF page 394">(22.6)</a>。若<span class="math inline">\(\rho=0.99\)</span>、残差范数为<span class="math inline">\(10^{-7}\)</span>，给出误差界。解释它为何不约束连续状态经济模型的误差。</p>
+<p><a href="../answers/ch22.html#answer:22-3" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题22.4。</strong></p>
+</div>
+<p><span id="ex:22-4" data-label="ex:22-4"></span><span class="sans-serif">[I] 难度2</span> 两个等权初始家庭群体的对数效用价值收益为<span class="math inline">\(0\)</span>和<span class="math inline">\(2\)</span>，且<span class="math inline">\(\beta=0.95\)</span>。计算个体消费等价量的平均，以及由平均价值收益得到的共同消费等价量。解释差别，明确转移评价采用哪些初始权重。</p>
+<p><a href="../answers/ch22.html#answer:22-4" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题22.5（非线性统计量的彩票误差）。</strong></p>
+</div>
+<p><span id="ex:22-5" data-label="ex:22-5"></span><span class="sans-serif">[D] 难度2</span> 将精确资产<span class="math inline">\(g\in[\ell,h]\)</span>替换为相邻网格节点上的保均值彩票。推导其方差与区间最大方差。对二次可微<span class="math inline">\(\psi\)</span>，假定<span class="math inline">\(|\psi''|\leq M\)</span>，约束条件期望误差。说明<span class="math inline">\(\psi\)</span>为凸时的符号。</p>
+<p><a href="../answers/ch22.html#answer:22-5" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题22.6（标准化导数）。</strong></p>
+</div>
+<p><span id="ex:22-6" data-label="ex:22-6"></span><span class="sans-serif">[D] 难度3</span> 假设<span class="math inline">\(Q(\vartheta)\)</span>可微、行随机，具有局部唯一不变分布，且标准化系统非奇异。推导<a href="ch22.html#eq:22-rev-normalized-derivative" data-reference-type="eqref" data-reference="eq:22-rev-normalized-derivative" title="Printed PDF page 397">(22.9)</a>。证明强迫项质量为零，导数和为零。解释为何<span class="math inline">\(I-Q^{\mathsf T}\)</span>不存在普通逆。</p>
+<p><a href="../answers/ch22.html#answer:22-6" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题22.7（有限政策—权重分解）。</strong></p>
+</div>
+<p><span id="ex:22-7" data-label="ex:22-7"></span><span class="sans-serif">[D] 难度1</span> 基准消费为<span class="math inline">\(c_0=(1,2)^{\mathsf T}\)</span>，质量为<span class="math inline">\(d_0=(0.5,0.5)^{\mathsf T}\)</span>；改革消费为<span class="math inline">\(c_1=(1.2,2.1)^{\mathsf T}\)</span>，质量为<span class="math inline">\(d_1=(0.6,0.4)^{\mathsf T}\)</span>。计算总变化、基准权重政策项、基准政策分布项及交互项。给出两个边际的对称归因。</p>
+<p><a href="../answers/ch22.html#answer:22-7" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题22.8（资本看不见的分布模式）。</strong></p>
+</div>
+<p><span id="ex:22-8" data-label="ex:22-8"></span><span class="sans-serif">[D] 难度3</span> 有限模型中，零质量向量<span class="math inline">\(v\)</span>满足<span class="math inline">\(Q^{\mathsf T}v=\lambda v\)</span>，且<span class="math inline">\(|\lambda|&lt;1\)</span>、<span class="math inline">\(a^{\mathsf T}v=0\)</span>和<span class="math inline">\(c^{\mathsf T}v\ne0\)</span>。可容许初始分布与不变质量相差<span class="math inline">\(\epsilon v\)</span>。在固定政策下推导资本和消费路径，计算<span class="math inline">\(0&lt;\beta&lt;1\)</span>时累计贴现消费差。解释仅用资本检查转移精度的含义。</p>
+<p><a href="../answers/ch22.html#answer:22-8" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<p><a href="../answers/ch22.html#answers:ch22">阅读参考答案。</a></p>
+<h2 class="unnumbered" id="bibliography">参考文献</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-AchdouEtAl2022" class="csl-entry" role="listitem">
+Achdou, Yves, Jiequn Han, Jean-Michel Lasry, Pierre-Louis Lions, and Benjamin Moll. 2022. <span>“Income and Wealth Distribution in Macroeconomics: A Continuous-Time Approach.”</span> <em>The Review of Economic Studies</em> 89 (1): 45–86. <a href="https://doi.org/10.1093/restud/rdab002">https://doi.org/10.1093/restud/rdab002</a>.
+</div>
+<div id="ref-BoppartKrusellMitman2018" class="csl-entry" role="listitem">
+Boppart, Timo, Per Krusell, and Kurt Mitman. 2018. <span>“Exploiting <span>MIT</span> Shocks in Heterogeneous-Agent Economies: The Impulse Response as a Numerical Derivative.”</span> <em>Journal of Economic Dynamics and Control</em> 89: 68–92. <a href="https://doi.org/10.1016/j.jedc.2018.01.002">https://doi.org/10.1016/j.jedc.2018.01.002</a>.
+</div>
+<div id="ref-Reiter2009" class="csl-entry" role="listitem">
+Reiter, Michael. 2009. <span>“Solving Heterogeneous-Agent Models by Projection and Perturbation.”</span> <em>Journal of Economic Dynamics and Control</em> 33 (3): 649–65. <a href="https://doi.org/10.1016/j.jedc.2008.08.010">https://doi.org/10.1016/j.jedc.2008.08.010</a>.
+</div>
+<div id="ref-Young2010" class="csl-entry" role="listitem">
+Young, Eric R. 2010. <span>“Solving the Incomplete Markets Model with Aggregate Uncertainty Using the <span>Krusell–Smith</span> Algorithm and Non-Stochastic Simulations.”</span> <em>Journal of Economic Dynamics and Control</em> 34 (1): 36–41. <a href="https://doi.org/10.1016/j.jedc.2008.11.010">https://doi.org/10.1016/j.jedc.2008.11.010</a>.
+</div>
+</div>
+</article>
+<nav class="page-turns" aria-label="继续阅读"><a rel="prev" href="ch21.html"><span>上一章</span>不完全市场与家庭异质性</a><a rel="next" href="ch23.html"><span>下一章</span>总量风险与Krusell–Smith方法</a></nav><footer class="reader-footer"><a href="../index.html">全部章节</a><a href="ch22.html#main">返回顶部</a><p>支持中英文与离线阅读。</p><div class="creator-credit"><span class="credit-lead">由</span> <strong>Jiacheng Zheng</strong><span class="credit-suffix"> 制作</span> <a href="https://karcen.github.io/zhengjiacheng.github.io/" target="_blank" rel="noopener"><strong>联系我</strong></a></div></footer></main>
+<aside class="on-this-page" aria-label="本页目录"><h2>本页目录</h2><nav><ol><li class="toc-level-2"><a href="ch22.html#population-transport-and-moment-preservation">人口输运与矩保持</a></li><li class="toc-level-2"><a href="ch22.html#stationarity-mixing-and-residual-certificates">稳态、混合与残差证书</a></li><li class="toc-level-2"><a href="ch22.html#distributional-statistics-and-comparative-statics">分布统计量与比较静态</a></li><li class="toc-level-2"><a href="ch22.html#announced-reforms-and-equilibrium-transition-paths">已宣布改革与均衡转移路径</a></li><li class="toc-level-2"><a href="ch22.html#transition-welfare-for-the-original-population">原始人群的转移福利</a></li><li class="toc-level-2"><a href="ch22.html#python-execution-and-distributional-checks">Python执行与分布检查</a></li><li class="toc-level-2"><a href="ch22.html#further-reading">延伸阅读</a></li><li class="toc-level-2"><a href="ch22.html#exercises:ch22">习题</a></li><li class="toc-level-2"><a href="ch22.html#bibliography">参考文献</a></li></ol></nav></aside></div><p class="visually-hidden" id="reader-status" role="status" aria-live="polite"></p></body></html>

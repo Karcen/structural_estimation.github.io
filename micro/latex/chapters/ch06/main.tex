@@ -1,0 +1,395 @@
+\chapter{Model assessment, validation, and counterfactual scope}
+\label{ch:assessment-counterfactuals}
+\chaptercode{06}
+
+\section{Assessing the margins used by a policy}
+\label{sec:ch06-opening}
+\label{sec:ch06-purpose}
+\label{sec:ch06-targeted-facts}
+\label{sec:ch06-worked-thread}
+
+
+\lettrine{I}{n} the 1975 retrospective evaluation of Bay Area Rapid Transit, the pre-BART choice model predicted a 6.4\% BART share—remarkably close to the observed 6.2\%—but predicted a 21.3\% share for total transit compared with an observed 18.4\%, while misallocating ridership across walk-access and drive-access modes \citep{McFadden2000BART}.\footnote{The calculations reuse the Chapter~\ref{ch:multinomial-logit} MNL numerical record.}
+
+Policies that rely on substitution across modes need evidence beyond the close BART share. A fare change, a service closure, and a welfare calculation therefore call on different parts of the model: an own-price response, cross-mode substitution, and a money scale with a stable choice set.
+
+The Chapter~\ref{ch:multinomial-logit} multinomial logit (MNL) exercise produces a similar tension under a known simulated data-generating process.
+Its fitted aggregate shares equal the simulated sample shares to numerical precision.
+The equality follows from the score equations for the alternative-specific constants.
+Independence of irrelevant alternatives (IIA) determines how each simulated person reallocates probability when one alternative changes.
+Share fit was targeted; the substitution pattern came from the model.
+
+Evidence about substitution must therefore accompany the counterfactual, with uncertainty expressed in the policy outcome it affects. The historical BART claims retain their cited source; the numerical calculations use the separate simulated sample.
+
+A model always omits detail, so assessment asks whether an omission changes the conclusion for a specified target and policy class.
+
+\begin{definition}[Purpose-relative adequacy]
+Fix a baseline environment \(e^0\), a model family \(\{P_{\theta,e}:\theta\in\ThetaSpace\}\), an evidence set \(\mathcal I\), a target \(\tau\), and a class of proposed environments \(\mathfrak E\).
+The model is adequate for \((\tau,\mathfrak E)\) relative to \(\mathcal I\) when the assessed discrepancies in target-relevant dimensions do not materially change the conclusion and the required invariance assumptions\idx{invariance assumption} have stated support.
+\end{definition}
+
+The proposed use sets the standard for judging the approximation. A model may be adequate for a nearby ridership forecast and inadequate for the distribution of commuter welfare under a route closure.
+
+In-sample fit, population identification, and statistical precision must be kept distinct: multiple observationally equivalent structures can fit the same baseline distribution, a point-identified specification can still be misspecified, and a tight standard error can accompany either failure because it measures sampling variability conditional on the maintained model.
+
+Applying such a standard requires checking which facts were already used to select the fitted coefficients. Let \(T(P)\) be a statistic that enters the estimation criterion, perhaps after a one-to-one transformation.
+Let \(H(P)\) be another statistic predicted by the fitted model and left untargeted by the criterion.
+
+\begin{definition}[Targeted and untargeted facts]
+A targeted fact\idx{targeted fact} enters the estimation criterion directly or through an equivalent transformation.
+An untargeted fact\idx{untargeted fact} is omitted from that criterion but remains a prediction of the fitted model.
+\end{definition}
+
+An untargeted fact can test a mechanism through an implication omitted from the estimation criterion.
+Its evidentiary role depends on when and why it was chosen.
+A diagnostic selected only after many plots were inspected carries less force than one specified because it follows from the policy mechanism.
+
+\begin{proposition}[Mechanical fit is not independent assessment]
+\label{prop:ch06-mechanical-fit}
+Suppose \(\widehat\theta_N\) is defined by \(\bar g_N(\widehat\theta_N)=0\).
+If a reported fit statistic is
+\begin{equation}
+  F_N=\varphi\!\left(\underbrace{\bar g_N(\widehat\theta_N)}_{\text{targeted moment residual}}\right)
+  \label{eq:ch06-mechanical-fit}
+\end{equation}
+and \(\varphi(0)\) is its best value, then exact solution of the estimating equations forces \(F_N=\varphi(0)\).
+That value supplies no evidence beyond successful solution of the targeted equations.
+\end{proposition}
+
+\begin{proof}
+Substitution of \(\bar g_N(\widehat\theta_N)=0\) into \cref{eq:ch06-mechanical-fit} gives the result.
+\end{proof}
+
+A generalized method of moments (GMM) \(J\) statistic tests whether all stated moment conditions hold jointly under standard regularity conditions \citep{Hansen1982}, yet rejection does not pinpoint which behavioral or measurement assumption failed, and nonrejection cannot validate implications omitted from the moment vector.
+
+Useful untargeted facts for a travel-choice model include conditional shares by access distance, diversion after a fare or service change, trip timing, or a held-out policy episode—any diagnostic tracing the exact margin used by the counterfactual.
+
+Here the MNL score illustrates that tension concretely: exact aggregate fit coexists with an untested substitution law. In the simulated Chapter~\ref{ch:multinomial-logit} sample (\(N=20{,}000\), seed 20260831), the observed shares are
+\begin{equation}
+  (\widehat s_0,\widehat s_1,\widehat s_2)
+  =(0.3979,0.4459,0.1562),
+  \label{eq:ch06-simulated-baseline-shares}
+\end{equation}
+which the fitted MNL model matches to machine precision as a direct result of its score equations. When the simulated price of alternative 1 rises by 10\%, the fitted shares become
+\begin{equation}
+  (\widehat s_0^{1},\widehat s_1^{1},\widehat s_2^{1})
+  =(0.4178,0.4173,0.1649),
+  \label{eq:ch06-simulated-policy-shares}
+\end{equation}
+raising expected payment receipts per simulated person from 0.6213 to 0.6391 and lowering mean consumer surplus by \(-0.0601\) artificial price units.
+
+Those counterfactual numbers rest on the MNL substitution law rather than independent evidence: for every simulated person \(i\), the odds ratio between alternatives 0 and 2,
+\begin{equation}
+  \frac{P_{i0}}{P_{i2}}
+  =\exp(V_{i0}-V_{i2}),
+  \label{eq:ch06-iia-odds}
+\end{equation}
+does not depend on the attributes of alternative 1. Baseline aggregate shares in \cref{eq:ch06-simulated-baseline-shares} cannot test that restriction because the data-generating process itself is MNL.
+
+An observed transit study therefore looks for variation left unused by the estimation criterion: a single-mode fare change revealing cross-mode diversion, a service disruption showing whether similar access modes draw disproportionately from one another, or panel choices testing whether switchers share observed traits tied to heterogeneity. Each addresses substitution far more directly than another plot of baseline shares.
+
+The two aggregate comparisons provide no separate identification of substitution and taste-heterogeneity effects. The BART forecast is close to the observed share, and the total-transit discrepancy is larger, with errors across access modes. This pattern gives a historical reason to examine substitution and heterogeneous tastes \citep{McFadden2000BART}.
+
+\input{chapters/ch06/design_and_sufficient_statistics.tex}
+
+\section{Evidence across environments and reestimated sensitivity}
+\label{sec:ch06-external-validation}
+
+
+Whereas randomly holding out observations from a single static sample tests out-of-sample prediction under an unchanged data-generating process, a structural policy counterfactual changes the economic environment itself. Consequently, the most informative holdout\idx{holdout} for a structural model is an external regime—such as a distinct fare range, a different market or time period, a route reconfiguration, or a realized policy reform.
+
+\begin{definition}[External validation environment]
+An environment \(e^v\) is external to estimation in \(e^0\) when its outcomes were not used to estimate \(\theta\), while the model and predeclared invariant objects generate a prediction \(P_{\widehat\theta,e^v}\).
+\end{definition}
+
+A realized policy can provide such an environment.
+The model is estimated using pre-policy data, frozen, and used to predict the post-policy object.
+If a credible experimental or reduced-form estimate exists for that policy margin, it can assess the model's mechanism without asking it to answer every policy question \citep{ToddWolpin2006}.
+
+The first failed external prediction should remain in the record.
+Adding the validation\idx{validation} period to the estimation sample before recording the miss closes the only independent test.
+After the miss is located, an expanded model can be estimated and sent to a new holdout.
+
+Structural sensitivity\idx{structural sensitivity} changes a contested economic assumption.
+Examples include the heterogeneity distribution, the choice set, the money coefficient, the information available to commuters, and the rule linking revenue to service.
+If the assumption enters the criterion, the model must be reestimated before its counterfactual is recomputed.
+Holding \(\widehat\theta\) fixed answers a different, partial derivative question.
+
+Let \(a\) index a maintained assumption and let \(\theta^*(a)\) be the corresponding population target.
+For a smooth policy outcome \(\tau(\theta^*(a),a)\),
+\begin{equation}
+  \frac{d\tau}{da}
+  =\underbrace{\frac{\partial\tau}{\partial a}}_{\text{direct assumption effect}}
+  +\underbrace{\nabla_\theta\tau^{\top}\frac{d\theta^*(a)}{da}}_{\text{reestimation effect}}.
+  \label{eq:ch06-structural-sensitivity}
+\end{equation}
+The second term records how reestimation absorbs part of the specification change.
+
+\section{Solving the new policy environment}
+\label{sec:ch06-counterfactual-definition}
+\label{sec:ch06-invariance}
+\label{sec:ch06-closure}
+
+
+Let \(e^0\) be the baseline environment and let a policy operator\idx{policy operator} \(\mathcal I\) produce \(e^1=\mathcal I(e^0)\).
+Let \(s\) collect the structural objects carried across environments.
+For any environment \(e\), let \(\mathcal Z(s,e)\) be the set of solutions satisfying the model's behavioral, accounting, and equilibrium conditions.
+
+\begin{definition}[Structural counterfactual]
+Given a selected solution \(z(s,e^1)\in\mathcal Z(s,e^1)\), the structural counterfactual\idx{structural counterfactual} for outcome map \(T\) is
+\begin{equation}
+  \tau(s;\mathcal I)
+  :=\underbrace{T\!\left(s,e^1,z(s,e^1)\right)}_{\text{outcome after resolving the policy}},
+  \qquad e^1=\mathcal I(e^0).
+  \label{eq:ch06-structural-counterfactual}
+\end{equation}
+If the model admits several solutions and supplies no justified selection rule, the counterfactual outcome is a set.
+\end{definition}
+
+A fare subsidy changes the price paid, the payment received, and possibly a government budget. These are the intervention's entry points in the model. A change in commuter price sensitivity would require a mechanism that also changes preferences or population composition.
+
+Timing is part of \(\mathcal I\).
+A one-period fare rebate, a permanent fare schedule, and an announced future change create different problems for forward-looking commuters and service planning.
+The population and choice set also belong in the policy description.
+
+The selected solution uses relationships estimated in the baseline. Structural prediction carries selected relationships from \(e^0\) to \(e^1\), and the policy claim must state which of them can be carried into the new environment.
+That step has a long history in policy measurement \citep{Marschak1953}.
+The Lucas critique explains why a reduced-form behavioral relation induced by one policy rule may change when the rule changes \citep{Lucas1976}.
+
+Write the structure as \(s=(s^{\mathrm{inv}},s^{\mathrm{mov}})\).
+The first component is maintained as stable over a stated policy class \(\mathfrak E\).
+The second is allowed to move with the environment according to another part of the model.
+
+\begin{definition}[Policy invariance]
+A structural object \(q\) is policy invariant\idx{policy invariance} over \(\mathfrak E\) when
+\begin{equation}
+  q(e)=q(e')
+  \qquad\text{for every }e,e'\in\mathfrak E.
+  \label{eq:ch06-policy-invariance}
+\end{equation}
+\end{definition}
+
+The policy class limits the claim.
+Fare sensitivity might be stable for nearby changes over one year and unstable after a permanent network redesign changes residential location and vehicle ownership.
+Give an economic argument for maintaining each coefficient across the specified intervention.
+
+The counterfactual in \cref{eq:ch06-structural-counterfactual} rests on separate claims about the stability of \(s^{\mathrm{inv}}\), the law governing \(s^{\mathrm{mov}}(e^1)\), and the solution \(z(s,e^1)\).
+Assess all three using the evidence relevant to the proposed intervention.
+
+The 10\% simulated price experiment in \cref{eq:ch06-simulated-policy-shares} is a price-only counterfactual.
+It holds the choice set, nonprice attributes, population, MNL shocks, and coefficients fixed.
+The price is imposed externally, with no capacity, cost, or service response.
+
+Suppose instead that expected payment receipts affect service quality.
+Let \(q_1\) be a service index and let the agency rule be
+\begin{equation}
+  q_1=\underbrace{q_1^0}_{\text{baseline service}}+\underbrace{\gamma\{R_1(p_1,q_1)-\bar R_1\}}_{\text{receipt-financed adjustment}},
+  \label{eq:ch06-service-rule}
+\end{equation}
+where \(\bar R_1\) is baseline receipts and \(\gamma\) converts a receipt change into the service index.
+Demand determines \(R_1\), while \(q_1\) enters traveler utility.
+The new policy outcome solves the demand system and \cref{eq:ch06-service-rule} together.
+
+The price-only calculation gives expected payment receipts of 0.6391. Computing profit or a financed service improvement additionally requires \(\gamma\), service cost, and a budget rule.
+The missing closure prevents a numerical answer to the richer policy.
+
+More generally, let the endogenous vector \(z\) satisfy
+\begin{equation}
+  \underbrace{F(z,e,\theta)}_{\text{behavioral and market conditions}}=0.
+  \label{eq:ch06-equilibrium-system}
+\end{equation}
+The system can collect market clearing, agency budgets, firm first-order conditions, and traveler demand.
+For this local calculation, let \(z\) have \(r\) entries and the policy vector \(e\) have \(q\) entries, with \(\theta\) fixed. Assume that \(F\) is jointly continuously differentiable in \((z,e)\) near a baseline solution \((z_0,e_0)\), and that \(F_z(z_0,e_0,\theta)\) is nonsingular. The implicit function theorem then gives a unique continuously differentiable local branch \(z(e)\) through that solution. The system \(F\) has \(r\) equations, \(F_z\) is \(r\) by \(r\), and \(F_e\) is \(r\) by \(q\). Differentiating the identity along a differentiable solution gives
+\[
+ \frac{d}{de^{\top}}F(z(e),e,\theta)
+ =F_z\frac{dz}{de^{\top}}+F_e=0.
+\]
+The derivative notation below suppresses the transpose on a vector policy denominator. Multiplication by the inverse of \(F_z\) solves this linear system for the \(r\) by \(q\) policy response.
+
+On this local branch, the solution derivative is
+\begin{equation}
+  \frac{dz}{de}=\underbrace{-F_z^{-1}F_e}_{\text{endogenous policy response}}.
+  \label{eq:ch06-equilibrium-derivative}
+\end{equation}
+For a differentiable scalar target \(T(z,e,\theta)\), \(T_z\) is a \(1\) by \(r\) row vector and \(T_e\) is \(1\) by \(q\). The chain rule is
+\[
+ \frac{dT}{de}=T_e+T_z\frac{dz}{de}.
+\]
+Substituting the solution response into this expression accounts for the endogenous adjustment.
+
+For a target \(T(z,e,\theta)\), the local total policy derivative is
+\begin{equation}
+  \frac{dT}{de}=\underbrace{T_e}_{\text{direct policy effect}}-\underbrace{T_zF_z^{-1}F_e}_{\text{equilibrium feedback}}.
+  \label{eq:ch06-total-policy-derivative}
+\end{equation}
+The second term is lost when endogenous prices, quality, or budgets are held fixed.
+
+\section{Welfare accounts and the remaining policy range}
+\label{sec:ch06-welfare}
+\label{sec:ch06-uncertainty}
+\label{sec:ch06-return}
+\label{sec:ch06-established}
+
+
+Choice prediction uses relative utility.
+Money-metric welfare\idx{welfare} needs an identified and policy-invariant mapping between utility and money.
+Under the quasilinear MNL conditions in Chapter~\ref{ch:multinomial-logit}, the log-sum change divided by the negative price coefficient gives consumer surplus in the artificial price unit \citep{Train2009}.
+If the price coefficient varies across people or changes with income, that formula needs revision.
+
+Let \(V_i(e,y)\) denote indirect utility at income \(y\), or expected indirect utility when the welfare comparison is made before the choice shocks are realized. Define signed compensating variation \(\mathrm{CV}_i\) by
+\begin{equation}
+  \underbrace{V_i(e^1,y_i-\mathrm{CV}_i)}_{\text{compensated policy utility}}=\underbrace{V_i(e^0,y_i)}_{\text{baseline utility}},
+  \label{eq:ch06-cv}
+\end{equation}
+With this convention, \(\mathrm{CV}_i>0\) is the amount that can be taken away after a beneficial change while preserving baseline utility; \(\mathrm{CV}_i<0\) is the negative of the transfer needed after a harmful change.
+Equivalent variation answers a different compensation question and should not be substituted without explanation.
+
+Under quasilinearity, write \(V_i(e,y)=v_i(e)+\alpha_i y\), where \(\alpha_i>0\) is the invariant marginal utility of money and \(v_i(e)\) is the nonincome part of indirect utility. Substitution into the definition gives
+\[
+ \begin{aligned}
+ v_i(e^1)+\alpha_i y_i-\alpha_i\mathrm{CV}_i
+ &=v_i(e^0)+\alpha_i y_i,\\
+ \mathrm{CV}_i&=\frac{v_i(e^1)-v_i(e^0)}{\alpha_i}.
+ \end{aligned}
+\]
+Income cancels because its coefficient is unchanged across environments. In the common-coefficient MNL calculation, \(\alpha_i=-\beta_p\) and the nonincome expected utility difference is the log-sum difference. The sign convention therefore agrees with \cref{eq:ch02-logsum-welfare}.
+
+Social welfare may include commuter welfare, operator profit or cost, government net revenue, and external effects such as congestion.
+Payment receipts are not profit because operating cost is absent.
+A fare payment is a loss to the rider and revenue to the recipient; counting it twice as a social resource loss would confuse a transfer with a cost.
+
+The simulated 10\% price increase has mean consumer surplus change \(-0.0601\), a median of \(-0.0577\), and 5th and 95th percentiles of \(-0.1159\) and \(-0.0126\) across simulated people.
+These are cross-sectional percentiles, not confidence limits.
+An observed policy report would also need group definitions and any normative weights used to aggregate gains and losses.
+
+Sampling precision alone cannot describe the range created by disputed substitution or closure assumptions. The simulated bootstrap interval for mean consumer surplus change is \([-0.0611,-0.0590]\).
+It is narrow because the exercise resamples 20,000 independent simulated people under one fitted MNL specification.
+It does not measure uncertainty about IIA, endogenous prices, the service rule in \cref{eq:ch06-service-rule}, welfare weights, or policy invariance.
+
+If two specifications fit the estimation sample and imply different diversion, receipts or welfare, compare and report their predictions in the units of the policy target. Before averaging parameter vectors, align their coordinates and economic roles.
+
+If the structure has an identified set\idx{identified set} \(\mathcal S_I\) or the policy environment has several admissible solutions, the counterfactual identified set is
+\begin{equation}
+  \mathcal T_I(e^1)
+  =\bigcup_{s\in\mathcal S_I}
+   \bigcup_{z\in\mathcal Z(s,e^1)}
+   \{\underbrace{T(s,e^1,z)}_{\text{admissible policy outcome}}\}.
+  \label{eq:ch06-counterfactual-set}
+\end{equation}
+A single optimizer-selected point does not replace this set unless an additional identifying or selection argument supports it.
+
+
+A fare or network intervention uses substitution and access margins, so conditional responses, external environments, and reestimated sensitivity comparisons belong beside the forecast. The simulated MNL result is a price-only calculation under IIA, a fixed choice set, externally set price, and a stable money scale. The service rule in \cref{eq:ch06-service-rule} adds an endogenous response; costs and the remaining accounts are needed for profit and social welfare.
+
+A policy report states which conclusions follow from the data and identifying assumptions, which objects are calibrated, and which conditions are maintained for the exercise. When the current model leaves a required account unresolved, that missing object defines the boundary of the answer. Firm behavior and market equilibrium make the same accounting more demanding because an intervention can change several outcomes together.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../results/ch06/validation_and_policy_range.pdf}
+\caption{Historical record and exact model calculation. The upper panel reproduces the recorded BART and all-transit forecast/observed shares; these are two aggregate comparisons, not confidence intervals. The lower panel varies the positive slope along the one-fare class from Chapter~\ref{ch:identification}, keeping the baseline share at one half. Its ridership and receipt paths show the policy information still needed beyond baseline fit.}
+\label{fig:ch06-validation-and-policy-range}
+\end{figure}
+
+\FloatBarrier
+\section{Exercises}\label{exercises:ch06}
+\label{sec:ch06-exercises}
+
+
+\subsection*{Interpretation}
+
+
+  \begin{exercise}\label{ex:ch06:01}
+ Classify the following as targeted facts, untargeted facts, or policy-invariance assumptions in the Chapter~\ref{ch:multinomial-logit} exercise: aggregate fitted shares, person-level IIA odds, a negative price coefficient, and a fixed choice set.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch06:02}
+ Explain why the 6.4\% versus 6.2\% BART comparison and the 21.3\% versus 18.4\% total-transit comparison should remain visible together.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch06:03}
+ Distinguish a random holdout from an external validation environment. Propose an external environment for a fare model.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch06:04}
+ Explain why expected payment receipts, operator profit, and social welfare are different objects.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch06:05}
+ Write the strongest defensible conclusion from a narrow bootstrap interval when two plausible substitution models give different policy predictions.
+
+\end{exercise}
+
+
+\subsection*{Derivation}
+
+
+  \begin{exercise}\label{ex:ch06:06}
+ Prove \cref{prop:ch06-mechanical-fit}. Give an example in which an untargeted conditional share can still reveal misspecification.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch06:07}
+ Derive the IIA odds in \cref{eq:ch06-iia-odds} from MNL probabilities. State an observed intervention that could assess the implication.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch06:08}
+ Derive \cref{eq:ch06-structural-sensitivity} using the chain rule. Explain why holding \(\theta^*(a)\) fixed omits part of the specification response.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch06:09}
+ Derive \cref{eq:ch06-equilibrium-derivative,eq:ch06-total-policy-derivative}. State the local uniqueness condition needed for the calculation.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch06:10}
+ Starting from \cref{eq:ch06-cv}, compare compensating and equivalent variation under quasilinearity and under income effects.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch06:11}
+ Derive the set in \cref{eq:ch06-counterfactual-set} when two structures and two policy equilibria are admissible. Give a condition under which the target is still point identified.
+
+\end{exercise}
+
+
+\subsection*{Computation and reproducibility}
+
+
+  \begin{exercise}\label{ex:ch06:12}
+ {\raggedright Run the canonical MNL-output generator. Verify \cref{eq:ch06-simulated-baseline-shares,eq:ch06-simulated-policy-shares} and every reported policy statistic against the retained MNL manifest. \par}
+
+\end{exercise}
+\begin{exercise}\label{ex:ch06:13}
+ Remove alternative 1 from the simulated MNL choice set. Verify person by person that the odds between alternatives 0 and 2 remain fixed, then report the aggregate diversion.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch06:14}
+ Simulate data with a utility shock shared by alternatives 1 and 2, estimate iid MNL, and compare targeted share fit with an untargeted diversion experiment. Label the output simulated.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch06:15}
+ Add the service rule in \cref{eq:ch06-service-rule} for a declared grid of \(\gamma\) values. Solve the fixed point, report its residual, and compare the closed outcome with the price-only outcome.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch06:16}
+ Recompute consumer surplus under alternative common money coefficients. Then allow heterogeneous coefficients and explain why dividing by their mean does not generally recover individual compensating variation.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch06:17}
+ Build a policy result table with separate columns for sampling intervals, model specification, numerical refinement, policy-invariance premise, and closure. Do not combine the columns into one omnibus range.
+
+\end{exercise}
+
+
+\chapteranswers{06}
+
+\section{Notes and further reading}
+\label{sec:ch06-reading}
+
+
+\citet{McFadden2000BART} documents the BART and total-transit forecast comparisons used in this chapter.
+\citet{Hansen1982} gives the GMM framework behind tests of overidentifying restrictions.
+\citet{ToddWolpin2006} study how experimental evidence can assess and extend a structural model.
+
+The policy-invariance discussion follows the measurement problem in \citet{Marschak1953} and the policy-rule critique in \citet{Lucas1976}.
+\citet{Train2009} develops substitution and welfare calculations in random utility models.
+
+For broader discussions of structural econometric practice and policy use, see \citet{ReissWolak2007} and \citet{Keane2010}.

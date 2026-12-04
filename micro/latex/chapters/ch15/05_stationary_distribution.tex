@@ -1,0 +1,71 @@
+\section{Stationary composition and production-function estimation}
+\label{sec:ch19-stationary-distribution}
+\label{sec:ch19-estimation}
+\label{sec:ch19-investigation-established}
+
+A theory of industry dynamics must account for individual plant behavior and
+the equilibrium distribution of plants across size and productivity levels. The stationary
+distribution governs aggregate output, employment, and total factor productivity, and it provides
+the benchmark against which counterfactual policy experiments are evaluated.
+
+Choose a timing convention in which $\mu$ measures firms just before the current exit decision, including new entrants. If $D(\omega)$ indicates current operation and $p$ is the subsequent productivity transition, the stationary mass measure satisfies
+\begin{equation}
+ \mu(B)=\underbrace{mG_0(B)}_{\text{new entrant mass}}+\underbrace{\int D(\omega)P(B\mid\omega)\mu(d\omega)}_{\text{incumbent mass reaching }B},
+ \label{eq:ch19-stationary}
+\end{equation}
+for every measurable set $B$, where $P(B\mid\omega)=\int_Bp(\omega'\mid\omega)d\omega'$. Firms arriving below the threshold are included in the pre-exit measure and leave at the next exit decision. A post-exit measure restricts both entrant and destination states to operating states. Keep entrants and incumbent arrivals on the same side of the exit decision.
+
+In the model with capital, the stationary distribution is bivariate: $\mu(K, \omega)$ over the
+joint support of capital stocks and productivity levels. The functional equation for
+$\mu(K,\omega)$ includes the investment rule at the preceding state $(K_{t-1}, \omega_{t-1})$. For numerical iteration, require the incumbent transition to have spectral radius below one and hold the entrant flow fixed. Discretize the state space, iterate the affine mass law, and check its stationary residual.
+
+The numerical procedure is as follows. Discretize the state space into a grid of $N_K$ capital
+values and $N_\omega$ productivity values. At each grid point $(K_j, \omega_k)$, compute the
+exit indicator and, conditional on survival, the optimal investment $I^*(K_j, \omega_k)$ from
+the policy function. The transition probability matrix $\mathbf{T}$ is an
+$(N_K \times N_\omega) \times (N_K \times N_\omega)$ matrix whose row $(j,k)$ and column $(j',k')$ entry is the
+probability of moving from state $(K_j, \omega_k)$ to state $(K_{j'}, \omega_{k'})$ in one period,
+accounting for exit, investment, and the stochastic productivity transition. The incumbent transition is substochastic because firms exit. With row-vector mass $\mu$ and entrant flow $mG_0$, solve $\mu=mG_0+\mu\mathbf T$, or $\mu=mG_0(I-\mathbf T)^{-1}$ when the spectral radius is below one. This solution follows by collecting incumbent mass on the left:
+\[
+ \mu-\mu\mathbf T=mG_0,\qquad
+ \mu(I-\mathbf T)=mG_0,\qquad
+ \mu=mG_0(I-\mathbf T)^{-1}.
+\]
+Both $\mu$ and $G_0$ are $1\times N_KN_\omega$ row vectors. Their entries have different units: $G_0$ contains entry-state probabilities, while $mG_0$ and $\mu$ contain plant mass. Multiplying the stationary equation by the column vector $\mathbf1$ gives $m=\mu(I-\mathbf T)\mathbf1$, because $G_0\mathbf1=1$. Thus entry replaces exit mass without imposing $\mu\mathbf1=1$. A separately normalized stochastic transition, with exits replaced, describes shares; the mass law above describes incumbent-plus-entrant mass.
+
+The size of the state space grows multiplicatively: a model with 50 capital grid points and 50
+productivity grid points requires a $2500 \times 2500$ transition matrix. Sparse matrix operations reduce the work of
+forward mass iteration. Finer grids increase the joint state space and the cost of each update. Much applied work
+uses coarser grids or functional approximations.
+
+The stationary distribution determines aggregate quantities as integrals over the plant
+distribution. Aggregate output is:
+
+\begin{equation}
+  \label{eq:ch19-agg-output}
+  Y=\int\!\int \underbrace{D(K,\omega)Y(K,\omega)}_{\text{operating-plant output}}\,\mu(dK,d\omega),
+\end{equation}
+
+where $Y(K,\omega)$ is optimal output in levels and $D$ selects operating plants at state $(K,\omega)$. Aggregate TFP is
+defined as the residual between aggregate output and a function of aggregate capital and labor:
+
+\begin{equation}
+  \label{eq:ch19-agg-tfp}
+  \log\mathrm{TFP}=\log Y-\underbrace{\beta_K\log\bar K}_{\text{capital contribution}}-\underbrace{\beta_L\log\bar L}_{\text{labor contribution}},
+\end{equation}
+
+where $\bar K$ and $\bar L$ are operating-plant totals in levels. This is a defined aggregate Cobb--Douglas residual; aggregating heterogeneous plants does not generally imply that these plant-level elasticities form an exact aggregate production function. High-productivity plants are also
+large plants: they invest more, accumulate more capital, and hire more labor. Aggregate TFP
+reflects both average plant productivity and the allocative efficiency with which resources are
+directed toward productive units. \citet{HsiehKlenow2009} show that distortions preventing
+resources from flowing to high-productivity plants can account for large fractions of the
+cross-country productivity gap. Computing the stationary distribution translates individual plant decisions into the aggregate
+statistics used in quantitative policy analysis.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../results/ch19/stationary_industry.pdf}
+\caption{Exact model calculation at the retained five-state checkpoint. Surviving mass plus new entrants reconstructs the stationary firm measure; the lower panel shows the exit flow by current state. Total entry and total exit agree. The measure is firm mass, not a distribution normalized to one.}
+\label{fig:ch19-stationary-industry}
+\end{figure}

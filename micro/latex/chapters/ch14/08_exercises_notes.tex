@@ -1,0 +1,112 @@
+\section{Exercises}
+\label{sec:ch17-exercises}\label{exercises:ch14}
+
+\begin{exercise}[Bellman equation for a three-sector model]\label{ex:ch14:06}
+Consider a simplified
+Keane--Wolpin model with three alternatives: school ($sc$), white-collar work ($wc$), and
+home ($h$). The state is $x_t = (s_t, e^{wc}_t, t)$ with $t \in \{0, 1, \ldots, T\}$.
+The log wage offer in the white-collar sector is $\log w^{wc}_t = \alpha_0 + \alpha_1 s_t
++ \alpha_2 e^{wc}_t + \varepsilon^{wc}_t$. The school utility is $\delta^{sc} - \tau +
+\varepsilon^{sc}_t$ and the home utility is $\delta^h + \varepsilon^h_t$. The shocks
+$(\varepsilon^{wc}_t, \varepsilon^{sc}_t, \varepsilon^h_t)$ are i.i.d.\ over time and
+drawn jointly from a trivariate normal distribution.
+
+(a) Write the Bellman equation for $V_t(x_t, \varepsilon_t)$ and the ex-ante value
+function $\bar{V}_t(x_t)$.
+
+(b) Write the state transition equations for $(s_{t+1}, e^{wc}_{t+1})$ under each of
+the three choices.
+
+(c) What is the dimension of the state space $\mathcal{X}_t$ at age $t$ for this
+three-sector model? How does it compare to the five-sector Keane--Wolpin model?
+\end{exercise}
+
+\begin{exercise}[Keane--Wolpin interpolation]\label{ex:ch14:07}
+Consider the three-sector model from
+Exercise~\ref{ex:ch17:06} with $T = 10$, $\alpha_0 = 1$, $\alpha_1 = 0.08$, $\alpha_2 = 0.05$,
+$\delta^{sc} = 0.3$, $\delta^h = 0.2$, $\tau = 0.1$, and $\beta = 0.95$. Shocks are
+i.i.d.\ standard normal, independent across alternatives.
+
+(a) Enumerate all feasible states at $t = 5$ (i.e., all $(s_5, e^{wc}_5)$ pairs
+satisfying $s_5 + e^{wc}_5 + h_5 = 5$ for some $h_5 \geq 0$).
+
+(b) Implement backward induction by Monte Carlo simulation, taking the terminal value to be
+$\bar{V}_{T+1}(x)\equiv 0$ (the terminal specification used in the reference answer), and solving the
+Bellman equation exactly at all feasible states at each $t$ with $S = 500$ draws. Report
+$\bar{V}_0(0,0)$.
+
+(c) Now apply the Keane--Wolpin interpolation: at each $t$, solve exactly at a random
+subset of at most $N^* = 10$ available states. Use a quadratic basis only when the selected design has full column rank; otherwise solve the small state space directly or reduce the basis. Use the polynomial to predict $\bar{V}_t$ at all other states. Measure state-wise error at each age using common simulation draws, and repeat the subset draws. At $t=0$ there is only one feasible state. Does the recorded error decline monotonically with $N^*$?
+\end{exercise}
+
+\begin{exercise}[Returns to schooling from simulated data]\label{ex:ch14:08}
+Using the three-sector model and
+the parameter values from Exercise~\ref{ex:ch17:07}, simulate a panel of $N = 1000$ individuals from
+$t = 0$ to $t = 10$, drawing i.i.d.\ preference shocks for each individual and period.
+
+(a) Compute the ordinary least squares estimate of $\alpha_1$ by regressing log wages on
+schooling and experience for individuals observed in white-collar work. Compare your
+estimate to the true value of 0.08. Is the OLS estimate too large or too small? Explain
+the direction of the bias in terms of the selection into white-collar work.
+
+(b) Compute the structural estimate of $\alpha_1$ by maximum likelihood on the simulated
+data. Does the structural estimator recover the true value?
+\end{exercise}
+
+\begin{exercise}[Structural versus IV estimates]\label{ex:ch14:09}
+Consider the three-sector model with a
+binary instrument $z_i \in \{0, 1\}$ that shifts the school utility: individuals with
+$z_i = 1$ receive a tuition discount of $\Delta\tau = 0.2$.
+
+(a) Simulate two panels: a baseline panel (all $z_i = 0$) and a subsidized panel (all
+$z_i = 1$). Compute the average years of schooling in each panel and the average log
+wage at $t = 10$ in each panel, restricting to white-collar workers.
+
+(b) Compute the wage-to-schooling Wald ratio in the selected white-collar sample. Explain why endogenous sector selection, changing experience, and a multivalued schooling treatment prevent its automatic interpretation as a standard LATE. State extra assumptions needed for a causal interpretation.
+
+(c) Re-solve the model under the tuition subsidy $\Delta\tau = 0.2$ and compute the
+average counterfactual return to schooling over all individuals. Compare the structural
+counterfactual to the IV estimate. Which is larger? Explain.
+\end{exercise}
+
+\begin{exercise}[Unobserved heterogeneity types]\label{ex:ch14:10}
+Extend the three-sector model to two
+types. Type 1 ($\pi_1 = 0.6$) has $\alpha^1_1 = 0.10$ and $\delta^{1,sc} = 0.4$;
+Type 2 ($\pi_2 = 0.4$) has $\alpha^2_1 = 0.05$ and $\delta^{2,sc} = 0.1$.
+
+(a) Simulate a panel of $N = 2000$ individuals, drawing types from the mixture. Report
+the fraction who add at least five years of schooling by type; the exercise starts from zero additional schooling and lasts eleven periods.
+
+(b) Write the simulated likelihood for individual $i$ in this mixture model. How does
+the EM algorithm exploit the structure of the mixture to simplify the maximization?
+
+(c) Estimate the model by simulated maximum likelihood on the simulated panel. Can the
+estimator recover the two types and their parameters? What happens when the two type-specific payoff and wage distributions become identical, or when one mixing weight approaches zero? Does equality of weights alone prevent identification?
+\end{exercise}
+
+\chapteranswers{14}
+
+\section{Notes and further reading}
+
+The model in this chapter is due to \citet{KeaneWolpin1997}, who estimated it on the
+NLSY79 cohort. The computational method for approximating the value function by
+polynomial interpolation on a random subset of states was introduced in
+\citet{KeaneWolpin1994}. Read together, the papers connect selected wage and career histories to an approximation of the continuation values that govern those choices. Interpolation accuracy and the wage-selection law therefore enter different parts of the same empirical calculation.
+
+The framework of human capital as an investment stock derives from \citet{BenPorath1967}.
+The treatment of occupational sorting as a self-selection problem in which workers choose
+sectors based on comparative advantage is due to \citet{Roy1951}. The Roy model underlies
+much of the structural labor economics literature on wage inequality and the returns to
+schooling.
+
+The comparison between structural estimates and instrumental variables estimates of the
+return to schooling is surveyed by \citet{Card1999}. Card's survey covers instruments
+including distance to college, quarter of birth, and compulsory schooling laws. The
+discussion in Section~\ref{sec:ch17-returns} on how structural policy effects and instrumental-variable treatment effects differ is developed at length in \citet{KeaneWolpin1997} and in the
+methodological commentary by \citet{HeckmanVytlacil2007} on the relationship between
+structural models and treatment effects.
+
+For a critical perspective on the identification of lifecycle models, including the
+sensitivity of counterfactuals to the discount factor and terminal value, see
+\citet{Keane2010}. Extensions of the Keane--Wolpin framework to marriage, fertility, and
+household labor supply appear in \citet{KeaneWolpin2010}.

@@ -1,0 +1,245 @@
+\chapter{Model assessment and policy uncertainty}\label{ch:27}\chaptercode{27}
+
+\lettrine{A}{} transfer reaches households situated at different points along their earnings and wealth histories: their spending moves aggregate demand and prices, while its financing alters future resources. Before trusting an estimated response to guide policy, the analyst must examine observations that isolate each transmission margin—separating, for instance, average asset levels from the spending of liquidity-constrained recipients.
+
+For a given population and information set, an expected response averages across future shocks whereas a realized path retains their volatility; a posterior interval varies parameters within one maintained model and prior, whereas comparing fiscal closures varies the structural mechanism itself. Because each band averages over a different source of variation, its economic meaning depends on the admissible alternatives and the decision criterion chosen.
+
+\begin{learningobjectives}
+Design assessments tied to economic mechanisms; derive forecast and overidentification checks under their statistical conditions; examine identification of a policy functional; separate state, shock, parameter, model, and numerical uncertainty; choose actions through expected loss or explicit regret; and determine which additional evidence could change the policy decision.
+\end{learningobjectives}
+
+\section{What observations can assess a fitted model?}
+
+For a specified model, let $\theta$ generate $m(\theta)$ and fit the sample targets $\widehat m$. Their discrepancies measure reproduction of those selected observations, which calibration can impose directly through its target equations. Choose additional evidence with different parameter implications. Conditional consumption, cohort mobility, and wealth dispersion can then examine restrictions left free by fitting mean assets. The assessment gains information through that difference in response.
+
+An assessment statistic needs an observation definition. A transfer response for households classified by liquid assets before the transfer conditions on an initial state. Classification after the transfer selects on an outcome affected by treatment. A mobility rate over one year records transitions over that interval. A stationary wealth histogram records population stocks. The model must reproduce the same definitions, population weights, and information dates before the comparison has an economic interpretation.
+
+Accounting identities provide useful implementation checks. If the solved model enforces $Y=C+I+G$, a small resource residual confirms consistency of computed aggregates. When all four aggregates are constructed from that identity, the equation checks implementation consistency within the maintained accounting system. A household panel's observed consumption-income covariance can add a restriction that the resource identity leaves free. State the additional implication being assessed, so the evidence has a clear role in distinguishing mechanisms.
+
+A linearized minimum-distance calculation clarifies an overidentification test. Suppose $\sqrt T(\widehat m-m(\theta_0))$ converges to $N(0,\Omega)$, with $\Omega$ positive definite, $q$ moments, $p<q$ locally identified parameters, and full-column-rank derivative $D$. Use weight $\Omega^{-1}$. In whitened coordinates, let $z=\Omega^{-\frac12}\sqrt T(\widehat m-m(\theta_0))$ and $A=\Omega^{-\frac12}D$. Locally, fitting parameters projects $z$ onto the columns of $A$. The remaining discrepancy is
+\[
+ (I-H)z,\qquad H=A(A^{\mathsf T}A)^{-1}A^{\mathsf T}.
+\]
+The matrix $I-H$ is a symmetric idempotent projection of rank $q-p$. Its squared norm converges to a chi-squared variable with $q-p$ degrees of freedom. The usual overidentification statistic follows under these regularity and covariance assumptions.
+
+Serial dependence, estimated first-stage quantities, and simulation uncertainty enter $\Omega$. A covariance for independent observations is unsuitable when moments use persistent aggregate time series. If a model moment is simulated with a finite independent path, its simulation error contributes another covariance component. If the weight is misspecified or parameters lie on a boundary, the displayed chi-squared argument no longer supplies the claimed reference law. The premises determine which probability statement is valid.
+
+A rejection identifies a discrepancy among joint restrictions. It can arise from a poorly measured target, an omitted mechanism, or an incompatible sample definition. Inspect signed moment discrepancies in economic units and determine which observations drive the statistic. The signed discrepancies locate the empirical failure. A probability value measures their statistical magnitude under the reference law, whose power against policy-relevant alternatives depends on sample information. A report should pair the statistical calculation with the magnitude and economic location of the discrepancy.
+
+Reserving evidence can improve the assessment design. A time holdout evaluates predictions across later dates. A household-group holdout evaluates transport across observed initial conditions. A reform holdout evaluates a block under a changed policy environment. The split follows the intended use. A short-run transfer experiment may inform marginal spending responses under its announcement and financing regime. A permanent tax reform also changes expectations, prices, and future budgets, so its evaluation needs those additional restrictions.
+
+An assessment observation is informative when competing mechanisms predict different values for it. A near algebraic rearrangement of a calibration target adds little discrimination. A conditional response along a weakly disciplined margin can separate the explanations.
+
+\section{Forecast distributions and diagnostic comparisons}
+
+A one-step predictive distribution conditions on information available before the observation. Let $\mathcal Y_{t-1}$ denote that information and $p_t(y)$ the model's predictive density. Under a correctly specified continuous conditional distribution $F_t$, the probability integral transform $u_t=F_t(y_t)$ is uniform conditional on $\mathcal Y_{t-1}$. For $u\in(0,1)$, monotonicity gives
+\[
+ \Pr(u_t\leq u\mid\mathcal Y_{t-1})
+ =\Pr(y_t\leq F_t^{-1}(u)\mid\mathcal Y_{t-1})=u.
+\]
+With the full correct conditional law, these transforms also have the corresponding independence across dates. Estimated parameters, discrete outcomes, and reused evaluation data alter the implementation and its reference distribution. The transform is a diagnostic whose theoretical target follows from the stated conditional law.
+
+Under the Gaussian state-space model, standardize innovations with the predictive covariance. Serial dependence reveals predictable components absent from the conditional mean, and dependence in their squares can reveal volatility changes. For an isolated large residual, inspect the release record and fitted tails before attributing a cause. The forecast error combines latent disturbances; assigning it an economic shock name requires the structural restrictions identifying that disturbance.
+
+A proper predictive score rewards the distribution of observations, including its uncertainty. For a held-out realized value $y_t$, the log score is $\log p_t(y_t)$. Under a true density $f$ and a proposed density $p$ with suitable common support and integrability,
+\[
+ \E_f[\log f(Y)-\log p(Y)]
+ =\int f(y)\log\frac{f(y)}{p(y)}\,dy\geq0.
+\]
+To verify the inequality, use $-\log u\geq1-u$ for $u>0$, substitute $u=\frac{p(y)}{f(y)}$, and integrate. The resulting lower bound is $\int(f-p)=0$. Thus expected log score is maximized by the true predictive distribution under these premises. The criterion assesses both concentration and calibration of predictive uncertainty.
+
+Root mean squared error assesses a conditional-mean forecast under squared loss. For $Y$ with a finite second moment and point forecast $a$, the identity $\E[(Y-a)^2]=\Var(Y)+(\E Y-a)^2$ shows why the conditional mean is optimal. Mean-forecast accuracy and tail calibration assess distinct features of the predictive distribution. A predictive comparison should therefore state whether the intended use is mean accuracy, density accuracy, a tail event, or an economic loss. Changing the metric after viewing results changes the assessment question.
+
+The GDP forecast comparison uses a fixed snapshot of revised historical observations, a training-only mean, and the final twenty-four growth observations as a holdout. Its retrospective design evaluates forecasts on that sample. The restricted real business cycle model estimates two technology-shock coefficients and fixes the remaining structure and measurement noise. The autoregressive benchmark and structural forecast use the same log-growth units and holdout dates. For this GDP-only specification, the sample ranking favors the autoregression, and the paired-loss tests do not reject equal squared-loss or density-score accuracy. Appendix~\ref{app:record} prints the computed comparison and source-vintage conditions.
+
+Structural policy interpretation requires additional restrictions identifying the mechanisms held invariant under the reform. Output-growth forecast accuracy and identification of those policy mechanisms are distinct assessment criteria.
+
+Posterior predictive checks answer a related model question. Draw $\theta$ from its posterior, simulate latent states and shocks, and generate replicated observations through the measurement equation. Compare a declared discrepancy, such as conditional consumption dispersion, in actual and replicated data. The replicated measurement rule matters because the model predicts observations with reporting noise and sample selection as well as latent economic quantities. Comparing noisy data with noise-free latent output imposes a different diagnostic.
+
+A posterior predictive probability uses the observations to estimate the parameter distribution and to evaluate a discrepancy. Its reference is the specified replicated distribution, with the parameter posterior fitted using the same observations. Its value locates the observed discrepancy within that distribution. This can reveal a conditional pattern that the fitted model finds unusual. A mechanism diagnosis then asks which equation or information restriction would alter that pattern without losing the evidence the model already explains.
+
+If investment is more volatile in the fitted model than in the data, compare explicit explanations. Adjustment costs, investment measurement, and technology volatility predict different investment prices, persistence, consumption, and cross-covariances. Select observations that separate those predictions and estimate under the corresponding restrictions. A free disturbance can absorb the discrepancy; its economic interpretation comes from the additional identifying evidence.
+
+\section{Policy invariance and identification of the reported effect}
+
+For a policy change, specify the preferences, technologies, and mechanisms carried across regimes, together with agents' information about the new rule. Solve their revised expectations and choices before computing the allocation. The argument of \citet{Lucas1976} establishes why a forecasting relation estimated under the historical rule can change with that rule. Historical fit supplies evidence about the original observation law; the stated invariant structure supports the reform calculation.
+
+The required invariance depends on the intervention's scale and content. A small transfer with unchanged credit access can test a household income-response margin. A permanent credit regulation can change screening, eligibility, and the borrowing opportunities represented by that household block. A transmission expansion can change electricity prices and renewable entry; an economy-wide program can also change construction wages and financing costs. Each additional equilibrium feedback is a maintained mechanism whose evidence and calibration need to be stated.
+
+An accounting experiment differs in its intervention definition. A conditional decomposition suppresses one fitted wedge and fixes the realized paths of the remaining objects. A feasible fiscal reform satisfies a government budget and changes household expectations under a financing rule. The resulting comparison can require several wedges to move. The meaning comes from the experiment's equations and information set, so a reproduction should retain the declared intervention together with its output path.
+
+Let the observations and maintained restrictions support parameter set $\Theta_I$. For policy functional $q(\theta)$, its identified range is
+\begin{equation}\label{eq:27-policyset}
+ \mathcal Q_I=\{q(\theta):\theta\in\Theta_I\}.
+\end{equation}
+A policy is point identified when this set contains one value. A policy-relevant parameter combination can be known across an identified set containing several values of the individual parameters. A well-fitted model can also produce a broad policy range when the reform exposes a margin that observations leave free. The object to report is the effect or ranking used in the decision, alongside the restrictions defining its admissible parameter set.
+
+A linear example supplies an exact criterion. Suppose the observable restriction is $D\theta=m$ on an unrestricted affine parameter domain, and the policy is $q(\theta)=a^{\mathsf T}\theta$. Every observationally equivalent displacement $v$ satisfies $Dv=0$. The policy is constant on the affine identified set exactly when $a^{\mathsf T}v=0$ for every null vector. Finite-dimensional linear algebra identifies this orthogonal complement with the row space of $D$. Hence $q$ is point identified exactly when $a$ lies in that row space, provided all null directions are admissible locally.
+
+\begin{proposition}[Linear policy identification]\label{prop:27-rev-linear-policy}
+Let the nonempty parameter set be $\{\theta:D\theta=m\}$ with no additional bounds, and let $q(\theta)=a^{\mathsf T}\theta$. The policy is constant on this set if and only if $a=D^{\mathsf T}b$ for some $b$.
+\end{proposition}
+\begin{proof}
+If $a=D^{\mathsf T}b$, then $q(\theta)=b^{\mathsf T}D\theta=b^{\mathsf T}m$ at every admissible parameter. Conversely, choose one solution $\theta_0$. Every $\theta_0+v$ with $Dv=0$ is another solution. Constancy implies $a^{\mathsf T}v=0$ for every such $v$. The orthogonal decomposition of $\R^p$ into the row space of $D$ and its null space then places $a$ in the row space, giving the stated representation.
+\end{proof}
+
+On a bounded parameter domain, optimize the policy functional over the restricted identified set. If only $\theta_1+\theta_2=1$ is observed and each parameter lies in $[0,1]$, their difference ranges from minus one to one. Their sum remains exactly one. These two policy reports use the same observations and have different identification status. A confidence region for estimated restrictions adds sampling variation around the population set; it is a separate object from a list of chosen calibrations.
+
+For nonlinear moments, a local direction $v$ with small $\|Dv\|$ changes fitted moments little. Exposure of the policy is measured by $|q_\theta v|$. A useful profile follows near-equivalent parameterizations, resolves the equilibrium, and records the policy report. It needs the admissibility domain, fit threshold, and numerical tolerances before its range is interpreted. A likelihood profile, an identified range, a confidence set, and a calibration sensitivity range use different rules for admitting parameter values.
+
+Policy rankings can be more stable than policy levels. Let $\Delta(\theta)=q_A(\theta)-q_B(\theta)$. If its infimum over $\Theta_I$ is positive, the ranking favors A throughout the admissible set. Each policy's level can remain imprecise. If the range crosses zero, the observations and maintained restrictions leave the ranking unresolved. Solving constrained extrema directly and verifying their equilibria is more informative than relying on a coarse grid that can miss boundary values.
+
+For the policy difference, locate the weak parameter direction aligned with $\Delta_\theta$ and seek an observation sensitive to it. Evidence concentrated in already precise directions can sharpen parameters while leaving the ranking unchanged. A moment along the influential weak direction can narrow the range that matters for the choice. The policy profile thereby turns model assessment into a design for collecting the missing evidence.
+
+\section{State, shock, parameter, and model uncertainty}
+
+Let $Q$ denote welfare under policy $a$, initial latent state, parameters, future shocks, and model $M$. Define whether the report averages future shocks or follows their realized path. In the first case, integrate them inside welfare before forming uncertainty bands. In the second, retain their draws. The resulting bands then describe uncertainty about an expectation or about an outcome path, respectively.
+
+For a random variable with finite second moment and conditioning object $Z$, write $Q-\E Q=(Q-\E[Q\mid Z])+(\E[Q\mid Z]-\E Q)$. The cross-product has expectation zero because $\E[Q-\E(Q\mid Z)\mid Z]=0$. Squaring and taking expectations gives total variance. With $Z=M$ and observed data $D$,
+\begin{equation}\label{eq:27-totalvariance}
+ \Var(Q\mid D)=
+ \underbrace{\E_M[\Var(Q\mid M,D)]}_{\text{within-model variation}}
+ +\underbrace{\Var_M[\E(Q\mid M,D)]}_{\text{between-model means}}.
+\end{equation}
+Repeated conditioning on parameters and latent states decomposes the first term further. The order of conditioning and the definition of $Q$ determine the reported components.
+
+Under a fixed model, future shocks can be simulated independently conditional on each posterior draw of parameters and initial states. Averaging many future paths at a draw estimates its conditional expected report. The variability of that average across draws reflects parameter and state learning, plus finite inner simulation error. For a predictive distribution, retain every future-path realization. With modest posterior parameter uncertainty and persistent future shocks, the predictive band can be substantially wider than the band for a conditional expectation.
+
+Model weights require a statistical or decision meaning. Bayesian model probabilities use prior model probabilities and marginal likelihoods calculated under stated proper parameter priors and common observation definitions. Equal weights over two fiscal closures express a chosen sensitivity convention. A set of models with no assigned probabilities can be used in a robust decision rule. The fact that numbers sum to one supplies arithmetic normalization; their evidential interpretation follows from how they were obtained.
+
+A misspecified model can have a narrow parameter distribution as the sample grows. \citet{White1982} analyzes likelihood estimation toward a best approximation under misspecification. Concentration concerns estimation within a maintained family. Disagreement between that family and the observation law remains a separate question. More simulation draws reduce numerical uncertainty about the family-specific result. Model alternatives, new observations, or explicit discrepancy assumptions address its relation to the economy.
+
+Numerical error also needs a defined treatment. If an equilibrium fails at some parameter draws, dropping those draws changes the effective distribution. Failures clustered near a policy boundary can shift a ranking. Record whether the economic model is infeasible or the algorithm has failed to locate a feasible solution. Establishing zero probability from economic restrictions can justify exclusion. A convergence flag alone gives information about the computation and requires diagnosis before changing the statistical target.
+
+Monte Carlo error can be assessed for a reported policy probability. For independent exact posterior draws, the indicator that A beats B has sample mean $\widehat p$ and variance $\frac{p(1-p)}{N}$. Correlated Markov draws replace $N$ with an effective sample size appropriate to that indicator under a valid central-limit approximation. Effective sample size for a parameter mean need not equal that for a threshold event. A conclusion near probability one half requires enough precision in the actual decision statistic.
+
+For the monetary-rule comparison, hold the other New Keynesian coefficients fixed and use the simulated shock-process posterior for persistence and scale. Evaluate each draw under the two fixed rules. Their quantiles measure conditional variation in the resulting responses within this model and simulated-data design. The source of the bands is the estimated shock block.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{../results/figures/policy_uncertainty.pdf}
+\caption{Conditional posterior variation in impact inflation responses under two fixed monetary-rule coefficients. Shock-process draws are estimated from simulated data; the remaining structural coefficients and the model are fixed. Bands summarize the declared conditional calculation.}\label{fig:27-uncertainty}
+\end{figure}
+
+\section{Expected loss, regret, and the value of information}
+
+Let $a$ belong to a feasible policy set and let $L(a,\theta,M)$ be loss under a stated social objective. The feasible set includes resource budgets, implementability, and any restrictions on rules. When probabilities are specified, the Bayes action minimizes expected loss:
+\begin{equation}\label{eq:27-decision}
+ a^*=\argmin_a\E[L(a,\theta,M)\mid D].
+\end{equation}
+The welfare weights, emissions damages, or inflation penalties entering loss are normative inputs. Observed household choices can inform preferences within the model. The social weights assigned to different households are additional inputs to the decision problem.
+
+Under quadratic loss with target $b(\theta)$, compute $\E[(a-b)^2]=(a-\E b)^2+\Var(b)$ and minimize it to obtain $a^*=\E b$. Applying a nonlinear full-information rule to the posterior mean parameter gives $b(\E\theta)$, which can differ from $\E[b(\theta)]$. Integrating the target inside the stated loss preserves this distinction. The decision follows the expected loss over the uncertainty specified by the problem.
+
+Distributional objectives can also change a ranking. A transfer policy can raise average consumption and impose losses on a small low-wealth group. An objective assigning greater marginal welfare weight to that group evaluates the same predicted allocation differently; this normative sensitivity reflects the chosen population and utility weights, distinct from uncertainty about the predicted allocation or sampling error in the estimated spending response.
+
+With an admissible model set and no probabilities, define regret as $R(a,M)=L(a,M)-\min_{a'}L(a',M)$. Minimax regret chooses $a$ minimizing the largest $R(a,M)$. A maximin welfare criterion evaluates the worst welfare level of each action and chooses the largest. The criteria subtract different baselines and can select different actions. Their recommendations are conditional on the specified model set and feasible policies.
+
+\begin{example}\label{ex:27-worked}
+Construct two model-specific welfare gains. In model one, A gives two and B gives one. In model two, A gives minus one and B gives one. With probability $p$ on model one, expected welfare is $3p-1$ for A and one for B. Among these two deterministic policies, expected welfare favors A when $p>\frac23$, B when $p<\frac23$, and permits either at equality.
+
+The regrets are $(0,2)$ for A and $(1,0)$ for B across the two models. Their maximum regrets are two and one, so minimax regret over deterministic policies chooses B. If deliberate randomization is feasible and welfare is evaluated by the linear expectation of the randomized action, assigning probability $r$ to A gives regrets $1-r$ and $2r$. Equalizing them gives $r=\frac13$ and worst regret $\frac23$. The admissible action set explains the different recommendation.
+\end{example}
+
+Evidence has decision value when it can alter the optimal action. Let a proposed signal $S$ have a specified likelihood conditional on the model and parameters. Before observing it, the expected value of sample information in welfare units is the expected posterior-optimal welfare after the signal minus the optimal welfare using current information. This value is nonnegative when the signal is free and the decision maker can retain the original policy. The proof is a feasible-action argument: each signal-contingent choice set contains the original action, and optimizing over a larger collection of decision rules cannot lower expected welfare.
+
+A binary signal makes that value calculable. Suppose the two-model example has prior $p=\frac12$ and a signal identifying the correct model with probability $0.8$ symmetrically. A favorable signal raises model-one probability to $0.8$, which exceeds the A threshold; an unfavorable signal lowers it to $0.2$, which favors B. Each signal occurs with probability $\frac12$. Expected optimized welfare after information is $\frac12(3\times0.8-1)+\frac12(1)=1.2$. Current optimal welfare is one, so the signal is worth $0.2$ in the constructed units. A study cost above that amount would exceed its expected decision value under these premises.
+
+With the same actions, welfare objective, and prior one half, perfect information chooses A in model one and B in model two. Its expected welfare is $\frac12(2)+\frac12(1)=1.5$, improving on the current decision by $0.5$. Because any imperfect signal permits only a subset of the state-contingent actions available under perfect information, $0.5$ bounds the expected decision value of sample information from above.
+
+\section{A policy assessment that follows the evidence}
+
+For the transfer assessment, begin with the same households in baseline and reform and specify eligibility, announcement, financing, and equilibrium closure. Solve their choices, move the population forward, and verify public budgets and market clearing. The resulting allocation records how resources and prices change for the original population. Apply the stated welfare criterion after those equilibrium comparisons.
+
+The empirical assessment then uses implications related to the transfer mechanism. Conditional spending responses by pre-transfer liquid wealth can distinguish liquidity access from general impatience. Income histories can distinguish persistent risk from a one-time transfer. Aggregate price responses can discipline the equilibrium closure. If the model misses one group-specific response, examine the equations determining that group's liquidity and transfer incidence. A change to an unrelated aggregate persistence coefficient can improve another statistic.
+
+Next profile the policy difference over parameter values admitted by the observed earnings, wealth, and response evidence. Resolve the transition at each admitted vector and calculate welfare for the same initial households. Record whether the ranking moves with a weak household parameter or with fiscal financing. In the first case, additional evidence on the exposed behavioral margin can narrow the decision. In the second, the policy definition or public-budget closure needs substantive resolution.
+
+A model-comparison design should reserve the assessment criteria before viewing the results when feasible. Selection of the most favorable moments after examining many discrepancies changes the evidential selection. An exploratory assessment records the examined discrepancies and its selection rule; a predeclared test fixes the statistic in advance. The economic explanation should follow the full pattern, including unfavorable outcomes under the same units and conditions.
+
+For computational implementation, retain one row per parameter or model draw with its policy report, group-specific welfare, residuals, and status. Separate inner future-shock replications from outer parameter draws. Construct conditional expectations before combining them into parameter bands when that is the intended object. Use shared initial states and common future draws for paired policy differences to reduce irrelevant simulation variation. Recheck the final decision statistic with enough independent simulation to assess its numerical precision.
+
+For monetary rules, environmental charges, and labor programs, select assessment evidence that distinguishes the decisions changed by the intervention. Specify the population, information, objective, model alternatives, and uncertainty before solving the comparison. The final conclusion can then state which policy the evidence supports within that defined decision problem.
+
+\section{Policy choice with explicitly bounded model ambiguity}\label{sec:27-short-core}\label{t7:section7:27:start}
+
+Let $i\in\{1,\ldots,m\}$ index a finite set of outcomes with reference probabilities $p_i>0$ summing to one. Let $w_i(a)$ value feasible policy $a$ in common welfare units and population weights. Construct the reference probabilities as a posterior or a stated calibration before introducing a penalty on adverse probability changes. The ambiguity criterion then evaluates that decision under a defined departure from the reference. The examples below solve this finite problem using their specified welfare tables.
+
+For another probability vector $q$, define relative entropy by
+\[
+ K(q\Vert p)=\sum_i q_i\log\frac{q_i}{p_i},
+ \qquad 0\log0=0.
+\]
+The positive support of $p$ ensures this quantity is finite on the whole probability simplex. With a reference zero, admissible alternatives must also assign zero to that event for finite entropy. Thus an entropy neighborhood changes probabilities within the declared support. Introducing a previously excluded catastrophe requires changing the reference support and specifying its welfare consequences.
+
+Fix a penalty $\vartheta>0$ measured in welfare units and finite welfare values $w_i$ at every outcome. For a given policy, define its ambiguity-adjusted value as
+\begin{equation}\label{eq:27-entropy-choice}
+ \mathcal R_\vartheta(w)
+ =\min_{q_i\geq0,\,\sum_iq_i=1}
+ \left\{\underbrace{\sum_iq_iw_i}_{\text{adverse expected welfare}}
+ +\underbrace{\vartheta K(q\Vert p)}_{\text{cost of probability distortion}}\right\}.
+\end{equation}
+The decision maker maximizes this value over feasible policies. The penalty records how strongly alternative probabilities are restrained. It is a normative or sensitivity input to this criterion, chosen alongside the feasible action set and welfare units. \citet{HansenSargent2008} develop robust control for economic decisions that recognize possible model misspecification. Here the finite setting permits a direct derivation of the criterion and its decision implications.
+
+Introduce a multiplier $\lambda$ for the sum of probabilities. At an interior minimizer the first-order conditions are
+\[
+ w_i+\vartheta\left(\log\frac{q_i}{p_i}+1\right)+\lambda=0.
+\]
+Solving and imposing normalization gives
+\begin{equation}\label{eq:27-adverse-weights}
+ q_i^*=\frac{p_i\exp(-\frac{w_i}{\vartheta})}
+ {\sum_jp_j\exp(-\frac{w_j}{\vartheta})},
+ \qquad
+ \mathcal R_\vartheta(w)
+ =-\vartheta\log\sum_i p_i\exp\left(-\frac{w_i}{\vartheta}\right).
+\end{equation}
+All weights are strictly positive when welfare is finite. To verify global optimality, let $Z=\sum_i p_i\exp(-\frac{w_i}{\vartheta})$ and substitute $\log\frac{q_i^*}{p_i}=-\frac{w_i}{\vartheta}-\log Z$. For any admissible $q$, the objective in \eqref{eq:27-entropy-choice} becomes
+\[
+ -\vartheta\log Z+\vartheta K(q\Vert q^*).
+\]
+Relative entropy is nonnegative by the logarithm inequality proved earlier, and it equals zero only when the probability vectors agree, establishing the unique minimizing weights and the value directly.
+
+The adverse weights tilt toward low-welfare outcomes. Differentiating the value with respect to each welfare coordinate yields
+\[
+ \frac{\partial\mathcal R_\vartheta}{\partial w_i}=q_i^*,
+ \qquad
+ \nabla_w^2\mathcal R_\vartheta
+ =-\frac{1}{\vartheta}
+ \{\operatorname{diag}(q^*)-q^*(q^*)^{\mathsf T}\}.
+\]
+For any vector $v$, the negative of the Hessian quadratic form is $\frac{1}{\vartheta}\operatorname{Var}_{q^*}(v_i)\geq0$. The value is therefore concave in the welfare vector. It is increasing in every coordinate, and adding a constant $c$ to every outcome adds $c$ to its value. These properties help interpret a decision rule: a common welfare improvement is retained exactly, and dispersion across uncertain model outcomes receives a penalty under the criterion.
+
+
+Supplement~\ref{supp:27-details} derives the limiting cases, an exact policy reversal, entropy sensitivity and testing bounds, Gaussian learning, and dynamic ambiguity.
+\label{t7:section7:27:end}
+
+\section{Further reading}
+
+\citet{Lucas1976} provides the policy-invariance argument. \citet{White1982} studies estimation under misspecification. \citet{Manski2003} develops inference with partially identified quantities. \citet{KennedyOHagan2001} treat computer-model calibration and discrepancy. The exact decision examples in this chapter are constructed calculations under their stated welfare tables.
+
+\section{Exercises}\label{exercises:ch27}
+\begin{exercise}\label{ex:27-1}\exercisetag{D}{1}
+Two equally weighted models imply policy means one and minus one, each with conditional variance $0.25$. Compute the combined mean and variance, showing the within-model and between-model components.
+\end{exercise}
+\begin{exercise}\label{ex:27-2}\exercisetag{I}{1}
+The data identify $\theta_1+\theta_2=1$, with each parameter in $[0,1]$. Find the identified ranges of their sum and difference. Explain their different implications for policy identification.
+\end{exercise}
+\begin{exercise}\label{ex:27-3}\exercisetag{D}{1}
+Loss is $L(a,\theta)=(a-\theta^2)^2$ and the posterior gives equal mass to minus one and one. Find the expected-loss action and compare it with evaluating the full-information rule at the mean parameter.
+\end{exercise}
+\begin{exercise}\label{ex:27-4}\exercisetag{I}{2}
+In the two-policy example, model-one probability is restricted to $[0.4,0.8]$. Find the range of expected welfare difference, the worst expected welfare of each deterministic policy, and an economically relevant type of observation that could affect the choice.
+\end{exercise}
+\begin{exercise}\label{ex:27-5}\exercisetag{I}{3}
+For $D\theta=m$ with an unrestricted nonempty affine parameter set, prove that the linear policy $a^{\mathsf T}\theta$ is identified exactly when $a$ lies in the row space of $D$. Construct a two-parameter example with an identified policy and an unidentified individual parameter.
+\end{exercise}
+\begin{exercise}\label{ex:27-6}\exercisetag{D}{2}
+Let $Y\sim N(0,1)$. Compare the expected log scores of forecasts $N(0,s^2)$ for $s>0$. Derive the maximizing $s$ and explain how both the dispersion penalty and standardized error enter the calculation.
+\end{exercise}
+\begin{exercise}\label{ex:27-7}\exercisetag{I}{3}
+Use the two-policy welfare table with prior model-one probability $\frac12$. A symmetric binary signal is correct with probability $0.8$. Derive posterior probabilities, optimal decisions, expected value of sample information, and expected value of perfect information. State the maximum worthwhile study cost in these welfare units.
+\end{exercise}
+\begin{exercise}\label{ex:27-8}\exercisetag{I}{3}
+Permit randomization between A and B in the two-policy example. Derive the minimax-regret probability of choosing A and compare its worst regret with each deterministic policy. State the action and welfare conditions required for this interpretation.
+\end{exercise}
+\chapteranswers{27}

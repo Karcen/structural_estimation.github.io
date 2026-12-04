@@ -1,0 +1,167 @@
+[
+  {
+    "declaration": "MacroEstimation.forward_mass_preserved",
+    "chapters": [
+      5,
+      21,
+      22
+    ],
+    "appendix": "Mathematical certificates",
+    "scope": "Exact mathematical statement and explicit hypotheses in formal source"
+  },
+  {
+    "declaration": "MacroEstimation.forward_mass_nonnegative",
+    "chapters": [
+      5,
+      21,
+      22
+    ],
+    "appendix": "Mathematical certificates",
+    "scope": "Exact mathematical statement and explicit hypotheses in formal source"
+  },
+  {
+    "declaration": "MacroEstimation.stochastic_row_constant",
+    "chapters": [
+      5,
+      21,
+      22
+    ],
+    "appendix": "Mathematical certificates",
+    "scope": "Exact mathematical statement and explicit hypotheses in formal source"
+  },
+  {
+    "declaration": "MacroEstimation.lottery_first_moment",
+    "chapters": [
+      5,
+      21,
+      22
+    ],
+    "appendix": "Mathematical certificates",
+    "scope": "Exact mathematical statement and explicit hypotheses in formal source"
+  },
+  {
+    "declaration": "MacroEstimation.product_observational_equivalence",
+    "chapters": [
+      9
+    ],
+    "appendix": "Mathematical certificates",
+    "scope": "Exact mathematical statement and explicit hypotheses in formal source"
+  },
+  {
+    "declaration": "MacroEstimation.two_state_probability_sum",
+    "chapters": [
+      5,
+      21,
+      22
+    ],
+    "appendix": "Mathematical certificates",
+    "scope": "Exact mathematical statement and explicit hypotheses in formal source"
+  },
+  {
+    "declaration": "MacroEstimation.two_state_stationary",
+    "chapters": [
+      5,
+      21,
+      22
+    ],
+    "appendix": "Mathematical certificates",
+    "scope": "Exact mathematical statement and explicit hypotheses in formal source"
+  },
+  {
+    "declaration": "MacroEstimation.kalman_scalar_covariance",
+    "chapters": [
+      11
+    ],
+    "appendix": "Mathematical certificates",
+    "scope": "Exact mathematical statement and explicit hypotheses in formal source"
+  },
+  {
+    "declaration": "MacroEstimation.kalman_scalar_positive",
+    "chapters": [
+      11
+    ],
+    "appendix": "Mathematical certificates",
+    "scope": "Exact mathematical statement and explicit hypotheses in formal source"
+  },
+  {
+    "declaration": "MacroEstimation.kalman_scalar_variance_reduction",
+    "chapters": [
+      11
+    ],
+    "appendix": "Mathematical certificates",
+    "scope": "Exact mathematical statement and explicit hypotheses in formal source"
+  },
+  {
+    "declaration": "MacroEstimation.unemployment_flow_balance",
+    "chapters": [
+      18,
+      20
+    ],
+    "appendix": "Mathematical certificates",
+    "scope": "Exact mathematical statement and explicit hypotheses in formal source"
+  },
+  {
+    "declaration": "MacroEstimation.three_sector_mass_balance",
+    "chapters": [
+      18,
+      20
+    ],
+    "appendix": "Mathematical certificates",
+    "scope": "Exact mathematical statement and explicit hypotheses in formal source"
+  },
+  {
+    "declaration": "MacroEstimation.mean_assets_nonnegative",
+    "chapters": [
+      5,
+      21,
+      22
+    ],
+    "appendix": "Mathematical certificates",
+    "scope": "Exact mathematical statement and explicit hypotheses in formal source"
+  },
+  {
+    "declaration": "MacroEstimation.contraction_residual_scaled",
+    "chapters": [
+      5,
+      7
+    ],
+    "appendix": "Mathematical certificates",
+    "scope": "Exact mathematical statement and explicit hypotheses in formal source"
+  },
+  {
+    "declaration": "MacroEstimation.contraction_residual_bound",
+    "chapters": [
+      5,
+      7
+    ],
+    "appendix": "Mathematical certificates",
+    "scope": "Exact mathematical statement and explicit hypotheses in formal source"
+  },
+  {
+    "declaration": "MacroEstimation.contraction_stopping_certificate",
+    "chapters": [
+      5,
+      7
+    ],
+    "appendix": "Mathematical certificates",
+    "scope": "Exact mathematical statement and explicit hypotheses in formal source"
+  },
+  {
+    "declaration": "MacroEstimation.contraction_fixedPoint_unique",
+    "chapters": [
+      5,
+      7
+    ],
+    "appendix": "Mathematical certificates",
+    "scope": "Exact mathematical statement and explicit hypotheses in formal source"
+  },
+  {
+    "declaration": "MacroEstimation.contraction_iterate_error",
+    "chapters": [
+      5,
+      7
+    ],
+    "appendix": "Mathematical certificates",
+    "scope": "Exact mathematical statement and explicit hypotheses in formal source"
+  }
+]

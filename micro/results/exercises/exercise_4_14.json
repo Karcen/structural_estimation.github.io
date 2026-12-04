@@ -1,0 +1,880 @@
+{
+  "adaptation": "Same observed random-price record as4.13; nested draws100,400,1600 with5 independent integration seeds and separate Gaussian quadrature.",
+  "data_seed": 20261418,
+  "true_theta": [
+    -1.1,
+    0.45
+  ],
+  "weight": "Identity3",
+  "records": [
+    {
+      "seed": [
+        20261419,
+        0
+      ],
+      "R": 100,
+      "estimate": [
+        -0.9199645485459567,
+        0.0
+      ],
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "criterion": 0.0001622743559746867,
+      "moments": [
+        0.008895011880061575,
+        0.0034327596059469897,
+        -0.00844803415689288
+      ],
+      "singular_values": [
+        0.04290833312423912,
+        1.6058362997016207e-13
+      ],
+      "near_boundary": true,
+      "policy_MC": 0.4029511905996253,
+      "policy_GH128": 0.40295119059962514,
+      "policy_GH256": 0.4029511905996256,
+      "common_vector_criterion": 0.00032692627998938943
+    },
+    {
+      "seed": [
+        20261419,
+        0
+      ],
+      "R": 400,
+      "estimate": [
+        -0.9199618540563016,
+        5.890222094937913e-06
+      ],
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "criterion": 0.00016227435598284318,
+      "moments": [
+        0.008894934357123309,
+        0.0034327455961708814,
+        -0.008448121473870978
+      ],
+      "singular_values": [
+        0.04258741532703578,
+        7.508878323751611e-08
+      ],
+      "near_boundary": true,
+      "policy_MC": 0.4029513398161704,
+      "policy_GH128": 0.4029513361889554,
+      "policy_GH256": 0.40295133618895573,
+      "common_vector_criterion": 0.00027704047277855805
+    },
+    {
+      "seed": [
+        20261419,
+        0
+      ],
+      "R": 1600,
+      "estimate": [
+        -0.9199620739439734,
+        5.177616488680073e-06
+      ],
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "criterion": 0.00016227435598022903,
+      "moments": [
+        0.008894940100481847,
+        0.003432746634109331,
+        -0.008448115004844575
+      ],
+      "singular_values": [
+        0.042590047341222445,
+        6.299937994869992e-08
+      ],
+      "near_boundary": true,
+      "policy_MC": 0.4029513287612528,
+      "policy_GH128": 0.40295132430797376,
+      "policy_GH256": 0.40295132430797415,
+      "common_vector_criterion": 0.0002729995330142231
+    },
+    {
+      "seed": [
+        20261419,
+        1
+      ],
+      "R": 100,
+      "estimate": [
+        -0.9199635198638496,
+        5.1333490677164e-07
+      ],
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "criterion": 0.0001622743559723182,
+      "moments": [
+        0.008894983181674162,
+        0.003432754419660021,
+        -0.008448066480820129
+      ],
+      "singular_values": [
+        0.04258793944251384,
+        5.583509984764065e-09
+      ],
+      "near_boundary": true,
+      "policy_MC": 0.4029512458382804,
+      "policy_GH128": 0.4029512461817445,
+      "policy_GH256": 0.4029512461817449,
+      "common_vector_criterion": 0.0002786658426165442
+    },
+    {
+      "seed": [
+        20261419,
+        1
+      ],
+      "R": 400,
+      "estimate": [
+        -0.9199633657321601,
+        0.0
+      ],
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "criterion": 0.0001622743559722802,
+      "moments": [
+        0.008894978676497231,
+        0.003432753605497979,
+        -0.008448071555146795
+      ],
+      "singular_values": [
+        0.0426194805631905,
+        4.567235697825508e-14
+      ],
+      "near_boundary": true,
+      "policy_MC": 0.40295125450984415,
+      "policy_GH128": 0.40295125450984404,
+      "policy_GH256": 0.40295125450984437,
+      "common_vector_criterion": 0.00029687770496356444
+    },
+    {
+      "seed": [
+        20261419,
+        1
+      ],
+      "R": 1600,
+      "estimate": [
+        -0.9199629634158845,
+        3.3499539686881774e-06
+      ],
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "criterion": 0.0001622743559740812,
+      "moments": [
+        0.008894972553986141,
+        0.003432752499038154,
+        -0.008448078451237405
+      ],
+      "singular_values": [
+        0.0426490061394511,
+        4.1604594716812025e-08
+      ],
+      "near_boundary": true,
+      "policy_MC": 0.4029512662945677,
+      "policy_GH128": 0.4029512762478493,
+      "policy_GH256": 0.40295127624784965,
+      "common_vector_criterion": 0.00030252108117650474
+    },
+    {
+      "seed": [
+        20261419,
+        2
+      ],
+      "R": 100,
+      "estimate": [
+        -0.9199623085780245,
+        6.553365319237605e-06
+      ],
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "criterion": 0.0001622743559843758,
+      "moments": [
+        0.008894930865281701,
+        0.0034327449651274412,
+        -0.008448125406895126
+      ],
+      "singular_values": [
+        0.04279106828824964,
+        7.612967104300776e-08
+      ],
+      "near_boundary": true,
+      "policy_MC": 0.4029513465373197,
+      "policy_GH128": 0.4029513116300241,
+      "policy_GH256": 0.4029513116300245,
+      "common_vector_criterion": 0.00024384996013903217
+    },
+    {
+      "seed": [
+        20261419,
+        2
+      ],
+      "R": 400,
+      "estimate": [
+        -0.9199618687953496,
+        7.00678711636069e-06
+      ],
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "criterion": 0.00016227435598758182,
+      "moments": [
+        0.008894925205792919,
+        0.003432743942341762,
+        -0.00844813178147971
+      ],
+      "singular_values": [
+        0.0426567295892626,
+        9.221509944531939e-08
+      ],
+      "near_boundary": true,
+      "policy_MC": 0.4029513574308298,
+      "policy_GH128": 0.4029513353924588,
+      "policy_GH256": 0.4029513353924592,
+      "common_vector_criterion": 0.0002624626057861528
+    },
+    {
+      "seed": [
+        20261419,
+        2
+      ],
+      "R": 1600,
+      "estimate": [
+        -0.9199619046528081,
+        6.02399728650985e-06
+      ],
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "criterion": 0.00016227435598399837,
+      "moments": [
+        0.008894930871707358,
+        0.003432744966292653,
+        -0.008448125399633827
+      ],
+      "singular_values": [
+        0.04261896277517502,
+        7.787165472297663e-08
+      ],
+      "near_boundary": true,
+      "policy_MC": 0.4029513465249261,
+      "policy_GH128": 0.4029513334550961,
+      "policy_GH256": 0.4029513334550965,
+      "common_vector_criterion": 0.0002673846603608899
+    },
+    {
+      "seed": [
+        20261419,
+        3
+      ],
+      "R": 100,
+      "estimate": [
+        -0.9199618482321209,
+        7.039740926891643e-06
+      ],
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "criterion": 0.00016227435598845108,
+      "moments": [
+        0.008894923148195967,
+        0.0034327435704953283,
+        -0.008448134099039953
+      ],
+      "singular_values": [
+        0.042675695122393574,
+        9.522468320451029e-08
+      ],
+      "near_boundary": true,
+      "policy_MC": 0.40295136139131565,
+      "policy_GH128": 0.4029513365035343,
+      "policy_GH256": 0.4029513365035347,
+      "common_vector_criterion": 0.00026183594667596085
+    },
+    {
+      "seed": [
+        20261419,
+        3
+      ],
+      "R": 400,
+      "estimate": [
+        -0.9199618554198153,
+        6.621185168064533e-06
+      ],
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "criterion": 0.00016227435598669613,
+      "moments": [
+        0.008894925255861195,
+        0.0034327439513992092,
+        -0.008448131725030743
+      ],
+      "singular_values": [
+        0.042659478468375825,
+        8.642616728990083e-08
+      ],
+      "near_boundary": true,
+      "policy_MC": 0.4029513573343992,
+      "policy_GH128": 0.4029513361152108,
+      "policy_GH256": 0.4029513361152111,
+      "common_vector_criterion": 0.0002617666699552433
+    },
+    {
+      "seed": [
+        20261419,
+        3
+      ],
+      "R": 1600,
+      "estimate": [
+        -0.9199638873448768,
+        0.0
+      ],
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "criterion": 0.00016227435597266672,
+      "moments": [
+        0.008894993319036747,
+        0.003432756251654491,
+        -0.008448055062775416
+      ],
+      "singular_values": [
+        0.04259134260062111,
+        2.8272591532048872e-14
+      ],
+      "near_boundary": true,
+      "policy_MC": 0.40295122632588165,
+      "policy_GH128": 0.4029512263258815,
+      "policy_GH256": 0.4029512263258818,
+      "common_vector_criterion": 0.00028731360631053604
+    },
+    {
+      "seed": [
+        20261419,
+        4
+      ],
+      "R": 100,
+      "estimate": [
+        -0.919964034734138,
+        0.0
+      ],
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "criterion": 0.00016227435597296688,
+      "moments": [
+        0.008894997456500067,
+        0.003432756999364579,
+        -0.008448050402615844
+      ],
+      "singular_values": [
+        0.042602236292180184,
+        5.095825430222678e-13
+      ],
+      "near_boundary": true,
+      "policy_MC": 0.40295121836209224,
+      "policy_GH128": 0.4029512183620921,
+      "policy_GH256": 0.40295121836209247,
+      "common_vector_criterion": 0.00029768326069031447
+    },
+    {
+      "seed": [
+        20261419,
+        4
+      ],
+      "R": 400,
+      "estimate": [
+        -0.9199634745765871,
+        0.0
+      ],
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "criterion": 0.0001622743559722704,
+      "moments": [
+        0.00889498173194147,
+        0.0034327541576689505,
+        -0.008448068113699393
+      ],
+      "singular_values": [
+        0.04274967026409103,
+        7.16812566390168e-13
+      ],
+      "near_boundary": true,
+      "policy_MC": 0.40295124862872406,
+      "policy_GH128": 0.4029512486287238,
+      "policy_GH256": 0.4029512486287242,
+      "common_vector_criterion": 0.00032245608793978397
+    },
+    {
+      "seed": [
+        20261419,
+        4
+      ],
+      "R": 1600,
+      "estimate": [
+        -0.9199619298764763,
+        5.062466913099994e-06
+      ],
+      "success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "criterion": 0.00016227435598078016,
+      "moments": [
+        0.008894937684745955,
+        0.003432746197543713,
+        -0.008448117725772742
+      ],
+      "singular_values": [
+        0.042585146885542366,
+        6.522435329559058e-08
+      ],
+      "near_boundary": true,
+      "policy_MC": 0.40295133341106776,
+      "policy_GH128": 0.4029513320922851,
+      "policy_GH256": 0.4029513320922855,
+      "common_vector_criterion": 0.0002797426199511026
+    }
+  ],
+  "adjacent_changes": [
+    {
+      "seed": 0,
+      "from_R": 100,
+      "to_R": 400,
+      "parameter_change": [
+        2.694489655064025e-06,
+        5.890222094937913e-06
+      ],
+      "policy_change": 1.455893301471889e-07
+    },
+    {
+      "seed": 0,
+      "from_R": 400,
+      "to_R": 1600,
+      "parameter_change": [
+        -2.1988767184843994e-07,
+        -7.126056062578393e-07
+      ],
+      "policy_change": -1.1880981587442108e-08
+    },
+    {
+      "seed": 1,
+      "from_R": 100,
+      "to_R": 400,
+      "parameter_change": [
+        1.5413168952260747e-07,
+        -5.1333490677164e-07
+      ],
+      "policy_change": 8.328099487808771e-09
+    },
+    {
+      "seed": 1,
+      "from_R": 400,
+      "to_R": 1600,
+      "parameter_change": [
+        4.023162756272569e-07,
+        3.3499539686881774e-06
+      ],
+      "policy_change": 2.1738005284710482e-08
+    },
+    {
+      "seed": 2,
+      "from_R": 100,
+      "to_R": 400,
+      "parameter_change": [
+        4.397826749436007e-07,
+        4.5342179712308485e-07
+      ],
+      "policy_change": 2.3762434686602774e-08
+    },
+    {
+      "seed": 2,
+      "from_R": 400,
+      "to_R": 1600,
+      "parameter_change": [
+        -3.585745855794187e-08,
+        -9.8278982985084e-07
+      ],
+      "policy_change": -1.9373627146990202e-09
+    },
+    {
+      "seed": 3,
+      "from_R": 100,
+      "to_R": 400,
+      "parameter_change": [
+        -7.187694439636516e-09,
+        -4.1855575882711023e-07
+      ],
+      "policy_change": -3.883235955015607e-10
+    },
+    {
+      "seed": 3,
+      "from_R": 400,
+      "to_R": 1600,
+      "parameter_change": [
+        -2.0319250614297957e-06,
+        -6.621185168064533e-06
+      ],
+      "policy_change": -1.0978932929450735e-07
+    },
+    {
+      "seed": 4,
+      "from_R": 100,
+      "to_R": 400,
+      "parameter_change": [
+        5.601575508995538e-07,
+        0.0
+      ],
+      "policy_change": 3.0266631756425966e-08
+    },
+    {
+      "seed": 4,
+      "from_R": 400,
+      "to_R": 1600,
+      "parameter_change": [
+        1.5447001108226388e-06,
+        5.062466913099994e-06
+      ],
+      "policy_change": 8.34635612845247e-08
+    }
+  ],
+  "profiles": [
+    {
+      "R": 100,
+      "rows": [
+        {
+          "sigma": 0.0,
+          "mu": -0.919963529262724,
+          "criterion": 0.00016227435597228579,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 0.08571428571428572,
+          "mu": -0.90847219275598,
+          "criterion": 0.0001631938546199324,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 0.17142857142857143,
+          "mu": -0.8951418764753316,
+          "criterion": 0.00016596986124849526,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 0.2571428571428571,
+          "mu": -0.8799201861843057,
+          "criterion": 0.00017065194504760602,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 0.34285714285714286,
+          "mu": -0.8627483483317728,
+          "criterion": 0.00017732041313886477,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 0.4285714285714286,
+          "mu": -0.8435619722201866,
+          "criterion": 0.00018608568023360816,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 0.5142857142857142,
+          "mu": -0.8222924524941302,
+          "criterion": 0.0001970874271731477,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 0.6,
+          "mu": -0.7988677077686203,
+          "criterion": 0.00021049361655432465,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 0.6857142857142857,
+          "mu": -0.7732126161638189,
+          "criterion": 0.0002264994441903358,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 0.7714285714285715,
+          "mu": -0.7452573886516162,
+          "criterion": 0.0002453263079617194,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 0.8571428571428572,
+          "mu": -0.7149326134432168,
+          "criterion": 0.0002672208699991596,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 0.9428571428571428,
+          "mu": -0.6821734654724982,
+          "criterion": 0.0002924542737364497,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 1.0285714285714285,
+          "mu": -0.646933399739434,
+          "criterion": 0.0003213215532278895,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 1.1142857142857143,
+          "mu": -0.6091729061636907,
+          "criterion": 0.00035414123839451337,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 1.2,
+          "mu": -0.5688748584423826,
+          "criterion": 0.00039125511869232807,
+          "success": true,
+          "message": "Solution found."
+        }
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"640\" height=\"420\"><rect width=\"640\" height=\"420\" fill=\"white\"/><polyline points=\"60.00,340.00 97.14,338.96 134.29,335.80 171.43,330.49 208.57,322.92 245.71,312.96 282.86,300.47 320.00,285.25 357.14,267.07 394.29,245.70 431.43,220.84 468.57,192.19 505.71,159.41 542.86,122.14 580.00,80.00\" fill=\"none\" stroke=\"#155e75\"/><text x=\"70\" y=\"24\">100</text><text x=\"240\" y=\"390\">Sigma</text><text x=\"8\" y=\"75\">SMM profile; simulated data</text><text x=\"60\" y=\"360\">0</text><text x=\"540\" y=\"360\">1.2</text><text x=\"5\" y=\"340\">0.000162</text><text x=\"5\" y=\"85\">0.000391</text></svg>"
+    },
+    {
+      "R": 400,
+      "rows": [
+        {
+          "sigma": 0.0,
+          "mu": -0.9199635292494307,
+          "criterion": 0.00016227435597228665,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 0.08571428571428572,
+          "mu": -0.9198621068184546,
+          "criterion": 0.00016337989238540852,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 0.17142857142857143,
+          "mu": -0.9175995191172511,
+          "criterion": 0.00016671927218412633,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 0.2571428571428571,
+          "mu": -0.9131611767369081,
+          "criterion": 0.0001723606612351146,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 0.34285714285714286,
+          "mu": -0.9065225900196835,
+          "criterion": 0.00018041701683461328,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 0.4285714285714286,
+          "mu": -0.897650250618812,
+          "criterion": 0.0001910451155353057,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 0.5142857142857142,
+          "mu": -0.8865029909927604,
+          "criterion": 0.00020444434414056129,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 0.6,
+          "mu": -0.8730338877583455,
+          "criterion": 0.00022085538713144357,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 0.6857142857142857,
+          "mu": -0.8571927791990566,
+          "criterion": 0.00024055895464749567,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 0.7714285714285715,
+          "mu": -0.8389294684154948,
+          "criterion": 0.0002638746918642861,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 0.8571428571428572,
+          "mu": -0.8181989939971365,
+          "criterion": 0.0002911603926288323,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 0.9428571428571428,
+          "mu": -0.7949604381720933,
+          "criterion": 0.0003228116065543583,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 1.0285714285714285,
+          "mu": -0.7691926479940334,
+          "criterion": 0.00035926167865246613,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 1.1142857142857143,
+          "mu": -0.7408936202175063,
+          "criterion": 0.00040098219329646974,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 1.2,
+          "mu": -0.7100848027604227,
+          "criterion": 0.000448483710802604,
+          "success": true,
+          "message": "Solution found."
+        }
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"640\" height=\"420\"><rect width=\"640\" height=\"420\" fill=\"white\"/><polyline points=\"60.00,340.00 97.14,339.00 134.29,335.96 171.43,330.84 208.57,323.52 245.71,313.86 282.86,301.69 320.00,286.78 357.14,268.88 394.29,247.70 431.43,222.92 468.57,194.16 505.71,161.05 542.86,123.15 580.00,80.00\" fill=\"none\" stroke=\"#155e75\"/><text x=\"70\" y=\"24\">400</text><text x=\"240\" y=\"390\">Sigma</text><text x=\"8\" y=\"75\">SMM profile; simulated data</text><text x=\"60\" y=\"360\">0</text><text x=\"540\" y=\"360\">1.2</text><text x=\"5\" y=\"340\">0.000162</text><text x=\"5\" y=\"85\">0.000448</text></svg>"
+    },
+    {
+      "R": 1600,
+      "rows": [
+        {
+          "sigma": 0.0,
+          "mu": -0.9199635293058182,
+          "criterion": 0.00016227435597229088,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 0.08571428571428572,
+          "mu": -0.9202976746097578,
+          "criterion": 0.00016332958001599772,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 0.17142857142857143,
+          "mu": -0.9185631888967972,
+          "criterion": 0.00016651586699629464,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 0.2571428571428571,
+          "mu": -0.9147412696574102,
+          "criterion": 0.00017189449747534045,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 0.34285714285714286,
+          "mu": -0.9088047954141657,
+          "criterion": 0.00017956669518454685,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 0.4285714285714286,
+          "mu": -0.9007193798784271,
+          "criterion": 0.00018967269512576998,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 0.5142857142857142,
+          "mu": -0.8904448513673136,
+          "criterion": 0.00020239058399710875,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 0.6,
+          "mu": -0.8779371878319137,
+          "criterion": 0.00021793503297455922,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 0.6857142857142857,
+          "mu": -0.8631509328997599,
+          "criterion": 0.0002365560503628896,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 0.7714285714285715,
+          "mu": -0.846042113910485,
+          "criterion": 0.00025853787668567694,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 0.8571428571428572,
+          "mu": -0.8265716812719383,
+          "criterion": 0.0002841981272748657,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 0.9428571428571428,
+          "mu": -0.8047101701819864,
+          "criterion": 0.0003138872580699803,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 1.0285714285714285,
+          "mu": -0.78043744708312,
+          "criterion": 0.00034798839153392906,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 1.1142857142857143,
+          "mu": -0.7537614754898838,
+          "criterion": 0.00038691749362146594,
+          "success": true,
+          "message": "Solution found."
+        },
+        {
+          "sigma": 1.2,
+          "mu": -0.7247033911101077,
+          "criterion": 0.0004311238388058996,
+          "success": true,
+          "message": "Solution found."
+        }
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"640\" height=\"420\"><rect width=\"640\" height=\"420\" fill=\"white\"/><polyline points=\"60.00,340.00 97.14,338.98 134.29,335.90 171.43,330.70 208.57,323.28 245.71,313.50 282.86,301.20 320.00,286.17 357.14,268.16 394.29,246.91 431.43,222.09 468.57,193.38 505.71,160.40 542.86,122.75 580.00,80.00\" fill=\"none\" stroke=\"#155e75\"/><text x=\"70\" y=\"24\">1600</text><text x=\"240\" y=\"390\">Sigma</text><text x=\"8\" y=\"75\">SMM profile; simulated data</text><text x=\"60\" y=\"360\">0</text><text x=\"540\" y=\"360\">1.2</text><text x=\"5\" y=\"340\">0.000162</text><text x=\"5\" y=\"85\">0.000431</text></svg>"
+    }
+  ],
+  "policy_dispersion": {
+    "100": 6.176037152964162e-08,
+    "400": 4.623704441349286e-08,
+    "1600": 4.6692109799326765e-08
+  },
+  "maximum_quadrature_difference": 4.440892098500626e-16,
+  "exercise": "4.14",
+  "seed": 20261419,
+  "evidence": "Simulated data",
+  "canonical": "Retained repository version and original outputs are separate.",
+  "source_sha256": "91b8d9c63af4ddecbc3d44700cdd91315b1126d0c5a45456dbcf45c76f767d97",
+  "runtime_seconds": 34.49603408301482
+}

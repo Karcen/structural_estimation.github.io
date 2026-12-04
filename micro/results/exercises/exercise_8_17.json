@@ -1,0 +1,46 @@
+{
+  "adaptation": "Reserve equilibrium recomputed on common 120000 four-bidder uniform value vectors, using the mapped fallback seed.",
+  "auctions": 120000,
+  "bidders": 4,
+  "rows": [
+    {
+      "reserve": 0.0,
+      "sold": 120000,
+      "sale_probability": 1.0,
+      "revenue_given_sale": 0.6002788794350592,
+      "unconditional_revenue": 0.6002788794350592,
+      "sale_target": 1.0,
+      "revenue_target": 0.6,
+      "sale_MCSE": 0.0,
+      "revenue_MCSE": 0.0003528700254661169,
+      "conditional_revenue_MCSE": 0.0003528700254661169
+    },
+    {
+      "reserve": 0.45,
+      "sold": 115132,
+      "sale_probability": 0.9594333333333334,
+      "revenue_given_sale": 0.6377398625421905,
+      "unconditional_revenue": 0.6118688821183956,
+      "sale_target": 0.95899375,
+      "revenue_target": 0.61148175,
+      "sale_MCSE": 0.0005695101127447329,
+      "revenue_MCSE": 0.00043939973171310296,
+      "conditional_revenue_MCSE": 0.000257756365547564
+    }
+  ],
+  "paired_revenue_change": 0.01159000268333656,
+  "paired_change_MCSE": 0.00017755407447817408,
+  "data_sha256": "c3d3863aaffd8d8403467e472d3c98c021508a13427580db2749c843dbb0bfd3",
+  "limitation": "Simulation differences from the analytic targets have sampling error; original seed 777 outputs remain separate.",
+  "exercise": "8.17",
+  "seed": 20261822,
+  "evidence": "Simulated data",
+  "canonical": "Retained repository task and outputs are separate.",
+  "source_sha256": "85cdae4a74ada72ef001d1957da0aaafb0083b20b4f2c5ab7f7170e4cf6e46ec",
+  "runtime_seconds": 0.25997620800626464,
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.18.1"
+  }
+}

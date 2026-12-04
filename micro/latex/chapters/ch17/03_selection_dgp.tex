@@ -1,0 +1,31 @@
+\section{Selection rules and the data-generating process}
+\label{sec:ch20-selection-dgp}
+
+Entrant identities can also be modeled through an explicit selection mechanism\idx{selection mechanism}. This assigns a distribution to each payoff vector, while point identification still depends on injectivity. The empirical justification concerns the institution that selects an outcome: a priority or coordination mechanism supplies an economic selection account. A statistical rule imposes its specified restriction on the observed configurations.
+
+An equal-probability rule assigns each pure-strategy equilibrium probability $\frac{1}{n_e}$, where $n_e$ is the number of equilibria. A common randomization device implements this symmetry across equilibrium profiles; independent mixing by the players is a different restriction. Efficient selection chooses the equilibrium with the largest aggregate payoff, or joint profit. A cooperative interpretation motivates that criterion. In a noncooperative setting, specify the coordination mechanism implementing it.
+
+Sequential entry gives one firm the first move and lets the other respond. When both prefer to be the sole entrant, that timing can give the first mover the market. Its identity must be specified or estimated, and the changed timing belongs to the game itself. A selection probability\idx{selection probability} $\lambda$ can alternatively be estimated alongside the structural parameters, allocating outcome variation that the observed profit shifters do not explain. Its empirical content depends on the restrictions that separate selection from profitability.
+
+Let $\epsilon$ be the full vector of payoff shocks and $\mathcal E(X,\epsilon;\theta)$ its set of equilibrium action profiles. A selection rule assigns probabilities $\lambda(e\mid X,\epsilon;\theta)$ summing to one across \emph{all} equilibria of that realized game. Then
+\begin{equation}
+ \Prb(N=n\mid X;\theta)=\int\sum_{e\in\mathcal E(X,\epsilon;\theta)}
+ \underbrace{\lambda(e\mid X,\epsilon;\theta)}_{\text{selection probability}}\underbrace{\mathbf1\{\textstyle\sum_i e_i=n\}}_{\text{count event}}\,dF_\theta(\epsilon\mid X).
+ \label{eq:ch20-berry-pr}
+\end{equation}
+Multiplying independent firm-entry probabilities generally fails because complete-information equilibrium outcomes depend on the same joint realized game. A public randomization device can select among pure-equilibrium profiles. Independent player mixing defines a mixed-strategy equilibrium with its own best-response restrictions. A sequential-move specification changes the game's timing and equilibrium concept. The timing, information, and admissible randomization must be part of the specified model.
+
+One way to improve identification with a parametric selection rule is to include an exclusion\idx{exclusion restriction}
+restriction, a variable that shifts equilibrium selection without shifting equilibrium profits.
+For instance, if the identity of the first mover is determined by a variable that is uncorrelated
+with market profitability (say, the order of firm establishment in the market, determined by
+historical accident), then conditioning on the first-mover identity shifts the probability of each
+selection without changing the profit parameters. This exclusion restriction can be used to
+separately identify the selection parameter $\lambda$ from the structural parameters $\theta$.
+
+The exclusion restriction approach requires a variable that predicts selection and
+is excluded from the profit function, so it does not shift incentives to enter. In practice, finding such
+variables is difficult, and researchers often rely on the distributional assumptions embedded in
+the selection rule. The partial identification\idx{partial identification}
+approach of the previous section avoids this difficulty by remaining agnostic about selection
+entirely, at the cost of weaker empirical conclusions.

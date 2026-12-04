@@ -1,0 +1,88 @@
+\section{Chapter 26: Derivatives, sensitivity, and surrogate models}\label{answers:ch26}
+
+\begin{referenceanswer}{26.1}
+The positive branch exists for $\theta>0$ and is $x=\sqrt\theta$. Its equilibrium derivative follows from $F_x=2x$ and $F_\theta=-1$:
+\[
+ 2x x_\theta-1=0,\qquad x_\theta=\frac{1}{2x}.
+\]
+For the report, $\psi_\theta=1$ and $\psi_x=3x^2$. Total differentiation gives $\frac{d\psi}{d\theta}=1+3x^2\frac{1}{2x}=1+\frac{3x}{2}$. The adjoint solves $2x\lambda=3x^2$, hence $\lambda=\frac{3x}{2}$. Its report formula is $\psi_\theta-\lambda F_\theta=1+\frac{3x}{2}$, establishing agreement. Direct substitution of $\psi=\theta^{\frac32}+\theta$ gives the same derivative independently.
+
+As $\theta$ falls toward zero, $F_x$ approaches zero and $x_\theta$ diverges. The particular report's derivative approaches one because $\psi_x=3x^2$ tends to zero quickly enough to offset that amplification. At zero the stated positive-interior branch and nonsingularity premises no longer hold. The explicit closed-form report has a right derivative equal to one. The state derivative and report derivative therefore have distinct limits. The report gradient determines its exposure to the state equation's sensitivity.
+\end{referenceanswer}
+
+\begin{referenceanswer}{26.2}
+The domain is $h>0$, with $A,B,\varepsilon>0$. Differentiate the envelope:
+\[
+ E'(h)=2Ah-\frac{B\varepsilon}{h^2},\qquad
+ E''(h)=2A+\frac{2B\varepsilon}{h^3}>0.
+\]
+Its derivative changes from negative to positive, so the unique minimum satisfies
+\[
+ h^*=\left(\frac{B\varepsilon}{2A}\right)^{\frac13}.
+\]
+At that point the first-order condition gives $\frac{B\varepsilon}{h^*}=2A(h^*)^2$. Substitution yields $E(h^*)=3A(h^*)^2=3A^{\frac13}(\frac{B\varepsilon}{2})^{\frac23}$. The minimized error is therefore proportional to $\varepsilon^{\frac23}$. Replacing evaluation error by $\frac{\varepsilon}{8}$ multiplies the preferred step by $\frac12$ and the minimized envelope by $\frac14$.
+
+The smooth centered difference and stated evaluation-error bound determine the minimizing step and its error order. Curvature and the evaluation-error mechanism determine the constants; a kink or active-set switch defines a separate directional problem. For nested economic solves, the practical implication is to compare a step sequence at more than one controlled inner tolerance. Reducing the perturbation with unchanged evaluation accuracy can move the calculation into the error-amplification region.
+\end{referenceanswer}
+
+\begin{referenceanswer}{26.3}
+The exact criterion has its unique zero at $0.1\theta=1$, giving $\theta=10$. With additive simulator error $e=0.02$, the approximate zero is $0.1\widetilde\theta+0.02=1$, so $\widetilde\theta=9.8$. The error $-0.2$ equals $-\frac{e}{D}$ with $D=0.1$. In this linear moment problem the local parameter-error formula is exact.
+
+The report is nonlinear. Its exact change is $9.8^2-10^2=96.04-100=-3.96$. Expanding at ten gives
+\[
+ (10+\Delta\theta)^2-10^2
+ =20\Delta\theta+(\Delta\theta)^2.
+\]
+At $\Delta\theta=-0.2$, the first term is $-4$ and the second is $0.04$, producing the exact result. The first-order report approximation has absolute error $0.04$ under this constructed design. The weak moment slope converts a small moment error into a larger parameter error, and the report gradient amplifies it again. The fixed target and constant approximation error isolate numerical sensitivity. A statistical experiment adds an observed-moment sampling law and its associated standard error.
+\end{referenceanswer}
+
+\begin{referenceanswer}{26.4}
+Use the same prior at two points with positive exact and approximate densities in the uniformly bounded region. Let $\delta(\theta)=\widetilde\ell(\theta)-\ell(\theta)$. For any two points in the region, $\delta(\theta_1)-\delta(\theta_2)\in[-0.1,0.1]$. Using the same prior, posterior normalization cancels in an odds ratio. Hence approximate odds divided by exact odds lie in $[e^{-0.1},e^{0.1}]$, approximately $[0.9048,1.1052]$. This calculation bounds pointwise odds distortion where both densities are positive.
+
+The proposed region specifies where this pointwise guarantee applies. A policy optimum, influential posterior tail, or sampler proposal outside it requires additional exact evaluations or a stated restriction of the approximation domain. An average validation error can coexist with a large error near one decisive point, so it gives no bound of the displayed form for a specified pair. A global posterior-density comparison also needs the error bound on the full relevant prior support, since normalization integrates over that support. The region's omitted posterior mass needs separate control if the inference is deliberately restricted. These are concrete domain conditions for the stated odds calculation.
+\end{referenceanswer}
+
+\begin{referenceanswer}{26.5}
+Assume a nonsingular equilibrium Jacobian and consistently evaluated derivatives and residuals under constant invertible diagonal scaling $D$. At an exact solution, scaling gives $\widetilde F_y=DF_y$. The scaled adjoint must satisfy $F_y^{\mathsf T}D^{\mathsf T}\widetilde\lambda=\psi_y^{\mathsf T}$. Since the unscaled adjoint solves $F_y^{\mathsf T}\lambda=\psi_y^{\mathsf T}$ and the matrix is nonsingular, $D^{\mathsf T}\widetilde\lambda=\lambda$. Therefore $\widetilde\lambda=D^{-\mathsf T}\lambda$.
+
+The residual at an approximate point scales as $\widetilde r=Dr$. Its report correction is
+\[
+ -\widetilde\lambda^{\mathsf T}\widetilde r
+ =-\lambda^{\mathsf T}D^{-1}Dr
+ =-\lambda^{\mathsf T}r.
+\]
+The first-order estimate is invariant, including its sign. If an equation is multiplied by one million, its raw residual is multiplied by one million and its adjoint weight is divided by one million. A common absolute tolerance imposed on both representations would define different numerical demands. Tolerances stated in report units through the adjoint preserve the economic meaning of the accuracy budget.
+
+For scaling that depends on the solved variables, its derivative contains an extra term multiplied by the original residual; that term vanishes at an exact root and can matter at an approximate point. Recording the scaling and checking a tightened nonlinear solve gives a practical way to assess that additional approximation.
+\end{referenceanswer}
+
+\begin{referenceanswer}{26.6}
+The row-stochastic matrix is $P=\left(\begin{smallmatrix}1-a&a\\b&1-b\end{smallmatrix}\right)$. With $a,b\in(0,1)$ it is irreducible and has a unique invariant probability. Stationarity in state one gives $a\mu_1=b\mu_2$. Combine this with $\mu_1+\mu_2=1$ to obtain
+\[
+ \mu_1=\frac{b}{a+b},\qquad \mu_2=\frac{a}{a+b}.
+\]
+Differentiation with respect to $a$ gives $\mu_{1,a}=-\frac{b}{(a+b)^2}$ and $\mu_{2,a}=\frac{b}{(a+b)^2}$. With respect to $b$, the derivatives are $\frac{a}{(a+b)^2}$ and $-\frac{a}{(a+b)^2}$. Each pair sums to zero, as probability normalization requires.
+
+For the differentiated stationary system, $P_a=\left(\begin{smallmatrix}-1&1\\0&0\end{smallmatrix}\right)$, so $P_a^{\mathsf T}\mu=(-\mu_1,\mu_1)^{\mathsf T}$. The first row of $(I-P^{\mathsf T})\mu_a=P_a^{\mathsf T}\mu$ is $a\mu_{1,a}-b\mu_{2,a}=-\mu_1$. Substituting $\mu_{2,a}=-\mu_{1,a}$ gives $(a+b)\mu_{1,a}=-\frac{b}{a+b}$ and the derivative above. The normalization supplies the missing independent equation. Solving the singular stationary matrix without it would leave a free component along the invariant probability vector.
+\end{referenceanswer}
+
+\begin{referenceanswer}{26.7}
+Iterating from zero gives $x_n=\theta\sum_{j=0}^{n-1}c^j=\theta\frac{1-c^n}{1-c}$. The exact fixed point is $x^*=\frac{\theta}{1-c}$. Thus the signed level error is $x_n-x^*=-\frac{\theta c^n}{1-c}$. Differentiating with respect to $\theta$ gives $x_{n,\theta}=\frac{1-c^n}{1-c}$ and $x^*_\theta=\frac{1}{1-c}$. The derivative's signed error is $-\frac{c^n}{1-c}$.
+
+For derivative absolute error at most $\varepsilon$, it suffices that $c^n\leq\varepsilon(1-c)$. When $0<\varepsilon(1-c)<1$, take logarithms and divide by $\log c<0$, reversing the inequality:
+\[
+ n\geq\frac{\log[\varepsilon(1-c)]}{\log c}.
+\]
+The smallest sufficient integer is the ceiling. If the permitted error already exceeds the initial derivative discrepancy, zero iterations suffice under the literal bound. As $c$ approaches one, the amplification $\frac{1}{1-c}$ increases and convergence becomes slower. A level stopping rule can be misleading when $\theta$ is small because level error is scaled by $|\theta|$ and derivative error is not. An implicit derivative solves the fixed-point derivative equation directly once the equilibrium coefficients are correctly evaluated.
+\end{referenceanswer}
+
+\begin{referenceanswer}{26.8}
+For the stated strictly positive common support and symmetric proposal, detailed balance determines invariance. Convergence from arbitrary starting states additionally uses an irreducible, suitably aperiodic proposal-rejection chain. For distinct states write $r=\frac{\pi(y)}{\pi(x)}>0$ and $s=\frac{\widetilde\pi(y)}{\widetilde\pi(x)}>0$. The forward acceptance probability is $A(x,y)=\min\{1,s\}\min\{1,\frac{r}{s}\}$. The reverse probability is $A(y,x)=\min\{1,\frac1s\}\min\{1,\frac{s}{r}\}$. For every positive $u$, $\frac{\min\{1,u\}}{\min\{1,\frac1u\}}=u$. Applying this identity twice yields
+\[
+ \frac{A(x,y)}{A(y,x)}=s\frac{r}{s}=r.
+\]
+A symmetric proposal has the same off-diagonal probability in both directions, so $\pi(x)q(x,y)A(x,y)=\pi(y)q(y,x)A(y,x)$. This is detailed balance for every distinct pair. All rejected proposal probability is assigned to remaining at the current state. Diagonal detailed balance then holds automatically, and transition probabilities sum to one.
+
+The strictly positive common support keeps both stages and their ratios defined wherever the exact chain can move. An approximate density equal to zero in a region with positive exact density can block access to that region and invalidate the intended exploration. The correction identity establishes exact-target invariance. Under the stated irreducibility and aperiodicity conditions, the chain also converges from arbitrary starting states.
+\end{referenceanswer}
+\answerexerciseslink{26}

@@ -1,0 +1,117 @@
+{
+  "adaptation": "Two-state deterministic contraction. The exact fixed point is a linear solve; value iteration records the achieved residual and termination reason rather than the requested tolerance. The random start uses the recorded seed.",
+  "amplification_factor": 19.999999999999982,
+  "contraction_check": {
+    "discount_bounds": [
+      0.95,
+      0.9025,
+      0.8573749999999999,
+      0.8145062499999999,
+      0.7737809374999998,
+      0.7350918906249998,
+      0.6983372960937497,
+      0.6634204312890623,
+      0.6302494097246091,
+      0.5987369392383787,
+      0.5688000922764597,
+      0.5403600876626367,
+      0.5133420832795048,
+      0.48767497911552954,
+      0.46329123015975304,
+      0.44012666865176536,
+      0.4181203352191771,
+      0.3972143184582182,
+      0.37735360253530725,
+      0.3584859224085419
+    ],
+    "discount_power_20": 0.3584859224085419,
+    "final_ratio": 0.09744385471849067,
+    "initial_sup_distance": 1.4064339536967023,
+    "maximum_ratio_over_bound": 0.7162730690928579,
+    "measured_ratios": [
+      0.680459415638215,
+      0.5259636102563693,
+      0.419550994734594,
+      0.3452973457169084,
+      0.29260387240922714,
+      0.25441365578424485,
+      0.2260255576970265,
+      0.20430544863900105,
+      0.1871616534768908,
+      0.1731961031874888,
+      0.16147233206376962,
+      0.15136117809429112,
+      0.1424381568409923,
+      0.13441519903713622,
+      0.1270952408606776,
+      0.12034201199828497,
+      0.11405993096349448,
+      0.10818072242613157,
+      0.1026545053320134,
+      0.09744385471849067
+    ]
+  },
+  "discount": 0.95,
+  "exact_fixed_point": [
+    31.343283582089548,
+    34.328358208955216
+  ],
+  "exercise": "27.5",
+  "reward": [
+    1.0,
+    2.0
+  ],
+  "runs": {
+    "capped": {
+      "achieved_residual": 0.009867548700558615,
+      "contraction_error_bound": 0.19735097401117213,
+      "iterations": 100,
+      "max_iterations": 100,
+      "requested_tolerance": 1e-10,
+      "returned_value": [
+        31.145932608078414,
+        34.131007234944086
+      ],
+      "solution_error_vs_exact": 0.19735097401113322,
+      "termination_reason": "iteration cap"
+    },
+    "capped_tight_request": {
+      "achieved_residual": 0.009867548700558615,
+      "contraction_error_bound": 0.19735097401117213,
+      "iterations": 100,
+      "max_iterations": 100,
+      "requested_tolerance": 1e-12,
+      "returned_value": [
+        31.145932608078414,
+        34.131007234944086
+      ],
+      "solution_error_vs_exact": 0.19735097401113322,
+      "termination_reason": "iteration cap"
+    },
+    "converged": {
+      "achieved_residual": 9.063718664492626e-09,
+      "contraction_error_bound": 1.8127437328985236e-07,
+      "iterations": 371,
+      "max_iterations": 5000,
+      "requested_tolerance": 1e-08,
+      "returned_value": [
+        31.343283400815224,
+        34.32835802768089
+      ],
+      "solution_error_vs_exact": 1.8127432355186102e-07,
+      "termination_reason": "tolerance"
+    }
+  },
+  "runtime_seconds": 0.010981917032040656,
+  "seed": 20262701,
+  "transition": [
+    [
+      0.8,
+      0.2
+    ],
+    [
+      0.1,
+      0.9
+    ]
+  ]
+}

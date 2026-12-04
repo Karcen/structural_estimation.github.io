@@ -1,0 +1,97 @@
+{
+  "adaptation": "Deterministic bisection, discrete tatonnement, and Scarf simplex-map evaluation for the two-household exchange economy of Exercise 21.2. The seed is recorded but unused because no random draw enters.",
+  "analytic_price_p1": 0.7,
+  "bisection": {
+    "allocation_feasibility_error": 4.440892098500626e-16,
+    "allocation_household_1": [
+      1.7142857142857144,
+      1.2
+    ],
+    "allocation_household_2": [
+      1.285714285714286,
+      1.8
+    ],
+    "excess_demand_good_1": 4.440892098500626e-16,
+    "excess_demand_good_2": 0.0,
+    "max_abs_excess_demand": 4.440892098500626e-16,
+    "price_p1": 0.7,
+    "price_ratio_p1_over_p2": 0.7,
+    "walras_product": 3.108624468950438e-16
+  },
+  "exercise": "21.6",
+  "runtime_seconds": 0.0004332499811425805,
+  "scarf_checks": {
+    "equilibrium": {
+      "map_value": [
+        0.4117647058823529,
+        0.5882352941176471
+      ],
+      "max_abs_distance": 0.0,
+      "normalized_price": [
+        0.4117647058823529,
+        0.5882352941176471
+      ]
+    },
+    "minus_0.05": {
+      "map_value": [
+        0.6441027301413437,
+        0.3558972698586564
+      ],
+      "max_abs_distance": 0.28233802425899074,
+      "normalized_price": [
+        0.36176470588235293,
+        0.6382352941176471
+      ]
+    },
+    "plus_0.05": {
+      "map_value": [
+        0.16203339917169274,
+        0.8379666008283072
+      ],
+      "max_abs_distance": 0.2997313067106602,
+      "normalized_price": [
+        0.4617647058823529,
+        0.538235294117647
+      ]
+    }
+  },
+  "seed": 20262101,
+  "tatonnement": {
+    "speed_0.05_start_0.5": {
+      "abs_excess_demand": 1.7422507880837657e-11,
+      "converged": true,
+      "iterations": 187,
+      "price": 0.6999999999926825
+    },
+    "speed_0.05_start_1.5": {
+      "abs_excess_demand": 1.6432188942872017e-11,
+      "converged": true,
+      "iterations": 211,
+      "price": 0.7000000000069017
+    },
+    "speed_0.1_start_0.5": {
+      "abs_excess_demand": 7.58593188265877e-12,
+      "converged": true,
+      "iterations": 90,
+      "price": 0.6999999999968142
+    },
+    "speed_0.1_start_1.5": {
+      "abs_excess_demand": 7.119638212316204e-12,
+      "converged": true,
+      "iterations": 102,
+      "price": 0.7000000000029902
+    },
+    "speed_0.4_start_0.5": {
+      "abs_excess_demand": 3.2862601528904634e-14,
+      "converged": true,
+      "iterations": 11,
+      "price": 0.7000000000000138
+    },
+    "speed_0.4_start_1.5": {
+      "abs_excess_demand": 1.687538997430238e-14,
+      "converged": true,
+      "iterations": 13,
+      "price": 0.700000000000007
+    }
+  }
+}

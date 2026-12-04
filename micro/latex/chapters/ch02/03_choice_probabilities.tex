@@ -1,0 +1,108 @@
+Utility differences define the winning events. A distribution for the unobserved components is needed to assign probabilities to those events. Person \(i\) chooses alternative \(j\) when
+\[
+  V_{ij}+\varepsilon_{ij}
+  \geq
+  V_{ik}+\varepsilon_{ik}
+  \quad\text{for every }k\ne j.
+\]
+The choice probability is therefore
+\begin{equation}
+  P_{ij}(\beta)
+  =
+  \Prb\!\left(
+    \underbrace{\varepsilon_{ik}-\varepsilon_{ij}}_{\text{shock advantage of rival}}
+    \leq
+    \underbrace{V_{ij}-V_{ik}}_{\text{systematic utility advantage}}
+    \text{ for every }k\ne j
+    \mid X_i
+  \right).
+  \label{eq:ch02-general-choice-probability}
+\end{equation}
+Conditional on the complete covariate array \(X_i\), assume that the shocks \(\varepsilon_{ij}\) are independent across alternatives and each has a mean-zero Type I extreme value distribution with unit scale
+\begin{equation}
+  F(\varepsilon)
+  =
+  \exp\{-\exp(-\varepsilon-\underbrace{\gamma_E}_{\text{mean-centering constant}})\}.
+  \label{eq:ch02-gumbel-cdf}
+\end{equation}
+Here \(\gamma_E\) is the Euler--Mascheroni constant; subtracting it from a standard unit-scale extreme-value shock sets its mean to zero. This common location shift leaves all utility differences unchanged. This specification is also known as conditional logit\idx{conditional logit}; the chapter uses MNL when referring to its choice probability formula \citep{McFadden1974}.
+
+\begin{theorem}[Multinomial logit probabilities]
+\label{thm:ch02-mnl-probabilities}
+Under the random utility model in \cref{eq:ch02-random-utility}, suppose, conditional on \(X_i\), the shocks are independent across alternatives and each follows \cref{eq:ch02-gumbel-cdf}. Then
+\begin{equation}
+  P_{ij}(\beta)
+  =
+  \underbrace{\frac{\exp(V_{ij})}
+       {\sum_{k=0}^{2}\exp(V_{ik})}}_{\text{normalized choice weight}}.
+  \label{eq:ch02-mnl-probabilities}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Throughout the calculation, condition on the complete covariate array \(X_i\), so the systematic utilities are fixed. Conditional on \(\varepsilon_{ij}=\varepsilon\), alternative \(j\) wins exactly when every other shock satisfies \(\varepsilon_{ik}\leq\varepsilon+V_{ij}-V_{ik}\). Independence and the law of total probability give
+\[
+  P_{ij}
+  =\int_{-\infty}^{\infty}
+  \prod_{k\ne j}F(\varepsilon+V_{ij}-V_{ik})
+  f(\varepsilon)\,d\varepsilon.
+\]
+Differentiate the centered CDF by the chain rule:
+\[
+  f(\varepsilon)=F'(\varepsilon)
+  =\exp\{-e^{-\varepsilon-\gamma_E}\}
+    e^{-\varepsilon-\gamma_E}.
+\]
+For each opponent,
+\[
+ F(\varepsilon+V_{ij}-V_{ik})
+ =\exp\{-e^{-\varepsilon-\gamma_E}e^{V_{ik}-V_{ij}}\}.
+\]
+Multiplying these terms adds their exponents. The density contributes the missing \(k=j\) term, since \(e^{V_{ij}-V_{ij}}=1\). Thus, with \(A_{ij}=\sum_k e^{V_{ik}-V_{ij}}>0\),
+\[
+  P_{ij}
+  =\int_{-\infty}^{\infty}
+  e^{-\varepsilon-\gamma_E}
+  \exp\{-A_{ij}e^{-\varepsilon-\gamma_E}\}\,d\varepsilon.
+\]
+Set \(t=e^{-\varepsilon-\gamma_E}\). Then \(dt=-t\,d\varepsilon\), and the limits change from \(\varepsilon=-\infty,\infty\) to \(t=\infty,0\). Reversing the limits absorbs the minus sign:
+\[
+  P_{ij}
+  =-\int_{\infty}^{0}e^{-A_{ij}t}\,dt
+  =\int_0^{\infty}e^{-A_{ij}t}\,dt
+  =\left[-\frac{e^{-A_{ij}t}}{A_{ij}}\right]_0^{\infty}
+  =\frac{1}{A_{ij}}.
+\]
+The exponential tends to zero at the upper limit because \(A_{ij}>0\). Finally, multiply numerator and denominator by \(e^{V_{ij}}\) to obtain \cref{eq:ch02-mnl-probabilities}. The common centering constant has disappeared from utility comparisons and from the final probability.
+\end{proof}
+
+Direct exponentiation can overflow when one \(V_{ij}\) is large. Let \(a_i=\max_j V_{ij}\). The stable calculation is
+\begin{equation}
+  P_{ij}
+  =
+  \underbrace{\frac{\exp(V_{ij}-a_i)}
+       {\sum_k\exp(V_{ik}-a_i)}}_{\text{probability after a common shift}}.
+  \label{eq:ch02-stable-softmax}
+\end{equation}
+The common subtraction leaves the probabilities unchanged by \cref{prop:ch02-location-invariance}.\footnote{The functions \texttt{utilities}, \texttt{softmax}, and \texttt{probabilities} in the canonical MNL implementation compute utilities, stable softmax probabilities, and the resulting choice probabilities.}
+
+\begin{example}[The first simulated person]
+For person 1, the generated covariates are
+\[
+X_1=
+\begin{pmatrix}
+0&0&-0.31962158&0.90614247\\
+1&0&-0.26098909&1.26470281\\
+0&1&0.22137357&1.81465864
+\end{pmatrix}.
+\]
+At \(\beta_0\), systematic utilities and probabilities are
+\[
+V_1=(-1.28441614,-1.02606327,-2.04688829)
+\]
+and
+\[
+P_1=(0.36214730,0.46890674,0.16894596).
+\]
+The realized choice is alternative 2. Its total utility includes the unobserved shock, which makes it optimal even with the lowest systematic utility.
+\end{example}

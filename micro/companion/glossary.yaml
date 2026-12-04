@@ -1,0 +1,29 @@
+{
+  "format": "YAML 1.2 JSON-compatible subset",
+  "terms": [
+    {"key":"structure","en":"Structure","explanation":"An account of primitives, behavior, equilibrium and observation in a stated policy environment.","zh":"结构说明给定政策环境中的原始要素、行为、均衡与观测机制。"},
+    {"key":"equivalence","en":"Observational equivalence","explanation":"Two structures imply the same observation law under the maintained assumptions and observed environment.","zh":"在给定假设与观测环境下，两个结构产生相同的可观测变量分布。"},
+    {"key":"identified_set","en":"Identified set","explanation":"The structures whose implied population law matches the observed population law under the maintained assumptions.","zh":"识别集合包含在维持假设下与观测总体分布一致的所有结构。"},
+    {"key":"target","en":"Identification of a target","explanation":"A target defined on every member of a nonempty identified set is point identified exactly when it is constant on that set.","zh":"若识别集合非空，且目标在其每个成员上都有定义，则目标点识别当且仅当它在整个集合上取同一值。"},
+    {"key":"normalization","en":"Normalization","explanation":"A specified location, scale or reference choice resolving an observational invariance; its economic content depends on the model.","zh":"归一化指定位置、尺度或参考选择，以消除观测不变性。其经济含义取决于模型。"},
+    {"key":"location","en":"Shock location","explanation":"A common additive shock location cancels from logit choice probabilities while shifting integrated value levels.","zh":"Logit 冲击共同的位置平移不改变选择概率，但会改变积分后的价值水平。"},
+    {"key":"rank","en":"Jacobian rank","explanation":"Rank describes local directions of variation in a differentiable observation map. Full column rank is a sufficient local condition under the chapter's differentiability conditions.","zh":"雅可比秩描述可微观测映射的局部变动方向。在本章可微性条件下，满列秩给出局部识别的充分条件。"},
+    {"key":"weak","en":"Weak identification","explanation":"Small observable changes along a parameter direction can make estimation and policy inversion sensitive even when the population parameter is identified.","zh":"某个参数方向只引起很小的观测变化时，即使总体参数可识别，估计与政策反演也可能对误差敏感。"},
+    {"key":"estimator","en":"Estimator and estimate","explanation":"An estimator is a rule applied to random data; an estimate is its realized output in one sample.","zh":"估计量是作用于随机数据的规则；估计值是该规则在一个具体样本上的结果。"},
+    {"key":"criterion","en":"Criterion function","explanation":"The estimator's scalar objective. Its population counterpart, sign and normalization determine the target and the interpretation of numerical tolerances.","zh":"准则函数是估计所用的标量目标。其总体对应物、符号与归一化决定估计目标及数值容差的解释。"},
+    {"key":"gmm","en":"Generalized method of moments","explanation":"GMM uses declared moments, instruments and weights. Under misspecification, changing the weighting matrix can change the population projection target.","zh":"GMM 使用明确给定的矩条件、工具变量和权重矩阵。模型误设时，改变权重矩阵可能改变总体投影目标。"},
+    {"key":"smm","en":"Simulated method of moments","explanation":"SMM compares observed and simulated model moments. The simulation design and its relation to the observed sample determine additional variance.","zh":"SMM 比较观测矩与模型模拟矩。模拟设计及其与观测样本的关系决定额外方差。"},
+    {"key":"misspecification","en":"Misspecification","explanation":"When the population law lies outside the model family, an estimator can target a criterion-dependent projection.","zh":"当总体观测分布不属于模型族时，估计目标可能是由准则决定的投影。"},
+    {"key":"sandwich","en":"Sandwich covariance","explanation":"Curvature and score or moment variation enter different parts of the covariance formula, under estimator-specific sampling and specification conditions.","zh":"在各估计量特定的抽样与模型设定条件下，曲率与得分或矩条件的变动分别进入协方差公式的不同部分。"},
+    {"key":"bellman","en":"Bellman equation","explanation":"A recursion connecting current payoff with discounted continuation under a stated timing, transition law and information set.","zh":"Bellman 方程在给定时序、转移规律和信息集下，将当期收益与贴现后的继续价值联系起来。"},
+    {"key":"ccp","en":"Conditional choice probability","explanation":"An action probability conditional on observed state. Value inversion requires the chapter's shock, support and replacement restrictions.","zh":"条件选择概率是给定观测状态的行动概率。价值反演还需要本章关于冲击、支持集和更新行为的限制。"},
+    {"key":"correspondence","en":"Equilibrium correspondence","explanation":"A mapping from primitives and shocks to the set of equilibrium outcomes.","zh":"均衡对应把原始要素与冲击映射到所有均衡结果组成的集合。"},
+    {"key":"selection","en":"Equilibrium selection","explanation":"A measurable rule or conditional probability law selecting outcomes from an equilibrium set.","zh":"均衡选择是在均衡集合中选取结果的可测规则或条件概率规律。"},
+    {"key":"sharpness","en":"Sharpness","explanation":"Every retained parameter can be paired with an admissible mechanism reproducing the specified observed law; the law and mechanism must be stated.","zh":"尖锐性要求每个保留参数都能配以合规机制，重现指定的观测规律。必须明确观测规律及允许的机制。"},
+    {"key":"gpv","en":"First-price auction inversion","explanation":"The baseline GPV inversion uses fixed known bidder count, symmetric risk-neutral independent private values, a monotone strategy and positive differentiable bid density at interior bids.","zh":"基准 GPV 反演需要已知且固定的竞标人数、对称且风险中性的独立私人价值、单调策略，以及内部出价处正且可微的出价密度。"},
+    {"key":"bootstrap","en":"Bootstrap","explanation":"A resampling approximation whose sampling unit and repeated estimation steps must match the sampling and dependence structure.","zh":"Bootstrap 是重抽样近似；抽样单位与每次重复的估计步骤必须匹配原抽样方案和依赖结构。"},
+    {"key":"counterfactual","en":"Counterfactual","explanation":"A model-implied outcome in a changed environment, relying on the primitives and behavior maintained across environments.","zh":"反事实是在改变后的环境中由模型推出的结果；它依赖跨环境保持稳定的原始要素与行为机制。"},
+    {"key":"simulation","en":"Simulated data","explanation":"Artificial observations generated by a stated teaching model; their results describe that design.","zh":"模拟数据是由明确给定的教学模型生成的人工观测，其数值结果描述该设计。"},
+    {"key":"historical","en":"Historical record","explanation":"A value transcribed from a cited source, interpreted within that source's setting and measurement definitions.","zh":"历史记录中的数值来自引用的来源，应按该来源的环境与测量定义解释。"}
+  ]
+}

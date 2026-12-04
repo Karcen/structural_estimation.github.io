@@ -1,0 +1,535 @@
+\chapter{Random-coefficients demand and oligopoly pricing}
+\label{ch:blp-demand}\label{ch:blp}
+\chaptercode{07}
+
+\section{From product records to a demand system}
+\label{sec:ch07-opening}
+\label{sec:ch07-market-record}
+\label{sec:ch07-random-utility}
+\label{sec:ch07-inversion}
+
+
+\lettrine{I}{n} the 1990 automobile tables of \citet{BerryLevinsohnPakes1995}, horsepower relative to weight, air conditioning, fuel economy, size, and price appear beside a Mazda 323, a Nissan Sentra, a Ford Escort, a Honda Accord, a BMW 735i, and other models. The estimated substitution matrix\idx{substitution matrix} places those cars in both its rows and columns, with each cell reporting the estimated percentage change in the row model's market share after a \$1,000 increase in the column model's price. Although the matrix summarizes implied aggregate responses, the underlying product file contains no person-level row linking the cars a buyer considered to the car that buyer actually chose.
+
+Aggregate sales counts reveal how many buyers chose the Mazda 323 at observed prices, but they do not directly record how many of those buyers would switch to a Nissan Sentra, choose another subcompact car, or exit the new-vehicle market altogether if the Mazda's price rose. A structural demand system supplies those missing substitution margins, which in turn govern implied markups, merger price effects, commodity taxes, and the returns to product entry.
+
+Two demand specifications can reproduce the exact same baseline market shares while implying very different diversion patterns. Under homogeneous logit demand, consumers differ only through idiosyncratic extreme-value shocks, so buyers leaving a higher-priced car reallocate across rival models in proportion to baseline market shares. Under random-coefficients demand\idx{random coefficients}, by contrast, consumers also differ in their valuations of observed vehicle attributes such as size, fuel economy, and price, causing departing buyers to substitute disproportionately toward cars with similar attributes.
+
+The original automobile study combines product-level and aggregate consumer information with a model of demand, marginal cost, and multiproduct pricing \citep{BerryLevinsohnPakes1995}. A simulated market makes share integration, inversion, demand derivatives, and repricing directly inspectable, while the retained automobile product records support estimation of a reduced demand specification with a narrower heterogeneity structure and no joint supply estimation.\footnote{The automobile names and description of the aggregate record come from \citet{BerryLevinsohnPakes1995}. The simulated laboratory uses the canonical random-coefficients demand implementation with 8,000 deterministic midpoint quantiles of the standard normal distribution. Its numerical outputs are labeled \textbf{Simulated data}.}
+
+Estimating demand on observed products yields price responses conditional on a specification and its instruments, whereas a merger forecast also requires a pricing model and a product-entry forecast requires describing products and buyers outside the existing record. The missing buyer rows cannot be recovered merely by fitting the product table more closely unless additional evidence or restrictions identify those substitution margins.
+
+Before specifying substitution, the product table must be converted into an observation rule for inside and outside demand. Index markets by \(m=1,\ldots,M\) and products by \(j=1,\ldots,J_m\), with index \(0\) reserved for the outside option. A differentiated-products dataset usually records quantity \(q_{jm}\), price \(p_{jm}\), observed demand characteristics \(x_{jm}\), potential cost shifters \(w_{jm}\), and a firm identifier \(f(j,m)\). Given a stated market size \(H_m\), the inside and outside shares are
+\begin{equation}
+  s_{jm}^{obs}:=\underbrace{\frac{q_{jm}}{H_m}}_{\text{sales per potential buyer}},
+  \qquad
+  s_{0m}^{obs}:=\underbrace{1-\sum_{j=1}^{J_m}s_{jm}^{obs}}_{\text{outside share}}.
+  \label{eq:ch07-observed-shares}
+\end{equation}
+
+Market size is part of the measurement process: changing \(H_m\) alters the outside share, the mean utilities recovered from shares, and the estimated price responses. Market definition carries the same weight, because a national annual market can pool products that buyers never compared at the same time or place, whereas an overly narrow market can create widespread zero shares—and neither modeling choice can be repaired after estimation by relabeling the output.
+
+With sales held fixed, a larger potential market makes every inside share smaller and the outside share larger. The model then treats more potential buyers as choosing none of the listed products. Its inferred utility differences must accommodate that participation margin. A market-size sensitivity exercise therefore changes a measured input to demand and calls for new inversion and estimation. Adjusting the denominator only in a counterfactual would mix two measurement conventions within one comparison.
+
+The observed record leaves product quality partly unmeasured: a product's price may be high because it is costly to produce, because buyers value an unrecorded attribute, or because a firm exercises market power. The demand specification must therefore accommodate an unobserved product characteristic before asking whether price can be treated as exogenous.
+
+Those measured shares aggregate choices by consumers whose tastes and unrecorded product information can differ. Consumer \(i\)'s utility from product \(j\) in market \(m\) is
+\begin{equation}
+  u_{ijm}
+  =\underbrace{\delta_{jm}}_{\text{mean utility}}+\underbrace{\mu_{ijm}(\theta_2)}_{\text{taste deviation}}+\underbrace{\varepsilon_{ijm}}_{\text{choice shock}},
+  \label{eq:ch07-utility-decomposition}
+\end{equation}
+where \(\delta_{jm}\) is mean utility\idx{mean utility}, \(\mu_{ijm}(\theta_2)\) is a consumer-specific deviation, and \(\varepsilon_{ijm}\) is an idiosyncratic choice shock.
+Normalize outside utility to \(u_{i0m}=\varepsilon_{i0m}\).
+The mean utility equation is
+\begin{equation}
+  \delta_{jm}
+  =\underbrace{x_{1,jm}^{\top}\beta}_{\text{observed quality}}-\underbrace{\alpha p_{jm}}_{\text{price disutility}}+\underbrace{\xi_{jm}}_{\text{unobserved quality}},
+  \label{eq:ch07-mean-utility}
+\end{equation}
+where \(\xi_{jm}\) collects product attributes observed by buyers and firms and omitted from \(x_{1,jm}\).
+The coefficient \(\alpha>0\) is the mean marginal disutility of price under this sign convention.
+
+A common random-coefficients specification writes
+\begin{equation}
+  \mu_{ijm}(\theta_2)
+  =\underbrace{x_{2,jm}^{\top}\Sigma\nu_i}_{\text{latent taste variation}}
+   +\underbrace{x_{2,jm}^{\top}\Pi d_i}_{\text{demographic taste variation}},
+  \label{eq:ch07-random-coefficients}
+\end{equation}
+where \(\nu_i\) has a normalized distribution, \(d_i\) contains observed demographics when available, and \(\theta_2\) collects the free elements of \(\Sigma\) and \(\Pi\).
+For example, if \(x_{2,jm}\) has \(k_x\) characteristics, \(\nu_i\) has \(r_\nu\) latent components, and \(d_i\) has \(r_d\) demographic components, then \(\Sigma\) is \(k_x\) by \(r_\nu\) and \(\Pi\) is \(k_x\) by \(r_d\). Both inner products in \cref{eq:ch07-random-coefficients} are scalars in utility units. Their coefficients describe taste variation around the mean utility already included in \(\delta_{jm}\).
+
+If price enters \(x_{2,jm}\), consumers differ in price sensitivity as well.
+
+\begin{assumption}[Choice shocks and consumer sampling]
+\label{ass:ch07-ev1}
+Conditional on \((x_m,p_m,\xi_m,\nu_i,d_i)\), the shocks \(\{\varepsilon_{ijm}\}_{j=0}^{J_m}\) are independent mean-zero Type I extreme value with scale normalized to one.
+The distribution \(F_{\nu,d}\) describes the consumers who can choose in market \(m\).
+\end{assumption}
+
+Under \cref{ass:ch07-ev1}, the conditional choice probability\idx{conditional choice probability} is
+\begin{equation}
+  P_{ijm}(\delta_m,\theta_2)
+  =\frac{\exp\{\delta_{jm}+\mu_{ijm}(\theta_2)\}}
+  {1+\sum_{k=1}^{J_m}\exp\{\delta_{km}+\mu_{ikm}(\theta_2)\}}.
+  \label{eq:ch07-conditional-probability}
+\end{equation}
+The market share integrates this probability over consumer heterogeneity:
+\begin{equation}
+  s_{jm}(\delta_m,\theta_2)
+  =\int \underbrace{P_{ijm}(\delta_m,\theta_2)}_{\text{conditional choice probability}}\,dF_{\nu,d}(\nu,d).
+  \label{eq:ch07-aggregate-share}
+\end{equation}
+
+The integral is where individual heterogeneity reaches aggregate data.
+With no micro choices, the researcher observes the left side of \cref{eq:ch07-aggregate-share}, not the probabilities inside the integral.
+Different taste distributions can therefore fit the same shares and disagree about a price change.
+
+Matching the aggregate record for a proposed taste distribution first requires recovering the common utility components. Fix a candidate value of \(\theta_2\).
+The observed shares then define the mean utility vector that makes the model reproduce them.
+For each market, consider the mapping
+\begin{equation}
+  \mathcal T_{jm}(\delta_m;\theta_2)
+  :=\delta_{jm}
+  +\underbrace{\log s_{jm}^{obs}}_{\text{observed log share}}
+  -\underbrace{\log s_{jm}(\delta_m,\theta_2)}_{\text{model log share}}.
+  \label{eq:ch07-contraction}
+\end{equation}
+
+At a fixed point, the last two terms cancel product by product.
+Thus the model shares equal the observed shares.
+Starting from \(\delta_m^{(0)}\), the Berry contraction\idx{contraction} iterates
+\begin{equation}
+  \delta_m^{(r+1)}
+  =\mathcal T_m(\delta_m^{(r)};\theta_2)
+  \label{eq:ch07-contraction-iteration}
+\end{equation}
+until the log-share residual is below a declared tolerance \citep{Berry1994}.
+
+\begin{proposition}[Fixed point and share fit]
+\label{prop:ch07-fixed-point-share-fit}
+Suppose every observed inside share is strictly positive and the simulated model shares are strictly positive.
+For fixed \(\theta_2\), a vector \(\delta_m^*\) is a fixed point of \cref{eq:ch07-contraction} if and only if
+\[
+  s_{jm}(\delta_m^*,\theta_2)=s_{jm}^{obs}
+  \quad\text{for every }j.
+\]
+\end{proposition}
+
+\begin{proof}
+At a fixed point, subtract \(\delta_{jm}^*\) from both sides of \cref{eq:ch07-contraction}.
+The result is
+\(\log s_{jm}^{obs}=\log s_{jm}(\delta_m^*,\theta_2)\).
+Strict positivity permits exponentiation.
+The reverse argument substitutes share equality into the mapping.
+\end{proof}
+
+The proposition is an implementation identity, not an identification result for \(\theta_2\).
+For every candidate heterogeneity parameter, the inversion searches for a different \(\delta(\theta_2)\) that matches the same shares.
+Variation and restrictions outside the inversion must distinguish those candidates.
+
+The candidates differ in how they divide utility between the common product component and the consumer-specific component. Increasing taste dispersion can concentrate buyers of one characteristic in a smaller part of the population. Mean utility adjusts to preserve the observed share, leaving the substitution pattern as the consequential difference. The outside option anchors utility and receives buyers who leave the inside market, and leaves unobserved which inside products those buyers would otherwise have considered. This is why recovering all mean utilities is compatible with uncertainty about both diversion among products and participation in the market.
+
+Zero observed shares interrupt the logarithm.
+Replacing a zero by an arbitrary positive number changes the estimand unless that replacement follows from a stated measurement model.
+Pooling products, changing the market window, or modeling censored sales are possible responses.
+Each response changes the observation rule and needs to be recorded.
+
+\section{Identifying and computing demand parameters}
+\label{sec:ch07-price-endogeneity}
+\label{sec:ch07-profile-gmm}
+\label{sec:ch07-computation}
+
+
+After inversion, stack mean utility across products and markets.
+Equation \eqref{eq:ch07-mean-utility} gives the implied demand shock
+\begin{equation}
+  \xi_{jm}(\theta)
+  =\delta_{jm}(\theta_2)-x_{1,jm}^{\top}\beta+\alpha p_{jm},
+  \label{eq:ch07-implied-xi}
+\end{equation}
+where \(\theta=(\beta^{\top},\alpha,\theta_2^{\top})^{\top}\).
+
+Firms observe product quality when they choose prices.
+If \(\xi_{jm}\) raises demand, a firm may set a higher price for that product.
+Then \(p_{jm}\) is correlated with the demand shock in \cref{eq:ch07-mean-utility}.
+An ordinary regression of inverted mean utility on price and characteristics does not recover the price coefficient under that correlation.
+
+Let \(\mathbf z_{jm}\) contain instruments\idx{instrument}.
+The population restriction is
+\begin{equation}
+  g(\theta_0)
+  :=\E[\underbrace{\mathbf z_{jm}\xi_{jm}(\theta_0)}_{\text{instrument-quality product}}]=0.
+  \label{eq:ch07-iv-moment}
+\end{equation}
+Identification of the stated demand parameters requires enough relevant variation, a rank condition\idx{rank condition} for the chosen specification, and instrument exogeneity with respect to \(\xi_{jm}\).
+
+Researchers often use counts or sums of characteristics for products made by the same firm and by rival firms.
+Their relevance can come from the way the product set shifts competitive pricing.
+Their exclusion requires a separate argument about omitted quality and firms' product decisions.
+A cost shifter excluded from demand utility conditional on the included characteristics can provide price variation through supply.
+
+The instrument restrictions can be evaluated for each candidate heterogeneity distribution after its mean utilities have been recovered. The coefficients that enter linearly can be fitted conditionally on that candidate. Let \(X_1\) stack the linear demand regressors, including price with the chosen sign convention.
+For a fixed \(\theta_2\), inversion supplies \(\delta(\theta_2)\).
+Write
+\begin{equation}
+  \delta(\theta_2)=\underbrace{X_1\theta_1}_{\text{linear demand index}}+\underbrace{\xi(\theta_2)}_{\text{implied quality residual}},
+  \label{eq:ch07-profile-linear-equation}
+\end{equation}
+where \(\theta_1\) contains \(\beta\) and the price coefficient.
+Given instrument matrix \(Z\) and positive definite weight matrix \(W\), suppose \(X_1^{\top}ZWZ^{\top}X_1\) is nonsingular. The profiled linear estimate is
+\begin{equation}
+  \widehat\theta_1(\theta_2)
+  =\underbrace{\left(X_1^{\top}ZWZ^{\top}X_1\right)^{-1}}_{\text{inverse weighted curvature}}
+   X_1^{\top}ZWZ^{\top}\delta(\theta_2).
+  \label{eq:ch07-profile-linear-estimate}
+\end{equation}
+
+To obtain this conditional estimate, minimize the quadratic moment criterion over \(\theta_1\) while fixing \(\theta_2\) and \(W\). Set \(A=ZWZ^{\top}\). Ignoring the common positive factor \(N^{-2}\), differentiation gives
+\[
+ \begin{aligned}
+ 0&=-2X_1^{\top}A\{\delta(\theta_2)-X_1\widehat\theta_1\},\\
+ (X_1^{\top}AX_1)\widehat\theta_1
+ &=X_1^{\top}A\delta(\theta_2).
+ \end{aligned}
+\]
+Nonsingularity permits the inverse in \cref{eq:ch07-profile-linear-estimate}. Here \(N=\sum_mJ_m\) is the number of product-market records. If there are \(k_1\) linear coefficients and \(q\) instruments, \(X_1\) is \(N\) by \(k_1\), \(Z\) is \(N\) by \(q\), \(W\) is \(q\) by \(q\), and \(\delta\) is \(N\) by \(1\). The matrix being inverted is \(k_1\) by \(k_1\).
+
+The generalized method of moments (GMM) sample moments and criterion are
+\begin{align}
+  \bar g_N(\theta_2)
+  &:=\underbrace{\frac{1}{N}Z^{\top}
+  \left[\delta(\theta_2)-X_1\widehat\theta_1(\theta_2)\right]}_{\text{sample instrument-residual products}},
+  \label{eq:ch07-gmm-moments}\\
+  Q_N(\theta_2)
+  &:=\underbrace{\bar g_N(\theta_2)^{\top}W\bar g_N(\theta_2)}_{\text{remaining instrument discrepancy}}.
+  \label{eq:ch07-gmm-criterion}
+\end{align}
+The outer optimization chooses \(\widehat\theta_2\) to minimize \cref{eq:ch07-gmm-criterion}.
+The observed application below implements the full outer two-step demand GMM calculation for a one-dimensional random-coefficient specification.
+
+A two-step GMM procedure first uses a preliminary weight matrix, estimates the covariance of the moments at the preliminary estimate, and then reestimates with its inverse.
+If products in the same market share shocks, the covariance estimate must preserve market-level dependence.
+Changing the weight matrix can change precision and, under misspecification, the pseudo-true parameter.
+The instruments supply the variation that identifies this response.
+
+Profiling retains the same instrument restrictions. It chooses the linear coefficients that best accommodate each candidate taste distribution under the same weighted moments. The outer criterion then measures the remaining incompatibility between that candidate and the instrument restrictions. A shallow profile can mean that different heterogeneity values leave similar residual covariances after the linear coefficients adjust. Tightening the contraction tolerance resolves numerical differences between candidates; it cannot create instrument variation that the product records lack. The policy consequence must be examined in elasticities and diversion because similar criterion values need not imply similar substitution.
+
+Evaluating the objective numerically involves three coupled steps: approximating the share integral in \cref{eq:ch07-aggregate-share} with \(R\) consumer draws, solving the contraction in \cref{eq:ch07-contraction-iteration} for mean utility at each candidate \(\theta_2\), and updating \(\theta_2\) in an outer optimizer. Those consumer draws must stay fixed across evaluations, since fresh simulation draws would add Monte Carlo jitter to the objective surface, while stable log-sum-exp arithmetic avoids overflow when utilities span a wide range. Every computational record should report the random seed, number of draws, integration rule, contraction tolerance, share residual, objective value, starting point, gradient norm, and termination message.
+
+The derivative of the inverted mean utility follows from the share equation
+\[
+  s_m(\delta_m(\theta_2),\theta_2)=s_m^{obs}.
+\]
+Observed shares are fixed during this differentiation. If \(\theta_2\) has \(k_2\) entries, differentiating the \(J_m\) share equations gives
+\[
+ \underbrace{\frac{\partial s_m}{\partial\delta_m^{\top}}}_{\text{utility-to-share Jacobian}}
+ \frac{\partial\delta_m}{\partial\theta_2^{\top}}
+ +\underbrace{\frac{\partial s_m}{\partial\theta_2^{\top}}}_{\text{direct taste-distribution effect}}
+ =0.
+\]
+The first Jacobian is \(J_m\) by \(J_m\), while both parameter-derivative matrices are \(J_m\) by \(k_2\). This is a linear system for the utility adjustment needed to preserve the observed shares.
+
+When the share Jacobian with respect to \(\delta_m\) is nonsingular, implicit differentiation gives
+\begin{equation}
+  \frac{\partial\delta_m}{\partial\theta_2^{\top}}
+  =-\underbrace{\left(
+    \frac{\partial s_m}{\partial\delta_m^{\top}}
+   \right)^{-1}}_{\text{inverse share sensitivity}}
+   \frac{\partial s_m}{\partial\theta_2^{\top}}.
+  \label{eq:ch07-implicit-delta-derivative}
+\end{equation}
+To check this derivative with finite differences, vary the step size and share-solver tolerance and examine their joint effect on the computed slope.
+
+\section{Substitution patterns and their empirical content}
+\label{sec:ch07-substitution}
+\label{sec:ch07-simulated-lab}
+
+
+Hold all nonprice utility components fixed and write \(v_{ijm}=\delta_{jm}+\mu_{ijm}\). In the price experiment, only product \(k\)'s utility changes with \(p_{km}\). The logit quotient rule gives
+\[
+ \frac{\partial P_{ijm}}{\partial v_{ikm}}
+ =P_{ijm}\{\ind(j=k)-P_{ikm}\}.
+\]
+The price coefficient below is defined by \(\frac{\partial v_{ikm}}{\partial p_{km}}=-\alpha_{ik}\). Multiplying by it separates the own-product and other-product responses.
+
+Suppose consumer \(i\)'s price coefficient for product \(k\) is \(\alpha_{ik}>0\).
+For \(j\neq k\), the derivative of an individual logit probability is
+\begin{equation}
+  \frac{\partial P_{ijm}}{\partial p_{km}}
+  =\alpha_{ik}\underbrace{P_{ijm}P_{ikm}}_{\text{within-consumer overlap}},
+  \label{eq:ch07-cross-price-derivative}
+\end{equation}
+while the own derivative is
+\begin{equation}
+  \frac{\partial P_{ikm}}{\partial p_{km}}
+  =-\alpha_{ik}\underbrace{P_{ikm}(1-P_{ikm})}_{\text{own-choice responsiveness}}.
+  \label{eq:ch07-own-price-derivative}
+\end{equation}
+Integrating over consumers produces the market-share derivatives.
+
+Holding the consumer distribution fixed, the differentiation gives \(\frac{\partial s_{jm}}{\partial p_{km}}=\int(\frac{\partial P_{ijm}}{\partial p_{km}})\,dF_{\nu,d}\) when conditions permit differentiation under the integral. The products inside that expectation belong to the same consumer; replacing their expectation by the product of aggregate shares would discard their taste-driven dependence.
+Random coefficients matter because the integrals contain products of probabilities for the same consumer.
+Two products can have equal aggregate shares while appealing to different parts of the taste distribution.
+
+The share elasticity of product \(j\) with respect to the price of product \(k\) is
+\begin{equation}
+  \epsilon_{jk,m}
+  :=\underbrace{\frac{\partial s_{jm}}{\partial p_{km}}}_{\text{share response}}
+    \underbrace{\frac{p_{km}}{s_{jm}}}_{\text{percentage-unit conversion}}.
+  \label{eq:ch07-share-elasticity}
+\end{equation}
+Its units are a percentage change in share per percentage change in price.
+Own-price elasticities\idx{own-price elasticity} are negative under downward-sloping demand, while substitute products have positive cross-price elasticities.
+
+For \(j\neq k\), define the local diversion ratio\idx{diversion ratio} from \(k\) to \(j\) as
+\begin{equation}
+  D_{k\rightarrow j}
+  :=-\underbrace{\frac{\frac{\partial s_{jm}}{\partial p_{km}}}
+  {\frac{\partial s_{km}}{\partial p_{km}}}}_{\text{cross-share gain per own change}}.
+  \label{eq:ch07-diversion}
+\end{equation}
+The denominator is negative under downward-sloping demand, so positive cross-price responses produce positive diversion.
+Diversion is local to the baseline price vector and the maintained demand model.
+
+Adding the responses of the outside and all inside options accounts for the full loss from a small price increase. Diversion to a product owned by the same firm returns some of the lost demand to its portfolio; diversion to an outside option leaves the inside market. Equal own-price responses can therefore support different multiproduct incentives when the destinations differ. A finite price change also moves the probabilities used in the derivatives, so a local diversion ratio is an approximation to the full counterfactual movement.
+
+The role of those within-consumer probability products becomes clear when every baseline share is held fixed. Consider a market with three inside products whose characteristic values are \(x=(0,1,1.25)\), target inside shares are \((0.25,0.25,0.20)\), and outside share is \(0.30\). One specification sets the random-coefficient standard deviation to zero, while the other sets it to \(1.5\); for each model, the code inverts shares to recover the separate mean utility vector matching those baseline shares.
+
+Lower Product 2's mean utility by \(0.6\) (a utility-unit perturbation; a price counterfactual would also specify a price coefficient and money units). Although both demand models match every baseline share to machine precision, their diversion predictions diverge sharply: the homogeneous model predicts that Product 2 loses 9.54 percentage points—with 3.81 points going to the outside option, 3.18 to Product 1, and 2.54 to Product 3—whereas the random-coefficients model predicts a loss of 8.91 points, sending 2.81 points outside, 2.34 to Product 1, and 3.75 to Product 3, because consumers leaving Product 2 substitute disproportionately toward Product 3 nearby in attribute space. Counterfactual merger and product-entry evaluations hinge directly on these cross-product diversion ratios.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../results/shared/blp_diversion.pdf}
+\caption{\textbf{Simulated data.} Two demand models reproduce outside and inside shares of \(0.30,0.25,0.25,0.20\), then respond differently when Product 2's mean utility falls by \(0.6\). The random-coefficients model uses \(R=8{,}000\) deterministic midpoint normal quantiles and \(\sigma=1.5\); the comparison model sets \(\sigma=0\). The intervention has utility units, not price units.}
+\label{fig:ch07-blp-diversion}
+\end{figure}
+
+The laboratory's known data-generating process (DGP) permits recovery and identity checks on probability adding-up, inversion, analytic demand derivatives, markup recovery, and equilibrium repricing after a simulated ownership change.\footnote{The random-coefficients demand test suite records these implementation checks under simulated inputs.}
+
+\input{chapters/ch07/observed_application.tex}
+
+\section{Ownership, equilibrium prices, and policy scope}
+\label{sec:ch07-supply}
+\label{sec:ch07-merger}
+\label{sec:ch07-failure}
+\label{sec:ch07-established}
+
+
+Demand derivatives become marginal-cost information only after a supply model is imposed.
+Suppose firm \(f\) owns product set \(\mathcal J_{fm}\), chooses prices in a static complete-information Bertrand-Nash equilibrium, and has constant marginal cost\idx{marginal cost} \(c_{jm}\) for each unit sold.
+Its variable profit is
+\begin{equation}
+  \pi_{fm}(p_m)
+  =H_m\sum_{j\in\mathcal J_{fm}}\underbrace{(p_{jm}-c_{jm})}_{\text{unit margin}}\underbrace{s_{jm}(p_m)}_{\text{demand share}}.
+  \label{eq:ch07-firm-profit}
+\end{equation}
+
+For an interior solution, the first-order condition for product \(j\in\mathcal J_{fm}\) is
+\begin{equation}
+  \underbrace{s_{jm}(p_m)}_{\text{direct revenue margin}}
+  +\underbrace{\sum_{k\in\mathcal J_{fm}}
+  (p_{km}-c_{km})
+  \frac{\partial s_{km}(p_m)}{\partial p_{jm}}}_{\text{portfolio demand effect}}
+  =0.
+  \label{eq:ch07-bertrand-foc}
+\end{equation}
+The product rule makes the portfolio term explicit:
+\[
+ \frac{1}{H_m}\frac{\partial\pi_{fm}}{\partial p_{jm}}
+ =\sum_{k\in\mathcal J_{fm}}
+   \left[\ind(k=j)s_{km}
+      +(p_{km}-c_{km})\frac{\partial s_{km}}{\partial p_{jm}}\right].
+\]
+Only the \(k=j\) margin contributes the direct share term. Marginal costs are held fixed in this derivative, and the positive market size \(H_m\) cancels from the zero first-order condition.
+
+Define the ownership-adjusted derivative matrix by
+\begin{equation}
+  \Omega_{jk,m}(p_m)
+  :=-\underbrace{\ind\{f(j,m)=f(k,m)\}}_{\text{common ownership}}
+  \frac{\partial s_{km}(p_m)}{\partial p_{jm}}.
+  \label{eq:ch07-omega}
+\end{equation}
+For each product \(j\), move the portfolio term to the other side of the first-order condition. Stacking those equations gives
+\[
+ \Omega_m(p_m)(p_m-c_m)=s_m(p_m).
+\]
+The \(j\)th row of \(\Omega_m\) corresponds to a change in product \(j\)'s price, while its \(k\)th column multiplies product \(k\)'s margin. This row convention explains the order of the derivative indices in \cref{eq:ch07-omega}.
+
+When \(\Omega_m\) is nonsingular, the markup and implied marginal cost are
+\begin{equation}
+  p_m-c_m=\underbrace{\Omega_m(p_m)^{-1}s_m(p_m)}_{\text{ownership-adjusted markup}},
+  \qquad
+  c_m=p_m-\Omega_m(p_m)^{-1}s_m(p_m).
+  \label{eq:ch07-markup-inversion}
+\end{equation}
+
+Equation \eqref{eq:ch07-markup-inversion} does not measure cost without the pricing conduct assumption.
+Collusion, dynamic pricing, capacity constraints, retail contracts, and nonconstant marginal cost can change the supply equation while leaving the observed prices and shares unchanged.
+The implied costs should therefore be assessed against cost shifters, engineering information, or institutional evidence when those records exist.
+
+The ownership indicator selects the cross-price responses that a firm internalizes. A single-product owner balances its own margin against its own lost sales. A multiproduct owner also counts the effect on every other product in its portfolio. The cost inversion reads the observed price vector as satisfying those portfolio conditions. Consequently, a demand specification that reallocates diversion among products can change implied cost even while reproducing the same baseline shares. Demand fit and recovered cost are linked through the maintained conduct equation.
+
+Consider a merger that changes product ownership while holding demand parameters, product characteristics, marginal costs, and the product set fixed. Ownership determines which portfolio effects enter the pricing conditions. Solve the price vector under the counterfactual ownership map.
+Let \(\Omega_m^{cf}(p)\) use the counterfactual ownership map.
+Counterfactual prices satisfy
+\begin{equation}
+  p_m^{cf}
+  =c_m+\underbrace{\left[\Omega_m^{cf}(p_m^{cf})\right]^{-1}s_m(p_m^{cf})}_{\text{markup at counterfactual prices}}.
+  \label{eq:ch07-merger-fixed-point}
+\end{equation}
+The demand system and the firms' first-order conditions must be solved together.
+Holding shares fixed while changing markups would omit consumer substitution.
+Holding rivals' prices fixed would omit their best responses.
+
+The local code contains a three-product simulated check in which Products 1 and 2 become jointly owned.
+It solves \cref{eq:ch07-merger-fixed-point} before and after the ownership change and verifies both first-order residuals.
+A root of these equations is an equilibrium candidate. Confirming a Nash equilibrium also requires that no firm can raise profit by changing its own price vector, including deviations beyond a local neighborhood.
+The prices of the two merged products rise in that artificial market.
+That sign follows from the specified simulated demand, cost vector, ownership map, and static Bertrand closure, not from an empirical merger estimate.
+
+Longer-run merger work may allow cost changes, entry, exit, or product repositioning.
+Those responses need additional primitives and invariance claims.
+The fixed-product calculation in \cref{eq:ch07-merger-fixed-point} answers a narrower question.
+
+Return to the 1990 automobile table: a random-coefficients model can match every observed share and still yield misleading policy predictions, depending on the counterfactual being asked. A short-run price calculation relies heavily on the price instruments, market-size definition, characteristic controls, and taste distribution, which must be judged by their implied price elasticities and diversion margins; a merger additionally depends on the ownership map and pricing conduct, whereas a fuel-economy mandate can push firms into product redesign and entry outside a fixed-product policy class.
+
+Micro choice data, second-choice surveys, regional variation, or responses to past price changes can assess substitution implications that aggregate shares alone cannot test.
+With a specified conduct and cost equation, supply-side moments can add information. Misspecification in that equation also enters the joint demand estimate.
+The researcher should report how the policy target changes when the disputed restriction changes and the model is reestimated.
+
+The original automobile analysis describes its policy exercises as conditional on primitives that may themselves respond to policy \citep{BerryLevinsohnPakes1995}.
+Report that qualification with the counterfactual.
+
+
+The estimated automobile response should be read beside the residual-moment and conditioning diagnostics. Exact share inversion\idx{share inversion} supplies the mean utilities needed by the estimator; the evidence for price response comes from the restrictions imposed on unobserved quality. The observed application estimates those restrictions in a reduced specification and reports market-cluster uncertainty. Its conditional price experiment can be reproduced, while the overidentification result and covariance conditioning give concrete reasons to test richer demand specifications and alternative defended instruments before using the response for policy.
+
+An ownership intervention adds a further commitment. The portfolio pricing conditions connect diversion to margins, and the new ownership map changes the prices that satisfy them. The evidence needed for that calculation follows the path from measured market size through demand restrictions to conduct and cost.
+
+\section{Exercises}\label{exercises:ch07}
+\label{sec:ch07-exercises}
+
+
+\subsection*{Interpretation}
+
+
+  \begin{exercise}\label{ex:ch07:01}
+ A market contains two inside products with equal shares. Explain why equal shares do not imply equal diversion between them in a random-coefficients model.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch07:02}
+ Separate the role of market size from the role of the outside option. What changes in \cref{eq:ch07-observed-shares} when the researcher doubles \(H_m\) while holding unit sales fixed?
+
+\end{exercise}
+\begin{exercise}\label{ex:ch07:03}
+ State the exclusion and relevance arguments for a cost shifter used as an instrument for price in \cref{eq:ch07-mean-utility}.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch07:04}
+ Explain why exact share fit after mean utility inversion does not assess the model's substitution pattern.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch07:05}
+ List the objects held fixed in \cref{eq:ch07-merger-fixed-point}. For each object, name one merger setting in which invariance would be doubtful.
+
+\end{exercise}
+
+
+\subsection*{Derivations}
+
+
+  \begin{exercise}\label{ex:ch07:06}
+ Prove \cref{prop:ch07-fixed-point-share-fit}. Identify the step that fails when an observed share is zero.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch07:07}
+ Starting from \cref{eq:ch07-conditional-probability}, derive \cref{eq:ch07-cross-price-derivative,eq:ch07-own-price-derivative} for a common price coefficient.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch07:08}
+ Derive the adding-up restriction that combines the derivatives of all inside shares and the outside share with respect to one product's price.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch07:09}
+ Derive \cref{eq:ch07-profile-linear-estimate} from the first-order condition of the quadratic GMM criterion conditional on \(\theta_2\).
+
+\end{exercise}
+\begin{exercise}\label{ex:ch07:10}
+ Derive \cref{eq:ch07-implicit-delta-derivative} from the market-share equations.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch07:11}
+ Derive the multiproduct first-order condition in \cref{eq:ch07-bertrand-foc} and stack it to obtain \cref{eq:ch07-markup-inversion}.
+
+\end{exercise}
+
+
+\subsection*{Computation and reproducibility}
+
+
+  \begin{exercise}\label{ex:ch07:12}
+ Run the random-coefficients demand test suite. Match each assertion to an equation in this chapter and record the numerical tolerance. 
+
+\end{exercise}
+\begin{exercise}\label{ex:ch07:13}
+  Reproduce \cref{fig:ch07-blp-diversion} using its declared midpoint normal quantiles and 8,000 draws. Verify that each model matches all four baseline shares and that each vector of share changes sums to zero.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch07:14}
+ Repeat the simulated lab with 500, 2,000, and 32,000 fixed draws. Report the contraction residual separately from variation caused by numerical integration.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch07:15}
+ Replace the characteristic vector with \(x=(0,1,-1)\). Recompute the random-coefficients diversion pattern and explain the change without using baseline shares as the explanation.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch07:16}
+ Compare analytic price derivatives in the canonical random-coefficients demand implementation with centered finite differences over twenty simulated markets. State the finite-difference step and share-integration rule. 
+
+\end{exercise}
+\begin{exercise}\label{ex:ch07:17}
+ Starting from four dispersed price vectors, solve the simulated merger equilibrium. Save every termination message, final first-order residual, and maximum difference across accepted solutions.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch07:18}
+ Design an end-to-end simulated multi-market GMM experiment. Your report must distinguish the true DGP, the population moments, the sample estimator, and the computed estimator.
+
+\end{exercise}
+
+
+\subsection*{Policy report}
+
+
+  \begin{exercise}\label{ex:ch07:19}
+ Write a one-page merger report with separate lines for evidence from observed data, restrictions used to identify demand, the pricing closure, and assumptions maintained in the counterfactual environment.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch07:20}
+ Suppose marginal costs fall by 5\% after a merger. Explain why inserting the cost reduction after solving \cref{eq:ch07-merger-fixed-point} gives a different object from solving the equilibrium with the lower costs.
+
+\end{exercise}
+
+
+\chapteranswers{07}
+
+\section{Notes and further reading}
+\label{sec:ch07-reading}
+
+
+\citet{Berry1994} makes aggregate demand estimation feasible by recovering mean utilities from market shares. That inverse is conditional on the heterogeneity specification. Its success in matching shares therefore leaves the identifying question about tastes and price response to the rest of the model.
+
+\citet{BerryLevinsohnPakes1995} connect those demand responses to an oligopoly supply model in the U.S. automobile market. The joint structure makes substitution consequential for markups and costs as well as consumer choices. It also adds restrictions on pricing conduct and cost that deserve empirical scrutiny. The reduced observed specification used here supplies a complete demand-estimation calculation, while the original study raises a broader question about how demand and supply evidence discipline each other.
+
+\citet{Nevo2000} follows the implementation problem in detail, and \citet{Nevo2001} carries demand and market-power analysis into ready-to-eat cereal. Read together, they make it possible to distinguish the numerical operations required by the method from the evidence required by a particular market. \citet{BerryHaile2014} return directly to identification with market-level data, where individual substitutions remain unobserved. Exact share fit alone does not validate substitution predictions.
+
+For a storable good, a temporary sale lets households buy at the low price and consume later. Recorded sales combine consumption with inventory adjustment. \citet{HendelNevo2006} estimate a dynamic consumer-choice model with household scanner data to separate these responses. Its inventory state and expectations about future prices connect demand estimation to Chapter~\ref{ch:dynamic-programming}. A permanent price intervention requires the model's new consumption and purchase path; the temporary-sale response includes an inventory response.
+
+Instrument construction and numerical practice receive attention in \citet{ReynaertVerboven2014} and \citet{ConlonGortmaker2020}. They belong to the same inferential problem at different points: instrument restrictions provide empirical separation, and numerical accuracy preserves the criterion that uses it. Neither finer integration nor a more detailed optimizer record can establish the exclusion of product-set instruments from unobserved quality.
+
+
+The implementation includes share integration, mean utility inversion, demand derivatives, markup inversion, and equilibrium repricing. Tests check contraction residuals, demand derivatives, and pricing first-order conditions; a Nash-equilibrium claim also requires checking firms' profitable deviations from a computed price candidate. The observed application retains a versioned product file, a reduced specification, two-step GMM, cluster inference, and a conditional price experiment. Its inherited market definition, instrument exclusions, substitution specification, and supply closure remain subjects for empirical assessment. 
+
+{\raggedright
+Both supplementary modules use simulated data. The original firm-level inputs for the supplementary demand translation are unavailable; its header records a translation from summer-school MATLAB files. The redistributed driver generates simulated markets, with random price and trunk coefficients loading on the corresponding product attributes. Mean-utility inversion starts with scaled contraction updates and uses exact-share-Jacobian Newton refinements accepted when the maximum log-share residual falls. The driver checks the requested final residual before returning a solution. The compliance supplement specifies a synthetic noncooperative game and supplies no empirical collusion test. It is inspired by the expected-penalty spillovers studied by \citet{AleChiletChenLiReynaert2026}. The paper's joint proposal, participation constraints, demand estimation and empirical welfare calculation are outside that implementation. The computed high-violation Nash equilibrium describes the specified noncooperative game.
+\par}

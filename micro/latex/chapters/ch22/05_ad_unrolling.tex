@@ -1,0 +1,65 @@
+\section{Automatic differentiation and nonsmooth economic choices}
+\label{sec:ch25-ad-unrolling}
+\label{sec:ch25-nonsmoothness}
+
+Once a share or likelihood calculation has been written as differentiable operations, automatic differentiation applies the chain rule to its program. It differentiates the executed operations, including numerical approximations, by the chain rule and introduces no finite-difference step. Choosing forward mode, reverse mode or an implicit rule therefore follows the object being differentiated and the cost of retaining its intermediate states.
+
+
+Forward-mode AD computes directional derivatives by propagating dual numbers
+through the computation. A dual number is a pair $(x, \dot{x})$ where $x$ is the
+primal value and $\dot{x}$ is its derivative with respect to a chosen direction
+$u \in \R^d$. Each elementary operation is augmented with its tangent:
+\begin{equation}
+    f(x, y) = x \cdot y \implies
+    \dot{f} = \underbrace{\dot{x} \cdot y}_{\text{first input effect}} + \underbrace{x \cdot \dot{y}}_{\text{second input effect}}.
+\end{equation}
+A single forward pass with input $\dot{\theta} = u$ computes the directional
+derivative $\nabla Q(\theta) \cdot u$ in addition to the function value $Q(\theta)$.
+To compute the full gradient $\nabla Q \in \R^d$, forward-mode AD must be
+run $d$ times, once for each standard basis direction $e_k$. The cost of the full
+gradient is therefore $O(d)$ forward passes, matching the directional-pass count of finite differences and introducing
+no finite-difference truncation error.
+
+Forward-mode AD is most efficient when the output dimension exceeds the input
+dimension: for a function $F: \R^n \to \R^m$ with $m \gg n$,
+$n$ forward passes compute the full $m \times n$ Jacobian at cost $O(n)$ passes.
+This situation arises in BLP when differentiating market shares (the output, dimension
+$JT$ for $J$ products and $T$ markets) with respect to a small number of parameters.
+
+
+Reverse-mode AD (backpropagation) computes the gradient of a scalar output with
+respect to all inputs in a single backward pass, at a cost proportional to the
+forward pass. It proceeds by first executing the computation in the forward direction,
+recording the operations and intermediate values in a computation graph (the tape),
+and then traversing the graph backward, computing vector-Jacobian products:
+\begin{equation}
+    \bar{x}_i = \underbrace{\sum_j \bar{x}_j \frac{\partial x_j}{\partial x_i}}_{\text{accumulated adjoint}},
+\end{equation}
+where $\bar{x}_j = \frac{\partial L}{\partial x_j}$ is the adjoint (gradient of the
+loss with respect to node $j$). Starting from $\bar{L} = 1$, the backward pass
+accumulates adjoints for every intermediate variable back to the inputs $\theta$.
+
+A hypothetical backward cost of 2 to 5 forward passes would make its incremental work 4 to 10 times smaller than $d=20$ separate forward directional passes, or 8 to 20 times smaller than $2d=40$ central-difference solves. These ratios exclude the shared primal calculation and other overhead. For a scalar output, reverse-mode arithmetic has no factor of $d$ from repeated parameter directions. Memory, primitive derivatives and implementation determine its actual cost.
+
+
+JAX \citep{BradburyEtAl2018} is a Python library for high-performance numerical
+computing with composable function transformations.
+
+For a scalar function, \texttt{grad} computes a reverse-mode gradient. The \texttt{jit} transform compiles through XLA for CPU, GPU or TPU, while \texttt{vmap} batches evaluations without explicit loops. The \texttt{jacfwd} / \texttt{jacrev} transforms form forward- or reverse-mode Jacobians. These operations compose: \texttt{grad(jit(f))} differentiates the compiled function, \texttt{vmap(grad(f))} batches gradients, and \texttt{jacfwd(jacrev(f))} combines modes for a Hessian.
+
+In JAX, the researcher can write the structural model in NumPy-style Python
+and obtain program derivatives through supported operations.
+The BLP inner contraction, the Bellman iteration, and the distribution iteration
+can all be implemented as JAX functions. The \codepath{jax.lax.while_loop} primitive represents a loop with fixed-shape carried state; the \href{https://docs.jax.dev/en/latest/_autosummary/jax.lax.while_loop.html}{JAX documentation} specifies that it is not directly reverse-mode differentiable. A supported custom JVP/VJP rule can instead differentiate the converged residual implicitly, as in Section~\ref{sec:ch25-fixed-points}, with its own solution and derivative residual checks.
+
+
+In PyTorch's eager mode, operations build the computation graph as they execute. This supports data-dependent branching and early stopping, with runtime graph-construction overhead. Its neural-network training tools support learned value functions and surrogate components embedded in an estimator.
+
+The \texttt{autograd} engine supports custom \texttt{Function} classes with
+user-defined forward and backward methods, enabling the same IFT-based gradient
+as the JAX custom VJP approach. \texttt{torch.func} (functorch) adds composable
+function transforms similar to JAX's, including \texttt{grad}, \texttt{vmap}, and
+\texttt{jacrev}.
+
+
+Choose the framework that represents the model and its derivative rules clearly, then measure compilation, runtime and memory on that implementation. Functional transforms can suit repeated numerical maps; custom backward rules and learned components may motivate another organization. Validate the economic derivative independently of the chosen framework.

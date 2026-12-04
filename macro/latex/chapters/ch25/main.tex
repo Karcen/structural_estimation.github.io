@@ -1,0 +1,292 @@
+\chapter{Firm dynamics, misallocation, and environmental policy}\label{ch:25}\chaptercode{25}
+
+\lettrine{A}{} plant chooses output after observing its productivity and market prices, while its owner decides before each period begins whether to continue operating and prospective entrants weigh startup value against entry costs. Because an environmental policy acts across all three margins, interpreting changes in aggregate output or emissions requires a framework that keeps operating, selection, and entry decisions distinct in time.
+
+Under stationary wages and product prices, competitive plants facing decreasing returns, idiosyncratic productivity, and a fixed operating cost choose whether and how much to produce, and those conditional profits determine the value of entry before market clearing fixes industry scale. Environmental charges add abatement and adoption margins to that sequence, whereas the electricity application replaces static operation with network-constrained dispatch and feeds its nodal revenues into forward-looking capacity entry.
+
+\begin{learningobjectives}
+Derive operation, exit, and entry from a stated timing convention; construct an unnormalized stationary firm measure; solve a conditional reallocation benchmark; distinguish technological productivity from revenue measurements; derive operating and investment responses to environmental charges; and connect dispatch, entry, resource accounting, and the evidence needed for a policy comparison.
+\end{learningobjectives}
+
+\section{Production and continuation decisions at given prices}
+
+Let $z>0$ denote productivity at the beginning of a period. An operating plant produces $zn^\alpha$ with labor $n\geq0$, where $0<\alpha<1$. The product price $p$ and wage $w$ are strictly positive. The operating cost $f>0$ is paid only when the plant operates. Productivity follows a Markov transition kernel $P(z,dz')$. Exit occurs before production and gives a payoff of zero. Owners discount future profits by $0<\beta<1$. The benchmark initially has no independent destruction shock, so a surviving plant reaches the next decision date with probability one.
+
+The static input problem at an operating plant is
+\begin{equation}\label{eq:25-profit}
+ \pi(z;p,w)=\max_{n\geq0}\{pzn^\alpha-wn-f\}.
+\end{equation}
+For an interior solution, differentiate variable profit with respect to labor. The first derivative is $p\alpha zn^{\alpha-1}-w$, and the second derivative is $p\alpha(\alpha-1)zn^{\alpha-2}<0$. Marginal product becomes arbitrarily large near zero and tends to zero as labor grows. Strict concavity and these boundary properties give a unique positive labor choice. Solving the first-order condition gives
+\begin{equation}\label{eq:25-labor}
+ n(z)=\left(\frac{\alpha pz}{w}\right)^{\frac{1}{1-\alpha}},
+ \qquad
+ \pi(z)=(1-\alpha)pz
+ \left(\frac{\alpha pz}{w}\right)^{\frac{\alpha}{1-\alpha}}-f.
+\end{equation}
+The profit expression follows by multiplying the first-order condition by $n$: the wage bill equals $\alpha$ times sales. The remaining share of sales is the surplus available to cover the fixed cost. Productivity changes variable scale and this operating surplus; the fixed cost changes the decision to operate without entering the conditional labor first-order condition.
+
+At the start of the period the owner compares operation with exit. The value before making that comparison satisfies
+\begin{equation}\label{eq:25-value}
+ V(z)=\max\left\{0,
+ \underbrace{\pi(z)}_{\text{current profit}}
+ +\underbrace{\beta\int V(z')P(z,dz')}_{\text{continuation value}}
+ \right\}.
+\end{equation}
+The future value includes the option to exit at the next date. Consequently it is nonnegative. A positive current profit therefore establishes a positive operating value. A plant with negative current profit can continue when its expected future opportunities cover the current loss. This argument uses the ability to retain a productive opportunity by operating today. An alternative model permitting costless suspension would add a suspension option and a separate transition law for inactive plants.
+
+For a finite productivity grid, profits are finite and $P$ is a nonnegative matrix with each row summing to one. The Bellman operator in \eqref{eq:25-value} is a contraction in the maximum norm. To see this, the difference of two maxima is bounded by the largest difference of their corresponding alternatives. The exit alternatives agree, and the operating alternatives differ by $\beta P(V-W)$. Each row average has absolute value at most $\|V-W\|_\infty$. Hence the operator contracts by $\beta$. The finite vector space is complete, so it has a unique fixed point. Chapter~\ref{ch:05} supplies the full contraction argument, and Appendix~\ref{app:certificates} gives the residual certificate used to assess its numerical solution.
+
+A cutoff description adds restrictions on the transition law. Suppose profits increase with $z$ and $P$ maps increasing functions into increasing functions. Starting value iteration at zero, the expected continuation value is increasing at every iteration. Taking the maximum with zero preserves this property. The limit is increasing, and the operating surplus $\pi+\beta PV$ is increasing. The active set is then an upper set in productivity. These premises identify the reason a single cutoff exists. With technology-specific costs or nonmonotone transitions, the active set can contain several separated regions and the program must retain an indicator for each state.
+
+Let $s_i\in\{0,1\}$ identify operation at grid state $i$. At exact indifference, a rule for operating or exiting determines $s_i$. The choice has no effect on the value at that state, and it can affect the measure of active firms when the state has positive mass. Numerical programs also require a practical comparison tolerance. A cutoff that changes when the tolerance moves by several orders of magnitude calls for tighter value calculations near indifference. Value accuracy and active-set accuracy are related through the distance of operating surplus from zero.
+
+An independent destruction probability $\delta_f\in[0,1)$ changes the continuation term to $\beta(1-\delta_f)PV$. Destruction occurs after current production. Current conditional labor demand is unchanged; the discounted opportunity to produce again becomes smaller. The companion adopts this timing and includes positive destruction. Keeping the destruction probability outside current profit prevents the accidental removal of production by firms that are destroyed only after producing. The effective contraction modulus becomes $\beta(1-\delta_f)$.
+
+Comparative statics at fixed prices have a direct interpretation. A higher operating cost reduces operating surplus and can close marginal plants. A higher wage reduces conditional labor demand and current profits. A more persistent high-productivity state raises the value of maintaining access to future production. The effect of a transition change requires its full conditional distribution: a rise in average productivity can arrive with extra downside risk near the exit boundary. The expectation in the Bellman equation determines the relevant comparison.
+
+With prices and expected conditions fixed, the plant chooses operation and continuation. To obtain an aggregate response, add entry and the labor-market condition determining wages and industry scale. The resulting equilibrium can change the prices the plant takes as given.
+
+\section{Entry, occupation measures, and the scale of the industry}
+
+A prospective entrant pays $c_e>0$ in final-good units before drawing productivity from a probability vector $\nu$. It draws at the beginning of its first operating period and can immediately choose to exit or produce. The expected gross value of entering is $\nu^{\mathsf T}V$. If entry mass is strictly positive, competition among potential entrants implies
+\begin{equation}\label{eq:25-entry}
+ \underbrace{\int V(z)\nu(dz)}_{\text{expected entrant value}}
+ =\underbrace{c_e}_{\text{entry resource cost}}.
+\end{equation}
+Free entry concerns expectations before the draw. A realized successful entrant can earn a value above the entry cost. Unsuccessful draws and later destruction contribute to the ex ante comparison. Estimating an entry cost from the profits of surviving entrants alone selects firms whose realized histories were favorable.
+
+The complete entry condition also covers zero entry. With $M\geq0$ denoting entry mass, it is
+\begin{equation}\label{eq:25-rev-entry-kkt}
+ M\geq0,\qquad c_e-\nu^{\mathsf T}V\geq0,
+ \qquad M(c_e-\nu^{\mathsf T}V)=0.
+\end{equation}
+The second inequality prevents a profitable unused opportunity for an infinitesimal entrant. The product condition permits positive entry only when that opportunity has zero net value. Existing firms can continue in a state with zero new entry because their sunk entry costs have already been paid. The relevant continuation comparison is the avoidable operating cost, which is built into \eqref{eq:25-value}.
+
+Define $\mu_t$ as the measure of firms after current entrants have drawn productivity and before the operating decision. Its total mass is endogenous. The active-firm measure is $s(z)\mu_t(dz)$, so a newly drawn entrant that immediately exits is included in $\mu_t$ and excluded from current output. For the initial no-destruction model, the next-date measure satisfies
+\begin{equation}\label{eq:25-distribution}
+ \mu_{t+1}(B)=\int s(z)P(z,B)\mu_t(dz)+M_{t+1}\nu(B).
+\end{equation}
+This definition fixes what an entry or exit count means. Registered entrants, productivity draws, and plants reporting positive production are three different measurements. A panel's coverage convention belongs in the observation equation for firm counts.
+
+On a finite grid let $S_{ij}=s_iP_{ij}$, with rows indexing origin states. When independent destruction is present, replace this with $S_{ij}=(1-\delta_f)s_iP_{ij}$. Treat $\mu$ and $\nu$ as column vectors. Stationarity gives $\mu=S^{\mathsf T}\mu+M\nu$. If the spectral radius of $S$ is below one, the solution is
+\begin{equation}\label{eq:25-measure}
+ \mu=M(I-S^{\mathsf T})^{-1}\nu
+ =M\sum_{j=0}^{\infty}(S^{\mathsf T})^j\nu.
+\end{equation}
+The term with $j=0$ is the current entrant cohort. The term with $j=1$ is its surviving distribution one period later. Summing all ages gives the occupation measure produced by a continuing flow of entrants. The inverse exists because powers of a finite matrix with spectral radius below one converge to zero and its geometric series converges.
+
+\begin{proposition}[Occupation and entry-exit balance]\label{prop:25-rev-occupation}
+Suppose $S$ is finite, nonnegative, and substochastic, with spectral radius below one. For $M\geq0$ and probability vector $\nu$, \eqref{eq:25-measure} is the unique nonnegative stationary measure. If $\mathbf 1$ is the vector of ones, its exit flow is $\mathbf 1^{\mathsf T}(I-S^{\mathsf T})\mu=M$.
+\end{proposition}
+\begin{proof}
+Every power of $S^{\mathsf T}$ has nonnegative entries, so the convergent series defines a nonnegative measure. Multiplying the series by $I-S^{\mathsf T}$ cancels consecutive terms and leaves $M\nu$. Thus it solves stationarity. If two stationary measures existed, their difference $d$ would satisfy $(I-S^{\mathsf T})d=0$. Invertibility implies $d=0$. Finally multiply the stationary equation by $\mathbf1^{\mathsf T}$. The entrant probabilities sum to one, giving the displayed flow identity.
+\end{proof}
+
+The occupation measure for $M=1$ determines composition and expected lifetime independently of industry scale. To determine scale, specify which markets clear. In a sectoral model, wages can be taken from the rest of the economy and the product price can clear demand. Free entry then determines a price, and product demand determines $M$. In the companion's labor-only macroeconomic embedding, the product is the numeraire, aggregate labor supply is one, and free entry determines $w$. Suppose labor demand per unit of entrant flow is strictly positive. Labor clearing then gives
+\begin{equation}\label{eq:25-rev-entry-scale}
+ M=\frac{1}{\sum_i s_i n_i\widehat\mu_i},
+ \qquad \widehat\mu=(I-S^{\mathsf T})^{-1}\nu.
+\end{equation}
+The denominator is labor demand per unit of entrant flow, measured in labor-periods per entrant. Its reciprocal makes $M$ entrants per period consistent with a labor resource of one per period.
+
+For costs paid in final goods, aggregate resources in this embedding satisfy
+\begin{equation}\label{eq:25-resource}
+ C=\underbrace{\sum_i s_i z_i n_i^\alpha\mu_i}_{\text{gross production}}
+ -\underbrace{f\sum_i s_i\mu_i}_{\text{operating resources}}
+ -\underbrace{c_eM}_{\text{entry resources}}.
+\end{equation}
+The fixed cost is charged to active firms, including newly active entrants. The entry cost is charged to all productivity draws, including unsuccessful ones. A regulatory payment rebated to households is a transfer and enters their budgets. A fee financing real screening or construction uses resources. The classification follows the economic use of the payment, and it determines the welfare account.
+
+On a fixed active set with differentiable survival, transitions, entry, and entrant composition, comparative statics follow by differentiating the stationary equation:
+\begin{equation}\label{eq:25-rev-mass-derivative}
+ (I-S^{\mathsf T})\,d\mu
+ =(dS^{\mathsf T})\mu+\nu\,dM+M\,d\nu.
+\end{equation}
+The three sources are incumbent survival and transitions, the entry flow, and entrant composition. A carbon policy changes $S$ when its current-profit effect moves the operating boundary. At a discrete boundary this map is piecewise smooth. The derivative within an unchanged active set describes one region; a finite reform can cross regions and needs newly solved operating decisions.
+
+When exit is rare, an entrant produces for many periods and generates a large occupation measure. A small entry flow can then sustain a given labor resource. Survival-probability errors accumulate through that persistence. Inspect the inverse in \eqref{eq:25-measure} and the resulting aggregate sensitivity before estimating entry costs. The occupation calculation establishes how the observed survival process reaches industry scale.
+
+\section{Reallocation benchmarks and the measurement of productivity}
+
+A conditional allocation problem makes the meaning of a productivity gain precise. Hold a finite population of plants fixed, let each have technology $z_i n_i^\alpha$, and allocate a common labor resource $L>0$. The planner maximizes gross production. There are no emissions, operating choices, or investment costs in this initial comparison. The Lagrangian is $\sum_i z_i n_i^\alpha+\lambda(L-\sum_i n_i)$. At its interior optimum,
+\[
+ \alpha z_i n_i^{\alpha-1}=\lambda
+ \quad\Longrightarrow\quad
+ n_i=\left(\frac{\alpha z_i}{\lambda}\right)^{\frac{1}{1-\alpha}}.
+\]
+Sum these expressions and impose labor clearing. Dividing each labor demand by that sum removes the common multiplier. Substitution into production yields
+\begin{equation}\label{eq:25-efficientallocation}
+ n_i^*=\frac{z_i^{\frac{1}{1-\alpha}}}
+ {\sum_j z_j^{\frac{1}{1-\alpha}}}L,
+ \qquad
+ Y^*=\left(\sum_j z_j^{\frac{1}{1-\alpha}}\right)^{1-\alpha}L^\alpha.
+\end{equation}
+Strict concavity establishes the unique maximizing allocation, giving a level comparison conditional on the technologies, labor resource, and fixed population. Entry and technology adoption require additional choices before it becomes a long-run welfare comparison.
+
+For the labor-only comparison at fixed $L$, suppose plant $i$ retains $1-\tau_i>0$ of sales. Its labor condition becomes $(1-\tau_i)p\alpha z_i n_i^{\alpha-1}=w$, and labor clearing assigns shares proportional to $[(1-\tau_i)z_i]^{\frac{1}{1-\alpha}}$. In the absence of an offsetting preexisting distortion, unequal wedges move shares away from the gross-output optimum. A common wedge preserves relative shares. Evaluate production at the altered shares and compare it with $Y^*$ to measure that loss.
+
+The framework of \citet{HsiehKlenow2009} connects revenue-product dispersion to conditional allocation gains under explicit production and demand assumptions. A measured revenue product includes the price received for output. If firms sell products of different quality or face different demand, equal physical marginal products need not correspond to equal measured revenue products. A dataset containing sales and inputs without firm-level prices combines production and valuation in its residual. The identification argument must specify which component the residual represents.
+
+Input endogeneity creates a second issue. Suppose a plant observes its productivity before hiring and the researcher observes a noisy productivity proxy. Labor and the regression error are then correlated. Survival creates another selection rule because the same productivity affects whether the plant remains in the sample. \citet{OlleyPakes1996} develop an investment-based framework addressing productivity and selection under its stated timing and invertibility assumptions. The observation pattern of investment, operation, and exit determines whether that approach can supply the productivity object required by an allocation calculation.
+
+A simple measurement decomposition clarifies the demand problem. Let actual production be $q_i=z_i n_i^\alpha$, and let the researcher observe revenue $r_i=p_iq_i$. The log residual from sales after removing $\alpha\log n_i$ is $\log p_i+\log z_i$. Any inference treating this sum as technological productivity imposes a restriction on prices. A carbon policy can change $p_i$ through product demand and $z_i$ through adoption. The same change in the sales residual can therefore arise through different mechanisms with different welfare implications.
+
+Selection data provide useful extra restrictions. Entry counts discipline the value before the productivity draw. Exit rates by productivity and age discipline the continuation margin. Employment and sales conditional on operation discipline variable scale. A single aggregate plant count combines these margins. A model matching that count can obtain the right total through too many entrants and too much exit. Separate flow and conditional-scale observations can distinguish those explanations.
+
+\begin{example}\label{ex:25-worked}
+Let $\alpha=\frac12$, $z_1=1$, $z_2=2$, and $L=5$. Equation~\eqref{eq:25-efficientallocation} allocates labor in proportion to squared productivity, giving $n_1=1$ and $n_2=4$. Gross output is $1\sqrt1+2\sqrt4=5$. Equal employment produces $3\sqrt{\frac52}$, a smaller quantity because the higher-productivity plant receives too little labor.
+
+Suppose the first plant is clean and the second emits $\xi$ per unit of output. A carbon charge $\tau_E$ changes the second plant's effective revenue productivity to $2(1-\tau_E\xi)$ when $0\leq\tau_E\xi<1$. The labor shares now depend on the squares of those effective productivities. The charge moves labor toward the clean plant. If the charge equals constant marginal environmental damage, this allocation maximizes output net of that damage under the fixed-population assumptions. The gross-output comparison and the environmental welfare comparison evaluate different specified objectives.
+\end{example}
+
+For a policy comparison, specify technology, emissions intensity, charge incidence, and revenue use first. Solve the allocation and evaluate output, emissions, and real resources in common units. A production conclusion follows from the physical-output change. A welfare conclusion follows after applying the stated value of emissions and implementation resources. The objective therefore determines how the computed allocation is ranked.
+
+\section{Environmental charges, adoption, and fiscal incidence}
+
+Extend a plant's state to $(z,k,h)$, where $k$ is installed capital and $h$ records technology. Installed capital is inherited when current production is chosen. Let baseline emissions be $E(z,n,k,h)$ and current abatement be $b$. Assume $0\leq b\leq E$, abatement cost $\Psi(b)$ is differentiable and convex, and a charge $\tau_E\geq0$ is paid on remaining emissions. At fixed output and input prices, the operating problem becomes
+\begin{equation}\label{eq:25-carbon}
+ \pi=\max_{n,b}\{pF(z,n,k,h)-wn-\Psi(b)
+ -\tau_E[E(z,n,k,h)-b]-f\}.
+\end{equation}
+An interior abatement choice satisfies $\Psi'(b)=\tau_E$. For labor, the condition is $pF_n=w+\tau_E E_n$ when the relevant abatement constraint is slack. These conditions identify the operating margin: the plant saves the emissions payment on an additional unit abated and pays the emissions cost of an additional unit of labor.
+
+With abatement bounded by physical emissions, compare the charge with marginal abatement cost at both boundaries. Under $\Psi'(0)>\tau_E$, choose zero abatement; under $\Psi'(E)<\tau_E$, choose full abatement. For quadratic cost $\Psi(b)=\frac{\gamma}{2}b^2$ and fixed baseline emissions, the solution is $b=\min\{E,\frac{\tau_E}{\gamma}\}$. If the unconstrained choice exceeds $E$, the upper boundary selects $b=E$. These conditions preserve the feasible emissions account in the policy response.
+
+Adoption is a separate intertemporal decision. Suppose paying $K_h$ converts the plant to a cleaner technology at the next date. Let $V^D$ and $V^C$ denote values for dirty and clean technology before current operation. If adoption is chosen after current production and conversion survives with the plant, the adoption comparison at that point is
+\[
+ \underbrace{\beta(1-\delta_f)\E[V^C(z',k')]}_{\text{clean continuation value}}
+ -K_h
+ \ \geq\
+ \underbrace{\beta(1-\delta_f)\E[V^D(z',k')]}_{\text{dirty continuation value}}.
+\]
+The subscripts below the braces identify future value in the two technologies. Current profit cancels only under the stated timing and a common current operating decision. If conversion stops current production or changes current abatement, the comparison must include those current consequences.
+
+An announced future carbon charge changes adoption incentives before it changes the current operating charge. Expected future profits enter the adoption value through every future date. A temporary subsidy and a permanent charge can produce the same immediate net investment payment and different continuation values. Investment dates, technology histories, and the policy information available when investment was chosen help identify the expectations channel. Current emissions alone provide limited information about that distinction.
+
+A finite-state adoption model can be solved by adding technology to the state and adding adoption to the choice set. The transition matrix then depends on the choice. Conditional on installed capital and technology, static labor and abatement can be solved before evaluating discrete options. With the stated timing, this nesting reduces repeated static calculations. For adoption that changes current constraints, the discrete comparison uses every feasible joint combination. A shortcut based on separate unconstrained optima can exclude the economically relevant combination near a capacity or emissions limit.
+
+Revenue recycling determines aggregate incidence. If emissions payments finance a household transfer, the household budget includes that transfer. If they reduce a payroll tax, the cost of employing labor changes. If they finance a production subsidy, operating revenue changes. With endogenous wages and household demand, these fiscal choices alter plant profitability and entry. The policy definition therefore includes the charge and its budget closure. A statement about one closure applies to the household incentives and resource accounts generated by that closure.
+
+A welfare account distinguishes resource use from transfers. Abatement uses goods or labor and lowers resources available for other purposes. A rebated emissions payment moves purchasing power between the plant and the household. The welfare objective includes environmental damage according to the environmental damage function. Measured gross domestic product records its own production boundary. For a representative household and constant marginal damage $d_E$, a stationary flow welfare comparison can be written in consumption units as net consumption minus $d_E$ times emissions, subject to the model's utility specification. A dynamic comparison discounts the full transition and includes adoption costs at their actual payment dates.
+
+When operation, adoption, and entry interact, fix the decomposition order and the margins held frozen before computing components. One sequence changes operation at the original population and then releases adoption and entry. Another releases entry earlier. Their intermediate gains can differ. Comparing the fully solved baseline and reform under common equilibrium selection gives the total effect; the stated frozen margins define each conditional component.
+
+\section{Dispatch constraints and the value of renewable entry}
+
+Installed electricity generation has an operating problem defined by hourly demand, production costs, and transmission limits. Under competitive dispatch with convex costs, a system operator minimizes total production cost subject to physical balance and capacity. For a two-region model without losses, let $x$ be flow from region one to region two and let $F\geq0$ be line capacity. The problem is
+\begin{equation}\label{eq:25-dispatch}
+ \begin{aligned}
+ \min_{q_1,q_2,x}\;&C_1(q_1)+C_2(q_2)\\
+ \text{subject to}\;&q_1-x=D_1,\quad q_2+x=D_2,\\
+ &-F\leq x\leq F,\quad q_1,q_2\geq0.
+ \end{aligned}
+\end{equation}
+Capacities of individual generators can be added as further inequalities. The first investigation holds those capacities fixed, defining a conditional operating comparison over the same demand and cost fundamentals.
+
+Let $\lambda_1$ and $\lambda_2$ multiply $D_1-q_1+x=0$ and $D_2-q_2-x=0$. Let $\eta_+,\eta_-\geq0$ multiply $x-F\leq0$ and $-x-F\leq0$. For positive unconstrained generation, stationarity gives $C_1'(q_1)=\lambda_1$ and $C_2'(q_2)=\lambda_2$. Differentiating with respect to flow gives $\lambda_1-\lambda_2+\eta_+-\eta_-=0$. At a slack line both capacity multipliers are zero, so nodal prices agree. At an export constraint with $x=F$ and the reverse constraint slack, the price difference is $\lambda_2-\lambda_1=\eta_+\geq0$.
+
+The envelope derivative of minimized operating cost with respect to $F$ is $-\eta_+-\eta_-$. It is nonpositive where the value function is differentiable. A direct set argument gives the same weak comparison without differentiability: increasing $F$ leaves every previously feasible dispatch available, so the new minimized cost cannot be higher. This conclusion concerns production costs at fixed capacities and demand. Construction resources enter the investment evaluation at the next stage.
+
+For linear costs $C_1(q)=10q$, $C_2(q)=30q$, $D_1=1$, and $D_2=2$, unlimited generation makes region one the cheaper source. For $0\leq F\leq2$, optimal flow is $x=F$, generation is $(1+F,2-F)$, and cost is $70-20F$. After $F=2$, all demand can be supplied by region one and the operating cost remains thirty. The marginal benefit is therefore twenty within the constrained range and zero beyond it. This piecewise value function explains why a derivative at one capacity does not value a large expansion crossing the uncongested boundary.
+
+Renewable investment requires expected revenue at the times and locations when a plant produces. Let $a_h$ denote output per unit of capacity in hour $h$, let $\lambda_h$ be the local price, and let $c_h$ denote variable operating cost. If one unit costs $K_R$ to construct and lasts for a stated sequence of periods, its entry value is the expected discounted sum of $(\lambda_h-c_h)a_h$, adjusted for curtailment and survival. The free-entry condition compares this value with $K_R$. Average annual prices alone omit the covariance between price and renewable availability.
+
+Transmission can reduce curtailment and move renewable output toward higher-valued demand. New renewable entry then changes hourly generation and prices. Solving the entry condition at old prices ignores that feedback. Under an interior competitive entry equilibrium, capacity expands until its expected marginal revenue covers construction cost. At a zero-entry corner, the corresponding inequality applies. A constrained site, connection queue, or financing limit introduces an additional scarcity value whose interpretation needs the relevant institutional rule.
+
+\citet{GonzalesItoReguant2023} connect dispatch and renewable entry using observations and cost recovery for Chilean market integration. The two-region example uses the declared linear costs, demands, and fixed generation capacities. Solving its dispatch problem gives an exact constructed capacity shadow value and an analytic check for an implementation.
+
+At hourly frequency, line congestion predicts nodal price gaps when low-cost transfers are constrained. Renewable availability predicts generation conditional on weather and daylight, and entry predicts planned and installed capacity after expected revenue changes. Compare those records using common fuel, demand, and hydrology controls. Their conditional patterns assess the operating and investment blocks separately. Annual expenditure combines the price and quantity movements from all three mechanisms.
+
+\section{Estimation, implementation, and the policy comparison}
+
+For a producer panel, specify how operation becomes an observed record: coverage probabilities, productivity proxies, sales and labor errors, and exit indicators. A disappearance can mean closure, a reporting threshold, or failed linkage. Each event enters a different likelihood contribution. Aligning coverage and policy exposure before estimation gives the Bellman decisions an observation law, especially when exposure varies with plant size.
+
+Parameters governing different margins need corresponding variation. Fixed operating costs and persistence affect exit near the value boundary. Entry cost and entrant productivity affect the number and composition of new plants. Variable production elasticity affects labor and output conditional on operation. Wages, product demand, and industry scale interact through equilibrium. Jointly estimating these parameters from a single aggregate output series can leave many compensating combinations. A richer panel can provide conditional input demand, cohort survival, and entrant-size moments with distinct sensitivities.
+
+For a stationary minimum-distance design, construct model moments using the same potential and active measures as the data definitions. An exit rate defined relative to active firms at the end of the previous period uses a different denominator from immediate exits among all productivity draws. Employment-weighted productivity uses labor weights; a firm-count distribution uses unit weights. The moment vector should retain these weights explicitly.
+
+The Python companion solves a calibrated finite-state example through four nested objects. At a trial wage, it solves plant values, conditional labor demand, and operation. It adjusts the wage until expected entrant value equals entry cost. It constructs the substochastic incumbent matrix and solves the unit-entry occupation measure. It scales entry so aggregate labor equals one. The reported free-entry, labor-market, and Bellman residuals concern these separate operations. The parameter values and diagnostics appear in Appendix~\ref{app:record}.
+
+The calibrated benchmark has forty-one productivity points, discount factor $0.95$, destruction probability $0.08$, operating cost $0.35$, entry cost one, and labor elasticity $0.65$ in the maintained implementation. At these inputs, the nested solution gives the wage, entry mass, and productivity composition of the finite-state equilibrium. The figure plots that calibrated selection calculation.
+
+Validation starts with consequences derived independently of the numerical iteration. At conditional labor demand, the wage bill must equal $\alpha$ times sales. The Bellman solution must satisfy the operation and exit inequalities. The stationary measure must reproduce itself under the incumbent transition plus entry. The lost incumbent mass must equal entrant mass. Labor clearing and the goods resource identity use the unnormalized measure. A normalized histogram is reserved for composition and cannot replace the measure in these aggregate equations.
+
+Grid refinement is particularly informative near the operating boundary. A fine grid elsewhere can leave exit rates inaccurate when many plants lie close to indifference. Compare the active set and the entrant occupation measure under a refined grid that resolves this region. A tighter value tolerance addresses iteration error at a fixed grid. A richer productivity grid addresses state approximation. A different transition process addresses a modeling restriction.
+
+For environmental extensions, save production, emissions, abatement resources, adoption resources, entry resources, transfers, and welfare by the same dates and units. Reconstruct the resource account before interpreting a gain. For electricity extensions, save dispatch, balance residuals, line multipliers, renewable availability, entry values, and capacity. The fixed-capacity and entry-adjusted comparisons use the same exogenous fundamentals, isolating the effect of endogenous investment within the model.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{../results/figures/firm_distribution.pdf}
+\caption{Calibrated firm-selection illustration. Productivity probabilities and operating decisions describe the finite-state entry-and-exit benchmark. The plotted composition is generated by the stated calibration and stationary occupation measure.}\label{fig:25-firms}
+\end{figure}
+
+Under fixed wages and expenditure, the plant and occupation problems answer a conditional industry question. To evaluate the macroeconomic effect, close household income, labor supply, saving, and the public budget, then solve endogenous prices. The same plant timing, entry values, and observation definitions enter that larger system. Its additional resource and income responses complete the aggregate policy comparison.
+
+\section{Irreversible adoption, selection, and the information in a firm panel}\label{sec:25-short-core}\label{t7:section7:25:start}
+
+Consider a plant choosing whether to install a cleaner machine. Productivity lies in $i\in\{1,\ldots,m\}$ and follows $P$. Installed technology has status $d=1$ and the original technology $d=0$. At stationary known prices and policy, installation is irreversible and both technologies remain feasible at every productivity state. Keep plants operating throughout this analytical extension and let independent destruction occur after production with probability $\delta_f\in(0,1)$. With owner discount $\beta\in(0,1)$, the effective continuation factor is $b=\beta(1-\delta_f)<1$. These premises isolate adoption and future industry composition from endogenous exit.
+
+Let optimized operating profits be $\pi_i^0$ and $\pi_i^1$, with $\pi_i^1\geq\pi_i^0$. A dirty plant observes current installation cost $\kappa\geq0$ before choosing; conditional on $i$ it is distributed as $H_i$, independently of future productivity, destruction, and other dates. The researcher observes technology and adoption without observing $\kappa$. Installation is paid for immediately and changes current production, so the current value difference determines the adoption threshold. A construction delay belongs in a separate pending-installation state.
+
+Write $V_i^1$ for the value of an installed plant and $V_i^0$ for the value of a dirty plant before drawing its current cost. With $A_i^d=\pi_i^d+b(PV^d)_i$, the Bellman equations are
+\begin{align}
+ V_i^1&=\underbrace{\pi_i^1}_{\text{installed operating profit}}
+          +\underbrace{b(PV^1)_i}_{\text{surviving continuation}},\label{eq:25-adoption-clean}\\
+ V_i^0&=\int\max\{A_i^0,A_i^1-\kappa\}\,dH_i(\kappa).
+ \label{eq:25-adoption-dirty}
+\end{align}
+The two value vectors form a finite joint Bellman system. For two candidate pairs of vectors, taking a maximum and then an expectation changes values by at most $b$ times their largest coordinate difference. The joint operator is therefore a contraction. Its unique solution determines the adoption rule under the stated stationary environment. With the dirty option available, the maximized payoff lies between its finite payoff and the largest of the two costless operating payoffs. These bounds keep the Bellman operator finite for an unbounded nonnegative installation-cost distribution.
+
+Define the installed advantage $G_i=V_i^1-V_i^0$ and the gain before paying the realized installation cost $D_i=A_i^1-A_i^0$. Installed status weakly dominates dirty status because it provides the same future production possibilities without requiring an installation payment. One can verify this ordering by starting both value iterations at the same vector: the installed iterate is at least as large at every subsequent iteration, using $\pi^1\geq\pi^0$ and $\kappa\geq0$. Their limits satisfy $G_i\geq0$. Consequently
+\begin{equation}\label{eq:25-adoption-threshold}
+ D_i=\underbrace{\pi_i^1-\pi_i^0}_{\text{current profit gain}}
+       +\underbrace{b(PG)_i}_{\text{future installed advantage}}
+       \geq0,
+ \qquad a_i(\kappa)=\mathbf1\{\kappa\leq D_i\}.
+\end{equation}
+The adoption probability among dirty plants is $p_i=H_i(D_i)$. At an atom of $H_i$, the equality convention in the indicator is part of the model. A continuous cost distribution removes this probability-mass issue.
+
+A panel supplies transition information in addition to the cross-sectional technology share. Conditional on a dirty plant's observed state $i_t$ and on its presence at the decision date, its adoption likelihood is Bernoulli:
+\begin{equation}\label{eq:25-adoption-panel}
+ \ell_{\mathrm{adopt}}(\theta)
+ =\sum_{(j,t):d_{jt}=0}
+ \left\{a_{jt}\log p_{i_{jt}}(\theta)
+ +(1-a_{jt})\log[1-p_{i_{jt}}(\theta)]\right\}.
+\end{equation}
+The risk set contains dirty plants present before their current decision. Installed plants have completed the irreversible transition and contribute through survival and productivity observations. If destruction and next productivity are observed, their conditional contributions are $\delta_f$ for destruction and $(1-\delta_f)P_{ii'}$ for survival into state $i'$. Their logs can be added using the same timing. Conditioning on initial states produces a conditional panel likelihood; estimating the initial stationary distribution adds a separate likelihood component.
+
+
+Supplement~\ref{supp:25-details} derives the gain-only fixed point, its one-state solution, stationary technology shares, endogenous-exit selection, and expenditure likelihoods.
+\label{t7:section7:25:end}
+
+\section{Further reading}
+
+\citet{Hopenhayn1992} develops the competitive entry-and-exit framework. \citet{OlleyPakes1996} connect production, investment, and survival selection. \citet{HsiehKlenow2009} develop a conditional allocation benchmark based on firm-level dispersion. \citet{GonzalesItoReguant2023} combine dispatch and renewable entry in an empirical market-integration study. Each reference supplies assumptions for a particular empirical or equilibrium object; the numerical laboratory here retains the finite calibrated benchmark described above.
+
+\section{Exercises}\label{exercises:ch25}
+\begin{exercise}\label{ex:25-1}\exercisetag{D}{2}
+Derive static labor demand and operating profit from \eqref{eq:25-profit}. Explain why positive current profit establishes operation, and why a plant can operate with negative current profit when continuation value is positive. State the tie-breaking choice at exact indifference.
+\end{exercise}
+\begin{exercise}\label{ex:25-2}\exercisetag{D}{2}
+A two-state incumbent has transition $P=\left(\begin{smallmatrix}0.5&0.5\\0.2&0.8\end{smallmatrix}\right)$, exits immediately in state one, and operates in state two. Entrants draw each state with probability $\frac12$. For entry mass $M=1$, solve the stationary potential-firm measure and verify entry-exit balance.
+\end{exercise}
+\begin{exercise}\label{ex:25-3}\exercisetag{D}{2}
+For two plants with $\alpha=\frac12$, productivities one and two, and labor five, derive labor allocations under effective output prices one and $1-\tau_E\xi$. Find the value of $\tau_E\xi$ giving equal employment. Interpret the gross-output objective and the environmental objective.
+\end{exercise}
+\begin{exercise}\label{ex:25-4}\exercisetag{D}{2}
+In \eqref{eq:25-dispatch}, let $C_1(q)=10q$, $C_2(q)=30q$, demands be one and two, and generation capacities be unlimited. Derive operating cost for $F\in[0,2]$, extend it to $F>2$, and calculate the capacity benefit. Specify the additional objects needed when generation entry responds.
+\end{exercise}
+\begin{exercise}\label{ex:25-5}\exercisetag{D}{3}
+There are two potential productivity states. State one exits, state two operates with labor demand three, and an operating plant survives independently with probability $0.9$. Conditional on survival it moves to state one with probability $0.2$. Entrants draw each state equally. Derive the unit-entry occupation measure, the entry mass clearing labor supply one, and the division of total exit into immediate rejection, endogenous later exit, and independent destruction.
+\end{exercise}
+\begin{exercise}\label{ex:25-6}\exercisetag{D}{2}
+For a fixed active set, let $(I-S^{\mathsf T})\mu=M\nu$, with $M$ and $\nu$ fixed. A parameter changes $S$. Derive $\mu_\theta$. For a one-state industry with survival probability $s\in(0,1)$, derive the derivative of mass with respect to $s$ and explain its amplification as $s$ approaches one.
+\end{exercise}
+\begin{exercise}\label{ex:25-7}\exercisetag{D}{2}
+A plant has externally fixed baseline emissions $E=4$ and abatement cost $\Psi(b)=b^2$, with $0\leq b\leq4$. Derive optimal abatement, remaining emissions, tax payment, and total private compliance expenditure for $\tau_E\geq0$. If tax receipts are rebated and marginal environmental damage equals $\tau_E$, derive the abatement choice maximizing the corresponding social objective.
+\end{exercise}
+\begin{exercise}\label{ex:25-8}\exercisetag{D}{2}
+One unit of renewable nameplate capacity has availability one when price is ten and availability zero when price is thirty. The two states are equally likely at every future date. Construction is paid at date zero, production starts at date one, operating cost is zero, and the plant lasts forever with discount factor $0<\beta<1$. Derive its gross entry value. Compare with valuing mean generation at mean price and explain the source of the discrepancy.
+\end{exercise}
+\chapteranswers{25}

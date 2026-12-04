@@ -1,0 +1,81 @@
+\section{Parameter dependence and implicit differentiation}
+\label{sec:ch25-why-gradients}
+\label{sec:ch25-implicit-function}
+
+In a BLP demand model, perturbing a nonlinear preference parameter shifts the inverted mean utilities before it alters the outer GMM criterion; in a dynamic discrete-choice model, perturbing a payoff parameter shifts the Bellman fixed point before it alters the conditional choice probabilities. Accurate gradient computation must track both the direct parameter effect and this implicit fixed-point response. Write the maximized criterion as $Q_n$; a distance criterion is minimized, or enters $Q_n$ with a negative sign:
+\begin{equation}
+    \hat{\theta} = \argmax_{\theta \in \Theta} \, Q_n(\theta),
+\end{equation}
+where $Q_n$ is a criterion function\idx{criterion function} whose evaluation requires, in general, a nontrivial
+computational procedure: a model solve, a simulation, or a nested fixed-point iteration.
+Gradient information affects how quickly and accurately the optimizer converges.
+
+
+Gradient-free methods such as the Nelder--Mead simplex or differential evolution require
+only function evaluations. They are useful when derivatives are unavailable. Their cost depends on the objective's geometry, parameter dimension, starts, and termination rule; report the evaluations needed to reach the same accuracy.
+
+Gradient-based methods exploit the local geometry of $Q_n$. The L-BFGS algorithm
+\citep{Nocedal1980} approximates the inverse Hessian\idx{hessian} from a history of gradient
+differences. Its local performance depends on curvature and line searches. Newton methods have quadratic local convergence near a regular optimum when their smoothness and Hessian conditions hold. Compare algorithms on the same objective, starts, and acceptance criteria.
+
+
+The computational problem is to obtain accurate gradients cheaply. Three options
+are available.
+
+A finite-difference gradient perturbs the parameter and resolves the economic object. The forward-difference approximation
+\begin{equation}
+    \frac{\partial Q_n}{\partial \theta_k} \approx
+        \frac{Q_n(\theta + h e_k) - Q_n(\theta)}{h}
+\end{equation}
+requires one additional function evaluation per parameter. A central-difference approximation
+\begin{equation}
+    \frac{\partial Q_n}{\partial \theta_k} \approx
+        \underbrace{\frac{Q_n(\theta + h e_k) - Q_n(\theta - h e_k)}{2h}}_{\text{centered resolved slope}}
+\end{equation}
+uses two perturbed evaluations and has a higher truncation order under the required smoothness. For a model with $d$ parameters, computing the full
+gradient by finite differences costs $O(d)$ model solves per gradient evaluation.
+For a BLP model with $d = 20$ nonlinear parameters and a model solve that requires
+inner contraction mapping, this means 20 to 40 inner-loop runs per outer gradient
+step, on top of the evaluation at $\theta$ itself.
+
+Finite differences\idx{finite difference} also introduce truncation error of order $h$ (forward) or $h^2$
+(central), and roundoff error that grows as $h \to 0$ due to catastrophic cancellation.
+Choose $h$ by balancing these errors at the problem's scale and checking stability as the step changes.
+
+An analytic gradient follows the parameter dependence algebraically. If the researcher derives $\frac{\partial Q_n}{\partial \theta}$
+analytically and implements it using a converged inner solution, $O(1)$ full nonlinear model
+solves can suffice. Derivative evaluation and linear-system work have their own costs. The formula is reused at every optimizer iteration.
+
+Automatic differentiation\idx{automatic differentiation} follows that dependence through supported program operations. Automatic differentiation (AD) systems compute
+exact gradients of any differentiable program by applying the chain rule mechanically
+to the computation graph. The cost of one gradient evaluation via reverse-mode AD is
+a small constant multiple of the cost of one forward pass. For models implemented
+in frameworks such as JAX or PyTorch, the gradient requires a backward calculation, storage or recomputation, and supported differentiable operations.
+
+
+With $d = 20$ nonlinear parameters, central differences require $2d = 40$ perturbed model solves per gradient; analytic or automatic derivatives require $O(1)$ model solves plus derivative work. For $d=20$, the 40 perturbed solves can be compared with the backward calculation following a primal solve. Wall time must include its linear algebra, storage and compilation.
+
+Better gradients allow larger
+models, tighter convergence tolerances, and more reliable local optimization. Identification and global search are assessed through the model and criterion. Gradients also enable methods that require many derivative evaluations,
+such as Hamiltonian Monte Carlo (Section~\ref{sec:ch25-estimation-inference}),
+which are essentially infeasible with finite differences for nontrivial models.
+
+
+Simulation indicators can make a criterion piecewise constant in parameters, while sorting, max operators and changes in discrete choices create kinks. The source of nonsmoothness determines whether the smoothing approach in Section~\ref{sec:ch25-nonsmoothness}, a directional derivative or a gradient-free optimizer matches the economic object.
+
+\begin{table}[htbp]
+\centering\small
+\caption{\textbf{Method schematic.} Derivative routes and the objects they check}
+\label{tab:ch25-derivative-routes}
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+Route & Object differentiated & Accuracy check \\
+\midrule
+Forward differences & A perturbed, re-solved criterion & Step-size sweep and inner residuals; \(d\) perturbed solves \\
+Centered differences & Two re-solved criteria per coordinate & Stable difference plateau; \(2d\) perturbed solves \\
+Implicit derivative & The residual at a regular solution & Primal residual, linear-solve residual, conditioning \\
+Unrolled AD & The finite executed iteration & Primal and derivative convergence as the unroll grows \\
+KKT sensitivity & A regular constrained optimum & Active-set stability and bordered-system residual \\
+\bottomrule
+\end{tabularx}
+\end{table}

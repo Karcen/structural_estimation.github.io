@@ -1,0 +1,29 @@
+\section{Prediction-error likelihood and parameter inference}
+\label{sec:ch23-kalman}
+\label{sec:ch23-parameter-estimation}
+
+An empirical state-space model must account both for the magnitude of each unexpected observation and for the forecast uncertainty that prevailed before it arrived. The prediction-error likelihood\idx{prediction-error likelihood} records both objects, turning the sequential filtering recursion into a sample criterion that compares candidate parameter vectors while integrating out the latent state trajectory.
+
+By the prediction-error decomposition (written out explicitly in Section~\ref{sec:dsge-kalman}), the joint log density sums the conditional Gaussian densities of $y_t$ given $y_1,\ldots,y_{t-1}$; with $p$ observables per date, the log-likelihood expression \eqref{eq:kf-loglik} applies directly with conditional mean $\hat{y}_{t|t-1} = Z a_{t|t-1}$ and innovation covariance $F_t = Z P_{t|t-1} Z^\top + H$.
+
+Chapter~\ref{ch:dsge} uses this likelihood in a conditional NK fit to observed FRED series. The DSGE solution produces a state-space representation with $T$, $Z$, $R$, $Q$, $H$ as functions of the structural parameters $(\beta, \gamma, \xi_p, \phi_\pi, \ldots)$. The Kalman filter evaluates \eqref{eq:kf-loglik} at those system matrices. In the implemented FRED fit only three shock scales and three measurement offsets are optimized; the general estimation method can release further parameters after identification\idx{identification} and solution checks. This chapter generalizes the application: any linear Gaussian state-space model with nonsingular innovation covariance can be estimated by this procedure, and Section~\ref{sec:ch23-particle-filter} extends the approach to nonlinear models.
+
+For diagnostics, factor the positive-definite innovation covariance as $F_t=C_tC_t^\top$ and solve $C_te_t=v_t$. At the true parameters, a correctly specified linear Gaussian model with its stated initialization gives independent $e_t\sim\mathcal N(0,I_p)$.
+
+After parameters have been estimated from the same sample, the computed standardized innovations\idx{standardized innovations} serve as diagnostics. Jarque--Bera and Ljung--Box statistics examine componentwise normality and serial dependence. A correctly specified model can reject a null in a finite sample; estimation, initialization and testing several components also affect the reference distribution.
+
+For one specified component $j$ and two nonoverlapping windows of length $h$, compare
+\begin{equation}
+ H_j(h)=\frac{\sum_{t=T-h+1}^T e_{tj}^2}{\sum_{t=b+1}^{b+h}e_{tj}^2},
+ \qquad b+h\le T-h.
+ \label{eq:ch23-variance-diagnostic}
+\end{equation}
+Here $b$ is a declared number of initial observations omitted for this diagnostic, not a replacement for an exact diffuse likelihood. With independent standard Gaussian innovations at known parameters, the ratio has an $F_{h,h}$ distribution, centered around one. Its realized value can be far from one when $h$ is small, and parameter fitting and diffuse initialization require a corresponding diagnostic calibration. Persistent patterns can guide changes to $T$, $Z$, $H$ or $Q$; a single rejection can reflect several omitted mechanisms.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../results/ch23/filter_and_smoother.pdf}
+\caption{Simulated data with 40 observations, seed 20261006. Filtering uses data through each date; smoothing uses all observations. Bands are pointwise 95\% Gaussian conditional state intervals at the fixed model parameters. The dashed latent path is available because these observations were simulated; it is not an observed-data estimate of truth.}
+\label{fig:ch23-filter-and-smoother}
+\end{figure}

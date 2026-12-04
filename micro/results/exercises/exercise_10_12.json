@@ -1,0 +1,10 @@
+{
+  "bellman_residual": 9.228173780684301e-13,
+  "ccp_adding_up": 0.0,
+  "exact_error": 7.216449660063518e-16,
+  "exact_value": 0.36299855835619443,
+  "exercise": "10.12",
+  "residual_error_bound": 0.0010000000184540161,
+  "seed": 20262017,
+  "transition_residual": 0.0
+}

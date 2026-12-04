@@ -1,0 +1,43 @@
+The fitted career model can be re-solved under a changed tuition path while retaining its earnings and preference parameters.
+
+A tuition subsidy\idx{tuition subsidy} changes the current price of a year at school. Its effect on later schooling and occupations depends on the wage offers and preferences that made the baseline histories optimal. The policy calculation maintains the identified preference and earnings parameters while recomputing those histories.
+
+Consider a counterfactual\idx{counterfactual} policy that reduces tuition by \$5,000 per year. In the model,
+this enters as a reduction in $\tau$ only when the school-utility and earnings terms share the stated dollar-equivalent, quasilinear scale:
+\[
+  u^{sc}_{\text{cf}}(x_t, \varepsilon_t)
+    = \delta^{sc}_0 + \delta^{sc}_1 \mathbf{1}[s_t \geq 12]
+      - (\tau - 5000) + \varepsilon^{sc}_t.
+\]
+To compute the counterfactual, re-solve the model from the terminal period backward with
+$\tau$ replaced by $\tau - 5000$, holding all other parameters at their estimated values.
+This yields a new set of value functions $\{\bar{V}^{\text{cf}}_t(x_t)\}$ and a new
+decision rule. Simulating forward from age 16 under the new decision rule, using the same
+population of initial conditions and preference shocks, generates a counterfactual
+distribution of schooling attainment and wages.
+
+The counterfactual simulation yields the average years of schooling completed under the
+subsidy minus average years completed at baseline. Because the model is forward-looking,
+the subsidy affects immediate school-versus-work choices and the dynamic
+path: a teenager who stays in school one extra year accumulates more human capital,
+shifting the value of further schooling in the next period. A static reduced-form analysis omits these within-household dynamic effects.
+
+A lifetime earnings effect requires earnings over the full economic horizon, or a justified continuation approximation. Comparing wages at age 26 per induced year of schooling instead measures an age-26 policy response; changing occupational selection and experience means it is not automatically the causal wage return to schooling.
+
+\citet{Card1999} surveys reduced-form estimates of the return to schooling using instruments\idx{instrument}
+such as proximity to a college, quarter of birth, and local tuition variation. Under instrument independence, exclusion, relevance, and an appropriate monotonicity condition, a binary schooling treatment yields a local average treatment effect (LATE). That effect is the average return for
+compliers, the individuals whose schooling is changed by the instrument, in the
+region of the instrument's variation.
+
+Because the model parameterizes
+preferences for all five alternatives, it can predict behavior for individuals who are
+infra-marginal with respect to any particular instrument: students who would attend college
+regardless of tuition, and those who would not attend regardless. The policy simulation
+integrates over the full type distribution, not just the complier subpopulation.
+
+A well-identified IV estimate of the LATE provides
+a validation target for the structural model: if the model implies a LATE substantially
+different from the IV estimate for a comparable instrument, the model's preference or wage
+parameters may be misspecified. Such a comparison requires the same instrument, treatment margin, selected outcome population, and sampling frame. Agreement with an IV estimate can test a corresponding model implication; it does not verify counterfactual responses outside the support of that instrument.
+
+The experiment holds the wage technology, initial population, and type distribution fixed while reoptimizing schooling and occupations. It is a partial-equilibrium calculation: wage-premium adjustment and tax financing require additional market-clearing and budget equations. Its distributional predictions use the specified finite mixture of types. Sensitivity to that mixture and to the terminal approximation belongs in the counterfactual record.

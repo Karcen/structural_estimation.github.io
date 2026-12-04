@@ -1,0 +1,344 @@
+\chapter{Calibration, GMM, and simulated moments}\label{ch:10}\chaptercode{10}
+
+\lettrine[lines=2]{A}{} structural investigation combines records collected for distinct purposes: household surveys capture labor choices, national accounts record expenditure and capital, and aggregate time series reveal persistence. Before bringing them together, the researcher must translate every measurement into the same model economy and state its sampling uncertainty, because the chosen targets decide which structural parameters the combined evidence can distinguish.
+
+An expenditure share records an accounting margin, a labor-supply estimate describes a behavioral response, and persistence records dynamic propagation. For these targets to inform the same economy, each needs a link to a model quantity. Calibration and moment estimation bring those links into a common parameter map. Following target uncertainty through the map shows how evidence reaches the policy result and where a weakly measured direction is amplified.
+
+\begin{learningobjectives}
+\begin{itemize}
+\item Construct a calibration from steady-state restrictions with consistent units and timing.
+\item Derive GMM optimality conditions and the sampling covariance of an identified estimator.
+\item Build a simulated-moment criterion and separate sampling variation from simulation variation.
+\item Use untargeted moments and economically informative targets to assess a structural mechanism.
+\end{itemize}
+\end{learningobjectives}
+
+\section{Calibration is an inverse economic problem}
+
+Let external evidence supply $\widehat m$ for the model moments $m(\theta)$. With an equal number of informative targets and unknowns, solve $m(\theta)=\widehat m$ on the economically admissible domain. Extra targets permit a weighted minimum-distance comparison; fewer targets require fixed parameters or additional restrictions. Identification concerns the inverse of this economic map under the stated completion.
+
+A calibration target selects model parameters; an assessment outcome evaluates an additional implication of those selected parameters. When the investment share and capital-output ratio select the parameters, reproducing them checks the calibration equations to numerical tolerance. Consumption volatility and fiscal responses reserved from that selection provide additional model implications to assess.
+
+External evidence must be translated into the model's units. A household estimate of hours supplied conditional on employment does not automatically equal an aggregate elasticity that includes entry into employment. An annual capital-output ratio divides a stock by an annual flow; a quarterly ratio divides the same stock by one quarter's flow. Mixing those definitions changes the inferred rental rate by a factor of four. Sampling uncertainty is only one source of error in this translation; aggregation, tax treatment, depreciation concepts, and the relevant margin of behavior can matter more.
+
+\begin{example}[Steady-state capital accounting]\label{example:10-calibration}
+Consider the stationary representation used in the course RBC model,
+\begin{equation}\label{eq:10-capital}
+ \Gamma k_{t+1}=(1-\delta)k_t+i_t,
+ \qquad \Gamma=(1+n)(1+x),
+\end{equation}
+with population growth $n$ and the course's per-capita growth adjustment $x$. Let $s_i=\frac{\bar i}{\bar y}$, $\kappa=\frac{\bar k}{\bar y}$, and $\alpha$ be the capital income share. Use the course Euler restriction
+\begin{equation}\label{eq:10-course-euler}
+ u_c(c_t)=\frac\beta\Gamma\E_t[u_c(c_{t+1})(r_{t+1}+1-\delta)].
+\end{equation}
+It is a restriction of that stationary formulation. Other detrending and population-weighting conventions can give different growth factors in the Euler equation.
+
+The steady-state restrictions give
+\begin{equation}\label{eq:10-calibrate}
+ \delta=\frac{s_i}{\kappa}-(\Gamma-1),\qquad
+ \bar r=\frac\alpha\kappa,\qquad
+ \beta=\frac{\Gamma}{\bar r+1-\delta}.
+\end{equation}
+\end{example}
+
+These formulas permit feasibility checks before solving any dynamics. Positive depreciation requires $\frac{s_i}{\kappa}>\Gamma-1$. A discount factor below one requires $\bar r+1-\delta>\Gamma$. The accounting target can fail these inequalities because the data are inconsistent with the model or because a stock and flow use incompatible units. Retain an infeasible inverse as a failed calibration and identify the incompatible target or unit convention.
+
+For the stationary teaching baseline, $\Gamma=1$. If hours $\bar l$ and the government share $s_g$ are targets, consumption is $\bar c=(1-s_g)\bar y-\delta\bar k$. With utility $\frac{c^{1-\sigma}}{1-\sigma}+\psi\log(1-l)$, the labor first-order condition implies
+\begin{equation}\label{eq:10-psi}
+ \psi=\frac{(1-\alpha)\bar y}{\bar l}
+       \frac{1-\bar l}{\bar c^\sigma}.
+\end{equation}
+The target for hours therefore determines the leisure weight conditional on consumption curvature and the production parameters.
+
+A calibration can be treated as a transparent sequence of inverse maps. First fix the observation unit and economic accounting boundary. Next select targets corresponding to distinct restrictions. Finally solve for the parameters and verify that the inverse lies in the admissible domain. For capital accumulation, the investment share and capital-output ratio enter through their ratio. Two separate data releases can therefore contain one effective restriction on depreciation after growth is fixed. For labor preferences, the hours target fixes a utility weight conditional on curvature. The dependency order explains which parameters change when an external target is revised.
+
+Differentiate the capital-accounting inverse to see that dependency explicitly. For fixed growth factor $\Gamma$,
+\begin{equation}\label{eq:10-rev-calibration-derivative}
+ d\delta=\underbrace{\frac{1}{\kappa}ds_i}_{\text{investment-share revision}}
+ -\underbrace{\frac{s_i}{\kappa^2}d\kappa}_{\text{capital-ratio revision}}.
+\end{equation}
+With $\bar r=\frac{\alpha}{\kappa}$, its differential is $d\bar r=\frac{1}{\kappa}d\alpha-\frac{\alpha}{\kappa^2}d\kappa$. Define $R=\bar r+1-\delta$ and use $\beta=\frac{\Gamma}{R}$. Holding $\Gamma$ fixed gives $d\beta=-\frac{\Gamma}{R^2}(d\bar r-d\delta)$. Each target revision therefore changes both capital accounting and the return required to sustain the steady state. The calibrated discount factor inherits these target revisions through the same inverse map.
+
+If the growth factor is also estimated, its direct and indirect effects both enter. The depreciation differential becomes $d\delta=\frac{1}{\kappa}ds_i-\frac{s_i}{\kappa^2}d\kappa-d\Gamma$. The discount-factor differential is $d\beta=\frac{1}{R}d\Gamma-\frac{\Gamma}{R^2}(d\bar r-d\delta)$. These expressions can be assembled into a Jacobian for a joint target covariance. In particular, an estimated growth rate appears twice: once as the numerator of the stationary Euler restriction and once through replacement investment. A numerical sensitivity routine must reproduce both paths.
+
+The admissible domain can also be expressed in target space. Given positive $\kappa$ and $s_i$, $0<\delta<1$ requires
+\[
+ \Gamma-1<\frac{s_i}{\kappa}<\Gamma.
+\]
+The requirement $0<\beta<1$ adds $R>\Gamma>0$. Positive steady consumption adds $(1-s_g)-\delta\kappa>0$ after dividing the resource constraint by output. These inequalities define the target configurations that the maintained stationary economy can rationalize. A target confidence region crossing these boundaries produces a partially infeasible calibration region. Its treatment must follow the economic domain, including any explicit truncation or alternative model specification.
+
+A policy sensitivity calculation begins after this feasible inverse is established. Let $\tau(\theta)$ denote a fiscal multiplier or welfare difference and $\theta=h(m)$ the calibration map. The chain rule gives $d\tau=\nabla\tau' H\,dm$, where $H$ is the target-to-parameter Jacobian. The contribution of a target depends on its effect on all parameters and their combined effect on the policy. A steep policy gradient can give a small parameter change a large policy effect. A parameter that changes substantially can matter little when the policy is insensitive in that direction.
+
+Before combining estimates from different studies, align their estimands. An elasticity conditional on liquid assets describes a household response at a stated asset position. Euler curvature in a representative-household economy governs another model object. An explicit aggregation calculation can connect them; a maintained external assumption can also supply that link.
+
+\section{From economic restrictions to GMM}
+
+Let $g_t(\theta)\in\R^q$ be a stationary vector of moment functions satisfying $\E[g_t(\theta_0)]=0$. Define $\bar g_T(\theta)=T^{-1}\sum_tg_t(\theta)$. Generalized method of moments chooses
+\begin{equation}\label{eq:10-gmm}
+ \widehat\theta=\argmin_{\theta\in\Theta}
+ Q_T(\theta),\qquad Q_T(\theta)=\bar g_T(\theta)'W_T\bar g_T(\theta),
+\end{equation}
+where $W_T$ tends to a positive-definite matrix $W$ \citep{Hansen1982}. At an interior differentiable optimum, $\widehat D'W_T\bar g_T(\widehat\theta)=0$, with $\widehat D=\frac{\partial\bar g_T}{\partial\theta'}$. The estimator balances discrepancies according to the chosen weight and the directions the model can move.
+
+The Euler equation gives a familiar source of moments. If the household's information at $t$ includes instruments $Z_t$, then
+\begin{equation}\label{eq:10-euler-moments}
+ \E\left[Z_t\left\{\beta
+ \frac{u_c(c_{t+1};\theta)}{u_c(c_t;\theta)}R_{t+1}-1\right\}\right]=0.
+\end{equation}
+Here $R_{t+1}$ is the gross return relevant to the saving decision, including the correct tax and depreciation treatment. Predetermined instruments are valid only if they belong to the household's information and the measured Euler error has conditional mean zero. Consumption measurement error, borrowing constraints, or an omitted liquidity premium can invalidate the moment. Adding more lagged instruments does not repair a misspecified conditional expectation \citep{HansenSingleton1982}.
+
+For Euler moments, an instrument contributes information through the consumption-growth and return variation it predicts. Examine that joint variation before forming the covariance matrix. Instruments with little relevant variation weakly distinguish risk aversion and can destabilize finite-sample estimation. Their economic and statistical contribution follows from the response they separate.
+
+For a fixed symmetric weight, let $D_T(\theta)=\frac{\partial\bar g_T(\theta)}{\partial\theta'}$, a $q\times p$ matrix. The differential of the quadratic criterion is
+\[
+ dQ_T=(d\bar g_T)'W_T\bar g_T+\bar g_T'W_T(d\bar g_T)
+      =2\bar g_T'W_TD_T\,d\theta.
+\]
+Thus the gradient is $2D_T'W_T\bar g_T$. The first-order condition sets its $p$ entries to zero. The residual moment vector has $q$ entries. In overidentification, an accurate optimum generally balances nonzero sample discrepancies. Their weighted combination is orthogonal to the local directions in which parameters move the moments.
+
+Assume $\sqrt T\bar g_T(\theta_0)\Rightarrow N(0,S)$ and let $D=\E[\frac{\partial g_t(\theta_0)}{\partial\theta'}]$ have full column rank.
+For the asymptotic expansion, assume consistency, a differentiable moment map in a neighborhood of the interior truth, convergence of the sample derivative to $D$, and a central limit theorem for the moments. Taylor expansion gives
+\[
+ \bar g_T(\widehat\theta)
+ =\bar g_T(\theta_0)+D(\widehat\theta-\theta_0)
+   +o_p(T^{-\frac12}).
+\]
+Substituting into the first-order condition, replacing convergent matrices in the leading term, and multiplying by $\sqrt T$ yields
+\[
+ D'WD\sqrt T(\widehat\theta-\theta_0)
+ =-D'W\sqrt T\bar g_T(\theta_0)+o_p(1).
+\]
+Full column rank of $D$ and positive definiteness of $W$ make $D'WD$ invertible: for every nonzero $v$, $v'D'WDv=(Dv)'W(Dv)>0$. Invert this positive-definite system to obtain the influence representation below. Multiplying its moment covariance by the influence matrix and its transpose gives the sampling covariance.
+
+Solving the coefficient equation gives
+\begin{equation}\label{eq:10-linearization}
+ \sqrt T(\widehat\theta-\theta_0)
+ =-(D'WD)^{-1}D'W\sqrt T\bar g_T(\theta_0)+o_p(1).
+\end{equation}
+Consequently the asymptotic covariance of the scaled error is
+\begin{equation}\label{eq:10-sandwich}
+ V=(D'WD)^{-1}D'WSWD(D'WD)^{-1}.
+\end{equation}
+For positive-definite $S$, the zero population moments and common covariance permit a matrix comparison of regular weighting rules. Define $A_W=(D'WD)^{-1}D'W$ and $A_\star=(D'S^{-1}D)^{-1}D'S^{-1}$. Both satisfy $A_WD=A_\star D=I_p$. Let $C=A_W-A_\star$, so $CD=0$. Expanding the covariance difference gives
+\begin{align*}
+ A_WS A_W'-A_\star S A_\star'
+ &=CS C'+CS A_\star'+A_\star S C',\\
+ CS A_\star'&=CD(D'S^{-1}D)^{-1}=0.
+\end{align*}
+The other cross term is its transpose and is also zero. The difference equals $CS C'$, a positive-semidefinite matrix. Efficient weighting therefore minimizes asymptotic covariance among these regular linearized moment estimators.
+
+Choosing $W=S^{-1}$ gives $V=(D'S^{-1}D)^{-1}$. An estimated covariance for $\widehat\theta$ is $\frac{\widehat V}{T}$. The sample-size factor matters: a routine that already returns the covariance of sample means should not be divided by $T$ a second time.
+
+Independent raw disturbances can generate serially correlated moments through overlapping observations. For example, a moment built from overlapping annual growth rates reuses quarterly observations across adjacent dates. Its sample average can have substantial autocorrelation because of that overlap. Under a covariance-stationary sequence with summable autocovariances,
+\[
+ \Var\!\left(\frac{1}{\sqrt T}\sum_{t=1}^Tg_t\right)
+ =\sum_{j=-(T-1)}^{T-1}
+ \left(1-\frac{|j|}{T}\right)\Cov(g_t,g_{t-j}).
+\]
+For each fixed lag the coefficient tends to one. Summability permits passage to the long-run covariance limit. A heteroskedasticity and autocorrelation consistent estimate approximates this infinite sum with an explicitly chosen lag window and bandwidth. Treating overlapping moments as independent removes their positive-lag contributions and can understate uncertainty.
+
+For serially dependent macroeconomic moments,
+\begin{equation}\label{eq:10-long-run}
+ S=\sum_{j=-\infty}^{\infty}\Cov(g_t,g_{t-j}).
+\end{equation}
+A heteroskedasticity and autocorrelation consistent estimator truncates and weights this sum \citep{NeweyWest1987}. The bandwidth affects the precision of the estimated weight. A short macro sample can make a large estimated $S$ unstable, especially with redundant moments. A transparent diagonal or fixed weight can be a useful initial criterion, followed by an explicitly reported second-stage weight.
+
+Under correct specification and regular identification, the efficient overidentification statistic $J=T\bar g_T(\widehat\theta)'\widehat S^{-1}\bar g_T(\widehat\theta)$ has an asymptotic $\chi^2_{q-p}$ distribution. Rejection indicates that the maintained moment restrictions cannot jointly explain the data at the tested level. Under weak power or low information, the test can retain economically distinct models. Its decision concerns compatibility of the selected moment restrictions.
+
+When no parameter makes all population moments zero, GMM selects a pseudo-true compromise that depends on $W$. The usual zero-moment derivation of \eqref{eq:10-sandwich} then needs modification because derivatives of the nonzero discrepancies contribute to the criterion Hessian. Weight sensitivity has economic content under misspecification \citep{HallInoue2003}.
+
+The conditional Euler restriction also explains the role of an instrument. If $e_{t+1}(\theta_0)$ has conditional mean zero given the household information $\mathcal F_t$, and $Z_t$ is measurable with respect to $\mathcal F_t$ with an integrable product, iterated expectation gives
+\[
+ \E[Z_te_{t+1}(\theta_0)]
+ =\E[Z_t\E(e_{t+1}(\theta_0)\mid\mathcal F_t)]=0.
+\]
+An instrument observed only at $t+1$ does not satisfy this measurability argument. A variable measured with a reporting delay can also belong to the econometrician's current dataset and remain unavailable to the household at the choice date. The information calendar belongs in the moment definition before its sample counterpart is computed.
+
+With observed log consumption $\log c_t^{\mathrm{obs}}=\log c_t+v_t$, the CRRA marginal-utility ratio contains the factor $\exp[-\sigma(v_{t+1}-v_t)]$. Under independent mean-zero normal recording errors with variance $\omega^2$, the normal moment-generating formula gives its unconditional expectation as $\exp(\sigma^2\omega^2)$. The measured Euler restriction therefore changes. Derive the corresponding correction or observation model before using recorded consumption in GMM; extra lagged instruments still operate on the same measured restriction.
+
+Under misspecification, the weight determines which population discrepancies the estimator emphasizes. Take one scalar parameter with model targets $(\theta,2\theta)'$ and observed population targets $(1,3)'$. A diagonal weight gives
+\[
+ Q(\theta)=w_1(1-\theta)^2+w_2(3-2\theta)^2,
+ \qquad
+ \theta^\star=\frac{w_1+6w_2}{w_1+4w_2}.
+\]
+The targets cannot both be matched. Raising the weight on the second target moves the fitted parameter toward $\frac32$; raising the first moves it toward one, shifting the economic compromise target before sampling error or optimizer error enters. The misspecified covariance theory must retain the nonzero population discrepancies and the corresponding derivatives \citep{HallInoue2003}.
+
+\section{Simulated method of moments}
+
+For models whose equilibrium paths can be simulated and whose moments require numerical integration, simulation supplies an approximation to $m(\theta)$. Let $\widehat m_T$ be the data moments and $\widetilde m_{T,S}(\theta)$ the average of the same moments over $S$ independent simulated samples of length $T$. Simulated method of moments minimizes
+\begin{equation}\label{eq:10-smm}
+ [\widehat m_T-\widetilde m_{T,S}(\theta)]'
+ W_T[\widehat m_T-\widetilde m_{T,S}(\theta)].
+\end{equation}
+The data transformation must be identical in both terms. If observed growth rates are demeaned, winsorized, or filtered, simulated series must pass through that same operation. Comparing filtered observed volatility with unfiltered model volatility changes the target.
+
+For independent observed and simulated samples sharing moment long-run covariance $S_m$, adding their contributions yields $(1+\frac1S)S_m$ for the scaled discrepancy: observed sampling contributes $S_m$, while averaging across $S$ independent simulated paths contributes $\frac{S_m}{S}$ (a single long simulation of length $ST$ gives an analogous form under suitable mixing). Across these simulation designs, \citet{McFadden1989} and \citet{PakesPollard1989} show that covariance matrices must match the underlying histories, cross-simulation dependence, and estimated moment targets.
+
+Using common random numbers across parameter evaluations improves comparisons within the optimizer. Store standardized innovations and use them for every candidate $\theta$. This operation correlates simulation errors across candidate parameters. The final estimator covariance retains its simulation contribution. Repeating the completed estimation with different stored innovation arrays is a direct way to measure numerical sensitivity. A criterion that shifts materially across arrays needs longer simulation, fewer noisy targets, or a more suitable algorithm.
+
+Burn-in handles a second issue. Starting every simulation from an arbitrary capital stock can bias simulated moments when persistence is high. Initializing from the stationary distribution, where available, avoids that problem. Otherwise extend the discarded initial segment and verify that target moments have stabilized. With common random numbers retained, occasionally binding constraints and discrete decisions can make the simulated criterion nonsmooth; gradient routines then need appropriate smoothing or methods suited to nonsmooth objectives.
+
+For a stationary zero-mean AR(1), $y_t=\rho y_{t-1}+\varepsilon_t$ with innovation variance $q>0$, take the targets $m_0=\E y_t^2$ and $m_1=\E y_ty_{t-1}$. Their model values and inverse are
+\begin{equation}\label{eq:10-ar1}
+ m_0=\frac{q}{1-\rho^2},\quad m_1=\rho m_0,
+ \qquad \rho=\frac{m_1}{m_0},\quad q=m_0(1-\rho^2).
+\end{equation}
+These restrictions identify both parameters when $m_0>0$ and $|m_1|<m_0$. Adding $m_2=\rho^2m_0$ creates a testable restriction $m_0m_2=m_1^2$. It also changes the finite-sample estimate once moments are overidentified and weighted.
+
+The benchmark makes a useful check for SMM. Evaluate simulated moments at a fixed parameter and compare them with the analytic values as simulation length grows. Then compare the SMM criterion with the analytic minimum-distance criterion using the same data. Their difference diagnoses simulation error separately from economic misspecification. Evaluate discrepancies against the sampling variation implied by the declared experiment.
+
+The analytic autoregressive benchmark permits a derivative check independent of simulation. Put $V=\frac{q}{1-\rho^2}$ and order the parameter vector as $(\rho,q)'$. For the first two moments,
+\begin{equation}\label{eq:10-rev-ar-jacobian}
+ D_m=\begin{pmatrix}
+ \frac{2\rho q}{(1-\rho^2)^2}&\frac{1}{1-\rho^2}\\[4pt]
+ \frac{q(1+\rho^2)}{(1-\rho^2)^2}&\frac{\rho}{1-\rho^2}
+ \end{pmatrix}.
+\end{equation}
+The determinant is $-\frac{q}{(1-\rho^2)^2}$, which is nonzero on the maintained domain. Hence the two moments locally distinguish persistence and innovation variance everywhere in that domain. Near the stationarity boundary, the entries become large because the unconditional variance becomes highly sensitive to persistence. This sensitivity also makes sample covariances noisy, so the unweighted derivative magnitude alone does not measure finite-sample information.
+
+The sampling variability of the variance target can be derived under Gaussianity. For a zero-mean jointly Gaussian pair $(y_t,y_{t-j})$, $\Cov(y_t^2,y_{t-j}^2)=2\Gamma_j^2$. In the autoregression $\Gamma_j=V\rho^{|j|}$. Summing the covariance sequence gives
+\begin{align*}
+ S_{00}&=2V^2\left(1+2\sum_{j=1}^\infty\rho^{2j}\right)\\
+ &=2V^2\frac{1+\rho^2}{1-\rho^2}.
+\end{align*}
+For high persistence, the variance target contains less independent information per date. A long simulated path can also retain substantial moment noise. The analytic expression provides a benchmark for a long-run covariance routine and explains why simply reporting a large simulation length does not establish an accurate target.
+
+Common random numbers have a precise effect on criterion comparisons. Let $\widetilde m(\theta;U)$ use a retained innovation array $U$. The variance of a difference between two candidate evaluations is
+\[
+ \Var\big[\widetilde m(\theta_1;U)-\widetilde m(\theta_2;U)\big]
+ =V_1+V_2-C_{12}-C_{12}'.
+\]
+Here $V_i$ is the covariance at candidate $i$ and $C_{12}$ is the cross-covariance induced by the shared array. Positive alignment reduces comparison noise. Independent arrays have $C_{12}=0$ and can make a finite-difference derivative much noisier. Sharing arrays changes the numerical comparison across parameters; the covariance of the final estimator includes the simulation uncertainty at the fitted parameter.
+
+The simulator's starting point determines a separate approximation. For a stable scalar autoregression started at zero, the variance at date $t$ is $V(1-\rho^{2t})$. Its shortfall from the stationary variance is $V\rho^{2t}$. A burn-in $B$ bounds that first retained-date shortfall by $V\rho^{2B}$. This exact calculation motivates an initialization check in more complex models. Near-unit persistence can require a long discarded segment, and state constraints can make convergence depend on the initial wealth distribution. Comparing a longer burn-in directly addresses this source of error.
+
+For a finite sample of length $T$, define the full transformation from raw records to targets before matching them. If the target is a variance around an estimated mean, estimate that mean in every simulated sample as well. Apply the same treatment to winsorization, seasonal adjustment, and data-dependent filtering.
+
+Moment selection can be assessed using a local approximation to the intended policy quantity. Let $A_W$ be the influence matrix above and $t=\nabla\tau$. Then
+\begin{equation}\label{eq:10-rev-policy-influence}
+ \sqrt T(\widehat\tau-\tau_0)
+ \simeq\underbrace{-t'A_W}_{\text{policy response to target errors}}
+ \sqrt T\bar g_T(\theta_0).
+\end{equation}
+The row vector identifies which correlated combinations of moment errors matter for the policy. A moment with a small individual coefficient can reduce uncertainty through its covariance with the full vector. Its contribution must be assessed jointly with the other targets and their dependence.
+
+\section{Indirect inference and choosing targets}
+
+Indirect inference first fits an auxiliary statistical model to observed and simulated records, then compares its estimated coefficients \citep{GourierouxMonfortRenault1993}. A low-order VAR records persistence and cross-variable dynamics from the equilibrium histories. As $\theta$ changes, its auxiliary probability limit traces a binding function that identifies the structural mechanisms when they generate distinguishable auxiliary coefficients.
+
+Target choice should follow the policy question. If the counterfactual relies on labor supply wealth effects, matching output persistence alone supplies little direct discipline. Hours responses to income variation, consumption behavior, or other credible outside evidence may be more informative. Targets with different names can be redundant through their dependence on the same parameter combination. Derivative analysis from Chapter~\ref{ch:09} makes that issue measurable.
+
+For externally estimated calibration inputs, propagate their sampling covariance through the calibration map. If $\theta=h(\widehat m)$ is a locally differentiable exactly matched calibration, then $\Var(\widehat\theta)\approx H\Var(\widehat m)H'$, where $H=\frac{\partial h}{\partial m'}$. A policy quantity $\tau(\theta)$ adds another derivative. When the evidence does not support a sampling distribution, report a justified range and a sensitivity analysis. Assigning an arbitrary standard error to an external assumption creates artificial precision.
+
+Many calibrations combine an aggregate sample with estimates from a separate household or firm study. Let $a$ denote an externally estimated input and $\theta$ the remaining parameters. The aggregate moment condition is $g(\theta,a)=0$. A first-order expansion around the population values gives
+\begin{equation}\label{eq:10-external-input}
+ D_\theta(\widehat\theta-\theta_0)
+ \approx-[\widehat g(\theta_0,a_0)-g(\theta_0,a_0)]
+         -D_a(\widehat a-a_0).
+\end{equation}
+Uncertainty in the external input therefore propagates through its effect on the aggregate moments and the inverse sensitivity of the estimated parameters. Holding $a$ fixed in repeated aggregate simulations measures a conditional uncertainty that excludes the external study's sampling error.
+
+With independent samples, the two variance contributions add after being mapped into the same parameter coordinates. If the samples overlap, their covariance also matters. A joint bootstrap can preserve the overlap if its sampling unit and dependence structure are correctly specified. Independent draws of external inputs combined with reused overlapping aggregate observations can understate or overstate uncertainty. A confidence interval from a published study also need not supply the complete joint distribution required for a multivariate calibration.
+
+The same problem arises when a first-stage statistical procedure supplies a trend, a productivity residual, or an estimated impulse response. Those objects are generated estimates. Treating them as error-free targets can make the second stage look more precise than the full procedure. Depending on the design, analytical two-step corrections or a bootstrap of every stage can account for their variation \citep{MurphyTopel1985}. The correction is meaningful only when the first-stage estimand actually matches the model quantity being targeted.
+
+Consider aggregate hours $L=Nh$, where $N$ is employment and $h$ hours per worker. A small wage change satisfies $d\log L=d\log N+d\log h$. An estimate of the conditional-hours response measures only the second margin. A representative household's hours choice can implicitly combine both. Matching it directly to the conditional-hours elasticity imposes the assumption that employment does not respond or that the model's labor unit corresponds to a different observed concept. That assumption can drive a fiscal response because taxes and wealth effects may operate strongly through participation or job acceptance.
+
+Ratios require similar care. If $r=\frac{m_1}{m_2}$, its derivative with respect to the two underlying moments is $(\frac1{m_2},-\frac{m_1}{m_2^2})$. The ratio's sampling variance depends on their covariance, often substantially because output appears in many denominators. Matching several relative volatilities as if their sampling errors were independent can give a common output-volatility shock too much weight. A full covariance calculation reveals that dependence and can identify redundant target combinations.
+
+For a policy question, one can formalize target relevance with sensitivities. The map from small moment changes to a locally identified parameter estimate is the GMM influence matrix in \eqref{eq:10-linearization}. Premultiplying it by the policy gradient shows which moment discrepancies move the policy answer. A target improves precision by distinguishing a nuisance parameter correlated with the policy-sensitive direction; its effect on the point estimate can be small. Inspecting the full derivative map is therefore more informative than ranking targets by their individual correlations with one parameter.
+
+These calculations support a disciplined reduction of the target set. Remove a moment because it is redundant, poorly measured, or mismatched to the model, and document the resulting information change.
+
+Combining independent evidence can be expressed as a joint moment system. Let the aggregate sample have size $T$ and the external sample size $N$, with $\frac{T}{N}\to\zeta\in(0,\infty)$. Suppose the external estimator satisfies $\sqrt N(\widehat a-a_0)\Rightarrow N(0,V_a)$. For an exactly identified aggregate equation with invertible $D_\theta$, the expansion in \eqref{eq:10-external-input} gives a scaled parameter covariance
+\begin{equation}\label{eq:10-rev-two-sample}
+ V_\theta=D_\theta^{-1}
+ \big[S_g+\zeta D_aV_aD_a'\big]
+ (D_\theta')^{-1}.
+\end{equation}
+The ratio $\zeta$ converts the external study's uncertainty to the aggregate sample scale. Holding $a$ fixed drops its second contribution. An external sample that grows much faster makes that contribution asymptotically negligible. A smaller external sample can dominate the uncertainty of a strongly sensitive macroeconomic calibration.
+
+If the samples overlap, let $C$ be the limiting covariance between $\sqrt T\widehat g$ and $\sqrt N(\widehat a-a_0)$. The covariance inside the brackets gains $\sqrt\zeta(CD_a'+D_aC')$. Its sign can increase or reduce the total uncertainty. Independence is therefore a substantive premise for adding separate covariance terms. A bootstrap preserving common sampling units and time dependence can estimate the complete joint variability when its design is supported by the data structure.
+
+Indirect inference gives a different finite-dimensional summary of an otherwise complicated model. Let $b$ be the coefficient vector of an auxiliary regression fitted with an explicitly declared sample transformation. If $b(\theta)$ is its population binding function, identification requires this function to distinguish the structural target. A highly flexible auxiliary model can supply many coefficients with little stable identifying variation. A parsimonious model can omit a distributional feature essential to the policy. Derivatives of the binding function and the auxiliary coefficient covariance supply the same local information analysis used for direct moments.
+
+A score-based auxiliary criterion also has to use the same auxiliary experiment in data and simulations. If the data regression includes a trend estimated over the historical sample, the simulated regression must include the corresponding trend-estimation step. If an auxiliary coefficient is estimated only over recession dates, its selection rule becomes part of the statistic. A sample-dependent selection rule can be nonsmooth in the structural parameter under common random numbers. The optimizer and uncertainty calculation need to reflect that feature of the binding map.
+
+Moment uncertainty also affects the scale of numerical tolerances. Suppose a simulator approximates its population moments with deterministic error $e(\theta)$ near the estimate. Under regular local identification, its induced parameter shift is approximately $-A_We(\theta)$. The policy shift is approximately $-t'A_We(\theta)$. A useful accuracy criterion compares that shift with the sampling standard error or the minimum policy difference being interpreted. A uniformly small error in every raw moment is unnecessary when some directions have little influence on the policy. A small average error can also be inadequate when it falls in a highly influential direction.
+
+Under the stated targets and weights, fit measures the gap between model and evidence. Repeated observed samples measure sampling variation; repeated or refined numerical calculations measure simulation accuracy. Assess each in its own units before tightening the optimizer. Accurate evaluation lets optimization reduce the stated criterion. Compatibility of population targets and instrument relevance come from the economic restrictions and identifying variation.
+
+\section{Python workshop: a controlled moment experiment}
+
+Implement the analytic and simulated forms of \eqref{eq:10-ar1} with separate generating data, simulation innovations, and optimization starts. Fit with identity weighting, estimate the moment long-run covariance, and then fit with its second-stage weight. Inspect the covariance eigenvalues and the moment Jacobian at each stage. A failed factorization then points to a specific covariance or moment-direction problem that can be diagnosed within the stated design.
+
+Extend the exercise to an RBC simulation by targeting output persistence, the consumption-output volatility ratio, and a labor moment. Hold parameters fixed when the available targets cannot distinguish them. For each accepted candidate, verify steady-state accounting and equilibrium solution stability before simulating. Keep both targeted discrepancies and untargeted diagnostics, such as investment volatility, in the output. Assess repeated-sample recovery under the maintained model before interpreting historical targets.
+
+The final workshop report should explain how the weight changes the economic compromise and how simulation length changes the numerical uncertainty. Compare parameter estimates under several defensible target sets and carry those differences into the policy response.
+
+For the autoregressive workshop, save the observed sample separately from the simulation arrays and include the initial-state convention in both. Compute the two analytic moments and their derivative at each candidate parameter. Verify simulated moments against those values using a simulation length and burn-in experiment. A finite-sample estimate has no requirement to equal the generating parameter exactly. An implementation of the population moment formula does have a requirement to satisfy its algebraic identities to numerical accuracy.
+
+Next estimate with two moments and then append the second-lag covariance. With exact identification, every positive-definite weight produces the same interior exact-match point when it exists. With the additional moment, report the fitted discrepancies in their original units before presenting the weighted objective. A small weighted criterion can arise because the weight discounts a visibly large mismatch. The original-unit table lets the reader assess whether the compromise remains relevant for the intended policy use.
+
+For the simulated version, hold the observation sample fixed and repeat estimation with independently generated simulation arrays. This comparison measures simulation sensitivity conditional on the observed data. A second outer loop regenerates the observation sample and measures repeated-sample recovery. Keep the two loops conceptually and computationally separate. Their variances answer different questions, and their combination is needed when the delivered estimator uses a finite simulation budget.
+
+The generalized method of moments turns selected economic restrictions into a finite-sample criterion and an influence map. It requires a well-defined target, an identified inverse, a dependence-aware covariance, and an accurate simulator when model moments are unavailable analytically. The likelihood methods that follow use the complete specified observation density as their criterion, and inherit the same need to align measurements, economic timing, and uncertainty.
+
+The overidentification statistic can be derived as a projection of sampling noise under explicit regular conditions. Assume correct zero population moments, interior identification, a fixed number of moments and parameters, and a consistent estimate of their positive-definite long-run covariance. Let $Z=S^{-\frac12}\sqrt T\bar g_T(\theta_0)$, which converges to a $q$-dimensional standard normal vector. Let $G=S^{-\frac12}D$, a full-column-rank $q\times p$ matrix. Efficient estimation removes the component of the whitened sample moment in the column space of $G$.
+
+To verify that removal, the efficient influence expansion gives $\sqrt T(\widehat\theta-\theta_0)=-(G'G)^{-1}G'Z+o_p(1)$. Substitute into the moment expansion and whiten it:
+\[
+ S^{-\frac12}\sqrt T\bar g_T(\widehat\theta)
+ =\left[I-G(G'G)^{-1}G'\right]Z+o_p(1).
+\]
+The matrix $M=G(G'G)^{-1}G'$ is symmetric, idempotent, and has rank $p$. Its complement $I-M$ is an orthogonal projection with rank $q-p$. Hence the minimized efficient quadratic converges to $Z'(I-M)Z$. An orthogonal rotation diagonalizes this projection into $q-p$ ones and $p$ zeros. Rotational invariance of a standard normal vector gives a chi-square distribution with $q-p$ degrees of freedom.
+
+This proof identifies the restrictions behind the reference distribution. Full rank determines how many noise directions estimation removes. Correct population moments center the discrepancy at zero. Efficient weighting makes the whitened residual an orthogonal projection. A fixed nonoptimal weight generally gives a different weighted quadratic form in normal variables. Weak rank, a boundary estimate, an increasing moment count, or nonzero population moments changes the argument. The corresponding statistic should be justified for that altered experiment before a conventional chi-square probability is printed.
+
+A test also has a power question. A population discrepancy lying nearly in the column space of $D$ can be absorbed by a parameter movement. A discrepancy orthogonal to that space after whitening remains in the minimized residual. Thus an overidentification test detects departures in the directions left after fitting the model. A policy-sensitive misspecification can change a parameter along the fitted direction and leave a small minimized statistic. Assess policy credibility using mechanism evidence and untargeted implications in addition to the overidentification comparison.
+
+The unit dependence of a moment weight can be handled explicitly. Suppose the target vector is rescaled by an invertible diagonal matrix $C$, so $\widetilde g=Cg$. To preserve the same criterion use $\widetilde W=C^{-\prime}WC^{-1}$. Substitution gives $\widetilde g'\widetilde W\widetilde g=g'Wg$. The derivative becomes $\widetilde D=CD$ and the covariance becomes $\widetilde S=CSC'$. Efficient weighting transforms in exactly the required way. A change from dollars to millions of dollars should therefore leave the estimate unchanged after consistent weight conversion. Identity weighting in both unit systems defines two different compromises.
+
+A selected-moment estimator can be compared with a likelihood only after accounting for their information sets. Under a regular correctly specified likelihood, the score is a particular collection of optimal local directions for its full density. A small moment vector generally summarizes less of that distribution. Its advantages can lie in transparent identifying restrictions, reduced sensitivity to selected distributional assumptions, or manageable computation. Those benefits follow from the declared criterion and model restrictions. Features of the observation law omitted from the selected moments can carry additional policy information.
+
+In macroeconomic practice, several moments can share a noisy denominator. For consumption and investment volatility ratios, output volatility appears in both. A disturbance to its sample estimate moves both ratios together. A diagonal approximation to their covariance treats that shared movement as two independent pieces of evidence. The full covariance recognizes a common direction and can reduce its effective weight. Deriving the ratio Jacobian and applying it to the covariance of the underlying standard deviations is one route; resampling the complete moment-construction procedure is another under a justified dependence design.
+
+For response matching, specify the reduced form, the rule identifying the shock, its normalization, and the response horizon before estimation. Estimate their joint covariance across variables and dates, preserving the dependence induced by common shocks. Generate the same normalized response from the structural model and match it under that weight. The resulting estimate combines the reduced-form identifying restrictions with the equilibrium restrictions in a defined response comparison.
+
+\input{chapters/ch10/irf_matching.tex}
+
+\input{chapters/ch10/teaching_figure.tex}
+
+\section{Further reading}
+
+\citet{Hansen1982} provides the GMM foundation and \citet{HansenSingleton1982} develop instrumental-variable estimation of intertemporal restrictions. \citet{McFadden1989} and \citet{PakesPollard1989} establish simulation-based estimation results. \citet{GourierouxMonfortRenault1993} introduce indirect inference. \citet{HallInoue2003} study GMM under misspecification, which is relevant when several macroeconomic targets cannot be matched simultaneously.
+
+\section{Exercises}\label{exercises:ch10}
+\begin{exercise}[Calibrating capital accumulation]\label{ex:10-1}\exercisetag{D}{2}
+Derive \eqref{eq:10-calibrate}. For $\Gamma=1$, $\alpha=\frac13$, $\kappa=10$, and $s_i=\frac14$, calculate $\delta$, $\bar r$, and $\beta$ exactly or as fractions. Explain why a quarterly $\kappa$ cannot be replaced by an annual ratio without adjusting the other inputs.
+\end{exercise}
+\begin{exercise}[The GMM covariance]\label{ex:10-2}\exercisetag{D}{2}
+Starting from the first-order condition, derive \eqref{eq:10-linearization} and \eqref{eq:10-sandwich}. Show that in exact identification, $q=p$ and nonsingular $D$, the asymptotic covariance does not depend on the positive-definite weight.
+\end{exercise}
+\begin{exercise}[Simulation variation]\label{ex:10-3}\exercisetag{D}{1}
+Let the data moment and each independent simulated moment have covariance $\frac{S_m}{T}$. Derive the covariance of their difference when simulations are averaged over $S$ replications. Determine the simulation contribution as a fraction of total variance for $S=1$ and $S=9$, and explain why common random numbers across candidate parameters do not change this calculation.
+\end{exercise}
+\begin{exercise}[An overidentifying restriction]\label{ex:10-4}\exercisetag{I}{2}
+For the AR(1) moment system, derive the inverse in \eqref{eq:10-ar1}. Show that $m_0m_2=m_1^2$ is necessary for the model. If the sample counterparts violate this equality, explain why matching $m_0$ and $m_1$ exactly cannot also match $m_2$, and why the violation alone does not prove population misspecification.
+\end{exercise}
+
+\begin{exercise}[A weight-dependent population target]\label{ex:10-5}\exercisetag{I}{2}
+For model moments $(\theta,2\theta)'$ and population targets $(1,3)'$, derive the minimizer under $W=\operatorname{diag}(w_1,w_2)$ with positive entries. Calculate the limit as each weight dominates. Explain why changing the weight changes the estimand in this example.
+\end{exercise}
+\begin{exercise}[Long-run variance of a variance target]\label{ex:10-6}\exercisetag{D}{2}
+For a stationary zero-mean Gaussian autoregression with variance $V$ and persistence $\rho$, use $\Cov(y_t^2,y_{t-j}^2)=2\Gamma_j^2$ to derive the long-run covariance of the moment $y_t^2-V$. Compare the result with the independent-observation formula and state its implication for simulation length.
+\end{exercise}
+\begin{exercise}[External evidence]\label{ex:10-7}\exercisetag{D}{2}
+An exactly matched scalar equation has derivative $D_\theta=2$ and external-input derivative $D_a=3$. Its aggregate moment has scaled variance four. An independent external estimator has scaled variance one, and $\frac{T}{N}\to\frac14$. Derive the complete scaled variance of $\widehat\theta$ and compare it with the conditional variance treating $a$ as fixed.
+\end{exercise}
+\begin{exercise}[Moment approximation and a policy answer]\label{ex:10-8}\exercisetag{D}{2}
+Let $D=\left(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\right)$, with exactly identified moments and a policy $\tau(\theta)=\theta_2$. A simulator adds a deterministic error $e=(\epsilon,0)'$ to the moment vector at the truth. Derive the first-order parameter and policy shifts. Repeat for $e=(\epsilon,\epsilon)'$ and explain why their policy errors differ.
+\end{exercise}
+
+\chapteranswers{10}

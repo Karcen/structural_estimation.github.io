@@ -1,0 +1,127 @@
+\Needspace{10\baselineskip}
+\section{Chapter 13: Dynamic discrete--continuous choice}\label{answers:ch13}
+
+\begin{referenceanswer}{13.1}[Participation, hours, and consumption]
+Let $R=1+r$, $x=(a,w)$, and $\bar V(a',w')=\E_{\varepsilon'}\max_d\{W_d(a',w')+\varepsilon'_d\}$. With the stated feasibility constraints,
+\[
+\begin{split}
+W_0(a,w)&=\max_e\{\log e+b(a;\theta)+\beta \E[\bar V(R(a-e),w')\mid w]\},\\
+W_1(a,w)&=\max_{e,h}\{\log e-\frac{\phi h^{1+\gamma}}{1+\gamma}
++\beta \E[\bar V(R(a+wh-e),w')\mid w]\}.
+\end{split}
+\]
+The current additive taste shocks enter the discrete maximum; future wage and taste shocks enter the expectation. Consumption and hours are optimized before the discrete comparison.
+
+For interior $h$, $\phi h^\gamma=\beta Rw \E[\bar V_a(a',w')\mid w]$. For interior $e$ in either action, $\frac{1}{e}=\beta R \E[\bar V_a(a',w')\mid w]$, evaluated at that action's next assets. Therefore $\phi h^\gamma=\frac{w}{e}$ for an interior participant. At the hours limits or borrowing boundary use the appropriate inequality. The Euler form is common while resources and the optimizing hours differ, so its solution gives distinct consumption policies.
+\end{referenceanswer}
+
+\begin{referenceanswer}{13.2}[Observed participation and selected hours]
+For a participant with $d=1$ and observed continuous choice $c$, \eqref{eq:ch16-lik-factor} contributes $\log p(1\mid x;\theta)+\log f(c\mid 1,x;\theta)$. For a nonparticipant it contributes $\log p(0\mid x;\theta)$ only. The discrete probability is the logit of the optimized action values $W(d,x;\theta)$; the density $f$ is derived from the continuous policy and any continuous shock or measurement error.
+
+If the policy $c^*(d,x;\theta)$ is deterministic given $(d,x)$, the conditional law is a point mass at that value, not a density with respect to Lebesgue measure. Exact observations then constrain the policy, and the likelihood is degenerate wherever the observed choice differs; nondegeneracy requires a stated measurement-error or continuous-heterogeneity law. The discrete term identifies differences $W(1,x;\theta)-W(0,x;\theta)$, which combine the participation cost with the value of the work plan. The continuous term identifies preference curvature and the intertemporal substitution margin through the first-order condition and the resource constraint, given the continuation derivative. An additive discrete taste shock shifts only the discrete comparison; it leaves each action's conditional continuous optimum unchanged, so it cannot generate continuous outcome variation given $(d,x)$.
+\par\smallskip\noindent
+\hyperref[ex:ch13:02]{Return to Exercise~13.2 (page~\pageref*{ex:ch13:02}).}
+\end{referenceanswer}
+
+\begin{referenceanswer}{13.3}[Two-period saving]
+Put $R=1+r>0$. With terminal consumption $c_2=Rs+y_2$, the interior Euler equation is
+$\frac{1}{c_1}=\frac{\beta R}{Rs+y_2}$, where $s=w_1-c_1$. Hence
+\[
+c_1^{\mathrm{int}}=\frac{w_1+\frac{y_2}{R}}{1+\beta},\qquad
+c_1=\min\{w_1,c_1^{\mathrm{int}}\}.
+\]
+For $y_2=0$, the consumption fraction is $\frac{1}{1+\beta}$; interest cancels because all saving finances terminal consumption with log utility. The product $\beta R$ still enters the Euler comparison.
+
+For an exogenous savings point $s$, $c_1(s)=\frac{Rs+y_2}{\beta R}$ and
+$w_1(s)=s+c_1(s)$. These pairs lie on the interior policy. The borrowing-constrained region is $w_1\le \frac{y_2}{\beta R}$ for $y_2\ge0$. Higher certain future income expands this region because the desired unconstrained saving is lower.
+\end{referenceanswer}
+
+\begin{referenceanswer}{13.4}[Selection in hours]
+Assume the joint normal errors are independent of $w$. With $z=\gamma_0+\gamma_1w$,
+$\E[v\mid v\ge-z]=\frac{\phi(z)}{\Phi(z)}=\lambda(z)$ and
+$\E[u\mid v]=\sigma_{uv}v$. Thus
+\[
+\E[h^*\mid w,d=1]=\alpha_0+\alpha_1w+\sigma_{uv}\lambda(z).
+\]
+The selected-sample OLS slope is
+$\alpha_1+\frac{\sigma_{uv}\operatorname{Cov}(w,\lambda(z)\mid d=1)}{\operatorname{Var}(w\mid d=1)}$.
+Because $\lambda'(z)=-\lambda(z)[z+\lambda(z)]<0$, $\gamma_1>0$ and $\sigma_{uv}>0$ give a negative slope bias in this scalar setup. Higher wages reduce the favorable unobservable selection needed to participate.
+
+Fit the participation probit on participants and nonparticipants, form $\hat\lambda$, and regress observed hours on wages and $\hat\lambda$. Maintain the joint-normal and exogeneity assumptions and propagate first-stage uncertainty. An excluded participation shifter with adequate support strengthens identification; without one, the normality-induced nonlinearity supplies the separation and can be weak. Independence of hours errors from wages alone is insufficient for this selection correction.
+\end{referenceanswer}
+
+\begin{referenceanswer}{13.5}[EGM with endogenous hours]
+(a) Fix next-assets points $a'^j$. For nonparticipation, compute
+$M_j=\E[\bar V_a(a'^j,w')\mid w]$ and $e^j=(\beta RM_j)^{-1}$, then recover $a^j(0)=\frac{a'^j}{R}+e^j$. Add constrained candidates and evaluate their values.
+
+(b) Combining the participant consumption and hours conditions gives
+$h^j=\left(\frac{w}{\phi e^j}\right)^{\frac{1}{\gamma}}$ for $\gamma>0$ at an interior solution. Clamp candidates to the feasible hours interval and recheck the relevant KKT condition. The resource inversion is
+$a^j(1)=\frac{a'^j}{R}+e^j-wh^j$. Evaluate the original objective on all valid candidates, and retain the upper envelope if this endogenous grid folds.
+
+(c) At zero taste scale, $V=\max(W_0,W_1)$. A crossing with unequal branch derivatives gives unequal one-sided derivatives; a tangential crossing can remain differentiable. In the participant branch the envelope is $W_{1,a}=\beta R \E[\bar V_a]=\frac{1}{e}$ at an interior consumption choice. In the nonparticipant branch it is $W_{0,a}=\frac{1}{e}+b_a(a)$ because home production depends directly on assets. DC-EGM retains competing conditional continuous candidates and then compares optimized discrete values. Positive taste scale replaces this final discrete maximum by logsum.
+\end{referenceanswer}
+
+\begin{referenceanswer}{13.6}[Two-period investment]
+Let $R=1+r$. The conditional objective is
+$f_d(a_2)=\log(a_1-\kappa d-\frac{a_2}{R})+\beta\log a_2+\beta d\theta\sqrt{a_2}$.
+Each feasible branch is strictly concave on $0<a_2<R(a_1-\kappa d)$.
+For $d=0$,
+\[
+a_2^*(0)=\frac{\beta R a_1}{1+\beta},\quad
+c_0=\frac{a_1}{1+\beta},\quad W_0=\log c_0+\beta\log a_2^*(0).
+\]
+For $d=1$, write $z=\sqrt{a_2^*(1)}$. Its unique positive interior root satisfies
+\[
+\beta[R(a_1-\kappa)-z^2](1+\frac{\theta z}{2})=z^2.
+\]
+This polynomial characterization determines the analytical optimum; select the root in the feasible interval and substitute it into $f_1$.
+
+For an exogenous $a_2>0$, EGM uses
+\[
+c_d(a_2)=\left[R\beta\left(a_2^{-1}
++\frac{d\theta}{2\sqrt{a_2}}\right)\right]^{-1},\qquad
+a_1(d)=\kappa d+\frac{a_2}{R}+c_d(a_2).
+\]
+Both grids increase. Solve $W_1(a_1)-W_0(a_1)=0$ on $a_1>\kappa$ using these optimized branches. A numerical threshold needs specified $(\kappa,\theta,\beta,R)$, which the question leaves symbolic. As $a_1\downarrow\kappa$, $W_1$ falls without bound; at sufficiently large wealth the investment benefit dominates. At a transverse crossing, the envelope derivatives are $\frac{1}{c_0}$ and $\frac{1}{c_1}$. Here the investment optimum has $c_1<c_0$, so the value maximum has a kink. Comparing the two optimized values chooses the correct action; the within-action grids need no secondary fold correction in this two-period specification.
+\end{referenceanswer}
+
+\begin{referenceanswer}{13.7}[Precautionary saving]
+Use the same wealth grid, quadrature nodes, horizon, and seed-independent policy solution in both runs. In the risky run replace the log-income intercept by $\iota_0-\frac{\sigma^2}{2}$, holding each age's expected income fixed. Compare the policies at common interpolated wealth values and archive the signed difference and its maximizing location.
+
+For log utility, $u''(c)=-\frac{1}{c^2}$ and $u'''(c)=\frac{2}{c^3}>0$. A mean-preserving spread in next-period consumption at fixed saving raises expected marginal utility because $\frac{1}{c}$ is convex. At an interior optimum that raises the marginal benefit of saving, leading to lower current consumption under the usual concave saving problem. Binding borrowing constraints can leave both policies at $c=w$, and finite-horizon age variation changes the gap. The common-grid comparison identifies the regions and maximum for this calibration; it should not impose strict inequality at every wealth point.
+\end{referenceanswer}
+
+\begin{referenceanswer}{13.8}[Buffer-stock simulation]
+Solve the baseline 25-period model with $\beta=0.95$, $r=0.05$, log utility, and $\sigma=0.25$. Set the simulator's household count to 500 and record a seed. Save $w_{it}$ before each period's consumption, then compute
+\[
+\frac{1}{500}\sum_i\mathbf1\{\min_{1\le t\le25}w_{it}<1\},
+\qquad \operatorname{median}_i w_{i,25}.
+\]
+The latter is wealth entering the terminal period; post-consumption terminal assets are zero by the terminal policy. A seed and initial-wealth distribution are required for numerical values.
+
+Here $\beta(1+r)=0.9975<1$ favors earlier consumption at a deterministic interior allocation, while income uncertainty and the inability to borrow support precautionary balances. Positive income and nonnegative savings keep cash on hand positive. The finite horizon gradually reduces the role of the buffer and ends with consumption of all terminal resources.
+\end{referenceanswer}
+
+\begin{referenceanswer}{13.9}[Euler and policy checks for the Deaton calibration]
+(a) The borrowing constraint binds below wealth $3.7178$ in period 1 and below $4.4087$ in period 10. Period-1 consumption at wealth $5$, $20$, and $50$ is $4.1747$, $6.0421$, and $8.2104$, giving saving rates $0.16507$, $0.69790$, and $0.83579$. The corresponding marginal propensities to consume are $0.256818$, $0.081636$, and $0.069568$. These values use the same interpolated wealth points.
+
+(b) On the period-1 endogenous grid the maximum absolute Euler residual is $5.6\times10^{-17}$ and the maximum relative residual is $4.4\times10^{-16}$: the grid is constructed to satisfy \eqref{eq:deaton-euler} to floating-point precision at those points. On a fixed wealth grid from the constraint threshold to $70$, the period-1 maximum absolute residual is $1.8\times10^{-3}$ and the maximum relative residual is $0.006821$ at wealth $4.3806$; the period-10 figures are $1.2\times10^{-3}$, $0.005229$, and $4.7367$. Median relative residuals are $1.0\times10^{-6}$ and $2.0\times10^{-7}$. Fixed-grid residuals arise from policy interpolation between endogenous grid points; the junction between constrained and interior branches deserves particular attention.
+
+(c) Retain the risky baseline $\sigma_0=0.25$ and $\iota_0=0.75$. For the riskless comparison set $\sigma=0$ and increase the intercept by $\frac{\sigma_0^2}{2}=0.03125$ to $0.78125$. Since $\E[y_t]=\exp(\iota_0+\iota_1\mathrm{age}_t-\iota_2\mathrm{age}_t^2+\frac{\sigma^2}{2})$, the two models have the same analytical expected income at every age. The largest riskless-minus-risky period-1 consumption gap is $0.336052$ at wealth $4.3$; the gaps at wealth $5$ and $20$ are $0.292706$ and $0.114677$. The risky policy consumes less at low and moderate wealth, and the gap vanishes where the borrowing constraint makes both policies consume current wealth. Because $u'(c)=\frac{1}{c}$ is convex, a mean-preserving spread in next-period consumption raises expected marginal utility at fixed saving and increases the incentive to save at an interior optimum.
+
+(d) With seed 20262119 and initial wealth uniform on $[0,30]$, $2.4\%$ of the 500 simulated households have wealth below $1$ at some age, and median wealth entering the last period is $6.8621$. This is pre-consumption wealth; post-consumption terminal assets are zero. The implementation, inputs, and retained outputs are listed in the \hyperref[repo:ch13]{Chapter~13 repository entry}.
+\par\smallskip\noindent
+\hyperref[ex:ch13:09]{Return to Exercise~13.9 (page~\pageref*{ex:ch13:09}).}
+\end{referenceanswer}
+
+\begin{referenceanswer}{13.10}[An exclusion restriction for participation]
+(a) A fixed participation cost shifter changes $W(0,x)-W(1,x)$ without changing the conditional continuous optimum at fixed state. In the full dynamic problem it must not consume resources, alter future participation incentives, or change the savings plan; otherwise it perturbs hours as well as participation. Non-labor income fails in a savings and hours model: it shifts wealth, and therefore marginal utility, desired hours, and future assets. Even a fixed cost can fail when it uses resources or changes future participation incentives.
+
+(b) The design needs panel variation in participation, hours, wages, assets, and the candidate shifter, with hours observed only for participants. Estimate participation and conditional hours jointly, or in a two-step construction that recovers first-stage participation probabilities and then uses the Euler restriction in \eqref{eq:ch16-euler-moment}; the maintained laws are the logit participation probability and a stated measurement-error or continuous-heterogeneity distribution for hours. Identification comes from supported state variation, the resource constraint, and the exclusion: the shifter moves participation while the conditional hours first-order condition is unchanged. The observation rule must record whether hours are censored at zero or unobserved.
+
+(c) With weak support, report bounds or a partial-identification set in the framework of \citet{Manski2003} rather than a single point, and report which cells drive the estimate. The exclusion is falsified if the shifter predicts conditional hours after conditioning on the full state, if it changes the continuation value of working, or if it moves future assets and participation. Each of those failures puts the shifter back into the hours first-order condition and removes the identifying variation.
+\par\smallskip\noindent
+\hyperref[ex:ch13:10]{Return to Exercise~13.10 (page~\pageref*{ex:ch13:10}).}
+\end{referenceanswer}
+
+\answerexerciseslink{13}

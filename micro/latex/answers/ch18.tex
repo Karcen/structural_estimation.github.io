@@ -1,0 +1,208 @@
+\Needspace{10\baselineskip}
+\section{Chapter 18: Structural general equilibrium}
+\label{answers:ch18}
+
+\begin{referenceanswer}{18.1}[Closure choices in the two-sector trade model]
+(a) The services-price normalization $p_S=1$ fixes the goods-price numeraire. Relative prices,
+factor prices and real incomes are determined only up to this normalization, and every household
+comparison must use one price index across the baseline and policy regimes.
+
+(b) The zero-profit conditions \eqref{eq:ge-trade-zero-profit-M}--\eqref{eq:ge-trade-zero-profit-S}
+close the goods market from the firm side: in an active constant-returns sector price equals unit
+cost, which determines $(w,r)$ from the goods prices. Without them, firm scale and factor demands
+are not pinned down, and the sectoral supplies appearing in market clearing are arbitrary.
+
+(c) The factor-clearing conditions \eqref{eq:ge-trade-labor-clearing}--\eqref{eq:ge-trade-capital-clearing}
+close the labor and capital markets. Without them a policy changes sectoral factor demands without
+changing factor prices, and the income side of the incidence calculation disappears.
+
+(d) Trade balance closes the external account and determines which good is imported, while the
+tariff-revenue rule closes the government budget and household incomes. Omitting either leaves
+household demand, the import volume and the revenue transfer undetermined, so equivalent variation
+cannot be computed.
+
+Fixing the wage instead of closing the labor market removes the wage increase that benefits
+worker households and the rental-rate fall that hurts capital owners. The partial-equilibrium
+calculation keeps only the consumer-price effect and therefore misstates the distributional
+incidence of the tariff change.
+\par\smallskip\noindent
+\hyperref[ex:ch18:01]{Return to Exercise~18.1 (page~\pageref*{ex:ch18:01}).}
+\end{referenceanswer}
+
+\begin{referenceanswer}{18.2}[Demand, excess demand and Walras's law]
+(a) The incomes are $m_1=2p_1+p_2$ and $m_2=p_1+2p_2$. Cobb--Douglas demand gives
+\[
+ c^1=\left(\frac{m_1}{2p_1},\frac{m_1}{2p_2}\right),\qquad
+ c^2=\left(\frac{m_2}{3p_1},\frac{2m_2}{3p_2}\right).
+\]
+(b) Aggregate endowments are $(3,3)$, so
+\[
+ z_1=-\frac{5}{3}+\frac{7p_2}{6p_1},\qquad
+ z_2=\frac{5p_1}{3p_2}-\frac{7}{6}.
+\]
+(c) Multiplication by prices gives $p_1z_1+p_2z_2=0$ identically: each household spends its endowment income. (d) With $p_2=1$, $z_1=0$ gives $p_1^*=\frac{7}{10}$; substituting this value also gives $z_2=0$. The allocation is $c^1=(\frac{12}{7},\frac{6}{5})$ and $c^2=(\frac{9}{7},\frac{9}{5})$, whose components sum to $(3,3)$.
+\end{referenceanswer}
+
+\begin{referenceanswer}{18.3}[A balanced two-sector calibration]
+(a) Capital cost shares are $\alpha_M=\frac{20}{50}=0.4$ and $\alpha_S=\frac{10}{50}=0.2$. (b) The numeraire $w^0=1$ and wage bill 70 imply employment 70. The capital endowment 30 and capital bill 30 give $r^0=1$. Sectoral allocations are $(K_M,L_M)=(20,30)$ and $(K_S,L_S)=(10,40)$; with unit productivities,
+\[
+ Y_M^0=20^{0.4}30^{0.6}\simeq25.50849,\qquad
+ Y_S^0=10^{0.2}40^{0.8}\simeq30.31433.
+\]
+Prices are $p_M^0=\frac{50}{Y_M^0}\simeq1.96013$ and $p_S^0=\frac{50}{Y_S^0}\simeq1.64938$. These are algebraic values for the exercise's teaching economy. (c) The equal expenditure shares give $\beta=0.5$. (d) Income is $70w^0+30r^0=100$. Thus each sector receives expenditure 50, household demand equals its output, $K_M+K_S=30$ and $L_M+L_S=70$. The cost shares also verify both factor first-order conditions: $r^0K_s=\alpha_sp_sY_s$ and $w^0L_s=(1-\alpha_s)p_sY_s$.
+\end{referenceanswer}
+
+\begin{referenceanswer}{18.4}[Cost shares and Stolper--Samuelson signs]
+(a) The share matrix in \eqref{eq:ge-trade-ss} is
+$\begin{pmatrix}\theta_{KM}&\theta_{LM}\\ \theta_{KS}&\theta_{LS}\end{pmatrix}$.
+Using $\theta_{LM}=1-\theta_{KM}$ and $\theta_{LS}=1-\theta_{KS}$,
+\[
+ \Delta=\theta_{KM}\theta_{LS}-\theta_{LM}\theta_{KS}
+ =\theta_{KM}(1-\theta_{KS})-(1-\theta_{KM})\theta_{KS}
+ =\theta_{KM}-\theta_{KS},
+\]
+and inverting the matrix gives
+\[
+ \hat r=\frac{\theta_{LS}}{\Delta}\hat p_M,\qquad
+ \hat w=-\frac{\theta_{KS}}{\Delta}\hat p_M.
+\]
+(b) If manufacturing is capital intensive, $\theta_{KM}>\theta_{KS}$ and $\Delta>0$. A fall in
+$p_M$ gives $\hat r<0$; since $\theta_{LS}-\Delta=\theta_{LM}>0$, also $\frac{\theta_{LS}}{\Delta}>1$, hence
+$\hat r<\hat p_M<0$. The wage change is $\hat w=-\frac{\theta_{KS}\hat p_M}{\Delta}>0$.
+
+(c) If instead $\theta_{KM}<\theta_{KS}$, then $\Delta<0$ and the same $\hat p_M<0$ gives
+$\hat r>0$ and $\hat w<0$: both signs reverse.
+
+(d) The zero-profit equations relate price changes to factor-price changes through cost shares, but
+they do not reveal which sector is capital intensive. With a factor-intensity reversal the ranking
+changes with the factor-price region, so the same price variation is consistent with either
+ranking in different regions of the data. Identifying the ranking requires observed factor
+allocations or cost shares by sector at the relevant prices, or independent evidence on the
+elasticities; relative-price variation alone identifies the ranking only where no reversal occurs.
+\par\smallskip\noindent
+\hyperref[ex:ch18:04]{Return to Exercise~18.4 (page~\pageref*{ex:ch18:04}).}
+\end{referenceanswer}
+
+\begin{referenceanswer}{18.5}[Tariffs, closure and household incidence]
+Choose both goods tradable, a fixed world services price $p_S^*=1.25$, one worker household owning all labor and one capitalist household owning all capital, and identical expenditure shares $(0.4,0.6)$. Split tariff revenue equally. These are declared teaching closure choices, not estimated trade parameters. Manufacturing imports $M$ face a tariff $t=0.2$, so $p_M=1+t$ while imports are positive; services exports finance manufacturing imports.
+
+(a) Unit costs in two active Cobb--Douglas sectors are
+\[
+ p_s=C_s r^{\alpha_s}w^{1-\alpha_s},\qquad
+ C_s=\alpha_s^{-\alpha_s}(1-\alpha_s)^{-(1-\alpha_s)}.
+\]
+Solve the two linear equations in $(\log r,\log w)$. Cost minimization gives $k_s=\frac{K_s}{L_s}=\frac{\alpha_sw}{(1-\alpha_s)r}$, hence $L_M=\frac{1-k_S}{k_M-k_S}$, $L_S=1-L_M$ and $K_s=k_sL_s$. At $(p_M,p_S)=(1.2,1.25)$,
+\[
+ (w^0,r^0)=(0.752201,0.533667),\quad
+ (L_M,L_S)=(0.262176,0.737824),
+\]
+\[
+ (K_M,K_S)=(0.554303,0.445697),\quad
+ (Y_M,Y_S)=(0.410852,0.634277).
+\]
+Let disposable aggregate income be $I=w+r+tM$. Manufacturing demand and tariff revenue imply
+\[
+ M=\frac{0.4I}{1.2}-Y_M,\qquad
+ I=\frac{w+r-0.2Y_M}{1-\frac{0.2(0.4)}{1.2}}.
+\]
+This gives $M=0.0190401>0$ and revenue $0.00380801$. Services exports are $0.0152320$, whose world-price value is $M$. Household incomes are $I_W^0=w^0+\frac{tM}{2}=0.754105$ and $I_K^0=r^0+\frac{tM}{2}=0.535571$. Both goods and both factor markets clear.
+
+(b) Imposing both zero-profit equations after removing the tariff would imply a factor ratio outside the diversification region. Instead put all factors in services: $Y_S=1$, $w^1=0.7p_S=0.875$, $r^1=0.3p_S=0.375$. Manufacturing unit cost is $1.031590>p_M^1=1$, so inactivity is optimal. Manufacturing imports are $0.5$ and services exports $0.4$, balancing trade at world prices. Tariff revenue is zero.
+
+(c) The common price index is $P(p)=p_M^{0.4}p_S^{0.6}$, up to a constant that cancels across regimes. Thus
+\[
+ EV_h=I_h^1\frac{P(p^0)}{P(p^1)}-I_h^0.
+\]
+Worker equivalent variation is $0.187092$, or $24.8098\%$ of initial income. Capitalist equivalent variation is $-0.132201$, or $-24.6841\%$. These amounts include the lost rebate. The expenditure function compares utilities at the same benchmark prices.
+
+(d) The local Stolper--Samuelson equations with two active sectors give
+\[
+ \Delta\log r=\frac{(1-\alpha_S)\Delta\log p_M}{\alpha_M-\alpha_S},\qquad
+ \Delta\log w=-\frac{\alpha_S\Delta\log p_M}{\alpha_M-\alpha_S}
+\]
+when the services price is fixed. Changing $\alpha_M$ from 0.6 to 0.2 reverses their signs in a continued-diversification region. Under the numerical closure above, however, manufacturing's unit cost with all factors in services is $1.218245$, exceeding both 1.2 and 1.0. Both regimes specialize in services, so wages and rentals remain $(0.875,0.375)$ rather than displaying that local reversal. Initially $I=\frac{1.25}{1-\frac{0.2(0.4)}{1.2}}=1.339286$ and tariff revenue is $0.089286$. The same expenditure formula gives worker $EV=0.021554$ and capitalist $EV=-0.016273$, or respectively $2.3438\%$ and $-3.8777\%$ of initial income. This activity check distinguishes a local theorem from a finite policy change.
+\end{referenceanswer}
+
+\begin{referenceanswer}{18.6}[Solve the exchange economy by bisection and price adjustment]
+(a) Bisection on $[0.1,3]$ returns $p_1^*=0.7$ exactly for this economy. The excess demands are
+$z_1=4.44\times10^{-16}$ and $z_2=0$, and $p\cdot z=3.11\times10^{-16}$.
+
+(b) Discrete tatonnement converges to the same price from both starts:
+\[
+\begin{array}{c c c c}
+\lambda & \text{start }0.5 & \text{start }1.5 & \text{final price}\\\hline
+0.05 & 187 & 211 & 0.7000\\
+0.10 & 90 & 102 & 0.7000\\
+0.40 & 11 & 13 & 0.7000
+\end{array}
+\]
+with iteration counted to a $10^{-12}$ price change. The larger step size reaches the same
+equilibrium in far fewer iterations on this one-dimensional economy.
+
+(c) The equilibrium normalized to the simplex is
+\[
+ (\frac{7}{17},\frac{10}{17})=(0.41176,0.58824).
+\]
+The Scarf map
+returns the same point, with distance zero, so it is a fixed point. At prices $0.05$ above and
+below the equilibrium share the map moves by $0.29973$ and $0.28234$, respectively.
+
+(d) The equilibrium allocation is $c^1=(1.71429,1.2)$ and $c^2=(1.28571,1.8)$, with maximum
+feasibility error $4.44\times10^{-16}$.
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Exact model calculation).} The deterministic calculation
+uses seed $20262101$ only as a record; no random draw enters. The fallback script and its
+retained output are listed in the \hyperref[repo:ch18]{Chapter~18 repository entry}, which remains
+canonical.
+\par\endgroup
+\par\smallskip\noindent
+\hyperref[ex:ch18:06]{Return to Exercise~18.6 (page~\pageref*{ex:ch18:06}).}
+\end{referenceanswer}
+
+\begin{referenceanswer}{18.7}[A financed wage subsidy]
+(a) Conditional on fixed manufacturing output, cost minimization implies $L_M\propto[(1-s)w]^{-\alpha_M}r^{\alpha_M}$. Hence $L_M^{PE}=30(0.9)^{-0.4}\simeq31.29135$. With constant returns and an unrestricted output choice, a goods price above subsidized unit cost gives unbounded expansion, so the fixed-output condition is essential to this partial-equilibrium calculation.
+
+(b) Choose a closed two-good economy, the representative household and equal expenditure shares of Exercise~\ref{ex:ch21:03}, with the subsidy financed by a lump-sum household tax $T=swL_M$. Set $w=1$ as numeraire. If $I$ is disposable income, sectoral revenues are both $\frac{I}{2}$ and
+\[
+ L_M=\frac{0.6(\frac{I}{2})}{0.9},\quad L_S=0.8(\frac{I}{2}),\quad
+ rK_M=0.4(\frac{I}{2}),\quad rK_S=0.2(\frac{I}{2}).
+\]
+Labor clearing gives $I=\frac{70}{\frac{0.3}{0.9}+0.4}=95.45455$; capital clearing gives $r=\frac{0.3I}{30}=0.95455$. Thus $L_M=31.81818$, $L_S=38.18182$, $K_M=20$, $K_S=10$ and $T=3.18182$. Output is computed from these factors, with each goods price equal to its revenue divided by output. The household identity $I=70+30r-T$ verifies financing and both goods markets clear.
+
+(c) Define subsidy expenditure consistently using the employment under each calculation. The partial-equilibrium multiplier is $\frac{31.29135-30}{0.1\times31.29135}\simeq0.41268$ workers per numeraire dollar. The general-equilibrium multiplier is $\frac{31.81818-30}{0.1\times31.81818}=\frac{4}{7}\simeq0.57143$.
+
+(d) Here the GE multiplier is larger. The wage numeraire, falling rental, expenditure shares, lump-sum financing and labor reallocation jointly determine that result. Factor reallocation alone supplies no ordering; a different tax instrument or goods-market closure changes the calculation.
+\end{referenceanswer}
+
+\begin{referenceanswer}{18.8}[Auditing a calibrated policy model]
+(a) The SAM identifies the cost shares $\alpha_s$ from the capital-labor income split, the
+expenditure share $\beta$ from benchmark spending at benchmark prices, the factor endowments, and
+the benchmark income totals. It does not identify the substitution elasticities $\sigma_s$, any
+labor-supply elasticity, or trade elasticities; these require outside evidence or additional
+moments.
+
+(b) A substitution elasticity is identified from comovement of relative factor prices and relative
+factor quantities: a goods-price change that moves relative factor prices traces out the
+cost-minimization response, and the elasticity is the slope of the relative factor demand. Import
+demand responses to tariff variation identify a trade elasticity; wage and hours variation,
+preferably microeconomic, identifies a labor-supply elasticity. Independent variation can come
+from tax and price reforms, cross-industry differences in factor-price changes, or unit-value and
+micro data.
+
+(c) Re-solve the policy counterfactual on a declared grid for each elasticity and under each
+closure, and report the range of employment changes rather than a single number. When the
+elasticity is estimated by SMM, report its standard error and the overidentifying-restriction test;
+state whether the sign and ranking of household effects survive the range.
+
+(d) The benchmark is invalidated if re-solving at the calibrated parameters fails to reproduce the
+SAM with negligible residuals, or if the claimed benchmark prices leave nonzero excess demand. It
+is not invalidated by re-expressing the same accounting identities in a different numeraire, or by
+a welfare amount that changes when the price index used for the comparison changes while real
+allocations are unchanged.
+\par\smallskip\noindent
+\hyperref[ex:ch18:08]{Return to Exercise~18.8 (page~\pageref*{ex:ch18:08}).}
+\end{referenceanswer}
+
+\answerexerciseslink{18}

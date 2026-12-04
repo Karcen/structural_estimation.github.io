@@ -1,0 +1,48 @@
+Private idiosyncratic shocks turn discrete best responses into smooth action probabilities. Their distribution connects estimated CCPs to differences in choice-specific values.
+
+Following \citet{Rust1987} and \citet{HotzMiller1993}, assume $\varepsilon_{it}(a)$ are i.i.d.\ Type I extreme value (Gumbel) across actions, time, and firms, with mean zero, location $-\gamma_E$, and scale parameter normalized to 1. Then the CCP for firm $i$ is
+\begin{equation}
+p_i(a_i\mid\omega_i,\mathbf{s};\boldsymbol{\sigma}_{-i},\theta)=\underbrace{\frac{\exp\{v_i(a_i,\omega_i,\mathbf{s};\boldsymbol{\sigma}_{-i},\theta)\}}{\sum_{a'\in\mathcal{A}}\exp\{v_i(a',\omega_i,\mathbf{s};\boldsymbol{\sigma}_{-i},\theta)\}}}_{\text{logit response against rivals}},
+\label{eq:ch18-logit-ccp}
+\end{equation}
+where $v_i(a_i,\omega_i,\mathbf{s};\boldsymbol{\sigma}_{-i},\theta)$ is the choice-specific value function\idx{choice-specific value}:
+\begin{equation}
+v_i(a_i,\omega_i,\mathbf{s};\boldsymbol{\sigma}_{-i},\theta)=\underbrace{\pi_i(a_i,\omega_i,\mathbf{s},\boldsymbol{\sigma}_{-i};\theta)}_{\text{expected flow profit}}+\beta\E[V_i(\omega'_i,\mathbf{s}';\boldsymbol{\sigma})\mid \omega_i,\mathbf{s},a_i,\boldsymbol{\sigma}_{-i}].
+\label{eq:ch18-choice-specific-value}
+\end{equation}
+
+The integrated value function is
+\begin{equation}
+V_i(\omega_i,\mathbf{s};\boldsymbol{\sigma})=\underbrace{\log\left(\sum_{a\in\mathcal{A}}\exp\{v_i(a,\omega_i,\mathbf{s};\boldsymbol{\sigma}_{-i},\theta)\}\right)}_{\text{value before private shocks}},
+\label{eq:ch18-integrated-value-logsum}
+\end{equation}
+Here $\gamma_E\approx0.5772$ denotes Euler's constant; centering removes it from the integrated logsum.
+
+The inversion derived in Chapter~\ref{ch:ccp-methods} also applies to a firm's action comparison under the maintained rivals' policies \citep{HotzMiller1993}. Observed or estimated $p_i(a_i\mid\omega_i,\mathbf{s})$ for every $i$ and $(a_i,\omega_i,\mathbf{s})$ recover choice-specific value differences, so the new empirical task is to separate a firm's own payoff response from the continuation consequences of rivals' actions.
+
+For any baseline action $a_0$, the difference is
+\begin{equation}
+v_i(a_i,\omega_i,\mathbf{s})-v_i(a_0,\omega_i,\mathbf{s})=\underbrace{\log p_i(a_i\mid\omega_i,\mathbf{s})-\log p_i(a_0\mid\omega_i,\mathbf{s})}_{\text{firm-specific log odds}}.
+\label{eq:ch18-hotz-miller-inversion}
+\end{equation}
+
+Substituting \eqref{eq:ch18-choice-specific-value}, we have
+\begin{align}
+&\underbrace{\pi_i(a_i,\omega_i,\mathbf{s},\boldsymbol{\sigma}_{-i};\theta)-\pi_i(a_0,\omega_i,\mathbf{s},\boldsymbol{\sigma}_{-i};\theta)}_{\text{expected flow-profit gap}}\notag\\
+&\quad+\beta\left(\E[V_i(\omega'_i,\mathbf{s}')\mid \omega_i,\mathbf{s},a_i,\boldsymbol{\sigma}_{-i}]-\E[V_i(\omega'_i,\mathbf{s}')\mid \omega_i,\mathbf{s},a_0,\boldsymbol{\sigma}_{-i}]\right)\notag\\
+&=\log p_i(a_i\mid\omega_i,\mathbf{s})-\log p_i(a_0\mid\omega_i,\mathbf{s}).
+\label{eq:ch18-hotz-miller-game}
+\end{align}
+
+Estimated policies turn these equations into restrictions on $\theta$: evaluate their continuation values under the estimated fixed policies and transitions at each trial parameter.
+
+\begin{proposition}[Uniqueness under contraction]\label{prop:ch18-unique-ccp}
+Let $\Psi$ be the full game policy map on a complete policy space. If there exists $L<1$ such that $\|\Psi(p)-\Psi(q)\|\leq L\|p-q\|$ for every admissible $p,q$, it has a unique fixed point and repeated iteration converges to it.
+\end{proposition}
+
+\begin{proof}
+The policy space is complete and $\Psi$ maps it into itself. The iteration $p^{(k+1)}=\Psi(p^{(k)})$ then satisfies $\norm{p^{(k+1)}-p^{(k)}}\leq L^{k}\norm{p^{(1)}-p^{(0)}}$, so its tail is Cauchy; completeness gives a limit $p^{*}$. A contraction is continuous, so $\Psi(p^{*})=p^{*}$. If $\Psi(q^{*})=q^{*}$ as well, then $\norm{p^{*}-q^{*}}\leq L\norm{p^{*}-q^{*}}$ with $L<1$, which forces $p^{*}=q^{*}$. The same geometric bound controls the iteration error at each step.
+\end{proof}
+Establishing $L<1$ requires bounds on strategic payoff and continuation responses as well as the logit derivative. For a static symmetric binary coordination game, $p=\operatorname{logistic}(\alpha+\gamma_{\mathrm{coord}} p)$ has derivative at most $\frac{|\gamma_{\mathrm{coord}}|}{4}$. At $\alpha=-3$, $\gamma_{\mathrm{coord}}=6$, the resulting model with independent unit-scale Gumbel shocks has three fixed points. Chapter~\ref{ch:multiple-equilibria} computes this example. Multiplicity already present in the static game survives small discounting.
+
+Holding deterministic payoff differences fixed, a smaller shock scale makes the logit response steeper and a larger scale makes it flatter, so the number of equilibria depends on the full strategic map, including continuation values. Fixing the logit shock scale sets payoff units, and separate monetary information can anchor those units in dollars. In the capacity experiment we specify a known scale of ten profit units and estimate payoff coefficients in those units. Multi-start solves and derivatives of the policy map help locate and assess candidate equilibria; observed regime changes enter through a selection model.

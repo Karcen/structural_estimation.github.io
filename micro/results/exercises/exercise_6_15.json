@@ -1,0 +1,69 @@
+{
+  "adaptation": "Known-parameter synthetic covariates; imposed service coefficient1 and gamma grid; costs and agency budget omitted.",
+  "records": [
+    {
+      "gamma": 0,
+      "service": 0.0,
+      "shares": [
+        0.4179833784198803,
+        0.4155640703137211,
+        0.1664525512663984
+      ],
+      "receipts": 0.638242740206747,
+      "mean_CV": -0.060101898749812505,
+      "residual": 0.0,
+      "contraction_bound": 0.0,
+      "iterations": 1,
+      "independent_q": 0,
+      "solution_difference": 0.0,
+      "error_bound": 0.0,
+      "derivative_error": 1.928013304564047e-12,
+      "price_only_mean_difference": 0.0
+    },
+    {
+      "gamma": 0.05,
+      "service": 0.0008281552758568012,
+      "shares": [
+        0.41787467088448604,
+        0.4157217480337985,
+        0.1664035810817146
+      ],
+      "receipts": 0.6384857103795382,
+      "mean_CV": -0.059788974325124755,
+      "residual": 5.544065640600282e-13,
+      "contraction_bound": 0.019323169321668915,
+      "iterations": 5,
+      "independent_q": 0.0008281552764194588,
+      "solution_difference": 5.626576678532946e-13,
+      "error_bound": 5.653305418427668e-13,
+      "derivative_error": 3.897437927946612e-12,
+      "price_only_mean_difference": 0.0003129244246877494
+    },
+    {
+      "gamma": 0.1,
+      "service": 0.0016813443237137628,
+      "shares": [
+        0.417762665623562,
+        0.41588420644629714,
+        0.16635312793014162
+      ],
+      "receipts": 0.6387360480887573,
+      "mean_CV": -0.05946646655674949,
+      "residual": 3.056430976366986e-14,
+      "contraction_bound": 0.03864633864333783,
+      "iterations": 7,
+      "independent_q": 0.0016813443237452608,
+      "solution_difference": 3.149802467461438e-14,
+      "error_bound": 3.179299251904602e-14,
+      "derivative_error": 2.828681733291205e-12,
+      "price_only_mean_difference": 0.0006354321930630152
+    }
+  ],
+  "closure": "q=gamma*(receipts-baseline_receipts)",
+  "exercise": "6.15",
+  "seed": 20261620,
+  "evidence": "Simulated data",
+  "canonical": "Retained repository version and original outputs are separate.",
+  "source_sha256": "1d3ba03de65f207d411c308bf25c5214b7aaee3bb36e3b96e8465f0cfcfec317",
+  "runtime_seconds": 0.01829270800226368
+}

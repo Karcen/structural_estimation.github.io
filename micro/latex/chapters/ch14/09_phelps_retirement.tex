@@ -1,0 +1,190 @@
+\section{Retirement and risky saving}
+\label{sec:ch17-retirement}
+
+The Keane--Wolpin model treats each year of the lifecycle as a choice among schooling, occupations, and the military. A finite-horizon consumption-saving model isolates whether to keep working and adds assets and a continuous saving decision. Work brings income and uses current effort; retirement gives up later labor income and leaves consumption financed by assets and a floor. The DC-EGM solver of Chapter~\ref{ch:ddcc} compares those plans after optimizing saving.\footnote{The retirement model uses the DC-EGM solver of Chapter~\ref{ch:ddcc} and follows the course code distributed with \citet{IskhakovEtAl2017}. The supplied implementation includes both the retirement decision and the risky-return saving problem of \citet{Phelps1962}; their original course filenames are documented in Appendix~\ref{app:reproducibility}.}
+
+A household lives for $T=25$ periods, indexed $t=1,\ldots,T$, with age $\mathrm{age}_t = t+19$. While working it earns
+\begin{equation}
+y_t = \exp\!\left(\underbrace{\mathrm{inc}_0 + \mathrm{inc}_1\, \mathrm{age}_t - \mathrm{inc}_2\, \mathrm{age}_t^{2}}_{\text{deterministic log income}} + \varepsilon_t\right),
+\qquad \varepsilon_t \sim \mathcal{N}(0, \sigma^{2}),
+\label{eq:ch17-retirement-income}
+\end{equation}
+with $\mathrm{inc}_0 = 0.75$, $\mathrm{inc}_1 = 0.04$, $\mathrm{inc}_2 = 0.0002$, and $\sigma = 0.25$. A retiree earns nothing and receives a consumption floor $c_{\min} = 0.001$, which represents the safety net. Assets evolve as
+\begin{equation}
+a_{t+1} = \max\{c_{\min},\,\underbrace{(1+r)\, s_t}_{\text{accumulated saving}} + \underbrace{\mathbf{1}[d_t=\text{work}]\, y_{t+1}}_{\text{income from work}}\},
+\qquad s_t \equiv a_t - c_t,
+\label{eq:ch17-retirement-budget}
+\end{equation}
+where $r = 0.05$ and $s_t$ is end-of-period savings. Under the implemented timing, the current work action delivers next-period income before the next discrete choice. The safety net tops up next-period resources to $c_{\min}$. The household cannot borrow, so $s_t \geq 0$.
+
+Flow utility is CRRA with curvature $\theta = 1.95$ minus a constant disutility of work $\mathrm{duw} = 0.35$:
+\begin{equation}
+u(c, d) = \underbrace{\frac{c^{1-\theta} - 1}{1-\theta}}_{\text{consumption utility}} \underbrace{- \mathrm{duw} \cdot \mathbf{1}[d = \text{work}]}_{\text{work disutility}}.
+\end{equation}
+Each period a worker draws i.i.d.\ type-I extreme-value taste shocks $\varepsilon_t(d)$, scaled by $\lambda = 0.02$, over the two alternatives $d \in \{\text{work}, \text{retire}\}$. Retirement is absorbing: a retiree never returns to work. The discrete choice therefore enters through the standard logit forms
+\begin{equation}
+\begin{aligned}
+\Prb(\text{work} \mid a, t) &= \frac{\exp(\frac{V^{\text{work}}_t(a)}{\lambda})}
+{\exp(\frac{V^{\text{work}}_t(a)}{\lambda}) + \exp(\frac{V^{\text{retire}}_t(a)}{\lambda})},\\
+\bar{V}_t(a) &= \underbrace{\lambda \log\!\left(\sum_{d} e^{\frac{V^{d}_t(a)}{\lambda}}\right)}_{\text{value before work tastes}}.
+\end{aligned}
+\label{eq:ch17-retirement-logit}
+\end{equation}
+where $V^{d}_t$ are the choice-specific values and $\bar V_t$ is the integrated value.
+
+The Bellman equation separates the two state blocks. A retiree solves a pure consumption problem,
+\begin{equation}
+\begin{gathered}
+V^{\text{retire}}_t(a) = \max_{0 \leq c \leq a} \left\{
+ \underbrace{u(c, \text{retire})}_{\text{current utility}}
+ +\underbrace{\beta\, \E\!\left[V^{\text{retire}}_{t+1}(a')\right]}_{\text{retiree continuation}}
+ \right\},\\
+a' = \max\{c_{\min},\, (1+r)(a-c)\}.
+\end{gathered}
+\end{equation}
+with terminal value $V^{\text{retire}}_{T+1} \equiv 0$ and $\beta = 0.95$. A worker solves
+\begin{equation}
+\begin{gathered}
+V^{\text{work}}_t(a) = \max_{0 \leq c \leq a} \left\{
+ \underbrace{u(c, \text{work})}_{\text{current utility}}
+ +\underbrace{\beta\, \E\!\left[\bar V_{t+1}(a')\right]}_{\text{work-or-retire continuation}}
+ \right\},\\
+a' = \max\{c_{\min},\, (1+r)(a-c) + y_{t+1}\}.
+\end{gathered}
+\end{equation}
+where $\bar V_{t+1}$ is the taste-shock integrated value, which smooths the discrete-action crossing. The envelope can remain nonconcave in assets.
+
+The DC-EGM loop from Section~\ref{sec:ch16-eem-algorithm} then specializes as follows. On a grid of savings points $s$, compute next-period assets $a'(s)$ from \eqref{eq:ch17-retirement-budget} for each state, evaluate both continuation values, and form the choice probability $\Prb(\text{work} \mid a', t+1)$ from \eqref{eq:ch17-retirement-logit}. The Euler equation uses the choice-probability-weighted marginal utility
+\begin{equation}
+m_{t+1}(a') = \underbrace{p_{t+1}(a')\, u'(c^{\text{work}}_{t+1}(a'))}_{\text{work contribution}} + \underbrace{\bigl(1 - p_{t+1}(a')\bigr)\, u'(c^{\text{retire}}_{t+1}(a'))}_{\text{retirement contribution}},
+\label{eq:ch17-retirement-weighted-mu}
+\end{equation}
+where $p_{t+1}$ is the probability of working and the $c^{d}_{t+1}$ are the continuation policies. Differentiating the logsum with respect to next-period assets gives
+\[
+\begin{aligned}
+ \bar V'_{t+1}(a')
+ &=\lambda\frac{\sum_d e^{\frac{V^d_{t+1}(a')}{\lambda}}
+                    \frac{V^{d\prime}_{t+1}(a')}{\lambda}}
+                 {\sum_d e^{\frac{V^d_{t+1}(a')}{\lambda}}}\\
+ &=\sum_d p_{t+1}(d\mid a')V^{d\prime}_{t+1}(a')
+ =\sum_d p_{t+1}(d\mid a')u'(c^d_{t+1}(a')).
+\end{aligned}
+\]
+The last equality uses the conditional envelope derivative on a smooth optimized branch. It also holds on a smooth zero-saving branch, where current extra assets are consumed. A retiree has only the retirement continuation, so its corresponding marginal value is $u'(c^{\text{retire}}_{t+1})$, without a work probability. The current consumption is
+\begin{equation}
+c_t(s) = \bigl(u'\bigr)^{-1}\!\Bigl( \underbrace{\beta\, (1+r)\, \E\!\left[m_{t+1}(a'(s))\right]}_{\text{marginal saving return}} \Bigr),
+\end{equation}
+where the displayed interior formula applies when the cash floor is inactive, and the endogenous grid point is $a_t(s) = s + c_t(s)$. For the floored transition $g_d(s,y')=\max\{c_{\min},(1+r)s+\mathbf1[d=\mathrm{work}]y'\}$, write $m^{\mathrm{work}}_{t+1}=m_{t+1}$ as in \eqref{eq:ch17-retirement-weighted-mu} and $m^{\mathrm{retire}}_{t+1}=u'(c^{\mathrm{retire}}_{t+1})$. The branch-specific Euler condition uses
+\[
+\begin{gathered}
+u'(c_t)=\beta \E[m^d_{t+1}(g_d(s,y'))\,g_{d,s}(s,y')],\\
+g_{d,s}=(1+r)\mathbf1\{(1+r)s+\mathbf1[d=\mathrm{work}]y'>c_{\min}\}.
+\end{gathered}
+\]
+For saving $s\geq0$, the conditional objective's derivative is $-u'(a-s)+\beta\E[m^d_{t+1}(g_d(s,y'))g_{d,s}(s,y')]$. Its lower-bound condition is therefore
+\[
+ s=0:\qquad u'(a)\geq
+ \beta\E[m^d_{t+1}(g_d(0,y'))g_{d,s}(0,y')],
+\]
+at a differentiable boundary; an interior saving candidate uses equality. The indicator in $g_{d,s}$ comes from differentiating the maximum only where its resource branch exceeds the floor. For the retiree, next-period resources are constant below the floor, making that local continuation derivative zero.
+
+At a floor kink, compare the boundary and interior candidates using the original Bellman objective. Zero saving is a separate candidate because continuation is flat below the floor. The retiree solver compares it with every feasible segment optimum of the interpolated continuation value. On each linear continuation segment the conditional objective is concave, so the optimum is an interior candidate or an endpoint; their value maximum handles the upward floor kink.
+
+The worker's continuation value can also be nonconcave near the retirement region. The secondary-envelope step of Section~\ref{sec:ch16-eem-algorithm} compares continuous candidates within the action, and the final Bellman comparison includes zero saving. Independent direct-search checks in the retirement-floor test suite verify the two-period floor solution and the baseline retiree envelope. Figure~\ref{fig:ch17-retirement-policy} shows both policies, and Figure~\ref{fig:ch17-retirement-probability} shows the implied retirement probabilities.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../results/ch17/retirement_policy.pdf}
+\caption{\textbf{Simulated data.} Optimal consumption rules by age for workers (left) and retirees (right) in the retirement model. Within each action, the household chooses consumption and saving. Light to dark curves represent periods 1 to 25; the legend identifies four representative periods. The consumption floor is imposed in the retiree branch.}
+\label{fig:ch17-retirement-policy}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{../results/ch17/retirement_probability.pdf}
+\caption{\textbf{Simulated data.} Probability of continuing to work as a function of wealth, by age. The plotted calibration associates greater wealth and later periods with a lower probability of work.}
+\label{fig:ch17-retirement-probability}
+\end{figure}
+
+Simulation draws initial assets uniformly on $[10,30]$, wage shocks from \eqref{eq:ch17-retirement-income}, and retirement choices from \eqref{eq:ch17-retirement-logit}. Figure~\ref{fig:ch17-retirement-sims} reports consumption paths with the last year of work marked, together with the distribution of retirement ages. In this calibration, retirement is an absorbing, age-concentrated event. Consumption tracks the wage profile while working, then drops to the level sustainable from accumulated assets plus the floor.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../results/ch17/retirement_sims.pdf}
+\caption{\textbf{Simulated data.} Ten simulated consumption paths (left) and the distribution of retirement periods across those households (right). Periods are measured from the beginning of the model horizon.}
+\label{fig:ch17-retirement-sims}
+\end{figure}
+
+The career and retirement observation models differ: the career model uses correlated Gaussian offer shocks, while the retirement calculation uses a logit work--retirement comparison and continuous saving. The choice-probability-weighted Euler equation links that comparison to the consumption policies, as in Chapter~\ref{ch:ddcc}.
+
+Retirement hazards and consumption paths are potential identifying moments for work disutility, discounting, curvature, and the floor. Joint estimation requires a specified income process, latent health or taste law, and initial-asset distribution, together with supported variation and a full-rank moment sensitivity map. The calibrated simulation here checks the decision and consumption calculations.
+
+The risky-return calculation implements a different member of the consumption-savings family, due to \citet{Phelps1962}. There is no labor income. A household with log utility allocates wealth $w_t$ between consumption and savings, and savings earn the risky gross return
+\begin{equation}
+R_t = \exp\!\Bigl( r + \varepsilon_t \underbrace{- \frac{\sigma^{2}}{2}}_{\text{mean-preserving adjustment}} \Bigr),
+\qquad \varepsilon_t \sim \mathcal{N}(0, \sigma^{2}),
+\label{eq:ch17-phelps-return}
+\end{equation}
+with $r = 0.05$ and $\sigma = 0.05$, so $\E[R_t] = e^{r}$. The Bellman equation is
+\begin{equation}
+\begin{gathered}
+V_t(w) = \max_{0 \leq c \leq w} \left\{
+ \underbrace{\log c}_{\text{current consumption utility}}
+ +\underbrace{\beta\, \E\!\left[ V_{t+1}\bigl((w-c) R_t\bigr) \right]}_{\text{risky-return continuation}}
+ \right\},\\
+V_T(w)=\log w.
+\end{gathered}
+\end{equation}
+The model is the one-action case of the EGM: the Euler equation $u'(c_t) = \beta\, \E[R_t\, u'(c_{t+1})]$ is solved on the savings grid, and the endogenous grid is $w_t = s + c_t(s)$. With log utility, no additive income or wealth floor, and finite $\E|\log R_t|$, write $V_t(w)=A_t+B_t\log w$. Substituting this form into the Bellman objective yields
+\[
+ \log c+\beta A_{t+1}+\beta B_{t+1}\log(w-c)
+             +\beta B_{t+1}\E[\log R_t].
+\]
+The last two terms separate because $\log((w-c)R_t)=\log(w-c)+\log R_t$. For $w>0$, log utility gives an interior consumption allocation before the terminal date. Differentiating with respect to $c$ gives
+\[
+ \frac{1}{c}-\frac{\beta B_{t+1}}{w-c}=0
+ \quad\Longrightarrow\quad
+ w-c=\beta B_{t+1}c
+ \quad\Longrightarrow\quad
+ c=\frac{w}{1+\beta B_{t+1}}.
+\]
+Inserting this fraction into the objective makes the coefficient on $\log w$ equal to $B_t=1+\beta B_{t+1}$. Since $B_T=1$, backward substitution gives
+\[
+ B_t=1+\beta+\cdots+\beta^{T-t}
+       =\frac{1-\beta^{T-t+1}}{1-\beta},
+ \qquad c_t=\frac{w}{B_t}.
+\]
+All return-distribution terms enter the intercept $A_t$, through $\E\log R_t$, so they do not change this consumption fraction. The closed form therefore holds for positive $\sigma$ as well:
+\begin{equation}
+c_t(w) = \underbrace{\frac{1 - \beta}{1 - \beta^{\, T - t + 1}}}_{\text{finite-horizon consumption share}}\, w,
+\end{equation}
+For $\beta=1$ the continuous limit is $c_t=\frac{w}{T-t+1}$. The code uses a small additive numerical floor and finite grids, which must be distinguished from this ideal analytic benchmark. The implementation, with an EGM solver, a value-function-iteration cross-check, and simulation, lives in the same retirement-and-risky-savings module file. Figure~\ref{fig:ch17-phelps} shows the policies and simulated wealth paths.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../results/ch17/phelps_risky.pdf}
+\caption{\textbf{Simulated data.} The Phelps savings model with risky returns. Left: optimal consumption rules for all 25 periods, from light to dark, with four periods identified by line style. Right: ten simulated wealth paths under the lognormal return \eqref{eq:ch17-phelps-return}.}
+\label{fig:ch17-phelps}
+\end{figure}
+
+\subsection*{Exercises}
+
+\begin{exercise}[Retirement threshold with taste shocks]\label{ex:ch14:01}
+Specify a two-period retirement problem with observed current taste shocks and an explicit terminal-income rule. Define the deterministic work--retirement value gap $\Delta(a)$ after optimizing consumption in each alternative.
+
+(a) Explain why expanding resources gives nondecreasing values. At a common fixed saving level, concavity makes the utility gain from an additional positive terminal income fall with wealth. Does that argument establish single crossing after separate optimizations? Identify the additional condition or verify the gap numerically in the stated calibration.
+
+(b) Derive $p(a)=\operatorname{expit}(\frac{\Delta(a)}{\lambda})$ and its derivative. If $\Delta$ is decreasing and has a unique zero, characterize the threshold and the $\lambda\to0$ limit. Explain why the probability equals one half at a zero for every positive $\lambda$.
+\end{exercise}
+
+\begin{exercise}[The weighted Euler equation]\label{ex:ch14:02}
+Derive \eqref{eq:ch17-retirement-weighted-mu} from the worker's Bellman equation. When $p_{t+1}(a') = 0$ for all $a'$, show that the continuation marginal value reduces to retiree marginal utility. State the additional transition and income conditions needed for the current worker and retiree Euler equations to coincide. Include the floor derivative, derive the zero-saving KKT condition, and check the binding regions in the specified calibration.
+\end{exercise}
+
+\begin{exercise}[Phelps model as homework]\label{ex:ch14:03}
+The course materials list the VFI solver for the Phelps model as a homework exercise. Implement value-function iteration for \eqref{eq:ch17-phelps-return} on a log-spaced wealth grid, and compare your consumption policies to the EGM solution on the grid points. Report the largest difference and its location. Compare both methods with the log-utility analytic policy for positive return variance, and separate numerical-floor, quadrature, interpolation and grid-search errors.
+\end{exercise}
+
+\chapteranswers{14}
+
+\noindent Further reading: \citet{Phelps1962} states the risky-capital accumulation problem; \citet{French2005} estimates the labor-supply margins that the retirement decision trades off; \citet{RustPhelan1997} combine retirement with the Social Security earnings test in a dynamic discrete-choice model, which is the empirical counterpart of the absorbing-retirement assumption used here.

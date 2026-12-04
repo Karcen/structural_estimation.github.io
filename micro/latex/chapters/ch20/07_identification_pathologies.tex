@@ -1,0 +1,28 @@
+Inflation and rates move together under both monetary feedback and common shocks. That comovement need not separate a Taylor-rule coefficient from a shock process. Identification concerns the joint distribution implied by the equilibrium and measurement model. For a component $\theta_j$, define it by
+\begin{equation}
+ p(Y_T\mid\theta)=p(Y_T\mid\theta')\quad\Longrightarrow\quad\theta_j=\theta_j'
+ \label{eq:dsge-identification-def}
+\end{equation}
+for all admissible parameter pairs. Exact observational equivalence differs from weak sensitivity: weak sensitivity calls for more information to improve precision; exact equivalence requires additional restrictions or variation.
+
+The basic pricing equation is
+\begin{equation}
+ \pi_t=\beta \E_t\pi_{t+1}+\kappa[(\gamma+\varphi)\widehat y_t-(1+\varphi)\widehat a_t],
+ \qquad \kappa=\frac{(1-\xi_p)(1-\beta\xi_p)}{\xi_p}.
+ \label{eq:dsge-nkpc-identification}
+\end{equation}
+The NKPC \eqref{eq:dsge-nkpc-identification} alone loads combinations of coefficients. The joint rank of the observable distribution determines whether the Euler and labor conditions add distinct identifying information. A flat single-parameter profile is a diagnostic, not a proof that all joint directions are identified; \citet{CanovaSala2009} emphasize scaled sensitivities and near-null combinations, not individual impulse responses alone.
+
+Three contemporaneous observables provide six covariance moments. Their lagged covariances and spectrum supply further restrictions. Identifying shock scales or freely parameterized loadings needs more than a count of contemporaneous moments: shock normalization, timing and the joint distribution map matter. Observed policy comovement is endogenous to common shocks and feedback, so a regression slope is not automatically a structural Taylor coefficient.
+
+Steady-state Euler and factor-share equations are conditional calibration relationships. The link from the average real rate to $\beta$ depends on growth, risk and units, and a labor-share markup relation depends on technology and factor-market assumptions.
+
+A prior combines declared information with a likelihood; it can narrow a diffuse posterior without identifying parameters in the original likelihood. Tax-rebate consumption responses do not directly identify a DSGE intertemporal-substitution or risk-aversion coefficient. A micro estimate such as the lottery labor-supply study of \citet{CesariniEtAl2017} requires an explicit population, observation and model bridge before it becomes a prior for a representative-household parameter.
+
+Price-spell evidence can inform a Calvo hazard conditional on heterogeneity, sales and sampling. A constant quarterly survival probability $\xi_p$ implies mean duration $\frac{1}{1-\xi_p}$ quarters; a heterogeneous sample median cannot be inserted into that mean formula. Document the uncertainty and compare plausible prior specifications.
+
+The conditional FRED fit in Section~\ref{sec:dsge-real} fixes the policy, preference and pricing coefficients. Its uncertainty estimates concern the six parameters it actually varies. A small Phillips slope is not decisive evidence of weak identification, and a narrow posterior from another model needs its own likelihood and prior sensitivity analysis.
+
+At a declared calibration or estimated point, compute the scaled Jacobian of observable means, covariance dynamics or likelihood scores, inspect singular values, and trace sensitive parameter combinations. Compare prior and posterior distributions, likelihood profiles, dispersed-chain behavior and changes under reasonable priors. Joint macro and micro inference adds information only when population, timing, sampling error and the additional measurement law are specified. An SCF wealth statistic cannot be appended to a representative-household NK model without a heterogeneous-household bridge.
+
+Policy conclusions should be assessed across admissible parameter and equilibrium uncertainty and the maintained invariance assumptions, which priors, numerical solvers and a DSGE label do not by themselves certify.

@@ -1,0 +1,76 @@
+\section{Chapter 28: Reproducible structural macroeconomics}\label{answers:ch28}
+
+\begin{referenceanswer}{28.1}
+Let the quarterly process be $z_{t+1}=\rho_qz_t+\varepsilon_{t+1}$ with independent mean-zero innovations of variance $\sigma_q^2$. Substitute the recursion into itself successively:
+\[
+ z_{t+4}=\rho_q^4z_t+\rho_q^3\varepsilon_{t+1}
+ +\rho_q^2\varepsilon_{t+2}+\rho_q\varepsilon_{t+3}+\varepsilon_{t+4}.
+\]
+At nonoverlapping year-end sampling dates, the four innovations entering one annual transition are independent of those entering another. Annual persistence is $\rho_a=\rho_q^4$. Independence removes cross-covariance terms in the sum, giving annual innovation variance $\sigma_a^2=\sigma_q^2(1+\rho_q^2+\rho_q^4+\rho_q^6)$.
+
+An annual average is a sum of four different quarterly states. A shock arriving early in the year enters several terms of that average, and a late shock enters fewer. Its coefficients therefore differ from those in the year-end state. The average's disturbance also shares innovations with the state carried into the next year. A state-space representation can preserve these weights and correlations. Copying the sampled-stock autoregression into an averaged-flow observation ignores them.
+
+The fourth-power relation follows from the maintained constant quarterly autoregression and end-of-year sampling. Seasonal dynamics, averaging, and correlated innovations define different measurement or transition laws and require their own parameter conversion.
+\end{referenceanswer}
+
+\begin{referenceanswer}{28.2}
+The permitted absolute report error is $0.01\times0.01=10^{-4}$. For exact solution $x=\frac{\theta}{0.02}$ and approximate residual $r=0.02\widehat x-\theta$, subtracting the exact equation gives $r=0.02(\widehat x-x)$. Therefore $|\widehat x-x|=\frac{|r|}{0.02}$. The required residual bound is
+\[
+ |r|\leq0.02\times10^{-4}=2\times10^{-6}.
+\]
+A threshold $10^{-5}$ permits report error $\frac{10^{-5}}{0.02}=5\times10^{-4}$, five times the allowance. The numerical budget must be tightened accordingly.
+
+The equation coefficient amplifies residuals by fifty. Expressing the residual in smaller-looking units would not change the report error. This is why an accuracy specification records the equation units and their mapping into the reported quantity. The stipulated sampling standard error supplies the scale for choosing a numerical allowance. The sampling law defines statistical uncertainty, and the equation residual defines numerical error under the chosen tolerance.
+\end{referenceanswer}
+
+\begin{referenceanswer}{28.3}
+The observations are simulated under their generating model. Their posterior therefore describes that constructed estimation experiment. Referring to the United States converts a recovery calculation into an unsupported empirical claim. An accurate caption is: ``Posterior responses in a simulated-data real business cycle estimation exercise. The stated model and generating parameters produce the observations; intervals summarize inference under that design.''
+
+Observed-data estimation additionally needs documented real observations, sample dates, revision vintage, variable definitions, transformations, and the model-to-observation mapping. It also needs fixed and estimated coefficients, the initial latent-state law, parameter support, priors or criterion, a solved equilibrium, and diagnostics for the resulting empirical calculation. A successful port of a simulated example establishes a useful implementation result under its data-generating conditions.
+
+
+\end{referenceanswer}
+
+\begin{referenceanswer}{28.4}
+Patience affects saving at each trial price. Recompute household policies, the induced transition, stationary asset demand, capital clearing, equilibrium prices, and all dependent arrays, tables, and policy figures. The grid can be reused as an initial numerical design, and its adequacy needs another check because the saving distribution can move toward its ceiling. The independently transformed GDP table and its raw snapshot have no dependency on household patience, so their values can be reused under the same measurement definition.
+
+For a status rule, assign the new configuration a distinct run identity and mark it incomplete before solving. Retain its inputs and achieved household, distribution, and market residuals. Permit the presentation to select the new policy figure only after those operations pass the declared checks under the same run identity. If clearing fails, mark the run failed and preserve its diagnostics. Keep the previous successful figure associated with its previous configuration.
+
+A separate temporary output directory followed by promotion of completed results is one implementation. A catalogue of immutable completed runs is another. In either design, presentation selects a completed run using its identity and achieved diagnostics. The GDP branch remains traceable to its own snapshot and transformation independently of the failed household update.
+\end{referenceanswer}
+
+\begin{referenceanswer}{28.5}
+Write $x=z_{4k-4}$ and abbreviate the four quarterly innovations as $\varepsilon_1,\ldots,\varepsilon_4$. Quarterly state $j$ is $\rho_q^jx+\sum_{r=1}^j\rho_q^{j-r}\varepsilon_r$. Sum over $j=1,\ldots,4$ and divide by four. The coefficient on $x$ is $h=\frac14\sum_{j=1}^4\rho_q^j$. Innovation $\varepsilon_r$ appears for all $j\geq r$, giving coefficient
+\[
+ v_r=\frac14\sum_{j=r}^4\rho_q^{j-r}
+ =\frac14\sum_{\ell=0}^{4-r}\rho_q^\ell.
+\]
+The year-end innovation is $u=\sum_{r=1}^4\rho_q^{4-r}\varepsilon_r$, and the average-measurement disturbance is $v=\sum_{r=1}^4v_r\varepsilon_r$. Independence gives $\Cov(u,v)=\sigma_q^2\sum_{r=1}^4\rho_q^{4-r}v_r$.
+
+At $\rho_q=0$, $h=0$ and every $v_r=\frac14$. The year-end innovation is $\varepsilon_4$ and the average disturbance is the mean of all four innovations. Their covariance is $\frac{\sigma_q^2}{4}$. At zero quarterly persistence, the covariance remains positive because year-end output is one of the observations entering the annual average. This limiting case is a useful independent check of an aggregated measurement implementation.
+\end{referenceanswer}
+
+\begin{referenceanswer}{28.6}
+Predetermined capital is measurable before the current innovation, so assume $\Cov(k_t,\varepsilon_t)=0$. Current productivity has covariance $\Cov(z_t,\varepsilon_t)=\sigma^2$. The correct production timing therefore gives $\Cov(y_t,\varepsilon_t)=d\sigma^2$.
+
+The mistaken output is $\widetilde y_t=ck_{t+1}+dz_t=ca k_t+(cb+d)z_t$. Its covariance with the current innovation is $(cb+d)\sigma^2$. The difference is $cb\sigma^2$. This diagnostic has no difference when $c=0$, $b=0$, or $\sigma^2=0$. Those cases respectively remove current capital's output loading, the capital response to current productivity, or the innovation's variation.
+
+For a diagnostic that detects this timing error, choose a benchmark with nonzero $b$, $c$, and shock variance. Under any of the zero-loading cases, other responses or covariance restrictions are needed to assess timing. This is a test based on an independently derived observable implication, with conditions selected to make the disputed operation matter.
+\end{referenceanswer}
+
+\begin{referenceanswer}{28.7}
+For one paired draw, $\Var(Q_A-Q_B)=4+9-2(5)=3$. One hundred independent pairs give variance $\frac3{100}=0.03$ for the sample mean difference and Monte Carlo standard error $\sqrt{0.03}$. With independent policy draws the covariance is zero, so per-draw variance is thirteen, sample-mean variance is $0.13$, and standard error is $\sqrt{0.13}$.
+
+The covariance five is feasible because its absolute value is below the product of standard deviations, $2\times3=6$. Shared shocks induce strong positive association and cancel common variation in the difference. The reduction concerns finite-simulation uncertainty about the model's expected paired policy difference. Integrating parameter, initial-state, or model uncertainty requires corresponding outer draws or a declared sensitivity design.
+
+The independence requirement is across pairs. If future paths are generated through a correlated Markov sequence, the sample-mean variance also includes serial covariance and needs an appropriate long-run variance estimate. Reusing the same one hundred shocks for policies improves simulation precision when covariance is positive. The model's future-shock distribution remains the law being simulated.
+\end{referenceanswer}
+
+\begin{referenceanswer}{28.8}
+Let upper-point probability be $\omega$. First-moment preservation requires $(1-\omega)1+\omega2=1.4$, so $\omega=0.4$ and lower probability is $0.6$. Probabilities are nonnegative and sum to one. The transported mean is $0.6(1)+0.4(2)=1.4$, exactly the saving choice.
+
+For a saving choice $2.4$ outside the grid, clipping to two assigns probability one to the upper point. Total probability remains one and remains nonnegative. The transported mean is two, changing the intended next-period assets by $-0.4$. Its transported mean equals the clipped policy value and differs from the original unconstrained saving choice by $-0.4$. If the upper bound is purely numerical, that change is an approximation error requiring a larger grid or a justified support argument.
+
+Two independent diagnostics are row sums of the transport matrix and equality of mean assets before and after transport using the original saving policy. The first checks mass; the second checks the asset moment. A grid-ceiling report should also record how many choices require clipping and their associated mass. A zero mass error alone can coexist with a substantial aggregate-saving error, as the explicit clipped example shows.
+\end{referenceanswer}
+\answerexerciseslink{28}

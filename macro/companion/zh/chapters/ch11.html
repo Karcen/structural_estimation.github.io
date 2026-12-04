@@ -1,0 +1,287 @@
+<!doctype html>
+
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="宏观经济学结构估计教材：正文、习题、参考答案与 Python 交互实验。"><title>状态空间模型与卡尔曼似然 | 宏观经济学中的结构估计</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="../../assets/vendor/katex/katex.min.js"></script><script defer src="../../assets/locale.js"></script><script defer src="../../assets/reader.js"></script>
+</head><body class="reader-page" data-chapter="11"><a class="skip-link" href="ch11.html#main">跳至正文</a>
+<header class="mobile-bar"><button class="icon-button" data-open-nav aria-controls="reading-sidebar" aria-expanded="false">目录</button><a href="../index.html">宏观经济学</a><a href="../../../interactive_html/index.html?lang=zh">课程</a><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch11.html">English</a></header>
+<aside class="reading-sidebar" id="reading-sidebar" aria-label="教材导航">
+  <div class="sidebar-top"><a class="book-home" href="../index.html">宏观经济学中的 <br><span>结构估计</span></a><button class="nav-close icon-button" type="button" data-close-nav aria-label="关闭教材导航">×</button></div>
+  <div class="sidebar-language"><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch11.html">English</a></div><label class="nav-search-label" for="nav-search">查找章节</label><input class="nav-search" id="nav-search" type="search" placeholder="章名或篇名" autocomplete="off" data-nav-search>
+  <p class="visually-hidden" role="status" data-nav-status></p><nav class="chapter-navigation" aria-label="章节"><details class="nav-part"><summary>问题、测量与均衡</summary><ol><li data-nav-item data-search="Structural questions and policy experiments Questions, measurement, and equilibrium 结构问题与政策实验 问题、测量与均衡 结构研究的对象 一个财政实验的完整推导 为什么均衡观测需要识别限制 从证据到估计后的实验 闭合政策预算与选择证据 数值工作坊：先恢复参数，再进行应用 延伸阅读 习题 参考文献"><a href="ch01.html"><span class="nav-number">01</span><span>结构问题与政策实验</span></a></li><li data-nav-item data-search="Macroeconomic data and measurement Questions, measurement, and equilibrium 宏观数据与测量 问题、测量与均衡 模型的核算边界 存量、流量与时间单位 构造的状态：资本与生产率 观测方程是一种统计模型 趋势、周期与信息日期 数值工作坊：测量审计 延伸阅读 习题 参考文献"><a href="ch02.html"><span class="nav-number">02</span><span>宏观数据与测量</span></a></li><li data-nav-item data-search="Growth and dynamic optimization Questions, measurement, and equilibrium 增长与动态优化 问题、测量与均衡 资源、增长与收敛 最优储蓄与无穷远处的边界 递归选择与精确解 增长、税收与平稳数量的识别内容 连续时间与数值步长 数值工作坊：三项独立求解核对 延伸阅读 习题 参考文献"><a href="ch03.html"><span class="nav-number">03</span><span>增长与动态优化</span></a></li><li data-nav-item data-search="Competitive equilibrium, welfare, and generations Questions, measurement, and equilibrium 竞争均衡、福利与世代 问题、测量与均衡 竞争交易与资源核算 私人状态与递归一致性 效率、社会权重与福利单位 有限寿命、储蓄与代际政策 分配归宿与政策总体 数值工作坊：均衡与世代核算 延伸阅读 习题 参考文献"><a href="ch04.html"><span class="nav-number">04</span><span>竞争均衡、福利与世代</span></a></li><li data-nav-item data-search="Uncertainty and recursive macroeconomics Questions, measurement, and equilibrium 不确定性与递归宏观经济学 问题、测量与均衡 信息、可容许计划与充分状态 概率转移与平稳风险 状态依存选择、资产价格与保险 贝尔曼迭代与数值证书 精确增长、预防性储蓄与可观测风险 数值工作坊：已知答案的期望计算 延伸阅读 习题 参考文献"><a href="ch05.html"><span class="nav-number">05</span><span>不确定性与递归宏观经济学</span></a></li></ol></details><details class="nav-part"><summary>宏观经济模型求解</summary><ol><li data-nav-item data-search="Local solutions and determinacy Solving macroeconomic models 局部解与均衡确定性 宏观经济模型求解 时序、稳态与导数单位 稳定路径与投影条件 广义矩阵束 RBC 政策与归一化脉冲反应 可观测矩与近似阶数 数值工作坊：先求解，再检验近似 延伸阅读 习题 参考文献"><a href="ch06.html"><span class="nav-number">06</span><span>局部解与均衡确定性</span></a></li><li data-nav-item data-search="Global methods and endogenous grids Solving macroeconomic models 全局方法与内生网格 宏观经济模型求解 储蓄问题与数值定义域 近似、政策评价与政策改进 内生节点与借贷约束分支 条件风险与期望精度 决策误差与估计误差 数值工作坊：控制精度的方法比较 延伸阅读 习题 参考文献"><a href="ch07.html"><span class="nav-number">07</span><span>全局方法与内生网格</span></a></li><li data-nav-item data-search="Transition paths and occasionally binding constraints Solving macroeconomic models 转移路径与偶尔绑定约束 宏观经济模型求解 宣布、继承状态与实验 有限边值问题与尾部 打靶法、稀疏系统与延续法 不可逆性与资本边际价值 互补区域、识别与价格 数值工作坊：求解路径与不等式 延伸阅读 习题 参考文献"><a href="ch08.html"><span class="nav-number">08</span><span>转移路径与偶尔绑定约束</span></a></li></ol></details><details class="nav-part" open><summary>识别与统计推断</summary><ol><li data-nav-item data-search="Identification in structural macroeconomics Identification and statistical inference 结构宏观经济学中的识别 识别与统计推断 识别的对象是观测规律 联立决定的财政例子 完整的观测等价 局部导数与弱信息 弱识别与矩反演置信集合 测量、冲击与政策不变性 Python 工作坊：诊断脊线 延伸阅读 习题 参考文献"><a href="ch09.html"><span class="nav-number">09</span><span>结构宏观经济学中的识别</span></a></li><li data-nav-item data-search="Calibration, GMM, and simulated moments Identification and statistical inference 校准、广义矩估计与模拟矩 识别与统计推断 校准是一个经济逆问题 从经济限制到 GMM 模拟矩方法 间接推断与目标选择 Python 实践：受控的矩实验 用最小距离法匹配脉冲响应 RBC与新凯恩斯模型的受控比较 延伸阅读 习题 参考文献"><a href="ch10.html"><span class="nav-number">10</span><span>校准、广义矩估计与模拟矩</span></a></li><li data-nav-item data-search="State-space models and the Kalman likelihood Identification and statistical inference 状态空间模型与卡尔曼似然 识别与统计推断 从均衡动态到测量 预测与高斯条件分布 新息似然 预测及预测不确定性的来源 平滑使用完整样本 Python实践：似然与学习检验 延伸阅读 习题 参考文献"><a href="ch11.html" aria-current="page"><span class="nav-number">11</span><span>状态空间模型与卡尔曼似然</span></a></li><li data-nav-item data-search="Maximum likelihood and frequentist uncertainty Identification and statistical inference 最大似然与频率学派不确定性 识别与统计推断 最大化的是哪个概率模型？ 结构模型的求逆需要雅可比 寻找并核对最大值 剖面、边界与自助法推断 嵌套求解与约束估计 Python实践：可复现的恢复研究 延伸阅读 习题 参考文献"><a href="ch12.html"><span class="nav-number">12</span><span>最大似然与频率学派不确定性</span></a></li><li data-nav-item data-search="Bayesian estimation and posterior diagnostics Identification and statistical inference 贝叶斯估计与后验诊断 识别与统计推断 后验及其经济支撑集 先验、单位与变换 从后验比率得到Metropolis–Hastings 预测检验与识别 后验政策分析与模型证据 边际似然的精确先验宽度实验 Python实践：从精确后验到RBC后验 延伸阅读 习题 参考文献"><a href="ch13.html"><span class="nav-number">13</span><span>贝叶斯估计与后验诊断</span></a></li><li data-nav-item data-search="Nonlinear filtering and particle methods Identification and statistical inference 非线性滤波与粒子方法 识别与统计推断 超出高斯分布的滤波问题 重要性采样与序贯权重 无偏似然与有偏对数似然 非线性详例：随机波动率 固定样本下的粒子对数似然方差测量 粒子参数估计与平滑 Python实践：非线性估计之前的精确基准 延伸阅读 习题 参考文献"><a href="ch14.html"><span class="nav-number">14</span><span>非线性滤波与粒子方法</span></a></li></ol></details><details class="nav-part"><summary>结构宏观经济应用</summary><ol><li data-nav-item data-search="An estimated real business cycle model Structural macroeconomic applications 一个估计的真实经济周期模型 结构宏观经济应用 经济实验及其来源 稳态与增长约定 推导局部解 测量、恢复与识别 Python实践：求解、模拟、估计与评估 恢复与历史预测的数值证据 使用模拟测量的最大似然 独立模拟样本的后验 观测测量与留出预测 延伸阅读 习题 参考文献"><a href="ch15.html"><span class="nav-number">15</span><span>一个估计的真实经济周期模型</span></a></li><li data-nav-item data-search="New Keynesian models and monetary policy Structural macroeconomic applications 新凯恩斯模型与货币政策 结构宏观经济应用 RBC均衡框架的扩展 价格设定与菲利普斯曲线 政策规则与局部均衡确定性 什么识别货币政策参数？ 政策比较、福利与利率下限 Python实践：系数、根与干预 实践：估计简化三方程系统 延伸阅读 习题 参考文献"><a href="ch16.html"><span class="nav-number">16</span><span>新凯恩斯模型与货币政策</span></a></li><li data-nav-item data-search="Fiscal policy and the composition of public spending Structural macroeconomic applications 财政政策与公共支出构成 结构宏观经济应用 财政实验及其核算 偏好与公共服务价值 搜寻、工资支出与匹配剩余 可比乘数与再配置 教学经济中的生产性投资 识别与Python执行 延伸阅读 习题 参考文献"><a href="ch17.html"><span class="nav-number">17</span><span>财政政策与公共支出构成</span></a></li><li data-nav-item data-search="Deterministic policy experiments and Japan Structural macroeconomic applications 确定性政策实验与日本 结构宏观经济应用 历史实验、信息与继承状态 家庭价值、工时与税收日期 匹配流量、职位销毁与议价 作为双边界均衡的转移 定义并解释政策比较 Python执行与转移检验 延伸阅读 习题 参考文献"><a href="ch18.html"><span class="nav-number">18</span><span>确定性政策实验与日本</span></a></li><li data-nav-item data-search="Growth, development, and business cycle accounting Structural macroeconomic applications 增长、发展与经济周期核算 结构宏观经济应用 生产边界与残差生产率 增长与发展分解 投资价格与安装资本 原型楔子与条件实验 测量与机制评估 Python 执行与独立核算检查 延伸阅读 习题 参考文献"><a href="ch19.html"><span class="nav-number">19</span><span>增长、发展与经济周期核算</span></a></li><li data-nav-item data-search="Search, matching, and labor market estimation Structural macroeconomic applications 搜寻、匹配与劳动市场估计 结构宏观经济应用 劳动市场对象、风险率与匹配 价值、议价与稳态进入 比较静态与招聘效率 转移证据与结构识别 动态价值与财政干预 Python执行与闭式基准 延伸阅读 习题 参考文献"><a href="ch20.html"><span class="nav-number">20</span><span>搜寻、匹配与劳动市场估计</span></a></li></ol></details><details class="nav-part"><summary>异质性与分布动态</summary><ol><li data-nav-item data-search="Incomplete markets and household heterogeneity Heterogeneity and distributional dynamics 不完全市场与家庭异质性 异质性与分布动态 家庭风险、资产与市场机会 最优储蓄、约束与预防性动机 内生网格与经济误差检查 稳态债券与资本市场均衡 家庭证据与结构识别 Python执行与精确储蓄比较 延伸阅读 习题 参考文献"><a href="ch21.html"><span class="nav-number">21</span><span>不完全市场与家庭异质性</span></a></li><li data-nav-item data-search="Stationary distributions and aggregate transitions Heterogeneity and distributional dynamics 稳态分布与总量转移 异质性与分布动态 人口输运与矩保持 稳态、混合与残差证书 分布统计量与比较静态 已宣布改革与均衡转移路径 原始人群的转移福利 Python执行与分布检查 延伸阅读 习题 参考文献"><a href="ch22.html"><span class="nav-number">22</span><span>稳态分布与总量转移</span></a></li><li data-nav-item data-search="Aggregate risk and the Krusell--Smith method Heterogeneity and distributional dynamics"><a href="ch23.html"><span class="nav-number">23</span><span>总量风险与Krusell–Smith方法</span></a></li><li data-nav-item data-search="Sequence-space methods and HANK Heterogeneity and distributional dynamics 序列空间方法与HANK 异质性与分布动态 逐期家庭反应与消息 分布导数与假消息构造 均衡组合与资本时序 单资产货币经济及财政账户 传导渠道与结构推断 Python执行与局部均衡精度 延伸阅读 习题 参考文献"><a href="ch24.html"><span class="nav-number">24</span><span>序列空间方法与HANK</span></a></li><li data-nav-item data-search="Firm dynamics, misallocation, and environmental policy Heterogeneity and distributional dynamics 企业动态、资源错配与环境政策 异质性与分布动态 给定价格的生产与继续经营决策 进入、占用测度与行业规模 再配置基准与生产率计量 环境收费、技术采用与财政归宿 调度约束与可再生能源进入价值 估计、实现与政策比较 不可逆采用、选择与企业面板信息 延伸阅读 习题 参考文献"><a href="ch25.html"><span class="nav-number">25</span><span>企业动态、资源错配与环境政策</span></a></li></ol></details><details class="nav-part"><summary>敏感性、政策评估与可复现性</summary><ol><li data-nav-item data-search="Derivatives, sensitivity, and surrogate models Sensitivity, policy assessment, and reproducibility 导数、敏感性与代理模型 敏感性、政策评估与可复现性 均衡映射与求导对象 残差、近似与经济精度预算 有限扰动与受控求导 自动导数、不动点与有效约束 近似误差如何进入估计与政策 代理与最终决策精度 均衡曲率与政策决策精度 延伸阅读 习题 参考文献"><a href="ch26.html"><span class="nav-number">26</span><span>导数、敏感性与代理模型</span></a></li><li data-nav-item data-search="Model assessment and policy uncertainty Sensitivity, policy assessment, and reproducibility 模型评估与政策不确定性 敏感性、政策评估与可复现性 哪些观测能评估拟合模型？ 预测分布与诊断比较 政策不变性与报告效应的识别 状态、冲击、参数与模型不确定性 预期损失、遗憾与信息价值 遵循证据的政策评估 明确有界模型模糊性下的政策选择 延伸阅读 习题 参考文献"><a href="ch27.html"><span class="nav-number">27</span><span>模型评估与政策不确定性</span></a></li><li data-nav-item data-search="Reproducible structural macroeconomics Sensitivity, policy assessment, and reproducibility 可复现的结构宏观经济学 敏感性、政策评估与可复现性 结果及其依赖结构 快照、日期与观测定义 移植时序、单位与频率 嵌套计算与可复现随机设计 独立检查与比较容差 重建与扩展研究记录 从投资决策到政策报告的完整解析基准 延伸阅读 习题 参考文献"><a href="ch28.html"><span class="nav-number">28</span><span>可复现的结构宏观经济学</span></a></li></ol></details></nav>
+  <nav class="reference-navigation" aria-label="参考资料"><h2>参考资料</h2><ul><li><a href="../appendices/mathematical-certificates.html">数学误差界及其适用范围</a></li><li><a href="../appendices/computational-record.html">计算实验</a></li><li><a href="../appendices/python-guide.html">使用与修改 Python 配套程序</a></li><li><a href="../appendices/references.html">参考文献</a></li><li><a href="../../../interactive_html/index.html?lang=zh">交互课程</a></li></ul></nav>
+</aside><button class="nav-scrim" data-close-nav aria-label="关闭教材导航" tabindex="-1"></button>
+<div class="reader-layout"><main class="reading-main" id="main"><header class="chapter-heading" id="ch:11"><p class="chapter-identity">第 11 章</p><h1>状态空间模型与卡尔曼似然</h1><nav class="page-resources" aria-label="本页资源"><a href="../../../book/Structural_Estimation_in_Macroeconomics.pdf#page=203" title="在教材 PDF 中打开本节">PDF 第 171 页</a> <a href="../answers/ch11.html">参考答案</a> <a href="../../../notebooks/03_filtering.ipynb" download>Python 笔记本</a> <a href="../../../latex/chapters/ch11/main.tex">LaTeX 源文件</a></nav></header>
+<article class="manuscript"><p>中央银行收到产出数据时，家庭与企业早已根据各自掌握的生产率信息作出了决策，迫使分析者从带噪声的测量值反向推断潜在经济状态。随着后续每次数据发布到来，状态空间模型递推更新信念，并将这种潜在状态不确定性从一期传递到下一期。</p>
+<p>给定已求解的经济与指定的初始分布，状态空间表示将潜在资本、生产率和政策扰动与记录到的支出及价格区分开来，其测量方程刻画记录中的噪声与延迟。在线性高斯规律下，卡尔曼滤波随每项观测到来更新条件状态分布，并精确计算其预测密度。将这些密度相乘即得到整段历史的似然。</p>
+<div class="learningobjectives">
+<div class="block-title">
+<p><strong>学习目标</strong></p>
+</div>
+<ul>
+<li><p>在时序一致的条件下，将已求解均衡转化为状态转移与观测系统。</p></li>
+<li><p>根据高斯条件分布推导预测、新息与更新方程。</p></li>
+<li><p>利用稳定的矩阵分解和明确的初始条件计算似然。</p></li>
+<li><p>区分滤波、预测与平滑，并在不将缺失值替换为零的条件下处理缺失观测。</p></li>
+</ul>
+</div>
+<h2 id="from-equilibrium-dynamics-to-measurements"><span class="section-number">11.1</span> 从均衡动态到测量</h2>
+<p>采用约定 <span class="equation-wrap"><span class="math-anchor" id="eq:11-transition"></span><span class="math-anchor" id="eq:11-measurement"></span><span class="math display">\[\begin{align}
+ x_t&amp;=A(\theta)x_{t-1}+B(\theta)\varepsilon_t,
+ &amp;\varepsilon_t&amp;\sim N(0,Q(\theta)),\tag{11.1}\\
+ y_t&amp;=d(\theta)+C(\theta)x_t+\nu_t,
+ &amp;\nu_t&amp;\sim N(0,R(\theta)).\tag{11.2}
+\end{align}\]</span></span> 状态维数为 <span class="math inline">\(n\)</span>，观测维数为 <span class="math inline">\(m\)</span>。假设扰动跨期独立、两方程之间独立，并与高斯初始状态独立。令 <span class="math inline">\(\Omega=BQB'\)</span>。模型可以在 <span class="math inline">\(d_t\)</span> 中包含确定性回归量；下面推导只需常数 <span class="math inline">\(d\)</span>。也可以采用其他时序约定，所有转移、测量和似然贡献均须一致遵循该约定。</p>
+<p>在均衡解中，预定资本<span class="math inline">\(k_t\)</span>与当期外生状态<span class="math inline">\(z_t\)</span>在决策序列中处于不同位置。它们对齐后的转移方程与控制规则构成状态<span class="math inline">\(x_t\)</span>。在<span class="math inline">\(t\)</span>期观测到的产出使用的是<span class="math inline">\(k_t\)</span>；若将其载荷到<span class="math inline">\(k_{t+1}\)</span>上，就会把资本存量移到另一个经济日期。即使模拟序列看似平滑，交叉协方差与推断出的冲击也会暴露这一时序错误。</p>
+<p>测量本身是经济方程。对数偏离 <span class="math inline">\(\widehat y_t=\log\frac{Y_t}{\bar Y}\)</span> 与年化增长率 <span class="math inline">\(400\Delta\log Y_t\)</span> 不同。<span class="math inline">\(x_t\)</span> 描述对数偏离时，增长测量需要差分，通常通过将滞后状态加入状态向量来实现。截距必须恢复在求解时移除的平均增长。测量误差应表示指定差异，例如测量不完善或有意限制模型范围，且其单位必须与数据一致。</p>
+<p>给定已求解的经济均衡及其指定的观测规律，滤波器计算状态的条件信念与预测密度。</p>
+<p>在所维持规律下，状态向量必须包含预测下一状态与当前观测所需的足够信息。在具有安装资本和持续性技术的经济中，一个有用状态为 <span class="math inline">\(x_t=(\widehat k_t,z_t)'\)</span>，其中资本是预定的，企业在生产前观测 <span class="math inline">\(z_t\)</span>。政策系数若给出 <span class="math inline">\(\widehat c_t=h_c'x_t\)</span> 与 <span class="math inline">\(\widehat\ell_t=h_\ell'x_t\)</span>，生产恒等式就给出另一项载荷 <span class="math inline">\(h_y'\)</span>。堆叠这些载荷即构造观测矩阵 <span class="math inline">\(C\)</span>。其每一行与对应数据序列使用相同经济单位。价格增长序列与对数产出水平通常需要不同的行和截距。</p>
+<p>转移下标移动时，观测时序也必须相应改变。在 <span class="math inline">\(x_{t+1}=Ax_t+B\varepsilon_{t+1}\)</span> 和 <span class="math inline">\(y_t=Cx_t+\nu_t\)</span> 下，新息 <span class="math inline">\(\varepsilon_{t+1}\)</span> 首次进入下一期状态。若程序预测 <span class="math inline">\(x_t\)</span> 时使用 <span class="math inline">\(x_{t-1}\)</span>，一致重命名后两者等价。将当前观测行乘以 <span class="math inline">\(A\)</span>，同时固定其扰动项，会定义另一个模型。在计算似然之前，列出预定状态、新揭示的新息、当期控制变量与观测记录的时序表，可以防止这种差异。</p>
+<p>增长测量需要自身的状态构造。设模型求得平稳对数偏离 <span class="math inline">\(v_t=Hx_t\)</span>，观测季度对数增长为 <span class="math inline">\(\mu+v_t-v_{t-1}\)</span>。定义 <span class="math inline">\(X_t=(x_t',x_{t-1}')'\)</span>。则 <span class="equation-wrap"><span class="math-anchor" id="eq:11-rev-growth-state"></span><span class="math display">\[\begin{equation}
+\tag{11.3}
+ X_t=\begin{pmatrix}A&amp;0\\I&amp;0\end{pmatrix}X_{t-1}
+ +\begin{pmatrix}B\\0\end{pmatrix}\varepsilon_t,
+ \qquad y_t=\mu+(H,-H)X_t+\nu_t.
+\end{equation}\]</span></span> 每个块都有明确维数：转移为 <span class="math inline">\(2n\times2n\)</span>，冲击载荷为 <span class="math inline">\(2n\times r\)</span>，观测行为 <span class="math inline">\(1\times2n\)</span>。增长依赖相邻两个状态，因此必须保留滞后。初始协方差必须尊重它们的联合分布；独立抽取两个状态块会改变初始增长分布。</p>
+<p>误差过程也由测量定义决定。记录的对数水平若有独立误差 <span class="math inline">\(\omega_t\)</span>，差分会产生 <span class="math inline">\(\omega_t-\omega_{t-1}\)</span>，其方差为 <span class="math inline">\(2\Var(\omega_t)\)</span>，一阶滞后协方差为 <span class="math inline">\(-\Var(\omega_t)\)</span>。独立增长误差设定是另一种所维持模型。明确经济解释后，两种表示均可使用。若目标是水平误差差分模型，可以扩充状态以携带滞后水平误差。</p>
+<p>若产出、消费、投资与公共购买的测量完全精确，资源恒等式会在每个记录日期施加限制，四个坐标因而落在低维支撑集上。包含独立核算误差的测量模型引入独立变异，能够产生满维密度。这些误差方差还决定了拟合中有多少比例归因于经济冲击。</p>
+<h2 id="prediction-and-gaussian-conditioning"><span class="section-number">11.2</span> 预测与高斯条件分布</h2>
+<p>令 <span class="math inline">\(\mathcal Y_t=\sigma(y_1,\ldots,y_t)\)</span> 为计量研究者的信息。记 <span class="math display">\[a_{t|t}=\E[x_t\mid\mathcal Y_t],\qquad
+ P_{t|t}=\Var(x_t\mid\mathcal Y_t).\]</span> 给定上一期滤波分布，转移意味着 <span class="equation-wrap"><span class="math-anchor" id="eq:11-predict"></span><span class="math display">\[\begin{equation}
+\tag{11.4}
+ a_{t|t-1}=Aa_{t-1|t-1},\qquad
+ P_{t|t-1}=AP_{t-1|t-1}A'+\Omega.
+\end{equation}\]</span></span> 新息及其条件协方差为 <span class="equation-wrap"><span class="math-anchor" id="eq:11-innovation"></span><span class="math display">\[\begin{equation}
+\tag{11.5}
+ e_t=y_t-d-Ca_{t|t-1},\qquad
+ F_t=CP_{t|t-1}C'+R.
+\end{equation}\]</span></span> 新息是模型下全部过去信息无法预测的观测部分。它包含当前状态不确定性与测量噪声，通常是多个经济冲击的组合。</p>
+<p>在 <span class="math inline">\(F_t\)</span> 正定的日期，条件于 <span class="math inline">\(\mathcal Y_{t-1}\)</span>。<span class="math inline">\((x_t,y_t)\)</span> 的联合协方差为 <span class="equation-wrap"><span class="math-anchor" id="eq:11-joint"></span><span class="math display">\[\begin{equation}
+\tag{11.6}
+ \begin{pmatrix}
+ P_{t|t-1}&amp;P_{t|t-1}C'\\
+ CP_{t|t-1}&amp;F_t
+ \end{pmatrix}.
+\end{equation}\]</span></span> 可以构造与测量正交的残差来证明高斯条件公式。给定过去数据，令状态误差为 <span class="math inline">\(u=x-a\)</span>、协方差为 <span class="math inline">\(P\)</span>，中心化观测为 <span class="math inline">\(e=Cu+\nu\)</span>、协方差为 <span class="math inline">\(F= CPC'+R\)</span>，并有 <span class="math inline">\(\Cov(u,e)=PC'\)</span>。定义 <span class="math inline">\(r=u-PC'F^{-1}e\)</span>。它与 <span class="math inline">\(e\)</span> 的交叉协方差为 <span class="math display">\[\Cov(r,e)=PC'-PC'F^{-1}F=0.\]</span> 变量对 <span class="math inline">\((r,e)\)</span> 联合高斯，因此零交叉协方差意味着独立。其均值为零，协方差为 <span class="math inline">\(P-PC'F^{-1}CP\)</span>。给定观测后，<span class="math inline">\(e\)</span> 固定，残差保持这一分布。因此状态均值为 <span class="math inline">\(a+PC'F^{-1}e\)</span>，条件协方差为所列矩阵。该构造指出了使线性投影成为精确条件期望的具体高斯假设。</p>
+<p>高斯条件分布给出卡尔曼增益与更新 <span class="equation-wrap"><span class="math-anchor" id="eq:11-gain"></span><span class="math-anchor" id="eq:11-update-mean"></span><span class="math-anchor" id="eq:11-update-cov"></span><span class="math display">\[\begin{align}
+ K_t&amp;=P_{t|t-1}C'F_t^{-1},\tag{11.7}\\
+ a_{t|t}&amp;=a_{t|t-1}+K_te_t,\tag{11.8}\\
+ P_{t|t}&amp;=P_{t|t-1}-K_tF_tK_t'.\tag{11.9}
+\end{align}\]</span></span> 协方差的减少量为正半定。某个方向与当前测量协方差为零时，学习可以使该方向保持不变。有噪声的序列为每个与其测量协变的状态方向提供信息。</p>
+<div class="proposition">
+<div class="block-title">
+<p><strong>命题 11.1（高斯滤波）。</strong></p>
+</div>
+<p><span id="prop:11-exact" data-label="prop:11-exact"></span> 对上述转移与观测系统，高斯初始状态与正定新息协方差意味着，递推在每个日期都返回精确条件均值与协方差。</p>
+</div>
+<div class="proof">
+<div class="block-title">
+<p><em>证明。</em> <strong>证明</strong></p>
+</div>
+<p>初始分布按假设为高斯。线性变换加独立高斯噪声使预测状态保持高斯。观测与该状态联合高斯，协方差为 <a href="ch11.html#eq:11-joint" data-reference-type="eqref" data-reference="eq:11-joint" title="Printed PDF page 174">(11.6)</a>。高斯条件公式给出 <a href="ch11.html#eq:11-update-mean" data-reference-type="eqref" data-reference="eq:11-update-mean" title="Printed PDF page 174">(11.8)</a> 和 <a href="ch11.html#eq:11-update-cov" data-reference-type="eqref" data-reference="eq:11-update-cov" title="Printed PDF page 174">(11.9)</a>。这为下一次预测提供高斯输入，完成归纳。◻</p>
+</div>
+<p>在适当的二阶矩条件下，即使没有高斯扰动，同一递推仍然计算线性最小二乘状态估计。在此设定下对高斯密度求值会得到准似然，尽管精确的非线性条件均值可能不同于滤波均值；<span class="citation" data-cites="Kalman1960">Kalman (<a href="ch11.html#ref-Kalman1960" role="doc-biblioref">1960</a>)</span>与<span class="citation" data-cites="DurbinKoopman2012">Durbin and Koopman (<a href="ch11.html#ref-DurbinKoopman2012" role="doc-biblioref">2012</a>)</span>发展了支撑这两种解释背后的假设。</p>
+<div class="example">
+<div class="block-title">
+<p><strong>例 11.2（有噪声的观测改变多少状态判断？）。</strong></p>
+</div>
+<p><span id="example:11-learning" data-label="example:11-learning"></span> 设先验预测状态为 <span class="math inline">\(x\mid\mathcal Y_{t-1}\sim N(2,4)\)</span>，测量为 <span class="math inline">\(y=x+\nu\)</span>，其中 <span class="math inline">\(\nu\sim N(0,1)\)</span> 独立。观测值为 <span class="math inline">\(y=5\)</span> 时，增益为 <span class="math inline">\(\frac45\)</span>，后验均值为 <span class="math inline">\(2+\frac45\,3=\frac{22}{5}\)</span>，后验方差为 <span class="math inline">\(4-\frac{16}{5}=\frac45\)</span>。这些是所设教学例子的精确算术结果。</p>
+</div>
+<p>正观测噪声使测量增益低于一，产生所列的部分均值调整。测量方差趋于零时，增益趋于一，状态由该测量变为已知。测量方差很大时，增益趋于零，观测提供的信息很少。先验状态不确定性同样重要：高度不确定的先验会赋予中等噪声观测很大影响。</p>
+<p>在转移系数为 <span class="math inline">\(\rho\)</span>、新息方差为 <span class="math inline">\(q\)</span>、测量方差为 <span class="math inline">\(r\)</span> 的标量平稳 AR(1) 中，协方差递推为 <span class="equation-wrap"><span class="math-anchor" id="eq:11-scalar-riccati"></span><span class="math display">\[\begin{equation}
+\tag{11.10}
+ P^-_t=\rho^2P_{t-1}+q,\qquad
+ P_t=\frac{rP^-_t}{P^-_t+r}.
+\end{equation}\]</span></span> 时不变解满足 <span class="equation-wrap"><span class="math-anchor" id="eq:11-riccati-polynomial"></span><span class="math display">\[\begin{equation}
+\tag{11.11}
+ \rho^2P^2+(q+r-r\rho^2)P-rq=0.
+\end{equation}\]</span></span> 其非负根描述稳定条件下实时学习最终达到的精度。过程方差与测量方差为正时，随着每期新到来的新息到来，当前状态不确定性持续存在。</p>
+<p>维数可以核对每次矩阵相乘。新息维数为 <span class="math inline">\(m\)</span>，<span class="math inline">\(F\)</span> 为 <span class="math inline">\(m\times m\)</span>，增益 <span class="math inline">\(K=PC'F^{-1}\)</span> 为 <span class="math inline">\(n\times m\)</span>。乘积 <span class="math inline">\(Ke\)</span> 是以状态为单位的 <span class="math inline">\(n\)</span> 维向量。协方差减少量 <span class="math inline">\(KFK'\)</span> 为 <span class="math inline">\(n\times n\)</span>，且正半定。对任意方向 <span class="math inline">\(v\)</span>，减少量为 <span class="math inline">\((K'v)'F(K'v)\geq0\)</span>。与全部测量协方差载荷正交的方向满足 <span class="math inline">\(K'v=0\)</span>，其当前协方差不减少。状态间相关可以使对一个变量的观测降低另一个变量的不确定性。</p>
+<p>标量例子也可通过配方得到。预测状态 <span class="math inline">\(N(a,P)\)</span>、观测 <span class="math inline">\(y=cx+\nu\)</span> 以及 <span class="math inline">\(\nu\sim N(0,r)\)</span> 给出条件核 <span class="math display">\[\exp\left[-\frac12\left\{\frac{(x-a)^2}{P}
+ +\frac{(y-cx)^2}{r}\right\}\right].\]</span> 汇总二次项系数，得到后验精度 <span class="math inline">\(\frac1P+\frac{c^2}{r}\)</span> 和方差 <span class="math inline">\(P^+=\frac{Pr}{c^2P+r}\)</span>。线性项系数给出均值 <span class="math inline">\(a+\frac{Pc}{c^2P+r}(y-ca)\)</span>。增益带有测量单位的倒数，因此以相同因子缩放 <span class="math inline">\(y\)</span> 和 <span class="math inline">\(c\)</span>，并以其平方缩放 <span class="math inline">\(r\)</span> 时，推断状态保持不变。该恒等式为多元实现提供实用的单位转换检查。</p>
+<p>对平稳标量方差递推，令 <span class="math inline">\(b=q+r-r\rho^2\)</span>。在 <span class="math inline">\(q,r&gt;0\)</span> 和 <span class="math inline">\(|\rho|&lt;1\)</span> 下，<span class="math inline">\(b&gt;0\)</span>。若 <span class="math inline">\(\rho\neq0\)</span>，Riccati 多项式的正根为 <span class="math display">\[P=\frac{-b+\sqrt{b^2+4\rho^2rq}}{2\rho^2}
+   =\frac{2rq}{b+\sqrt{b^2+4\rho^2rq}}.\]</span> 第二种表达式通过乘以共轭得到，避免两个近似相等正数相减。在 <span class="math inline">\(\rho=0\)</span> 处直接代入得到 <span class="math inline">\(P=\frac{rq}{q+r}\)</span>。数值程序应平滑处理这一极限。每期新的过程新息与正测量噪声都留下未消除的当前状态不确定性，因此滤波方差保持为正。</p>
+<p>当测量误差条件独立且预测协方差<span class="math inline">\(P\)</span>可逆时，每个标量观测都会为精度矩阵增加<span class="math inline">\(\frac{c_jc_j'}{r_j}\)</span>。只要<span class="math inline">\(P\)</span>可逆，无论按何种顺序吸收观测，最终精度均为<span class="math inline">\(P^{-1}+\sum_j\frac{c_jc_j'}{r_j}\)</span>。中间状态均值与标量预测密度依所选顺序变化，但它们的密度乘积会重构出相同的联合更新。若测量误差相关，则需先作白化处理或使用完整协方差矩阵，不能直接套用这一标量论证。</p>
+<h2 id="the-innovation-likelihood"><span class="section-number">11.3</span> 新息似然</h2>
+<p>概率链式法则将联合密度分解为 <span class="math inline">\(p(y_{1:T}\mid\theta)=\prod_t p(y_t\mid\mathcal Y_{t-1},\theta)\)</span>。高斯模型中每个因子为 <span class="math inline">\(N(d+Ca_{t|t-1},F_t)\)</span>，因此 <span class="equation-wrap"><span class="math-anchor" id="eq:11-loglik"></span><span class="math display">\[\begin{equation}
+\tag{11.12}
+ \ell_T(\theta)=-\frac12\sum_{t=1}^T
+ \left[m\log(2\pi)+\log|F_t|+e_t'F_t^{-1}e_t\right].
+\end{equation}\]</span></span> 预测误差及其方差均依赖参数。二次项以预测方差为单位衡量预测误差，对数行列式惩罚分散预测。二者结合，奖励与观测误差相容的集中程度。</p>
+<p>在每个观测日期，将预测协方差分解为<span class="math inline">\(F_t=L_tL_t'\)</span>，求解<span class="math inline">\(L_tz_t=e_t\)</span>，由<span class="math inline">\(z_t'z_t\)</span>得到二次项，并由<span class="math inline">\(2\sum_j\log L_{t,jj}\)</span>计算对数行列式。通过矩阵求解同样可以恢复卡尔曼增益。这些运算使计算始终对应正定密度，并在分解失败发生处直接暴露问题。协方差传播、参数支撑集与观测矩阵秩随后提供相应的诊断检查。</p>
+<p>协方差更新的一种代数等价形式为 <span class="equation-wrap"><span class="math-anchor" id="eq:11-joseph"></span><span class="math display">\[\begin{equation}
+\tag{11.13}
+ P_{t|t}=(I-K_tC)P_{t|t-1}(I-K_tC)'+K_tRK_t'.
+\end{equation}\]</span></span> 这种 Joseph 形式在浮点运算中更可靠地保留正半定性。按 <span class="math inline">\(\frac{P+P'}{2}\)</span> 对称化可以删除微小非对称舍入误差。实质性负特征值要求修正协方差计算或模型设定。系统尺度失衡严重时，平方根滤波提供另一种途径。</p>
+<p>转移稳定时，无条件平稳初始化取均值为零，并求解离散 Lyapunov 方程 <span class="equation-wrap"><span class="math-anchor" id="eq:11-lyapunov"></span><span class="math display">\[\begin{equation}
+\tag{11.14}
+ P_0=AP_0A'+\Omega.
+\end{equation}\]</span></span> 协方差是候选参数向量的属性，因此估计过程中必须重新计算。将它固定为起始参数对应的协方差，会悄然改变似然。初始资本存量已知时，应条件于记录值，并对其余状态赋予不确定性。经济初始条件决定适用哪项计算。</p>
+<p>单位根使有限无条件平稳协方差不存在。此时需要精确弥散初始化或明确指定的有限先验 <span class="citation" data-cites="AnsleyKohn1985 DurbinKoopman2012">(<a href="ch11.html#ref-AnsleyKohn1985" role="doc-biblioref">Ansley and Kohn 1985</a>; <a href="ch11.html#ref-DurbinKoopman2012" role="doc-biblioref">Durbin and Koopman 2012</a>)</span>。任意巨大的方差是一种近似，其初期似然贡献可能对方差大小敏感。删除早期观测也改变实验。所选约定应在估计、模拟恢复和模型比较中一致使用。</p>
+<p>在所维持模型下，若观测模式外生或可忽略，缺失数据的选择处理就是有效的。若统计机构因已知日历安排未发布某项观测，选择矩阵会在当期似然贡献中删除对应行。若给定已有记录后，发布概率仍依赖未观测状态，那么缺失本身包含信息。此时，似然必须纳入这一发布机制的模型。</p>
+<p>对缺失数据，令 <span class="math inline">\(M_t\)</span> 选择已观测分量。该日期将 <span class="math inline">\((y_t,d,C,R)\)</span> 替换为 <span class="math inline">\((M_ty_t,M_td,M_tC,M_tRM_t')\)</span>，并在似然中使用缩减观测维数。没有任何观测时，只执行预测步骤。对缺失序列插值并将其当成精确观测，会制造原始数据中不存在的信息。</p>
+<p>精确核算关系可以使测量分布奇异。若一个序列定义为系统中另外两个精确测量序列之和，它就不增加独立观测。完整坐标空间中的正则多元密度不存在。可以删除冗余测量、在支撑集上定义密度，或引入有依据的测量误差模型。给协方差加上小常数，除非仅用于补偿已量化舍入误差，否则就是模型变化。</p>
+<p>可观测性考察能否从一系列无噪声测量恢复状态。将各行按 <span class="math inline">\(C,CA,\ldots,CA^{n-1}\)</span> 堆叠所得矩阵，对完全可观测的矩阵对具有满列秩。部分状态不可观测时，只要其影响无关或动态稳定，统计滤波仍可以有用。状态可观测性也不保证生成 <span class="math inline">\((A,B,C)\)</span> 的经济参数可识别。</p>
+<p>新息似然也是块协方差矩阵的一种分解。对较短高斯历史，堆叠 <span class="math inline">\(Y=(y_1',\ldots,y_T')'\)</span>、均值 <span class="math inline">\(d_Y\)</span> 和协方差 <span class="math inline">\(\Sigma_Y\)</span>。直接对数密度使用 <span class="math inline">\(\log|\Sigma_Y|\)</span> 与 <span class="math inline">\((Y-d_Y)'\Sigma_Y^{-1}(Y-d_Y)\)</span>。逐次条件化使相同高斯系统三角化。其行列式分解为 <span class="math inline">\(|\Sigma_Y|=\prod_t|F_t|\)</span>，二次型分解为 <span class="math inline">\(\sum_te_t'F_t^{-1}e_t\)</span>。直接计算不使用递归状态更新，因此该恒等式提供独立基准。</p>
+<p>行列式恒等式来自分块消元。对联合协方差 <span class="math inline">\(\left(\begin{smallmatrix}\Sigma_{11}&amp;\Sigma_{12}\\\Sigma_{21}&amp;\Sigma_{22}\end{smallmatrix}\right)\)</span>，假设 <span class="math inline">\(\Sigma_{11}\)</span> 可逆，从第二块行减去第一块行的 <span class="math inline">\(\Sigma_{21}\Sigma_{11}^{-1}\)</span> 倍。行列式变为 <span class="math inline">\(|\Sigma_{11}|\,|\Sigma_{22}-\Sigma_{21}\Sigma_{11}^{-1}\Sigma_{12}|\)</span>。第二个因子是条件协方差。每次推进一个日期重复论证，就得到新息行列式的乘积。在每一步对条件高斯分布配方，可得到相应二次型分解。</p>
+<p>冲击协方差有限时，稳定转移具有定义明确的平稳协方差。若 <span class="math inline">\(A\)</span> 的谱半径小于一，级数 <span class="equation-wrap"><span class="math-anchor" id="eq:11-rev-stationary-series"></span><span class="math display">\[\begin{equation}
+\tag{11.15}
+ P_0=\sum_{j=0}^\infty A^j\Omega(A^j)'
+\end{equation}\]</span></span> 收敛。在有限维空间中，选取高于谱半径的衰减率后，稳定性给出由常数乘几何衰减序列控制的矩阵范数界。代入使级数移动一项，并证明 <span class="math inline">\(P_0=AP_0A'+\Omega\)</span>。为证明唯一性，两个解之差满足 <span class="math inline">\(D=A^kD(A^k)'\)</span>，且这一关系对每个 <span class="math inline">\(k\)</span> 成立。稳定性使其范数趋于零，得到 <span class="math inline">\(D=0\)</span>。因此，协方差依赖估计中使用的每个候选转移与新息分布。</p>
+<p>单位根状态需要不同的初始化前提。对具有正新息方差的标量随机游走 <span class="math inline">\(x_t=x_{t-1}+w_t\)</span>，有限平稳方差须满足不可能成立的 <span class="math inline">\(P=P+q\)</span>。明确指定有限先验，会产生条件于该先验的普通似然。精确弥散方法通过单独的极限构造处理初始未指定水平 <span class="citation" data-cites="AnsleyKohn1985 DurbinKoopman2012">(<a href="ch11.html#ref-AnsleyKohn1985" role="doc-biblioref">Ansley and Kohn 1985</a>; <a href="ch11.html#ref-DurbinKoopman2012" role="doc-biblioref">Durbin and Koopman 2012</a>)</span>。设置很大的有限方差是对特定极限的近似，会改变初期似然项。比较候选模型的似然，必须采用相同且明确声明的初始化处理。</p>
+<p>某个日期没有测量时，分布仅通过状态转移演化。不确定性协方差增加新的过程协方差，在可忽略缺失下，该日期没有观测密度的似然贡献。用零替换缺失值的程序会真实地向零更新，并虚假缩小协方差。在持续性模型中，这种人为信息会传播很多期。因此，缺失值基准应将选行滤波与仅针对实际已观测分量的直接高斯密度比较。</p>
+<p>当测量精确奇异或候选方差为负时，不存在正则的正定预测密度。不稳定的协方差传播与尺度失衡的坐标在数值上同样会导致 Cholesky 分解失败。修改计算之前，应先按模型单位诊断原因。一致的状态重新缩放会保留观测规律；而在<span class="math inline">\(F_t\)</span>的对角线上加常数则会用误差方差扩展该规律，因而需要明确说明该扩展的经济解释。</p>
+<h2 id="forecasts-and-the-sources-of-predictive-uncertainty"><span class="section-number">11.4</span> 预测与预测不确定性的来源</h2>
+<p>预测协方差区分滤波状态中已有的不确定性和未来新息。迭代转移 <span class="math inline">\(h\)</span> 次：<span class="math display">\[x_{t+h}=A^hx_t+\sum_{j=0}^{h-1}A^j w_{t+h-j},
+ \qquad w_s=B\varepsilon_s.\]</span> 给定截至 <span class="math inline">\(t\)</span> 的数据，未来新息均值为零、彼此独立，并与滤波状态独立。取协方差消除交叉项，得到下面预测公式。预测记录观测时，还需在两侧乘以 <span class="math inline">\(C\)</span> 并加上 <span class="math inline">\(R\)</span>。多个未来观测之和的预测需要它们的交叉协方差；仅将边际预测方差相加，会遗漏将各期相连的持续性。</p>
+<p>滤波推进到日期 <span class="math inline">\(t\)</span> 后，提前 <span class="math inline">\(h\)</span> 期的状态预测为 <span class="math inline">\(A^ha_{t|t}\)</span>。对 <span class="math inline">\(h\geq1\)</span>，协方差为 <span class="equation-wrap"><span class="math-anchor" id="eq:11-forecast-covariance"></span><span class="math display">\[\begin{equation}
+\tag{11.16}
+ P_{t+h|t}=A^hP_{t|t}(A^h)'
+ +\sum_{j=0}^{h-1}A^j\Omega(A^j)'.
+\end{equation}\]</span></span> 第一项传播当前状态的不确定性，求和项加入当前观测无法揭示的未来过程扰动。左、右乘 <span class="math inline">\(C\)</span> 与 <span class="math inline">\(C'\)</span>，再加 <span class="math inline">\(R\)</span>，得到未来观测的预测协方差。潜在状态预测区间省略测量噪声项，因此与记录产出的区间回答不同问题。</p>
+<p>当<span class="math inline">\(A\)</span>稳定时，预测分布会逐步失去当期滤波状态不确定性的影响，并趋近无条件分布。改善当期测量主要收窄短期预测。未来新息在所有预测期限上持续注入过程不确定性，而持续性会延缓初始状态信息的衰减。这一分解指出了新测量能够改善预测精度的哪一部分。</p>
+<p>这些协方差全部条件于参数。参数估计不精确时，按其抽样分布或后验混合预测，会增加另一类变动。全方差公式区分平均条件预测方差和条件预测均值的方差。忽略后者可能使长期区间过窄，小幅持续性差异导致累积响应显著不同时尤为如此。</p>
+<p>转移与测量扰动相关时，令 <span class="math inline">\(S\)</span> 为同期交叉协方差，并要求联合协方差有效。块矩阵 <span class="math inline">\(\left(\begin{smallmatrix}\Omega&amp;S\\S'&amp;R\end{smallmatrix}\right)\)</span> 必须正半定。<span class="math inline">\(R\)</span> 正定时，Schur 补条件要求 <span class="math inline">\(\Omega-SR^{-1}S'\)</span> 正半定。任意选择的相关参数会违反这一限制，使高斯扰动规律无法定义。在使用修正条件方程之前，联合协方差的因子参数化可以保证一致的定义域。</p>
+<p>转移与测量扰动相关的观测系统中，它们的交叉协方差进入条件公式。设同期状态新息 <span class="math inline">\(w_t\)</span> 与测量误差 <span class="math inline">\(\nu_t\)</span> 的协方差为 <span class="math inline">\(S\)</span>，并有 <span class="math inline">\(x_t=Ax_{t-1}+w_t\)</span>，与其他过去扰动独立。则给定过去测量，<span class="equation-wrap"><span class="math-anchor" id="eq:11-correlated"></span><span class="math display">\[\begin{equation}
+\tag{11.17}
+ \Cov(x_t,y_t)=P_{t|t-1}C'+S,\qquad
+ F_t=CP_{t|t-1}C'+R+CS+S'C'.
+\end{equation}\]</span></span> 增益使用这一修正交叉协方差与预测方差。更新协方差减去交叉协方差、<span class="math inline">\(F_t^{-1}\)</span> 及交叉协方差转置的乘积。在此情形使用独立噪声公式，会丢弃相关性携带的信息，并计算错误密度。</p>
+<p>记录增长率包含同时进入状态转移的当期冲击时，可以产生这种相关。时间加总也可以产生相关。有时明确扩充状态可以恢复独立噪声表示。适当表示由数据生成与时序方程决定，不能仅因某个滤波程序要求对角测量噪声就作出选择。</p>
+<p>对无噪声确定性恢复，考虑两个潜在分量和一个观测。令 <span class="math inline">\(A=\operatorname{diag}(a,b)\)</span> 和 <span class="math inline">\(C=(1,1)\)</span>。当前数据只揭示两者之和。两日期可观测矩阵的行为 <span class="math inline">\((1,1)\)</span> 与 <span class="math inline">\((a,b)\)</span>，行列式为 <span class="math inline">\(b-a\)</span>。分量动态不同时，随后无噪声测量可以在确定性系统中区分二者。若 <span class="math inline">\(a=b\)</span>，该测量只能观测它们之和。存在数据噪声和反复新息时，不同根提供不同动态模式，使统计学习能够推断两个分量。</p>
+<p>已知且不同的根可以使状态坐标可观测，未知冲击方差或载荷仍可以观测等价。当个别潜在分量无法恢复时，控制可观测总和规律的参数也可以识别。滤波器在指定表示下计算条件信念；第 <a href="ch09.html#ch:09" data-reference-type="ref" data-reference="ch:09" title="Printed PDF page 131">9</a> 章的识别分析决定观测能够区分该表示中哪些经济参数。</p>
+<p>对标量自回归，可以用新息载荷计算未来状态累积和的方差。定义 <span class="math inline">\(S_h=\sum_{j=1}^h x_{t+j}\)</span>。它对 <span class="math inline">\(x_t\)</span> 的载荷为 <span class="math inline">\(\sum_{j=1}^h\rho^j\)</span>。在 <span class="math inline">\(t+r\)</span> 的新息具有载荷 <span class="math inline">\(\sum_{j=r}^h\rho^{j-r}\)</span>。因此 <span class="equation-wrap"><span class="math-anchor" id="eq:11-rev-cumulative-forecast"></span><span class="math display">\[\begin{equation}
+\tag{11.18}
+ \Var(S_h\mid\mathcal Y_t)
+ =\left(\sum_{j=1}^h\rho^j\right)^2P_{t|t}
+ +q\sum_{r=1}^h
+ \left(\sum_{j=r}^h\rho^{j-r}\right)^2.
+\end{equation}\]</span></span> 这一公式适用于累积产出损失和债务收入预测。正持续性使同一冲击影响和式中的多个日期。累积载荷的平方计入该联合效应。</p>
+<p>条件参数不确定性通过另一层积分进入。给定 <span class="math inline">\(\theta\)</span> 的后验分布，令 <span class="math inline">\(m_\theta\)</span> 与 <span class="math inline">\(V_\theta\)</span> 表示该参数及其滤波状态分布下的状态或观测预测均值与协方差。全协方差公式给出 <span class="math display">\[\Var(Y^{\mathrm{future}}\mid\mathcal Y_t)
+ =\E[V_\theta\mid\mathcal Y_t]
+  +\Var(m_\theta\mid\mathcal Y_t).\]</span> 第一项平均条件不确定性，第二项测量预测均值随参数的变化。当前滤波状态也随参数变化，因此必须对每次参数抽取一致运行滤波。固定单个拟合状态的混合会遗漏参数依赖的滤波路径。</p>
+<p>状态可观测性针对的是无噪声确定性传播实验。在初始状态未知且无新冲击时，若堆叠可观测性矩阵满列秩，则测量<span class="math inline">\(Cx_0,CAx_0,\ldots,CA^{n-1}x_0\)</span>可以识别<span class="math inline">\(x_0\)</span>。在随机滤波实验中，新的扰动不断到来且观测含有噪声。此时满秩支持状态效应随时间的可恢复性，同时仍可保留正的残差协方差。</p>
+<p>进行实时评估时，应收集每个决策日期可获得的数据发布、延迟与历史版本。对该记录作滤波可重构由当时信息所隐含的状态。随后的修订可以建模为进一步测量，用于更新历史状态。对最终修订记录作平滑，则给出更大信息集下的回溯历史。记录的时间顺序决定了哪一个状态估计应当进入政策计算。</p>
+<h2 id="smoothing-uses-the-complete-sample"><span class="section-number">11.5</span> 平滑使用完整样本</h2>
+<p>滤波条件于截至 <span class="math inline">\(t\)</span> 的数据，平滑条件于截至 <span class="math inline">\(T\)</span> 的数据。在前向运行中保存滤波与预测矩。对非奇异 <span class="math inline">\(P_{t+1|t}\)</span>，后向递推为 <span class="equation-wrap"><span class="math-anchor" id="eq:11-smooth-gain"></span><span class="math-anchor" id="eq:11-smooth-mean"></span><span class="math-anchor" id="eq:11-smooth-cov"></span><span class="math display">\[\begin{align}
+ J_t&amp;=P_{t|t}A'P_{t+1|t}^{-1},\tag{11.19}\\
+ a_{t|T}&amp;=a_{t|t}+J_t(a_{t+1|T}-a_{t+1|t}),\tag{11.20}\\
+ P_{t|T}&amp;=P_{t|t}+J_t(P_{t+1|T}-P_{t+1|t})J_t'.\tag{11.21}
+\end{align}\]</span></span> 以后端滤波矩初始化后向运行。过去状态参与生成后续结果，因此未来观测会修订对过去状态的信念 <span class="citation" data-cites="RauchTungStriebel1965">(<a href="ch11.html#ref-RauchTungStriebel1965" role="doc-biblioref">Rauch et al. 1965</a>)</span>。</p>
+<p>构造条件状态区间带时先固定<span class="math inline">\(\theta\)</span>。若评估回溯生产率，应对完整样本与修订后观测作平滑；若进行决策日期评估，则应对当时已发布的记录作滤波。要纳入参数不确定性，可在参数的抽样分布或后验分布上重复上述计算。</p>
+<p>历史扰动分解在平滑状态之外还需要一步额外计算。状态将继承的初始值与累积新息结合在一起，因此不能把平滑状态路径的变化简单标为新冲击。应利用联合条件分布恢复扰动期望，并保留初始状态的贡献。在同一测量方程下，各分解成分相加应当精确重构拟合出的可观测量。</p>
+<figure id="fig:11-kalman" data-latex-placement="tbp">
+<img src="../../../results/figures/kalman_filter.svg" alt="在给定校准的统计模型下，利用模拟观测进行卡尔曼滤波，模拟设计使真实潜在路径已知。图中展示真实潜在路径、滤波均值和 90% 条件区间，并省略滤波所用的模拟观测。">
+<figcaption><strong>图 11.1。</strong> 模拟潜在状态学习。真实潜在路径、滤波均值与 90% 条件带，展示校准统计模型下的卡尔曼递推。潜在路径由模拟设计给定；图中比较未显示滤波器使用的模拟观测。</figcaption>
+</figure>
+<p>后向平滑器来自第二个高斯条件分布问题。给定截至 <span class="math inline">\(t\)</span> 的数据，<span class="math inline">\((x_t,x_{t+1})\)</span> 的联合分布具有均值 <span class="math inline">\((a_{t|t},a_{t+1|t})\)</span> 和交叉协方差 <span class="math inline">\(P_{t|t}A'\)</span>。条件于 <span class="math inline">\(x_{t+1}\)</span> 得到 <span class="math display">\[\E[x_t\mid x_{t+1},\mathcal Y_t]
+ =a_{t|t}+J_t(x_{t+1}-a_{t+1|t}),
+ \qquad J_t=P_{t|t}A'P_{t+1|t}^{-1}.\]</span>。马尔可夫转移与独立的未来测量误差意味着，给定当前历史后，未来观测对 <span class="math inline">\(x_t\)</span> 的影响通过 <span class="math inline">\(x_{t+1}\)</span> 传递。再给定完整样本对该式取期望，将 <span class="math inline">\(x_{t+1}\)</span> 换为 <span class="math inline">\(a_{t+1|T}\)</span>，就得到均值递推。</p>
+<p>其协方差递推利用全协方差公式。以<span class="math inline">\(x_{t+1}\)</span>为条件时，残差协方差为<span class="math inline">\(P_{t|t}-J_tP_{t+1|t}J_t'\)</span>；条件均值在<span class="math inline">\(x_{t+1}\)</span>的平滑分布上的变动另外贡献<span class="math inline">\(J_tP_{t+1|T}J_t'\)</span>。二者之和为<span class="math display">\[P_{t|T}=P_{t|t}
+ +J_t(P_{t+1|T}-P_{t+1|t})J_t'.\]</span>。终端平滑分布等于终端滤波分布，因为此时二者的条件信息集相同。后向递推按时间逆序计算早期分布，并使用前向滤波过程中保存的量。</p>
+<p>在包含确定性坐标的约简状态表示中，奇异的预测协方差可以与正定的观测新息协方差同时存在。此时，平滑器应在相应支撑集上作条件化，或使用约简的随机状态。</p>
+<p>对较短样本，可以独立构造历史新息恢复。将初始状态与结构扰动堆叠为高斯向量 <span class="math inline">\(z\)</span>，其协方差为 <span class="math inline">\(V_z\)</span>，并将观测历史写为 <span class="math inline">\(Y=d+Lz+\nu\)</span>。高斯条件分布理论给出 <span class="math display">\[\E[z\mid Y]=V_zL'(LV_zL'+R_Y)^{-1}(Y-d).\]</span>。条件均值的每个块对应一个初始条件或特定日期的新息。将这些块通过均衡解传播，即可重建拟合的可观测量。这一直接公式对长样本计算成本高，可作为递归扰动平滑器的实用基准。它也解释了为什么平滑状态的变化混合了继承的动态与当期新息。</p>
+<p>历史产出分解应保留初始状态贡献。稳定系统的条件拟合状态可以写为 <span class="math inline">\(A^t\E[x_0\mid Y]+\sum_{j=1}^tA^{t-j}B\E[\varepsilon_j\mid Y]\)</span>。乘以产出载荷即可得到加性模型分量。冲击相关时，其命名与正交化需要结构协方差约定。结构协方差与第 <a href="ch09.html#ch:09" data-reference-type="ref" data-reference="ch:09" title="Printed PDF page 131">9</a> 章的识别限制为加性分量赋予经济名称。</p>
+<p>高斯性下，状态估计量具有精确的均方误差解释。在观测历史所有可测函数中，条件期望最小化期望平方误差。对任意候选估计量 <span class="math inline">\(b(\mathcal Y_t)\)</span>，写成 <span class="math inline">\(x_t-b=(x_t-a_{t|t})+(a_{t|t}-b)\)</span>。由于 <span class="math inline">\(\E[x_t-a_{t|t}\mid\mathcal Y_t]=0\)</span>，交叉项的条件均值为零。因此 <span class="math display">\[\E[\|x_t-b\|^2\mid\mathcal Y_t]
+ =\operatorname{tr}P_{t|t}+\|a_{t|t}-b\|^2.\]</span> 最小值估计量是条件均值。高斯性使线性系统中的卡尔曼均值等于这一条件均值。扰动非高斯时，线性投影可以在受限线性类中保持最小误差性质，同时与非线性条件均值不同。</p>
+<p>在指定模型下，新息序列与观测过去正交。由于 <span class="math inline">\(e_t=y_t-\E[y_t\mid\mathcal Y_{t-1}]\)</span>，对任意可积且过去可测的向量 <span class="math inline">\(z_{t-1}\)</span>，<span class="math display">\[\E[e_tz_{t-1}']
+ =\E[\E(e_t\mid\mathcal Y_{t-1})z_{t-1}']=0.\]</span> 在参数已知、线性高斯模型和预定观测模式下，用新息 Cholesky 因子白化，会得到标准正态条件分布。密度分解给出跨日期独立的标准正态新息。该结果针对真实的所维持参数与指定初始规律。在同一样本上拟合参数会改变残差诊断的有限样本分布，可以用拟合模型下的模拟重现这种变化。</p>
+<p>测量单位变换提供另一项精确检查。令 <span class="math inline">\(D\)</span> 为把观测换算到另一尺度的可逆矩阵，并有 <span class="math inline">\(\widetilde y=Dy\)</span>、<span class="math inline">\(\widetilde d=Dd\)</span>、<span class="math inline">\(\widetilde C=DC\)</span> 和 <span class="math inline">\(\widetilde R=DRD'\)</span>。变换后的新息为 <span class="math inline">\(De\)</span>，协方差为 <span class="math inline">\(DFD'\)</span>。二次型仍为 <span class="math inline">\(e'F^{-1}e\)</span>。行列式增加 <span class="math inline">\(|D|^2\)</span>，因此每个完整观测日期的变换后对数密度相差 <span class="math inline">\(-\log|D|\)</span>。增益与新息变换相互抵消，使后验状态矩相同。尺度变化若改变拟合状态，说明观测矩阵或噪声方差的转换不一致。</p>
+<p>静态基准中，可以利用独立重复测量评估数据质量的价值。对先验精度为 <span class="math inline">\(P^{-1}\)</span> 的共同标量状态，若有 <span class="math inline">\(J\)</span> 个载荷为一、方差为 <span class="math inline">\(r\)</span> 的测量，后验精度为 <span class="math inline">\(P^{-1}+\frac{J}{r}\)</span>。随着 <span class="math inline">\(J\)</span> 增加，其方差趋于零。动态自回归每期有新的过程新息，因此过去测量并非对同一个不变对象的独立重复测量。当前过程方差与测量方差均为正时，Riccati 极限仍为正。这一区别说明学习固定参数与追踪变化经济状态的不同。</p>
+<p>信息日历可以使单个精确的发布数据之间产生相关误差。同一季度产出的初次估计与修订估计共享潜在经济量，也可能共享来源误差。将其误差视为独立，会把共同报告分量计算两次。联合发布模型可以把共同分量列为状态，或设为相关观测误差。随后必须在滤波器与似然中同时维持协方差限制。计入先前发布后，额外发布按其条件误差协方差贡献新信息。</p>
+<p>同一原则适用于构造变量。由产出、资本与工时计算出的生产率残差包含这些序列各自的测量误差。若将该残差与这些原始序列并列作为独立的生产率测量，就会重复计入信息并诱发误差相关。模型应从该构造过程出发推导包含共同扰动的测量方程。把构造残差当作独立观测进行统计拟合，会凭借缺乏依据的独立性前提人为压低所报告的状态不确定性。</p>
+<p>解释预测区间时，必须明确预测对象。潜在产出的条件区间不含测量误差。下一次发布值的区间包含该发布值的误差过程。以后修订估计值的区间，其方差以及与当前信息的协方差可以不同。参数不确定性和模型敏感性分别增加其他层次的不确定性。图中应说明区间带描述哪个对象，以便将滤波协方差下降理解为：在所维持系统下，对该对象的推断更加精确。</p>
+<p>在已知模型中，将滤波器与直接联合密度、变换后的测量单位、选定的缺失观测以及精确均方误差恒等式逐一比较。结果一致可依次核验似然代数、尺度变换、信息选择与条件估计。确立这些运算后，观测数据应用便可依据既定的测量定义和信息日期评估预测。</p>
+<h2 id="python-workshop-likelihood-and-learning-checks"><span class="section-number">11.6</span> Python实践：似然与学习检验</h2>
+<p>生成标量自回归状态与独立的高斯记录误差。仅将测得序列传入独立的预测、观测更新和似然例程，即便在这一标量情形下也保留向量维数。保留潜在真实路径用于滤波后评估。将估计状态与已知路径比较，即可在不向滤波器泄露观测系统之外信息的前提下检验该教学实验。</p>
+<p>用直接高斯条件分布核对第一次观测，并将短样本结果与根据无条件协方差构造的多元正态直接密度比较。在相同初始分布下，两种对数似然应在数值容差内一致。这一比较联合检验时序、对数行列式与初始状态处理。相比检查图中的估计路径是否平滑，它提供的信息更多。</p>
+<p>运行平滑器，在重复模拟样本中比较观测序列、滤波序列与平滑序列的均方误差。协方差比较针对所维持模型下的期望平方误差。加入以后观测时，某一次实现的平方误差可以上升。删除选定观测，核对相应日期不执行更新。最后检查标准化新息 <span class="math inline">\(L_t^{-1}e_t\)</span> 是否存在剩余序列依赖和方差变化。其中持续存在的结构表明，拟合模型的转移、测量或分布假设尚未解释这部分特征。</p>
+<p>仅用模型协方差即可构建短样本似然基准。在平稳初始化下计算 <span class="math inline">\(\Cov(x_t,x_s)=A^{t-s}P_0\)</span>，其中 <span class="math inline">\(t\geq s\)</span>；构造全部观测协方差块，在对角块加入独立测量误差块，再计算多元正态直接密度。分别比较其行列式、二次型与新息求和的结果。分开比较这两部分，有助于定位方差归一化、新息时序或对数行列式计算中的错误。</p>
+<p>第二个基准检验信息累积。在具有重复独立带噪测量的静态状态模型中，后验精度必须等于先验精度加各项测量精度之和。在过程方差为正的动态模型中，不断到来的新息会阻止关于当前状态的精度像静态情形那样无界累积。比较这两种情形，可以检验代码是否在正确日期加入了过程噪声。</p>
+<p>缺失数据实验应在模拟和估计中使用相同的保留观测掩码。删除选定条目，运行行选择滤波器，并与剩余观测向量的直接密度比较。某个日期全部缺失时，滤波输出应等于预测输出。某个日期完全观测时，选择后的系统应等于原系统。这些是所指定似然的确定性恒等式，无需赋予拟合参数经济含义即可检验。</p>
+<p>规定初始分布与观测模型后，滤波便给出已求解经济的观测密度、潜在状态估计以及条件状态不确定性。第<a href="ch12.html#ch:12" data-reference-type="ref" data-reference="ch:12" title="Printed PDF page 189">12</a>章在不同候选参数下计算该密度。每个候选参数不仅改变滤波递推，还会改变稳态、均衡系数与初始协方差。估计所使用的似然追踪模型的全部上述变化。</p>
+<h2 id="further-reading"><span class="section-number">11.7</span> 延伸阅读</h2>
+<p><span class="citation" data-cites="Kalman1960">Kalman (<a href="ch11.html#ref-Kalman1960" role="doc-biblioref">1960</a>)</span> 发展了递归线性滤波。<span class="citation" data-cites="DurbinKoopman2012">Durbin and Koopman (<a href="ch11.html#ref-DurbinKoopman2012" role="doc-biblioref">2012</a>)</span> 系统论述状态空间方法，包括弥散初始化、平滑与缺失观测。<span class="citation" data-cites="Hamilton1994">Hamilton (<a href="ch11.html#ref-Hamilton1994" role="doc-biblioref">1994</a>)</span> 将滤波与时间序列似然联系起来。<span class="citation" data-cites="AnSchorfheide2007">An and Schorfheide (<a href="ch11.html#ref-AnSchorfheide2007" role="doc-biblioref">2007</a>)</span> 解释卡尔曼似然如何进入结构宏观经济估计。</p>
+<h2 id="exercises:ch11"><span class="section-number">11.8</span> 习题</h2>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 11.1（一次观测）。</strong></p>
+</div>
+<p><span id="ex:11-1" data-label="ex:11-1"></span><span class="sans-serif">[D] 难度 2</span> 设预测状态为 <span class="math inline">\(N(a,P)\)</span>，且 <span class="math inline">\(y=cx+\nu\)</span>，其中 <span class="math inline">\(\nu\sim N(0,r)\)</span> 独立，<span class="math inline">\(r&gt;0\)</span>。推导后验均值、后验方差、单次观测的对数似然，以及 <span class="math inline">\(r\downarrow0\)</span> 时在 <span class="math inline">\(c\neq0\)</span> 条件下的极限。</p>
+<p><a href="../answers/ch11.html#answer:11-1" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 11.2（平稳协方差）。</strong></p>
+</div>
+<p><span id="ex:11-2" data-label="ex:11-2"></span><span class="sans-serif">[D] 难度 2</span> 对标量AR(1)，推导其无条件方差及稳态滤波协方差多项式 <a href="ch11.html#eq:11-riccati-polynomial" data-reference-type="eqref" data-reference="eq:11-riccati-polynomial" title="Printed PDF page 175">(11.11)</a>。求 <span class="math inline">\(\rho=0\)</span> 时的滤波方差，并解释为什么在 <span class="math inline">\(q,r&gt;0\)</span> 时它仍为正。</p>
+<p><a href="../answers/ch11.html#answer:11-2" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 11.3（缺失与冗余观测）。</strong></p>
+</div>
+<p><span id="ex:11-3" data-label="ex:11-3"></span><span class="sans-serif">[D] 难度 2</span> 设 <span class="math inline">\(y_{1t}=x_t+\nu_{1t}\)</span> 和 <span class="math inline">\(y_{2t}=2x_t+\nu_{2t}\)</span>，测量误差相互独立，方差为 <span class="math inline">\(r_1,r_2&gt;0\)</span>。分别写出两项观测均存在和仅第二项观测存在时的新息协方差。若 <span class="math inline">\(r_1=r_2=0\)</span>，会发生什么？</p>
+<p><a href="../answers/ch11.html#answer:11-3" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 11.4（两期平滑器）。</strong></p>
+</div>
+<p><span id="ex:11-4" data-label="ex:11-4"></span><span class="sans-serif">[D] 难度 2</span> 设 <span class="math inline">\(x_1\mid y_1\sim N(a,P)\)</span>、<span class="math inline">\(x_2=\rho x_1+\varepsilon_2\)</span>，其新息方差为 <span class="math inline">\(q\)</span>；且 <span class="math inline">\(y_2=x_2+\nu_2\)</span>，其测量方差为 <span class="math inline">\(r\)</span>。直接通过条件分布推导 <span class="math inline">\(\E[x_1\mid y_1,y_2]\)</span> 及其方差。证明结果与后向平滑器一致。</p>
+<p><a href="../answers/ch11.html#answer:11-4" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 11.5（顺序测量）。</strong></p>
+</div>
+<p><span id="ex:11-5" data-label="ex:11-5"></span><span class="sans-serif">[D] 难度 2</span> 一个静态标量状态具有先验 <span class="math inline">\(N(a,P)\)</span> 和两个条件独立的测量 <span class="math inline">\(y_j=c_jx+\nu_j\)</span>，方差为 <span class="math inline">\(r_j&gt;0\)</span>。用配方法推导后验精度和均值。证明：两次顺序标量卡尔曼更新无论采用哪种顺序，都给出相同结果。</p>
+<p><a href="../answers/ch11.html#answer:11-5" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 11.6（增长与测量误差）。</strong></p>
+</div>
+<p><span id="ex:11-6" data-label="ex:11-6"></span><span class="sans-serif">[D] 难度 2</span> 推导增广系统 <a href="ch11.html#eq:11-rev-growth-state" data-reference-type="eqref" data-reference="eq:11-rev-growth-state" title="Printed PDF page 173">(11.3)</a>。若独立对数水平测量误差的方差为 <span class="math inline">\(r\)</span>，计算其增长误差的方差与一阶滞后协方差。给出一种保留该依赖关系的状态增广方法。</p>
+<p><a href="../answers/ch11.html#answer:11-6" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 11.7（平稳协方差的验证）。</strong></p>
+</div>
+<p><span id="ex:11-7" data-label="ex:11-7"></span><span class="sans-serif">[D] 难度 3</span> 对稳定的 <span class="math inline">\(A\)</span> 和半正定的 <span class="math inline">\(\Omega\)</span>，证明 <a href="ch11.html#eq:11-rev-stationary-series" data-reference-type="eqref" data-reference="eq:11-rev-stationary-series" title="Printed PDF page 178">(11.15)</a> 中的收敛级数是李雅普诺夫方程的唯一解。解释近似协方差的李雅普诺夫残差与似然误差之间的区别。</p>
+<p><a href="../answers/ch11.html#answer:11-7" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 11.8（累积预测）。</strong></p>
+</div>
+<p><span id="ex:11-8" data-label="ex:11-8"></span><span class="sans-serif">[D] 难度 2</span> 给定 <span class="math inline">\(x_{t+1}=\rho x_t+\varepsilon_{t+1}\)</span> 与滤波方差 <span class="math inline">\(P\)</span>，推导 <span class="math inline">\(x_{t+1}+x_{t+2}\)</span> 的条件方差。将其与两个边际预测方差之和比较，指出遗漏的协方差项。</p>
+<p><a href="../answers/ch11.html#answer:11-8" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<p><a href="../answers/ch11.html#answers:ch11">阅读参考答案。</a></p>
+<h2 class="unnumbered" id="bibliography">参考文献</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-AnSchorfheide2007" class="csl-entry" role="listitem">
+An, Sungbae, and Frank Schorfheide. 2007. <span>“<span>Bayesian</span> Analysis of <span>DSGE</span> Models.”</span> <em>Econometric Reviews</em> 26 (2–4): 113–72. <a href="https://doi.org/10.1080/07474930701220071">https://doi.org/10.1080/07474930701220071</a>.
+</div>
+<div id="ref-AnsleyKohn1985" class="csl-entry" role="listitem">
+Ansley, Craig F., and Robert Kohn. 1985. <span>“Estimation, Filtering, and Smoothing in State Space Models with Incompletely Specified Initial Conditions.”</span> <em>The Annals of Statistics</em> 13 (4): 1286–316. <a href="https://doi.org/10.1214/aos/1176349739">https://doi.org/10.1214/aos/1176349739</a>.
+</div>
+<div id="ref-DurbinKoopman2012" class="csl-entry" role="listitem">
+Durbin, James, and Siem Jan Koopman. 2012. <em>Time Series Analysis by State Space Methods</em>. 2nd ed. Oxford University Press. <a href="https://doi.org/10.1093/acprof:oso/9780199641178.001.0001">https://doi.org/10.1093/acprof:oso/9780199641178.001.0001</a>.
+</div>
+<div id="ref-Hamilton1994" class="csl-entry" role="listitem">
+Hamilton, James D. 1994. <em>Time Series Analysis</em>. Princeton University Press.
+</div>
+<div id="ref-Kalman1960" class="csl-entry" role="listitem">
+Kalman, R. E. 1960. <span>“A New Approach to Linear Filtering and Prediction Problems.”</span> <em>Journal of Basic Engineering</em> 82 (1): 35–45. <a href="https://doi.org/10.1115/1.3662552">https://doi.org/10.1115/1.3662552</a>.
+</div>
+<div id="ref-RauchTungStriebel1965" class="csl-entry" role="listitem">
+Rauch, H. E., F. Tung, and C. T. Striebel. 1965. <span>“Maximum Likelihood Estimates of Linear Dynamic Systems.”</span> <em>AIAA Journal</em> 3 (8): 1445–50. <a href="https://doi.org/10.2514/3.3166">https://doi.org/10.2514/3.3166</a>.
+</div>
+</div>
+</article>
+<nav class="page-turns" aria-label="继续阅读"><a rel="prev" href="ch10.html"><span>上一章</span>校准、广义矩估计与模拟矩</a><a rel="next" href="ch12.html"><span>下一章</span>最大似然与频率学派不确定性</a></nav><footer class="reader-footer"><a href="../index.html">全部章节</a><a href="ch11.html#main">返回顶部</a><p>支持中英文与离线阅读。</p><div class="creator-credit"><span class="credit-lead">由</span> <strong>Jiacheng Zheng</strong><span class="credit-suffix"> 制作</span> <a href="https://karcen.github.io/zhengjiacheng.github.io/" target="_blank" rel="noopener"><strong>联系我</strong></a></div></footer></main>
+<aside class="on-this-page" aria-label="本页目录"><h2>本页目录</h2><nav><ol><li class="toc-level-2"><a href="ch11.html#from-equilibrium-dynamics-to-measurements">从均衡动态到测量</a></li><li class="toc-level-2"><a href="ch11.html#prediction-and-gaussian-conditioning">预测与高斯条件分布</a></li><li class="toc-level-2"><a href="ch11.html#the-innovation-likelihood">新息似然</a></li><li class="toc-level-2"><a href="ch11.html#forecasts-and-the-sources-of-predictive-uncertainty">预测及预测不确定性的来源</a></li><li class="toc-level-2"><a href="ch11.html#smoothing-uses-the-complete-sample">平滑使用完整样本</a></li><li class="toc-level-2"><a href="ch11.html#python-workshop-likelihood-and-learning-checks">Python实践：似然与学习检验</a></li><li class="toc-level-2"><a href="ch11.html#further-reading">延伸阅读</a></li><li class="toc-level-2"><a href="ch11.html#exercises:ch11">习题</a></li><li class="toc-level-2"><a href="ch11.html#bibliography">参考文献</a></li></ol></nav></aside></div><p class="visually-hidden" id="reader-status" role="status" aria-live="polite"></p></body></html>

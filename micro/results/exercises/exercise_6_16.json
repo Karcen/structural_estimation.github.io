@@ -1,0 +1,42 @@
+{
+  "adaptation": "Fixed-utility common-scale conversion; then stable positive lognormal person-specific price/money scales under quasilinearity.",
+  "common_conversion": [
+    {
+      "alpha": 0.7,
+      "mean_CV": -0.09792304403105359,
+      "utilities_fixed": true
+    },
+    {
+      "alpha": 1.1,
+      "mean_CV": -0.06231466438339773,
+      "utilities_fixed": true
+    },
+    {
+      "alpha": 1.5,
+      "mean_CV": -0.045697420547825,
+      "utilities_fixed": true
+    }
+  ],
+  "heterogeneous_mean_CV": -0.06184802816920571,
+  "mean_denominator_shortcut": -0.06111592033311062,
+  "difference": -0.0007321078360950917,
+  "type_CV_quantiles": [
+    -0.11865966051422619,
+    -0.059891011137018,
+    -0.012979807255478462
+  ],
+  "alpha_quantiles": [
+    0.4385814971028197,
+    1.0957886834768895,
+    2.5895564236464854
+  ],
+  "money_transfer_identity_error": 4.440892098500626e-16,
+  "two_person_correct": 0.75,
+  "two_person_shortcut": 0.6666666666666666,
+  "exercise": "6.16",
+  "seed": 20261621,
+  "evidence": "Simulated data",
+  "canonical": "Retained repository version and original outputs are separate.",
+  "source_sha256": "4c09fd422df2feed801d18ebc37f53690249e4b66c34aa71fb411f47e73d8caa",
+  "runtime_seconds": 0.0017950409965123981
+}

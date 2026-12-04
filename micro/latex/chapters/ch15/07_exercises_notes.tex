@@ -1,0 +1,204 @@
+\section{Exercises}\label{exercises:ch15}
+\label{sec:ch19-exercises-notes}
+
+\subsection*{Concepts}
+
+\begin{exercise}[Information sets and the identifying contract]\label{ex:ch15:01}
+Table~\ref{tab:ch19-identification-contract} lists the objects and restrictions of the
+proxy-variable estimator. For each object below, state what it measures, whether it is
+observed, predetermined, or chosen after productivity is observed, and which variation or
+restriction identifies the parameter attached to it:
+\begin{enumerate}
+  \item investment $i_{it}$ in the first stage;
+  \item the composite control $\Phi(k_{it},i_{it})$;
+  \item the survival probability $P_{it}$;
+  \item the selected innovation $\eta^s_{it}$.
+\end{enumerate}
+Which of the four appears in the capital-coefficient moment condition
+\eqref{eq:ch19-gmm-moment}, and which predetermined variable supplies the instrument?
+\end{exercise}
+
+\subsection*{Algebra and identification}
+
+\begin{exercise}[Direction of OLS bias under exit selection]\label{ex:ch15:02}
+Consider a balanced panel in which only
+  plants that survive all $T$ periods are observed. Productivity follows the AR(1) process
+  \eqref{eq:ch19-omega-ar1} with $\rho \in (0,1)$. Plants exit if $\omega_{it}$ falls below the
+  threshold $\underline\omega(K_{it})$, and the threshold is decreasing in $K_{it}$ (a larger capital
+  stock raises the continuation value, so $\underline\omega'(K)=-\frac{V_K}{V_\omega}<0$).
+
+  \begin{enumerate}
+    \item Explain why a lower exit threshold at higher capital does not alone determine the selected capital--productivity covariance when input choices are endogenous. Give examples in which the input-choice and threshold-selection effects offset each other.
+    \item Residualize $k_{it}$ on $l_{it}$ and derive the capital-coefficient bias from its covariance with productivity. Explain why the sign of the marginal capital--productivity covariance is insufficient in a regression containing labor.
+    \item Does the bias increase or decrease as $T$ grows? Provide intuition.
+  \end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Olley--Pakes first stage]\label{ex:ch15:03}
+Suppose the production function is Cobb-Douglas in logs:
+  $y_{it} = \beta_K k_{it} + \beta_L l_{it} + \omega_{it} + \varepsilon_{it}$. Productivity
+  follows the AR(1) \eqref{eq:ch19-omega-ar1}. Investment satisfies
+  $i_{it} = a_0 + a_1 k_{it} + a_2 \omega_{it}$ with $a_2 > 0$.
+
+  \begin{enumerate}
+    \item Invert the investment equation to obtain $\omega_{it}$ as a function of $(k_{it},
+      i_{it})$.
+    \item Substitute into the production function and write the equation estimated in the first
+      stage of the Olley--Pakes procedure.
+    \item What variation in the data identifies $\beta_L$ in the first stage? What assumption is
+      required?
+  \end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Why a flexible labor input can be absorbed]\label{ex:ch15:04}
+Suppose the labor rule is $l_{it}=\ell_0+\ell_1 k_{it}+\ell_2\omega_{it}$ with
+$\ell_2\neq0$, and productivity is recovered from the investment proxy as
+$\omega_{it}=\phi(k_{it},i_{it})$.
+  \begin{enumerate}
+    \item Show that $l_{it}$ is an exact function of $(k_{it},i_{it})$ and that the first-stage
+      regression \eqref{eq:ch19-first-stage} cannot separately identify $\beta_L$.
+    \item For an arbitrary candidate $\tilde\beta_L$, construct a composite control
+      $\tilde\Phi$ that reproduces the same first-stage fit. Explain why this is an
+      observational-equivalence statement and what it implies for the ACF critique.
+    \item Now write $l_{it}=\ell_0+\ell_1 k_{it}+\ell_2\omega_{it}+\nu_{it}$, with $\nu_{it}$
+      mean independent of $(k_{it},i_{it})$ and of $\varepsilon_{it}$. Show that the first
+      stage identifies $\beta_L$ from the variation in $\nu_{it}$, and state the restriction in
+      words.
+    \item Write the ACF moment conditions \eqref{eq:ch19-acf-moments} that identify
+      $(\beta_K,\beta_L)$ jointly when the first stage carries no information about
+      $\beta_L$. What rank condition do they require?
+  \end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Levinsohn--Petrin estimator]\label{ex:ch15:05}
+Materials demand is $m_{it} = \alpha_0 + \alpha_1
+  k_{it} + \alpha_2 \omega_{it}$ with $\alpha_2 > 0$. Investment data are missing for all
+  plant-years with $I_{it} = 0$.
+
+  \begin{enumerate}
+    \item Derive the first-stage estimating equation for the Levinsohn--Petrin variant, replacing
+      investment with materials as the productivity proxy.
+    \item What identifying assumption substitutes for the Olley--Pakes monotonicity condition?
+    \item Suppose some plants have zero materials expenditure in a given year. Does this create
+      the same problem that zero investment creates for the Olley--Pakes estimator? Explain why or
+      why not.
+  \end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Stationary distribution in a two-state model]\label{ex:ch15:06}
+Productivity takes two values:
+  $\omega \in \{\omega_L, \omega_H\}$ with $\omega_H > \omega_L$. The transition matrix is:
+  \[
+    \Pi = \begin{pmatrix} 1-p & p \\ q & 1-q \end{pmatrix},
+  \]
+  where $p = \Prb(\omega_{t+1} = \omega_H \mid \omega_t = \omega_L)$ and $q = \Prb(\omega_{t+1}
+  = \omega_L \mid \omega_t = \omega_H)$. Plants with $\omega_t = \omega_L$ exit with probability
+  $\chi_L$; plants with $\omega_t = \omega_H$ never exit. Entrants draw $\omega_L$ with
+  probability $\pi_0$ and $\omega_H$ with probability $1-\pi_0$.
+
+  \begin{enumerate}
+    \item Let $\mu_L$ and $\mu_H$ denote the stationary masses of plants with
+      low and high productivity. Write the balance equations that $(\mu_L, \mu_H)$ must satisfy
+      given a constant entry mass $m$ per period.
+    \item Solve for $(\mu_L, \mu_H)$ as a function of $(p, q, \chi_L, \pi_0, m)$.
+    \item How does the fraction of high-productivity plants change as $\chi_L$ increases? Give
+      the economic interpretation.
+  \end{enumerate}
+\end{exercise}
+
+\subsection*{Computation}
+
+\begin{exercise}[Stationary mass from the transition matrix]\label{ex:ch15:07}
+Consider a productivity-only version of the stationary law \eqref{eq:ch19-stationary}. Productivity
+lies on the grid $\omega\in\{-2,-1,0,1,2\}$. One-period transitions come from
+$\omega'=\rho\omega+\eta$ with $\rho=0.7$ and $\eta\in\{-1,0,1\}$ with probabilities
+$(0.25,0.5,0.25)$; the result is moved to the nearest grid value and kept inside the grid. Exit
+probabilities at the five states are $e=(0.30,0.15,0.05,0.01,0.005)$. Entrants arrive with
+distribution $G_0=(0.4,0.3,0.2,0.1,0)$ and entry mass $m=1$.
+
+  \begin{enumerate}
+    \item Construct the substochastic transition matrix with rows
+      $T_{j\cdot}=(1-e_j)P_{j\cdot}$ and solve $\mu=mG_0+\mu T$ for the pre-exit stationary
+      mass. Report $\mu$ and the maximum absolute balance residual.
+    \item Verify the mass identity $m=\mu(I-T)\mathbf1$ and report the difference.
+    \item Report the total pre-exit mass, the survivor mass $\sum_j\mu_j(1-e_j)$, and the mean
+      productivity of survivors.
+    \item Raise the exit probabilities at the two lowest states by $0.10$ and re-solve. Report
+      the change in survivor mean productivity and interpret it.
+  \end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Olley--Pakes on a simulated panel]\label{ex:ch15:08}
+Simulate a balanced panel of $N=400$ plants over $T=8$ periods from the model of
+Section~\ref{sec:ch19-industry-dynamics}. Draw
+$\omega_{i1}\sim\mathcal N(0,\sigma_\omega^2)$ with
+$\sigma_\omega=\frac{\sigma_\eta}{\sqrt{1-\rho^2}}$ and set
+$\omega_{i,t+1}=\rho\omega_{it}+\eta_{i,t+1}$ with $\rho=0.7$ and $\sigma_\eta=0.10$. Draw
+$k_{i1}\sim\mathcal N(2.5,0.3^2)$, let $k_{i,t+1}=0.85k_{it}+i_{it}$, and set
+$i_{it}=0.20+0.10k_{it}+0.30\omega_{it}$. The labor rule is
+$l_{it}=1.00+0.30k_{it}+0.50\omega_{it}+\nu_{it}$ with
+$\nu_{it}\sim\mathcal N(0,0.15^2)$ independent of $(k,\omega)$. Output is
+$y_{it}=0.30k_{it}+0.60l_{it}+\omega_{it}+\varepsilon_{it}$ with
+$\varepsilon_{it}\sim\mathcal N(0,0.05^2)$. Use seed $20261902$.
+
+  \begin{enumerate}
+    \item Estimate $(\beta_K,\beta_L)$ by OLS on the pooled panel and report the estimates and
+      their deviations from the generating values.
+    \item Estimate the first stage \eqref{eq:ch19-first-stage} with a degree-two polynomial in
+      $(k,i)$ and report $\hat\beta_L$.
+    \item For each candidate $\beta_K$, form
+      $\hat\omega_{it}(\beta_K)=\hat\Phi_{it}-\beta_K k_{it}$, estimate the AR(1) regression of
+      $\hat\omega_{it}$ on $\hat\omega_{i,t-1}$ with an intercept, and evaluate the sample moment
+      $\frac1N\sum_{i,t}\hat\eta_{it}(\beta_K)k_{it}$. Report the moment at the generating value,
+      solve for the $\beta_K\in[0,1]$ that sets it to zero, and report the estimate.
+    \item Compare the OLS and proxy-variable estimates with the generating values. Which bias
+      does the procedure remove? Why does the balanced panel let the unconditional AR(1) mean
+      replace the selected mean $g^s$ of \eqref{eq:ch19-first-stage-selection}?
+  \end{enumerate}
+\end{exercise}
+
+\subsection*{Research design}
+
+\begin{exercise}[Auditing a released plant panel]\label{ex:ch15:09}
+An author releases a plant-level production panel and an Olley--Pakes estimate of
+$(\beta_K,\beta_L)$, claiming that the proxy correction raises the capital coefficient relative to
+OLS. Design an audit of that claim using the diagnostics in
+Table~\ref{tab:ch19-identification-contract}. State
+  \begin{enumerate}
+    \item the support and sample checks needed before the inversion is accepted, including zero
+      or lumpy investment and absent records that may not be exits;
+    \item how to test the selected-innovation moment \eqref{eq:ch19-gmm-moment} that the estimate
+      relies on, and what a failure would mean;
+    \item the resampling unit for standard errors and what must be re-estimated in each draw;
+    \item one piece of evidence that would overturn the claim and one that would not.
+  \end{enumerate}
+\end{exercise}
+
+\chapteranswers{15}
+
+\section{Notes and further reading}
+
+The empirical study of plant-level dynamics begins with \citet{OlleyPakes1996}, who estimate
+production functions for U.S.\ telecommunications equipment plants using the proxy-variable
+estimator developed in the paper. The estimator addresses both the simultaneity problem (inputs
+correlated with unobserved productivity) and the selection problem (exit correlated with capital
+and productivity). \citet{Hopenhayn1992} provides the theoretical foundation for the
+stationary equilibrium of an industry with free entry and endogenous exit, and \citet{EricsonPakes1995}
+connect the Hopenhayn framework to the dynamic programming structure used in empirical work.
+
+\citet{LevinsohnPetrin2003} extend the Olley--Pakes procedure to use intermediate inputs as the
+productivity proxy, which is empirically more robust when investment is lumpy. The
+collinearity critique of both estimators appears in \citet{AckerbergCavesFrazer2015}, who
+propose moving the identification of flexible input coefficients to the second stage using lagged
+inputs as instruments. This separates fitted production controls from the innovation restrictions that identify the input coefficients.
+
+\citet{Syverson2011} surveys the empirical evidence on productivity dispersion, documenting the
+substantial within-industry productivity dispersion and reviewing the
+candidate explanations. \citet{HsiehKlenow2009} show that resource misallocation, the
+failure of capital and labor to flow to high-productivity plants, accounts for a substantial
+fraction of the TFP gap between the United States and developing economies, connecting the
+stationary distribution directly to macroeconomic performance.
+
+The teaching module fits its model-moment map to nine transcribed moments under the stated parameter bounds. Its target-and-reference-parameter file records the targets and reference parameters. Its checks cover the optimizer and moment mapping; empirical moment construction requires the original records and documented provenance for \texttt{param\_opt.mat}. 
+
+The artificial spatial-choice implementation generates artificial household types and fits a homogeneous location-choice model. Its transit experiment holds baseline housing prices fixed and reports conditional welfare. A counterfactual housing equilibrium would additionally require price adjustment and market clearing. Paired teaching wrappers document the generating process and import the canonical routines. 

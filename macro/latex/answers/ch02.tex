@@ -1,0 +1,101 @@
+\section{Chapter 02: Macroeconomic data and measurement}\label{answers:ch02}
+\begin{referenceanswer}{02.1}
+The reported output and investment flows are quarterly observations expressed at annual rates. Divide each flow by four to recover the amounts produced and invested within the quarter. Thus $Y_q=\frac{100}{4}=25$ and $I_q=\frac{20}{4}=5$. The inherited capital stock is already a stock and receives no annual-rate division. Its ratio to actual quarterly output is $\frac{300}{25}=12$ quarters. Its ratio to annualized output, $\frac{300}{100}=3$, expresses the same stock in years of output at the reported quarterly production rate.
+
+For constant geometric depreciation, the annual survival rate equals the product of four quarterly survival rates. Hence $(1-\delta_q)^4=0.92$ and $\delta_q=1-0.92^{\frac{1}{4}}\simeq0.02063$. The next stock is
+\[
+ K'=300(0.92^{\frac{1}{4}})+5\simeq298.81.
+\]
+This expression applies the quarterly survival factor once and adds actual quarterly investment once. Feeding investment 20 into the quarterly recursion adds fifteen extra units of capital. Dividing annual depreciation by four gives an approximation to the quarterly depreciation rate; the exact compounding convention determines the expression used here. All later rental-return and capital--output calculations must use the same period convention.
+\end{referenceanswer}
+\begin{referenceanswer}{02.2}
+Write reconstructed and true recursions with common investment and depreciation. Subtraction gives $e_{t+1}=(1-\delta)e_t$, where $e_t=\widehat K_t-K_t$. Repeated substitution yields $e_t=(1-\delta)^te_0$. This expression describes the absolute error. Its relative size uses the true stock as denominator, and the resulting log productivity error follows below.
+
+With exact output and hours and the correct production elasticity, subtract the true productivity residual from the measured residual:
+\[
+ \widehat z_t-z_t
+ =-\alpha[\log\widehat K_t-\log K_t]
+ =-\alpha\log\left(\frac{\widehat K_t}{K_t}\right).
+\]
+For $\alpha>0$ and positive stocks, overstated capital implies a ratio above one and a positive logarithm. Measured productivity is then below true productivity. If the relative stock error is small, the first-order approximation is $\widehat z_t-z_t\simeq-\alpha\frac{e_t}{K_t}$. It shows explicitly why both absolute error and the current stock level matter. With errors in ongoing investment or depreciation, the accumulation recursion contains additional error inputs; Exercise~\ref{ex:02-8} derives that case.
+\end{referenceanswer}
+\begin{referenceanswer}{02.3}
+The single-series identification formula uses $|\rho|<1$, independent state innovations, independent recording noise, and nonzero lag-one covariance. The stated covariances satisfy that last condition. Compute
+\[
+ \rho=\frac{\gamma_d(2)}{\gamma_d(1)}=\frac{1}{2},
+ \qquad S=\frac{\gamma_d(1)}{\rho}=2.
+\]
+The contemporaneous covariance then gives $r=\gamma_d(0)-S=1$, and the stationary state law gives $q=S(1-\rho^2)=\frac{3}{2}$. These values satisfy the required nonnegativity and stationarity restrictions. The population lag-regression slope is $\frac{\gamma_d(1)}{\gamma_d(0)}=\frac{1}{3}$, compared with true state persistence $\frac{1}{2}$.
+
+The lag covariance comes entirely from persistent latent activity because the measurement noise is independent across dates. Its contemporaneous variance includes both sources, which makes the regression coefficient smaller in this positive-persistence case. At $\rho=0$, state activity and measurement noise are independent white noises. The observable variance is $q+r$ and every nonzero-lag covariance is zero. All nonnegative pairs having the same sum generate the same Gaussian observable law when Gaussianity is imposed. Increasing the number of dates improves estimation of that sum and leaves the decomposition unidentified without an additional observation or restriction.
+\end{referenceanswer}
+\begin{referenceanswer}{02.4}
+The inverse observation map is $\epsilon_t=\frac{d_t-\mu}{\sigma}$ and its absolute derivative is $\frac{1}{\sigma}$. Independence therefore gives
+\[
+ \ell(\mu,\sigma)
+ =-\frac{T}{2}\log(2\pi)-T\log\sigma
+ -\frac{1}{2\sigma^2}\sum_{t=1}^T(d_t-\mu)^2.
+\]
+For a sample with positive variance, differentiate with respect to $\mu$ and set the result to zero. The condition $\sum_t(d_t-\mu)=0$ yields $\widehat\mu=\bar d$. Let $v=\sigma^2>0$ and let $S=\sum_t(d_t-\bar d)^2>0$. The remaining criterion is a constant minus $\frac{T}{2}\log v+\frac{S}{2v}$. Its derivative is $-\frac{T}{2v}+\frac{S}{2v^2}$, which vanishes at $\widehat v=\frac{S}{T}$. The sign changes from positive to negative there, giving the interior maximum.
+
+Omitting the Jacobian removes $-T\log\sigma$. At any fixed finite $\mu$, the remaining negative quadratic term approaches zero as $\sigma$ increases without bound. Its supremum is attained only at an infinite scale, so there is no finite variance maximizer. The omitted normalization is exactly the density penalty for spreading a fixed probability mass across a wider observation range. For coincident observations, $S=0$ and the normalized Gaussian likelihood is unbounded as variance approaches zero.
+\end{referenceanswer}
+\begin{referenceanswer}{02.5}
+By independence and zero means, $\E u_t=0$ and
+\[
+ \Var(u_t)=\E(v_t-v_{t-1})^2=2r.
+\]
+For adjacent differences, expand their product:
+\[
+ \Cov(u_t,u_{t-1})
+ =\E[(v_t-v_{t-1})(v_{t-1}-v_{t-2})]=-r.
+\]
+Every cross product vanishes except $-\E v_{t-1}^2$. At lags of at least two the two differences use disjoint independent errors, so their covariance is zero. Symmetry supplies the lag-minus-one covariance. Consequently,
+\[
+ \Var\begin{pmatrix}u_1\\u_2\\u_3\end{pmatrix}
+ =r\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix}.
+\]
+An independent-growth-noise likelihood with variance $2r$ replaces this tridiagonal covariance by $2rI$. It preserves one-date variances and discards the negative adjacent dependence caused by the repeated level observation. With an unchanged latent state law, this changes the joint density and the relative plausibility of consecutive measurement movements. A state augmentation retaining the previous recording error can represent the differenced noise exactly. If $r=0$, both representations coincide because all these errors vanish.
+\end{referenceanswer}
+\begin{referenceanswer}{02.6}
+Start from $x_{3t-3}$ and apply the monthly recursion three times. The month-one state is $\rho x_{3t-3}+\epsilon_{3t-2}$, month two is $\rho^2x_{3t-3}+\rho\epsilon_{3t-2}+\epsilon_{3t-1}$, and month three is
+\[
+ X_t=\rho^3X_{t-1}+\rho^2\epsilon_{3t-2}+\rho\epsilon_{3t-1}+\epsilon_{3t}.
+\]
+The three innovations are independent, so the quarter-end innovation variance is $q(\rho^4+\rho^2+1)$. Nonoverlapping quarters use disjoint monthly innovations, giving independent quarterly innovations under the maintained assumptions.
+
+Averaging the three monthly expressions gives
+\[
+ \bar X_t=\frac{\rho+\rho^2+\rho^3}{3}x_{3t-3}
+ +\frac{1+\rho+\rho^2}{3}\epsilon_{3t-2}
+ +\frac{1+\rho}{3}\epsilon_{3t-1}
+ +\frac{1}{3}\epsilon_{3t}.
+\]
+Its recording innovation contains the same three monthly shocks as the quarter-end transition. Their covariance is
+\[
+ \frac{q}{3}\left[(1+\rho+\rho^2)\rho^2+(1+\rho)\rho+1\right].
+\]
+This expression is generally nonzero. A joint model of quarter-average and quarter-end activity must retain that covariance or augment the state to represent the shared innovations. Replacing the average by the endpoint changes both the loadings on the inherited state and the shock weights. Quarter-average and quarter-end records have the same frequency and distinct within-quarter observation weights.
+\end{referenceanswer}
+\begin{referenceanswer}{02.7}
+For the specified finite sample, the objective is $(d-\tau)'(d-\tau)+\lambda\tau'D'D\tau$. Differentiation gives $-2d+2(I+\lambda D'D)\tau=0$. For every nonzero $v$, the quadratic form $v'(I+\lambda D'D)v=v'v+\lambda\|Dv\|^2$ is positive when $\lambda\geq0$. The matrix is positive definite, so the objective is strictly convex and has the unique minimizer $\widehat\tau=(I+\lambda D'D)^{-1}d$.
+
+If $d_t=a+bt$, each second difference is zero. Thus $Dd=0$ and $(I+\lambda D'D)d=d$. Uniqueness implies $\widehat\tau=d$ and the estimated cycle is zero. Define $F=I-(I+\lambda D'D)^{-1}$. For general covariance $\Sigma$, the cycle covariance follows from linear transformation: $\Var(Fd)=F\Sigma F'$.
+
+For an invertible known transformation $\widetilde d=Ld$, parameter estimates from a complete transformed likelihood agree with those from the original likelihood when the determinant is independent of the parameters and the same initial information is retained. Its additive log-Jacobian is then constant in the criterion. A filter such as $F$ can be singular because it removes linear components, so this invariance argument does not apply automatically to a cycle-only likelihood. The transformed covariance and support must be used in any such statistical model.
+\end{referenceanswer}
+\begin{referenceanswer}{02.8}
+Let $s=1-\delta\in(0,1)$ and let $e_0=0$. Subtracting capital recursions gives $e_{t+1}=se_t+\xi_t$. Expanding successively yields
+\[
+ e_t=\sum_{j=0}^{t-1}s^{t-1-j}\xi_j.
+\]
+The errors are independent and have common variance, so
+\[
+ \Var(e_t)=\sigma_\xi^2\sum_{i=0}^{t-1}s^{2i}
+ =\sigma_\xi^2\frac{1-s^{2t}}{1-s^2}.
+\]
+Because $0<s<1$, the stationary variance is $\frac{\sigma_\xi^2}{1-s^2}=\frac{\sigma_\xi^2}{1-(1-\delta)^2}$. Low depreciation increases the persistence and stationary variance of the accumulated error. Its stationary lag-$h$ covariance is $s^h$ times this variance, which follows from the error's autoregressive recursion.
+
+Holding output, hours, and the elasticity exact, the productivity discrepancy is $-\alpha\log\left(\frac{K_t+e_t}{K_t}\right)$ whenever the reconstructed stock is positive. For a small relative error it is approximately $-\alpha\frac{e_t}{K_t}$. Hence independent investment errors can induce persistent productivity-residual errors through stock accumulation. For a growing capital path, normalize the stock and its error consistently. The relative error $\frac{e_t}{K_t}$ then determines the log-productivity discrepancy and its stationarity properties.
+\end{referenceanswer}
+\answerexerciseslink{02}

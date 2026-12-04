@@ -1,0 +1,103 @@
+A firm's input choice can enter an estimator through its optimized profit or through the inputs themselves. The envelope theorem handles the first object; solution sensitivity is needed for the second. Equality-constrained optimization expresses that sensitivity through the primal and multiplier conditions, provided the relevant KKT system is regular.
+
+
+Let $V(\theta) = \min_x f(x, \theta)$ be the optimal value function where
+$x^*(\theta)$ denotes the minimizer. The envelope theorem states that
+\begin{equation}
+    \frac{dV}{d\theta} = \underbrace{\frac{\partial f}{\partial\theta}\bigg|_{x = x^*(\theta)}}_{\text{direct value effect}},
+    \label{eq:envelope}
+\end{equation}
+provided $f$ is differentiable in $\theta$ at $(x^*(\theta), \theta)$ and $x^*(\theta)$
+is a smooth function of $\theta$. Indirect effects through
+$x^*$ vanish: at the optimum, $\frac{\partial f}{\partial x} = 0$ by first-order conditions,
+so $(\frac{\partial f}{\partial x})(\frac{dx^*}{d\theta}) = 0$. The derivative of the optimal
+value with respect to $\theta$ equals the partial derivative of $f$ with respect
+to $\theta$ holding $x$ fixed at $x^*$.
+
+The gradient of $V$ with respect to structural parameters can therefore be computed
+without differentiating through the optimizer.
+Once $x^*(\theta)$ is available, evaluating $\frac{\partial f}{\partial\theta}$ at $x^*$
+suffices.
+
+
+For constrained problems $\min_x f(x, \theta)$ subject to $g(x, \theta) = 0$,
+write $J_g=\frac{\partial g}{\partial x}$ as a $q\times n$ Jacobian, with column gradients and multiplier $\lambda\in\R^q$. The first-order conditions are
+\begin{equation}
+    \underbrace{\nabla_x f(x, \theta)}_{\text{objective gradient}} + \underbrace{J_g^\top \lambda}_{\text{constraint force}} = 0,
+    \quad
+    \underbrace{g(x, \theta)}_{\text{feasibility}} = 0.
+    \label{eq:kkt}
+\end{equation}
+The KKT conditions define an implicit system $F(x^*, \lambda^*, \theta) = 0$ in the primal
+$x^*$ and the Lagrange multiplier $\lambda^*$. The IFT of
+Section~\ref{sec:ch25-implicit-function} applies to this system. Differentiating
+the KKT conditions with respect to $\theta$ gives the sensitivity of the optimal
+primal and dual variables to parameters:
+\begin{equation}
+    \underbrace{\begin{pmatrix}
+        \nabla_{xx}^2 \mathcal{L} & J_g^\top \\
+        J_g & 0
+    \end{pmatrix}}_{\text{KKT Jacobian}}
+    \underbrace{\begin{pmatrix}
+        \frac{dx^*}{d\theta} \\ \frac{d\lambda^*}{d\theta}
+    \end{pmatrix}}_{\text{solution sensitivities}}
+    = -
+    \underbrace{\begin{pmatrix}
+        \nabla_{x\theta}^2 \mathcal{L} \\
+        \frac{\partial g}{\partial\theta}
+    \end{pmatrix}}_{\text{direct parameter effect}},
+    \label{eq:kkt-sensitivity}
+\end{equation}
+where $\mathcal{L} = f + \lambda' g$ is the Lagrangian. The left matrix is the
+$(n+q)\times(n+q)$
+bordered Hessian; when it is nonsingular, the system~\eqref{eq:kkt-sensitivity}
+uniquely determines $\frac{dx^*}{d\theta}$ and $\frac{d\lambda^*}{d\theta}$.
+The top block follows by differentiating $\nabla_x\mathcal L=0$: its indirect terms are $\nabla^2_{xx}\mathcal L\frac{dx^*}{d\theta}+J_g^\top\frac{d\lambda^*}{d\theta}$ and its direct term is $\nabla^2_{x\theta}\mathcal L$. Differentiating $g=0$ gives $J_g\frac{dx^*}{d\theta}+\frac{\partial g}{\partial\theta}=0$, the bottom block. Both right-hand blocks have $d$ columns. Constraint qualification and suitable second-order conditions justify using the KKT root as a locally optimal solution; stationarity alone is insufficient.
+
+
+\citet{SuJudd2012} reformulate the nested fixed-point estimator as
+a mathematical program with equilibrium constraints (MPEC):
+\begin{equation}
+    \max_{\theta, V} \; \ell(\theta, V)
+    \quad \text{subject to} \quad
+    \underbrace{V-T_\theta(V)}_{\text{equilibrium restriction}}=0,
+\end{equation}
+where $\ell$ is the log-likelihood and $V$ is the value function treated as a
+decision variable subject to the Bellman equation as a constraint. The advantage
+over NFXP is that the optimizer never needs to solve the inner problem exactly;
+it adjusts $V$ and $\theta$ jointly, with feasibility of the Bellman constraint
+enforced only at the solution.
+
+For a parametrized equality-constrained optimum, the constrained envelope formula follows from the same two KKT blocks. Differentiating the optimized value and using $\nabla_xf=-J_g^\top\lambda$ and $J_gx_\theta^*=-g_\theta$ gives
+\[
+ \nabla_\theta V=\partial_\theta f+(x_\theta^*)^\top\nabla_x f
+ =\partial_\theta f+g_\theta^\top\lambda
+ =\partial_\theta\mathcal L.
+\]
+The envelope derivative retains the constraint's parameter effect and eliminates the primal solution derivative. An external parameter in the MPEC problem can be analyzed this way after its regularity conditions hold. The Lagrange multiplier $\lambda^*$
+on the Bellman constraint has an economic interpretation: it is the shadow price
+of relaxing the Bellman equation, for the constrained criterion under its stated scaling. It is not an identification statistic and changes if the constraint is rescaled. The nonlinear optimizer uses derivatives of the objective and constraints at its iterates. Equation~\eqref{eq:kkt-sensitivity} differentiates the solution of a parametrized optimization problem after regularity conditions hold. Within MPEC, the structural $\theta$ itself is an optimization variable, so it does not introduce another ordinary outer loop over that same $\theta$.
+
+
+A useful special case is the differentiable quadratic program (QP) layer
+\citep{AmosKolter2017}, in which $f(x, \theta) = (\frac{1}{2}) x' Q(\theta) x + p(\theta)' x$
+and the constraints are linear: $A(\theta) x = b(\theta)$. The KKT conditions
+are linear in $(x, \lambda)$ for fixed $\theta$, so $\frac{dx^*}{d\theta}$ and
+$\frac{d\lambda^*}{d\theta}$ are given by a linear system that can be solved by the same
+factorization used to compute $x^*$. The total cost of differentiating the QP
+solution is proportional to the cost of solving the QP itself, amortized over
+the backward pass.
+
+In structural estimation, QP layers arise when computing optimal portfolios, solving
+linear programming relaxations of assignment problems, or approximating nonlinear
+programs by their quadratic model near a solution point. Implementing the QP layer
+in a differentiable programming framework gives access to exact parameter gradients
+for any model that can be expressed as a sequence of QPs.
+
+
+The bordered Hessian in~\eqref{eq:kkt-sensitivity} also enters the calculation of the Hessian of the criterion with respect to $\theta$. Taking
+another derivative of the sensitivity equations gives the second-order sensitivity
+$\frac{d^2 x^*}{d\theta^2}$, which feeds into the second derivative of any objective
+that depends on $x^*(\theta)$. For the outer likelihood in NFXP or the criterion
+in MPEC, this second derivative is the information needed for Newton-step computation,
+enabling quadratic convergence of the outer optimizer.

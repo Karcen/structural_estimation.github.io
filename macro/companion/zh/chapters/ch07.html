@@ -1,0 +1,221 @@
+<!doctype html>
+
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="宏观经济学结构估计教材：正文、习题、参考答案与 Python 交互实验。"><title>全局方法与内生网格 | 宏观经济学中的结构估计</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="../../assets/vendor/katex/katex.min.js"></script><script defer src="../../assets/locale.js"></script><script defer src="../../assets/reader.js"></script>
+</head><body class="reader-page" data-chapter="07"><a class="skip-link" href="ch07.html#main">跳至正文</a>
+<header class="mobile-bar"><button class="icon-button" data-open-nav aria-controls="reading-sidebar" aria-expanded="false">目录</button><a href="../index.html">宏观经济学</a><a href="../../../interactive_html/index.html?lang=zh">课程</a><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch07.html">English</a></header>
+<aside class="reading-sidebar" id="reading-sidebar" aria-label="教材导航">
+  <div class="sidebar-top"><a class="book-home" href="../index.html">宏观经济学中的 <br><span>结构估计</span></a><button class="nav-close icon-button" type="button" data-close-nav aria-label="关闭教材导航">×</button></div>
+  <div class="sidebar-language"><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch07.html">English</a></div><label class="nav-search-label" for="nav-search">查找章节</label><input class="nav-search" id="nav-search" type="search" placeholder="章名或篇名" autocomplete="off" data-nav-search>
+  <p class="visually-hidden" role="status" data-nav-status></p><nav class="chapter-navigation" aria-label="章节"><details class="nav-part"><summary>问题、测量与均衡</summary><ol><li data-nav-item data-search="Structural questions and policy experiments Questions, measurement, and equilibrium 结构问题与政策实验 问题、测量与均衡 结构研究的对象 一个财政实验的完整推导 为什么均衡观测需要识别限制 从证据到估计后的实验 闭合政策预算与选择证据 数值工作坊：先恢复参数，再进行应用 延伸阅读 习题 参考文献"><a href="ch01.html"><span class="nav-number">01</span><span>结构问题与政策实验</span></a></li><li data-nav-item data-search="Macroeconomic data and measurement Questions, measurement, and equilibrium 宏观数据与测量 问题、测量与均衡 模型的核算边界 存量、流量与时间单位 构造的状态：资本与生产率 观测方程是一种统计模型 趋势、周期与信息日期 数值工作坊：测量审计 延伸阅读 习题 参考文献"><a href="ch02.html"><span class="nav-number">02</span><span>宏观数据与测量</span></a></li><li data-nav-item data-search="Growth and dynamic optimization Questions, measurement, and equilibrium 增长与动态优化 问题、测量与均衡 资源、增长与收敛 最优储蓄与无穷远处的边界 递归选择与精确解 增长、税收与平稳数量的识别内容 连续时间与数值步长 数值工作坊：三项独立求解核对 延伸阅读 习题 参考文献"><a href="ch03.html"><span class="nav-number">03</span><span>增长与动态优化</span></a></li><li data-nav-item data-search="Competitive equilibrium, welfare, and generations Questions, measurement, and equilibrium 竞争均衡、福利与世代 问题、测量与均衡 竞争交易与资源核算 私人状态与递归一致性 效率、社会权重与福利单位 有限寿命、储蓄与代际政策 分配归宿与政策总体 数值工作坊：均衡与世代核算 延伸阅读 习题 参考文献"><a href="ch04.html"><span class="nav-number">04</span><span>竞争均衡、福利与世代</span></a></li><li data-nav-item data-search="Uncertainty and recursive macroeconomics Questions, measurement, and equilibrium 不确定性与递归宏观经济学 问题、测量与均衡 信息、可容许计划与充分状态 概率转移与平稳风险 状态依存选择、资产价格与保险 贝尔曼迭代与数值证书 精确增长、预防性储蓄与可观测风险 数值工作坊：已知答案的期望计算 延伸阅读 习题 参考文献"><a href="ch05.html"><span class="nav-number">05</span><span>不确定性与递归宏观经济学</span></a></li></ol></details><details class="nav-part" open><summary>宏观经济模型求解</summary><ol><li data-nav-item data-search="Local solutions and determinacy Solving macroeconomic models 局部解与均衡确定性 宏观经济模型求解 时序、稳态与导数单位 稳定路径与投影条件 广义矩阵束 RBC 政策与归一化脉冲反应 可观测矩与近似阶数 数值工作坊：先求解，再检验近似 延伸阅读 习题 参考文献"><a href="ch06.html"><span class="nav-number">06</span><span>局部解与均衡确定性</span></a></li><li data-nav-item data-search="Global methods and endogenous grids Solving macroeconomic models 全局方法与内生网格 宏观经济模型求解 储蓄问题与数值定义域 近似、政策评价与政策改进 内生节点与借贷约束分支 条件风险与期望精度 决策误差与估计误差 数值工作坊：控制精度的方法比较 延伸阅读 习题 参考文献"><a href="ch07.html" aria-current="page"><span class="nav-number">07</span><span>全局方法与内生网格</span></a></li><li data-nav-item data-search="Transition paths and occasionally binding constraints Solving macroeconomic models 转移路径与偶尔绑定约束 宏观经济模型求解 宣布、继承状态与实验 有限边值问题与尾部 打靶法、稀疏系统与延续法 不可逆性与资本边际价值 互补区域、识别与价格 数值工作坊：求解路径与不等式 延伸阅读 习题 参考文献"><a href="ch08.html"><span class="nav-number">08</span><span>转移路径与偶尔绑定约束</span></a></li></ol></details><details class="nav-part"><summary>识别与统计推断</summary><ol><li data-nav-item data-search="Identification in structural macroeconomics Identification and statistical inference 结构宏观经济学中的识别 识别与统计推断 识别的对象是观测规律 联立决定的财政例子 完整的观测等价 局部导数与弱信息 弱识别与矩反演置信集合 测量、冲击与政策不变性 Python 工作坊：诊断脊线 延伸阅读 习题 参考文献"><a href="ch09.html"><span class="nav-number">09</span><span>结构宏观经济学中的识别</span></a></li><li data-nav-item data-search="Calibration, GMM, and simulated moments Identification and statistical inference 校准、广义矩估计与模拟矩 识别与统计推断 校准是一个经济逆问题 从经济限制到 GMM 模拟矩方法 间接推断与目标选择 Python 实践：受控的矩实验 用最小距离法匹配脉冲响应 RBC与新凯恩斯模型的受控比较 延伸阅读 习题 参考文献"><a href="ch10.html"><span class="nav-number">10</span><span>校准、广义矩估计与模拟矩</span></a></li><li data-nav-item data-search="State-space models and the Kalman likelihood Identification and statistical inference 状态空间模型与卡尔曼似然 识别与统计推断 从均衡动态到测量 预测与高斯条件分布 新息似然 预测及预测不确定性的来源 平滑使用完整样本 Python实践：似然与学习检验 延伸阅读 习题 参考文献"><a href="ch11.html"><span class="nav-number">11</span><span>状态空间模型与卡尔曼似然</span></a></li><li data-nav-item data-search="Maximum likelihood and frequentist uncertainty Identification and statistical inference 最大似然与频率学派不确定性 识别与统计推断 最大化的是哪个概率模型？ 结构模型的求逆需要雅可比 寻找并核对最大值 剖面、边界与自助法推断 嵌套求解与约束估计 Python实践：可复现的恢复研究 延伸阅读 习题 参考文献"><a href="ch12.html"><span class="nav-number">12</span><span>最大似然与频率学派不确定性</span></a></li><li data-nav-item data-search="Bayesian estimation and posterior diagnostics Identification and statistical inference 贝叶斯估计与后验诊断 识别与统计推断 后验及其经济支撑集 先验、单位与变换 从后验比率得到Metropolis–Hastings 预测检验与识别 后验政策分析与模型证据 边际似然的精确先验宽度实验 Python实践：从精确后验到RBC后验 延伸阅读 习题 参考文献"><a href="ch13.html"><span class="nav-number">13</span><span>贝叶斯估计与后验诊断</span></a></li><li data-nav-item data-search="Nonlinear filtering and particle methods Identification and statistical inference 非线性滤波与粒子方法 识别与统计推断 超出高斯分布的滤波问题 重要性采样与序贯权重 无偏似然与有偏对数似然 非线性详例：随机波动率 固定样本下的粒子对数似然方差测量 粒子参数估计与平滑 Python实践：非线性估计之前的精确基准 延伸阅读 习题 参考文献"><a href="ch14.html"><span class="nav-number">14</span><span>非线性滤波与粒子方法</span></a></li></ol></details><details class="nav-part"><summary>结构宏观经济应用</summary><ol><li data-nav-item data-search="An estimated real business cycle model Structural macroeconomic applications 一个估计的真实经济周期模型 结构宏观经济应用 经济实验及其来源 稳态与增长约定 推导局部解 测量、恢复与识别 Python实践：求解、模拟、估计与评估 恢复与历史预测的数值证据 使用模拟测量的最大似然 独立模拟样本的后验 观测测量与留出预测 延伸阅读 习题 参考文献"><a href="ch15.html"><span class="nav-number">15</span><span>一个估计的真实经济周期模型</span></a></li><li data-nav-item data-search="New Keynesian models and monetary policy Structural macroeconomic applications 新凯恩斯模型与货币政策 结构宏观经济应用 RBC均衡框架的扩展 价格设定与菲利普斯曲线 政策规则与局部均衡确定性 什么识别货币政策参数？ 政策比较、福利与利率下限 Python实践：系数、根与干预 实践：估计简化三方程系统 延伸阅读 习题 参考文献"><a href="ch16.html"><span class="nav-number">16</span><span>新凯恩斯模型与货币政策</span></a></li><li data-nav-item data-search="Fiscal policy and the composition of public spending Structural macroeconomic applications 财政政策与公共支出构成 结构宏观经济应用 财政实验及其核算 偏好与公共服务价值 搜寻、工资支出与匹配剩余 可比乘数与再配置 教学经济中的生产性投资 识别与Python执行 延伸阅读 习题 参考文献"><a href="ch17.html"><span class="nav-number">17</span><span>财政政策与公共支出构成</span></a></li><li data-nav-item data-search="Deterministic policy experiments and Japan Structural macroeconomic applications 确定性政策实验与日本 结构宏观经济应用 历史实验、信息与继承状态 家庭价值、工时与税收日期 匹配流量、职位销毁与议价 作为双边界均衡的转移 定义并解释政策比较 Python执行与转移检验 延伸阅读 习题 参考文献"><a href="ch18.html"><span class="nav-number">18</span><span>确定性政策实验与日本</span></a></li><li data-nav-item data-search="Growth, development, and business cycle accounting Structural macroeconomic applications 增长、发展与经济周期核算 结构宏观经济应用 生产边界与残差生产率 增长与发展分解 投资价格与安装资本 原型楔子与条件实验 测量与机制评估 Python 执行与独立核算检查 延伸阅读 习题 参考文献"><a href="ch19.html"><span class="nav-number">19</span><span>增长、发展与经济周期核算</span></a></li><li data-nav-item data-search="Search, matching, and labor market estimation Structural macroeconomic applications 搜寻、匹配与劳动市场估计 结构宏观经济应用 劳动市场对象、风险率与匹配 价值、议价与稳态进入 比较静态与招聘效率 转移证据与结构识别 动态价值与财政干预 Python执行与闭式基准 延伸阅读 习题 参考文献"><a href="ch20.html"><span class="nav-number">20</span><span>搜寻、匹配与劳动市场估计</span></a></li></ol></details><details class="nav-part"><summary>异质性与分布动态</summary><ol><li data-nav-item data-search="Incomplete markets and household heterogeneity Heterogeneity and distributional dynamics 不完全市场与家庭异质性 异质性与分布动态 家庭风险、资产与市场机会 最优储蓄、约束与预防性动机 内生网格与经济误差检查 稳态债券与资本市场均衡 家庭证据与结构识别 Python执行与精确储蓄比较 延伸阅读 习题 参考文献"><a href="ch21.html"><span class="nav-number">21</span><span>不完全市场与家庭异质性</span></a></li><li data-nav-item data-search="Stationary distributions and aggregate transitions Heterogeneity and distributional dynamics 稳态分布与总量转移 异质性与分布动态 人口输运与矩保持 稳态、混合与残差证书 分布统计量与比较静态 已宣布改革与均衡转移路径 原始人群的转移福利 Python执行与分布检查 延伸阅读 习题 参考文献"><a href="ch22.html"><span class="nav-number">22</span><span>稳态分布与总量转移</span></a></li><li data-nav-item data-search="Aggregate risk and the Krusell--Smith method Heterogeneity and distributional dynamics"><a href="ch23.html"><span class="nav-number">23</span><span>总量风险与Krusell–Smith方法</span></a></li><li data-nav-item data-search="Sequence-space methods and HANK Heterogeneity and distributional dynamics 序列空间方法与HANK 异质性与分布动态 逐期家庭反应与消息 分布导数与假消息构造 均衡组合与资本时序 单资产货币经济及财政账户 传导渠道与结构推断 Python执行与局部均衡精度 延伸阅读 习题 参考文献"><a href="ch24.html"><span class="nav-number">24</span><span>序列空间方法与HANK</span></a></li><li data-nav-item data-search="Firm dynamics, misallocation, and environmental policy Heterogeneity and distributional dynamics 企业动态、资源错配与环境政策 异质性与分布动态 给定价格的生产与继续经营决策 进入、占用测度与行业规模 再配置基准与生产率计量 环境收费、技术采用与财政归宿 调度约束与可再生能源进入价值 估计、实现与政策比较 不可逆采用、选择与企业面板信息 延伸阅读 习题 参考文献"><a href="ch25.html"><span class="nav-number">25</span><span>企业动态、资源错配与环境政策</span></a></li></ol></details><details class="nav-part"><summary>敏感性、政策评估与可复现性</summary><ol><li data-nav-item data-search="Derivatives, sensitivity, and surrogate models Sensitivity, policy assessment, and reproducibility 导数、敏感性与代理模型 敏感性、政策评估与可复现性 均衡映射与求导对象 残差、近似与经济精度预算 有限扰动与受控求导 自动导数、不动点与有效约束 近似误差如何进入估计与政策 代理与最终决策精度 均衡曲率与政策决策精度 延伸阅读 习题 参考文献"><a href="ch26.html"><span class="nav-number">26</span><span>导数、敏感性与代理模型</span></a></li><li data-nav-item data-search="Model assessment and policy uncertainty Sensitivity, policy assessment, and reproducibility 模型评估与政策不确定性 敏感性、政策评估与可复现性 哪些观测能评估拟合模型？ 预测分布与诊断比较 政策不变性与报告效应的识别 状态、冲击、参数与模型不确定性 预期损失、遗憾与信息价值 遵循证据的政策评估 明确有界模型模糊性下的政策选择 延伸阅读 习题 参考文献"><a href="ch27.html"><span class="nav-number">27</span><span>模型评估与政策不确定性</span></a></li><li data-nav-item data-search="Reproducible structural macroeconomics Sensitivity, policy assessment, and reproducibility 可复现的结构宏观经济学 敏感性、政策评估与可复现性 结果及其依赖结构 快照、日期与观测定义 移植时序、单位与频率 嵌套计算与可复现随机设计 独立检查与比较容差 重建与扩展研究记录 从投资决策到政策报告的完整解析基准 延伸阅读 习题 参考文献"><a href="ch28.html"><span class="nav-number">28</span><span>可复现的结构宏观经济学</span></a></li></ol></details></nav>
+  <nav class="reference-navigation" aria-label="参考资料"><h2>参考资料</h2><ul><li><a href="../appendices/mathematical-certificates.html">数学误差界及其适用范围</a></li><li><a href="../appendices/computational-record.html">计算实验</a></li><li><a href="../appendices/python-guide.html">使用与修改 Python 配套程序</a></li><li><a href="../appendices/references.html">参考文献</a></li><li><a href="../../../interactive_html/index.html?lang=zh">交互课程</a></li></ul></nav>
+</aside><button class="nav-scrim" data-close-nav aria-label="关闭教材导航" tabindex="-1"></button>
+<div class="reader-layout"><main class="reading-main" id="main"><header class="chapter-heading" id="ch:07"><p class="chapter-identity">第 7 章</p><h1>全局方法与内生网格</h1><nav class="page-resources" aria-label="本页资源"><a href="../../../book/Structural_Estimation_in_Macroeconomics.pdf#page=131" title="在教材 PDF 中打开本节">PDF 第 99 页</a> <a href="../answers/ch07.html">参考答案</a> <a href="../../../notebooks/01_growth.ipynb" download>Python 笔记本</a> <a href="../../../latex/chapters/ch07/main.tex">LaTeX 源文件</a></nav></header>
+<article class="manuscript"><p>收入的微小下降就可能将现金匮乏的家庭直接推上借贷上限，而面临同样冲击的富裕家庭则沿平滑的内点规则调整储蓄。只要数据或反事实改革跨越两个区域，数值解就必须在中间状态之间保持精度。全局方法在整个状态定义域上求解，并在约束绑定处保留这种行为转变。</p>
+<p>在规定了储蓄机会与收入风险的定义域上，价值迭代、政策评价与内生网格法求解同一个家庭问题。三者分别通过插值、积分、边界处理与迭代执行不同的数值运算。<span class="citation" data-cites="StokeyLucasPrescott1989">Stokey et al. (<a href="ch07.html#ref-StokeyLucasPrescott1989" role="doc-biblioref">1989</a>)</span>奠定了递归基础，<span class="citation" data-cites="Carroll2006">Carroll (<a href="ch07.html#ref-Carroll2006" role="doc-biblioref">2006</a>)</span>发展了内生网格法。在相同的精度目标下比较这些方法，可以揭示这些运算如何影响计算所得的选择。</p>
+<div class="learningobjectives">
+<div class="block-title">
+<p><strong>学习目标</strong></p>
+</div>
+<p>读者应能构造可行有限网格贝尔曼问题；区分价值、行动、插值与期望误差；推导内生网格更新及受约束分支；用网格外最优性检验验证政策；判断内层解不精确如何扭曲结构估计。</p>
+</div>
+<h2 id="the-saving-problem-and-its-numerical-domain"><span class="section-number">7.1</span> 储蓄问题与数值定义域</h2>
+<p>家庭以手头现金<span class="math inline">\(m&gt;0\)</span>与收入状态<span class="math inline">\(z\in\{1,\ldots,J\}\)</span>进入决策。手头现金包含当期收入与继承金融资产的总回报。家庭选择消费<span class="math inline">\(c\)</span>与期末资产<span class="math inline">\(a=m-c\geq0\)</span>。收入按转移矩阵<span class="math inline">\(P\)</span>演化，下期手头现金为<span class="equation-wrap"><span class="math-anchor" id="eq:07-budget"></span><span class="math display">\[\begin{equation}
+ m'=Ra+y(z'),\qquad R&gt;0,\quad y(z')&gt;0.\tag{7.1}
+\end{equation}\]</span></span>。将回报<span class="math inline">\(R\)</span>视为给定，正的最低收入确保零储蓄时下期资源仍为正，而正的当期现金保证消费可行。这里手头现金<span class="math inline">\(m\)</span>是在继承资产支付回报且当期收入到达后记录的决策前状态，而期末储蓄<span class="math inline">\(a\)</span>则结转至下期获取回报，给出当期可行性条件<span class="math inline">\(c+a=m\)</span>以及方程<a href="ch07.html#eq:07-budget" data-reference-type="eqref" data-reference="eq:07-budget" title="Printed PDF page 99">(7.1)</a>。</p>
+<p>假定<span class="math inline">\(u'(c)=c^{-\sigma}\)</span>，其中<span class="math inline">\(\sigma&gt;0\)</span>、<span class="math inline">\(0&lt;\beta&lt;1\)</span>，价值有限且最优政策存在。幂效用与<span class="math inline">\(\sigma&lt;1\)</span>下，针对有界正收入，一个充分增长限制为<span class="math inline">\(\beta\max(1,R)^{1-\sigma}&lt;1\)</span>。正消费将储蓄限制为<span class="math inline">\(0\leq a&lt;m\)</span>。贝尔曼方程为<span class="equation-wrap"><span class="math-anchor" id="eq:07-bellman"></span><span class="math display">\[\begin{equation}
+ V(m,z)=\max_{0\leq a&lt;m}
+ \left\{u(m-a)+\beta\sum_{z'}P_{zz'}V(Ra+y(z'),z')\right\}.\tag{7.2}
+\end{equation}\]</span></span>。后续价值凹时，当期严格凹性使目标对储蓄严格凹。在<span class="math inline">\(a=0\)</span>处，可行的储蓄增加使效用以<span class="math inline">\(-u'(m)+\beta R\E u'(y(z'))\)</span>变化，单侧最优性要求该导数非正。储蓄为正时，两个方向的小偏离均可行，因此导数为零。合并两种情况得到<span class="equation-wrap"><span class="math-anchor" id="eq:07-euler-gap"></span><span class="math display">\[\begin{align}
+ g(m,z)&amp;=u'(c(m,z))-\beta R\sum_{z'}P_{zz'}u'(c(m',z'))\geq0,\tag{7.3}\\
+ a(m,z)&amp;\geq0,\qquad a(m,z)g(m,z)=0.
+\end{align}\]</span></span>。目标导数的内点零点是唯一全局最优；下界处导数非正时选择零储蓄。对数或 CRRA 边际效用满足<span class="math inline">\(u'(c)\to\infty\)</span>（<span class="math inline">\(c\downarrow0\)</span>时）时，正当期资源与有限后续边际价值排除零当期消费。最优解在正储蓄处欧拉缺口为零，在零储蓄处可为正。这些等式与不等式定义求解器须重现的两个区域。</p>
+<p>在固定价格下，核验家庭选择是否满足预算约束与最优性限制。这些条件决策提供一般均衡的内层计算。随后，总资产供给与人口分布通过市场出清决定回报率与工资。</p>
+<p>对每个收入状态选择现金节点<span class="math inline">\(m_1&lt;\cdots&lt;m_N\)</span>及候选资产节点。每个当期状态上评价可行消费与插值后后续价值的期望，选择目标最大者。由于<span class="math inline">\(Ra+y(z')\)</span>很少恰等于现金节点，需要插值。离散资产网格以有限行动近似连续选择，可以使本来光滑的政策呈阶梯状。</p>
+<p>有限计算在多处改变了连续问题：定义域终止于最大现金节点，插值填补节点之间的空白，行动网格限制储蓄选择；收入离散化或求积规则近似期望，停止规则终止迭代。分别细化这些组成部分，可以展示计算所得政策在何处发生移动，以及哪项近似导致了这种移动。</p>
+<p>正的数值消费下限限制了可行集。应记录其取值，并在其绑定时改变该值，从而将数值近似与经济生存消费要求区分开来。评价效用前，通过排除不可行行动或将其从候选数组中略去来确保可行性，使对数与负幂函数始终保持在正消费定义域上。</p>
+<p>有限不变状态域、报酬有界时，后续价值采用凸组合插值会保留贝尔曼收缩。分段线性插值权重非负且和为一，因此在上确界范数下非扩张。具有带符号权重的高阶插值器需要自身稳定性论证。保形性与网格外精度提供选择插值规则的标准。</p>
+<p>收缩性确立给定有限问题的收敛。近似精度通过比较嵌套定义域与行动网格，以及在求解节点之外的状态评价政策来评估。模拟中反复触及上端节点，表明实验受到数值边界影响。</p>
+<p>在不变有限状态域上，令后续价值插值采用凸权重。对状态节点<span class="math inline">\(i\)</span>与可行行动<span class="math inline">\(a\)</span>，令<span class="math inline">\(r(i,a)\)</span>为当期效用，<span class="math inline">\(\widetilde P_{ij}(a)\)</span>结合收入概率与插值权重。<span class="math inline">\(\widetilde P(a)\)</span>各行均为随机行。数值贝尔曼方程为<span class="equation-wrap"><span class="math-anchor" id="eq:07-rev-grid-operator"></span><span class="math display">\[\begin{equation}
+\tag{7.5}
+ (T_hv)_i=\max_{a\in A_h(i)}
+ \left\{\underbrace{r(i,a)}_{\text{current utility}}
+ +\underbrace{\beta\sum_j\widetilde P_{ij}(a)v_j}_
+ {\text{interpolated expected continuation}}\right\}.
+\end{equation}\]</span></span>，有限收缩证明适用于该算子。外推规则或截断下期状态会改变后续矩阵，定义另一种近似，其边界误差可另行评估。</p>
+<p>状态边界应与资产边界区分。经济资产下限由家庭问题规定，最大现金网格节点是数值截断。将超出节点的下期现金映回该节点，制造了虚假资源损失或修改后的后续机会。尾部规则可利用已知渐近行为近似网格外后续价值，扩展定义域可检验其影响。边界比较固定经济借贷上限，仅改变数值上界。</p>
+<h2 id="approximation-policy-evaluation-and-improvement"><span class="section-number">7.2</span> 近似、政策评价与政策改进</h2>
+<p>固定有限不变近似上的可行储蓄政策<span class="math inline">\(a=g(m,z)\)</span>，该近似采用凸插值且<span class="math inline">\(0&lt;\beta&lt;1\)</span>。受控转移矩阵<span class="math inline">\(P_g\)</span>为随机矩阵，<span class="math inline">\(r_g\)</span>记录政策下的效用。预期贴现效用满足<span class="equation-wrap"><span class="math-anchor" id="eq:07-policy-evaluation"></span><span class="math display">\[\begin{equation}
+ v_g=r_g+\beta P_gv_g,\qquad
+ (I-\beta P_g)v_g=r_g.\tag{7.6}
+\end{equation}\]</span></span>。随机转移的上确界算子范数为一，因此<span class="math inline">\(I-\beta P_g\)</span>可逆。求解线性系统即可评价固定政策。</p>
+<p>政策迭代交替评价与改进：给定<span class="math inline">\(v_g\)</span>，在每个节点选更好行动，再评价新政策。修正政策迭代仅做几步评价便再次改进。<span class="math inline">\(\beta\)</span>接近一时，这些方法可减少所需的大量贝尔曼迭代。优势取决于政策评价与改进成本；实际运行时间比较应采用相同精度目标与定义域。</p>
+<p>当后续价值近似保留凹性时，储蓄目标是凹函数。带括区间的标量优化器或其导数条件随后可以定位唯一极大值点。在当前价格和参数下经核验的单调性限制，可以为利用已有解缩小搜索范围提供依据。这种形状论证构成了加速搜索的基础。</p>
+<p>插值误差可在明确光滑性下量化。取区间<span class="math inline">\([m_i,m_{i+1}]\)</span>，长度不超过<span class="math inline">\(h\)</span>。设标量价值函数二次连续可微，且<span class="math inline">\(|V''(m)|\leq M\)</span>。线性插值<span class="math inline">\(I_hV\)</span>满足<span class="math inline">\(|I_hV(m)-V(m)|\leq\frac{Mh^2}{8}\)</span>。一种推导使用插值余项<span class="math inline">\(\frac{V''(\xi)}{2}(m-m_i)(m-m_{i+1})\)</span>，将乘积绝对值最大化，该值在中点等于<span class="math inline">\(\frac{(m_{i+1}-m_i)^2}{4}\)</span>。折点或无界二阶导数违反此前提，需要不同局部误差界或更细分辨率。</p>
+<p>连续行动用网格近似时，可作类似计算。设目标<span class="math inline">\(Q(a)\)</span>具有内点最优<span class="math inline">\(a^*\)</span>，满足<span class="math inline">\(Q'(a^*)=0\)</span>，并满足<span class="math inline">\(|Q''(a)|\leq M_a\)</span>，适用区间位于<span class="math inline">\(a^*\)</span>与一个距离不超过<span class="math inline">\(\frac{h_a}{2}\)</span>的可行网格行动之间。泰勒定理给出价值损失不超过<span class="math inline">\(\frac{M_ah_a^2}{8}\)</span>。约束附近，须将边界本身纳入并应用单侧论证。行动比较通过衡量最优解移动补充价值界，目标平坦时尤其如此。</p>
+<p>算子摄动将局部近似误差连接到价值误差。将<span class="math inline">\(T\)</span>与<span class="math inline">\(T_h\)</span>表示在共同完备函数空间上，对有限算子采用明确插值嵌入。假定二者均为模不超过<span class="math inline">\(\beta\)</span>的收缩映射，并在该空间具有不动点。若近似论证将<span class="math inline">\(\|T_hV^*-TV^*\|_\infty\)</span>界于<span class="math inline">\(\delta_h\)</span>，则<span class="math display">\[\|V_h^*-V^*\|_\infty
+ \leq\beta\|V_h^*-V^*\|_\infty+\delta_h,\]</span>，因此不动点差至多为<span class="math inline">\(\frac{\delta_h}{1-\beta}\)</span>。独立近似论证或细化评估<span class="math inline">\(\delta_h\)</span>，停止残差评估距有限算子自身不动点的距离。</p>
+<p>政策评价具有带概率解释的非负逆矩阵。对随机矩阵<span class="math inline">\(P_g\)</span>与<span class="math inline">\(0&lt;\beta&lt;1\)</span>，级数<span class="math inline">\(\sum_{j=0}^{\infty}\beta^jP_g^j\)</span>在上确界算子范数下收敛，且满足<span class="math display">\[(I-\beta P_g)^{-1}=\sum_{j=0}^{\infty}\beta^jP_g^j.\]</span>，每个元素非负。该逆矩阵乘以<span class="math inline">\(r_g\)</span>，沿政策转移路径累加预期贴现效用。求解线性系统评价同一数学对象，无须显式构造逆矩阵。在随机转移与范数条件成立时，可用范数<span class="math inline">\(\frac{1}{1-\beta}\)</span>约束其残差。</p>
+<p>在这一有限设定中，政策改进是单调的。令<span class="math inline">\(g^+\)</span>最大化当期报酬加后续价值<span class="math inline">\(v_g\)</span>。则<span class="math inline">\(T_{g^+}v_g\geq T_gv_g=v_g\)</span>。写出<span class="math inline">\(d=T_{g^+}v_g-v_g\geq0\)</span>。将两个政策价值方程相减得到<span class="math inline">\(v_{g^+}-v_g=(I-\beta P_{g^+})^{-1}d\geq0\)</span>。若改进残差在每个状态均为零，则<span class="math inline">\(v_g\)</span>也是贝尔曼不动点，并由唯一性等于最优价值。由于政策数量有限，且平局时采用一致规则保留旧行动，严格改进的迭代必在某个最优政策处终止。</p>
+<p>在固定定义域、行动近似、积分规则和网格外精度目标下，修正政策评价用重复期望步骤替代精确矩阵求解。比较时应同时记录未完成的价值评价及其后的行动改进。将这部分工作计入运行时间，可在矩阵分解成本高昂时提供有意义的速度比较。</p>
+<h2 id="endogenous-nodes-and-the-borrowing-branch"><span class="section-number">7.3</span> 内生节点与借贷约束分支</h2>
+<p>边际效用严格递减、可逆，且候选未来消费政策为正时，内生网格法固定储蓄，由欧拉条件恢复当期消费。固定期末资产节点<span class="math inline">\(a_j\geq0\)</span>，采用条件转移行<span class="math inline">\(P_{z\cdot}\)</span>。下期现金为<span class="math inline">\(Ra_j+y(z')\)</span>，在每个当期收入状态计算<span class="equation-wrap"><span class="math-anchor" id="eq:07-marginal"></span><span class="math-anchor" id="eq:07-egm-consumption"></span><span class="math-anchor" id="eq:07-endogenous-grid"></span><span class="math display">\[\begin{align}
+ M_j(z)&amp;=\beta R\sum_{z'}P_{zz'}
+ [c^{old}(Ra_j+y(z'),z')]^{-\sigma},\tag{7.7}\\
+ c_j(z)&amp;=[M_j(z)]^{-\frac{1}{\sigma}},\tag{7.8}\\
+ m_j(z)&amp;=a_j+c_j(z).\tag{7.9}
+\end{align}\]</span></span>。边际效用取逆给出消费，预算给出支持该储蓄选择的当期现金位置。插值变量对<span class="math inline">\((m_j,c_j)\)</span>，得到更新消费政策，替代外生当期现金欧拉求解器逐点进行的标量求根。</p>
+<p>条件转移行保留未来收入对今日状态的依赖。不变分布期望提供无条件预测。所选期末资产通过方程<a href="ch07.html#eq:07-budget" data-reference-type="eqref" data-reference="eq:07-budget" title="Printed PDF page 99">(7.1)</a>确定下期现金，这一时序决定更新中后续政策的自变量。</p>
+<p>节点<span class="math inline">\(a_0=0\)</span>确定阈值<span class="math inline">\(\bar m(z)=c_0(z)\)</span>。低于该阈值时，家庭储蓄为零，因此<span class="equation-wrap"><span class="math-anchor" id="eq:07-binding"></span><span class="math display">\[\begin{equation}
+ c(m,z)=m,\qquad 0&lt;m\leq\bar m(z).\tag{7.10}
+\end{equation}\]</span></span>。应明确附上受约束线段，必要时用<span class="math inline">\((0,0)\)</span>作几何插值锚点。效用与期望评价使用严格为正的消费节点。在阈值处，欧拉等式与资产边界同时成立；低于阈值，单侧不等式选择零储蓄，退化点可能取等号。</p>
+<p>凹储蓄问题中，单调未来消费规则使预期边际效用随<span class="math inline">\(a_j\)</span>上升而下降。其逆映射因而递增，<span class="math inline">\(m_j=a_j+c_j\)</span>递增，支持普通插值。内生节点非单调时，应检查插值、更新一致性与经济凹性。非凹问题应将候选行动与价值连同节点保留，使全局价值比较能够选择最大化分支。</p>
+<div class="example">
+<div class="block-title">
+<p><strong>例 7.1（两期解）。</strong></p>
+</div>
+<p>仅剩一次储蓄决策，下期收入为确定的<span class="math inline">\(y&gt;0\)</span>，终端消费为<span class="math inline">\(c'=Ra+y\)</span>，效用为<span class="math inline">\(\log c+\beta\log c'\)</span>。一个内生资产节点给出<span class="math display">\[c_j=\frac{Ra_j+y}{\beta R},\qquad
+ m_j=\left(1+\frac{1}{\beta}\right)a_j+\frac{y}{\beta R}.\]</span>，阈值为<span class="math inline">\(\frac{y}{\beta R}\)</span>。求消费得到<span class="equation-wrap"><span class="math-anchor" id="eq:07-two-period"></span><span class="math display">\[\begin{equation}
+ c(m)=\min\left\{m,\frac{m+\frac{y}{R}}{1+\beta}\right\}.\tag{7.11}
+\end{equation}\]</span></span>。阈值以上，贴现人力财富<span class="math inline">\(\frac{y}{R}\)</span>进入消费平滑。阈值以下，期望借贷不可行，最优边界选择消费全部当期现金。该精确分段规则同时检验插值与边界处理。</p>
+</div>
+<p>借助可逆边际条件与便利的预算映射，内生节点可恢复支持每个储蓄选择的资源水平。额外的控制变量会引入额外方程，而固定成本或离散参与选择会产生多个候选分支。<span class="citation" data-cites="BarillasFernandezVillaverde2007">Barillas and Fernández-Villaverde (<a href="ch07.html#ref-BarillasFernandezVillaverde2007" role="doc-biblioref">2007</a>)</span>、<span class="citation" data-cites="Fella2014">Fella (<a href="ch07.html#ref-Fella2014" role="doc-biblioref">2014</a>)</span>与<span class="citation" data-cites="DruedahlJorgensen2017">Druedahl and Jørgensen (<a href="ch07.html#ref-DruedahlJorgensen2017" role="doc-biblioref">2017</a>)</span>所发展的扩展方法将内生网格与显式约束处理及价值比较结合，使所选行动最大化完整目标。</p>
+<p>在给定偏好与回报率下，上尾消费斜率决定高现金状态下的储蓄。延长最后一段网格会将该线段的斜率强加给所有更富裕的家庭。比较更大定义域、有理论依据的尾部规则以及模拟中访问到的状态，可以评估这种外推。在借贷阈值附近，应在斜率变化两侧布置节点。所得表示能够同时保留受约束决策与内点决策。</p>
+<p>有限期家庭从终端政策向后求解。无限期家庭通过重复消费更新，并对照可行性与边际条件检验极限候选解来计算。收敛性属于该政策映射的性质。有界贝尔曼收缩确立其指定价值算子的收敛；消费政策映射则需要其自身的收敛论证。当阻尼保留更新方程时，它也保留经济不动点。</p>
+<p>内生节点记录一阶条件下支持某一期末资产选择的当期资源状态。给定未来消费政策，定义<span class="math inline">\(H_z(a)=\beta R\sum_{z'}P_{zz'}[c^{old}(Ra+y(z'),z')]^{-\sigma}\)</span>，逆边际效用给出<span class="math inline">\(c_z(a)=H_z(a)^{-\frac{1}{\sigma}}\)</span>，当期现金为<span class="math inline">\(m_z(a)=a+c_z(a)\)</span>。每对数值均满足该候选后续政策的内点欧拉方程。迭代记录支持各个资产选择的当期资源状态，从而更新政策。经济不动点上，后续政策等于更新政策。</p>
+<p>斜率计算明确内生节点顺序。设未来消费政策在期望所用点上对现金可微且严格递增，则<span class="math display">\[H_z'(a)=-\beta R^2\sigma\sum_{z'}P_{zz'}
+ [c^{old}(m',z')]^{-\sigma-1}c_m^{old}(m',z')&lt;0.\]</span>。导数<span class="math inline">\(c_z'(a)=-\frac{1}{\sigma} H_z(a)^{-\frac{1}{\sigma}-1}H_z'(a)\)</span>为正，因此<span class="math inline">\(m_z'(a)=1+c_z'(a)&gt;1\)</span>。对节点映射求逆，得到内点边际消费倾向<span class="equation-wrap"><span class="math-anchor" id="eq:07-rev-egm-mpc"></span><span class="math display">\[\begin{equation}
+\tag{7.12}
+ \frac{dc}{dm}=\frac{c_z'(a)}{1+c_z'(a)}\in(0,1),
+ \qquad \frac{da}{dm}=\frac{1}{1+c_z'(a)}\in(0,1).
+\end{equation}\]</span></span>。绑定分支满足<span class="math inline">\(\frac{dc}{dm}=1\)</span>。因此，光滑效用与收入可以同资产边界产生的政策折点并存。</p>
+<p>阈值是当期资源值。在<span class="math inline">\(a=0\)</span>处，下期现金为<span class="math inline">\(y(z')\)</span>，给定回报与收入时序下独立于当期现金。定义<span class="math inline">\(\bar m(z)=\left\{\beta R\sum_{z'}P_{zz'}[c^{old}(y(z'),z')]^{-\sigma}\right\}^{-\frac{1}{\sigma}}\)</span>。低于阈值时，当期边际效用超过零资产处储蓄的预期边际价值，单侧条件选择<span class="math inline">\(c=m\)</span>。高于阈值，内点分支选择正储蓄。未来收入节点相同时，随状态变化的条件转移行可以产生不同借贷阈值。</p>
+<p>精确的两期示例由两条在<span class="math inline">\(\frac{y}{\beta R}\)</span>处连续相接的线性线段组成：一条斜率为<span class="math inline">\(\frac{1}{1+\beta}\)</span>的内点分支，以及一条斜率为一的受约束分支<span class="math inline">\(c=m\)</span>。将诸如<span class="math inline">\((0,0)\)</span>之类的几何插值锚点存放在独立于效用与期望节点的数组中，既能在接点保留这一折点，又能确保零储蓄情形仅在正的未来资源状态<span class="math inline">\(y(z')\)</span>上求值。</p>
+<p>存在固定调整成本或离散参与时，多个行动都可能满足局部一阶条件。应将每个候选解的行动、当期报酬和后续价值与其内生节点一并保留。在共同假设下评价这些价值即可选出全局分支。仅对现金坐标排序会丢失这一选择所需的信息。在凹基准模型中，严格凹性直接给出唯一分支。</p>
+<h2 id="conditional-risk-and-expectation-accuracy"><span class="section-number">7.4</span> 条件风险与期望精度</h2>
+<p>对高斯对数收入自回归，有限链可采用跨越几个无条件标准差的节点，转移概率设为中点边界之间的正态概率。节点为<span class="math inline">\(z_j\)</span>、中点边界为<span class="math inline">\(b_j\)</span>时，<span class="math display">\[P_{ij}=\Phi\left(\frac{b_{j+1}-\rho z_i}{\sigma_z}\right)
+ -\Phi\left(\frac{b_j-\rho z_i}{\sigma_z}\right),\]</span>，外部边界为无穷，非零均值须使用适当截距。这一构造见<span class="citation" data-cites="Tauchen1986">Tauchen (<a href="ch07.html#ref-Tauchen1986" role="doc-biblioref">1986</a>)</span>，各行在舍入误差内和为一。验证既比较平稳方差，也比较条件持续性与尾部转移，因为这些对象决定借贷约束附近的预测。</p>
+<p>对于高斯求积，应先将新息节点和权重转换为下期收入，再对边际效用积分。在低消费附近，即使求积规则能精确积分低阶多项式，被积函数仍具有剧烈曲率。先固定资产网格细化积分，再固定积分细化资产网格。这两项比较分别定位风险评价误差与政策插值误差。</p>
+<p>对于持续性收入，应对照指定过程核验有限马尔可夫链的均值、方差、自相关、状态持续期以及选定的条件概率。粗糙的链会改变家庭停留在不利状态的时长以及这些状态出现的频率。上述检查确立随机近似的精度。将指定过程与观测收入作比较，则是随后的实证问题。</p>
+<p>条件积分误差由边际效用的曲率所支配。在固定资产与当期收入下，被积函数<span class="math inline">\([c(Ra+y(z'),z')]^{-\sigma}\)</span>在低未来消费处导数陡峭，赋予不利收入实现很重权重。因此，匹配收入过程的矩仅能验证冲击近似本身；验证欧拉期望自身则要求采用更精细的求积或更精确的分布规则，直接在借贷阈值附近评估边际效用。</p>
+<p>有限状态离散化可通过其隐含的条件矩与无条件矩来检验。给定节点<span class="math inline">\(z\)</span>和转移行<span class="math inline">\(P_{i\cdot}\)</span>，其条件均值为<span class="math inline">\(\sum_jP_{ij}z_j\)</span>，条件方差为<span class="math inline">\(\sum_jP_{ij}(z_j-\sum_kP_{ik}z_k)^2\)</span>。其不变概率决定无条件均值和方差。可在每个当期节点上将这些量与目标自回归过程比较。端点处出现较大偏差，表明截断或粗糙的尾部分箱正在改变低资产家庭最易受冲击区域的随机过程。仅增加中心节点数量，可能使该端点问题原封不动。</p>
+<p>对于高斯求积，分布约定决定节点缩放方式。若某规则对<span class="math inline">\(\int e^{-x^2}f(x)\,dx\)</span>积分时使用节点<span class="math inline">\(x_j\)</span>和权重<span class="math inline">\(w_j\)</span>，则标准正态新息下的期望使用<span class="math inline">\(\frac{1}{\sqrt\pi}\sum_jw_j f(\sqrt2x_j)\)</span>。标准差为<span class="math inline">\(\sigma_z\)</span>的对数收入新息在条件均值加<span class="math inline">\(\sqrt2\sigma_zx_j\)</span>处求未来对数收入。另一种求积约定则可能直接提供标准正态节点。在将任一形式用于求解器之前，应检查权重归一化及前两阶隐含矩，以避免风险方差中出现隐含的二倍因子。</p>
+<p>分布尾部既可通过曲率，也可通过可行性起作用。正的对数正态收入，在零资产处仍位于消费定义域。加性正态收入过程具有无界负支持集，可在固定借贷上限下产生负现金。后一模型需要可行资产或转移安排、不同收入设定，或有记录的截断。选择有限积分规则前，须在经济分布支持集上评价可行性。所选求积节点为正，仅刻画该有限近似的定义域。</p>
+<p>借贷阈值共同取决于耐心程度、效用曲率、收入持续性、最低收入与利率，而观测到的零资产质量分布也反映当期总体资源。收入转移与消费响应有助于在经验上区分这些边际，但必须首先核验数值阈值：放错位置的制度边界会以本可能被误归因于结构参数的方式改变决策。</p>
+<h2 id="decision-errors-and-estimation-errors"><span class="section-number">7.5</span> 决策误差与估计误差</h2>
+<p>在内点状态定义欧拉隐含消费<span class="math display">\[c_E=\left\{\beta R\sum_{z'}P_{zz'}[c(m',z')]^{-\sigma}\right\}^{-\frac{1}{\sigma}}.\]</span>。比值<span class="math inline">\(\frac{c_E}{c}-1\)</span>以当期消费单位衡量偏差。边际效用很大或很小时，小的未缩放边际效用残差可能误导。绑定约束处须使用可行性与互补松弛。一个方便的归一化缺口为<span class="math inline">\(e=1-\frac{\beta R\E u'(c')}{u'(c)}\)</span>，要求<span class="math inline">\(e\geq0\)</span>、<span class="math inline">\(a\geq0\)</span>与<span class="math inline">\(ae=0\)</span>在明确容差内成立。</p>
+<p>定义核验状态，使其包含约束区域以及政策实验触及的尾部。使用独立细化的积分规则在求解网格之外评价这些状态。按平稳分布加权可描述典型的基准精度；在反事实定义域上取最大值则描述已检查的最大偏差。定义域与加权方式确立了每项汇总指标所代表的家庭群体。</p>
+<p>设精确目标为<span class="math inline">\(m(\theta_0)\)</span>，矩映射在<span class="math inline">\(\theta_0\)</span>附近可微，其导数<span class="math inline">\(J\)</span>满列秩，权重矩阵<span class="math inline">\(W\)</span>在<span class="math inline">\(J\)</span>的列空间上正定。令数值求解器返回<span class="math inline">\(\widetilde m(\theta)=m(\theta)+e(\theta)\)</span>。对小位移<span class="math inline">\(\Delta\theta\)</span>与近似误差<span class="math inline">\(e_0=e(\theta_0)\)</span>，数值矩残差的一阶形式为<span class="math inline">\(J\Delta\theta+e_0\)</span>。最小化其加权二次型得到<span class="math inline">\(J'W(J\Delta\theta+e_0)=0\)</span>，求解得<span class="equation-wrap"><span class="math-anchor" id="eq:07-numerical-bias"></span><span class="math display">\[\begin{equation}
+ \widetilde\theta-\theta_0\simeq
+ -(J'WJ)^{-1}J'We(\theta_0).\tag{7.13}
+\end{equation}\]</span></span>。加权逆矩阵沿信息薄弱的参数方向放大数值矩误差。用更精确内层解重新评价最终准则或重复估计，再将所得参数及政策变化与决策相关尺度比较。</p>
+<p>有效网格在政策有曲率、实验使家庭到达的区域分配分辨率。均匀间距可能把大量节点用于近乎线性的富裕区域，在借贷阈值附近留下很少节点。变换等距索引可将节点集中于低资产，前提是插值始终使用所得经济坐标。该变换是数值设计选择，阈值行为重要时，细化既应改变总节点数，也应改变节点变换。</p>
+<p>平稳访问分布为该设计提供基准权重。改革可能需要更广状态域：转移实验可使手头现金超出基准常访问区域，信贷收缩可使家庭接近此前罕见约束。应构造覆盖基准及替代状态的验证域，为创新尾部留出余量。高斯冲击支持集无界时，有限网格无法覆盖所有可能抽样，尾部处理与有记录的近似误差因此是解的必要部分。</p>
+<p>固定<span class="math inline">\(R\)</span>且时序相同时，受约束与无约束储蓄比较衡量局部均衡保险效应。一般均衡中，总储蓄变化通过市场出清反馈到回报与福利。家庭求解器提供更大计算中的固定价格模块。税收融资的转移比较，还须将未来税收计入家庭后续机会。</p>
+<p>在相同初始状态、融资方式以及高精度转移与报酬系统下，评价各候选政策的可行行动。贴现价值差异衡量它们在相同经济条件下的决策表现。对于对数消费和固定劳动，采用第<a href="ch04.html#ch:04" data-reference-type="ref" data-reference="ch:04" title="Printed PDF page 49">4</a>章的贴现与人口约定将其转换为一致消费等价量，从而把政策损失放到可解释的资源尺度上。</p>
+<p>在粗糙行动网格上，参数移动时储蓄呈阶梯状变化。将这些决策输入估计过程，会在原本连续光滑的矩准则中制造平坦区域与跳跃。应在保留真实约束折点的同时细化行动网格，或与经核验的连续政策方法比较。该数值细化下的准则变化可在将目标函数解释为行为证据之前，识别出由求解器引入的粗糙性。</p>
+<p>消费单位残差可局部转换为归一化边际缺口。在内点令<span class="math inline">\(d=\frac{c_E}{c}-1\)</span>。由于<span class="math inline">\(c_E^{-\sigma}=\beta R\E u'(c')\)</span>，归一化缺口为<span class="math inline">\(e=1-\left(\frac{c}{c_E}\right)^\sigma=1-(1+d)^{-\sigma}\)</span>。在<span class="math inline">\(d=0\)</span>处求导得到<span class="math inline">\(e=\sigma d+O(d^2)\)</span>。因此，相同边际效用缺口在不同曲率下对应不同消费误差。报告可解释消费比率，有助于比较不同校准的精度。绑定约束处，欧拉等式由不等式与互补乘积取代，因此非零<span class="math inline">\(d\)</span>本身不构成误差。</p>
+<p>单矩例子使放大效应用具体单位表示。若<span class="math inline">\(m(\theta)=a\theta\)</span>且<span class="math inline">\(a\ne0\)</span>已知，数值矩含加性误差<span class="math inline">\(e\)</span>，精确拟合给出<span class="math inline">\(\widetilde\theta=\theta_0-\frac{e}{a}\)</span>。给定矩偏差，较小<span class="math inline">\(|a|\)</span>产生较大参数变化。仅按资产或边际效用单位选择的容差，与该位移没有自动联系。采用更紧内层解评价最终准则与政策对象，将变化同抽样不确定性或决策相关尺度比较，仅在偏差影响结论处继续细化。</p>
+<p>网格外验证应将样本与求解节点分开。规则网格可检测光滑插值误差，借贷阈值附近额外点检验折点与区域分类。反事实域内尾部点评价基准平稳权重很少访问的异常状态。分布加权平均报告该分布典型精度，验证域最大值评价整个状态范围。误差汇总应连同定义域与加权测度保留，使每项诊断的总体可评估。</p>
+<h2 id="numerical-workshop-an-accuracy-controlled-comparison"><span class="section-number">7.6</span> 数值工作坊：控制精度的方法比较</h2>
+<p>从精确的两期储蓄问题开始本工作坊。在共同的网格外现金值上，将有界最大化、欧拉方程求根和内生网格政策与已知阈值及消费斜率作比较。每项偏差都可对照解析解定位。</p>
+<p>随后用价值迭代与内生网格求解无限期两收入状态储蓄模型。明确说明性偏好、回报、收入值与转移概率，为平稳储蓄示例选择<span class="math inline">\(\beta R&lt;1\)</span>。采用相同可行域，再分别细化状态节点、行动节点与期望分辨率。在共同精度目标下比较消费政策、储蓄、受约束状态欧拉缺口及计算时间。解释耗时差异时，采用共同定义域与容差。</p>
+<p>对于离散行动基准解，通过网格细化评估其行动网格误差。将该评估与参数选择、网格边界、细化序列、停止规则及网格外核验结果一并保存。</p>
+<p>固定定义域与期望规则，细化状态插值；随后细化贝尔曼行动，独立改进积分，并扩展定义域上界。在每个阶段将政策和分布汇总指标与上一次计算比较。最后的联合细化用于检验各项近似之间的相互作用。</p>
+<p>与内生网格比较还需要共同经济价格。两个政策分别按不同回报评价，其中一个回报来自另一均衡时，在出现任何近似误差前，政策已可能因经济原因不同。先在固定参数与价格下验证家庭算法。检验通过后，再将选定家庭方法放入平稳市场出清。第<a href="ch21.html#ch:21" data-reference-type="ref" data-reference="ch:21" title="Printed PDF page 375">21</a>章利用政策与分布求解均衡回报，将家庭可行性及欧拉诊断带入外层计算。</p>
+<figure id="fig:round2-07" data-latex-placement="tbp">
+<img src="../../../results/figures/global_policy_and_accuracy.svg" alt="解析基准：有限网格对数增长策略与连续最优解的比较，以及网格策略的精确欧拉残差。图中显示全部网格状态，包括受有限行动边界影响的状态。">
+<figcaption><strong>图 7.1.</strong> 解析基准：有限网格对数增长政策与连续最优解的对比，以及网格政策的精确欧拉残差。图中显示全部网格状态，包括受有限行动边界影响的状态。</figcaption>
+</figure>
+<h2 id="further-reading"><span class="section-number">7.7</span> 延伸阅读</h2>
+<p><span class="citation" data-cites="Judd1998">Judd (<a href="ch07.html#ref-Judd1998" role="doc-biblioref">1998</a>)</span>发展近似与动态规划方法。<span class="citation" data-cites="Carroll2006">Carroll (<a href="ch07.html#ref-Carroll2006" role="doc-biblioref">2006</a>)</span>引入内生网格，<span class="citation" data-cites="BarillasFernandezVillaverde2007 Fella2014 DruedahlJorgensen2017">Barillas and Fernández-Villaverde (<a href="ch07.html#ref-BarillasFernandezVillaverde2007" role="doc-biblioref">2007</a>; <a href="ch07.html#ref-Fella2014" role="doc-biblioref">Fella 2014</a>; <a href="ch07.html#ref-DruedahlJorgensen2017" role="doc-biblioref">Druedahl and Jørgensen 2017</a>)</span>扩展该方法。<span class="citation" data-cites="Deaton1991">Deaton (<a href="ch07.html#ref-Deaton1991" role="doc-biblioref">1991</a>)</span>解释流动性约束的经济学。</p>
+<h2 id="exercises:ch07"><span class="section-number">7.8</span> 习题</h2>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 7.1（受约束两期政策）。</strong></p>
+</div>
+<p><span id="ex:07-1" data-label="ex:07-1"></span><span class="sans-serif">[D] 难度 2</span> 分别用直接最大化与内生网格推导方程<a href="ch07.html#eq:07-two-period" data-reference-type="eqref" data-reference="eq:07-two-period" title="Printed PDF page 104">(7.11)</a>。计算阈值与消费斜率，验证受约束分支上的欧拉缺口符号。</p>
+<p><a href="../answers/ch07.html#answer:07-1" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 7.2（插值与收缩）。</strong></p>
+</div>
+<p><span id="ex:07-2" data-label="ex:07-2"></span><span class="sans-serif">[D] 难度 2</span> 证明凸组合插值在上确界范数下非扩张。利用该结论证明有界有限网格贝尔曼算子的收缩性。解释负插值权重为何使该证明失效。</p>
+<p><a href="../answers/ch07.html#answer:07-2" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 7.3（消费误差）。</strong></p>
+</div>
+<p><span id="ex:07-3" data-label="ex:07-3"></span><span class="sans-serif">[D] 难度 2</span> 对 CRRA 效用，将归一化欧拉缺口写成<span class="math inline">\(\frac{c_E}{c}\)</span>的函数。在内点最优附近线性化该关系。解释欧拉等式误差为何不适用于受约束最优解。</p>
+<p><a href="../answers/ch07.html#answer:07-3" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 7.4（估计中的求解器误差）。</strong></p>
+</div>
+<p><span id="ex:07-4" data-label="ex:07-4"></span><span class="sans-serif">[D] 难度 2</span> 推导方程<a href="ch07.html#eq:07-numerical-bias" data-reference-type="eqref" data-reference="eq:07-numerical-bias" title="Printed PDF page 108">(7.13)</a>，从具有满列秩<span class="math inline">\(J\)</span>的加权矩目标出发。在标量情形<span class="math inline">\(m(\theta)=a\theta\)</span>中，确定常数矩误差<span class="math inline">\(e\)</span>如何改变估计。讨论<span class="math inline">\(|a|\)</span>较小的情形。</p>
+<p><a href="../answers/ch07.html#answer:07-4" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 7.5（一步政策改进）。</strong></p>
+</div>
+<p><span id="ex:07-5" data-label="ex:07-5"></span><span class="sans-serif">[D] 难度 3</span> 对有限储蓄问题，证明<span class="math inline">\((I-\beta P_g)^{-1}\)</span>各元素非负。若<span class="math inline">\(g^+\)</span>相对于<span class="math inline">\(v_g\)</span>为贪心政策，证明<span class="math inline">\(v_{g^+}\geq v_g\)</span>，并指出旧政策已为最优的条件。</p>
+<p><a href="../answers/ch07.html#answer:07-5" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 7.6（内生网格斜率）。</strong></p>
+</div>
+<p><span id="ex:07-6" data-label="ex:07-6"></span><span class="sans-serif">[D] 难度 3</span> 假定未来消费政策可微且递增，条件概率为正。推导预期边际效用对资产节点的导数。证明内生当期现金节点递增，并推导方程<a href="ch07.html#eq:07-rev-egm-mpc" data-reference-type="eqref" data-reference="eq:07-rev-egm-mpc" title="Printed PDF page 106">(7.12)</a>。解释约束处的斜率变化。</p>
+<p><a href="../answers/ch07.html#answer:07-6" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 7.7（算子近似）。</strong></p>
+</div>
+<p><span id="ex:07-7" data-label="ex:07-7"></span><span class="sans-serif">[D] 难度 3</span> 令共同完备定义域上的两个贝尔曼算子均为模至多<span class="math inline">\(\beta&lt;1\)</span>的收缩映射。若二者在精确不动点处之差的界为<span class="math inline">\(\delta_h\)</span>，推导不动点误差界。再结合近似算子的数值残差<span class="math inline">\(\epsilon\)</span>。说明将<span class="math inline">\(h^2\)</span>阶线性插值误差用于该界，还需要哪些假设。</p>
+<p><a href="../answers/ch07.html#answer:07-7" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 7.8（求积与收入尾部）。</strong></p>
+</div>
+<p><span id="ex:07-8" data-label="ex:07-8"></span><span class="sans-serif">[D] 难度 2</span> 某求积规则积分<span class="math inline">\(e^{-x^2}\)</span>，权重之和为<span class="math inline">\(\sqrt\pi\)</span>。推导其标准正态期望缩放，以及创新标准差为<span class="math inline">\(\sigma_z\)</span>时变换后的对数收入节点。解释准确的低阶收入矩为何无法单独验证借贷上限附近的欧拉期望，并指出无界加性正态收入的可行性问题。</p>
+<p><a href="../answers/ch07.html#answer:07-8" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<p><a href="../answers/ch07.html#answers:ch07">阅读参考答案。</a></p>
+<h2 class="unnumbered" id="bibliography">参考文献</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-BarillasFernandezVillaverde2007" class="csl-entry" role="listitem">
+Barillas, Francisco, and Jesús Fernández-Villaverde. 2007. <span>“A Generalization of the Endogenous Grid Method.”</span> <em>Journal of Economic Dynamics and Control</em> 31 (8): 2698–712. <a href="https://doi.org/10.1016/j.jedc.2006.08.005">https://doi.org/10.1016/j.jedc.2006.08.005</a>.
+</div>
+<div id="ref-Carroll2006" class="csl-entry" role="listitem">
+Carroll, Christopher D. 2006. <span>“The Method of Endogenous Gridpoints for Solving Dynamic Stochastic Optimization Problems.”</span> <em>Economics Letters</em> 91 (3): 312–20.
+</div>
+<div id="ref-Deaton1991" class="csl-entry" role="listitem">
+Deaton, Angus. 1991. <span>“Saving and Liquidity Constraints.”</span> <em>Econometrica</em> 59 (5): 1221–48. <a href="https://doi.org/10.2307/2938366">https://doi.org/10.2307/2938366</a>.
+</div>
+<div id="ref-DruedahlJorgensen2017" class="csl-entry" role="listitem">
+Druedahl, Jeppe, and Thomas Høgholm Jørgensen. 2017. <span>“A General Endogenous Grid Method for Multi-Dimensional Models with Non-Convexities and Constraints.”</span> <em>Journal of Economic Dynamics and Control</em> 74: 87–107. <a href="https://doi.org/10.1016/j.jedc.2016.11.005">https://doi.org/10.1016/j.jedc.2016.11.005</a>.
+</div>
+<div id="ref-Fella2014" class="csl-entry" role="listitem">
+Fella, Giulio. 2014. <span>“A Generalized Endogenous Grid Method for Non-Smooth and Non-Concave Problems.”</span> <em>Review of Economic Dynamics</em> 17 (2): 329–44. <a href="https://doi.org/10.1016/j.red.2013.07.001">https://doi.org/10.1016/j.red.2013.07.001</a>.
+</div>
+<div id="ref-Judd1998" class="csl-entry" role="listitem">
+Judd, Kenneth L. 1998. <em>Numerical Methods in Economics</em>. MIT Press.
+</div>
+<div id="ref-StokeyLucasPrescott1989" class="csl-entry" role="listitem">
+Stokey, Nancy L., Robert E. Lucas Jr., and Edward C. Prescott. 1989. <em>Recursive Methods in Economic Dynamics</em>. Harvard University Press. <a href="https://doi.org/10.2307/j.ctvjnrt76">https://doi.org/10.2307/j.ctvjnrt76</a>.
+</div>
+<div id="ref-Tauchen1986" class="csl-entry" role="listitem">
+Tauchen, George E. 1986. <span>“Finite State <span>Markov</span>-Chain Approximations to Univariate and Vector Autoregressions.”</span> <em>Economics Letters</em> 20 (2): 177–81. <a href="https://doi.org/10.1016/0165-1765(86)90168-0">https://doi.org/10.1016/0165-1765(86)90168-0</a>.
+</div>
+</div>
+</article>
+<nav class="page-turns" aria-label="继续阅读"><a rel="prev" href="ch06.html"><span>上一章</span>局部解与均衡确定性</a><a rel="next" href="ch08.html"><span>下一章</span>转移路径与偶尔绑定约束</a></nav><footer class="reader-footer"><a href="../index.html">全部章节</a><a href="ch07.html#main">返回顶部</a><p>支持中英文与离线阅读。</p><div class="creator-credit"><span class="credit-lead">由</span> <strong>Jiacheng Zheng</strong><span class="credit-suffix"> 制作</span> <a href="https://karcen.github.io/zhengjiacheng.github.io/" target="_blank" rel="noopener"><strong>联系我</strong></a></div></footer></main>
+<aside class="on-this-page" aria-label="本页目录"><h2>本页目录</h2><nav><ol><li class="toc-level-2"><a href="ch07.html#the-saving-problem-and-its-numerical-domain">储蓄问题与数值定义域</a></li><li class="toc-level-2"><a href="ch07.html#approximation-policy-evaluation-and-improvement">近似、政策评价与政策改进</a></li><li class="toc-level-2"><a href="ch07.html#endogenous-nodes-and-the-borrowing-branch">内生节点与借贷约束分支</a></li><li class="toc-level-2"><a href="ch07.html#conditional-risk-and-expectation-accuracy">条件风险与期望精度</a></li><li class="toc-level-2"><a href="ch07.html#decision-errors-and-estimation-errors">决策误差与估计误差</a></li><li class="toc-level-2"><a href="ch07.html#numerical-workshop-an-accuracy-controlled-comparison">数值工作坊：控制精度的方法比较</a></li><li class="toc-level-2"><a href="ch07.html#further-reading">延伸阅读</a></li><li class="toc-level-2"><a href="ch07.html#exercises:ch07">习题</a></li><li class="toc-level-2"><a href="ch07.html#bibliography">参考文献</a></li></ol></nav></aside></div><p class="visually-hidden" id="reader-status" role="status" aria-live="polite"></p></body></html>

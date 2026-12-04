@@ -1,0 +1,66 @@
+\chapter*{Notation and conventions}
+\addcontentsline{toc}{chapter}{Notation and conventions}
+
+Random variables use uppercase letters, realized values use lowercase letters, and sets use calligraphic letters. The parameter space is \(\Theta\), a population target is \(\theta_0\), and a sample estimator is \(\widehat\theta_N\). The estimator's realized value in a sample is an estimate. The symbols \(e^0\) and \(e^1\) denote the baseline and counterfactual policy environments.
+
+The indices \(i\), \(j\), \(m\), and \(t\) refer to individuals, alternatives, markets, and time. A chapter records any departure from this convention in its notation table. Expectations and probabilities are written as \(\E\) and \(\Prb\).
+
+
+In a logit model with shock scale \(\sigma_\varepsilon\), the mean-zero convention sets
+\[
+ F_\varepsilon(e)=\exp\left\{-\exp\left(-\frac{e}{\sigma_\varepsilon}-\gamma_E\right)\right\},
+ \qquad
+ \E\max_a\{v_a+\varepsilon_a\}
+ =\sigma_\varepsilon\log\sum_a\exp\left(\frac{v_a}{\sigma_\varepsilon}\right).
+\]
+Here \(\gamma_E\) is the Euler--Mascheroni constant and \(v_a\) is the deterministic action total in the displayed expression. A common shock location cancels from choice probabilities but changes value levels. Each application specifies the shock location before integrating values; source routines that retain an uncentered location keep that constant explicitly. The solar stopping example keeps the uncentered shock mean and writes that constant as \(\gamma_E\). Household curvature uses \(\gamma\) locally, and the dynamic-game coordination slope is \(\gamma_{\mathrm{coord}}\); each chapter states the meaning of its local symbol.
+
+\Needspace{22\baselineskip}
+The mean-zero convention is the default. The following source implementations
+retain a location-zero convention, with the corresponding mean adjustment
+included in their value calculations.
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.46\textwidth}@{}}
+\toprule
+Application & Shock convention & Value calculation and scope \\
+\midrule
+\endhead
+Synthetic multiplayer example, Chapter~\ref{ch:ccp-policy-iteration} & Location zero; unit scale & The policy reward retains the implementation's rounded \(\gamma_E\). A common value level cancels from action-value differences in the population equations. \\
+Capacity experiment, Chapter~\ref{chap:dynamic-games} & Location zero; known scale \(\sigma_\varepsilon\) & Integrated values retain \(\sigma_\varepsilon\gamma_E\). Payoffs and values use the experiment's stated profit units. \\
+Solar stopping example, Chapter~\ref{ch:lifecycle-career} & Location zero; unit scale & Waiting values retain \(\gamma_E\). Centering while holding the capitalized adoption value fixed changes the stopping problem; an equivalent transformation must also adjust that value. \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+Value notation is local to the information and timing in a model. Static systematic utility, an auction valuation, a value conditional on observed private shocks, an integrated dynamic value, and a discounted continuation are different objects even when a chapter uses the same base letter. Their arguments and local definitions specify which object is being calculated. Appendix~D.5 reconciles local symbols with the notation of the cited literature and with repository code identifiers. In the Rust model, \(EV\) is the conditional expectation of next-period integrated value; equivalent variation in the welfare chapters is a money measure with its own definition.
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{0.24\textwidth}p{0.70\textwidth}@{}}
+\toprule
+Application & Local symbols and scope \\
+\midrule
+\endhead
+Random-coefficient demand (Chapter~\ref{ch:blp-demand}) & \(d_i\) contains observed demographics when available; \(\mathrm{space}_{jm}\) is the scalar vehicle-space attribute and \(\mathbf z_{jm}\) the instrument vector. \(J_m\) counts inside products; the outside option has index zero. \\
+Entry games (Chapter~\ref{ch:entry-games}) & \(a_i\) is firm \(i\)'s entry action; an equilibrium action profile is distinct from a state or an asset choice. \\
+Dynamic choice (Chapters~\ref{ch:dynamic-programming}--\ref{chap:dynamic-games}) & \(p(a\mid x)\) denotes a conditional choice probability and \(P_a\) an action-specific transition. A joint choice--wage contribution \(L_{it}\) is a density contribution, not a choice probability. Covariances and prices keep their application-specific definitions. \\
+CCP inversion (Chapter~\ref{ch:rust-full}) & \(\Delta V_{\mathrm{CCP}}(x;p)\) is the population CCP-implied relative optimal value under the stated replacement restriction; replacing \(p\) by \(\hat p\) gives its first-stage estimate. \(\Psi\) denotes the policy update and \(\mathcal T\) the Bellman operator. \\
+Policy iteration (Chapter~\ref{ch:ccp-policy-iteration}) & \(\mathcal A=\{0,1,\ldots,J\}\) contains \(J+1\) actions. A policy-indexed value \(V^p\) need not be an optimal value. \\
+Discrete and continuous choice (Chapter~\ref{ch:ddcc}) & \(c\) is the continuous control in the general model: hours in the labor-supply example, next-period assets in the savings derivation, and consumption in the Deaton application. \(w\) is the labor-supply wage; \(w_t\) is wealth in the Deaton application. \\
+Firm productivity (Chapter~\ref{ch:firm-dynamics}) & \(\hat\eta_{it}(\beta_K)\) is the fitted innovation after the survival correction. It is distinct from an unconditional productivity innovation. \\
+Dynamic games (Chapter~\ref{chap:dynamic-games}) & \(\gamma_{\mathrm{coord}}\) is the coordination payoff slope. The public-state set is \(\mathcal S\); \(n_x=|\Omega|^N|\mathcal S|\) counts joint states for \(N\) firms. \(\mathcal S_{\mathrm{obs}}\) is the observed player--state support used in CCP validation. \\
+State-space models (Chapters~\ref{ch:state-space-bayes}--\ref{chap:dsge}) & \(\varepsilon_t\), \(\eta_t\), and \(v_t\) denote the state disturbance, measurement error, and prediction innovation. Their covariance matrices are \(Q\), \(H\), and \(F_t\). The state transition fixes the time index. \\
+Latent-state applications (Chapter~\ref{ch:state-space-bayes}) & \(g\) counts state innovations in the linear system. The introductory \(g_t\) is an output gap. In the separate trend--cycle application, \(g_t\) is potential-output growth and \(c_t\) is the output gap. \\
+DSGE models (Chapter~\ref{chap:dsge}) & \(c_t\) is scalar consumption, \(\mathbf c_t\) a control vector, \(\mathbf s_t\) a state vector, and \(s_t^{\mathrm{disp}}\) inverse price dispersion. \\
+Household distributions (Chapter~\ref{chap:heterogeneous}) & \(G\) is the Gini coefficient in the distribution summary; \(G\) or \(G_t\) denotes government spending in the fiscal exercises. \(H\) counts simulated households, whereas \(H(U,Z)\) is an equilibrium residual map. The curvature parameter called \texttt{sigma} in the household code corresponds to the model's \(\gamma\). \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+Code, file names, and commands appear in \texttt{monospace type}. The label \textbf{Simulated data} identifies an artificial teaching dataset. A simulation result describes a calculation under its stated data-generating process. The label \textbf{Historical record} identifies a value transcribed from a cited source; such values support retrospective comparisons with that study.
+
+The prose uses American English, and headings use sentence case. Technical acronyms are expanded at first use in each chapter when the chapter may be assigned separately.

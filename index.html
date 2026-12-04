@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-Hans" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="微观与宏观结构估计的统一学习门户：中英文交互课程、模型实验与逐步推导。">
+  <meta name="color-scheme" content="light dark">
+  <title>结构估计 · 微观与宏观学习门户</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23203e6e'/%3E%3Ctext x='16' y='21' font-family='Georgia' font-size='15' fill='white' text-anchor='middle'%3ESE%3C/text%3E%3C/svg%3E">
+  <script src="portal/preferences.js"></script>
+  <link rel="stylesheet" href="macro/interactive_html/css/main.css">
+  <link rel="stylesheet" href="macro/interactive_html/css/themes.css">
+  <link rel="stylesheet" href="macro/interactive_html/css/responsive.css">
+  <link rel="stylesheet" href="portal/portal.css">
+  <script defer src="portal/catalog.js"></script>
+  <script defer src="portal/portal.js"></script>
+</head>
+<body id="top">
+  <a class="portal-skip" href="#main" data-i18n="skip">跳至课程选择</a>
+  <header id="topbar">
+    <div class="tb-left">
+      <a class="brand" href="#top" aria-label="结构估计学习门户" data-i18n-label="homeLabel"><span class="brand-mark" aria-hidden="true"><img src="macro/interactive_html/assets/logow.svg" alt="" width="61" height="20"></span><span class="brand-name" data-i18n="brand">结构估计</span></a>
+      <nav class="tb-nav" aria-label="主导航" data-i18n-label="navigation"><a href="#courses" data-i18n="courses">选择课程</a><a href="#routes" data-i18n="routes">学习起点</a></nav>
+    </div>
+    <div class="tb-right"><button class="icon-btn" id="portal-theme" type="button" aria-label="切换为暗色模式" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg></button><span class="tb-sep" aria-hidden="true"></span><button class="lang-btn" id="portal-language" type="button" aria-label="Switch to English">EN / ZH</button></div>
+  </header>
+  <main class="portal-main" id="main" tabindex="-1">
+    <section class="hero portal-intro" aria-labelledby="portal-title">
+      <h1 id="portal-title"><span data-i18n="title">结构估计</span><span class="zh-h1" id="alternate-title" lang="en">Structural Estimation</span></h1>
+      <p class="lede" data-i18n="intro">从个体选择到宏观政策，用模型理解数据。选择一门课程，把经济问题、识别、模型求解和证据连起来。</p>
+    </section>
+    <section class="portal-courses home-sec" id="courses" aria-labelledby="courses-title">
+      <h2 id="courses-title" data-i18n="coursesTitle">选择你的经济问题</h2>
+      <p class="sec-note" data-i18n="coursesNote">两门课程共享学习方式，各自围绕一组经济问题展开。</p>
+      <div class="course-grid">
+        <article class="course-card micro" aria-labelledby="micro-title">
+          <div class="course-heading"><span class="course-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20v-9l7-7 7 7v9M9 20v-6h6v6"/></svg></span><h3 id="micro-title" data-i18n="microTitle">微观结构估计</h3></div>
+          <p class="course-subtitle" data-i18n="microSubtitle">选择、市场与策略互动</p>
+          <p class="course-description" data-i18n="microDescription">从消费者、企业和市场的决策记录出发，学习需求估计、动态选择与博弈，解释行为机制并评估政策。</p>
+          <ul class="course-topics"><li data-i18n="microTopic1">需求与供给</li><li data-i18n="microTopic2">动态选择</li><li data-i18n="microTopic3">博弈与均衡</li></ul>
+          <div class="course-actions"><a class="btn" data-course="micro" data-route="" href="micro/interactive_html/index.html?lang=zh#/" data-i18n="microOpen">进入微观课程</a><a class="btn ghost" data-course="micro" data-route="map" href="micro/interactive_html/index.html?lang=zh#/map" data-i18n="map">课程地图</a></div>
+          <a class="book-link" data-book="micro" href="micro/book/Structural_Estimation_in_Microeconomics.pdf" data-i18n="pdf">阅读英文教材 PDF</a>
+        </article>
+        <article class="course-card macro" aria-labelledby="macro-title">
+          <div class="course-heading"><span class="course-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M6 16l4-5 4 2 6-8"/></svg></span><h3 id="macro-title" data-i18n="macroTitle">宏观结构估计</h3></div>
+          <p class="course-subtitle" data-i18n="macroSubtitle">经济波动、分配与政策</p>
+          <p class="course-description" data-i18n="macroDescription">从总量数据和政策问题出发，学习动态均衡、滤波与推断，再研究家庭异质性如何改变经济响应。</p>
+          <ul class="course-topics"><li data-i18n="macroTopic1">经济波动</li><li data-i18n="macroTopic2">货币与财政政策</li><li data-i18n="macroTopic3">异质性家庭</li></ul>
+          <div class="course-actions"><a class="btn" data-course="macro" data-route="" href="macro/interactive_html/index.html?lang=zh#/" data-i18n="macroOpen">进入宏观课程</a><a class="btn ghost" data-course="macro" data-route="map" href="macro/interactive_html/index.html?lang=zh#/map" data-i18n="map">课程地图</a></div>
+          <a class="book-link" data-book="macro" href="macro/book/Structural_Estimation_in_Macroeconomics.pdf" data-i18n="pdf">阅读英文教材 PDF</a>
+        </article>
+      </div>
+    </section>
+    <section class="home-sec portal-routes" id="routes" aria-labelledby="routes-title">
+      <h2 id="routes-title" data-i18n="routesTitle">从一个共同问题开始</h2>
+      <p class="sec-note" data-i18n="routesNote">也可以选择同一主题，对照微观与宏观的处理方式。</p>
+      <div class="route-grid">
+        <article class="box"><h3 data-i18n="identification">数据能识别什么？</h3><p data-i18n="identificationText">判断哪些参数能由观测数据确定，哪些结论需要额外的假设。</p><nav aria-label="识别课程" data-i18n-label="identificationLinks"><a data-course="micro" data-route="ch/03" href="micro/interactive_html/index.html?lang=zh#/ch/03" data-i18n="microRoute">微观课程</a><a data-course="macro" data-route="ch/09" href="macro/interactive_html/index.html?lang=zh#/ch/09" data-i18n="macroRoute">宏观课程</a></nav></article>
+        <article class="box"><h3 data-i18n="computation">动态模型怎样求解？</h3><p data-i18n="computationText">从跨期决策和均衡条件出发，追踪一个解如何得到、如何检验。</p><nav aria-label="模型求解课程" data-i18n-label="computationLinks"><a data-course="micro" data-route="ch/10" href="micro/interactive_html/index.html?lang=zh#/ch/10" data-i18n="microRoute">微观课程</a><a data-course="macro" data-route="ch/06" href="macro/interactive_html/index.html?lang=zh#/ch/06" data-i18n="macroRoute">宏观课程</a></nav></article>
+        <article class="box"><h3 data-i18n="policy">政策预测依靠什么？</h3><p data-i18n="policyText">把政策改变放进模型，说明预测所依赖的行为机制和证据。</p><nav aria-label="政策分析课程" data-i18n-label="policyLinks"><a data-course="micro" data-route="ch/06" href="micro/interactive_html/index.html?lang=zh#/ch/06" data-i18n="microRoute">微观课程</a><a data-course="macro" data-route="ch/27" href="macro/interactive_html/index.html?lang=zh#/ch/27" data-i18n="macroRoute">宏观课程</a></nav></article>
+      </div>
+    </section>
+  </main>
+  <footer id="siteFoot"><span><span data-i18n="creditBefore">由</span> <b>Jiacheng Zheng</b> <span data-i18n="creditAfter">制作</span></span><span class="sf-dot" aria-hidden="true">·</span><a href="https://karcen.github.io/zhengjiacheng.github.io/" target="_blank" rel="noopener noreferrer"><strong data-i18n="contact">联系我</strong></a></footer>
+  <div class="portal-status" id="portal-status" role="status" aria-live="polite"></div>
+</body>
+</html>

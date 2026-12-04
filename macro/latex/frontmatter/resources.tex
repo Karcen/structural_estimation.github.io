@@ -1,0 +1,80 @@
+\chapter*{Companion repository}
+\label{front:companion-repository}
+\addcontentsline{toc}{chapter}{Companion repository}
+The chapter directory below connects each investigation to its Python
+calculation. The companion learning site links the notebooks, model modules,
+inputs, and results used by that chapter. Shared modules are listed with the
+chapters that use them.
+
+Begin with the chapter entry point and its paired notebook. The model modules
+implement the economic decisions and equilibrium conditions; the result files
+record the numerical experiments. Appendix~\ref{app:python} explains the
+package interfaces, and Appendix~\ref{app:record} follows the experiments from
+their inputs to their results. For the full rebuilding procedure, see
+\mbox{\codepath{docs/REPRODUCE.md}.}
+
+The English and Chinese learning lessons let the reader predict a response,
+change a parameter, inspect a derivation, and compare computed outcomes.
+The manuscript reader supplies the full chapter alongside those experiments.
+The two formats connect the economic argument to a calculation the reader
+can examine.
+
+\phantomsection\label{routes:reading}
+The routes follow the chapter order in the contents. Chapters 1--8 supply
+the measurement, equilibrium, and computation prerequisites for the later routes.
+\begin{enumerate}
+\item \textbf{Models and computation: Chapters 1--8.} Develop a policy
+question, define observations, derive the equilibrium, and solve its dynamics.
+\item \textbf{Inference and macroeconomic applications: Chapters 9--20.}
+Establish identification, construct moment and likelihood estimators, and apply
+them to business cycles, monetary and fiscal policy, growth, and labor markets.
+\item \textbf{Distributional models and policy assessment: Chapters 21--28.}
+Compute household and firm distributions, solve aggregate dynamics, and assess
+the sensitivity and uncertainty of a policy comparison.
+\end{enumerate}
+
+\clearpage
+\begingroup\small
+\begin{longtable}{m{.09\textwidth}m{.82\textwidth}}
+\toprule Code & Chapter\\\midrule
+\phantomsection\label{repo:ch01}C01 & Structural questions and policy experiments\\ 
+\phantomsection\label{repo:ch02}C02 & Macroeconomic data and measurement\\ 
+\phantomsection\label{repo:ch03}C03 & Growth and dynamic optimization\\ 
+\phantomsection\label{repo:ch04}C04 & Competitive equilibrium, welfare, and generations\\ 
+\phantomsection\label{repo:ch05}C05 & Uncertainty and recursive macroeconomics\\ 
+\phantomsection\label{repo:ch06}C06 & Local solutions and determinacy\\ 
+\phantomsection\label{repo:ch07}C07 & Global methods and endogenous grids\\ 
+\phantomsection\label{repo:ch08}C08 & Transition paths and occasionally binding constraints\\ 
+\phantomsection\label{repo:ch09}C09 & Identification in structural macroeconomics\\ 
+\phantomsection\label{repo:ch10}C10 & Calibration, GMM, and simulated moments\\ 
+\phantomsection\label{repo:ch11}C11 & State-space models and the Kalman likelihood\\ 
+\phantomsection\label{repo:ch12}C12 & Maximum likelihood and frequentist uncertainty\\ 
+\phantomsection\label{repo:ch13}C13 & Bayesian estimation and posterior diagnostics\\ 
+\phantomsection\label{repo:ch14}C14 & Nonlinear filtering and particle methods\\ 
+\phantomsection\label{repo:ch15}C15 & An estimated real business cycle model\\ 
+\phantomsection\label{repo:ch16}C16 & New Keynesian models and monetary policy\\ 
+\phantomsection\label{repo:ch17}C17 & Fiscal policy and the composition of public spending\\ 
+\phantomsection\label{repo:ch18}C18 & Deterministic policy experiments and Japan\\ 
+\phantomsection\label{repo:ch19}C19 & Growth, development, and business cycle accounting\\ 
+\phantomsection\label{repo:ch20}C20 & Search, matching, and labor market estimation\\ 
+\phantomsection\label{repo:ch21}C21 & Incomplete markets and household heterogeneity\\ 
+\phantomsection\label{repo:ch22}C22 & Stationary distributions and aggregate transitions\\ 
+\phantomsection\label{repo:ch23}C23 & Aggregate risk and the Krusell--Smith method\\ 
+\phantomsection\label{repo:ch24}C24 & Sequence-space methods and HANK\\ 
+\phantomsection\label{repo:ch25}C25 & Firm dynamics, misallocation, and environmental policy\\ 
+\phantomsection\label{repo:ch26}C26 & Derivatives, sensitivity, and surrogate models\\ 
+\phantomsection\label{repo:ch27}C27 & Model assessment and policy uncertainty\\ 
+\phantomsection\label{repo:ch28}C28 & Reproducible structural macroeconomics\\ 
+\bottomrule\end{longtable}
+\endgroup
+Exercise labels use [D] for a derivation, [I] for an identification argument,
+and [C] for programming. Difficulty runs from 1 (direct application) to
+3 (an extended proof or computational investigation).
+
+The numbered notebook laboratories cover growth, RBC recovery, filtering,
+Bayesian inference, observed GDP, incomplete markets, aggregate risk,
+sequence-space derivatives, and policy mechanisms. Their executed versions
+are retained with the project. Appendix~\ref{app:python} explains the package
+interfaces; Appendix~\ref{app:record} reports the numerical experiments and
+their inputs, methods, and results.
+\cleardoublepage

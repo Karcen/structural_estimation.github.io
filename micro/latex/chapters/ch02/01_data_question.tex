@@ -1,0 +1,69 @@
+\section{The 1975 BART forecast and substitution patterns}
+\label{sec:ch02-data-question}
+\label{sec:ch02-objectives}
+
+
+\lettrine{B}{y} 1975, BART was no longer an alternative on a planning map. Commuters had made their choices, and the forecast could be compared with the record. A multinomial logit\idx{multinomial logit} (MNL) model estimated with pre-BART data, then updated with the travel times and costs travelers faced in 1975, predicted a 6.4\% BART share. The observed share was 6.2\% \citep{McFadden2000BART}.
+
+Yet the same retrospective table reveals a telling discrepancy: for transit as a whole, the model predicted a 21.3\% share whereas the observed share was 18.4\%, and it misallocated switching across modes, particularly for alternatives requiring walk access. McFadden traced this divergence to two structural sources: the independence of irrelevant alternatives (IIA) property and unmodeled taste heterogeneity for walking. Both the accurate BART headline forecast and the wider cross-mode substitution error emerged from the very same fitted specification.
+
+A close aggregate forecast can conceal errors in who switches and which alternatives are close substitutes. The source of the substitution pattern\idx{substitution pattern} therefore matters: observed choices constrain some responses, while the probability formula imposes others.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../results/shared/bart_forecast_record.pdf}
+\caption{\textbf{Historical record.} McFadden's retrospective comparison of the 1975 observed shares with predictions from a model estimated on 1972 choices and evaluated at the travel times and costs commuters faced in 1975. The narrow BART share comparison and the broader transit comparison tell different stories. Source: \citet[Table~4]{McFadden2000BART}.}
+\label{fig:ch02-bart-forecast-record}
+\end{figure}
+
+The derivation and numerical work use a simulated sample with individual variation in prices and a person-alternative match measure. It adds a third alternative to the binary example from Chapter~\ref{ch:structural-questions} and lets us check the probability formula, likelihood, optimizer, and counterfactual against a known data-generating process. This sample is separate from the historical BART study.
+
+The simulator assigns neutral labels—alternative 0, alternative 1, and alternative 2—with alternative 0 serving as the reference alternative for utility constants. Because all three alternatives carry positive simulated prices, alternative 0 is not a zero-price outside option, and the data-generating process attaches no transport mode to these labels.
+
+For person \(i\) and alternative \(j\), define
+\begin{equation}
+  X_{ij}
+  =
+  \left(
+    \ind\{j=1\},
+    \ind\{j=2\},
+    \underbrace{q_{ij}}_{\text{match quality}},
+    \underbrace{p_{ij}}_{\text{simulated price}}
+  \right),
+  \label{eq:ch02-covariate-vector}
+\end{equation}
+where \(q_{ij}\) is match quality and \(p_{ij}\) is the simulated price. The data-generating coefficient is
+\begin{equation}
+  \beta_0=(0.6,-0.25,0.9,-1.1)^{\top}.
+  \label{eq:ch02-beta-true}
+\end{equation}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Simulated data.} Data-generating process, \(N=20{,}000\), seed 20260831}
+\label{tab:ch02-dgp}
+\input{../results/ch02/mnl_dgp_table.tex}
+\end{table}
+
+The code draws \(q_{ij}\) independently from a standard normal distribution. Price has alternative-specific bases \((1.0,1.4,1.8)\), independent normal noise with standard deviation 0.12, and a lower bound of 0.2. It then draws choices from the MNL probabilities. The construction makes price independent of the utility shock by design.\footnote{The Python array \texttt{X} has shape \texttt{(N, 3, 4)}. The entry \texttt{X[i, j, k]} is covariate \(k\) for person \(i\) and alternative \(j\). The vector \texttt{y} has shape \texttt{(N,)} and stores the chosen alternative index.}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Simulated data.} Realized sample, \(N=20{,}000\), seed 20260831}
+\label{tab:ch02-sample}
+\resizebox{\textwidth}{!}{\input{../results/ch02/mnl_sample_table.tex}}
+\end{table}
+
+Multiplying the price of alternative 1 by \(m\) changes its choice probability, expected payment receipts, and consumer surplus. The counterfactual holds every other element of \(X_i\), the choice set, and the estimated coefficient fixed. Expected receipts for alternative 1 are
+\begin{equation}
+  R_1(m)
+  :=
+  \frac{1}{N}
+  \sum_{i=1}^{N}
+  \underbrace{P_{i1}\!\left(X_i(m);\widehat\beta\right)}_{\text{fitted choice probability}}
+  \underbrace{m p_{i1}}_{\text{policy price}}.
+  \label{eq:ch02-expected-receipts}
+\end{equation}
+The calculation gives an expected payment per simulated person; the model has no cost function, so \(R_1(m)\) is not profit.
+
+Knowing the data-generating coefficients lets us check parameter recovery\idx{parameter recovery}. Empirical validity for an observed transport system requires additional evidence; the 1975 forecast will return once we have derived the substitution restriction.

@@ -1,0 +1,56 @@
+An unexpected inflation observation could reflect a persistent cost disturbance, a monetary innovation or measurement noise. Conditional on a solved linear Gaussian model, the Kalman filter allocates that new information across states using their predicted covariance, and its innovation density records how plausible the observation was beforehand.
+
+Given the state-space model \eqref{eq:ss-transition}--\eqref{eq:ss-observation}, the filter iterates two steps, prediction and update. Initialize the recursion with $\mathbf{s}_{0|0} = \E[\mathbf{s}_0]$ and $P_{0|0} = \text{Cov}(\mathbf{s}_0)$ from the stationary law \eqref{eq:ss-lyapunov}.
+
+For $t = 1, 2, \ldots, T$, forecast the state and observation before seeing $y_t$:
+\begin{align}
+\mathbf{s}_{t|t-1} &= T \mathbf{s}_{t-1|t-1}, \label{eq:kf-predict-state}\\
+P_{t|t-1} &= \underbrace{T P_{t-1|t-1} T^\top}_{\text{prior uncertainty}} + \underbrace{R Q R^\top}_{\text{process uncertainty}}, \label{eq:kf-predict-cov}\\
+\widehat{y}_{t|t-1} &= Z \mathbf{s}_{t|t-1} + D, \label{eq:kf-predict-obs}\\
+F_t &= \underbrace{Z P_{t|t-1} Z^\top}_{\text{state signal variance}} + \underbrace{H}_{\text{measurement variance}}. \label{eq:kf-predict-obs-cov}
+\end{align}
+Here $\mathbf{s}_{t|t-1}$ and $P_{t|t-1}$ are the predicted state and covariance, $\widehat{y}_{t|t-1}$ the predicted observation, and $F_t$ the forecast-error covariance.
+
+Once $y_t$ arrives, compute the forecast error, or innovation:
+\begin{equation}
+v_t \equiv \underbrace{y_t}_{\text{observation}} - \underbrace{\widehat{y}_{t|t-1}}_{\text{forecast}}.
+\label{eq:kf-innovation}
+\end{equation}
+The update follows from Gaussian conditioning. With $P=P_{t|t-1}$ and $F=F_t$ positive definite, the state error $u_t=\mathbf s_t-\mathbf s_{t|t-1}$ and innovation $v_t=Zu_t+\eta_t$ are jointly Gaussian. Setting $K=PZ^\top F^{-1}$ makes $q_t=u_t-Kv_t$ conditionally uncorrelated with $v_t$, with covariance $(I-KZ)P$, so joint Gaussianity gives $\E[u_t\mid Y_t]=Kv_t$.
+
+The Kalman gain is
+\begin{equation}
+K_t = \underbrace{P_{t|t-1} Z^\top}_{\text{state-data covariance}} \underbrace{F_t^{-1}}_{\text{innovation precision}}.
+\label{eq:kf-gain}
+\end{equation}
+Update the state estimate and covariance:
+\begin{align}
+\mathbf{s}_{t|t} &= \underbrace{\mathbf{s}_{t|t-1}}_{\text{prior prediction}} + \underbrace{K_t v_t}_{\text{revision from new data}}, \label{eq:kf-update-state}\\
+P_{t|t} &= (I - K_t Z) P_{t|t-1}. \label{eq:kf-update-cov}
+\end{align}
+The gain maps the unexpected observation into state revisions: predicted state uncertainty enters through the state-data covariance, while the innovation covariance scales the new signal.
+
+The innovations $v_t$ are conditionally normally distributed:
+\begin{equation}
+v_t \mid Y_{t-1}, \theta \sim \mathcal{N}(0, F_t).
+\label{eq:kf-innovation-dist}
+\end{equation}
+The likelihood contribution from observation $t$ is
+\begin{equation}
+p(y_t \mid Y_{t-1}, \theta) = \underbrace{(2\pi)^{-\frac{n_y}{2}} |F_t|^{-\frac{1}{2}}}_{\text{Gaussian normalizer}} \underbrace{\exp\left(-\frac{1}{2}v_t^\top F_t^{-1} v_t\right)}_{\text{innovation fit}}.
+\label{eq:kf-likelihood-t}
+\end{equation}
+The log-likelihood is
+\begin{equation}
+\begin{aligned}
+\log p(Y_T\mid\theta)&=\sum_{t=1}^T\log p(y_t\mid Y_{t-1},\theta)\\
+ &=-\frac{Tn_y}{2}\log(2\pi)\\
+ &\quad-\frac{1}{2}\sum_{t=1}^T\left[\underbrace{\log|F_t|}_{\text{forecast dispersion}}+\underbrace{v_t^\top F_t^{-1}v_t}_{\text{scaled forecast error}}\right].
+\end{aligned}
+\label{eq:kf-loglik}
+\end{equation}
+Under the maintained linear-Gaussian law, \eqref{eq:kf-loglik} is the exact likelihood. The filtered covariance $P_{t|t}$ measures conditional state uncertainty at fixed parameters; parameter uncertainty is a separate object requiring likelihood curvature, bootstrap or posterior integration.
+
+One filter pass through $T$ observations costs $O(T \cdot n_s^3)$ operations. At $n_s \approx 10$ and $T = 100$ quarters the state dimension is small; expanding it raises the per-period matrix cost. Extended, unscented, and particle filters address nonlinear or non-Gaussian models; a longer linear-Gaussian series still permits Kalman filtering.
+
+Section~\ref{sec:dsge-bayesian} combines this likelihood with a prior and a sampler.

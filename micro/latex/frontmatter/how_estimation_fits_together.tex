@@ -1,0 +1,29 @@
+% Adapted for English edition - workflow for the 24-chapter book
+
+\chapter*{How structural estimation fits together}
+\addcontentsline{toc}{chapter}{How structural estimation fits together}
+\thispagestyle{empty}
+
+\begin{center}
+\includegraphics[width=0.96\textwidth,height=0.75\textheight,keepaspectratio]{../results/shared/estimation_workflow.pdf}
+\end{center}
+
+\Needspace{10\baselineskip}
+
+\noindent
+Each numbered step in the workflow maps to the chapters below:
+\begin{itemize}
+\item Steps 1--5: Chapters~\ref{ch:structural-questions}--\ref{ch:multinomial-logit} introduce the workflow through BART travel demand and multinomial logit.
+\item Steps 6--7: Chapters~\ref{ch:identification}--\ref{ch:estimation} cover identification, exclusion restrictions, and GMM.
+\item Step 8: Chapter~\ref{ch:estimation} treats extremum estimation; Chapter~\ref{ch:computation-uncertainty} and the numerical-methods appendix, Appendix~\ref{app:numerical-methods}, develop numerical error control and computational diagnostics.
+\item Step 9: Chapter~\ref{ch:assessment-counterfactuals} covers model validation and counterfactual evaluation.
+\item Applications in Chapters~\ref{ch:blp-demand}--\ref{ch:reproducible-structural} develop the workflow in different settings.
+BLP demand, first-price auctions, and entry games appear in Chapters~\ref{ch:blp-demand}--\ref{ch:entry-games}.
+Dynamic discrete choice through Rust, CCP, and NPL occupies Chapters~\ref{ch:dynamic-programming}--\ref{ch:ccp-methods}.
+Dynamic discrete-continuous and lifecycle models follow in Chapters~\ref{ch:ddcc}--\ref{ch:lifecycle-career}, and firm dynamics, dynamic games, and equilibrium selection in Chapters~\ref{ch:firm-dynamics}--\ref{ch:multiple-equilibria}.
+Macro structural estimation, comprising general equilibrium, state-space, DSGE, and heterogeneous-agent models, appears in Chapters~\ref{ch:structural-ge}--\ref{chap:heterogeneous}. Filtering, smoothing, and Bayesian state-space inference are developed in Chapter~\ref{ch:state-space-bayes} and paired with the linearized DSGE Gaussian likelihood in Chapter~\ref{ch:dsge}. Chapter~\ref{chap:heterogeneous} adds the household distribution and its observation law.
+Differentiable estimation, ML surrogates, and reproducible research close the sequence in Chapters~\ref{ch:differentiable-structural}--\ref{ch:reproducible-structural}.
+\item Steps 10--11: Each application chapter returns to counterfactual analysis.
+\end{itemize}
+
+\clearpage

@@ -1,0 +1,97 @@
+\section{Chapter 20: Search, matching, and labor market estimation}\label{answers:ch20}
+\begin{referenceanswer}{20.1}
+For homogeneous nonnegative hazards with $s+f>0$ and interval $\Delta\geq0$, the linear equation is $\dot u+(s+f)u=s$, so integrating gives $u(t)=\frac s{s+f}+[u(0)-\frac s{s+f}]e^{-(s+f)t}$. Starting unemployed sets $u(0)=1$ for the individual's state probability, hence
+\[
+\Pr(E_\Delta\mid U_0)=\frac{f}{s+f}[1-e^{-(s+f)\Delta}].
+\]
+The quantity $1-e^{-f\Delta}$ is the probability of at least one initial unemployment exit when its hazard is $f$. It counts workers who find a job and subsequently lose it, so it is weakly larger than the probability of employment at the endpoint, with equality when $s=0$ or $\Delta=0$. Both equal $f\Delta$ to first order for a small interval.
+
+Multiply the flow equation $\dot u+(s+f)u=s$ by the integrating factor $e^{(s+f)t}$. The left side becomes the derivative of $e^{(s+f)t}u(t)$. Integrate from zero to $t$ to get $e^{(s+f)t}u(t)-u(0)=\frac{s}{s+f}[e^{(s+f)t}-1]$. Divide by the integrating factor to obtain the exact path. It converges to $\frac{s}{s+f}$ for positive total hazard, at speed $s+f$.
+
+For an individual starting unemployed, the employment probability solves the same two-state accounting with initial unemployment probability one. Its complement produces the endpoint formula. The probability of an initial finding event uses only the first unemployment spell and equals $1-e^{-f\Delta}$. To see the small-interval distinction, expand both expressions. The endpoint probability is $f\Delta-\frac{f(f+s)}2\Delta^2+o(\Delta^2)$; the initial-exit probability is $f\Delta-\frac{f^2}2\Delta^2+o(\Delta^2)$. Their difference is $\frac{fs}{2}\Delta^2+o(\Delta^2)$. Thus treating a hazard as an endpoint probability is a first-order short-interval approximation and becomes less accurate as repeated events become relevant.
+
+
+\end{referenceanswer}
+\begin{referenceanswer}{20.2}
+Take $\kappa,\mu,r+s>0$, $0<\eta,\gamma<1$, positive recruiting, and the stated worker and firm value equations. Let $S_W=W-U$. Subtracting worker equations gives $(r+s+f)S_W=w-b$. Nash sharing gives $S_W=\frac{\eta J}{1-\eta}$ and the firm equation gives $(r+s)J=z-w$. Combining yields $w=(1-\eta)b+\eta(z+fJ)$. Free entry $J=\frac\kappa q$ and $\frac fq=\theta$ imply $w=(1-\eta)b+\eta(z+\kappa\theta)$. Substitute into $z-w=\frac{(r+s)\kappa}q$ to obtain \eqref{eq:20-jobcreation}. For $\kappa,\mu,r+s>0$, $0<\eta,\gamma<1$, its right side is continuous, strictly increasing from zero, and unbounded. A positive solution exists and is unique for $z>b$. If $z=b$, the only boundary solution is $\theta=0$; if $z<b$, no nonnegative right side equals the negative left side. Free-entry equality is replaced by an inequality at zero entry.
+
+Subtracting the worker value equations retains the unemployment value and gives the worker-surplus equation. The latter value includes current nonemployment payoff and the chance of finding another job, so it matters for bargaining. Substituting Nash sharing and the firm equation gives $(r+s+f)\frac\eta{1-\eta}J=w-b$ and $(r+s)J=z-w$. Combining them yields the wage term $\eta fJ$, which becomes $\eta\kappa\theta$ under free entry. These steps keep the outside option and the cost per filled vacancy in compatible flow units.
+
+The entry equation then equates positive surplus to an increasing cost expression in tightness. Its first term grows as $\theta^\gamma$ and its second grows linearly. Positive coefficients and $0<\gamma<1$ guarantee continuity and strict increase on positive tightness, with zero lower limit and infinite upper limit. The intermediate-value theorem gives a positive solution when the surplus target is positive, and strict monotonicity gives uniqueness. At zero entry, the free-entry equality is replaced by the no-profitable-entry inequality. This boundary treatment matters for a subsidy or productivity scenario that crosses the point $z=b$; extending the positive-entry formula into negative tightness would violate the model's domain.
+
+
+\end{referenceanswer}
+\begin{referenceanswer}{20.3}
+In the stated partial experiment, hold all structural parameters, including $b$, fixed and change productivity. The derivative denominator is $\frac{(0.1)(0.3)(0.5)}{0.6}+0.5(0.3)=0.175$ at $\theta=1$. Thus $\theta_z=\frac{0.5}{0.175}=\frac{20}{7}$. Since $f_\theta=0.6(0.5)=0.3$,
+\[
+u_z=-\frac{s f_\theta\theta_z}{(s+f)^2}
+=-\frac{0.06(0.3)(\frac{20}{7})}{0.66^2}\simeq-0.1181.
+\]
+These are level changes per unit increase in the annual productivity flow. A change $dz=0.01$ gives the local unemployment change approximately $-0.001181$, about $0.118$ percentage points. If $db=dz$, then the left side of job creation is unchanged and $\theta_z$ along that joint change is zero. The original partial derivative holds $b$ fixed.
+
+The tightness derivative follows from the fixed-parameter job-creation equation. At the worked allocation the slope of the job-creation residual with respect to tightness is $0.025+0.15=0.175$. The numerator $1-\eta$ is $0.5$, so tightness increases at rate $\frac{20}{7}$ per productivity-flow unit. Finding changes at rate $f_\theta\theta_z=0.3\frac{20}{7}=\frac67$. Substituting this change into the unemployment quotient gives the reported negative response.
+
+For the small productivity change of $0.01$, the local unemployment-share change is approximately $-0.001181$. Multiplying a share change by one hundred converts it to percentage points. This is different from dividing by the baseline unemployment share to obtain a percentage change in unemployment. The derivative is a local stationary comparative static; an announced transition requires the dated continuation-value equations. If the outside payoff rises by the same amount as productivity, $z-b$ stays fixed, the entry target is unchanged, and the unique stationary tightness stays fixed. The original derivative and the jointly indexed experiment therefore answer different, explicitly conditioned questions.
+
+
+\end{referenceanswer}
+\begin{referenceanswer}{20.4}
+Assume $\theta,f,r+s>0$, $z>w$, and an outside-payoff domain restricting candidate values of $b$. Given any $\gamma\in(0,1)$, set $\mu=\frac f{\theta^{1-\gamma}}$ so that the finding rate matches. The filling rate is then $q=\frac f\theta$. Firm values imply $J=\frac{z-w}{r+s}$ and $\kappa=qJ$. Given any $\eta\in(0,1)$, set
+\[
+b=\frac{w-\eta(z+\kappa\theta)}{1-\eta}.
+\]
+These values satisfy wage bargaining and free entry. The observed $f,s$ reproduce $u=\frac s{s+f}$. A nonnegative outside-payoff restriction $b\geq0$ restricts the admissible $\eta$ values. A second steady state with a stable matching technology can identify $\gamma$ from the response of $f$ to $\theta$. Direct evidence on nonemployment flow values or an exogenous outside-option change combined with wage responses can discipline $\eta$ and $b$. Given $f$ and $s$, stationary unemployment is already determined by their flow balance.
+
+The construction uses the observed values to satisfy the equations in a fixed order. First choose $\gamma$ and recover matching efficiency from the finding equation. Then use the technology identity $q=\frac f\theta$ to recover the filling rate. Given the observed wage and productivity, the firm Bellman equation supplies $J=\frac{z-w}{r+s}$. Free entry then determines $\kappa=qJ$. Finally a candidate bargaining weight determines the outside payoff from the wage equation. Every constructed parameterization reproduces the observed stationary flows and values by the same algebra.
+
+For a nonnegative outside-payoff restriction and positive $z+\kappa\theta$, the formula for $b$ requires $\eta\leq\frac{w}{z+\kappa\theta}$. A strictly positive outside payoff requires strict inequality. These are additional admissibility conditions beyond $0<\eta<1$. If an independent cost observation fixes $\kappa$ differently from the constructed value, the proposed benchmark fails a maintained equation. If a second stationary observation has the same matching technology and different tightness, its finding-rate change can identify $\gamma$. Evidence on outside payoff or its exogenous movement, together with wages and recruiting responses, can discipline $\eta$. These observations narrow the equivalence set by adding independent restrictions.
+
+
+\end{referenceanswer}
+
+\begin{referenceanswer}{20.5}
+The observed off-diagonal probabilities are positive, sum to $0.4<1$, and use interval one. Let $h=f+s$. Adding the two off-diagonal probabilities gives $0.4=1-e^{-h}$, hence $h=-\log0.6=\log(\frac53)$. Their ratio gives $f=3s$. It follows that
+\[
+ f=\frac34\log\frac53,\qquad s=\frac14\log\frac53,
+ \qquad u^*=\frac{s}{f+s}=\frac14.
+\]
+The hazards are approximately $0.3831$ and $0.1277$ per time unit. The exact expressions determine the result; the decimals are rounded arithmetic values. They exceed the observed endpoint probabilities because finding can be followed by separation, or separation by finding, before the next interview.
+
+The admissible sum yields a finite positive total hazard. The ratios determine how that total is divided between the two directions. An endpoint matrix violating the sum restriction falls outside the homogeneous continuous-time two-state family. It can call for different state definitions, time-varying rates, observation error, or another transition specification; inserting its entries directly as continuous-time hazards changes the statistical model.
+
+The stationary share uses a ratio, so it is unchanged if both hazards are multiplied by the same factor. The endpoint matrix changes through the speed term, which uses the sum of the hazards. This demonstrates why a stationary unemployment rate alone cannot identify turnover speed. The observed off-diagonal probabilities provide both their ratio and their sum under the homogeneous transition model, which supplies the additional information used in the inverse.
+\end{referenceanswer}
+\begin{referenceanswer}{20.6}
+Conditional on type, the probability of remaining unemployed until $t$ is $e^{-f_it}$. Total survival is $S(t)=\pi e^{-f_1t}+(1-\pi)e^{-f_2t}$. The survivor weights are $w_1(t)=\frac{\pi e^{-f_1t}}{S(t)}$ and $w_2(t)=\frac{(1-\pi)e^{-f_2t}}{S(t)}$. Their sum is one and each is positive at finite $t$. The observed hazard is $h(t)=-\frac{S'(t)}{S(t)}=w_1f_1+w_2f_2$.
+
+Differentiating a survivor weight gives $w_i'=w_i[h(t)-f_i]$. Consequently,
+\[
+ h'(t)=\sum_iw_i'f_i
+ =h(t)\sum_iw_if_i-\sum_iw_if_i^2
+ =-\left[\sum_iw_if_i^2-h(t)^2\right].
+\]
+The bracket is the variance under survivor weights and is nonnegative. With both initial type shares positive and $f_1\ne f_2$, it is positive for every finite $t$, so the observed hazard declines strictly. With equal hazards the variance is zero and the aggregate hazard is constant. The survivor weights generate declining duration hazards through selection. Repeated spells and worker information provide restrictions separating this mechanism from within-worker duration dependence.
+
+The survivor variance is computed over types among people remaining unemployed at duration $t$. Faster-exiting types receive declining survivor weight. This change in composition produces the declining hazard. It is different from a change in an individual's own finding intensity. Data that identify repeated spell behavior or persistent type characteristics can therefore contribute identifying information that the marginal duration profile does not contain.
+\end{referenceanswer}
+\begin{referenceanswer}{20.7}
+For an interior positive vacancy choice, use the same matching technology and opportunity payoff in the planner and decentralized economies, with no additional distortions. Treat $b$ as home production or a utility-valued opportunity cost in the stated units. A pure transfer is consolidated with its financing. The current-value Hamiltonian is $\mathcal H=zn+b(1-n)-\kappa v+\Lambda[M(1-n,v)-sn]$. At an interior vacancy choice, $\mathcal H_v=-\kappa+\Lambda M_v=0$. Since $M_v=(1-\gamma)q$, this gives $\kappa=\Lambda(1-\gamma)q$. Differentiation with respect to employment gives $\mathcal H_n=z-b-\Lambda(\gamma f+s)$ because raising employment lowers unemployment and hence matching input. The costate equation is $\dot\Lambda=r\Lambda-\mathcal H_n$, yielding $\dot\Lambda=(r+s+\gamma f)\Lambda-(z-b)$.
+
+At a stationary optimum, $\Lambda=\frac{z-b}{r+s+\gamma f}$. Substitute into the vacancy condition, multiply through, and divide by $q$ to obtain $(1-\gamma)(z-b)=\frac{(r+s)\kappa}{q}+\gamma\kappa\frac f q$. The identity $\frac f q=\theta$ gives \eqref{eq:20-rev-planner}. Decentralized entry has the same equation when $\eta=\gamma$. The identical job-creation equations align the private and social entry margin.
+
+The planner argument uses an interior positive vacancy choice and a stationary costate. At a corner, the vacancy first-order equality becomes an inequality and needs its own boundary assessment. The Hosios equality states the parameter restriction delivering that alignment. Estimating the two weights requires evidence identifying each within the maintained model.
+\end{referenceanswer}
+\begin{referenceanswer}{20.8}
+For an integrable conditional profit path, fixed separation hazard, discount rate with $r+s>0$, and the stated transversality restriction, a job survives from zero to time $t$ with probability $e^{-st}$. Discounting flow profits at rate $r$ therefore gives $J(0)=\int_0^\infty e^{-(r+s)t}\pi(t)\,dt$. The same expression follows by solving the firm's Bellman differential equation with its transversality restriction. A profit change equal to $a$ only on $[T,T+H]$ changes value by
+\[
+ \Delta J(0)=a\int_T^{T+H}e^{-(r+s)t}\,dt
+ =\frac{a}{r+s}e^{-(r+s)T}[1-e^{-(r+s)H}].
+\]
+It is positive for $a,H>0$. A more distant gain has less current value because of both discounting and separation risk. As $H$ grows without bound, the change approaches $\frac a{r+s}e^{-(r+s)T}$.
+
+Current recruiting depends on the expected value of the job generated by a vacancy. At unchanged current flow profit, a credible announcement changes the expected continuation value. Vacancy posting can therefore respond before implementation. A stationary-at-each-date shortcut using only current profit omits this channel. The full equilibrium also adjusts the wage bargain, outside option, and filling rate, so the displayed integral is a firm-value calculation conditional on the given profit and separation paths.
+
+If the announced gain begins at time zero, the formula reduces to $\frac a{r+s}[1-e^{-(r+s)H}]$. If the gain lasts forever, it is the usual stationary value increment $\frac a{r+s}$. These limits verify the timing and survival factors in the finite future window. A numerical continuation-value routine can be compared against these exact cases before being used with an arbitrary announced profit path.
+\end{referenceanswer}
+
+\answerexerciseslink{20}

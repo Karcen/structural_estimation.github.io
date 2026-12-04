@@ -1,0 +1,89 @@
+\section{Chapter 23: Aggregate risk and the Krusell--Smith method}\label{answers:ch23}
+\begin{referenceanswer}{23.1}
+Take finite first asset moments and the same fixed saving function in both distributions. Separate integration by earnings type. An earnings-specific intercept contributes its value times the earnings probability, and a common asset slope contributes the slope times the unconditional asset mean. No further feature of the conditional asset distributions enters these two terms.
+
+Integrating gives $K'=\sum_e b_e\pi_e+sK$, so equal earnings marginals $\pi$ and mean assets $K$ imply the same saving. With earnings-specific slopes, the expression is $\sum_e b_e\pi_e+\sum_e s_e\int a\,d\mu(a,e)$, which depends on earnings-asset covariance. Equivalently, set $\bar s=\sum_e\pi_es_e$ and regard $(a,e)$ as jointly distributed. Then
+\[
+ K'=\sum_e b_e\pi_e+\bar sK+\Cov(s_e,a).
+\]
+Common earnings probabilities and mean assets fix the first two terms. Earnings-specific slopes allow the last term to differ. This identifies the missing cross moment that the counterexample varies.
+
+For example, take equal masses in two earnings states, $b_e=0$, $s_L=0$, and $s_H=1$. Distribution A assigns assets $(0,2)$ to $(L,H)$; B assigns $(2,0)$. Both have mean assets one and the same earnings marginal. Their different earnings-asset allocations generate aggregate saving one under A and zero under B.
+\end{referenceanswer}
+\begin{referenceanswer}{23.2}
+For positive $K$ and $b_1\ne1$, write $k=\log K$. Then the forecast fixed point is $k^*=\frac{b_0}{1-b_1}$, hence $K^*=\exp[\frac{b_0}{1-b_1}]$. If actual $k_{t+1}=b_0+b_1k_t+\varepsilon$ and the forecast recursion omits $\varepsilon$, their difference obeys $e_{t+1}=b_1e_t+\varepsilon$ with $e_0=0$. Repeated substitution gives $e_1=\varepsilon$, $e_2=b_1\varepsilon+\varepsilon$, and, inductively, $e_h=\varepsilon\sum_{j=0}^{h-1}b_1^j$. The finite geometric identity follows by multiplying the sum by $b_1$ and subtracting it from the original sum. The initial error is zero because both paths start at the same capital.
+
+Thus $e_h=\varepsilon\frac{1-b_1^h}{1-b_1}$. For persistent $b_1$ close to one, the geometric sum amplifies a small one-period bias. For general time-varying residuals the difference is the corresponding weighted sum $\sum_{j=0}^{h-1}b_1^{h-1-j}\varepsilon_j$.
+\end{referenceanswer}
+\begin{referenceanswer}{23.3}
+Substitute the affine coefficient map into the damping rule:
+\[
+ b^{n+1}=(1-\omega)b^n+\omega(c+db^n).
+\]
+Collect the coefficients of $b^n$ to obtain the scalar iteration multiplier. A fixed point satisfies $b^*=c+db^*$ because the positive damping weight cancels from the fixed-point equation.
+
+The update is $b^{n+1}=\omega c+[1-\omega+\omega d]b^n$. Its fixed point is $\frac c{1-d}$ when $d\ne1$, and convergence requires $|1+\omega(d-1)|<1$. Subtracting the fixed point gives $b^{n+1}-b^*=[1+\omega(d-1)](b^n-b^*)$. Geometric convergence of every initial deviation therefore requires the multiplier's absolute value to be strictly below one. For $d<1$, the inequality is equivalent to $0<\omega<\frac2{1-d}$, intersected with the permitted damping interval. This calculation distinguishes slowing a divergent iteration from making it converge.
+
+For $d\ne1$, define the undamped fixed-point residual $\mathcal R(b)=\mathcal B(b)-b$. Subtract the fixed-point equation to obtain
+\[
+ \mathcal R(b)=(d-1)(b-b^*),\qquad
+ b^{n+1}-b^n=\omega\mathcal R(b^n).
+\]
+Consequently,
+\[
+ |b^n-b^*|
+ =\frac{|\mathcal R(b^n)|}{|1-d|}
+ =\frac{|b^{n+1}-b^n|}{\omega|1-d|}.
+\]
+To certify a coefficient tolerance $\epsilon_b$, the step criterion is $|b^{n+1}-b^n|\leq\omega|1-d|\epsilon_b$. A smaller damping weight reduces the observed step at a fixed coefficient error. Reporting the step together with the undamped residual and the map slope identifies the remaining fixed-point distance.
+
+With $0<\omega\leq1$ and $d<1$, sufficiently small damping can satisfy this when the undamped map oscillates. If $d>1$, the multiplier exceeds one for every positive $\omega$, so this damping rule cannot stabilize it. For that derivative, a different root-solving strategy or forecasting approximation is required.
+\end{referenceanswer}
+\begin{referenceanswer}{23.4}
+The maximum forecast error is twice the response of interest. The approximation therefore requires a policy-specific accuracy assessment. Choose the allowable error in the policy statistic before the assessment, and compare forecasts on aggregate histories excluded from fitting. A concrete distributional candidate is the share of households at the borrowing limit; another is the earnings--asset covariance. Conditional mean forecast errors that vary with either moment indicate information absent from a capital-only law. The test should retain the same shock and announcement convention as the policy comparison.
+
+Save residuals and test their dependence on a constrained share or earnings-wealth covariance; then add the informative moment to the perceived state, resolve household policies, refit the forecasting law, and rerun the policy equilibrium. Assess out-of-sample one-step and accumulated errors and compare the policy response between approximations. If refinement changes the response materially or reverses its sign, the original law is inadequate. A high $R^2$ mostly reflects the variation explained in a persistent capital series and does not bound error relative to a small counterfactual response. The approximation is assessed relative to the magnitude and tolerance of that policy response.
+\end{referenceanswer}
+
+\begin{referenceanswer}{23.5}
+Write $g=h+r$, where $h(a,e)=b_e+sa$ and $|r(a,e)|\leq\epsilon$ on the union of the two distributions' supports. Common earnings shares imply equal integrals of the intercept term, and common mean assets imply equal integrals of the common-slope term. Thus their saving difference is $\int r\,d\mu-\int r\,d\widetilde\mu$. The approximation restriction must hold wherever either measure assigns mass. Integrating the pointwise inequality $-\epsilon\leq r\leq\epsilon$ against each probability measure puts both remainder means in the interval $[-\epsilon,\epsilon]$. Their greatest possible distance is the length of that interval. The common affine terms have already cancelled, so this distance bounds the aggregate saving difference.
+
+Each integral has absolute value at most $\epsilon$ because its mass is one. The triangle inequality gives the bound $2\epsilon$.
+
+For a policy that redistributes wealth beyond the original stationary support, evaluate the saving-approximation residual on the union including those destination states. Near a borrowing kink the policy can depart more strongly from its affine approximation. A proposed policy assessment therefore evaluates the saving approximation on the counterfactual support and resolves the richer expectation law when needed. The stated policy bound certifies aggregation over both distributions' supports.
+\end{referenceanswer}
+\begin{referenceanswer}{23.6}
+The used-law error is $e_t^u=k_{t+1}-x_t^{\mathsf T}b^u$ and the refitted residual is $e_t^f=k_{t+1}-x_t^{\mathsf T}b^f$. Subtraction gives $e_t^u-e_t^f=x_t^{\mathsf T}(b^f-b^u)$. The triangle inequality yields $|e_t^u-e_t^f|\leq|b_0^f-b_0^u|+|k_t||b_1^f-b_1^u|\leq(1+M)\delta$. This bound uses the same coefficient parameterization and realized capital support as the stated norm.
+
+For a fixed refitting sample with full-column-rank design matrix $X$, stack the rows $x_t^{\mathsf T}$ and collect the outcomes in $k_+$. The OLS normal equations are $X^{\mathsf T}e^f=0$, where $e^f=k_+-Xb^f$. Since $e^u=e^f+X(b^f-b^u)$, orthogonality gives
+\[
+ \|e^u\|_2^2=\|e^f\|_2^2
+ +\|X(b^f-b^u)\|_2^2.
+\]
+The last term is the sample forecast distance between the two coefficient vectors. It measures the reduction in squared error obtained by projecting onto a newly fitted law while the original household decisions remain fixed. This decomposition separates fit improvement from completion of the equilibrium iteration.
+
+Households solved their continuation problem using $b^u$, so their realized forecasting discrepancy is $e_t^u$. OLS minimizes squared $e_t^f$ in the refitting sample and can produce smaller residuals without updating household decisions. Saving both records exposes the remaining consistency gap. To use $b^f$ as the final expectation law, solve households under it, simulate the distribution again, and check the resulting law and errors. A small coefficient gap can coexist with a nonnegligible forecast discrepancy if the regressor scale or policy-accuracy requirement makes it important.
+\end{referenceanswer}
+\begin{referenceanswer}{23.7}
+If $g=Xb$ and $X^{\mathsf T}(d-\widetilde d)=0$, then $g^{\mathsf T}(d-\widetilde d)=b^{\mathsf T}X^{\mathsf T}(d-\widetilde d)=0$. This proves sufficiency. The constant column ensures that equal retained moments include equal total mass.
+
+For the converse, suppose $d$ is strictly positive at every state and saving is unchanged by every sufficiently small feasible perturbation preserving the moments. For any $v$ in the nullspace of $X^{\mathsf T}$, total mass is zero. Finite dimensionality and positive entries of $d$ permit a sufficiently small $\epsilon>0$ so that both $d+\epsilon v$ and $d-\epsilon v$ are nonnegative normalized distributions. For nonzero $v$, an explicit feasible step can be chosen with $0<\epsilon<\min_{i:v_i\ne0}\frac{d_i}{|v_i|}$. Strict positivity and finitely many states make this upper bound positive. The constant retained moment gives $\boldsymbol1^{\mathsf T}v=0$, so both perturbed vectors also retain total mass one.
+
+They have the same moments. Their equal saving implies $2\epsilon g^{\mathsf T}v=0$, so $g$ is orthogonal to every vector in the nullspace. The orthogonal complement of that nullspace is the column space of $X$, giving the result. At a boundary distribution, some directions are infeasible and this local necessity argument needs the stated interior premise.
+
+The same interior premise also yields a constructive converse. Let $P_X$ be the orthogonal projection onto the column space of $X$ and choose $v=(I-P_X)g$. Then
+\[
+ X^{\mathsf T}v=0,\qquad
+ g^{\mathsf T}v=\|v\|_2^2.
+\]
+If saving lies outside the column space, this $v$ is nonzero. Choose the feasible $\epsilon$ using the coordinate bound above. The two distributions $d+\epsilon v$ and $d-\epsilon v$ have identical retained moments and saving difference $2\epsilon\|v\|_2^2>0$. The projection residual explicitly identifies the distributional direction that the retained moments omit.
+\end{referenceanswer}
+\begin{referenceanswer}{23.8}
+Under the stated $0<b_1<1$, common initial capital, and $|\varepsilon_j|\leq\bar\varepsilon$, the error recursion gives $e_h=\sum_{j=0}^{h-1}b_1^{h-1-j}\varepsilon_j$. Since $0<b_1<1$ and each absolute residual is at most $\bar\varepsilon$, the triangle inequality and geometric sum give $|e_h|\leq10^{-4}\frac{1-0.95^h}{0.05}$. The infinite-horizon upper bound is $0.002$ log point, four times the policy response $0.0005$. The certificate therefore permits errors larger than the reported response and calls for a sharper assessment of the policy approximation.
+
+The upper bound is sharp within the stated class: take every one-step residual equal to the positive bound and use the common initial capital. Every summand then has the same sign, so the triangle inequality is an equality. The limiting certificate therefore cannot be reduced using only the given slope and absolute one-step error restriction. Smaller realized errors require additional information about their signs or dynamics.
+
+The bound need not be attained by the actual residual sequence; its value identifies what the stated one-step restriction guarantees. A substantive assessment examines recursively accumulated errors on new aggregate histories and refines the approximation by adding a relevant distribution moment or improving the household and aggregate grids. It then resolves the equilibrium and compares the policy statistic under the original and refined laws. Agreement relative to the required policy tolerance provides more informative evidence than the original $R^2$ or coefficient threshold alone.
+\end{referenceanswer}
+
+\answerexerciseslink{23}

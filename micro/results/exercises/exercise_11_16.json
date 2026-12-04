@@ -1,0 +1,88 @@
+{
+  "discount": 0.92,
+  "exercise": "11.16",
+  "mpec_starts": [
+    {
+      "constrained_objective": 0.6440700486549773,
+      "constraint_residual": 1.3322676295501878e-15,
+      "fresh_nested_objective": 0.6440700486549771,
+      "message": "Optimization terminated successfully",
+      "raw_success": true,
+      "start": [
+        1.3,
+        0.8,
+        -2.1979846072633022,
+        -2.9025039118080342
+      ],
+      "theta": [
+        1.3201981769773001,
+        0.7404724273722315
+      ]
+    },
+    {
+      "constrained_objective": 0.6440700486543222,
+      "constraint_residual": 5.10702591327572e-14,
+      "fresh_nested_objective": 0.6440700486543219,
+      "message": "Optimization terminated successfully",
+      "raw_success": true,
+      "start": [
+        1.3,
+        0.8,
+        0.0,
+        0.0
+      ],
+      "theta": [
+        1.3202040623717188,
+        0.7404773316310389
+      ]
+    },
+    {
+      "constrained_objective": 0.6440700486543289,
+      "constraint_residual": 4.6851411639181606e-14,
+      "fresh_nested_objective": 0.6440700486543287,
+      "message": "Optimization terminated successfully",
+      "raw_success": true,
+      "start": [
+        1.3,
+        0.8,
+        10.0,
+        -10.0
+      ],
+      "theta": [
+        1.320203575863033,
+        0.7404768197028679
+      ]
+    }
+  ],
+  "nfxp": {
+    "bellman_residual": 0.0,
+    "policy": [
+      0.21078431118546487,
+      0.4108040250910897
+    ],
+    "policy_value": [
+      -1.9762314498229605,
+      -2.6435123372251783
+    ],
+    "q": 0.6431261770244822,
+    "raw_success": true,
+    "state_counts": [
+      408,
+      1592
+    ],
+    "target": [
+      0.42644235118032997,
+      0.7930046375925599
+    ],
+    "theta": [
+      1.3202042645596705,
+      0.7404774128462828
+    ]
+  },
+  "seed": 20262121,
+  "transition_probability": 0.65,
+  "truth": [
+    1.3,
+    0.8
+  ]
+}

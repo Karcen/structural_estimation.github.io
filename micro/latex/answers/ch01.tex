@@ -1,0 +1,78 @@
+\Needspace{10\baselineskip}
+\section{Chapter 1: Structural questions and policy targets}
+\label{answers:ch01}
+
+\begin{referenceanswer}{1.1}
+(a) Description: the denominator and month define the recorded share. (b) A structural policy counterfactual if the question asks for a causal response at an unobserved fare; a purely predictive extrapolation additionally needs an explicit stability premise. (c) A causal treatment effect identified by randomized assignment, with the treatment, compliance, and outcome horizon specified. (d) Prediction within the current environment. None of these classifications alone identifies the answer: each still needs the corresponding observation and comparison design.
+\end{referenceanswer}
+
+\begin{referenceanswer}{1.2}
+One admissible card is a one-year transit-fare subsidy for residents of a specified city. Record the baseline fare and service schedule, subsidized fare, eligible population, ridership and receipts targets, implementation date, and government funding rule. Specify whether service and competing fares are fixed or respond. The card determines which model equations are needed.
+\end{referenceanswer}
+
+\begin{referenceanswer}{1.3}
+For that card, the subsidy is a policy variable; tastes and the stated technology are maintained objects; mode choice is behavior; market-clearing fares or service levels are equilibrium outcomes when allowed to respond; tickets and recorded journeys are observations. A fare fixed administratively belongs to the policy environment, whereas a supplier-chosen fare belongs to the equilibrium calculation. An observation rule maps the underlying journey into the recorded ticket.
+\end{referenceanswer}
+
+\begin{referenceanswer}{1.4}
+With an administered transit fare, insert the new fare into demand and solve any specified service response. With supplier-chosen product prices, solve demand together with the firms' pricing conditions and costs. Under differentiated Bertrand pricing these conditions are
+\[
+s_j+\sum_{k\in\mathcal J_f}(p_k-c_k)\frac{\partial s_k}{\partial p_j}=0.
+\]
+The counterfactual price vector is endogenous in the second calculation.
+\end{referenceanswer}
+
+\begin{referenceanswer}{1.5}
+The inverse logit of \(s(1)=\frac{1}{2}\) is zero, so \(\alpha-\beta=0\). The identified set is \(\{(\alpha,\beta):\alpha=\beta,\ \beta>0\}\). The baseline share identifies one index and leaves the slope free.
+\end{referenceanswer}
+
+\begin{referenceanswer}{1.6}
+At \(p=2\), \(s=\Lambda(-\beta)\) decreases with \(\beta\). Its range is
+\[
+[\Lambda(-2.5),\Lambda(-0.25)]\approx[0.075858,0.437823].
+\]
+With population one, \(R(2)=2s(2)\) has range \([0.151716,0.875647]\). A population \(M\) multiplies both receipt endpoints by \(M\).
+\end{referenceanswer}
+
+\begin{referenceanswer}{1.7}
+Let \(l_k=\log\{\frac{s(p_k)}{1-s(p_k)}\}\), with \(p_1\ne p_2\) and interior shares. Then
+\[
+\beta=\frac{l_1-l_2}{p_2-p_1},\qquad \alpha=l_1+\beta p_1.
+\]
+If \(l_k=\alpha-\beta p_k+\gamma q_k\), differencing also gives \(\gamma(q_1-q_2)\). Separating the fare response requires observed quality with adequate rank, exogenous fare variation holding quality fixed, or an excluded instrument under an appropriate moment restriction.
+\end{referenceanswer}
+
+\begin{referenceanswer}{1.8}
+Take \((\alpha,\beta,\mu)=(1,1,0)\) and \((2,1,1)\). Both have the index \(1-p\) at every fare and target \(\Lambda(-1)\) at \(p=2\). The target is constant along this location-equivalence direction even though \(\alpha\) and \(\mu\) separately remain unidentified. Target identification requires constancy on the full admissible equivalence class; changing \(\beta\) while keeping only the baseline index fixed would destroy that constancy.
+\end{referenceanswer}
+
+\begin{referenceanswer}{1.9}
+The two curves have \(\beta=0.5\) and \(2\), with \(\alpha=\beta\). Their baseline share and receipts are \(0.5\). At \(p=2\), their shares are \(0.3775407\) and \(0.1192029\), and receipts are \(0.7550813\) and \(0.2384058\). Check the generated table against these unrounded calculations and the figure against \(s(p)=\Lambda(\beta(1-p))\). The script's outputs and provenance record fix the artificial design.
+\end{referenceanswer}
+
+\begin{referenceanswer}{1.10}
+For each fare \(p>1\), use the continuous image of \(\beta\in[0.25,2.5]\):
+\[
+\mathcal S(p)=[\Lambda(-2.5(p-1)),\Lambda(-0.25(p-1))],
+\qquad \mathcal R(p)=p\mathcal S(p).
+\]
+The share intervals at \(p=1.1,1.5,2\) are approximately \([0.437823,0.493750]\), \([0.222700,0.468791]\), and \([0.075858,0.437823]\). Plot each interval or its endpoints as a function of fare; a grid approximates these exact ranges.
+\end{referenceanswer}
+
+\begin{referenceanswer}{1.11}
+If quality enters utility with unit coefficient, define \(A=\alpha+q_0-\beta p\). The closed system is \(s=\Lambda(A+\gamma ps)\) and \(R=ps\) for population one. The derivative of its right side with respect to \(s\) is \(\gamma p\Lambda'(A+\gamma ps)\), bounded in absolute value by \(\frac{|\gamma p|}{4}\). Thus \(|\gamma p|<4\) gives a contraction and a unique fixed point. Iterate to a declared residual tolerance or solve the scalar residual by bracketing; examine all roots when contraction fails. Report the chosen quality coefficient, \(q_0\), \(\gamma\), and funding interpretation. The added assumption is a stable receipts-to-quality technology.
+\end{referenceanswer}
+
+\begin{referenceanswer}{1.12}
+Randomize fares across otherwise comparable routes or dates while measuring frequency, reliability, and congestion. Alternatively use a fare instrument excluded from preferences and service decisions after conditioning on observed determinants. To identify the quality response separately, add variation in service that is excluded from the fare equation or measure the funding and production rule. State spillovers, assignment timing, recorded journey coverage, and the policy class over which preferences and service technology remain stable.
+\end{referenceanswer}
+
+\begin{referenceanswer}{1.13}
+A randomized small rebate can identify its effect on participants' ridership over the trial horizon. A treatment-effect analysis may suffice for that same local question. Extrapolation to an untried fare, a changed choice set, long-run supplier responses, or money-metric welfare needs further restrictions and outcomes.
+\end{referenceanswer}
+
+\begin{referenceanswer}{1.14}
+A model card records three feasible alternatives, their observed prices and match-quality variables, normalized alternative constants, the distribution and scale of private utility shocks, and the utility-maximization rule. Add the sampling unit, price-exogeneity restriction, missing-data treatment, and probability-to-observation map. Define the policy as a stated price or availability change and list the objects held invariant.
+\end{referenceanswer}
+
+\answerexerciseslink{01}

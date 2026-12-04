@@ -1,0 +1,87 @@
+\section{Exercises}\label{exercises:ch01}
+\label{sec:ch01-exercises}
+
+
+\subsection*{Concepts}
+
+
+  \begin{exercise}\label{ex:ch01:01}
+ Classify each question as description, prediction within an unchanged environment, a causal treatment effect, or a structural policy counterfactual. Explain any ambiguity in the wording.
+  \begin{enumerate}[label=(\alph*)]
+    \item What fraction of commuters used transit last month?
+    \item How would ridership change under a fare never observed in the data?
+    \item What was the effect of a randomized fare rebate?
+    \item Which current riders are most likely to ride again next week under the same fare schedule?
+  \end{enumerate}
+
+\end{exercise}
+\begin{exercise}\label{ex:ch01:02}
+ Fill in a policy card for a subsidy, product removal, school-choice reform, or entry regulation. Include the population and time horizon.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch01:03}
+ For your policy card, classify each named object as a policy variable, maintained object, behavior, equilibrium outcome, or recorded observation.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch01:04}
+ Give one example in which a price is fixed by policy and one in which it is an endogenous outcome. State how the counterfactual calculation differs.
+
+\end{exercise}
+
+
+\subsection*{Algebra and identification}
+
+
+  \begin{exercise}\label{ex:ch01:05}
+ Let \(s(p)=\Lambda(\alpha-\beta p)\). Derive the identified set for \((\alpha,\beta)\) when \(s(1)=0.5\) and \(\beta>0\).
+
+\end{exercise}
+\begin{exercise}\label{ex:ch01:06}
+ For \(\beta\in[0.25,2.5]\) and \(\alpha=\beta\), find the minimum and maximum possible transit share at \(p=2\). Convert the result into an identified set for expected receipts.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch01:07}
+ Suppose shares are observed at two distinct fares. Derive \(\alpha\) and \(\beta\) under the binary logit specification. Then add an unobserved service-quality term and explain why the same algebra no longer identifies a causal fare response without another restriction.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch01:08}
+ Allow the index a location component \(\mu\) that is identical in the baseline and the proposed environment, so that \(s(p)=\Lambda(\alpha-\beta p-\mu)\). Construct two observationally equivalent parameter values that give the same target at \(p=2\). Explain why parameter nonidentification need not imply target nonidentification.
+
+\end{exercise}
+
+
+\subsection*{Computation}
+
+
+  \begin{exercise}\label{ex:ch01:09}
+ Run the canonical fare-output generator. Reproduce \cref{fig:ch01-fare-equivalence} and verify every number in \cref{tab:ch01-fare-counterfactual}. 
+
+\end{exercise}
+\begin{exercise}\label{ex:ch01:10}
+ Evaluate the share and receipt target along a grid of \(\beta\) values satisfying \(\alpha=\beta\). Plot the two target identified sets at \(p=1.1\), \(p=1.5\), and \(p=2\).
+
+\end{exercise}
+\begin{exercise}\label{ex:ch01:11}
+ Add a service-quality response \(q(p)=q_0+\gamma R(p)\) to the utility index. For several values of \(\gamma\), solve the fixed point for ridership and receipts. State which additional assumption created this calculation.
+
+\end{exercise}
+
+
+\subsection*{Research design}
+
+
+  \begin{exercise}\label{ex:ch01:12}
+ Design a data collection or research design that separates fare and service-quality responses. Name the variation, observation rule, and remaining invariance assumptions.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch01:13}
+ Choose a local policy question for which a full structural model would add little. State what a narrower design can identify and which broader counterfactuals remain outside its scope.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch01:14}
+ Prepare a one-page model card for the three-alternative choice problem in \cref{eq:ch01-mnl-preview}. Include prices, a match-quality measure, and an unobserved utility shock.
+
+\end{exercise}
+
+
+\chapteranswers{01}

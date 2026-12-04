@@ -1,0 +1,81 @@
+For the wealth-distribution investigation, one can approximate the vector of mean wealth and top shares, the scalar criterion built from them, or the household saving policy inside the solve. Those choices preserve different information. Define the target before choosing a network, because the inference error must be assessed in the units of that target.
+
+
+Let $\theta \in \Theta \subset \R^d$ be the vector of structural parameters
+and let $f(\theta) \in \R^m$ be the vector of model-implied moments evaluated
+at $\theta$. The function $f$ is the output of solving the model: it may be the
+simulated analog of empirical moments (for SMM), the likelihood (for MLE), or
+the conditional moments entering a GMM criterion. In all cases, $f$ is the function
+that requires the expensive model solve.
+
+The surrogate $g_\phi: \Theta \to \R^m$ is a parametric function, typically
+a neural network, trained to approximate $f$. The parameters $\phi$ are chosen
+to minimize the training loss
+\begin{equation}
+    \mathcal{L}(\phi) = \frac{1}{N} \sum_{i=1}^N \underbrace{\| g_\phi(\theta_i) - f(\theta_i) \|^2}_{\text{squared reference-solve discrepancy}}
+    \label{eq:surrogate-loss}
+\end{equation}
+over a training set $\{(\theta_i, f(\theta_i))\}_{i=1}^N$ of design points and
+exact model solutions. The trained surrogate $\hat{g} = g_{\hat{\phi}}$ replaces
+$f$ in the estimation criterion.
+
+
+In SMM estimation, the criterion is
+\begin{equation}
+    Q(\theta) = \underbrace{\bigl( \hat{m} - f(\theta) \bigr)' W \bigl( \hat{m} - f(\theta) \bigr)}_{\text{reference moment distance}},
+\end{equation}
+where $\hat{m}$ are the empirical moments and $W$ is a weight matrix. The surrogate
+criterion is
+\begin{equation}
+    \tilde{Q}(\theta) = \underbrace{\bigl( \hat{m} - g_\phi(\theta) \bigr)' W \bigl( \hat{m} - g_\phi(\theta) \bigr)}_{\text{weighted surrogate moment discrepancy}}.
+\end{equation}
+The surrogate estimator $\tilde{\theta}$ minimizes the surrogate criterion $\tilde{Q}$.
+In Bayesian estimation, the surrogate replaces the likelihood inside the MCMC sampler:
+each proposal $\theta'$ is evaluated by computing $g_\phi(\theta')$ and comparing it
+to data, with no reference solve inside the sampler.
+
+
+Let $\varepsilon(\theta) = g_\phi(\theta) - f(\theta)$ be the pointwise approximation
+error. The surrogate estimator satisfies
+\begin{equation}
+    \tilde{\theta} = \argmin_\theta
+        \bigl( \hat{m} - f(\theta) - \varepsilon(\theta) \bigr)' W
+        \bigl( \hat{m} - f(\theta) - \varepsilon(\theta) \bigr).
+\end{equation}
+The surrogate problem is SMM estimation with a misspecified moment function. If
+$\| \varepsilon(\theta) \|$ is uniformly small, the bias in $\tilde{\theta}$ is small.
+A uniform value-error bound does not by itself imply an $O(\epsilon)$ parameter error at a general overidentified minimum. If the criterion perturbation is bounded by $\delta$ and the exact criterion has quadratic growth $Q(\theta)-Q(\theta^*)\ge c\|\theta-\theta^*\|^2$, global minimizers satisfy $\|\tilde\theta-\theta^*\|\le\sqrt{\frac{2\delta}{c}}$. Stronger $O(\epsilon)$ bounds require additional structure, such as controlled derivative error or an exactly matched, locally invertible moment map.
+
+Approximation accuracy matters more where the posterior or criterion is concentrated than in regions of low posterior weight. Accuracy near a candidate optimum helps assess that candidate; broad checks remain necessary to exclude a missed optimum or distorted posterior tails. These demands motivate the active learning\idx{active learning} approach in Section~\ref{sec:ch26-active-learning}.
+
+
+A criterion approximation and an approximation inside the economic solver preserve different parts of the problem.
+
+Approximating the entire likelihood or GMM criterion $Q(\theta)$ retains only a scalar from each model solve. Approximating the vector $f(\theta)$ instead preserves the individual moments and allows the weighting matrix\idx{weighting matrix} to change after training. The training solves are the same; the information available to the surrogate differs.
+
+A learned policy or value function\idx{value function} moves the approximation inside the model, as in Section~\ref{sec:ch26-ml-policies-values}. It must represent responses across both states and parameters. Some constraints can be encoded exactly, while optimality, propagation of the distribution and market clearing require residual checks.
+
+
+For smooth mappings $f: \R^d \to \R^m$ with $d \leq 30$ and $m \leq 50$,
+a fully connected network with two or three hidden layers of 128 to 256 units and
+ReLU or softplus activations is a reasonable starting architecture
+\citep{AzinovicGaegaufScheidegger2022}. For mappings with known monotonicity or convexity
+properties, architectures that encode those properties (input-convex neural networks,
+monotone networks) can improve generalization with fewer training points. Choose the architecture using a validation set, preserving a separate untouched test set for the final accuracy assessment.
+
+\begin{table}[htbp]
+\centering\small
+\caption{\textbf{Method schematic.} Approximation targets and their validation}
+\label{tab:ch26-approximation-targets}
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+Target & Economic or statistical object & Reference comparison \\
+\midrule
+Moment map & Solved model moments \(f(\theta)\) & Covariance-weighted value and derivative errors \\
+Criterion & Exact objective \(Q(\theta)\) & Candidate rankings, minima, and local curvature \\
+Policy or value & Household decisions and continuation values & Feasibility, optimality residuals, distribution and market clearing \\
+Likelihood & Density of the recorded observations & Exact log-likelihood over relevant modes and tails \\
+Posterior & Conditional parameter distribution & Simulation calibration and target-specific approximation checks \\
+\bottomrule
+\end{tabularx}
+\end{table}

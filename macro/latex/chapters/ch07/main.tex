@@ -1,0 +1,270 @@
+\chapter{Global methods and endogenous grids}\label{ch:07}\chaptercode{07}
+
+\lettrine[lines=2]{A}{} small drop in income can push a cash-poor household directly onto a borrowing limit, whereas a wealthy household facing the same shock adjusts saving smoothly along an interior rule. Whenever data or counterfactual reforms span both regions, the numerical solution must remain accurate across the intervening states. Global methods solve over the full state domain and preserve the behavioral shift where the constraint binds.
+
+On a domain with specified saving opportunities and income risk, value iteration, policy evaluation, and endogenous grids solve the same household problem. Each follows different numerical operations through interpolation, integration, boundaries, and iteration. \citet{StokeyLucasPrescott1989} develop the recursive foundations, and \citet{Carroll2006} develops endogenous grids. Comparing them at a common accuracy target reveals how those operations affect the computed choices.
+
+\begin{learningobjectives}
+The reader should be able to construct a feasible finite-grid Bellman problem; distinguish value, action, interpolation, and expectation errors; derive endogenous-grid updates and the constrained branch; verify policies with off-grid optimality tests; and determine how an inaccurate inner solution can distort structural estimates.
+\end{learningobjectives}
+
+\section{The saving problem and its numerical domain}
+
+
+A household enters the decision with cash on hand $m>0$ and income state $z\in\{1,\ldots,J\}$. Cash on hand includes current income and the gross payoff of inherited financial assets. It chooses consumption $c$ and end-of-period assets $a=m-c\geq0$. Income evolves with transition matrix $P$ and next cash on hand is
+\begin{equation}
+ m'=Ra+y(z'),\qquad R>0,\quad y(z')>0.\label{eq:07-budget}
+\end{equation}
+Taking the return $R$ as given, positive minimum income ensures positive next-period resources even at zero saving, while positive current cash keeps consumption feasible. Here cash on hand $m$ is a pre-decision state recorded after inherited assets pay off and current income arrives, whereas end-of-period saving $a$ is carried forward to earn its return next period, yielding current feasibility $c+a=m$ alongside equation~\eqref{eq:07-budget}.
+
+Assume $u'(c)=c^{-\sigma}$ with $\sigma>0$, $0<\beta<1$, a finite value, and existence of an optimal policy. With power utility and $\sigma<1$, a sufficient growth restriction for bounded positive income is $\beta\max(1,R)^{1-\sigma}<1$. Positive consumption restricts saving to $0\leq a<m$. The Bellman equation is
+\begin{equation}
+ V(m,z)=\max_{0\leq a<m}
+ \left\{u(m-a)+\beta\sum_{z'}P_{zz'}V(Ra+y(z'),z')\right\}.\label{eq:07-bellman}
+\end{equation}
+With concave continuation value, current strict concavity makes the objective strictly concave in saving. At $a=0$, a feasible increase in saving changes utility at rate $-u'(m)+\beta R\E u'(y(z'))$. The one-sided optimality condition makes this derivative nonpositive. At positive saving, both directions of a small deviation are feasible, so the derivative is zero. Combining the two cases gives
+\begin{align}
+ g(m,z)&=u'(c(m,z))-\beta R\sum_{z'}P_{zz'}u'(c(m',z'))\geq0,\label{eq:07-euler-gap}\\
+ a(m,z)&\geq0,\qquad a(m,z)g(m,z)=0.
+\end{align}
+An interior zero of the objective derivative is the unique global optimum; a nonpositive derivative at the lower boundary selects zero saving. Under log or CRRA marginal utility with $u'(c)\to\infty$ as $c\downarrow0$, positive current resources and finite continuation marginal value exclude zero current consumption. At the optimum, the Euler gap vanishes at positive saving and can be positive at zero saving. These equality and inequality conditions define the two regimes that the solver must reproduce.
+
+At fixed prices, verify that the household's choices satisfy its budget and optimality restrictions. These conditional decisions supply the inner calculation of general equilibrium. Aggregate asset supply and the population distribution then determine the return and wage through market clearing.
+
+
+
+Choose cash nodes $m_1<\cdots<m_N$ for each income state and candidate asset nodes. At each current state, evaluate feasible consumption, expected interpolated continuation value, and choose the largest objective. Interpolation is needed because $Ra+y(z')$ rarely equals a cash node. A discrete asset grid approximates the continuous choice with finitely many actions and can produce step-shaped policies from a smooth true policy.
+
+The finite calculation changes the continuous problem in several places. Its domain ends at a largest cash node, interpolation fills the spaces between nodes, and an action grid limits saving choices. An income discretization or quadrature rule approximates expectations; a stopping rule ends iteration. Refining these components separately shows where the computed policy moves and which approximation caused the movement.
+
+A positive numerical consumption floor restricts the feasible set. Record its value and vary it when it binds, so the numerical approximation can be distinguished from an economic subsistence requirement. Enforce feasibility before evaluating utility by excluding infeasible actions or omitting them from the candidate array, keeping logarithms and negative powers on their positive-consumption domain.
+
+On a finite invariant state domain with bounded rewards, convex-combination continuation interpolation preserves the Bellman contraction. Piecewise linear interpolation has nonnegative weights summing to one, so it is nonexpansive in the sup norm. A higher-order interpolator with signed weights requires its own stability argument. Shape preservation and off-grid accuracy provide criteria for choosing the interpolation rule.
+
+Contraction establishes convergence for the specified finite problem. Approximation accuracy is assessed by comparing nested domains and action grids and by evaluating policies at states outside the solving nodes. Repeated simulated contact with the upper node identifies an experiment affected by the numerical boundary.
+
+
+On an invariant finite state domain, let continuation interpolation use convex weights. For state node $i$ and feasible action $a$, let $r(i,a)$ be current utility and let $\widetilde P_{ij}(a)$ combine income probabilities with those interpolation weights. Each row of $\widetilde P(a)$ is stochastic. The numerical Bellman equation is
+\begin{equation}\label{eq:07-rev-grid-operator}
+ (T_hv)_i=\max_{a\in A_h(i)}
+ \left\{\underbrace{r(i,a)}_{\text{current utility}}
+ +\underbrace{\beta\sum_j\widetilde P_{ij}(a)v_j}_
+ {\text{interpolated expected continuation}}\right\}.
+\end{equation}
+The finite contraction proof applies to this operator. An extrapolation rule or a clipped next state changes the continuation matrix and defines a different approximation whose boundary error can be assessed separately.
+
+The state boundary should be distinguished from the asset boundary. The economic lower asset limit is imposed by the household problem. A largest cash grid node is a numerical truncation. Mapping a next cash position above that node back onto it creates a fictitious loss of resources or a modified continuation opportunity. A tail rule can approximate continuation beyond the grid using known asymptotic behavior, and an enlarged domain can check its influence. The boundary comparison holds the economic borrowing limit fixed and varies the numerical upper bound.
+
+\section{Approximation, policy evaluation, and improvement}
+
+
+Fix a feasible saving policy $a=g(m,z)$ on a finite invariant approximation with convex interpolation and $0<\beta<1$. Its controlled transition matrix $P_g$ is stochastic, and $r_g$ records utility under the policy. Expected discounted utility satisfies
+\begin{equation}
+ v_g=r_g+\beta P_gv_g,\qquad
+ (I-\beta P_g)v_g=r_g.\label{eq:07-policy-evaluation}
+\end{equation}
+The stochastic transition has sup operator norm one, so $I-\beta P_g$ is invertible. A linear-system solve evaluates the fixed policy.
+
+Policy iteration alternates evaluation with improvement: given $v_g$, select a better action at each node, then evaluate the new policy. Modified policy iteration performs only several evaluation steps before improving again. These methods can reduce the many Bellman iterations required when $\beta$ is close to one. Their advantage depends on the cost of evaluating and improving the policy; wall-clock comparisons should use the same accuracy target and domain.
+
+When the continuation approximation preserves concavity, the saving objective is concave. A bracketed scalar optimizer or its derivative condition can then locate the unique maximizer. A monotonicity restriction, verified at the current prices and parameters, can justify using an earlier solution to narrow the search. The shape argument supplies the basis for the acceleration.
+
+
+Interpolation error can be quantified under stated smoothness. On an interval $[m_i,m_{i+1}]$ of length at most $h$, suppose a scalar value function is twice continuously differentiable and $|V''(m)|\leq M$. Linear interpolation $I_hV$ then satisfies $|I_hV(m)-V(m)|\leq\frac{Mh^2}{8}$. One derivation uses the interpolation remainder $\frac{V''(\xi)}{2}(m-m_i)(m-m_{i+1})$ and maximizes the absolute product, which equals $\frac{(m_{i+1}-m_i)^2}{4}$ at the midpoint. A kink or an unbounded second derivative violates the premise and requires a different local error bound or additional resolution.
+
+A similar calculation applies to continuous actions approximated by a grid. Suppose an objective $Q(a)$ has an interior optimum $a^*$, $Q'(a^*)=0$, and $|Q''(a)|\leq M_a$ between $a^*$ and a feasible grid action within distance $\frac{h_a}{2}$. Taylor's theorem gives a value loss no greater than $\frac{M_ah_a^2}{8}$. Near a constraint, include the boundary itself and apply the one-sided argument. An action comparison supplements the value bound by measuring the movement of the optimizer, especially when the objective is flat.
+
+Operator perturbations connect local approximation errors to value error. Express $T$ and $T_h$ on a common complete function space, using a specified interpolation embedding for the finite operator. Assume both are contractions with modulus at most $\beta$ and have fixed points there. If an approximation argument bounds $\|T_hV^*-TV^*\|_\infty$ by $\delta_h$, then
+\[
+ \|V_h^*-V^*\|_\infty
+ \leq\beta\|V_h^*-V^*\|_\infty+\delta_h,
+\]
+so the fixed-point difference is at most $\frac{\delta_h}{1-\beta}$. An independent approximation argument or refinement assesses $\delta_h$; a stopping residual assesses distance to the finite operator's own fixed point.
+
+Policy evaluation has a positive inverse with a probabilistic interpretation. For stochastic $P_g$ and $0<\beta<1$, the series $\sum_{j=0}^{\infty}\beta^jP_g^j$ converges in the sup operator norm and satisfies
+\[
+ (I-\beta P_g)^{-1}=\sum_{j=0}^{\infty}\beta^jP_g^j.
+\]
+Every entry is nonnegative. Multiplying this inverse by $r_g$ sums expected discounted utility along the policy's transition paths. A linear-system solve evaluates the same mathematical object without explicitly constructing the inverse. Its residual can be bounded using the norm $\frac{1}{1-\beta}$ when the stochastic transition and norm conditions hold.
+
+Policy improvement is monotone in this finite setting. Let $g^+$ maximize current reward plus continuation $v_g$. Then $T_{g^+}v_g\geq T_gv_g=v_g$. Write $d=T_{g^+}v_g-v_g\geq0$. Subtract the two policy-value equations to obtain $v_{g^+}-v_g=(I-\beta P_{g^+})^{-1}d\geq0$. If the improvement residual is zero at every state, $v_g$ is also a Bellman fixed point and equals the optimal value by uniqueness. With finitely many policies and a consistent rule retaining the old action at ties, strictly improving iterations terminate at an optimal policy.
+
+At a fixed domain, action approximation, integration rule, and off-grid accuracy target, modified policy evaluation replaces an exact matrix solve with repeated expectation steps. The comparison records both the incomplete value evaluation and the following action improvement. Including that work in elapsed time gives a meaningful speed comparison when matrix factorization is costly.
+
+\section{Endogenous nodes and the borrowing branch}
+
+
+With strictly decreasing invertible marginal utility and a positive candidate future consumption policy, the endogenous-grid method fixes saving and recovers current consumption from the Euler condition. Fix end-of-period asset nodes $a_j\geq0$ and use the conditional transition row $P_{z\cdot}$. Next cash is $Ra_j+y(z')$. At each current income state compute
+\begin{align}
+ M_j(z)&=\beta R\sum_{z'}P_{zz'}
+ [c^{old}(Ra_j+y(z'),z')]^{-\sigma},\label{eq:07-marginal}\\
+ c_j(z)&=[M_j(z)]^{-\frac{1}{\sigma}},\label{eq:07-egm-consumption}\\
+ m_j(z)&=a_j+c_j(z).\label{eq:07-endogenous-grid}
+\end{align}
+Marginal-utility inversion supplies consumption, and the budget supplies the current cash position supporting that saving choice. Interpolating the pairs $(m_j,c_j)$ gives the updated consumption policy and replaces the separate scalar root searches of an exogenous-current-cash Euler solver.
+
+The conditional row preserves the dependence of future income on today's state. An invariant-distribution expectation gives unconditional forecasts. The chosen end-of-period asset determines next cash through equation~\eqref{eq:07-budget}; this timing determines which continuation-policy arguments enter the update.
+
+The node $a_0=0$ determines the threshold $\bar m(z)=c_0(z)$. Below that threshold the household saves zero, so
+\begin{equation}
+ c(m,z)=m,\qquad 0<m\leq\bar m(z).\label{eq:07-binding}
+\end{equation}
+Append the constrained segment explicitly, using $(0,0)$ as a geometric interpolation anchor if needed. Utility and expectation evaluations use strictly positive consumption nodes. At the threshold the Euler equality and asset boundary both hold; below it the one-sided inequality selects zero saving, with equality possible at a degenerate point.
+
+In the concave saving problem, a monotone future consumption rule makes expected marginal utility decrease as $a_j$ rises. Its inverse therefore increases, and $m_j=a_j+c_j$ is increasing. This supports ordinary interpolation. Nonmonotone endogenous nodes call for a check of interpolation, update consistency, and economic concavity. In a nonconcave problem, retain candidate actions and values with the nodes so a global value comparison can select the maximizing branch.
+
+\begin{example}[A two-period solution]
+There is one remaining saving decision, next income is deterministic $y>0$, terminal consumption is $c'=Ra+y$, and utility is $\log c+\beta\log c'$. An endogenous asset node gives
+\[
+ c_j=\frac{Ra_j+y}{\beta R},\qquad
+ m_j=\left(1+\frac{1}{\beta}\right)a_j+\frac{y}{\beta R}.
+\]
+The threshold is $\frac{y}{\beta R}$. Solving for consumption yields
+\begin{equation}
+ c(m)=\min\left\{m,\frac{m+\frac{y}{R}}{1+\beta}\right\}.\label{eq:07-two-period}
+\end{equation}
+Above the threshold, discounted human wealth $\frac{y}{R}$ enters smoothing. Below it the desired borrowing is infeasible, and the optimal boundary choice consumes current cash. This exact piecewise rule tests both interpolation and boundary treatment.
+\end{example}
+
+
+
+With an invertible marginal condition and a convenient budget map, endogenous nodes recover the resources supporting each saving choice. Additional controls introduce additional equations, while fixed costs or discrete participation choices create multiple candidate branches. The extensions developed by \citet{BarillasFernandezVillaverde2007}, \citet{Fella2014}, and \citet{DruedahlJorgensen2017} combine endogenous grids with explicit constraint handling and value comparisons so that the chosen action maximizes the full objective.
+
+For the stated preferences and returns, the upper-tail consumption slope determines saving at high cash. Extending the final grid segment imposes that segment's slope on every richer household. Compare a larger domain, a justified tail rule, and the states visited in simulation to assess this extrapolation. Near the borrowing threshold, place nodes on each side of the slope change. The resulting representation preserves the constrained and interior decisions.
+
+A finite-horizon household solves backward from its terminal policy. An infinite-horizon household is computed by repeating the consumption update and checking the limiting candidate against feasibility and marginal conditions. Convergence belongs to that policy map. A bounded Bellman contraction establishes convergence of its specified value operator; a consumption-policy map needs its own argument. Damping preserves the economic fixed point when it preserves the update equation.
+
+
+An endogenous node records the current resource state supporting a chosen end-of-period asset under the first-order condition. With a given future consumption policy, define $H_z(a)=\beta R\sum_{z'}P_{zz'}[c^{old}(Ra+y(z'),z')]^{-\sigma}$. Its inverse marginal utility gives $c_z(a)=H_z(a)^{-\frac{1}{\sigma}}$, and current cash follows as $m_z(a)=a+c_z(a)$. Every such pair satisfies the interior Euler equation for that candidate continuation policy. The iteration updates the policy by recording which current resource state supports each chosen asset. At an economic fixed point, the continuation policy equals the updated policy.
+
+The slope calculation clarifies the ordering of endogenous nodes. Suppose the future consumption policy is differentiable and strictly increasing in cash at the points used by the expectation. Then
+\[
+ H_z'(a)=-\beta R^2\sigma\sum_{z'}P_{zz'}
+ [c^{old}(m',z')]^{-\sigma-1}c_m^{old}(m',z')<0.
+\]
+The derivative $c_z'(a)=-\frac{1}{\sigma} H_z(a)^{-\frac{1}{\sigma}-1}H_z'(a)$ is positive. Hence $m_z'(a)=1+c_z'(a)>1$. Inverting the node map gives an interior marginal propensity to consume
+\begin{equation}\label{eq:07-rev-egm-mpc}
+ \frac{dc}{dm}=\frac{c_z'(a)}{1+c_z'(a)}\in(0,1),
+ \qquad \frac{da}{dm}=\frac{1}{1+c_z'(a)}\in(0,1).
+\end{equation}
+The binding branch has $\frac{dc}{dm}=1$. Smooth utility and income therefore coexist with a policy kink generated by the asset boundary.
+
+The threshold is a current-resource value. At $a=0$, future cash is $y(z')$, independent of current cash under the stated return and income timing. Define $\bar m(z)=\left\{\beta R\sum_{z'}P_{zz'}[c^{old}(y(z'),z')]^{-\sigma}\right\}^{-\frac{1}{\sigma}}$. Below it, current marginal utility exceeds the expected marginal value of saving at zero assets. The one-sided condition selects $c=m$. Above it, the interior branch selects positive saving. At common future income nodes, state-dependent conditional transition rows can generate different borrowing thresholds.
+
+The exact two-date example consists of two linear segments joining continuously at $\frac{y}{\beta R}$: an interior branch with slope $\frac{1}{1+\beta}$ and a constrained branch $c=m$ with slope one. Keeping geometric interpolation anchors such as $(0,0)$ in a separate array from utility and expectation nodes preserves this kink at the join while ensuring that zero saving evaluates only positive future resource states $y(z')$.
+
+With a fixed adjustment cost or discrete participation, several actions can satisfy local first-order conditions. Carry each candidate's action, current reward, and continuation value with its endogenous node. Evaluating those values under common assumptions selects the global branch. Sorting only the cash coordinates loses the information required for that choice. In the concave benchmark, strict concavity supplies a single branch directly.
+
+\section{Conditional risk and expectation accuracy}
+
+
+For a Gaussian log-income autoregression, a finite chain can use nodes spanning several unconditional standard deviations and transition probabilities equal to normal probabilities between midpoint boundaries. If nodes are $z_j$ and midpoint boundaries are $b_j$, then
+\[
+ P_{ij}=\Phi\left(\frac{b_{j+1}-\rho z_i}{\sigma_z}\right)
+ -\Phi\left(\frac{b_j-\rho z_i}{\sigma_z}\right),
+\]
+with infinite outer boundaries and the appropriate intercept for a nonzero mean. This construction, associated with \citet{Tauchen1986}, makes rows sum to one up to rounding. Verification compares conditional persistence and tail transitions alongside stationary variance because these objects determine forecasts near a borrowing constraint.
+
+For Gaussian quadrature, transform the innovation nodes and weights into next-period income before integrating marginal utility. Near low consumption, that integrand has sharp curvature even when the rule exactly integrates low-order polynomials. Refine the integration with the asset grid fixed, then refine the asset grid with integration fixed. The two comparisons locate errors in risk evaluation and policy interpolation separately.
+
+For persistent income, verify the finite chain's mean, variance, autocorrelation, spell durations, and selected conditional probabilities against the specified process. A coarse chain can change how long households remain in adverse states and how often those states occur. These checks establish the accuracy of the stochastic approximation. Comparing the specified process with observed income is the subsequent empirical question.
+
+
+Conditional integration error is governed by the curvature of marginal utility. At fixed assets and current income, the integrand $[c(Ra+y(z'),z')]^{-\sigma}$ develops steep derivatives at low future consumption, placing heavy weight on adverse income draws. Matching moments of the income process therefore verifies only the shock approximation; validating the Euler expectation itself requires evaluating marginal utility near the borrowing threshold with finer quadrature or a more accurate distribution rule.
+
+A finite-state discretization can be checked through its implied conditional and unconditional moments. Given nodes $z$ and row $P_{i\cdot}$, its conditional mean is $\sum_jP_{ij}z_j$ and conditional variance is $\sum_jP_{ij}(z_j-\sum_kP_{ik}z_k)^2$. Its invariant probabilities determine its unconditional mean and variance. These quantities can be compared with the target autoregression at every current node. Large endpoint discrepancies indicate that truncation or coarse tail bins are altering the process where low-asset households are most exposed. Increasing only the number of central nodes can leave that endpoint problem intact.
+
+For Gaussian quadrature, the distribution convention determines the node scaling. If a rule integrates $\int e^{-x^2}f(x)\,dx$ with nodes $x_j$ and weights $w_j$, then an expectation under a standard normal innovation uses $\frac{1}{\sqrt\pi}\sum_jw_j f(\sqrt2x_j)$. A log-income innovation with standard deviation $\sigma_z$ evaluates future log income at its conditional mean plus $\sqrt2\sigma_zx_j$. Another quadrature convention can supply standard-normal nodes directly. Inspect the weight normalization and the first two implied moments before using either form in a solver to avoid a hidden factor of two in risk variance.
+
+A distributional tail can matter through feasibility as well as curvature. Positive lognormal income remains in the consumption domain at zero assets. An additive normal income process has unbounded negative support and can produce negative cash under a fixed borrowing limit. The latter model needs a feasible asset or transfer arrangement, a different income specification, or a documented truncation. Evaluate feasibility on the support of the economic distribution before choosing its finite integration rule. Positive selected quadrature nodes characterize that finite approximation's domain.
+
+The borrowing threshold depends jointly on patience, curvature, income persistence, minimum income, and the interest rate, while the observed mass at zero assets also reflects current population resources. Income transitions and consumption responses help separate these margins empirically, but the numerical threshold must be verified first: a misplaced regime boundary alters choices in ways that can otherwise be mistaken for structural parameters.
+
+\section{Decision errors and estimation errors}
+
+
+At an interior state define Euler-implied consumption
+\[
+ c_E=\left\{\beta R\sum_{z'}P_{zz'}[c(m',z')]^{-\sigma}\right\}^{-\frac{1}{\sigma}}.
+\]
+The ratio $\frac{c_E}{c}-1$ measures the discrepancy in current consumption units. A small unscaled marginal-utility residual can be misleading when marginal utility is large or small. At a binding limit, use feasibility and complementary slackness. A convenient normalized gap is $e=1-\frac{\beta R\E u'(c')}{u'(c)}$. Require $e\geq0$, $a\geq0$, and $ae=0$, within declared tolerances.
+
+Define the verification states to include the constraint and the tails reached by the policy experiment. Evaluate them off the solution grid with an independently finer integration rule. Weighting by the stationary distribution describes typical baseline accuracy; taking the maximum over the counterfactual domain describes the largest checked discrepancy. The domain and weighting establish which households each summary represents.
+
+Suppose the exact target is $m(\theta_0)$, the moment map is differentiable near $\theta_0$, its derivative $J$ has full column rank, and the weight matrix $W$ is positive definite on the column space of $J$. Let the numerical solver return $\widetilde m(\theta)=m(\theta)+e(\theta)$. For a small displacement $\Delta\theta$ and approximation error $e_0=e(\theta_0)$, the numerical moment residual is $J\Delta\theta+e_0$ to first order. Minimizing its weighted quadratic gives $J'W(J\Delta\theta+e_0)=0$. Solving yields
+\begin{equation}
+ \widetilde\theta-\theta_0\simeq
+ -(J'WJ)^{-1}J'We(\theta_0).\label{eq:07-numerical-bias}
+\end{equation}
+The weighted inverse amplifies numerical moment error along weakly informative parameter directions. Re-evaluate the final criterion or repeat estimation with a more accurate inner solution, then compare the resulting parameter and policy movement with the decision's relevant scale.
+
+
+
+A useful grid allocates resolution where the policy has curvature and where the experiment sends households. Uniform spacing can devote many nodes to a nearly linear wealthy region and leave few near the borrowing threshold. A transformation of an evenly spaced index can concentrate nodes near low assets, provided interpolation always uses the resulting economic coordinates. The transformation is a numerical design choice, so a refinement should vary it as well as the total number of nodes when threshold behavior matters.
+
+A stationary visitation distribution supplies a baseline weighting for this design. The reform can require a broader state domain. A transfer experiment can move cash on hand outside the baseline's frequently visited region. A credit contraction can move households toward a previously rare constraint. Construct a verification domain covering both baseline and alternative states, and include a margin for innovation tails. If a Gaussian shock has unbounded support, no finite grid covers every possible draw; a tail treatment and a documented approximation error are then necessary parts of the solution.
+
+With fixed $R$ and common timing, a constrained-versus-unconstrained saving comparison measures partial-equilibrium insurance effects. In general equilibrium, changed aggregate saving feeds back into returns and welfare through market clearing. The household solver supplies the fixed-price block of that larger calculation. A tax-financed transfer comparison also includes the future taxes in household continuation opportunities.
+
+With common initial states, financing, and a high-accuracy transition and reward system, evaluate the feasible actions of each candidate policy. The discounted value difference measures their decision performance under the same economic conditions. For log consumption and fixed labor, convert it to a uniform consumption equivalent using the discount and population convention of Chapter~\ref{ch:04}, putting the policy loss on an interpretable resource scale.
+
+On a coarse action grid, saving changes in steps as a parameter moves. Feeding those decisions into estimation can create flat regions and jumps in a moment criterion whose continuous counterpart is smooth. Refine the actions or compare a verified continuous-policy method while preserving actual constraint kinks. Movement under this numerical refinement identifies roughness introduced by the solver before the objective is interpreted as evidence about behavior.
+
+
+The consumption-unit residual has a local conversion to the normalized marginal gap. Let $d=\frac{c_E}{c}-1$ at an interior point. Since $c_E^{-\sigma}=\beta R\E u'(c')$, the normalized gap is $e=1-\left(\frac{c}{c_E}\right)^\sigma=1-(1+d)^{-\sigma}$. Differentiating at $d=0$ gives $e=\sigma d+O(d^2)$. Thus the same marginal-utility gap corresponds to different consumption errors across curvature values. Reporting an interpretable consumption ratio helps compare accuracy across calibrations. At a binding constraint, the Euler equality is replaced by the inequality and complementary product, so a nonzero $d$ is not by itself an error.
+
+A one-moment example puts the amplification in units. If $m(\theta)=a\theta$ with known $a\ne0$ and the numerical moment has additive error $e$, exact fitting gives $\widetilde\theta=\theta_0-\frac{e}{a}$. A small $|a|$ creates a large parameter change for a given moment discrepancy. A tolerance selected solely in asset or marginal-utility units has no automatic relation to this displacement. Evaluate the final criterion and policy object with a tighter inner solution, compare the movement with sampling uncertainty or the decision's relevant scale, and refine only where the discrepancy affects the conclusion.
+
+Off-grid verification should hold its sample separate from the solving nodes. A regular mesh can detect smooth interpolation error. Additional points close to the borrowing threshold test the kink and its regime classification. Tail points within the counterfactual domain assess unusual states that baseline stationary weights rarely visit. A distribution-weighted average reports typical accuracy for that distribution, and a maximum over the verification domain protects the state range. Retain both the domain and the weighting measure with the error summary so that each diagnostic has an assessable population.
+
+\section{Numerical workshop: an accuracy-controlled comparison}
+
+
+Start the workshop with the exact two-period saving problem. On common off-grid cash values, compare bounded maximization, an Euler root, and the endogenous-grid policy with the known threshold and consumption slopes. Each discrepancy can be located against an analytical answer.
+
+Next solve an infinite-horizon two-income-state saving model using value iteration and endogenous grids. Declare illustrative preferences, returns, income values, and transition probabilities, choosing $\beta R<1$ for the stationary saving illustration. Use the same feasible domain, then refine state nodes, action nodes, and expectation resolution separately. Compare consumption policies, savings, constrained-state Euler gaps, and computation time at a common accuracy target. Use common domains and tolerances when interpreting elapsed-time differences.
+
+For a discrete-action reference, assess its action-grid error through refinement. Save that assessment with the parameter choices, grid bounds, refinement sequence, stopping rule, and off-grid verification results.
+
+
+Hold the domain and expectation rule fixed while refining state interpolation. Then refine Bellman actions, improve integration independently, and extend the upper domain. At each stage compare policies and distribution summaries with the previous calculation. A final joint refinement checks their interaction.
+
+A comparison with endogenous grids also requires common economic prices. A policy evaluated at one return and a second policy evaluated at a return obtained from a different equilibrium can differ for economic reasons before any approximation error is present. Verify the household algorithms at fixed parameters and prices first. Insert the chosen household method into stationary market clearing only after those tests pass. Chapter~\ref{ch:21} then uses the policy and a distribution to solve for an equilibrium return, carrying the household feasibility and Euler diagnostics into that outer calculation.
+
+\input{chapters/ch07/teaching_figure.tex}
+
+\section{Further reading}
+
+
+\citet{Judd1998} develops approximation and dynamic-programming methods. \citet{Carroll2006} introduces endogenous grids; \citet{BarillasFernandezVillaverde2007,Fella2014,DruedahlJorgensen2017} extend the approach. \citet{Deaton1991} explains the economics of liquidity constraints.
+
+
+\section{Exercises}
+\label{exercises:ch07}
+\begin{exercise}[A constrained two-period policy]\label{ex:07-1}\exercisetag{D}{2}
+Derive equation~\eqref{eq:07-two-period} by direct maximization and by endogenous grids. Compute the threshold and consumption slopes. Verify the Euler-gap sign on the constrained branch.
+\end{exercise}
+\begin{exercise}[Interpolation and contraction]\label{ex:07-2}\exercisetag{D}{2}
+Show that convex-combination interpolation is nonexpansive in the sup norm. Use this fact to establish a contraction for a bounded finite-grid Bellman operator. Explain why negative interpolation weights invalidate this proof.
+\end{exercise}
+\begin{exercise}[A consumption error]\label{ex:07-3}\exercisetag{D}{2}
+For CRRA utility write the normalized Euler gap as a function of $\frac{c_E}{c}$. Linearize that relation near an interior optimum. Explain why an Euler equality error is inappropriate for a constrained optimum.
+\end{exercise}
+\begin{exercise}[Solver error in estimation]\label{ex:07-4}\exercisetag{D}{2}
+Derive equation~\eqref{eq:07-numerical-bias} from a weighted moment objective with full-column-rank $J$. In the scalar case $m(\theta)=a\theta$, determine how a constant moment error $e$ changes the estimate. Discuss the case of small $|a|$.
+\end{exercise}
+
+\begin{exercise}[A policy-improvement step]\label{ex:07-5}\exercisetag{D}{3}
+For a finite saving problem, show that $(I-\beta P_g)^{-1}$ has nonnegative entries. If $g^+$ is greedy with respect to $v_g$, prove $v_{g^+}\geq v_g$ and identify the condition under which the old policy is already optimal.
+\end{exercise}
+\begin{exercise}[The endogenous-grid slope]\label{ex:07-6}\exercisetag{D}{3}
+Assume a differentiable increasing future consumption policy and positive conditional probabilities. Derive the derivative of expected marginal utility with respect to the asset node. Prove the endogenous current cash nodes are increasing and derive equation~\eqref{eq:07-rev-egm-mpc}. Explain the slope change at the constraint.
+\end{exercise}
+\begin{exercise}[An operator approximation]\label{ex:07-7}\exercisetag{D}{3}
+Let two Bellman operators on a common complete domain be contractions with modulus at most $\beta<1$. If their difference at the exact fixed point is bounded by $\delta_h$, derive the fixed-point error bound. Combine it with a numerical residual $\epsilon$ for the approximate operator. State which additional assumptions are needed to use a linear-interpolation error of order $h^2$ in that bound.
+\end{exercise}
+\begin{exercise}[Quadrature and an income tail]\label{ex:07-8}\exercisetag{D}{2}
+A quadrature rule integrates $e^{-x^2}$ with weights summing to $\sqrt\pi$. Derive its standard-normal expectation scaling and the transformed log-income nodes with innovation standard deviation $\sigma_z$. Explain why accurate low-order income moments do not alone certify an Euler expectation near a borrowing limit, and identify the feasibility issue with unbounded additive normal income.
+\end{exercise}
+
+\chapteranswers{07}

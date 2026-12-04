@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="An offline reader for the definitions, proofs, results, and figures in Structural Estimation in Microeconomics.">
+<meta name="theme-color" content="#ffffff">
+<title>Structural Estimation in Microeconomics | Book companion</title>
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<style>
+:root{color-scheme:light;--ink:#20242a;--muted:#545c68;--blue:#203e6e;--link:#0f45ac;--rule:#d9dee7;--pale:#f3f6fa}
+*{box-sizing:border-box}body{margin:0;background:white;color:var(--ink);font:18px/1.68 "Iowan Old Style",Georgia,serif}a{color:var(--link);text-underline-offset:.16em}button,input,select,nav,.toolbar,.chapter-rail,.file-links{font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{color:var(--ink);background:white;border:1px solid #8793a4;border-radius:4px;padding:.55rem .7rem}button,a,summary{touch-action:manipulation}button{cursor:pointer}button:hover{background:var(--pale)}a:hover{color:#072d76}button[aria-pressed="true"]{color:white;background:var(--blue);border-color:var(--blue)}
+:focus-visible{outline:3px solid #c16c12;outline-offset:3px}.skip{position:fixed;top:-5rem;left:1rem;background:white;z-index:10;padding:.5rem}.skip:focus{top:1rem}
+header{max-width:1420px;margin:auto;padding:2.25rem 3rem 1.1rem}h1{font-weight:500;font-size:clamp(1.7rem,3.3vw,2.65rem);line-height:1.14;max-width:28ch;margin:0 0 1rem;text-wrap:balance}header p{color:var(--muted);max-width:70ch;margin:0}.top-line{display:flex;justify-content:space-between;gap:1rem;align-items:start}.locale{display:flex;gap:.25rem}
+.tabs{display:flex;gap:1.25rem;flex-wrap:wrap;margin-top:1.7rem;border-bottom:1px solid var(--rule);padding-bottom:.65rem}.tabs a{text-decoration:none;border-bottom:3px solid transparent;padding:.35rem .1rem}.tabs a[aria-current="page"]{color:var(--blue);border-color:var(--blue);font-weight:650}
+.toolbar{display:flex;gap:1rem;align-items:center;margin-top:1rem}.toolbar label{white-space:nowrap}.toolbar input{width:min(34rem,100%)}.toolbar output{color:var(--muted)}
+.layout{display:grid;grid-template-columns:16rem minmax(0,1fr);gap:3rem;max-width:1420px;margin:auto;padding:1.4rem 3rem 4rem}.chapter-rail{align-self:start;position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto;padding-right:1rem}.chapter-rail a{display:block;padding:.5rem .65rem;text-decoration:none;color:var(--muted);border-left:3px solid transparent}.chapter-rail a[aria-current="page"]{border-color:var(--blue);background:var(--pale);color:var(--blue)}.chapter-rail .chapter-number{display:block;color:var(--blue);font-size:.82rem}.mobile-chapter{display:none}
+main{min-width:0;max-width:100%;scroll-margin-top:1rem}.reading{max-width:76ch}h2{font-size:1.65rem;line-height:1.25;font-weight:500;margin:.15rem 0 1rem}h3{font-size:1.28rem;line-height:1.35;margin:1.8rem 0 .6rem;font-weight:600}h4{font-size:1.06rem;line-height:1.4;margin:1.5rem 0 .6rem}p{margin:.8rem 0 1rem}h2,h3,h4,[id]{scroll-margin-top:1.5rem}.source-links{display:flex;flex-wrap:wrap;gap:1rem;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--muted);margin-bottom:1.4rem}.source-notice{padding:.75rem 1rem;background:var(--pale);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.formal{border-left:3px solid var(--blue);padding:.05rem 0 .1rem 1.2rem;margin:1.8rem 0}.formal h3{margin-top:.5rem}.proof{margin:1rem 0 1.7rem;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:.5rem 0}.proof summary,details.answers>summary{cursor:pointer;color:var(--blue);font:600 15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.proof>div{padding:.25rem .8rem 0}.note{padding:.1rem 1.2rem;background:var(--pale);margin:1.5rem 0}.exercise{margin-top:1.6rem}.answers{margin-top:2rem}.reference-answer{padding-top:.5rem}.footnote{font-size:.9em;color:var(--muted)}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82em}code{overflow-wrap:anywhere}pre{padding:1rem;background:var(--pale);overflow:auto;line-height:1.5;white-space:pre;font-size:13px}.tex-command{color:var(--muted)}.math-source{max-width:100%}.katex-display{overflow-x:auto;overflow-y:hidden;padding:.2rem 0}.katex{font-size:1.07em}
+.table-scroll{overflow-x:auto;margin:1rem 0 1.8rem;max-width:100%}table{border-collapse:collapse;font-size:.92em;min-width:min(100%,34rem);font-variant-numeric:tabular-nums}th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--rule);padding:.55rem .8rem}th{border-top:2px solid var(--blue);font-weight:600;background:var(--pale)}.table-block{margin-bottom:3rem;content-visibility:auto;contain-intrinsic-size:auto 450px}.table-block h3{margin-top:0}
+figure{margin:1.5rem 0 2rem}figure img{display:block;width:100%;height:auto;max-width:900px;margin:auto}figcaption{font-size:.92em;color:var(--muted);margin-top:.7rem}.figure-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 2.5rem}.figure-gallery figure{margin:0;content-visibility:auto;contain-intrinsic-size:auto 450px}.figure-gallery h3{margin:.5rem 0}.file-links{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin-top:.7rem}.repository-entry{margin-bottom:2.8rem;content-visibility:auto;contain-intrinsic-size:auto 500px}.repository-entry ul{padding-left:1.2rem}.fallbacks td{font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.glossary-term{margin:1rem 0 1.5rem}.glossary-term h3{margin:0 0 .25rem}.results li{margin-bottom:1.4rem}.results p{font-size:.93em;margin:.3rem 0}.empty{color:var(--muted)}footer{border-top:1px solid var(--rule);max-width:1360px;margin:auto;padding:1.5rem 3rem 2.5rem;font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--muted)}
+html[lang="zh-Hans"] body{font-family:"Songti SC","Noto Serif CJK SC",Georgia,serif}html[lang="zh-Hans"] [lang="en"]{font-family:"Iowan Old Style",Georgia,serif}
+@media(max-width:960px){header{padding:1.5rem 1.25rem 1rem}.layout{grid-template-columns:minmax(0,1fr);padding:1rem 1.25rem 3rem}.chapter-rail{display:none}.mobile-chapter{display:block;width:100%;margin:1rem 0}.figure-gallery{grid-template-columns:minmax(0,1fr)}.toolbar{flex-wrap:wrap}.toolbar input{flex:1;min-width:10rem}.toolbar output{width:100%}footer{padding:1.5rem 1.25rem}.tabs{gap:.8rem}.top-line{gap:.6rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media print{.chapter-rail,.tabs,.toolbar,.locale,.mobile-chapter{display:none}.layout{display:block;padding:0}header,footer{padding:0}.reading{max-width:none}.proof>div{display:block}body{font-size:11pt}.table-block,.figure-gallery figure{content-visibility:visible}}
+</style>
+<script defer src="assets/vendor/katex/katex.min.js"></script>
+<script defer src="assets/vendor/katex/contrib/auto-render.min.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-ui="skip">Skip to reading</a>
+<header>
+<div class="top-line"><h1 data-ui="title">Structural estimation in microeconomics</h1><div class="locale" aria-label="Reading language"><button id="en" type="button" aria-pressed="true" aria-label="English">EN</button><button id="zh" type="button" aria-pressed="false" aria-label="Chinese">ZH</button></div></div>
+<p data-ui="intro">Follow the book's assumptions from identification and estimation into markets, dynamic choices, and policy.</p>
+<nav class="tabs" aria-label="Companion sections"><a href="#chapters/03" data-tab="chapters" data-ui="chapters">Chapters</a><a href="#tables" data-tab="tables" data-ui="tables">Tables</a><a href="#figures" data-tab="figures" data-ui="figures">Figures</a><a href="#notation" data-tab="notation" data-ui="notation">Notation</a><a href="#repository" data-tab="repository" data-ui="repository">Repository</a></nav>
+<div class="toolbar"><label for="search" data-ui="search">Search the book</label><input id="search" name="book-search" type="search" autocomplete="off" spellcheck="false"><output id="search-status" aria-live="polite"></output></div>
+<label class="mobile-chapter" for="chapter-select" data-ui="choose">Choose a chapter</label><select class="mobile-chapter" id="chapter-select" name="chapter"></select>
+</header>
+<div class="layout"><nav class="chapter-rail" id="chapter-rail" aria-label="Chapters"></nav><main id="main" tabindex="-1"></main></div>
+<footer><a href="../book/Structural_Estimation_in_Microeconomics.pdf" data-ui="book">Read the English PDF</a> &nbsp; <a href="../interactive_html/index.html#/" data-ui="course">Open the bilingual interactive course</a></footer>
+<script id="book-data" type="application/json"><!--BOOK_DATA--></script>
+<script>
+"use strict";
+const BOOK=JSON.parse(document.getElementById("book-data").textContent);
+const EN={title:"Structural estimation in microeconomics",intro:"Follow the book's assumptions from identification and estimation into markets, dynamic choices, and policy.",skip:"Skip to reading",chapters:"Chapters",tables:"Tables",figures:"Figures",notation:"Notation",repository:"Repository",search:"Search the book",choose:"Choose a chapter",chapter:"Chapter",chapterUnit:"",book:"Read the English PDF",course:"Open the bilingual interactive course",source:"Textbook source",answers:"Reference answers",foundations:"Structural models and the estimation workflow",glossary:"Terms and explanations",fallbacks:"Self-contained exercises",script:"Program",result:"Actual output",seed:"Seed",none:"No passages match this search.",matches:"matching chapters",clear:"Clear the search to return to reading.",examples:"Paired programs and notebooks",resources:"Chapter files",exercise:"Exercise",sourceNotice:""};
+let locale="en",route="chapters/03",localePromise=null;
+const main=document.getElementById("main"),search=document.getElementById("search");
+const escape=value=>String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ui=key=>(locale==="zh"&&window.COMPANION_ZH?.ui[key])||EN[key]||key;
+const chapterLabel=number=>locale==="zh"?ui("chapter")+number+ui("chapterUnit"):ui("chapter")+" "+number;
+const title=c=>locale==="zh"?(window.COMPANION_ZH?.chapters[c.id]||c.title):c.title;
+const file=(path,label)=>'<a href="../'+escape(path)+'" class="file-link"><code translate="no">'+escape(label||path)+'</code></a>';
+const sourceNotice=()=>locale==="zh"?'<p class="source-notice">'+ui("sourceNotice")+'</p>':"";
+function mathRender(){
+ if(!window.renderMathInElement)return;
+ renderMathInElement(main,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],macros:BOOK.macros,throwOnError:false,strict:"ignore",ignoredTags:["script","noscript","style","textarea","pre","code","option"]});
+ main.dataset.mathReady="true";
+}
+function chrome(){
+ document.documentElement.lang=locale==="zh"?"zh-Hans":"en";
+ document.title=locale==="zh"?ui("documentTitle"):"Structural Estimation in Microeconomics | Book companion";
+ document.querySelectorAll("[data-ui]").forEach(el=>{el.textContent=ui(el.dataset.ui);});
+ document.getElementById("en").setAttribute("aria-pressed",String(locale==="en"));
+ document.getElementById("zh").setAttribute("aria-pressed",String(locale==="zh"));
+ const current=route.split("/")[1];
+ document.getElementById("chapter-rail").innerHTML=BOOK.chapters.map(c=>'<a href="#chapters/'+c.id+'" '+(c.id===current?'aria-current="page"':"")+'><span class="chapter-number">'+chapterLabel(c.chapter)+'</span>'+title(c)+'</a>').join("");
+ const select=document.getElementById("chapter-select");select.innerHTML=BOOK.chapters.map(c=>'<option value="'+c.id+'">'+c.chapter+". "+title(c)+'</option>').join("");select.value=current||"03";
+ document.querySelectorAll("[data-tab]").forEach(a=>{a.removeAttribute("aria-current");if(a.dataset.tab===route.split("/")[0])a.setAttribute("aria-current","page");});
+}
+function chapterView(id){
+ const c=BOOK.chapters.find(c=>c.id===id)||BOOK.chapters[2];
+ return '<article class="reading"><h2>'+chapterLabel(c.chapter)+": "+title(c)+'</h2><div class="source-links"><a href="../interactive_html/index.html?lang='+locale+'#/ch/'+c.id+'">'+ui("course")+'</a>'+file(c.source,ui("source"))+'</div>'+sourceNotice()+'<div lang="en" class="textbook-source">'+c.html+'</div><details class="answers"><summary>'+ui("answers")+'</summary><div lang="en">'+c.answers+'</div></details></article>';
+}
+function tableView(){
+ return '<h2>'+ui("tables")+'</h2>'+sourceNotice()+BOOK.tables.map(t=>'<div data-chapter="'+t.chapter+'" lang="en"><p><a href="#chapters/'+String(t.chapter).padStart(2,"0")+'">'+chapterLabel(t.chapter)+'</a></p>'+t.html+'</div>').join("");
+}
+function figureView(){
+ return '<h2>'+ui("figures")+'</h2>'+sourceNotice()+'<div class="figure-gallery">'+BOOK.figures.map(f=>'<figure id="'+f.id+'"><h3><a href="#chapters/'+String(f.chapter).padStart(2,"0")+'">'+chapterLabel(f.chapter)+'</a>: '+escape(f.title)+'</h3><img src="'+f.exports.svg+'" width="'+f.width+'" height="'+f.height+'" alt="'+escape(f.title)+'" loading="lazy"><figcaption lang="en">'+f.caption+'</figcaption><div class="file-links">'+Object.entries(f.exports).map(([kind,path])=>'<a href="'+path+'" download>'+kind.toUpperCase()+'</a>').join("")+file(f.source,ui("source"))+f.data.map((path,i)=>file(path,"Data "+(i+1))).join("")+'</div></figure>').join("")+"</div>";
+}
+function notationView(){
+ const terms=BOOK.glossary.map(term=>'<section class="glossary-term"><h3>'+escape(term.en)+'</h3><p>'+escape(locale==="zh"?(window.COMPANION_ZH?.glossary[term.key]||term.explanation):term.explanation)+'</p></section>').join("");
+ return '<article class="reading"><h2>'+ui("notation")+'</h2><h3>'+ui("glossary")+'</h3>'+terms+sourceNotice()+'<div lang="en">'+BOOK.notation+'</div><h3>'+ui("foundations")+'</h3><div lang="en">'+BOOK.foundations+'</div></article>';
+}
+function repositoryView(){
+ return '<h2>'+ui("repository")+'</h2><p>'+(locale==="zh"?ui("permissions"):"The code, notebooks, and readers are included in this working copy. No public repository URL has been assigned. Redistribution terms for the manuscript, code, Rust course file, and SCF extracts remain pending; public access to a source dataset does not establish permission to redistribute its teaching extract.")+'</p>'+BOOK.repository.map(c=>{
+ const p=BOOK.chapters.find(x=>x.chapter===c.chapter);
+ const resources=[c.book_entry,c.code_entry,c.notebook,...(c.canonical_modules||[]),...(c.data||[]).flatMap(x=>x.paths||[]),...(c.generated_outputs||[]),...(c.referenced_resources||[]),...(c.printed_resources||[]).map(x=>x.path),...(c.figures||[]).flatMap(x=>[x.tikz_source,x.python_source,x.pdf,x.png,x.svg])].filter(Boolean);
+ const pairs=(c.examples||[]).map(x=>'<li>'+escape(x.title)+'<div class="file-links">'+file(x.python_source,"Python")+file(x.notebook,"Notebook")+(x.generated_data?file(x.generated_data,ui("result")):"")+'</div></li>').join("");
+ const fallbacks=(c.exercise_fallbacks||[]).map(x=>'<tr><td>'+escape(x.exercise)+'</td><td><code translate="no">'+x.seed+'</code></td><td>'+file(x.script,ui("script"))+'</td><td>'+file(x.result,ui("result"))+'</td></tr>').join("");
+ return '<section class="repository-entry" id="book-repo-ch'+String(c.chapter).padStart(2,"0")+'"><h3><a href="#chapters/'+p.id+'">'+chapterLabel(c.chapter)+": "+title(p)+'</a></h3><h4>'+ui("examples")+'</h4><ul>'+pairs+'</ul><details><summary>'+ui("resources")+'</summary><ul>'+[...new Set(resources)].map(path=>'<li>'+file(path)+'</li>').join("")+'</ul></details>'+(fallbacks?'<h4>'+ui("fallbacks")+'</h4><div class="table-scroll"><table class="fallbacks"><thead><tr><th scope="col">'+ui("exercise")+'</th><th scope="col">'+ui("seed")+'</th><th scope="col">'+ui("script")+'</th><th scope="col">'+ui("result")+'</th></tr></thead><tbody>'+fallbacks+'</tbody></table></div>':"")+'</section>';
+ }).join("");
+}
+const plain=html=>{const div=document.createElement("div");div.innerHTML=html;return div.textContent;};
+const SEARCH=BOOK.chapters.map(c=>({chapter:c,text:plain(c.html+" "+c.answers)}));
+function searchView(query){
+ const needle=query.toLocaleLowerCase();const found=SEARCH.filter(x=>(x.chapter.title+" "+x.text).toLocaleLowerCase().includes(needle));
+ document.getElementById("search-status").textContent=found.length+" "+ui("matches");
+ if(!found.length)return '<h2>'+ui("search")+'</h2><p class="empty">'+ui("none")+'</p><p>'+ui("clear")+'</p>';
+ return '<h2>'+ui("search")+'</h2><ol class="results">'+found.map(x=>{const pos=x.text.toLocaleLowerCase().indexOf(needle);const start=Math.max(0,pos-90);return '<li><a href="#chapters/'+x.chapter.id+'" data-search-result>'+chapterLabel(x.chapter.chapter)+": "+title(x.chapter)+'</a><p lang="en">'+escape(x.text.slice(start,start+330))+'</p></li>';}).join("")+'</ol>';
+}
+function render(){
+ main.dataset.mathReady="false";main.dataset.route=route;
+ chrome();const query=search.value.trim();
+ main.innerHTML=query?searchView(query):route.startsWith("chapters/")?chapterView(route.split("/")[1]):route==="tables"?tableView():route==="figures"?figureView():route==="notation"?notationView():repositoryView();
+ if(!query)document.getElementById("search-status").textContent="";
+ mathRender();
+}
+async function changeLocale(next){
+ if(next==="zh"&&!window.COMPANION_ZH){
+  if(!localePromise)localePromise=new Promise((resolve,reject)=>{const script=document.createElement("script");script.src="i18n/zh.js";script.onload=resolve;script.onerror=reject;document.head.append(script);});
+  await localePromise;
+ }
+ const opened=[...main.querySelectorAll("details")].map((el,i)=>el.open?i:-1).filter(i=>i>=0),position=window.scrollY;
+ locale=next;render();opened.forEach(i=>{const el=main.querySelectorAll("details")[i];if(el)el.open=true;});window.scrollTo(0,position);
+}
+function navigate(){
+ const hash=location.hash.slice(1)||"chapters/03";
+ if(hash.startsWith("book-")){
+  const c=BOOK.chapters.find(c=>c.html.includes('id="'+hash+'"')||c.answers.includes('id="'+hash+'"'));
+  if(c)route="chapters/"+c.id;else if(hash.startsWith("book-repo"))route="repository";else route="notation";
+  render();requestAnimationFrame(()=>document.getElementById(hash)?.scrollIntoView());return;
+ }
+ if(hash==="main"){main.focus();return;}
+ route=/^(chapters\/\d{2}|tables|figures|notation|repository)$/.test(hash)?hash:"chapters/03";render();
+}
+document.getElementById("en").addEventListener("click",()=>changeLocale("en"));
+document.getElementById("zh").addEventListener("click",()=>changeLocale("zh"));
+document.getElementById("chapter-select").addEventListener("change",e=>{search.value="";location.hash="chapters/"+e.target.value;});
+let searchTimer;search.addEventListener("input",()=>{clearTimeout(searchTimer);searchTimer=setTimeout(render,130);});
+search.addEventListener("keydown",e=>{if(e.key==="Escape"){search.value="";render();}});
+main.addEventListener("click",e=>{if(e.target.closest("[data-search-result]"))search.value="";});
+document.querySelector(".tabs").addEventListener("click",()=>{search.value="";});
+window.addEventListener("hashchange",navigate);
+window.addEventListener("DOMContentLoaded",()=>{
+ navigate();
+ if(new URLSearchParams(location.search).get("lang")==="zh")changeLocale("zh");
+});
+window.BOOK_COMPANION={data:BOOK,render,changeLocale,get locale(){return locale;},get route(){return route;}};
+</script>
+</body>
+</html>

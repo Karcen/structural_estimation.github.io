@@ -1,0 +1,80 @@
+{
+  "canonical_implementation": "code/ch16/deaton.py",
+  "constrained_threshold": {
+    "1": 3.7177657101093784,
+    "10": 4.408729662149833,
+    "24": 5.515440238795035
+  },
+  "consumption_period1": {
+    "20.0": 6.042092365367018,
+    "5.0": 4.174656913144808,
+    "50.0": 8.210367648944015
+  },
+  "euler_endogenous_period1": {
+    "maximum_absolute": 5.551115123125783e-17,
+    "maximum_relative": 4.426675464546171e-16
+  },
+  "euler_fixed_wealth": {
+    "1": {
+      "maximum_absolute": 0.0017721383715788575,
+      "maximum_relative": 0.0068205260605177,
+      "median_relative": 1.014362244935014e-06,
+      "wealth_at_maximum": 4.380588053008284
+    },
+    "10": {
+      "maximum_absolute": 0.0011548809426202566,
+      "maximum_relative": 0.0052288280012226665,
+      "median_relative": 2.0347449345769237e-07,
+      "wealth_at_maximum": 4.736686013839083
+    }
+  },
+  "exercise": "16.9",
+  "mean_preserving_comparison": {
+    "analytical_mean": "exp(income_const + age profile + sigma^2/2)",
+    "intercept_increase": 0.03125,
+    "riskless_income_const": 0.78125,
+    "riskless_sigma": 0.0,
+    "risky_income_const": 0.75,
+    "risky_sigma": 0.25
+  },
+  "mpc_period1": {
+    "20.0": 0.08163615832833862,
+    "5.0": 0.2568182206615023,
+    "50.0": 0.06956818415155343
+  },
+  "parameters": {
+    "beta": 0.95,
+    "grid": 100,
+    "income_age": 0.04,
+    "income_age_squared": 0.0004,
+    "income_const": 0.75,
+    "interest_rate": 0.05,
+    "max_wealth": 75.0,
+    "periods": 25,
+    "quadrature": 10,
+    "sigma": 0.25
+  },
+  "precautionary": {
+    "gap_at_wealth": {
+      "20.0": 0.11467672511905747,
+      "5.0": 0.2927059498797133,
+      "50.0": 0.034171727214991066
+    },
+    "maximum_gap": 0.33605173357976437,
+    "wealth_at_maximum": 4.3
+  },
+  "saving_rate_period1": {
+    "20.0": 0.6978953817316491,
+    "5.0": 0.16506861737103828,
+    "50.0": 0.8357926470211197
+  },
+  "seed": 20262119,
+  "simulation": {
+    "households": 500,
+    "mean_terminal_wealth": 6.902876850862825,
+    "median_terminal_wealth": 6.8620813902074875,
+    "median_wealth_all_periods": 9.10082088677076,
+    "periods": 25,
+    "share_below_one": 0.024
+  }
+}

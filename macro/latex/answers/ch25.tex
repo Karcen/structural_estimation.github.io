@@ -1,0 +1,108 @@
+\section{Chapter 25: Firm dynamics, misallocation, and environmental policy}\label{answers:ch25}
+
+\begin{referenceanswer}{25.1}
+Assume $p,w,z>0$ and $0<\alpha<1$. The variable-profit derivative is $p\alpha zn^{\alpha-1}-w$, and the second derivative is negative for positive labor. The marginal product tends to infinity at zero and to zero at large labor. These properties give a unique interior maximizer. Rearranging its first-order condition yields
+\[
+ n^{1-\alpha}=\frac{\alpha pz}{w},\qquad
+ n=\left(\frac{\alpha pz}{w}\right)^{\frac{1}{1-\alpha}}.
+\]
+Multiplication of the first-order condition by $n$ gives $wn=\alpha pzn^\alpha$. Substitute this identity into sales less the wage bill and fixed cost:
+\[
+ \pi=pzn^\alpha-\alpha pzn^\alpha-f
+ =(1-\alpha)pz\left(\frac{\alpha pz}{w}\right)^{\frac{\alpha}{1-\alpha}}-f.
+\]
+The exit option gives $V\geq0$ at every state. Expected continuation is therefore nonnegative. If $\pi>0$, the operating alternative $\pi+\beta PV$ is strictly positive and dominates exit. A state with $\pi<0$ also operates whenever $\beta PV> -\pi$. The decision compares total operating value with zero, so continuation can sustain a current operating loss. At exact equality either action attains the same value. The population law needs a stated tie-breaking rule because the indifferent state can have positive mass. Independent destruction replaces $\beta$ by $\beta(1-\delta_f)$ in this comparison and leaves the static labor calculation unchanged under destruction after production.
+\end{referenceanswer}
+
+\begin{referenceanswer}{25.2}
+Exit occurs before production, and the requested measure includes current entrant draws. With no independent destruction, the incumbent transition is
+\[
+ S=\begin{pmatrix}0&0\\0.2&0.8\end{pmatrix}.
+\]
+The zero first row removes all potential firms in state one before they enter next period's incumbent population. The stationary equation $\mu=S^{\mathsf T}\mu+\nu$ becomes
+\[
+ \mu_1=0.2\mu_2+\frac12,\qquad
+ \mu_2=0.8\mu_2+\frac12.
+\]
+The second equation gives $0.2\mu_2=\frac12$, so $\mu_2=\frac52$. Substitute into the first to obtain $\mu_1=1$. Total potential-firm mass is $\frac72$; active mass is $\frac52$. Exit mass equals the state-one potential mass, namely one. It consists of $\frac12$ unfavorable current entrant draws and $0.2\times\frac52=\frac12$ previous operators whose productivity moved to state one. Entry mass is one, so the flow balance holds.
+
+Normalization gives potential-firm composition probabilities $(\frac27,\frac57)$. Aggregate labor, output, and entry-exit flows use the original mass scale $\mu$. Normalizing the active measure gives all active mass in state two, which is another well-defined composition statistic with a different conditioning event.
+\end{referenceanswer}
+
+\begin{referenceanswer}{25.3}
+Put $t=\tau_E\xi\in[0,1)$. Conditional profit maximization equates the wage with the effective revenue marginal product. Because $\alpha=\frac12$, labor shares are proportional to the squares of effective productivity. The clean plant has effective productivity one, and the dirty plant has $2(1-t)$. Labor clearing therefore gives
+\[
+ n_1=\frac{5}{1+4(1-t)^2},\qquad
+ n_2=\frac{20(1-t)^2}{1+4(1-t)^2}.
+\]
+Their sum is five. Equal employment requires $4(1-t)^2=1$. Since $1-t$ is positive on the domain, its admissible solution is $t=\frac12$. At zero tax the allocation is $(1,4)$ and maximizes gross output for the specified technologies. At $t=\frac12$ it is $(\frac52,\frac52)$.
+
+For constant marginal environmental damage $d_E$, the social gross benefit net of damage is $\sqrt{n_1}+2(1-d_E\xi)\sqrt{n_2}$. When $\tau_E=d_E$ and tax receipts are transfers, private effective productivities coincide with this objective's coefficients. The induced allocation then maximizes that net objective subject to the same labor resource. Gross physical production can decline because the gross-output optimum assigns greater weight to dirty output. The welfare conclusion follows from the specified damage and transfer treatment. The physical technologies and labor allocation determine gross production.
+\end{referenceanswer}
+
+\begin{referenceanswer}{25.4}
+At fixed demand and unlimited generation, every unit shifted from region two to region one saves twenty. The largest feasible cheap export is the smaller of line capacity and region-two demand. Thus for $0\leq F\leq2$, $x=F$, $q_1=1+F$, and $q_2=2-F$. Substituting into costs gives
+\[
+ C(F)=10(1+F)+30(2-F)=70-20F.
+\]
+For $F\geq2$, take $x=2$, $q_1=3$, and $q_2=0$. Cost is thirty. The marginal operating benefit of extra line capacity is twenty for $0<F<2$ and zero for $F>2$. At two the left and right derivatives differ. A discrete expansion is valued by the cost difference over its actual endpoints.
+
+These results hold the generation technologies and their capacities fixed. An entry-adjusted comparison requires construction and retirement costs, availability by date, expectations of future nodal prices, discounting, and the equilibrium entry conditions. It also requires the transmission construction cost and the treatment of environmental damages. New capacity changes the marginal generating unit and congestion hours, so revenue per renewable unit must be recomputed in the new dispatch equilibrium. Valuing all future units at the original price gap would keep a price that the policy itself changes.
+\end{referenceanswer}
+
+\begin{referenceanswer}{25.5}
+Survival after current production is $0.9$. A surviving operator moves to state one with probability $0.2$ and state two with probability $0.8$. The substochastic matrix is
+\[
+ S=\begin{pmatrix}0&0\\0.18&0.72\end{pmatrix}.
+\]
+For a unit entrant flow, the equations are $\widehat\mu_2=0.72\widehat\mu_2+\frac12$ and $\widehat\mu_1=0.18\widehat\mu_2+\frac12$. Hence
+\[
+ \widehat\mu_2=\frac{25}{14},\qquad
+ \widehat\mu_1=\frac{23}{28}.
+\]
+Labor demand per entrant is $3\widehat\mu_2=\frac{75}{14}$. The entry flow clearing labor one is $M=\frac{14}{75}$. Actual active mass is $M\widehat\mu_2=\frac13$, giving labor demand one exactly.
+
+Immediate rejection of unfavorable entrant draws is $\frac{M}{2}=\frac7{75}$. Surviving current operators that arrive in the exit state contribute $0.18\times\frac13=\frac3{50}$. Independent destruction of current operators contributes $0.1\times\frac13=\frac1{30}$. Adding these flows gives
+\[
+ \frac7{75}+\frac3{50}+\frac1{30}
+ =\frac{14}{75}=M.
+\]
+The second and third flows are disjoint because the transition to the low state is conditional on survival. Multiplying the low-state transition by one and adding destruction separately would count some destroyed firms a second time. The explicit timing prevents that error and establishes stationary entry-exit balance.
+\end{referenceanswer}
+
+\begin{referenceanswer}{25.6}
+Assume the active set is fixed, $S$ is differentiable in the parameter, and its spectral radius remains below one in the neighborhood. Differentiate stationarity with $M$ and $\nu$ fixed:
+\[
+ -(S_\theta^{\mathsf T})\mu+(I-S^{\mathsf T})\mu_\theta=0.
+\]
+Invertibility gives
+\[
+ \mu_\theta=(I-S^{\mathsf T})^{-1}S_\theta^{\mathsf T}\mu.
+\]
+In implementation this is a linear solve with right-hand side $S_\theta^{\mathsf T}\mu$. It accounts for the additional future occupation produced by a transition change applied to the original stationary measure.
+
+For one state with survival $s$, stationarity is $\mu=s\mu+M$, so $\mu=\frac{M}{1-s}$ and $\frac{d\mu}{ds}=\frac{M}{(1-s)^2}$. Its elasticity is $\frac{s}{1-s}$. Long survival increases both the baseline occupation measure and the persistence of the marginal extra survivors. The resulting amplification diverges as survival approaches one. At $s=1$ and $M>0$, a finite stationary measure cannot satisfy entry balance. A policy that changes the active set also changes the differentiability premises. Its full effect is obtained by resolving operation and stationarity in the new regime.
+\end{referenceanswer}
+
+\begin{referenceanswer}{25.7}
+With fixed $E=4$, the plant minimizes $b^2+\tau_E(4-b)$ over $b\in[0,4]$. The derivative is $2b-\tau_E$, and strict convexity gives the unconstrained minimum $b=\frac{\tau_E}{2}$. Projection onto the physical interval gives $b^*=\min\{4,\frac{\tau_E}{2}\}$ for nonnegative tax rates. For $0\leq\tau_E\leq8$, remaining emissions, tax payment, and private compliance expenditure are
+\[
+ 4-\frac{\tau_E}{2},\qquad
+ 4\tau_E-\frac{\tau_E^2}{2},\qquad
+ 4\tau_E-\frac{\tau_E^2}{4},
+\]
+respectively. The last expression adds resource cost $\frac{\tau_E^2}{4}$ to the tax payment. At rates above eight, abatement is four, emissions and tax payment are zero, and private expenditure is sixteen.
+
+Under fixed baseline emissions, constant marginal damage equal to $\tau_E$, full enforcement, rebated receipts, and no additional fiscal distortion, the social resource-and-damage cost is $b^2+\tau_E(4-b)$. The transfer itself is absent from social resources; the second term now represents environmental damage. The same mathematical minimization gives the same abatement choice. The charge therefore decentralizes the static social choice under the stated resource and damage account.
+\end{referenceanswer}
+
+\begin{referenceanswer}{25.8}
+At every future date, nameplate capacity produces one in the low-price state and zero in the high-price state. Expected revenue is therefore $\frac12(10\times1)+\frac12(30\times0)=5$. The construction date is zero, and production begins at date one. Discounting the stationary expected revenue gives gross entry value
+\[
+ V_R=\sum_{t=1}^{\infty}\beta^t5=\frac{5\beta}{1-\beta}.
+\]
+Free entry compares this quantity with the date-zero construction cost. The mean price is twenty and mean availability is $\frac12$, so their product is ten. Multiplying those means would give $\frac{10\beta}{1-\beta}$ and overstate value by a factor of two.
+
+The discrepancy is the covariance term in $\E[pa]=\E[p]\E[a]+\Cov(p,a)$. Here $\Cov(p,a)=5-10=-5$: production arrives in the low-price state. An annual average price and average capacity factor do not recover that joint pattern. Transmission or competing entry can change the pattern, so entry value needs the expected joint distribution in the policy equilibrium. Independence across future states simplifies the repeated expectation; the value calculation also works with any stationary joint distribution having the same conditional revenue and discounting assumptions.
+\end{referenceanswer}
+\answerexerciseslink{25}

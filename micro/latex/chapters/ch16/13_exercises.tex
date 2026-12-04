@@ -1,0 +1,119 @@
+\section{Exercises}
+\label{sec:ch18-exercises}\label{exercises:ch16}
+
+\subsection{Interpretation and derivation}
+
+\begin{exercise}[Contraction properties]\label{ex:ch16:01}
+For $p=\operatorname{logistic}(\alpha+\gamma_{\mathrm{coord}} p)$, show that $|\gamma_{\mathrm{coord}}|<4$ is sufficient for contraction. Compute the fixed points at $(\alpha,\gamma_{\mathrm{coord}})=(-3,6)$ and explain why taking $\beta$ to zero cannot guarantee uniqueness for arbitrary strategic payoff effects.
+\end{exercise}
+
+\begin{exercise}[Hotz--Miller inversion in games]\label{ex:ch16:02}
+Derive the Hotz--Miller inversion \eqref{eq:ch18-hotz-miller-game} for a two-player game with binary actions and discrete states, and express the continuation value difference in terms of the CCPs and transition probabilities.
+\end{exercise}
+
+\begin{exercise}[Strategic complementarity and multiplicity]\label{ex:ch16:03}
+Consider a two-firm investment game with flow profit $\pi_i(a_i,a_{-i})=\theta_0 a_i+\theta_c a_i a_{-i}$ and $\theta_c>0$. Characterize the pure-strategy equilibria and show that two strict coordination equilibria require $-\theta_c<\theta_0<0$. Explain why large $\theta_c$ alone is insufficient, and examine whether full-support private shocks make the policy map a contraction in Proposition~\ref{prop:ch18-unique-ccp}.
+\end{exercise}
+
+\begin{exercise}[Identification via exclusion restrictions]\label{ex:ch16:04}
+In the airline entry model \eqref{eq:ch18-airline-profit}, suppose we observe route distance and population but not experience or incumbent status. Explain why variation in potential entrants alone does not identify the entry cost $\theta_5$, and state the observation, exclusion, initial-condition, and rank restrictions needed to separate entry costs from competition and persistent profitability.
+\end{exercise}
+
+\begin{exercise}[Welfare in dynamic games]\label{ex:ch16:05}
+Construct a dynamic oligopoly example in which MPE investment differs from the investment chosen by a planner maximizing total discounted surplus. Identify the externality, compare the two decision rules, and state when the MPE is efficient.
+\end{exercise}
+
+\subsection{Computation and reproducibility}
+
+\begin{exercise}[Implement policy iteration]\label{ex:ch16:06}
+Implement the best-response iteration of Section~\ref{sec:ch18-simulated-example} with each inner problem solved by policy evaluation and improvement, and compare it with the fixed-profile improvement in Algorithm~\ref{alg:ch18-policy-iteration}. Check that uniform initial CCPs recover the reported equilibrium, and plot $\|\mathbf{p}^{(k)}-\mathbf{p}^{(k-1)}\|$ against $k$.
+\end{exercise}
+
+\begin{exercise}[Stage 1 CCP estimation]\label{ex:ch16:07}
+Using the simulated data of Section~\ref{sec:ch18-simulated-example}, estimate CCPs by cell frequencies (as in \eqref{eq:ch18-sim-stage1}), logit regression with polynomial terms in $(\omega_i,\omega_{-i})$, and kernel regression with cross-validated bandwidth. Compare bias, variance, and mean squared error, and report which performs best.
+\end{exercise}
+
+\begin{exercise}[NPL iteration]\label{ex:ch16:08}
+Implement the NPL algorithm (Section~\ref{sec:ch18-equilibrium-fixed-point}) from the stage-1 CCP estimates. Track $\hat{\theta}^{(k)}$ and $\hat{\mathbf{p}}^{(k)}$, report the iterations needed to converge, and compare the NPL estimates with the two-step estimates.
+\end{exercise}
+
+\begin{exercise}[BBL alternative policies]\label{ex:ch16:09}
+For the simulated capacity game, construct five alternative investment policies, including always invest, never invest, and three state-dependent rules. Implement the BBL objective \eqref{eq:ch18-bbl-objective} with $M=500$ draws and $T=50$ periods, compare it with exact fixed-policy evaluation, and state how you handle the discounted tail. Which alternatives generate the largest violations at the true parameters? At parameters far from the truth?
+\end{exercise}
+
+\begin{exercise}[Equilibrium multiplicity check]\label{ex:ch16:10}
+For the simulated duopoly, re-run the policy iteration from initial CCPs of 0.1, 0.5, and 0.9 in every state. Do all three converge to the same equilibrium? If not, characterize the differences and their implications for estimation.
+\end{exercise}
+
+\begin{exercise}[Bootstrap inference]\label{ex:ch16:11}\label{ex:ch18-bootstrap}
+Implement the bootstrap for the iterated minimum-distance estimator: resample markets with replacement, re-estimate stage-1 CCPs and stage-2 parameters, and repeat $B=200$ times. Report bootstrap standard errors, compare them with analytic standard errors if available, and construct 95\% percentile confidence intervals.
+\end{exercise}
+
+\subsection{Counterfactual analysis}
+
+\begin{exercise}[Merger simulation]\label{ex:ch16:12}
+Design, without assigning empirical estimates, an airline merger counterfactual with a 10\% operating-cost reduction. Specify the ownership crosswalk, merged states, action set, payoff units, and selection rule, and state which required objects come from the T-100 pipeline and which need other data. Explain why increasing profit by 10\% is not generally the same experiment as reducing costs by 10\%.
+\end{exercise}
+
+\begin{exercise}[Entry subsidy]\label{ex:ch16:13}
+Using the simulated duopoly, introduce a subsidy $s=0.5$ conditional on investment when $\omega_i\le1$. Solve the new equilibrium and compare transition paths from the same uniform initial distribution on $\{0,1,2,3,4\}^2$, including invariant capacity distributions and investment rates. For a monetary welfare calculation, set $CS_t=\omega_{1t}+\omega_{2t}$, exclude private preference shocks, and finance the subsidy with lump-sum transfers: add it to firms' payoffs and subtract the same public expenditure from the welfare account. Explain the signs of the computed effects.
+\end{exercise}
+
+\begin{exercise}[Technological change]\label{ex:ch16:14}
+Reduce the investment cost $\theta_2$ from 8 to 6 while holding $\delta=0.5$ and $\sigma_\varepsilon=10$ fixed. Starting from the common initial distribution in Section~\ref{sec:ch18-simulated-example}, solve the new equilibrium and compare the paths and invariant means of capacity and investment. Derive the probability at $(4,4)$ and explain why investment can change there even though the post-investment stock stays at the cap, and whether the state process supports an absorbing-cap interpretation or exit-driven overshooting.
+\end{exercise}
+
+\begin{exercise}[Static versus dynamic comparison]\label{ex:ch16:15}
+Using the observed T-100 pipeline, reconstruct the entry and exit exposures at thresholds of 1, 15, and 30 departures, and compare the fitted predictor with smoothed persistence on the held-out months. Explain why neither the lagged-own coefficient nor the difference in log scores identifies a dynamic sunk entry cost, and what additional design would permit a static--dynamic structural comparison.
+\end{exercise}
+
+\begin{exercise}[Welfare analysis]\label{ex:ch16:16}
+Use the monetary surplus specification $CS_t=\alpha(\omega_{1t}+\omega_{2t})$ and $W=E\sum_{t=0}^\infty\beta^t(CS_t+\sum_i\pi_{it})$, where the displayed $\pi_i$ contains deterministic operating profits and investment costs and private preference shocks are excluded. Set $\alpha=1$, use the uniform initial population on all 25 states, compute equilibrium surplus and the planner's rule, and quantify their difference. Explain what would change if the private shocks represented social utility or real resource costs.
+\end{exercise}
+
+\begin{exercise}[Information disclosure and identification]\label{ex:ch16:17}\label{ex:ch18-information}
+Consider an extension of the chapter's public-state model in which each firm observes rival capacity only through a noisy signal, as in the incomplete-information exercise below. A regulator then requires firms to disclose capacity plans, revealing the rival states $\omega_{-i}$. Private action shocks remain.
+\begin{enumerate}[label=(\alph*)]
+\item Write the counterfactual equilibrium CCPs and value functions, distinguishing the information set from the action set.
+\item Explain why disclosure need not turn the game into a complete-information game when action shocks stay private.
+\item State how the baseline model is estimated when rivals' states are only noisily observed, which data on signals or disclosure discipline the information structure, and why the counterfactual prediction is conditional on the estimated payoff model.
+\item For a coordination game, give one condition under which transparency raises investment and one under which it lowers investment.
+\end{enumerate}
+\end{exercise}
+
+\subsection{Extensions}
+
+\begin{exercise}[Endogenous entry and exit]\label{ex:ch16:18}
+Extend the duopoly model to allow permanent exit by choosing $a_{it}=\text{exit}$, receiving scrap value $\theta_{\text{scrap}}$ and leaving the market forever. Modify the state space to include the set of active firms, re-solve the equilibrium, and explain how the option to exit affects investment incentives for low-capacity firms.
+\end{exercise}
+
+\begin{exercise}[Continuous investment]\label{ex:ch16:19}
+Reformulate the duopoly with continuous investment $a_{it}\in[0,\bar{a}]$ instead of binary. The flow profit becomes $\pi_i(a_i,\omega_i,\omega_{-i})=\theta_0\omega_i-\theta_1\omega_{-i}-\frac{1}{2}\theta_2 a_i^2$, and the state transitions as $\omega_{i,t+1}=\max\{\min(\omega_{it}+a_{it},\bar\omega)-d_{it},0\}$ with the same independent Bernoulli loss timing. Derive the first-order condition for optimal investment and describe how to compute the equilibrium with continuous actions.
+\end{exercise}
+
+\begin{exercise}[Incomplete information]\label{ex:ch16:20}
+Suppose firm $i$ observes $\omega_{it}$ perfectly but observes $\omega_{-i,t}$ only with noise: $\tilde{\omega}_{-i,t}=\omega_{-i,t}+\eta_t$, where $\eta_t\sim N(0,\sigma_\eta^2)$. Firm $i$ forms beliefs about $\omega_{-i,t}$ conditional on $\tilde{\omega}_{-i,t}$ and updates them by Bayes' rule. Sketch an algorithm for a perfect Bayesian equilibrium and explain how incomplete information affects investment relative to the perfect-information baseline.
+\end{exercise}
+
+\begin{exercise}[Large $N$ and mean-field approximation]\label{ex:ch16:21}
+Consider a market with $N=100$ firms, each with binary state $\omega_{it}\in\{0,1\}$. Instead of tracking individual states $(\omega_{1t},\ldots,\omega_{Nt})$, approximate the state by the fraction of firms with $\omega=1$: $\mu_t=\frac{1}{N}\sum_i\omega_{it}$. Derive a mean-field equilibrium where each firm's strategy depends only on its own state and $\mu_t$, and compare the computational cost with the full-state approach.
+\end{exercise}
+
+\begin{exercise}[Dynamic network formation]\label{ex:ch16:22}
+Extend the model so firms choose both an investment level $a_{it}$ and a network link $\ell_{it}\in\{1,\ldots,N\}\setminus\{i\}$, with payoffs $\pi_i(a_i,a_{\ell_i})=\theta_0 a_i+\theta_1 a_i a_{\ell_i}$. Specify investment bounds or costs, link timing, directed versus bilateral consent, partner capacity, and link persistence, and characterize the equilibrium under one such completion. Under what conditions do high-investment firms preferentially link to each other (assortative matching)?
+\end{exercise}
+
+\subsection{Algebra and identification}
+
+\begin{exercise}[Middle steps in the chapter's derivations]\label{ex:ch16:23}\label{ex:ch18-middle-steps}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Starting from the scalar profile-evaluation recursion $V_i^p(x)=\bar\pi_i(x;p,\theta)-\sum_{a_i}p_i(a_i\mid x)\log p_i(a_i\mid x)+\beta\sum_{x'}P^p(x,x')V_i^p(x')$, move the continuation term to the left and derive \eqref{eq:ch18-V-given-p}.
+\item For a fixed policy whose one-period payoff is bounded by $B_i$ in absolute value, show that the discounted tail after $T$ periods satisfies $\bigl|\E\sum_{t=T}^{\infty}\beta^t\{\pi_{it}+\varepsilon_{it}(a_{it})\}\bigr|\le\frac{\beta^T B_i}{1-\beta}$.
+\item Differentiate the ridge-logit objective $Q(b)$ in \eqref{eq:ch18-t100-predictive-logit} to obtain its gradient and Hessian, using $\frac{\mathrm d\log(1+e^v)}{\mathrm dv}=\operatorname{logistic}(v)$, and state the dimension of each object.
+\item Show that conditional independence of private shocks gives the rival-action weight $q_{-i}(a_{-i}\mid x;p)=\prod_{j\ne i}p_j(a_j\mid x)$, and that averaging $\pi_i(a_i,x,a_{-i};\theta)$ and $P(x'\mid x,a_i,a_{-i})$ over it gives the averaged profit and transition in Section~\ref{sec:ch18-equilibrium-fixed-point}.
+\item Show that under lump-sum financing the subsidy transfer cancels in the welfare account \eqref{eq:ch18-welfare} at a given action profile.
+\end{enumerate}
+\end{exercise}
+
+\chapteranswers{16}

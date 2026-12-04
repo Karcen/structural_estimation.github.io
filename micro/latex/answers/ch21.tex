@@ -1,0 +1,163 @@
+\Needspace{10\baselineskip}
+\section{Chapter 21: Heterogeneous-agent models and distributional dynamics}
+\label{answers:ch21}
+
+\begin{referenceanswer}{21.1}[Risk and the equilibrium return]
+For CRRA utility, $u'''(c)=\gamma(\gamma+1)c^{-\gamma-2}>0$. At a fixed mean future consumption, a mean-preserving spread raises expected marginal utility; the interior Euler condition then raises the incentive to save at fixed prices. A binding borrowing limit can change the local response. For a stationary incomplete-markets production equilibrium, precautionary asset supply can exceed its complete-markets counterpart, lowering the return along the decreasing capital-demand schedule.
+
+A strict comparison requires a common production and population normalization, admissible stationary household problems, an appropriate risk ordering, and an equilibrium comparison in which the saving increase survives price and distribution feedback. The Euler equation and Jensen's inequality alone give no strict global policy ordering. Solve both closures with matched grids and residual tolerances, then report their capital stocks, returns and binding-constraint masses. The retained $r=0.02,w=1$ checkpoint has exogenous prices and therefore provides no measured GE return premium.
+\end{referenceanswer}
+
+\begin{referenceanswer}{21.2}[Local transfer responses]
+At fixed prices and a given starting state, resources are $m=(1+r)a+we+T$, saving is $g(m,e)$ and consumption is $c=m-g(m,e)$. Thus the local MPC is $1-\frac{\partial g}{\partial m}$ where the policy is differentiable. If the next-saving constraint remains strictly binding after a sufficiently small positive transfer, $g=\underline a$ in that neighborhood and MPC equals one. Starting with $a=\underline a$ does not establish that the next choice binds.
+
+Use the declared two-state transition, positive feasible consumption, and differences $\frac{c(T+h)-c(T)}{h}$ at successively smaller $h$. Use one-sided differences at a policy kink and report the active set. With discrete saving choices, very small steps can mechanically give an MPC of one between grid switches; refine the grid or interpolate before interpreting that slope. An unconstrained response depends on preferences, income risk, continuation values and prices. Aggregate an equal transfer with population masses, or a targeted transfer with the actual recipient weights.
+
+For the saving margin, attach a multiplier $\nu\ge0$ to $a'-\underline a\ge0$. The first-order condition and the envelope condition $V_a(a',e')=(1+r)u'(c')$ give
+\[
+ -u'(c)+\beta\E_{e'\mid e}V_a(a',e')+\nu=0,\qquad V_a(a',e')=(1+r)u'(c'),
+\]
+\[
+ u'(c)-\beta(1+r)\E_{e'\mid e}u'(c')=\nu,\qquad \nu(a'-\underline a)=0.
+\]
+If $a'>\underline a$, complementary slackness sets $\nu=0$ and recovers the interior Euler equation. If the constraint binds, $\nu\ge0$ gives the Euler inequality.
+\end{referenceanswer}
+
+\begin{referenceanswer}{21.3}[Forecast accuracy beyond a regression fit]
+Estimate the regime-specific forecast using the simulated training path, then compare one-step capital predictions with capital aggregated from policies. Generate a second path recursively from the forecast alone under the same aggregate shocks; errors can accumulate even when one-step $R^2$ is high. Recompute household Euler or Bellman residuals and asset-market consistency along both paths.
+
+Add a variance, constrained mass or other distribution summary and compare errors on held-out shock paths and alternative initial distributions. A useful statistic is the maximum percentage deviation of recursively predicted capital from policy-aggregated capital, alongside RMS deviations. Persistence can make a mean-based regression fit closely even when economically relevant forecast errors remain. Distribution modality supplies no sufficient condition for the saving-policy aggregation.
+\end{referenceanswer}
+
+\begin{referenceanswer}{21.4}[The price schedules and a root]
+With $L=1$, profit maximization gives $r+\delta=\alpha K^{\alpha-1}$ and $w=(1-\alpha)K^\alpha$. Hence
+\[
+ K^d(r)=\left(\frac{\alpha}{r+\delta}\right)^{\frac{1}{1-\alpha}},\qquad
+ w(r)=(1-\alpha)\left(\frac{\alpha}{r+\delta}\right)^{\frac{\alpha}{1-\alpha}}.
+\]
+Capital demand is strictly decreasing for $r+\delta>0$. If the fully solved capital supply $K^s(r)$ is continuous and strictly increasing on an interval with opposite excess-supply signs at its endpoints, there is exactly one root there. The sign bracket gives existence by continuity; the monotonic difference gives uniqueness. Evaluate the actual policy-and-distribution supply at several returns, refine the asset grid and inspect additional crossings. $\beta<1$ does not establish that supply condition.
+\end{referenceanswer}
+
+\begin{referenceanswer}{21.5}[Stationary mass and transition powers]
+A row-stochastic transition $T$ induces column-mass evolution $\mu_{t+1}=T^\top\mu_t$. Therefore any stationary mass satisfies $T^\top\mu^*=\mu^*$, $\mu^*\ge0$ and $\mathbf1^\top\mu^*=1$. For a finite irreducible chain, the Perron--Frobenius stationary eigenvector is unique after normalization. If the chain is also aperiodic, $T^n$ converges to rows equal to $(\mu^*)^\top$. A periodic irreducible chain still has a unique stationary vector, while propagation can cycle: the two-state matrix $\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ has stationary mass $(\frac{1}{2},\frac{1}{2})$ but alternating powers. Positive income transitions alone do not ensure irreducibility of the induced asset-income chain.
+
+The forward iteration behind this matrix has an interpolation step. For a grid-valued saving policy, send the mass of state $(a_i,e_j)$ to $a'=g(a_i,e_j)$. If the policy falls between $a_k$ and $a_{k+1}$, allocate weights
+\[
+ w=\frac{a_{k+1}-g(a_i,e_j)}{a_{k+1}-a_k},\qquad
+ 1-w=\frac{g(a_i,e_j)-a_k}{a_{k+1}-a_k},
+\]
+so $w\ge0$, $1-w\ge0$, $w+(1-w)=1$, and $wa_k+(1-w)a_{k+1}=g(a_i,e_j)$. Writing $w_{ijk}$ for the weight from $(a_i,e_j)$ to $a_k$, the update is $\mu^{(n+1)}(a_k,e')=\sum_{j,i}w_{ijk}\Pi_{je'}\mu^{(n)}(a_i,e_j)$. Summing over $(a_k,e')$ gives
+\[
+ \sum_{k,e'}\mu^{(n+1)}(a_k,e')
+ =\sum_{i,j}\mu^{(n)}(a_i,e_j)\Bigl(\sum_kw_{ijk}\Bigr)\Bigl(\sum_{e'}\Pi_{je'}\Bigr)
+ =\sum_{i,j}\mu^{(n)}(a_i,e_j)=1.
+\]
+Every summand is nonnegative, so nonnegative mass and total mass are preserved. A material unnormalized mass error signals a missing transition or an out-of-grid policy.
+\end{referenceanswer}
+
+\begin{referenceanswer}{21.6}[Policy news and distribution propagation]
+For a perturbation to the date-$s$ return, backward differentiation of the household conditions gives the statewise consumption derivative $c_{t,r_s}$ and saving derivative, hence $Q_{t,r_s}$. With common initial mass, differentiate forward:
+\[
+ \mu_{t+1,r_s}=(Q^*)^\top\mu_{t,r_s}+Q_{t,r_s}^\top\mu^*,\qquad
+ C_{t,r_s}=c_{t,r_s}^\top\mu^*+(c^*)^\top\mu_{t,r_s}.
+\]
+The return in date-$s$ budgets and the forward-looking Euler effect must use the same timing. Even after direct price derivatives cease, the induced mass term can persist.
+
+For the time-invariant steady-state construction of \citet{AuclertEtAl2021}, let $\mathcal C_s$ be the aggregate direct consumption response at date zero to announced date-$s$ news and $\mathcal D_s$ the resulting next-period mass perturbation. Define $\mathcal E_t=(Q^*)^tc^*$. The fake-news matrix has $F_{0s}=\mathcal C_s$ and $F_{ts}=\mathcal E_{t-1}^\top\mathcal D_s$ for $t\ge1$. Diagonal accumulation gives $J_{ts}=F_{ts}+J_{t-1,s-1}$ for $t,s\ge1$, with $J_{0s}=F_{0s}$ and $J_{t0}=F_{t0}$. Validate against a direct backward-policy/forward-mass perturbation at the same horizon. News at date zero about a later return is different from a shock first revealed later.
+\end{referenceanswer}
+
+\begin{referenceanswer}{21.7}[A solved stationary production economy]
+Use one common model period for $\beta$ and $\delta$. For $r>0$ and the worst income state feasible indefinitely, the natural debt limit is $a_{nat}=-\frac{we_{min}}{r}$. At that exact bound in the lowest income state, maintaining the bound gives zero consumption. A finite computational grid therefore starts strictly above it and records the displacement; refine that displacement along with the 500-point grid and upper limit 50.
+
+For each candidate return, compute the firm wage, solve household policies, construct the sparse joint transition and find a normalized stationary mass. Define $\zeta(r)=\sum a\mu(a,e)-K^d(r)$. Seek a continuous sign-changing bracket, solve it with a safeguarded method and validate the resulting root after refinement. Calculate the pairwise Gini, exact weighted top-decile share and next-saving-at-bound mass from that same distribution. Inspect upper-grid choices and recurrent classes.
+
+The supplied canonical program is a related 80-point fixed-price checkpoint; its $r=0.02,w=1$ output is not the answer to this new 500-point GE exercise. A survey comparison additionally needs the net-worth/asset and population bridge. Report the solved quantities and comparative statics from the new run, with residuals and units, before interpreting an inequality difference.
+
+\input{../results/exercises/exercise_24_7}
+\end{referenceanswer}
+
+\begin{referenceanswer}{21.8}[Propagation versus a finite population]
+Hold the saving policy and discretization fixed. Forward iteration transfers mass using the sparse induced transition; simulation follows 10,000 households for 1,000 periods with declared seeds and burn-in. To compare the same numerical object, simulated households draw next assets from the interpolation weights used by the transition. Deterministic off-grid choices with a different interpolation instead compare two discretizations as well as Monte Carlo noise.
+
+Bin both distributions on the same states and compute $\sum_{i,j}|\widehat\mu_{ij}^{sim}-\mu_{ij}^{iter}|$. Check stationary residuals for propagation and cross-sectional precision across independent simulations. More households reduce sampling error; more periods reduce initialization effects according to mixing. Time both complete calculations on the same hardware, including transition construction, and report precision alongside runtime. Speed ordering depends on state dimension and sparse structure.
+
+\input{../results/exercises/exercise_24_8}
+\end{referenceanswer}
+
+\begin{referenceanswer}{21.9}[An aggregate-shock replication design]
+Start with the original population, preferences, unemployment-income levels and joint employment transition of \citet{KrusellSmith1998}. The aggregate matrix in the question alone does not specify the seven-state idiosyncratic chain or its correlation with aggregate employment. Declare those components and any departure from the original calibration before solving.
+
+Guess regime intercepts and slopes, solve household policies on the stated asset, income and ten-point capital grids, and simulate 10,000 periods. Estimate both coefficients by regime after a declared burn-in, damp their updates and repeat. Record realized regression sample sizes, $R^2$, slope estimates and coefficient changes. Compare one-step and recursive capital errors, Euler residuals and market clearing on separate paths. The values arise from that completed replication; the original paper's high $R^2$ is a literature result, not an output supplied by the fixed-price checkpoint.
+
+\input{../results/exercises/exercise_24_9}
+\end{referenceanswer}
+
+\begin{referenceanswer}{21.10}[A local aggregate response]
+Find a market-clearing Aiyagari steady state before computing the 100-period return and wage Jacobians. Retain both terms in the consumption derivative of Exercise~\ref{ex:ch24:06}. Firm-price derivatives load both capital and productivity, $K_0$ is predetermined, and resources link consumption and next-period capital. Stack these equations as $H_UdU=-H_ZdZ$ and solve when the chosen boundary-value matrix is nonsingular.
+
+A deterministic 1\% productivity transition and a stochastic Krusell--Smith simulation require matching information, initial distribution and shock paths before comparison. Report differences between the SSJ path and a fully resolved nonlinear transition, normalize by the chosen outcome scale, and extend the terminal horizon. A smooth local approximation has errors of second order in shock size; active-set changes or an inadequate terminal horizon can dominate that rate. No 1\% error magnitude follows from the linear system alone.
+
+\input{../results/exercises/exercise_24_10}
+\end{referenceanswer}
+
+\begin{referenceanswer}{21.11}[Observed wealth targets and model units]
+Reproduce the moment calculation listed in the \hyperref[repo:ch21]{Chapter~21 repository entry} offline. The retained five-implicate averages in 2022 dollars are mean wealth 865,704, median 140,856, Gini 0.85236 and top-decile share 0.76454. Negative-net-worth and liquid-assets-below-1,000 fractions are 0.10433 and 0.22041. These refer to all 5,777 public-summary families. They are point moments; implicate ranges describe imputation variation.
+
+Within each implicate, compute weighted $P90$ and $P50$ using the left inverse CDF, form its ratio when the median is positive, and then average those five ratios. State this nonlinear aggregation convention explicitly. Define model wealth, population and dollar/period scale before searching $(\beta,\sigma_e)$, fixing preferences, income persistence, constraints, production and fiscal parameters. Each candidate requires the chosen price closure and stationary distribution.
+
+Match the two target moments under the declared weights, inspect their scaled derivative matrix and profile near-flat directions. Compare untargeted top shares and quantile ratios without adding them to the fitting criterion after observing their fit. A design covariance requires the separate replicate-weight and imputation variance procedure; the point-moment program alone supplies neither a design-based fit test nor identified GE parameter estimates.
+
+\input{../results/exercises/exercise_24_11}
+\end{referenceanswer}
+
+\begin{referenceanswer}{21.12}[Liquid and illiquid savings]
+For states $(b,k,e)$, maximize current utility plus continuation value over feasible $(b',k')$ using the stated quadratic adjustment cost. Interior conditions are
+\[
+ u'(c)=\beta(1+r)\E u'(c'),
+\]
+\[
+ u'(c)[1+\phi(k'-k)]
+ =\beta \E\{u'(c')[1+r^k-\delta+\phi(k''-k')]\}.
+\]
+The second term includes the effect of today's $k'$ on tomorrow's adjustment cost. Add complementary-slackness conditions at the asset bounds and check consumption feasibility. Construct the joint policy-induced distribution and specify asset-market supply before claiming GE.
+
+Declare a wealth and liquidity threshold for ``wealthy hand-to-mouth,'' then integrate its indicator against the stationary mass. A low bond balance can coexist with substantial illiquid wealth and a high response to liquid transfers \citep{KaplanViolante2014}. The measured fraction depends on those thresholds, asset returns, adjustment costs and the population.
+\end{referenceanswer}
+
+\begin{referenceanswer}{21.13}[Progressivity and fiscal closure]
+Disposable labor resources are $we-[\tau_0+\tau_1we+\tau_2(we)^2]$. With inelastic labor and fixed income states, this tax changes resources and saving; it creates no hours-choice margin. Close the government account by solving $\sum T(we)\mu(a,e)=G$ for a declared fiscal instrument, for example $\tau_0$, at every candidate return. Check feasibility when transfers or taxes change low-income consumption.
+
+For each $\tau_2$ on $[0,0.05]$, solve household policy, stationary mass, fiscal balance and capital clearing jointly. Report wealth Gini together with after-tax income inequality, returns and constraint mass. Progressivity directly compresses specified labor incomes, while its equilibrium wealth effect also depends on incentives and prices; its sign is a result of the solved model. Keep the same grid, financing rule and units across the comparison.
+\end{referenceanswer}
+
+\begin{referenceanswer}{21.14}[A monetary HANK experiment]
+Close bond supply, fiscal transfers and profits, labor-income determination, nominal pricing and the real-return timing before computing the response. Add household Jacobians for realized returns, wages and transfers to the Phillips, Taylor and resource equations. On a deterministic first-order impulse-response path, the expected future inflation term is its announced path; under unexpected stochastic shocks retain conditional expectations.
+
+Apply a common monetary innovation to HANK and representative-agent NK, resolving each equilibrium with the same policy and fiscal experiment. Decompose the consumption response into the fixed-distribution substitution/cash-flow term, labor-income and transfer effects, and induced distribution effects. High-MPC recipients can amplify an income channel, while savers' cash flows or a different financing rule can offset it. Compare actual responses and equilibrium residuals rather than assigning an ordering from heterogeneity alone.
+\end{referenceanswer}
+
+\begin{referenceanswer}{21.15}[An impact and a cumulative multiplier]
+For the previous closed model, let the spending perturbation be $dG_1=1$ in its declared currency scale and zero thereafter. Holding the nominal rate fixed defines a monetary closure; specify taxes or debt issuance and its repayment as the fiscal closure. Solve the resulting price and income paths, so that the impact multiplier is $\frac{dY_1}{dG_1}$. A discounted cumulative measure instead is $\frac{\sum_tq_tdY_t}{\sum_tq_tdG_t}$ with declared discount weights.
+
+In the goods-market identity, the direct spending term is one. Household Jacobians give induced consumption from income, taxes, transfers and real returns. Distribution propagation and equilibrium feedback add later effects. The representative-agent comparison uses the same financing, monetary commitment and initial-state convention. Its Euler response can crowd consumption in or out, so its multiplier need not be one. The direct-plus-induced decomposition is computed from the complete linearized equilibrium, rather than multiplying an SCF liquidity fraction by the transfer.
+\end{referenceanswer}
+
+\begin{referenceanswer}{21.16}[Bracket, convergence and target conversion]
+From Exercise~\ref{ex:ch24:04}, profit maximization with $L=1$ gives $r+\delta=\alpha(K^d)^{\alpha-1}$ and $w=(1-\alpha)(K^d)^\alpha$, hence
+\[
+ K^d(r)=\left(\frac{\alpha}{r+\delta}\right)^{\frac{1}{1-\alpha}},\qquad
+ w(r)=(1-\alpha)\left(\frac{\alpha}{r+\delta}\right)^{\frac{\alpha}{1-\alpha}}.
+\]
+
+Bisection keeps an interval whose endpoint residuals have opposite signs. Each step replaces one endpoint by the midpoint, so after $n$ steps the bracket length is $\frac{r_{\max}^{(0)}-r_{\min}^{(0)}}{2^n}$ and the midpoint error is at most half that length. For $\epsilon=10^{-5}$, a bracket of width $10^{-1}$ needs 14 steps and one of width $1$ needs 17. Brent's method keeps the same bracket and adds inverse quadratic interpolation; a discrete asset grid can make $\zeta$ jump, which breaks the interpolating step, so refine or interpolate the policy before relying on its convergence guarantee.
+
+Newton's update is
+\[
+ r^{(n+1)}=r^{(n)}-\frac{\zeta(r^{(n)})}{\zeta'(r^{(n)})}.
+\]
+The derivative requires $\frac{dK^s}{dr}$, hence the derivatives of the saving policy and the stationary distribution with respect to $r$. Differentiating the household first-order conditions at a fixed state gives the policy derivative; differentiating the stationary distribution recursion gives the mass derivative. The implicit function theorem, automatic differentiation or a central difference $\zeta'(r)\approx\frac{\zeta(r+h)-\zeta(r-h)}{2h}$ supplies the same object. Newton converges quadratically near a simple root and fails when $\zeta'(r^*)\approx0$ or the initial guess is far from the root, so a safeguarded or hybrid scheme is the practical default, and a derivative-free bracketed method is safer when $\zeta$ may jump or when the policy grid is coarse.
+
+For the target, $Y=K^\alpha$ with $L=1$, so $\frac{K}{Y}=K^{1-\alpha}$. An annual target $\frac{K}{Y}=3$ means $K^{1-\alpha}=3$ in annual units. When the model period is a quarter, annual output is four times quarterly output, so the quarterly ratio is $\frac{K}{Y_q}=12$; the calibration loop therefore compares $\frac{K^*(\beta)}{4Y^*(\beta)}$ with 3.
+\end{referenceanswer}
+
+\answerexerciseslink{21}

@@ -1,0 +1,114 @@
+{
+  "adaptation": "Synthetic isolated markets with iid standard-normal payoff shocks and the chapter's priority selector. The sharp set treats the cell frequencies as estimates and uses a two-standard-error band; it is a numerical comparison of the outer and exact count-law restrictions, not a confidence region.",
+  "cells": [
+    {
+      "freq_0": 0.11838591632875087,
+      "freq_1": 0.8357234694886757,
+      "freq_2": 0.04589061418257343,
+      "markets": 10111,
+      "mean_count": 0.9275046978538226,
+      "population_q0": 0.11873417615486219,
+      "population_q1": 0.8363831139362079,
+      "population_q2": 0.0448827099089299,
+      "x": 0.5
+    },
+    {
+      "freq_0": 0.044975688816855756,
+      "freq_1": 0.838128038897893,
+      "freq_2": 0.11689627228525122,
+      "markets": 9872,
+      "mean_count": 1.0719205834683954,
+      "population_q0": 0.04488270990892988,
+      "population_q1": 0.8363831139362079,
+      "population_q2": 0.11873417615486223,
+      "x": 1.0
+    },
+    {
+      "freq_0": 0.013210170838299564,
+      "freq_1": 0.7359952324195471,
+      "freq_2": 0.2507945967421534,
+      "markets": 10068,
+      "mean_count": 1.2375844259038538,
+      "population_q0": 0.013241029004932696,
+      "population_q1": 0.7367589709950672,
+      "population_q2": 0.2500000000000001,
+      "x": 1.5
+    },
+    {
+      "freq_0": 0.0030165912518853697,
+      "freq_1": 0.5653092006033182,
+      "freq_2": 0.4316742081447964,
+      "markets": 9945,
+      "mean_count": 1.428657616892911,
+      "population_q0": 0.0030029623707732434,
+      "population_q1": 0.567419378253716,
+      "population_q2": 0.4295776593755107,
+      "x": 2.0
+    },
+    {
+      "freq_0": 0.0005037783375314861,
+      "freq_1": 0.37501259445843826,
+      "freq_2": 0.6244836272040303,
+      "markets": 9925,
+      "mean_count": 1.6239798488664987,
+      "population_q0": 0.0005175685036595639,
+      "population_q1": 0.37831051875420385,
+      "population_q2": 0.6211719127421366,
+      "x": 2.5
+    },
+    {
+      "freq_0": 0.00019843238416509574,
+      "freq_1": 0.21688659589244966,
+      "freq_2": 0.7829149717233853,
+      "markets": 10079,
+      "mean_count": 1.7827165393392201,
+      "population_q0": 6.719959523504386e-05,
+      "population_q1": 0.21683111184324866,
+      "population_q2": 0.7831016885615163,
+      "x": 3.0
+    }
+  ],
+  "exercise": "20.6",
+  "grid": {
+    "beta_max": 2.0,
+    "beta_min": 0.4,
+    "beta_points": 241,
+    "gamma_max": 1.2,
+    "gamma_min": 0.4,
+    "gamma_points": 161,
+    "gamma_step": 0.0050000000000000044,
+    "total_grid_points": 38801
+  },
+  "markets": 60000,
+  "outer_count_mean_set": {
+    "beta_max": 2.0,
+    "beta_min": 0.4,
+    "gamma_max": 1.075,
+    "gamma_min": 0.41500000000000004,
+    "grid_points": 18840
+  },
+  "runtime_seconds": 0.01953291695099324,
+  "seed": 20262001,
+  "sharp_count_law_set": {
+    "beta_max": 1.2333333333333334,
+    "beta_min": 1.1733333333333333,
+    "gamma_max": 0.815,
+    "gamma_min": 0.7849999999999999,
+    "grid_points": 24
+  },
+  "sharp_standard_error_band": 2.0,
+  "truth": {
+    "beta": 1.2,
+    "gamma": 0.8
+  },
+  "truth_in_outer_set": true,
+  "truth_in_sharp_set": true,
+  "x_levels": [
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0
+  ]
+}

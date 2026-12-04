@@ -1,0 +1,89 @@
+\section{Observed airline service and transition support}
+\label{sec:ch18-real-data-application}
+
+\textit{Observed processed teaching extract.} Monthly traffic records let us date the appearance and disappearance of airline service. A new record can reflect a lasting route commitment, a seasonal schedule, or occasional flights. We construct a service panel from an archived U.S.\ Department of Transportation T-100 Domestic Segment release, inspect its transition support, and estimate a descriptive service-probability model. Recovering structural payoffs requires additional data and restrictions.
+
+The National Transportation Library preserves the Bureau of Transportation Statistics (BTS) archive labeled February 2014 at \url{https://rosap.ntl.bts.gov/view/dot/7173}, DOI \texttt{10.21949/1501987}. Its member, \texttt{dd.db28ds.201303.201402.asc}, contains March 2013 through February 2014, with 342,550 records in the legacy 27-field, pipe-separated format. The retained ZIP matches the SHA-256 published in the catalog. The acquisition record stores the source URL, retrieval date, release label, and checksum; the analysis manifest also records the member checksum. The January 2020 schema change makes a current field layout unsuitable for parsing this archive.
+
+The observational unit is a reporting carrier, directed airport pair, and month. Aircraft-type and entity records are summed before defining service. We keep service class F, scheduled passenger/cargo, as defined by the BTS segment documentation. The records measure traffic and capacity on nonstop segments. Fare and financial information must be linked separately, at a market definition consistent with the segment or itinerary being modeled.
+
+The teaching frame fixes ten airports, ATL, BOS, DEN, DFW, LAX, MIA, MSP, ORD, PHX, and SFO, and five reporting-carrier codes, AA, DL, UA, US, and WN. This named teaching frame keeps a geographically varied network small enough to inspect. Airports and carriers are fixed in the code before calculating transition counts or predictive scores. We retain all $10\times9=90$ directed pairs, all five carriers, and all twelve months, including combinations without reported service.
+
+Filtering leaves 258,362 class-F records, 10,844 records between the selected airports, and 7,518 records for the selected reporting carriers. Each selected carrier has class-F reports somewhere in the archive in every month. The expanded frame has $90\times5\times12=5,400$ observations. An absent carrier--segment record is coded as recorded absence, conditional on archive completeness. Economic entry feasibility needs a separate potential-entrant definition. Reporting-carrier codes identify reporting certificates; ownership groups and ticket-selling airlines require additional crosswalks.
+
+Write $a_{irt}=1$ when carrier $i$ performs at least one departure on directed segment $r$ in month $t$. The pre-decision variables used below are $a_{ir,t-1}$ and the number of other selected carriers recorded on the segment in $t-1$. Lagging the rival count keeps the regressor in the pre-decision information set. March 2013 has no observed preceding month, so the panel retains its 450 rows and lagged estimation begins with the following month. Experience before the archive begins requires earlier histories or an initial-condition model.
+
+The remaining 4,950 observations contain 84 transitions from recorded absence to presence and 75 from presence to absence. Their denominators differ: 3,004 rows follow absence and 1,946 follow presence. The corresponding monthly rates are $\frac{84}{3{,}004}=2.80\%$ and $\frac{75}{1{,}946}=3.85\%$. These rates measure transitions in recorded service within the fixed frame. Raising the service threshold changes both the observed events and the population at risk.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Observed processed teaching extract.} T-100 recorded transitions under alternative monthly departure thresholds.}
+\label{tab:ch18-t100-thresholds}
+\begin{tabularx}{\textwidth}{@{}*{6}{>{\raggedleft\arraybackslash}X}@{}}
+\toprule
+Threshold & Presence rows & Entries & Entry exposure & Exits & Exit exposure\\
+\midrule
+1  & 2,131 & 84 & 3,004 & 75 & 1,946\\
+15 & 1,992 & 17 & 3,124 & 16 & 1,826\\
+30 & 1,874 & 31 & 3,222 & 47 & 1,728\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Presence rows in Table~\ref{tab:ch18-t100-thresholds} cover all twelve months; entry and exit counts use only the eleven observed transitions. The threshold of one retains occasional service, while fifteen or thirty departures require more frequent operation. A structural application should choose its period and threshold from the commitment being modeled, then assess the resulting state support.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../results/ch18/t100_monthly_service.pdf}
+\caption{\textbf{Observed processed teaching extract.} Monthly carrier--segment presence in the fixed ten-airport, five-reporting-carrier frame, March 2013 through February 2014. Each point counts directed carrier--segments with at least one performed departure; all 450 combinations remain in the risk frame each month. Aircraft-type and entity cells are aggregated first. Source: retained BTS T-100 archive, release labeled February 2014.}
+\label{fig:ch18-t100-monthly-service}
+\end{figure}
+
+We fit a regularized logit probability of recorded service to April--November 2013, 3,600 rows. Regressors are lagged own presence, lagged selected-rival count, standardized log distance, annual sine and cosine terms, and reporting-carrier indicators with AA omitted. The standardization uses the training sample. With design vector $z_{irt}$ and index $z_{irt}'b$, the objective is
+\begin{equation}
+ \min_b\sum_{\mathrm{training}}
+ \left[\log\{1+\exp(z_{irt}'b)\}-a_{irt}z_{irt}'b\right]
+ +\underbrace{\frac{1}{2}\sum_{j\ne\mathrm{intercept}}b_j^2}_{\text{ridge penalty}}.
+ \label{eq:ch18-t100-predictive-logit}
+\end{equation}
+Let $\tilde p_{irt}=\operatorname{logistic}(z_{irt}'b)$. Exercise~\ref{ex:ch18-middle-steps} derives the penalized gradient and Hessian whose score norms are reported below.
+
+The penalty is fixed at one and excludes the intercept. It stabilizes the descriptive probability fit. The fitted lagged-own coefficient is 6.403, and the lagged-selected-rival coefficient is $-0.589$. These index coefficients summarize conditional associations combining persistence, network differences, omitted demand, and selection. Structural competition parameters would require the exclusions described below.
+
+The optimizer reports success after eight iterations, with the penalized score norm below $2\times10^{-12}$. All fitted coefficients, raw optimizer flags, and scores are exported. For a sampling-sensitivity calculation, we resample the 45 unordered airport pairs, retaining both directions and all carriers and months within a pair. The 199 seeded replications hold the training split, scaling, and penalty fixed. The lagged-own coefficient's 2.5th and 97.5th percentiles are 5.540 and 7.099; the corresponding rival-index percentiles are $-1.026$ and $-0.311$.
+
+The intervals come from conditional route resampling. Reading them as sampling intervals requires independent route clusters, an assumption threatened by carrier-wide and network shocks; the archive has too few carrier groups for ordinary carrier-cluster asymptotics. All 199 draws meet the stated score-norm tolerance of $10^{-5}$; the largest score norm is $2.61\times10^{-6}$. The optimizer reports a raw success flag for only 153 draws. The retained flags and scores disclose both the optimizer's stopping decision and the independent score-based acceptance rule.
+
+December 2013--February 2014 provide 1,350 held-out rows. We compare the fitted probabilities with the training-sample presence frequency and a smoothed persistence rule, $0.01+0.98a_{ir,t-1}$. The latter avoids zero predicted probabilities. All three methods predict one month ahead conditional on the observed lagged history.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Observed processed teaching extract.} Held-out prediction of recorded T-100 service.}
+\label{tab:ch18-t100-prediction}
+\begin{tabular}{lrrr}
+\toprule
+Predictor & Mean log loss & Brier score & Accuracy\\
+\midrule
+Regularized logit & 0.1638 & 0.0379 & 0.9600\\
+Training presence frequency & 0.6731 & 0.2400 & 0.6000\\
+Smoothed persistence & 0.1939 & 0.0393 & 0.9600\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The logit improves log loss and Brier score relative to both baselines, while its classification accuracy equals the persistence rule's accuracy. Most carrier--segment states persist, so a high fraction of correct binary predictions alone says little about fit to infrequent transitions. The scores assess one-month-ahead prediction in this short, selected service frame.
+
+\textit{Method schematic.} A candidate payoff index for a richer sample is
+\begin{align}
+\pi_{irt}(a_{irt},\omega_{irt},\mathbf a_{-i,rt};\theta)
+ &=a_{irt}\Big[\theta_0+\theta_1\log(\text{pop}_r)+\theta_2\log(\text{distance}_r)\notag\\
+ &\qquad\underbrace{-\theta_3n_{-i,rt}}_{\text{competition term}}+\underbrace{\theta_4\text{experience}_{irt}}_{\text{experience return}}
+       \notag\\
+ &\qquad\underbrace{-\theta_5(1-\text{incumbent}_{irt})}_{\text{sunk entry cost}}\Big].
+\label{eq:ch18-airline-profit}
+\end{align}
+Here $n_{-i,rt}$ counts simultaneous rival actions, so its contribution must be integrated over rival policies in the structural step. Identifying $\theta_3$ requires exogenous variation in the structural competition margin. A unit-scale shock distribution fixes index units; estimating dollar profits or consumer welfare requires price, demand, cost, and scale information beyond traffic records.
+
+The observed pipeline supplies dated actions, lagged service states, traffic aggregates, and an auditable support diagnostic. A full dynamic application still needs an economically justified potential-entrant set, longer histories or an initial-condition model for experience, and a carrier-ownership crosswalk. It also needs demand and cost covariates, a state transition model, and fare and financial data linked to the appropriate segment or itinerary market. Exclusions and support must separate fixed operating costs, sunk entry costs, persistent heterogeneity, and anticipated demand, and the payoff derivative must have full rank after fixing discounting and the shock normalization.
+
+Conditional on those choices, a two-step estimator would evaluate payoffs under fitted policies, propagate first-stage uncertainty, and state its equilibrium-selection assumptions. A merger experiment would then specify joint ownership, inherited states, synergies, feasible actions, and the selection rule before solving new strategies. The traffic calculation supplies the dated observation layer and predictive checks; the capacity experiment supplies a known-payoff test of the structural algorithm.

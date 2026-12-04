@@ -1,0 +1,63 @@
+In the coordination example below, little investment can reflect low standalone returns or an equilibrium in which firms expect little investment from each other. Observed behavior therefore has to discipline payoff parameters and equilibrium selection\idx{equilibrium selection} together. A unique equilibrium gives a single observable map $\mathbf p^*(\theta)$, and supported variation must distinguish parameters in that map. Proposition~\ref{prop:ch18-unique-ccp} supplies a sufficient contraction condition for equilibrium uniqueness; identification concerns the separate mapping from payoffs to observables.
+
+\begin{proposition}[Local identification under a unique equilibrium]\label{prop:ch18-identification-unique}
+Suppose the selected equilibrium is unique and differentiable near $\theta_0$. A full-column-rank derivative of supported choice probabilities with respect to the normalized payoff parameters is sufficient for local identification. In a moment formulation, full column rank of the derivative of the population restrictions supplies a corresponding sufficient condition. Excluded payoff or transition shifters, state variation, and a correctly specified private-shock distribution can supply these independent restrictions.
+\end{proposition}
+\begin{proof}
+Let \(m(\theta)\) stack the supported probabilities, and let
+\(J=D_\theta m(\theta_0)\) have full column rank. Its smallest singular
+value \(c\) is positive, so \(\lVert Jh\rVert_2\geq c\lVert h\rVert_2\).
+Differentiability gives
+\(m(\theta_0+h)-m(\theta_0)=Jh+o(\lVert h\rVert_2)\). For sufficiently
+small nonzero \(h\), the remainder has norm below
+\(\frac{c}{2}\lVert h\rVert_2\); the reverse triangle inequality then gives
+\[
+ \lVert m(\theta_0+h)-m(\theta_0)\rVert_2
+ \geq\frac{c}{2}\lVert h\rVert_2>0.
+\]
+No other parameter in that neighborhood reproduces the population
+probabilities at \(\theta_0\). The same argument applies to differentiable
+population restrictions whose value is zero at \(\theta_0\). This is a
+local conclusion and leaves global observational equivalence to a separate
+check.
+\end{proof}
+
+The logic is similar to the Berry--Levinsohn--Pakes (BLP) instruments in random-coefficients demand (Chapter~\ref{ch:blp}). Exogenous rival cost or state shifters can identify strategic responses under justified exclusion and support restrictions, while rivals' realized actions are equilibrium outcomes and cannot automatically serve as exogenous instruments.
+
+In the candidate airline equation \eqref{eq:ch18-airline-profit}, incumbent status changes whether the sunk cost is paid, and variation in potential competitors changes anticipated crowding. Separating $\theta_5$ from $\theta_3$ requires variation that distinguishes these two payoff channels. Doing so needs observed incumbent status, restrictions on persistent route profitability, and excluded variation that shifts the two margins differently. The T-100 panel supplies a lagged service indicator, and Section~\ref{sec:ch18-real-data-application} identifies the remaining observations and exclusions.
+
+When the model admits multiple equilibria, two parameter vectors can rationalize the same observed CCPs by selecting different equilibria: a low-investment equilibrium at $\theta$ can look identical to a high-investment equilibrium at $\theta'$ when the selection rule depends on $\theta$.
+
+\begin{example}[Coordination game]\label{ex:ch18-coordination}
+Two firms choose whether to invest in a new technology. Payoffs are
+\begin{align}
+\pi_1(1,1)&=\theta_1+\theta_c,\quad \pi_1(1,0)=\theta_1,\notag\\
+\pi_1(0,1)&=0,\quad \pi_1(0,0)=0,\notag\\
+\pi_2(1,1)&=\theta_2+\theta_c,\quad \pi_2(0,1)=\theta_2,\notag\\
+\pi_2(1,0)&=0,\quad \pi_2(0,0)=0,
+\end{align}
+where $\theta_c>0$ is a coordination premium.
+
+For $\theta_1,\theta_2<0<\theta_1+\theta_c,\theta_2+\theta_c$, there are two pure-strategy
+equilibria: $(1,1)$ and $(0,0)$. Suppose we observe $(1,1)$ in the data. One supporting parameter vector has a large
+$\theta_c$ (strong coordination motive). Another has $\theta_c=0$ and $\theta_i>0$; it makes $(1,1)$ the unique
+equilibrium, with investment profitable independently for each firm. Without variation that shifts which
+equilibrium is played, we cannot separate the coordination premium from the standalone investment
+incentive.
+\end{example}
+
+One approach models equilibrium selection explicitly through a sunspot $\zeta_t$ that firms observe and that remains fixed throughout a market's observed history:
+\begin{equation}
+\mathbf{p}_t=\begin{cases}
+\mathbf{p}^{\text{high}}(\theta)&\text{if }\zeta_t>c,\\
+\mathbf{p}^{\text{low}}(\theta)&\text{if }\zeta_t\le c,
+\end{cases}
+\label{eq:ch18-sunspot-selection}
+\end{equation}
+where $\mathbf{p}^{\text{high}}$ and $\mathbf{p}^{\text{low}}$ are two equilibria. When market histories can be classified into these regimes, their frequencies estimate the high- and low-investment probabilities; within-regime inversion recovers $\theta$ under each profile, and comparing the recovered values across regimes tests the common-payoff restriction.
+
+Moment inequalities restrict payoffs under each selected equilibrium profile and can support partial identification while leaving the selection rule unspecified. In a deterministic-threshold submodel, investment beyond a rival-count threshold rejects a candidate payoff vector; with full-support private shocks, use probability or value inequalities that integrate those shocks.
+
+Dynamic models provide more variation than static models because the same market is observed over multiple periods, and the transition laws impose cross-equation restrictions: if firm $i$ invests today, its next state is drawn from $P(\cdot\mid\omega_{it},1,\mathbf{s}_t,\mathbf{a}_{-i,t})$, which can depend on $\theta$ through physical transition parameters and rivals' responses. Repeated observations can eliminate equilibria whose cross-sectional predictions fit and whose transition predictions fail, and a forward-simulation diagnostic compares simulated paths with the data.
+
+Discontinuous behavior after small state changes, bimodal actions in similar states, or regime-switching patterns can motivate a multiplicity check before estimation; smooth empirical CCPs do not establish uniqueness. Estimating under different selection assumptions, such as the highest-surplus or lowest-entry equilibrium, shows how much the estimates depend on selection: small movements suggest selection is not first-order, and large movements belong in the uncertainty report.

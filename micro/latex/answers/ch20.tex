@@ -1,0 +1,214 @@
+\Needspace{10\baselineskip}
+\section{Chapter 20: DSGE models: from structural equilibrium to macro time series}
+\label{answers:ch20}
+
+\begin{referenceanswer}{20.1}[Feedback and determinacy]
+For the no-smoothing model in gross-rate log coordinates, write $x_t=\E_tx_{t+1}-\gamma^{-1}(\widehat i_t-\E_t\pi_{t+1})$, $\pi_t=\beta \E_t\pi_{t+1}+\kappa_xx_t$ and $\widehat i_t=\widetilde\phi_\pi\pi_t+\widetilde\phi_yx_t$. Then
+\[
+ \E_t\binom{x_{t+1}}{\pi_{t+1}}=
+ A\binom{x_t}{\pi_t},\qquad
+ A=\begin{pmatrix}1+\frac{\widetilde\phi_y}{\gamma}+\frac{\kappa_x}{\gamma\beta}&\frac{\widetilde\phi_\pi}{\gamma}-\frac{1}{\gamma\beta}\\-\frac{\kappa_x}{\beta}&\frac{1}{\beta}\end{pmatrix}.
+\]
+Both variables jump. For $0<\beta<1$, $\gamma,\kappa_x>0$ and nonnegative feedback coefficients, the inverse-root stability conditions reduce to $\kappa_x(\widetilde\phi_\pi-1)+(1-\beta)\widetilde\phi_y>0$. Indeed, $\det A-\operatorname{tr}A+1$ equals that expression divided by $\gamma\beta$; the other strict root inequalities hold in this domain. Thus $\widetilde\phi_\pi>1$ is sufficient, while sufficiently strong output feedback can allow $\widetilde\phi_\pi\le1$.
+
+Smoothing adds the lagged rate and changes the generalized system. Check its root count and the mapping from unstable coordinates to jump variables. In the example, a one-point increase in expected inflation with a 0.8-point normalized nominal-rate increase lowers the expected real rate by 0.2 points. The IS equation raises current demand by $\frac{0.2}{\gamma}$ percentage points, other expected quantities held fixed, reinforcing the inflation pressure.
+\end{referenceanswer}
+
+\begin{referenceanswer}{20.2}[Joint sensitivity]
+The Phillips equation loads $\kappa_{mc}(\gamma+\varphi)$ on output and $\kappa_{mc}(1+\varphi)$ on technology, where $\kappa_{mc}=\frac{(1-\xi_p)(1-\beta\xi_p)}{\xi_p}$. A change in $\xi_p$ can therefore be offset partly by changes in preferences or shock scales. Policy feedback, persistence and monetary-shock scale can likewise produce similar rate covariances. Euler and labor conditions add restrictions; whether they separate these directions is determined jointly.
+
+Differentiate the solved observable means and covariance sequence, or its spectrum, with respect to scaled parameters. A zero singular value identifies a local equivalence direction; a small value indicates weak local sensitivity. Profile the likelihood along the corresponding combinations and verify the solution at each candidate. Three observable series provide information at many lags, so counting contemporaneous moments alone is insufficient.
+\end{referenceanswer}
+
+\begin{referenceanswer}{20.3}[Prior information and likelihood curvature]
+Use a normal approximation to the likelihood, $\gamma\sim N(\widehat\gamma_L,V_L)$, and a prior $N(m_0,V_0)$. The posterior mean is
+\[
+ m_P=\frac{V_L^{-1}\widehat\gamma_L+V_0^{-1}m_0}{V_L^{-1}+V_0^{-1}}.
+\]
+Changing $m_0$ from 2 to 4 changes $m_P$ by $\frac{2V_L}{V_L+V_0}$. Strong likelihood curvature makes $V_L$ small and the change small; a diffuse likelihood makes the change approach 2. With regular identification, increasing the sample drives likelihood precision upward. An observationally equivalent direction can remain prior-dependent even in a large sample.
+\end{referenceanswer}
+
+\begin{referenceanswer}{20.4}[Pricing behavior under a rule change]
+A constant Calvo survival probability is a maintained pricing mechanism. With endogenous menu costs, higher or more volatile inflation can increase the benefit of repricing, shorten spells and reduce the effective $\xi_p$. Changes in sector composition or strategic complementarities can also change an aggregate hazard. More frequent adjustment raises $\frac{(1-\xi_p)(1-\beta\xi_p)}{\xi_p}$ and alters both transmission and dispersion costs. The direction and size are determined by the extended pricing model. Re-solve that model under each rule and distinguish parameter uncertainty from uncertainty about invariance.
+\end{referenceanswer}
+
+\begin{referenceanswer}{20.5}[The Calvo pricing recursion]
+Let $q_t=p_t^*-p_t$ be the reset log price relative to the current aggregate price. Log-linearized price aggregation gives $\pi_t=\frac{(1-\xi_p)q_t}{\xi_p}$. The pricing first-order condition implies
+\[
+ q_t=(1-\beta\xi_p)\widehat{mc}_t+\beta\xi_p \E_t(q_{t+1}+\pi_{t+1}).
+\]
+Substituting the aggregation relation on both dates yields
+\[
+ \pi_t=\beta \E_t\pi_{t+1}+\frac{(1-\xi_p)(1-\beta\xi_p)}{\xi_p}\widehat{mc}_t.
+\]
+The slope is $\xi_p^{-1}-(1+\beta)+\beta\xi_p$, with derivative $-\xi_p^{-2}+\beta<0$ for $0<\xi_p<1$ and $0<\beta<1$. The relative reset-price definition matters: using $(1-\xi_p)(p_t^*-p_t)$ without the factor $\frac{1}{\xi_p}$ would give the wrong slope.
+\end{referenceanswer}
+
+\begin{referenceanswer}{20.6}[Welfare normalization]
+Impose an efficient deterministic steady state, including a subsidy offsetting the monopoly markup, linear labor production, CRRA consumption and labor curvature $\varphi$. Let $x_t$ measure output relative to the flexible-price efficient allocation, and let $\epsilon$ be the demand elasticity. Expanding utility to second order and using resource feasibility gives a loss proportional to
+\[
+ \frac{1}{2} \E\sum_t\beta^t\left[\frac{\epsilon}{\kappa_{mc}}\pi_t^2+(\gamma+\varphi)x_t^2\right].
+\]
+The output term comes from consumption and labor curvature. The inflation term comes from the second-order dispersion cost of Calvo prices. Multiplying this loss by $\frac{\kappa_{mc}}{\epsilon}$ normalizes the inflation coefficient to one, giving $\lambda_x=\frac{\kappa_{mc}(\gamma+\varphi)}{\epsilon}=\frac{\kappa_x}{\epsilon}$. The discarded positive utility scale must be restored for consumption equivalents. Annualized inflation $\pi_t^a=4\pi_t$ gives $\frac{(\pi_t^a)^2}{16}$ in the unnormalized quarterly loss. A distorted steady state or different production technology changes the welfare expansion \citep[Chapter~6]{Woodford2003}.
+\end{referenceanswer}
+
+\begin{referenceanswer}{20.7}[The gain as a projection]
+Conditional on past observations, $\operatorname{Cov}(\mathbf{s}_t,y_t)=P_{t|t-1}Z^\top$ and $\operatorname{Var}(y_t)=F_t$. Minimize $\E\|\mathbf{s}_t-\mathbf{s}_{t|t-1}-Bv_t\|^2$ over $B$. The orthogonality condition is $BF_t=P_{t|t-1}Z^\top$, so $B=K_t$. Completing the square in the conditional Gaussian density gives the same coefficient and covariance $P_{t|t-1}-K_tF_tK_t^\top$. High measurement noise reduces the information added by the innovation; a well-measured uncertain state receives a larger update.
+\end{referenceanswer}
+
+\begin{referenceanswer}{20.8}[Stationary initial covariance]
+Column vectorization uses $\operatorname{vec}(TP T^\top)=(T\otimes T)\operatorname{vec}P$. Therefore
+\[
+ \operatorname{vec}P_\infty=(I-T\otimes T)^{-1}\operatorname{vec}(RQR^\top).
+\]
+For $\rho(T)<1$, this equals $\sum_{j\ge0}T^jRQR^\top(T^\top)^j$. Implement a linear solve rather than an explicit inverse, reshape with column-major ordering, symmetrize rounding error, and check $\|P-TP T^\top-RQR^\top\|$. A discrete Lyapunov solver avoids forming the large Kronecker system. Unit-root states require diffuse initialization instead.
+\end{referenceanswer}
+
+\begin{referenceanswer}{20.9}[Reproducing the retained checkpoints]
+The RBC checkpoint has capital and persistent technology and government-spending states. Its calibration includes persistences 0.97 and 0.989, capital share 0.33, investment/output 0.25, capital/output 10.4 and government-spending share 0.2038. Export its IRFs from the stated unit innovations and compare residuals in its equilibrium equations. The reduced NK solver separately uses output, inflation, current and lagged rates, and three persistent disturbances. Its demand, cost-push and policy innovations define the Gaussian observation model.
+
+For a simulated NK sample, form the joint observation covariance from the same stationary initial law and transitions, then compare its multivariate Gaussian log density with the sum of Kalman innovation densities. Equal timing, offsets, units and initial covariance are required for equality.
+
+The retained observed calculation is listed in the \hyperref[repo:ch20]{Chapter~20 repository entry}. Its 92-quarter conditional fit gives log likelihood $-246.1231$ and shock scales $(0.00313002,0.00038578,0.00104505)$. Measurement intercepts are $(0.787536,2.671464,5.323590)$. The holdout NK-to-training-mean RMSE ratios are $(1.5094,1.1238,0.1389)$ for growth, inflation and the rate. Reproduce the hash-checked 2026-10-02 snapshot offline and inspect \codepath{data/ch22/fred/results/}; a new download defines a new data version.
+
+\input{../results/exercises/exercise_22_9}
+\end{referenceanswer}
+
+\begin{referenceanswer}{20.10}[Extending the historical sample]
+Archive the additional series and transformations, then separate unrestricted rate observations from periods when the effective lower bound binds. The retained six-parameter model fixes $\phi_\pi$, so its re-estimation can change shock scales and measurement offsets but cannot estimate a change in policy feedback. Releasing $\phi_\pi$ requires a declared new parameter set and a sensitivity/rank assessment.
+
+(a) A binding lower bound changes the rule's effective response; a single linear coefficient cannot generally represent that constraint. (b) A larger fitted policy disturbance can absorb an omitted constraint or crisis mechanism, so compare innovation paths and alternative closed models before interpreting it as a larger structural shock. (c) Construct a posterior before making posterior-predictive comparisons. Use innovations and held-out predictive scores to compare the baseline with a solved occasionally binding model or an explicit regime specification. No extended-sample estimates are retained in the supplied fit.
+
+\input{../results/exercises/exercise_22_10}
+\end{referenceanswer}
+
+\begin{referenceanswer}{20.11}[A declared Bayesian extension]
+Specify the expanded equilibrium model, estimated parameters and proper priors before sampling. The existing FRED fit supplies a likelihood checkpoint; its fixed preference coefficient has no baseline posterior. For each proposed prior, transform parameters consistently and include the Jacobian in the density where required. Halving or doubling a prior standard deviation changes its precision by factors four or one-quarter. Moving a preference prior mean from 2 to 5 tests location sensitivity.
+
+Report chains, rank-normalized split $\widehat R$, parameter-specific Monte Carlo errors, posterior means and 5th/95th percentiles. Compare shifts with both posterior dispersion and Monte Carlo error. Concentration that changes substantially across priors indicates prior influence along the tested direction; it is assessed together with likelihood sensitivity. Numerical posterior values require the newly specified fit.
+
+\input{../results/exercises/exercise_22_11}
+\end{referenceanswer}
+
+\begin{referenceanswer}{20.12}[Proposal adaptation]
+Store every chain state, including repetitions after rejection. During burn-in, at each 1,000-draw update set $\Sigma_s=c_d\widehat{\operatorname{Var}}(\theta_{1:s})+\varepsilon I$ in well-scaled coordinates, with a positive ridge. Under suitable high-dimensional product-target assumptions, $c_d=\frac{2.38^2}{d}$ is a starting choice \citep{RobertsGelmanGilks1997}. Adapt scale cautiously, then freeze the proposal for retained sampling, or use an adaptive scheme satisfying its ergodicity conditions \citep{HaarioSaksmanTamminen2001}. Compare effective draws per second and Monte Carlo error at equal computation budgets; a higher acceptance rate alone can reflect steps that are too short.
+
+\input{../results/exercises/exercise_22_12}
+\end{referenceanswer}
+
+\begin{referenceanswer}{20.13}[Independent chains in parallel]
+(a) Give each of the four processes a separate reproducible random-number stream and dispersed feasible initial values. Each process evaluates the same normalized target and retains its own repeated states. (b) Discard declared warm-up periods and pool only after checking consistency across chains. (c) Compute rank-normalized split and folded diagnostics as well as bulk and tail ESS \citep{VehtariEtAl2021}. (d) Measure elapsed time including setup and parameter solves, reporting total likelihood evaluations and effective draws. Four cores give an ideal ceiling near four for an unchanged per-chain workload; memory contention, startup and unequal chain behavior affect observed speedup. Parallel execution improves computation, while identifiability remains a property of the target.
+
+\input{../results/exercises/exercise_22_13}
+\end{referenceanswer}
+
+\begin{referenceanswer}{20.14}[An hours observation]
+In the full linear-labor-production model, $\widehat n_t=\widehat y_t-\widehat a_t$ adds a row to $Z$. HOANBS is an index: archive its vintage, choose log deviations and frequency conversion, and include the corresponding measurement offset. The reduced checkpoint's cost-push disturbance is not a measured technology state; extending it requires the appropriate production and state equations.
+
+Four observables and three innovations do not by themselves prove singularity. Test the innovation covariance $F_t=ZP_{t|t-1}Z^\top+H$ over the sample and parameter domain. A positive measurement-error covariance can give full rank with fewer structural innovations. Alternatively, a labor-supply disturbance changes equilibrium and must be solved jointly. Compare likelihood and identified directions under the chosen additional measurement restrictions.
+
+\input{../results/exercises/exercise_22_14}
+\end{referenceanswer}
+
+\begin{referenceanswer}{20.15}[Laplace integration]
+Let $\ell_P(\theta)=\log L(\theta)+\log p(\theta)$ include all likelihood and prior normalization constants. At an interior mode $\widehat\theta$, set $J=-\nabla^2\ell_P(\widehat\theta)$ and verify that it is positive definite. Then
+\[
+ \log p(Y)\simeq \ell_P(\widehat\theta)+\frac{d}{2}\log(2\pi)-\frac{1}{2}\log|J|.
+\]
+BFGS supplies a mode and an approximate inverse curvature matrix; validate that curvature with an independent difference step and score check. A boundary mode or separated modes calls for another integration method. Bridge sampling can supply an overlap-based comparison \citep{MengWong1996}; agreement is assessed against its Monte Carlo error. The conditional MLE alone, without a declared normalized prior, supplies no marginal likelihood.
+
+\input{../results/exercises/exercise_22_15}
+\end{referenceanswer}
+
+\begin{referenceanswer}{20.16}[Capital and investment]
+Use $I_t$ for investment to distinguish it from the policy rate $i_t$. Competitive factor prices satisfy $r_t^k=\frac{\alpha Y_t}{K_t}$ and $w_t=\frac{(1-\alpha)Y_t}{N_t}$. The capital Euler condition is
+\[
+ u'(C_t)=\beta \E_t\{u'(C_{t+1})[r_{t+1}^k+1-\delta]\}.
+\]
+Around a stationary capital stock, $\widehat K_{t+1}=(1-\delta)\widehat K_t+\delta\widehat I_t$; the resource equation is $\widehat Y_t=(\frac{\bar C}{\bar Y})\widehat C_t+(\frac{\bar I}{\bar Y})\widehat I_t$. Add predetermined capital to the state and the investment choice to the control system. Extra states from adjustment costs depend on their timing. Solve the enlarged expectational system, check determinacy, and add an observation map for investment before estimating it. Compare responses to common shocks and common observable units after fitting.
+\end{referenceanswer}
+
+\begin{referenceanswer}{20.17}[Internal habit]
+Let $\xi_t=C_t-hC_{t-1}>0$. An extra unit of $C_t$ raises current utility and lowers next-period surplus consumption. Its lifetime marginal utility is
+\[
+ M_t=\xi_t^{-\gamma}-\beta h\E_t\xi_{t+1}^{-\gamma},\qquad
+ M_t=\beta \E_t[R_{t+1}^{real}M_{t+1}].
+\]
+The second equation contains $C_{t+2}$ through $M_{t+1}$. At a constant-consumption steady state, $\bar\xi=(1-h)\bar C$ and $\bar M=(1-\beta h)\bar\xi^{-\gamma}$. The first-order change is
+\[
+ dM_t=-\gamma\bar\xi^{-\gamma-1}\{dC_t-hdC_{t-1}-\beta h\E_t[dC_{t+1}-hdC_t]\}.
+\]
+Substitute it into the Euler equation, add lagged consumption as a predetermined state and solve with consistent leads. External habit omits the effect of one's current consumption on future utility and has a different marginal utility. Assess $h$ with consumption observations, a declared prior or parameter domain, and the joint likelihood sensitivity; additional persistence can improve a particular forecast without establishing the mechanism.
+\end{referenceanswer}
+
+\begin{referenceanswer}{20.18}[Wage setting]
+For differentiated labor with elasticity $\epsilon_w$ and no indexation, the log wage index gives $\pi_t^w=\frac{(1-\xi_w)(w_t^*-w_t)}{\xi_w}$, using reset wages relative to the current nominal index. The wage first-order condition leads to
+\[
+ \pi_t^w=\beta \E_t\pi_{t+1}^w+
+ \frac{(1-\xi_w)(1-\beta\xi_w)}{\xi_w(1+\epsilon_w\varphi)}(\widehat{mrs}_t-\widehat w_t),
+\]
+under the labor aggregator and curvature of \citet{ErcegHendersonLevin2000}. Relative real wages also obey $\widehat w_t-\widehat w_{t-1}=\pi_t^w-\pi_t$. Include this evolution, labor demand and the household condition; adding a wage Phillips equation alone does not close the system. Price and wage inflation observations can add separate sensitivity, but identification of $(\xi_p,\xi_w)$ still requires a joint rank calculation.
+\end{referenceanswer}
+
+\begin{referenceanswer}{20.19}[Net worth and finance]
+In a financial accelerator, the external finance premium rises as borrower net worth falls relative to financed capital \citep{BernankeGertlerGilchrist1999}. A local relation is $\widehat{premium}_t=-\psi(\widehat N_t-\widehat Q_t-\widehat K_{t+1})$, $\psi>0$. Include entrepreneur net-worth evolution, lender break-even and the capital financing condition, and declare any risk-shock process. Re-solve the resulting equilibrium and specify observed credit spreads, assets or lending quantities. Compare crisis-period innovations and held-out fit under matching samples; an added state or disturbance improves fit only as demonstrated by that calculation. The supplied six-parameter fit contains no financial-crisis extension.
+\end{referenceanswer}
+
+\begin{referenceanswer}{20.20}[Two-country closure]
+Specify preferences over domestic and imported goods, trade elasticities, pricing currency, asset-market access and the external budget. Under a common bond with appropriate risk-premium terms, uncovered interest parity links interest differentials to expected nominal depreciation. The real exchange rate also depends on relative price levels. Foreign demand and productivity then enter domestic export demand and marginal cost; foreign monetary innovations enter exchange rates and asset returns.
+
+Stack both countries' equilibrium conditions and observation laws, normalize shocks, and assess rank before joint estimation. Optimal policy maximizes declared welfare under those markets and policy instruments, accounting for international spillovers. Flexible prices, complete risk sharing and producer-currency pricing imply different policy tradeoffs from incomplete markets or local-currency pricing. The prompt's two Taylor rules alone leave those choices open.
+\end{referenceanswer}
+
+\begin{referenceanswer}{20.21}[Second-order approximation]
+Write a policy as $g(x,\nu)\simeq g_0+g_xx+\frac{1}{2}g_{xx}[x,x]+\frac{1}{2}g_{\nu\nu}\nu^2$, where $\nu$ scales exogenous uncertainty. Differentiate the equilibrium conditions twice, solve the resulting coefficient systems and preserve the chosen state timing \citep{SchmittGroheUribe2004}. The variance term shifts conditional means and supports risk adjustments omitted at first order. Use the same initial state, shocks and units to compare responses, validate original nonlinear residuals, and assess pruning where recursive second-order simulation needs it. For shocks shrinking by a factor $a$, a smooth quadratic difference scales as $a^2$ locally; a numerical size for ``typical'' shocks requires their calibration and an actual solved model.
+\end{referenceanswer}
+
+\begin{referenceanswer}{20.22}[A constrained nonlinear likelihood]
+Solve the level-rate constraint and forward-looking equilibrium before constructing $\mathbf{s}_{t+1}=f(\mathbf{s}_t,\varepsilon_{t+1})$ and $y_t\sim p(y_t\mid \mathbf{s}_t)$. At the deterministic lower-bound boundary, the active regime can change with states; replacing a rate in the linear solution with zero generally violates the remaining equilibrium equations.
+
+Initialize particles from the declared initial law, propagate, evaluate log observation weights, accumulate each log mean weight by log-sum-exp and resample. Repeat filters to measure likelihood variance and raise the particle count where degeneracy warrants it. Under the nonnegative unbiased-likelihood conditions, PMMH retains the current particle estimate after rejection. Compare parameter uncertainty and effective draws per unit time against a Kalman fit in a domain where its linear Gaussian approximation is appropriate, with all model and observation differences recorded.
+\end{referenceanswer}
+
+\begin{referenceanswer}{20.23}[DSGE restrictions as a VAR prior]
+The DSGE solution supplies population moments that discipline a prior over VAR coefficients and innovation covariance. Its weight $\lambda$ acts through the number of model-implied pseudo-observations \citep{DelNegroSchorfheide2004}. Use a proper prior, include the innovation covariance and all normalization terms, and define the admissible support for $\lambda$. Conditional conjugate VAR updates can be combined with a sampler for structural parameters and $\lambda$.
+
+A large weight enforces stronger DSGE restrictions; a small weight permits the VAR to depart further, subject to the remaining proper prior. This is evidence about those restrictions under the specified observation model. Compare the DSGE, VAR and DSGE-VAR using the same training and holdout windows and density or RMSE scoring rule. A forecast ranking is an empirical output of that fit, not a consequence of the nesting construction alone.
+\end{referenceanswer}
+
+\begin{referenceanswer}{20.24}[From the nonlinear model to the linear system]
+Write the deterministic steady state with $A=1$, $\pi=0$, $\E_t[\cdot]=\cdot$ and no shocks. Euler \eqref{eq:dsge-euler} gives $1=\beta(1+\bar i)$, hence \eqref{eq:dsge-ss-interest}. Goods clearing $y=c$, production $y=An=n$ and $A=1$ give $\bar n=\bar c=\bar y$. Labor supply \eqref{eq:dsge-labor-supply} gives $\chi\bar n^{\varphi}=\bar c^{-\gamma}\bar w$, and the flexible-price markup condition sets $\bar w=\frac{\epsilon-1}{\epsilon}$. Substituting,
+\[
+ \bar n=\left[\frac{\frac{\epsilon-1}{\epsilon}}{\chi}\right]^{\frac{1}{\gamma+\varphi}},
+\]
+so choosing $\chi$ normalizes $\bar n$ (for example to $\frac{1}{3}$).
+
+Define $\widehat x_t=\log(\frac{x_t}{\bar x})\approx\frac{x_t-\bar x}{\bar x}$ and $\widehat i_t=\log[\frac{1+i_t}{1+\bar i}]$, and write $c_t=\bar c\exp(\widehat c_t)$, $1+i_t=(1+\bar i)\exp(\widehat i_t)$. First-order expansion of \eqref{eq:dsge-euler} with $\beta(1+\bar i)=1$ gives
+\[
+ -\gamma\widehat c_t=\widehat i_t-\gamma\E_t\widehat c_{t+1}-\E_t\pi_{t+1},
+\]
+hence $\gamma\widehat c_t=\gamma\E_t\widehat c_{t+1}-(\widehat i_t-\E_t\pi_{t+1})$, which is \eqref{eq:dsge-lin-euler} after dividing by $\gamma$. Net-rate deviations require the coefficient $\frac{1}{\gamma(1+\bar i)}$.
+
+For the firm, write $x=P_t^*(j)$, $P=P_{t+k}$ and $mc=\frac{w_{t+k}}{A_{t+k}}$ within a date-$t+k$ term. Demand $y(x)=(\frac{x}{P})^{-\epsilon}Y_{t+k}$ has $y'(x)=-\frac{\epsilon y(x)}{x}$, so
+\[
+ \frac{d}{dx}\Bigl[\Bigl(\frac{x}{P}-mc\Bigr)y(x)\Bigr]
+ =\frac{y(x)}{P}-\frac{\epsilon}{x}\Bigl(\frac{x}{P}-mc\Bigr)y(x)
+ =-\frac{\epsilon-1}{x}y(x)\Bigl[\frac{x}{P}-\frac{\epsilon}{\epsilon-1}mc\Bigr].
+\]
+The common nonzero factor $-\frac{\epsilon-1}{x}$ cancels from the discounted sum's zero derivative, giving \eqref{eq:dsge-firm-foc}.
+
+The log-linearized price aggregation, the reset-price relation $\xi_p\pi_t=(1-\xi_p)q_t$, and the NKPC slope are worked out in the answer to Exercise 22.5; (c) adds the firm first-order condition above.
+
+Labor supply \eqref{eq:dsge-labor-supply} log-linearizes to $\widehat w_t=\gamma\widehat c_t+\varphi\widehat n_t$; production to $\widehat y_t=\widehat a_t+\widehat n_t$; and clearing gives $\widehat c_t=\widehat y_t$. Hence
+\[
+ \widehat{mc}_t=\widehat w_t-\widehat a_t=\gamma\widehat y_t+\varphi(\widehat y_t-\widehat a_t)-\widehat a_t
+ =(\gamma+\varphi)\widehat y_t-(1+\varphi)\widehat a_t,
+\]
+the inflation equation of the system.
+
+Subtract $\bar i$ from \eqref{eq:dsge-taylor-rule} and divide by $1+\bar i$. With $\widehat i_t=\frac{i_t-\bar i}{1+\bar i}$ and the rescaled coefficients $\widetilde\phi_\pi=\frac{\phi_\pi}{1+\bar i}$, $\widetilde\phi_y=\frac{\phi_y}{1+\bar i}$, $\widetilde\varepsilon_t^m=\frac{\varepsilon_t^m}{1+\bar i}$, the rule is $\widehat i_t=\rho_i\widehat i_{t-1}+(1-\rho_i)[\widetilde\phi_\pi\pi_t+\widetilde\phi_y\widehat y_t]+\widetilde\varepsilon_t^m$. Log-linearizing \eqref{eq:dsge-technology-process} gives $\widehat a_t=\rho_a\widehat a_{t-1}+\varepsilon_t^a$. Collecting these equations gives \eqref{eq:dsge-system-is}--\eqref{eq:dsge-system-tech}.
+
+With $\mathbf s_t=(\widehat a_t,\widehat i_{t-1},\widetilde\varepsilon_t^m,\varepsilon_t^p)^\top$ and controls $\mathbf c_t=(\widehat y_t,\pi_t,\widehat i_t)^\top$, the solved system has the form \eqref{eq:dsge-solution-state}--\eqref{eq:dsge-solution-control}: the next technology state follows its AR(1), next lagged interest equals the current solved interest, and the transitory shocks are new innovations. The matrices follow from substituting a guess for $\mathbf c_t$ that includes the current shock loadings into the four equations, matching coefficients, and checking the root conditions.
+\end{referenceanswer}
+
+\answerexerciseslink{20}

@@ -1,0 +1,82 @@
+The investment proxy\idx{investment proxy}, survival probability and productivity innovation perform different jobs in the Olley--Pakes estimator. The proxy controls information already available to the manager; survival describes the selection of the next productivity draw; innovation moments separate input coefficients from the fitted production control. Lumpy investment and deterministic flexible-input demand determine where that sequence needs the Levinsohn--Petrin\idx{levinsohn-petrin estimator} or Ackerberg--Caves--Frazer modification.
+
+\begin{table}[htbp]
+\centering\small
+\caption{\textbf{Method schematic.} Production-function objects and identifying restrictions.}
+\label{tab:ch19-identification-contract}
+\begin{tabularx}{\textwidth}{@{}p{0.22\textwidth}XX@{}}
+\toprule
+Object & Variation or restriction & Diagnostic \\
+\midrule
+Productivity proxy & Investment or materials increases strictly with productivity conditional on the other state and input-demand shifters & Check positive-input support and whether zero-input regions collapse the inverse map \\
+Labor coefficient & Variation in labor conditional on the proxy and capital, or later innovation moments & Check functional dependence and the joint moment Jacobian \\
+Capital coefficient & Predetermined capital and a selected productivity innovation orthogonal to its instruments & Match input timing, survival conditioning, and adjacent plant histories \\
+Sampling uncertainty & Entire plant histories are the resampling unit & Re-estimate the proxy, survival law, and innovation moments in each bootstrap draw \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Recover the productivity proxy by estimating the composite production control on the positive-investment support. When conditional labor variation and transitory-error restrictions identify $\beta_L$, use a partial-linear regression $y=\beta_Ll+\Phi(k,i)+\varepsilon$. Otherwise adopt the ACF construction and estimate the complete fitted composite before separately identifying both input coefficients through innovation moments.
+
+Subsequent stages use the \emph{fitted control}, which averages out the transitory observation error:
+\begin{equation}
+ \hat\Phi_{it}=\hat\Phi(k_{it},i_{it}).
+ \label{eq:ch19-phi-hat}
+\end{equation}
+Also estimate $P_{it}=\Prb(S_{it}=1\mid k_{it},i_{it},D_{it}=1)$ from the next-period survival indicator. If a probit is fit to the exit indicator, its fitted probability must be complemented to obtain survival.
+
+With the fitted proxy and survival law available, for a given candidate value $\beta_K$, form the implied productivity estimate:
+
+\begin{equation}
+  \label{eq:ch19-omega-candidate}
+  \hat\omega_{it}(\beta_K) = \hat\Phi_{it} - \beta_K k_{it}.
+\end{equation}
+
+For adjacent surviving observations, estimate the selected productivity conditional mean using lagged candidate productivity and lagged survival probability. This gives the conditional expectation function $\hat g^s(\hat\omega_{i,t-1}(\beta_K),\hat P_{i,t-1})$.
+The residual from this regression is the selected productivity innovation, distinguished here by its hat from the unconditional AR innovation:
+
+\begin{equation}
+  \label{eq:ch19-innovation}
+  \hat\eta_{it}(\beta_K) = \underbrace{\hat\omega_{it}(\beta_K)}_{\text{candidate productivity}} - \underbrace{\hat g^s(\hat\omega_{i,t-1}(\beta_K),\hat P_{i,t-1})}_{\text{selected conditional mean}}.
+\end{equation}
+
+The capital coefficient is identified by the moment condition \eqref{eq:ch19-gmm-moment}.
+Capital $K_{it}$ is chosen before the date-$t$ productivity innovation. Under the selected conditional mean, the population innovation $\eta^s_{it}$ is orthogonal to $k_{it}$ on the surviving sample. Replacing productivity and its selected conditional mean by their fitted counterparts gives the sample moment condition:
+
+\begin{equation}
+  \label{eq:ch19-sample-moment}
+  \underbrace{\frac{1}{N} \sum_{i,t} \hat\eta_{it}(\beta_K) \cdot k_{it}}_{\text{sample innovation moment}} = 0.
+\end{equation}
+
+An exactly identified estimator solves this expression when a root exists; more generally, GMM minimizes a weighted quadratic form in the selected innovation moments. Orthogonality also needs a local rank condition\idx{rank condition}. Additional moment
+conditions can be formed using lagged labor or lagged investment as instruments, yielding an
+over-identified GMM problem.
+
+
+Standard errors for the three-stage estimator must account for the generated regressors in stages
+two and three and the nonparametric first stage. The standard approach is block bootstrap at the
+plant level, resampling entire plant histories to preserve the time-series structure.
+
+A materials proxy requires demand $M_{it} = m(K_{it}, \omega_{it})$ to be strictly increasing in $\omega_{it}$ for each $K_{it}$. Justifying this inversion requires the maintained technology, input prices and absence of additional uncontrolled materials-demand shocks, together with the proxy's timing and functional-dependence restrictions. Estimation with exit selection requires the survival correction. \citet{LevinsohnPetrin2003} motivate the materials proxy with lumpy investment: many plants report zero investment, violating the strict monotonicity needed for the Olley--Pakes inversion. Materials can provide richer positive-input support in that setting.
+
+\citet{AckerbergCavesFrazer2015} point out that the Olley--Pakes and Levinsohn--Petrin estimators
+suffer from a collinearity problem. In the first stage, labor $l_{it}$ is supposed to vary
+conditional on $(k_{it}, i_{it})$ because it is chosen after productivity is observed. If
+the optimal labor demand $l_{it}^* = \ell(K_{it}, \omega_{it})$ is a deterministic function of
+the state, and $\omega_{it}$ is itself a deterministic function of $(K_{it}, I_{it})$, then
+$l_{it}$ is collinear with the nonparametric component in the first stage. The labor coefficient
+$\beta_L$ is not identified from first-stage variation when labor is fully flexible.
+
+The ACF fix is to move the identification of $\beta_L$ to the second and third stages, where
+identification comes from the moment conditions.
+Specifically, the moment conditions for identifying $(\beta_K, \beta_L)$ jointly are:
+
+\begin{equation}
+  \label{eq:ch19-acf-moments}
+  \E[\eta_{it}(\beta_K, \beta_L) \cdot k_{it}] = 0, \qquad
+  \E[\eta_{it}(\beta_K, \beta_L) \cdot l_{i,t-1}] = 0,
+\end{equation}
+
+where the second condition uses lagged labor as an instrument. Lagged labor is predetermined
+relative to the current productivity innovation, providing the orthogonality needed for
+identification. Those moments require the stated timing and innovation restrictions and a joint rank condition; lagged inputs are not valid instruments solely because they appear at an earlier date.

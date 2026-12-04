@@ -1,0 +1,117 @@
+\section{Exercises}
+\label{exercises:ch21}
+\label{sec:ha-exercises}
+
+\begin{exercise}[Precautionary savings premium]
+\label{ex:ch21:01}
+Explain how uninsured income risk can produce a lower equilibrium return than the complete-markets benchmark $\frac{1}{\beta}-1$. State the assumptions required for a strict comparison. Use positive prudence to explain the household precautionary incentive under a mean-preserving risk change, and assess equilibrium comparative statics numerically.
+\end{exercise}
+
+\begin{exercise}[MPC heterogeneity]
+\label{ex:ch21:02}
+In a fully specified two-state productivity model, compute local consumption responses to a small temporary transfer. Distinguish starting at the asset lower bound from choosing next saving at that bound, and use positive feasible consumption. Compute local MPCs from the consumption policy and show when a constraint remains binding after a small transfer. Explain why no universal unconstrained MPC follows from the Euler equation alone.
+\end{exercise}
+
+\begin{exercise}[Krusell--Smith forecast accuracy]
+\label{ex:ch21:03}
+Assess a mean-based capital forecast in the specified economy using one-step and recursive errors, Euler residuals and richer distribution summaries. Explain why neither a high $R^2$ nor a unimodal or bimodal distribution label alone proves accuracy.
+\end{exercise}
+
+\begin{exercise}[Aiyagari equilibrium conditions]
+\label{ex:ch21:04}
+Derive capital demand and the associated wage schedule. State additional assumptions under which a continuous increasing capital-supply schedule brackets a unique equilibrium. Numerically examine whether your calibrated supply schedule satisfies those conditions; do not infer them from $\beta<1$ alone.
+\end{exercise}
+
+\begin{exercise}[Distribution eigenvector]
+\label{ex:ch21:05}
+Show that the stationary distribution $\mu^*$ is a normalized nonnegative eigenvector of $T^\top$ corresponding to eigenvalue 1 under the column-mass convention in \eqref{eq:sparse-iteration}. For a finite induced chain, prove uniqueness under irreducibility. Explain why aperiodicity is additionally useful for convergence of transition powers, rather than required for uniqueness.
+\end{exercise}
+
+\begin{exercise}[Fake news Jacobian]
+\label{ex:ch21:06}
+Derive the fake news formula for $\frac{\partial c_t}{\partial r_s}$ by backward induction. Separate the direct policy derivative at a fixed household state from the induced distribution derivative. Show how the latter can change aggregate consumption for $t>s$ even when later prices are fixed.
+\end{exercise}
+
+\begin{exercise}[Solve Aiyagari steady state]
+\label{ex:ch21:07}
+Implement the Aiyagari model in Python with:
+\begin{itemize}[nosep]
+\item CRRA utility, $\gamma = 2$, $\beta = 0.96$.
+\item Two-state productivity: $e \in \{0.5, 1.5\}$, $\Pi = \begin{bmatrix} 0.9 & 0.1 \\ 0.1 & 0.9 \end{bmatrix}$.
+\item Natural borrowing limit as an economic bound, $\alpha = \frac{1}{3}$, $\delta = 0.025$. Choose the computational $a_{\min}$ strictly above the bound so that positive consumption remains feasible at minimum income.
+\item Asset grid: $M = 500$ points, $a \in [a_{\min}, 50]$.
+\end{itemize}
+Solve for equilibrium $r^*$, compute wealth Gini, top 10\% share, fraction constrained. Compare with properly constructed survey targets. Examine parameter sensitivity rather than assuming which adjustment raises inequality.
+\end{exercise}
+
+\begin{exercise}[Distribution iteration vs. simulation]
+\label{ex:ch21:08}
+Compare forward iteration (Section \ref{sec:ha-distribution}) and Monte Carlo simulation (10,000 households, 1,000 periods). Which is faster? Which is more accurate? Plot the marginal wealth distribution from both methods and compute the $L^1$ distance.
+\end{exercise}
+
+\begin{exercise}[Krusell--Smith replication]
+\label{ex:ch21:09}
+Replicate \citet{KrusellSmith1998}:
+\begin{itemize}[nosep]
+\item Aggregate productivity: $z \in \{0.99, 1.01\}$, $\Pi^z = \begin{bmatrix} 0.875 & 0.125 \\ 0.125 & 0.875 \end{bmatrix}$.
+\item Solve the household problem on a $(a, e, z, K)$ grid with $M = 100$, $N = 7$, $K$ grid = 10 points.
+\item Simulate 10,000 periods, regress $\log K_{t+1}$ on $\log K_t$ by regime.
+\item Report $R^2$, $\beta_1$ estimates. Compare the exact calibration and joint employment transition with the original paper before interpreting coefficient differences. Report recursive forecast errors and Euler residuals alongside $R^2$.
+\end{itemize}
+\end{exercise}
+
+\begin{exercise}[Sequence-space Jacobian]
+\label{ex:ch21:10}
+Implement the SSJ method:
+\begin{itemize}[nosep]
+\item Solve the Aiyagari steady state.
+\item Compute $\mathcal{M}^C_r(t, s)$ via fake news for $t, s = 1, \ldots, 100$.
+\item Add both interest and wage feedback, the direct productivity effect, and the predetermined-capital and resource constraints.
+\item Solve the linearized system for impulse response of $C_t$ to a productivity shock.
+\item Compare to a full nonlinear simulation (Krusell--Smith). How large is the linearization error for a 1\% shock?
+\end{itemize}
+\end{exercise}
+
+\begin{exercise}[Estimate with SCF data]
+\label{ex:ch21:11}
+Reproduce the archived 2019 SCF moments, then add a weighted P90/P50 using a declared quantile convention. Preserve the five-implicate weighting and negative wealth. Specify a mapping from survey net worth to the model asset and a common dollar and period scale before calibrating $(\beta,\sigma_e)$ to mean wealth and Gini by grid search. Declare all fixed parameters and solve the required price closure. Assess the local sensitivity and whether alternative candidates fit equally well. Compare untargeted top 10\% and P90/P50 moments without claiming a design-based fit test from point moments alone.
+\end{exercise}
+
+\begin{exercise}[Two-asset model]
+\label{ex:ch21:12}
+Extend Aiyagari to two assets: liquid bonds $b$ (freely adjustable) and illiquid capital $k$ (adjustment cost). Budget constraint:
+\[
+c + b' + k' = (1+r)b + (1+r^k - \delta)k + we - \frac{\phi}{2}(k' - k)^2.
+\]
+State space: $(b, k, e)$. Solve the household problem via VFI. What fraction of households are "wealthy hand-to-mouth" (high $k$, low $b$)? Compare to \citet{KaplanViolante2014}.
+\end{exercise}
+
+\begin{exercise}[Progressive taxation]
+\label{ex:ch21:13}
+Add a progressive income tax: $T(y) = \tau_0 + \tau_1 y + \tau_2 y^2$ with $\tau_2 > 0$. Labor income is $y = we$. Solve for equilibrium with fixed government spending $G$. How does tax progressivity affect wealth inequality? Compute the Gini for $\tau_2 \in [0, 0.05]$.
+\end{exercise}
+
+\begin{exercise}[HANK monetary policy]
+\label{ex:ch21:14}
+Implement a minimal HANK model:
+\begin{itemize}[nosep]
+\item Households as in Aiyagari.
+\item Calvo price stickiness: Phillips curve $\pi_t = \beta \pi_{t+1} + \kappa\widehat{mc}_t$.
+\item Taylor rule: $i_t = 1.5 \pi_t + 0.5 \widehat{Y}_t$.
+\end{itemize}
+Compute the impulse response of $C_t$ to a monetary shock via SSJ. Compare to representative-agent NK (Chapter~\ref{ch:dsge}). Is the HANK response larger or smaller? Why?
+\end{exercise}
+
+\begin{exercise}[Fiscal multiplier]
+\label{ex:ch21:15}
+In the HANK model from the previous exercise, compute the fiscal multiplier: increase government spending $G_t$ by \$1 in period 1, holding nominal interest rate fixed. How much does $Y_t$ rise? Compare to a representative-agent model under the same fiscal and monetary closure; do not assume its multiplier is one. Decompose the difference into direct effect (spending) and indirect effect (MPC $\times$ income change).
+\end{exercise}
+
+\subsection*{Computation}
+
+\begin{exercise}[Root-finding steps for the asset-market residual]
+\label{ex:ch21:16}
+For the market-clearing condition in Section~\ref{sec:ha-equilibrium}, write $K^d(r)$ and $w(r)$ under Cobb-Douglas production with $L=1$. Starting from an interval with $\zeta(r_{\min})\zeta(r_{\max})<0$, show that $n$ bisection steps reduce the bracket to $\frac{r_{\max}^{(0)}-r_{\min}^{(0)}}{2^n}$. Give the Newton update when $\zeta'(r)$ is available, and explain how the derivative follows from the saving policy and the stationary distribution. State when a derivative-free bracketed method is safer. Convert an annual target $\frac{K}{Y}=3$ into the ratio used by a quarterly calibration loop.
+\end{exercise}
+
+\chapteranswers{21}

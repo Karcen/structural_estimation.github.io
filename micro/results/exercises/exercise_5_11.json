@@ -1,0 +1,6019 @@
+{
+  "adaptation": "New whole-person bootstrap; raw optimizer flags and independent numerical checks are separate. No engineered185/199 pattern.",
+  "N": 800,
+  "attempted": 199,
+  "raw_successes": 198,
+  "accepted": 196,
+  "raw_failure_accepted": [
+    4
+  ],
+  "raw_success_rejected": [
+    39,
+    111,
+    158
+  ],
+  "intervals": [
+    [
+      0.3917490113709443,
+      0.5994722296405739,
+      -0.06682986853610422
+    ],
+    [
+      0.46866111769350544,
+      0.7201585700389623,
+      -0.056660767300614576
+    ]
+  ],
+  "target_order": [
+    "policy_share1",
+    "receipts_per_person",
+    "mean_CV"
+  ],
+  "records": [
+    {
+      "beta": [
+        0.6083720507884438,
+        -0.03978860784937198,
+        0.8560717970394066,
+        -1.1292400279923482
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 7,
+      "NLL": 685.5313077628044,
+      "score": 5.848258979312959e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.39708346641657366,
+        0.6043131800951005,
+        -0.05706335908849032
+      ],
+      "id": 0
+    },
+    {
+      "beta": [
+        0.5704240743884605,
+        -0.4481291311900281,
+        0.7932285642536165,
+        -0.7850901686141879
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 681.1482689622974,
+      "score": 6.900063453940675e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4477584926233977,
+        0.6849455907475742,
+        -0.06382307907111487
+      ],
+      "id": 1
+    },
+    {
+      "beta": [
+        0.6219923815364589,
+        -0.12755143299447558,
+        0.6858704693728892,
+        -1.121570472252006
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 10,
+      "NLL": 701.4671956859183,
+      "score": 3.4300711604373646e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4383978906769483,
+        0.6683005525317683,
+        -0.06305188715365567
+      ],
+      "id": 2
+    },
+    {
+      "beta": [
+        0.7974956507463797,
+        -0.03156314822386327,
+        0.7417680911653907,
+        -1.2513443710502943
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 683.7733559361639,
+      "score": 9.605298600945389e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4515067091666175,
+        0.6898184189274046,
+        -0.06523771528725542
+      ],
+      "id": 3
+    },
+    {
+      "beta": [
+        0.5980501049728537,
+        -0.15981313680854062,
+        0.9167707634205108,
+        -1.1452796120593909
+      ],
+      "raw_success": false,
+      "status": 2,
+      "message": "Desired error not necessarily achieved due to precision loss.",
+      "nit": 7,
+      "NLL": 654.7518223363924,
+      "score": 1.3802696798848046e-06,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.3989165262328996,
+        0.6072105647032177,
+        -0.05727916142378511
+      ],
+      "id": 4
+    },
+    {
+      "beta": [
+        0.541299381670356,
+        -0.4557506022935119,
+        0.8928368732562209,
+        -0.9831585656892253
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 659.7893842639762,
+      "score": 9.391624189447612e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.42542008648897,
+        0.6510177668040236,
+        -0.06108487570374265
+      ],
+      "id": 5
+    },
+    {
+      "beta": [
+        0.6247901288000833,
+        -0.16730633409326587,
+        0.8466665161068423,
+        -0.9430247444361637
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 7,
+      "NLL": 683.8643904869227,
+      "score": 1.7203745983351837e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.42011534903336356,
+        0.6423911031905706,
+        -0.06022836330219137
+      ],
+      "id": 6
+    },
+    {
+      "beta": [
+        0.6236474221239552,
+        -0.3146707004262561,
+        0.7281810335097028,
+        -0.6555631980643807
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 10,
+      "NLL": 693.6691583980019,
+      "score": 2.1589130483334884e-09,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.45760112516595214,
+        0.7014170597004685,
+        -0.06507595659726348
+      ],
+      "id": 7
+    },
+    {
+      "beta": [
+        0.48212223089690637,
+        -0.2841284884275315,
+        0.7850172594625464,
+        -0.703087972482905
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 701.6212694679316,
+      "score": 1.186023723676044e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.42622209634588115,
+        0.6516908380859223,
+        -0.0606442059423593
+      ],
+      "id": 8
+    },
+    {
+      "beta": [
+        0.6242747312444122,
+        -0.04342626679971225,
+        0.7189253532541329,
+        -1.0425983229014695
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 10,
+      "NLL": 714.5412950727057,
+      "score": 7.273251867445651e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4209417416772326,
+        0.6435645785853593,
+        -0.060632829207398584
+      ],
+      "id": 9
+    },
+    {
+      "beta": [
+        0.6625594964091513,
+        -0.2677916843003751,
+        0.8551066715478277,
+        -0.9898325348239928
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 677.0072361435698,
+      "score": 3.987020704698807e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4384987286180328,
+        0.6745603918388409,
+        -0.06328066469741166
+      ],
+      "id": 10
+    },
+    {
+      "beta": [
+        0.4955941690076688,
+        -0.0657149685961887,
+        0.7874462837992221,
+        -1.1825094010615473
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 702.2235029102337,
+      "score": 3.310788088128902e-09,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.39309865167957336,
+        0.6002837060718096,
+        -0.05688981075325686
+      ],
+      "id": 11
+    },
+    {
+      "beta": [
+        0.48030090556255844,
+        -0.0694354114499108,
+        0.8581941252391349,
+        -1.137655897164181
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 689.8890171543399,
+      "score": 9.177148285743897e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.3902412008354315,
+        0.5998185037563266,
+        -0.05670763883701154
+      ],
+      "id": 12
+    },
+    {
+      "beta": [
+        0.7486701697994347,
+        -0.29370267958289403,
+        0.8941057022808333,
+        -0.8414895346638837
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 652.6326339703282,
+      "score": 1.9326051869938965e-09,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4684748156844803,
+        0.7172438132850563,
+        -0.06680386200795572
+      ],
+      "id": 13
+    },
+    {
+      "beta": [
+        0.38636434485260396,
+        -0.4480140886040177,
+        0.9280078655142289,
+        -0.7997356667411051
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 655.9376766623269,
+      "score": 5.348908871383173e-09,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.413987179234381,
+        0.6330808991469355,
+        -0.05902409820514608
+      ],
+      "id": 14
+    },
+    {
+      "beta": [
+        1.0803932682430555,
+        0.9620594505385308,
+        0.8917487739703205,
+        -2.4179123653556918
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 10,
+      "NLL": 664.9623816100054,
+      "score": 6.490523674074211e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.3695641801631936,
+        0.5596414668808225,
+        -0.055238392217521
+      ],
+      "id": 15
+    },
+    {
+      "beta": [
+        0.5195273546184599,
+        -0.2583943360232333,
+        0.8626072562366971,
+        -0.7668247243956884
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 7,
+      "NLL": 687.3559784947549,
+      "score": 4.102065531697008e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.41994175729009275,
+        0.6442869099229395,
+        -0.06006819135074206
+      ],
+      "id": 16
+    },
+    {
+      "beta": [
+        1.128470378064074,
+        0.8422338682158838,
+        0.8535633861417574,
+        -2.1672237195732986
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 11,
+      "NLL": 675.5619506365665,
+      "score": 6.437744559661951e-09,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.3940398585256613,
+        0.6008897793885627,
+        -0.05870841426013532
+      ],
+      "id": 17
+    },
+    {
+      "beta": [
+        0.6301285605230353,
+        -0.3097155780034556,
+        0.8185610263478489,
+        -0.7931935283623279
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 7,
+      "NLL": 679.7560403252197,
+      "score": 2.4887896188374725e-09,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.44397084211363924,
+        0.6773603281305285,
+        -0.06313760307413627
+      ],
+      "id": 18
+    },
+    {
+      "beta": [
+        0.5323157277385477,
+        -0.34957752728976016,
+        0.7884894576162363,
+        -0.6861088382209322
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 697.0008102459901,
+      "score": 5.3788255627296166e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.44667676230028236,
+        0.6857026616883877,
+        -0.0637123943118492
+      ],
+      "id": 19
+    },
+    {
+      "beta": [
+        0.39951973574621735,
+        -0.492222940577212,
+        0.8459906834357961,
+        -0.6588246117300642
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 672.9518076918985,
+      "score": 2.16297166844015e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.435821137756529,
+        0.6665744301584712,
+        -0.06185340550111224
+      ],
+      "id": 20
+    },
+    {
+      "beta": [
+        0.6153827343132692,
+        -0.2044365934427797,
+        0.8829586580087049,
+        -0.9937069940545205
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 673.5190833385439,
+      "score": 2.3681195671088062e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4461923311479756,
+        0.6806391056319644,
+        -0.06380523994980099
+      ],
+      "id": 21
+    },
+    {
+      "beta": [
+        0.7679592431638528,
+        -0.11301630300732271,
+        0.7350534641972976,
+        -1.0115831922350713
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 692.3121057195259,
+      "score": 3.9971655496628955e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4505381283857844,
+        0.6866151051637598,
+        -0.06448643467294912
+      ],
+      "id": 22
+    },
+    {
+      "beta": [
+        0.8184127389094048,
+        -0.2133297594172997,
+        0.8497756872509876,
+        -1.2047758021583312
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 645.1980361970484,
+      "score": 3.971117621404119e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.46567628449784626,
+        0.7108262365479399,
+        -0.06694791724428122
+      ],
+      "id": 23
+    },
+    {
+      "beta": [
+        0.5201229769771213,
+        -0.5810909675456398,
+        0.8152593012716027,
+        -0.7084921869800993
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 669.1907701127132,
+      "score": 3.687944172270363e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4515230597808761,
+        0.692743565709136,
+        -0.06436357553727015
+      ],
+      "id": 24
+    },
+    {
+      "beta": [
+        0.5988263410594555,
+        0.2506855344669989,
+        0.7986551123066198,
+        -1.3611199651062103
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 707.099845449624,
+      "score": 1.3658882380696014e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.3658766874261098,
+        0.5569905889971233,
+        -0.053186767430668906
+      ],
+      "id": 25
+    },
+    {
+      "beta": [
+        0.5208912819906149,
+        -0.4488167273635412,
+        0.7829075822241636,
+        -0.6778559930608588
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 692.205273324475,
+      "score": 1.825208073569229e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.43565912828231973,
+        0.6665731593215652,
+        -0.061957420633747165
+      ],
+      "id": 26
+    },
+    {
+      "beta": [
+        0.5348793409604737,
+        -0.24374761776640957,
+        0.7925486164644118,
+        -1.0795828200766249
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 680.6417489872654,
+      "score": 1.7513684724690393e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4234375150255431,
+        0.6469816665470276,
+        -0.060934726719204975
+      ],
+      "id": 27
+    },
+    {
+      "beta": [
+        0.768059970350538,
+        0.12767764545029975,
+        0.8177173866804622,
+        -1.456970296512814
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 679.884994292586,
+      "score": 5.5028408496582415e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4064439190794859,
+        0.6200335948401741,
+        -0.05914845129774307
+      ],
+      "id": 28
+    },
+    {
+      "beta": [
+        0.48804688276343705,
+        -0.48052894733300866,
+        0.8370394049238413,
+        -0.8741923194159474
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 7,
+      "NLL": 671.270345292243,
+      "score": 5.989741111989133e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.43168264448405025,
+        0.6606003238302294,
+        -0.06178198156399575
+      ],
+      "id": 29
+    },
+    {
+      "beta": [
+        0.4311939119954057,
+        -0.546225413816445,
+        0.7792925618898509,
+        -0.5720972369085249
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 695.9295582328753,
+      "score": 7.647088295925641e-09,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.43497994909794385,
+        0.667414092478449,
+        -0.06181858121560125
+      ],
+      "id": 30
+    },
+    {
+      "beta": [
+        0.6481183310869035,
+        -0.0340325612544155,
+        0.8298968760816492,
+        -1.0916995001384282
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 7,
+      "NLL": 695.5660354024308,
+      "score": 1.4844539464320405e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.40331749157116575,
+        0.6180722178606676,
+        -0.05832423624796275
+      ],
+      "id": 31
+    },
+    {
+      "beta": [
+        0.7641193561714844,
+        0.05792672619610876,
+        0.9419596697876992,
+        -1.209256912121763
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 10,
+      "NLL": 652.0577947304502,
+      "score": 1.0092165325659153e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4257187613162323,
+        0.6486331173760072,
+        -0.06118452436690461
+      ],
+      "id": 32
+    },
+    {
+      "beta": [
+        0.28336100259803904,
+        -1.0897937512393974,
+        0.883352116329863,
+        -0.14560566306722617
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 653.7300731175981,
+      "score": 1.320765932177892e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4722763079316782,
+        0.7235516566488834,
+        -0.06605581124222044
+      ],
+      "id": 33
+    },
+    {
+      "beta": [
+        0.5572676532650237,
+        -0.4535578630353308,
+        0.8110871445327346,
+        -0.614426536592683
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 683.7280135969636,
+      "score": 4.7453283968934556e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4699652317566813,
+        0.7213922408505046,
+        -0.06681327381080666
+      ],
+      "id": 34
+    },
+    {
+      "beta": [
+        0.44093786825296327,
+        -0.5730852268927492,
+        0.8521887247016889,
+        -0.5245256175732045
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 675.4670576147118,
+      "score": 7.636390932930226e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.42807701052720987,
+        0.6602359281394935,
+        -0.06103907063397827
+      ],
+      "id": 35
+    },
+    {
+      "beta": [
+        0.8340945697412878,
+        0.33671817114963165,
+        0.7484770793708561,
+        -1.557006426621962
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 701.4595148295741,
+      "score": 3.603956031383859e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4001076577258897,
+        0.608631908844968,
+        -0.058372805308547146
+      ],
+      "id": 36
+    },
+    {
+      "beta": [
+        0.6181017345491447,
+        -0.11308316696055135,
+        0.8175939853153098,
+        -1.0794121879366976
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 682.9455189511295,
+      "score": 7.078011776684434e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4262244294650563,
+        0.6496608220785806,
+        -0.061162865332172744
+      ],
+      "id": 37
+    },
+    {
+      "beta": [
+        0.2538851187863211,
+        -0.9406203988700215,
+        0.7727134984836387,
+        -0.11308550190515888
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 10,
+      "NLL": 689.1192771985163,
+      "score": 1.1678355349431513e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.44429294595222957,
+        0.6837329638163303,
+        -0.062383838797918784
+      ],
+      "id": 38
+    },
+    {
+      "beta": [
+        0.2007265141828796,
+        -0.8499216224220172,
+        0.7415970599032076,
+        0.054731127848030595
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 709.9299250210374,
+      "score": 6.634536475758068e-09,
+      "checks": [
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "accepted": false,
+      "targets": [
+        0.4503323075744682,
+        0.690682912184254,
+        null
+      ],
+      "id": 39
+    },
+    {
+      "beta": [
+        0.42398417733493693,
+        -0.456438473980094,
+        0.7429869057661248,
+        -0.383405573734281
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 708.0461825020268,
+      "score": 6.148468401079299e-09,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.44902550722792556,
+        0.687736761044176,
+        -0.06329083980566862
+      ],
+      "id": 40
+    },
+    {
+      "beta": [
+        0.69913246028091,
+        -0.1642564771068043,
+        0.9271341164418142,
+        -1.0664118821145374
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 649.0470366379968,
+      "score": 5.580385220582684e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.43179408470858893,
+        0.6646719380226855,
+        -0.06241186139655966
+      ],
+      "id": 41
+    },
+    {
+      "beta": [
+        0.6109220707015445,
+        -0.32929799078648864,
+        0.8148607362518954,
+        -0.8601029112193733
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 690.4165233675669,
+      "score": 2.3542025928691146e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4455630727068982,
+        0.6825235253733334,
+        -0.0637611192081798
+      ],
+      "id": 42
+    },
+    {
+      "beta": [
+        0.37581386838018904,
+        -0.5720675952129947,
+        0.7036723479208749,
+        -0.8725017313699923
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 692.196806979123,
+      "score": 3.331462039568578e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.40988036043186626,
+        0.625842712753632,
+        -0.05865145542826241
+      ],
+      "id": 43
+    },
+    {
+      "beta": [
+        0.45294527427474646,
+        -0.23323627982040207,
+        0.8892924430469307,
+        -0.9399959968054721
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 673.7149196388266,
+      "score": 4.857042767980602e-09,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4109114172343395,
+        0.6287272024427978,
+        -0.05893389930051869
+      ],
+      "id": 44
+    },
+    {
+      "beta": [
+        0.4981776216550713,
+        -0.5497145395915923,
+        0.8203705354059412,
+        -0.8396464805285015
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 660.1891664531117,
+      "score": 9.84516077551234e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4404202989104944,
+        0.6737024306831805,
+        -0.0628868736606845
+      ],
+      "id": 45
+    },
+    {
+      "beta": [
+        0.4919090621499771,
+        -0.41704962313677324,
+        0.868699228602002,
+        -0.9355409369416682
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 657.4306164459452,
+      "score": 2.1328133925635484e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.42986525019988236,
+        0.6535332135522216,
+        -0.0611643629044268
+      ],
+      "id": 46
+    },
+    {
+      "beta": [
+        0.6464674322450483,
+        -0.30811264190788307,
+        0.8293315509161634,
+        -1.0221715004214045
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 659.4684869029027,
+      "score": 4.777422191182268e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4381466803156623,
+        0.6683908092195833,
+        -0.06272956390328778
+      ],
+      "id": 47
+    },
+    {
+      "beta": [
+        0.666344899669543,
+        -0.14582606132400838,
+        0.9339392720272347,
+        -1.015770119002846
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 653.8078425024568,
+      "score": 3.6565660366250086e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4256532512338442,
+        0.6510769918147803,
+        -0.061070187710541984
+      ],
+      "id": 48
+    },
+    {
+      "beta": [
+        0.48013034896040185,
+        -0.46818807279923563,
+        0.8856274733452305,
+        -0.7083531523938433
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 675.540236407529,
+      "score": 1.728898268993362e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4380185445992001,
+        0.6687470821054902,
+        -0.062163511289071716
+      ],
+      "id": 49
+    },
+    {
+      "beta": [
+        0.522912093656884,
+        -0.31667739700898223,
+        0.886082351119603,
+        -1.0365435658345543
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 655.9204723806719,
+      "score": 3.9932274376042187e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4025948738007401,
+        0.6175015155711676,
+        -0.05806504659442382
+      ],
+      "id": 50
+    },
+    {
+      "beta": [
+        0.5070554983438557,
+        -0.27325261252843003,
+        0.7653584975398193,
+        -0.718993851561471
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 701.9761621099356,
+      "score": 2.0199644268359407e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4246831330592795,
+        0.649672215534931,
+        -0.060486316432739766
+      ],
+      "id": 51
+    },
+    {
+      "beta": [
+        0.688004115023179,
+        -0.12479228632636606,
+        0.8499621267423145,
+        -1.2222533235834496
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 673.7864580791816,
+      "score": 5.401579983299598e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.42469075847726345,
+        0.6499848385743361,
+        -0.06148360749556096
+      ],
+      "id": 52
+    },
+    {
+      "beta": [
+        0.5790983080156794,
+        -0.08786280377615188,
+        0.7934696939371849,
+        -1.187428378438531
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 687.3409917349888,
+      "score": 4.5949093419039855e-09,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4157879896162159,
+        0.63279702261837,
+        -0.05982645546194656
+      ],
+      "id": 53
+    },
+    {
+      "beta": [
+        0.7020838707669199,
+        -0.2986671833284183,
+        0.81065448794242,
+        -0.9038189707318428
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 677.2443016394468,
+      "score": 3.810214366239961e-09,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.45938107458252087,
+        0.7004734248662448,
+        -0.06547075156802298
+      ],
+      "id": 54
+    },
+    {
+      "beta": [
+        0.6490072209609168,
+        -0.1834021335177925,
+        0.8622000067928663,
+        -1.0761914658595557
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 672.6461164104207,
+      "score": 1.1601571259234333e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.41911370347439286,
+        0.6397692461714667,
+        -0.06023739089639232
+      ],
+      "id": 55
+    },
+    {
+      "beta": [
+        0.7094350167045025,
+        -0.03935815993802419,
+        0.8120800629539089,
+        -0.8600147766425305
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 691.7115272133071,
+      "score": 7.343629704337218e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4471392212022724,
+        0.6857405484564518,
+        -0.06403136966377171
+      ],
+      "id": 56
+    },
+    {
+      "beta": [
+        0.6048865928486141,
+        -0.2701346840979535,
+        0.8341843871111152,
+        -0.8018118812539354
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 7,
+      "NLL": 690.5594911802127,
+      "score": 6.341224434436299e-09,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4349790616847327,
+        0.6645100203424726,
+        -0.06199038753156528
+      ],
+      "id": 57
+    },
+    {
+      "beta": [
+        0.4815331801794094,
+        -0.4984126517646571,
+        0.7831806228634028,
+        -0.7108965829773867
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 679.270889775948,
+      "score": 1.334183252765797e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.45001933893329604,
+        0.6865519101310836,
+        -0.06381054338826951
+      ],
+      "id": 58
+    },
+    {
+      "beta": [
+        0.35927557535489235,
+        -0.6064739514579732,
+        0.765462896692237,
+        -0.34485086897304007
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 701.3333513428645,
+      "score": 3.9173988852780894e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.43530659811580863,
+        0.6666312221956994,
+        -0.06128260668229341
+      ],
+      "id": 59
+    },
+    {
+      "beta": [
+        0.4453977391715926,
+        -0.40439648332104355,
+        0.6895547564280772,
+        -0.606656342823127
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 10,
+      "NLL": 717.5794941299671,
+      "score": 8.441440968454117e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.42715895168733,
+        0.6573504135284618,
+        -0.06101770760699129
+      ],
+      "id": 60
+    },
+    {
+      "beta": [
+        0.3951721352652169,
+        -0.5803877822462736,
+        0.7489596475866697,
+        -0.4753723946720654
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 705.3432026546066,
+      "score": 4.3353992396077956e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4327045971656717,
+        0.6604831437034204,
+        -0.060990723855534446
+      ],
+      "id": 61
+    },
+    {
+      "beta": [
+        0.7601267853042514,
+        -0.10512293232792592,
+        0.8438485559841364,
+        -1.2188547552657665
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 661.6555595706799,
+      "score": 1.17583624614781e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.44014185995408284,
+        0.6728699302274365,
+        -0.0635272681558232
+      ],
+      "id": 62
+    },
+    {
+      "beta": [
+        0.63147466833885,
+        -0.17437414961536687,
+        0.8622575888880394,
+        -1.1431366347974914
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 660.217360802829,
+      "score": 2.5393035230081296e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4214213798888309,
+        0.640756420829128,
+        -0.06041680428620162
+      ],
+      "id": 63
+    },
+    {
+      "beta": [
+        0.1954981800926566,
+        -0.5945230632739413,
+        0.7862616580222268,
+        -0.29961578967165603
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 707.8062826331892,
+      "score": 5.952642823103815e-10,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.40420845836199976,
+        0.6230149117274099,
+        -0.05722143454609286
+      ],
+      "id": 64
+    },
+    {
+      "beta": [
+        0.7800324464794686,
+        0.09510287594553223,
+        0.8242456672321726,
+        -1.401983365104619
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 683.8993589430042,
+      "score": 4.563841002891422e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.41498229501191813,
+        0.6305634814807566,
+        -0.060026819633833
+      ],
+      "id": 65
+    },
+    {
+      "beta": [
+        0.37238193314788864,
+        -0.5018565776309867,
+        0.7430770978472265,
+        -0.5666168186220327
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 704.6991136888829,
+      "score": 1.4731767805642448e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4140129743258523,
+        0.6343251778439835,
+        -0.058786227032826904
+      ],
+      "id": 66
+    },
+    {
+      "beta": [
+        0.47646235503208406,
+        -0.2725089208849429,
+        0.8569358689522022,
+        -0.7093761097885332
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 7,
+      "NLL": 679.4607553966849,
+      "score": 1.9778960336225282e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.42094579597176573,
+        0.6418561079020653,
+        -0.05968393678581993
+      ],
+      "id": 67
+    },
+    {
+      "beta": [
+        0.8821960410716121,
+        0.32704236889137756,
+        0.7704331669594094,
+        -1.3824332464621747
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 690.9560448377274,
+      "score": 1.6523608792340383e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.43695644294143576,
+        0.6680597564813372,
+        -0.06349148315914077
+      ],
+      "id": 68
+    },
+    {
+      "beta": [
+        0.5371052842754835,
+        -0.11206531215693497,
+        0.8466930210761124,
+        -0.9087756306774577
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 7,
+      "NLL": 691.0251679133282,
+      "score": 8.596481393396971e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4113934400807125,
+        0.629300525140187,
+        -0.058952644115086834
+      ],
+      "id": 69
+    },
+    {
+      "beta": [
+        0.43572673368272863,
+        -0.5121330736757564,
+        0.8381418428349702,
+        -0.7123588531521985
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 680.3134730034516,
+      "score": 6.3806737671257e-10,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.41273077677267705,
+        0.6359264065193916,
+        -0.0592065343587077
+      ],
+      "id": 70
+    },
+    {
+      "beta": [
+        0.8656468954043579,
+        0.22819698872048635,
+        0.7853721989854416,
+        -1.1534978132434335
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 689.8111503575342,
+      "score": 1.3510032204067102e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4599943983953493,
+        0.7008245957718506,
+        -0.06598952618617097
+      ],
+      "id": 71
+    },
+    {
+      "beta": [
+        0.7439253942377827,
+        0.04961072721212161,
+        0.8074862300114843,
+        -1.4323882319994312
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 679.0022205289495,
+      "score": 4.071483772349893e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4114375154449658,
+        0.624195930224653,
+        -0.05951342827140044
+      ],
+      "id": 72
+    },
+    {
+      "beta": [
+        0.4881521223796092,
+        -0.3696521383695432,
+        0.8898769879140612,
+        -1.0431754294209596
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 7,
+      "NLL": 652.3063438164484,
+      "score": 2.098659024341032e-09,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.42291896437700965,
+        0.6493720819364698,
+        -0.061028718491092454
+      ],
+      "id": 73
+    },
+    {
+      "beta": [
+        0.77639835923682,
+        0.09646449323713885,
+        0.9954461191019955,
+        -1.2824295439242657
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 10,
+      "NLL": 647.7205262920767,
+      "score": 1.2517887171270559e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.418989701185632,
+        0.6397294103782408,
+        -0.06050461701738788
+      ],
+      "id": 74
+    },
+    {
+      "beta": [
+        0.44930088726754647,
+        -0.6544821557615117,
+        0.8190286247259062,
+        -0.7057261064182383
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 668.0646574967486,
+      "score": 7.361384177784203e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.44147448939518014,
+        0.6716287856367151,
+        -0.062439091560843846
+      ],
+      "id": 75
+    },
+    {
+      "beta": [
+        0.6831357719746496,
+        -0.10319369006569036,
+        0.8728907771484589,
+        -1.2925278367009303
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 655.6004616492701,
+      "score": 2.0191151861581602e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.42236286588405286,
+        0.6468733386655902,
+        -0.06127567168624504
+      ],
+      "id": 76
+    },
+    {
+      "beta": [
+        0.7018909279469184,
+        -0.013103481704189455,
+        0.8753382453721856,
+        -1.08440990601355
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 675.6020566393586,
+      "score": 1.9024213315788074e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.42692252826704036,
+        0.6527919294282221,
+        -0.06140268059072357
+      ],
+      "id": 77
+    },
+    {
+      "beta": [
+        0.7756715666130375,
+        -0.08669371613608141,
+        0.7524197686568767,
+        -0.9203693124518171
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 699.4322296123219,
+      "score": 7.627136255905498e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.45208962613557335,
+        0.6882298783649468,
+        -0.06442903223651215
+      ],
+      "id": 78
+    },
+    {
+      "beta": [
+        0.7526612484703117,
+        0.4124345224600546,
+        0.8135509606630653,
+        -1.6653453754772427
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 10,
+      "NLL": 683.6809579646908,
+      "score": 1.2548014183266787e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.38295006300489803,
+        0.5819297841515061,
+        -0.05601248697519984
+      ],
+      "id": 79
+    },
+    {
+      "beta": [
+        0.622374382341619,
+        -0.13314692309946805,
+        0.7776718908354396,
+        -0.9399818792077825
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 688.1072694508289,
+      "score": 2.7038481675845105e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.42503189294475063,
+        0.6463535610391276,
+        -0.060591793984896905
+      ],
+      "id": 80
+    },
+    {
+      "beta": [
+        0.5898634664044093,
+        -0.12013723295412186,
+        0.7573983300109501,
+        -0.8610190486000963
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 704.1002824247507,
+      "score": 1.882291940091818e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4305916024033771,
+        0.6572919765874843,
+        -0.061459728905512885
+      ],
+      "id": 81
+    },
+    {
+      "beta": [
+        0.43958303837402013,
+        -0.7284047376034714,
+        0.833040354052699,
+        -0.5628787057058336
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 658.6401862959705,
+      "score": 6.553818820975721e-09,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4568930096085211,
+        0.6996362627233981,
+        -0.06469875903299997
+      ],
+      "id": 82
+    },
+    {
+      "beta": [
+        0.8384132617185166,
+        0.056446895564447465,
+        0.7940461498255038,
+        -1.2780595414833604
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 678.569758463845,
+      "score": 1.6100790389828035e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.433042756581703,
+        0.6619982972131805,
+        -0.0626921496536333
+      ],
+      "id": 83
+    },
+    {
+      "beta": [
+        0.28504442216413256,
+        -0.8370385124185816,
+        0.8713028575953883,
+        -0.45043717761838725
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 672.2550867912917,
+      "score": 1.6941589819907676e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.431308738793439,
+        0.6615877922799299,
+        -0.06101835911672332
+      ],
+      "id": 84
+    },
+    {
+      "beta": [
+        0.6215075714135194,
+        0.07406156855673364,
+        0.9284788170262993,
+        -1.3428258848754806
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 10,
+      "NLL": 651.256493513634,
+      "score": 1.889941358967917e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.37694178801150613,
+        0.5768803682135095,
+        -0.05485688807975578
+      ],
+      "id": 85
+    },
+    {
+      "beta": [
+        0.9023330206352107,
+        0.40088609756767524,
+        0.8355518937510418,
+        -1.6041132625102046
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 686.9662299835538,
+      "score": 5.518622288036568e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4043905144006816,
+        0.6177912414719704,
+        -0.05926681948813722
+      ],
+      "id": 86
+    },
+    {
+      "beta": [
+        0.49381585480621837,
+        -0.29688296728855235,
+        0.7411496310535259,
+        -1.074141417693906
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 698.0699543805147,
+      "score": 5.849325930284976e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4153259600044192,
+        0.6339308172049939,
+        -0.059796699978348807
+      ],
+      "id": 87
+    },
+    {
+      "beta": [
+        0.7743090576210596,
+        0.2589119269959389,
+        0.7696431851845091,
+        -1.5050784999200826
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 692.8856088622383,
+      "score": 9.378851473229588e-09,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.40769782927848625,
+        0.6219132906879963,
+        -0.05950093589939962
+      ],
+      "id": 88
+    },
+    {
+      "beta": [
+        0.7006112809814117,
+        0.14903950152331327,
+        0.737084152098975,
+        -1.3565143707033516
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 703.8251879148077,
+      "score": 9.011796464619692e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.40889215982138727,
+        0.626727642748971,
+        -0.0596857027937384
+      ],
+      "id": 89
+    },
+    {
+      "beta": [
+        0.6481404881534623,
+        -0.11140208994122655,
+        0.7932932422288116,
+        -1.0492156878902703
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 685.9588769675538,
+      "score": 6.704365773657628e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4280312878203036,
+        0.6549751756480927,
+        -0.06160746038097229
+      ],
+      "id": 90
+    },
+    {
+      "beta": [
+        0.4694658837181045,
+        -0.5977070393170218,
+        0.9473450048834885,
+        -0.6511737443227482
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 656.130242236995,
+      "score": 5.750069078658271e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.43755102396918355,
+        0.6691320609454985,
+        -0.062051795188585605
+      ],
+      "id": 91
+    },
+    {
+      "beta": [
+        0.34112556727255866,
+        -0.5414694649397936,
+        0.8164219936331503,
+        -0.5965984563336022
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 688.0618444851675,
+      "score": 7.490309030799835e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.41585752735050774,
+        0.6366430295710134,
+        -0.059043571991342726
+      ],
+      "id": 92
+    },
+    {
+      "beta": [
+        0.5245524756221096,
+        -0.3189103181440006,
+        0.7929617949645943,
+        -0.7903323951973866
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 700.0542319720156,
+      "score": 3.203700771337026e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4190665275888438,
+        0.6434824788839361,
+        -0.06005667190357414
+      ],
+      "id": 93
+    },
+    {
+      "beta": [
+        0.7363340617791473,
+        -0.15012985089643782,
+        0.7918710758908444,
+        -0.9264054473292976
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 693.4443708914039,
+      "score": 2.7350836262485245e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.45699680206874194,
+        0.6983181597863615,
+        -0.06535804678778766
+      ],
+      "id": 94
+    },
+    {
+      "beta": [
+        0.559072865761347,
+        -0.32446298434007675,
+        0.8745840256255767,
+        -0.7954273740143091
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 7,
+      "NLL": 673.5683184125214,
+      "score": 4.51623691333225e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4268617501131851,
+        0.6568867853359773,
+        -0.061257042802492355
+      ],
+      "id": 95
+    },
+    {
+      "beta": [
+        0.709306534189241,
+        0.16284033658281982,
+        0.8674508496091546,
+        -1.307624543967086
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 682.3754617835924,
+      "score": 4.662354058382334e-09,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4191474618859851,
+        0.6373742243272893,
+        -0.06044711028339753
+      ],
+      "id": 96
+    },
+    {
+      "beta": [
+        0.6670456031127157,
+        0.04777178770587606,
+        0.6949960034836528,
+        -1.1789275883834298
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 10,
+      "NLL": 718.0236113530909,
+      "score": 2.6628728733157914e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.42668103086661935,
+        0.6524707942250668,
+        -0.06174072482753764
+      ],
+      "id": 97
+    },
+    {
+      "beta": [
+        0.43755374561771415,
+        -0.5114834885763601,
+        0.8751869862506328,
+        -0.7074461462121733
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 7,
+      "NLL": 669.2745285985841,
+      "score": 9.681367885150394e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4331454314215007,
+        0.6620258908875403,
+        -0.06154159919463548
+      ],
+      "id": 98
+    },
+    {
+      "beta": [
+        0.6174334460411516,
+        -0.2819463610472174,
+        0.793777147640047,
+        -0.8457315932512571
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 693.5068497700565,
+      "score": 1.7281934105994878e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4432983700456191,
+        0.6767338384470609,
+        -0.06321843970972874
+      ],
+      "id": 99
+    },
+    {
+      "beta": [
+        0.384100559843955,
+        -0.7351796123523346,
+        0.7552936683245715,
+        -0.4919656343319893
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 684.434237654115,
+      "score": 1.3188810044084676e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.450949869603302,
+        0.6909359891266849,
+        -0.06379875605262748
+      ],
+      "id": 100
+    },
+    {
+      "beta": [
+        0.49644889126630143,
+        -0.2778186750797126,
+        0.7506160243015456,
+        -0.7807965854999773
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 10,
+      "NLL": 696.7064172253183,
+      "score": 2.096214757330017e-09,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.43034677696149276,
+        0.656607648544034,
+        -0.0612422859335843
+      ],
+      "id": 101
+    },
+    {
+      "beta": [
+        0.6412352288143308,
+        -0.18094932119387505,
+        0.9164983573826926,
+        -0.9977863611926874
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 665.8465018184295,
+      "score": 1.5755347249069018e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4329292751034117,
+        0.6600430247747721,
+        -0.0618936414907276
+      ],
+      "id": 102
+    },
+    {
+      "beta": [
+        0.5786065648802301,
+        -0.12461699929097934,
+        0.9139178576506278,
+        -1.305896091010947
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 662.2225556488032,
+      "score": 2.6120375196114765e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.3919644128760176,
+        0.5970483108303044,
+        -0.05667070813916851
+      ],
+      "id": 103
+    },
+    {
+      "beta": [
+        0.5424075518783307,
+        -0.33080173723010087,
+        0.8236621772150745,
+        -0.8107680062517868
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 7,
+      "NLL": 680.0925903719314,
+      "score": 2.884178229578538e-09,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4397736489105275,
+        0.6728265556717726,
+        -0.06276368301202599
+      ],
+      "id": 104
+    },
+    {
+      "beta": [
+        0.46947405495631794,
+        -0.5549137545320576,
+        0.7950685343381381,
+        -0.7032360848752036
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 7,
+      "NLL": 665.0287873401493,
+      "score": 5.13243051614154e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.44944775695690026,
+        0.6832291918855529,
+        -0.0634593482185376
+      ],
+      "id": 105
+    },
+    {
+      "beta": [
+        0.3535034835972684,
+        -0.5546519916905939,
+        0.8060158106406875,
+        -0.46948689592418685
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 693.880271756495,
+      "score": 5.490974785971048e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.42929064718690263,
+        0.6559768143415716,
+        -0.06055852847365777
+      ],
+      "id": 106
+    },
+    {
+      "beta": [
+        0.5233919387563011,
+        -0.35535162188065084,
+        0.753748800675522,
+        -0.9150320753052233
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 689.1016819977433,
+      "score": 1.0671783456928097e-09,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4166066806623909,
+        0.6334576569598275,
+        -0.05939172182734667
+      ],
+      "id": 107
+    },
+    {
+      "beta": [
+        0.5881208341461136,
+        -0.3016252203225935,
+        0.8773022537296934,
+        -1.0273577669745253
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 657.5702660191586,
+      "score": 3.5066659620497376e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.42458598451396523,
+        0.6548789162042646,
+        -0.06150014023117974
+      ],
+      "id": 108
+    },
+    {
+      "beta": [
+        0.65092561295188,
+        -0.18299021307643668,
+        0.9563386889303689,
+        -1.1886187461700393
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 10,
+      "NLL": 649.234893300504,
+      "score": 4.99999117664629e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4171334827996491,
+        0.6372217874562959,
+        -0.0601414794066152
+      ],
+      "id": 109
+    },
+    {
+      "beta": [
+        0.40597315498752473,
+        -0.6073562610914103,
+        0.8921159051366144,
+        -0.350967413827636
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 677.337927716603,
+      "score": 5.443882002964529e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4528585143576434,
+        0.694766201250368,
+        -0.06383666087378612
+      ],
+      "id": 110
+    },
+    {
+      "beta": [
+        0.27971663834536314,
+        -0.9219876331117837,
+        0.7406586456327319,
+        0.16192445253001042
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 712.0416829364365,
+      "score": 7.855589956307085e-09,
+      "checks": [
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "accepted": false,
+      "targets": [
+        0.47851884221825913,
+        0.7369464568272488,
+        null
+      ],
+      "id": 111
+    },
+    {
+      "beta": [
+        0.9540913198109616,
+        0.13163410702228254,
+        0.7943879049845222,
+        -1.2907265743922363
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 674.7644709508468,
+      "score": 2.397549678789801e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.44965182393819575,
+        0.6883931014259309,
+        -0.06515690273258733
+      ],
+      "id": 112
+    },
+    {
+      "beta": [
+        0.5154271196272828,
+        -0.41135573179567786,
+        0.7915794755895961,
+        -0.7495268363164491
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 683.8849423129085,
+      "score": 6.345947554109443e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4376548125534416,
+        0.669721272668516,
+        -0.06236231832389283
+      ],
+      "id": 113
+    },
+    {
+      "beta": [
+        0.6057412782841077,
+        -0.2100490477877008,
+        0.8853487859386607,
+        -0.6714830312649199
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 671.1357542087746,
+      "score": 1.928758024405397e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4444890780024036,
+        0.6789100904770049,
+        -0.0629802773195097
+      ],
+      "id": 114
+    },
+    {
+      "beta": [
+        0.9207078065529951,
+        0.4679126945368057,
+        0.7926415914197181,
+        -1.640488026828799
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 687.6065101102132,
+      "score": 2.743400955296238e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.42097852219390874,
+        0.6377926668260685,
+        -0.06113702078043724
+      ],
+      "id": 115
+    },
+    {
+      "beta": [
+        0.39599322047866997,
+        -0.47336683581766564,
+        0.7769122948455576,
+        -0.6793833694768276
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 696.7328267444973,
+      "score": 5.28125383425504e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.41215775341247424,
+        0.628604931734928,
+        -0.058484207904842565
+      ],
+      "id": 116
+    },
+    {
+      "beta": [
+        0.7155268576126019,
+        -0.07370956717268437,
+        0.9442072153679896,
+        -1.1082545211251527
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 662.7381094600617,
+      "score": 6.539175956277177e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4238835997606889,
+        0.6514982818978952,
+        -0.06133205851701419
+      ],
+      "id": 117
+    },
+    {
+      "beta": [
+        0.786410327083735,
+        -0.010902939424550383,
+        0.964891074203021,
+        -1.158837374147184
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 10,
+      "NLL": 645.8371666843625,
+      "score": 9.84749704002752e-09,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.44294300550350363,
+        0.6800533373921008,
+        -0.06399641051549204
+      ],
+      "id": 118
+    },
+    {
+      "beta": [
+        0.27270862627078407,
+        -1.0743873663774255,
+        0.8294664919229686,
+        -0.2184329372928083
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 661.4983460606087,
+      "score": 1.0560597729636356e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4663592677429118,
+        0.7199823313515992,
+        -0.06588615339789641
+      ],
+      "id": 119
+    },
+    {
+      "beta": [
+        0.6754149029339999,
+        0.08123170070252074,
+        0.8632539141919898,
+        -1.373358550005686
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 10,
+      "NLL": 672.8607776175575,
+      "score": 1.780182401489583e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.40899523490573386,
+        0.6241980309578878,
+        -0.059354237192820146
+      ],
+      "id": 120
+    },
+    {
+      "beta": [
+        0.3074555354354496,
+        -1.0608940694278035,
+        0.7948984735172252,
+        -0.09860260734628283
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 673.2992023097595,
+      "score": 7.778174904160551e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.48093038459837273,
+        0.7405600437952279,
+        -0.06752211668042783
+      ],
+      "id": 121
+    },
+    {
+      "beta": [
+        0.6132798865498467,
+        -0.07046307573548678,
+        0.7781339874160036,
+        -0.9148936568358705
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 699.5715086630338,
+      "score": 3.326173896311957e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.41201413704449863,
+        0.6282270947394512,
+        -0.0588923737882841
+      ],
+      "id": 122
+    },
+    {
+      "beta": [
+        0.648963159238053,
+        -0.4479080722018744,
+        0.7202274739285803,
+        -0.7387082296214647
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 10,
+      "NLL": 696.0661192004902,
+      "score": 2.8915394523210125e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4643547996170811,
+        0.716823189832279,
+        -0.06671709494513271
+      ],
+      "id": 123
+    },
+    {
+      "beta": [
+        0.6286218876195087,
+        -0.06865644103457963,
+        0.8123849531535374,
+        -0.9421805033726945
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 699.3237490367629,
+      "score": 2.933165887952782e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.40618816667259394,
+        0.6232137933353595,
+        -0.05850417536438512
+      ],
+      "id": 124
+    },
+    {
+      "beta": [
+        0.40121681664790043,
+        -0.5180584388431464,
+        0.7894701088658631,
+        -0.5651051111068072
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 695.8768733659157,
+      "score": 8.807433005131315e-09,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.43397481324960485,
+        0.6632623322011599,
+        -0.06141973904600524
+      ],
+      "id": 125
+    },
+    {
+      "beta": [
+        0.6251580712627418,
+        -0.02429892401085986,
+        0.7735031075430586,
+        -1.2625569370105034
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 693.0054698028625,
+      "score": 5.545837211684557e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.40346891861361583,
+        0.6172373961964857,
+        -0.05858841243648968
+      ],
+      "id": 126
+    },
+    {
+      "beta": [
+        0.5257909209703155,
+        -0.4639417248836593,
+        0.9519097260898518,
+        -0.9086157492880284
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 7,
+      "NLL": 637.9935574306467,
+      "score": 5.560440854424087e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4376716896941168,
+        0.6668512229638865,
+        -0.06227163578393405
+      ],
+      "id": 127
+    },
+    {
+      "beta": [
+        0.8235611609707476,
+        0.4867066154885309,
+        0.7820663657586614,
+        -1.582826159721268
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 702.2953602492787,
+      "score": 2.0299125935707707e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.3945451354047296,
+        0.6031293075073747,
+        -0.057926629902979025
+      ],
+      "id": 128
+    },
+    {
+      "beta": [
+        0.7048716298348998,
+        -0.049785275790973055,
+        0.7920018101794964,
+        -0.9453998729425904
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 7,
+      "NLL": 697.7186111941603,
+      "score": 2.452239300509973e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.44591561855300854,
+        0.6771956688991668,
+        -0.06341525180747541
+      ],
+      "id": 129
+    },
+    {
+      "beta": [
+        0.8653818340938614,
+        0.2501309272830575,
+        0.7240174451598103,
+        -1.469399819730378
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 10,
+      "NLL": 709.799855937903,
+      "score": 2.817112658703991e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4114056365171814,
+        0.6283648359838366,
+        -0.060088647395704096
+      ],
+      "id": 130
+    },
+    {
+      "beta": [
+        0.7127707206494527,
+        0.1903566173799366,
+        0.7431893580513774,
+        -1.2828443512114898
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 701.4847847345395,
+      "score": 3.006923634529812e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.40915368415455733,
+        0.6241177010527004,
+        -0.05924505280039214
+      ],
+      "id": 131
+    },
+    {
+      "beta": [
+        0.6375994347187087,
+        -0.14795210920283908,
+        0.8210804377361817,
+        -1.1440758803820787
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 674.9596024905159,
+      "score": 2.251028945465805e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4136515577679256,
+        0.6337256342248572,
+        -0.0598114197334699
+      ],
+      "id": 132
+    },
+    {
+      "beta": [
+        0.2735997432434338,
+        -0.5884781818487778,
+        0.7483525782531543,
+        -0.3682916511209225
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 705.5809663336947,
+      "score": 6.023298055879422e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.428285429442426,
+        0.6566998001417101,
+        -0.060435030224278596
+      ],
+      "id": 133
+    },
+    {
+      "beta": [
+        0.7663330379224248,
+        -0.028556874709046446,
+        0.7734267342876495,
+        -1.1797052462741235
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 10,
+      "NLL": 689.4184589286082,
+      "score": 2.9342288598854793e-09,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4373582697213585,
+        0.6646313032463317,
+        -0.06278652522116601
+      ],
+      "id": 134
+    },
+    {
+      "beta": [
+        0.7097895729559499,
+        0.15185085329004794,
+        0.7740970004161738,
+        -1.3906091109661973
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 10,
+      "NLL": 693.0605814545067,
+      "score": 3.3564901968929917e-09,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4085401928496677,
+        0.623319552588556,
+        -0.05938923643195901
+      ],
+      "id": 135
+    },
+    {
+      "beta": [
+        0.9437593968036272,
+        0.30820921327029216,
+        0.8815221530130448,
+        -1.5502893054347213
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 663.4944311392497,
+      "score": 8.943168268160662e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4338100306463437,
+        0.6618198602981131,
+        -0.06313720615537254
+      ],
+      "id": 136
+    },
+    {
+      "beta": [
+        0.6027733644684184,
+        -0.12658217694559887,
+        0.8015994042274757,
+        -1.2766102377386546
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 684.1753127350462,
+      "score": 3.100507228737115e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.40214607444739287,
+        0.6091647127701075,
+        -0.05783575015319841
+      ],
+      "id": 137
+    },
+    {
+      "beta": [
+        0.4184595652791452,
+        -0.41435169306803615,
+        0.8883517719808274,
+        -0.7038991910638732
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 676.4906494924296,
+      "score": 1.9632011571957264e-09,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.41220452128169716,
+        0.6357018465225918,
+        -0.05913518205395493
+      ],
+      "id": 138
+    },
+    {
+      "beta": [
+        0.642537866589912,
+        0.07789126096616016,
+        0.8238049571642677,
+        -1.4923299509057215
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 686.0102254079109,
+      "score": 7.111725608410779e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.39551756473785477,
+        0.6006127910186454,
+        -0.05744218012707222
+      ],
+      "id": 139
+    },
+    {
+      "beta": [
+        0.9045697061647028,
+        0.16592539013151905,
+        0.8936066909487456,
+        -1.379466332104337
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 659.3289435091922,
+      "score": 9.434122603124706e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4373951737394175,
+        0.6673206485955823,
+        -0.06329926163904456
+      ],
+      "id": 140
+    },
+    {
+      "beta": [
+        0.2189370983019819,
+        -0.6650923860732492,
+        0.7667803817881865,
+        -0.4526628012021649
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 704.6343225141502,
+      "score": 7.339531293837354e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.41347507441162856,
+        0.630922987725327,
+        -0.05824729401234692
+      ],
+      "id": 141
+    },
+    {
+      "beta": [
+        0.6001820010438371,
+        -0.5450385319880394,
+        0.8480155099572184,
+        -0.8471188435759115
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 654.0858545339664,
+      "score": 4.842235057367361e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4455000234839375,
+        0.6768076887477076,
+        -0.06315251611458367
+      ],
+      "id": 142
+    },
+    {
+      "beta": [
+        0.590916543204024,
+        -0.7189737797593129,
+        0.7669914115610209,
+        -0.45832555009335935
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 680.4092065884377,
+      "score": 3.4743834476103075e-09,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4840741479216494,
+        0.7463835395559779,
+        -0.0688022915764084
+      ],
+      "id": 143
+    },
+    {
+      "beta": [
+        0.4499871360468347,
+        -0.3083409863657212,
+        0.832238440794495,
+        -0.8492591692392926
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 7,
+      "NLL": 680.8586385674137,
+      "score": 8.23160917207133e-09,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4092020404247832,
+        0.6242198122070985,
+        -0.05837405216129419
+      ],
+      "id": 144
+    },
+    {
+      "beta": [
+        0.6762045721464682,
+        -0.039827404048369215,
+        0.9146236205818619,
+        -0.9863452108535767
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 666.5702817511692,
+      "score": 1.7724801182339434e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4210968237130535,
+        0.6456668455081999,
+        -0.060550635203958515
+      ],
+      "id": 145
+    },
+    {
+      "beta": [
+        0.467428713051945,
+        -0.45245143323253023,
+        0.8549226477697848,
+        -0.7683303484560294
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 678.7865231379199,
+      "score": 2.697623813219252e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4273930296524284,
+        0.6530838057533163,
+        -0.06086794650436882
+      ],
+      "id": 146
+    },
+    {
+      "beta": [
+        0.5951466857148832,
+        -0.15013950188633907,
+        0.8558763628993983,
+        -1.2527821050376784
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 673.7220543639583,
+      "score": 6.806357077948633e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4110295602774052,
+        0.624134110837612,
+        -0.05910808771437388
+      ],
+      "id": 147
+    },
+    {
+      "beta": [
+        0.6391259310140142,
+        -0.2749374226065434,
+        0.8006968834679881,
+        -0.8135562726715861
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 7,
+      "NLL": 687.8554028409678,
+      "score": 2.8225605319676106e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4494472354441113,
+        0.6848144501197395,
+        -0.06386858073008554
+      ],
+      "id": 148
+    },
+    {
+      "beta": [
+        0.39313265744982623,
+        -0.5358157771701921,
+        0.7978031548523635,
+        -0.4742167873593342
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 697.552638983497,
+      "score": 2.827729304044624e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.43172594868439773,
+        0.6574379166145783,
+        -0.060694150328208865
+      ],
+      "id": 149
+    },
+    {
+      "beta": [
+        0.5279582026550247,
+        -0.27873513839580655,
+        0.7978119163743279,
+        -0.9164565198559927
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 690.4396316580114,
+      "score": 8.654001248942222e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4134496508958212,
+        0.6293581668854018,
+        -0.058979084984718655
+      ],
+      "id": 150
+    },
+    {
+      "beta": [
+        0.5649447057691993,
+        -0.26352597283023876,
+        0.7633692643572892,
+        -1.1622180509246505
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 681.7896477336285,
+      "score": 2.573460733401589e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4147658453961755,
+        0.6330062995635809,
+        -0.05983404629506778
+      ],
+      "id": 151
+    },
+    {
+      "beta": [
+        0.49849799925457294,
+        -0.4808790841291172,
+        0.7640964193761091,
+        -0.70851712109714
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 688.8264987100899,
+      "score": 3.002168114107917e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4495605863809972,
+        0.6892113212779908,
+        -0.06409322892186992
+      ],
+      "id": 152
+    },
+    {
+      "beta": [
+        0.9061163749582826,
+        0.36429149459481386,
+        0.7370651830749194,
+        -1.470682721342363
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 699.5416781193437,
+      "score": 1.950812702489202e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4243515996804713,
+        0.644569246284831,
+        -0.061519395922483594
+      ],
+      "id": 153
+    },
+    {
+      "beta": [
+        0.5063631952295333,
+        -0.4018701945536285,
+        0.8359526599227244,
+        -0.6249365047906267
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 7,
+      "NLL": 686.1801871878587,
+      "score": 6.210146921148407e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4487443209690388,
+        0.686552820064374,
+        -0.06364364474144253
+      ],
+      "id": 154
+    },
+    {
+      "beta": [
+        0.6821085355950136,
+        -0.22206283375971875,
+        0.8348893603966291,
+        -1.0944739991893915
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 664.2499127540952,
+      "score": 6.910437377882772e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.43835692217465483,
+        0.6698402002545767,
+        -0.06302612495762469
+      ],
+      "id": 155
+    },
+    {
+      "beta": [
+        0.7992522475644338,
+        0.293789948617641,
+        0.7886715209583182,
+        -1.5429914343570277
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 10,
+      "NLL": 693.249421116652,
+      "score": 8.660288131068228e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.41140071457161276,
+        0.6294315551026061,
+        -0.06028149574347532
+      ],
+      "id": 156
+    },
+    {
+      "beta": [
+        0.6834025453300739,
+        0.051171837173605406,
+        0.7664574500961386,
+        -1.1764916112036243
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 698.705985346022,
+      "score": 2.8294266485318076e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.416556846306345,
+        0.6373422274942872,
+        -0.06028608478378673
+      ],
+      "id": 157
+    },
+    {
+      "beta": [
+        0.13294761405099775,
+        -1.189191889493299,
+        0.7550004886330235,
+        0.42961680132070224
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 10,
+      "NLL": 699.4452392732263,
+      "score": 1.573567942614318e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "accepted": false,
+      "targets": [
+        0.4847499104705728,
+        0.7436474470728339,
+        null
+      ],
+      "id": 158
+    },
+    {
+      "beta": [
+        0.6070329957498536,
+        -0.36204680773059944,
+        0.8342516962871044,
+        -0.8248821200670845
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 667.4712122362481,
+      "score": 4.423071686687763e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4472399145732466,
+        0.6869252461744145,
+        -0.06405198760459875
+      ],
+      "id": 159
+    },
+    {
+      "beta": [
+        0.5065106290973852,
+        -0.42794003121634683,
+        0.8454475223274156,
+        -0.9088136170595346
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 7,
+      "NLL": 665.4445580378617,
+      "score": 6.691067255815142e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4239392584330794,
+        0.6484621950270312,
+        -0.06068896554530557
+      ],
+      "id": 160
+    },
+    {
+      "beta": [
+        0.8558369817025213,
+        0.3371742764832191,
+        0.8642139634270775,
+        -1.4757192985973957
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 679.3141005550006,
+      "score": 9.743928330863127e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4182265255420869,
+        0.6382868834370935,
+        -0.06086184107157486
+      ],
+      "id": 161
+    },
+    {
+      "beta": [
+        0.7418994879403501,
+        0.026624825960405604,
+        0.8398947208820962,
+        -1.1829386980612229
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 683.7095822581405,
+      "score": 5.151185860086116e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.41598084018655385,
+        0.6357326195730628,
+        -0.06008986611523549
+      ],
+      "id": 162
+    },
+    {
+      "beta": [
+        0.30873743412662175,
+        -0.5813259230941783,
+        0.8048233090885953,
+        -0.5941777016666391
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 690.3704442924226,
+      "score": 6.975415942633845e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.41963259118413754,
+        0.6458379892131041,
+        -0.05988327377598462
+      ],
+      "id": 163
+    },
+    {
+      "beta": [
+        0.7539847012701116,
+        0.14481678031072295,
+        0.7845842537973827,
+        -1.2833460316124143
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 689.9335408214633,
+      "score": 2.7485043574415613e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4216087223390916,
+        0.6423853017732131,
+        -0.060908676468746405
+      ],
+      "id": 164
+    },
+    {
+      "beta": [
+        0.37551919750513646,
+        -0.46706009641309704,
+        0.8391383472897942,
+        -0.43966013828298744
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 693.7584611346588,
+      "score": 5.654932522247691e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.42657864871843343,
+        0.6509250377329111,
+        -0.06002537150480837
+      ],
+      "id": 165
+    },
+    {
+      "beta": [
+        0.5474745492879598,
+        -0.19554972603919757,
+        0.8251205506532697,
+        -1.0248112352169618
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 685.762328523366,
+      "score": 4.216390152578242e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4078922543902514,
+        0.6235521406340776,
+        -0.05867448467558459
+      ],
+      "id": 166
+    },
+    {
+      "beta": [
+        0.5278819621076337,
+        -0.5408423138380284,
+        0.8450125799851665,
+        -0.6806646045231651
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 675.1911484942168,
+      "score": 2.6614770831656642e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.43487516170423535,
+        0.6656024603058378,
+        -0.06183294823542854
+      ],
+      "id": 167
+    },
+    {
+      "beta": [
+        0.29506964983677364,
+        -0.552238200107588,
+        0.87750317105005,
+        -0.460207258803246
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 682.9613120479978,
+      "score": 3.9792098505131435e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4149917045373152,
+        0.6376099269261154,
+        -0.05884441284090888
+      ],
+      "id": 168
+    },
+    {
+      "beta": [
+        0.5541064942671832,
+        -0.5855999549321664,
+        0.8204876755649446,
+        -0.6605095022156044
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 668.720430383104,
+      "score": 7.650214683962986e-09,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.45399779204618945,
+        0.6963010356864765,
+        -0.06460101238767399
+      ],
+      "id": 169
+    },
+    {
+      "beta": [
+        0.42807391895699043,
+        -0.4234752386897406,
+        0.7309962753057209,
+        -0.6297071241123423
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 10,
+      "NLL": 705.4706158373433,
+      "score": 1.4373222256836016e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4157951006956295,
+        0.6364239288990703,
+        -0.05911381189967317
+      ],
+      "id": 170
+    },
+    {
+      "beta": [
+        0.7481669001904862,
+        -0.09410458507546846,
+        0.7758710582183654,
+        -0.9444291630628583
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 691.2782657143262,
+      "score": 3.06624201584782e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4556332863175834,
+        0.6994191284632224,
+        -0.06547635880223295
+      ],
+      "id": 171
+    },
+    {
+      "beta": [
+        0.537458745671034,
+        -0.21519719504702303,
+        0.8216803749181354,
+        -0.9527821709960805
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 7,
+      "NLL": 683.8410591279003,
+      "score": 5.539902758755488e-09,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.42437853269752046,
+        0.6486849744793133,
+        -0.06085761926908757
+      ],
+      "id": 172
+    },
+    {
+      "beta": [
+        0.3744972770118895,
+        -0.5067690869020721,
+        0.7596195988464375,
+        -0.6607291439176897
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 701.1178228833637,
+      "score": 1.8770901988318656e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4101717134713306,
+        0.626514811004396,
+        -0.05825328899663211
+      ],
+      "id": 173
+    },
+    {
+      "beta": [
+        0.5590248253709355,
+        -0.1640309983569158,
+        0.8195696090418816,
+        -1.1268813104812148
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 7,
+      "NLL": 686.2812815824641,
+      "score": 2.6983570933225565e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4121364582095764,
+        0.6289869249297338,
+        -0.059395126032294084
+      ],
+      "id": 174
+    },
+    {
+      "beta": [
+        0.3847414841168338,
+        -0.7278141615528395,
+        0.7612480182436602,
+        -0.3262306622795695
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 691.3964989566273,
+      "score": 1.8739825691227452e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4717274849921924,
+        0.7289978944415014,
+        -0.06694603161318707
+      ],
+      "id": 175
+    },
+    {
+      "beta": [
+        0.6217054938548277,
+        -0.041745463479543395,
+        0.810458025902224,
+        -1.2087100904339312
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 7,
+      "NLL": 687.8435251637499,
+      "score": 1.6314868389599724e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4102832130378829,
+        0.6247069076518962,
+        -0.05912759218035173
+      ],
+      "id": 176
+    },
+    {
+      "beta": [
+        0.6566996249902989,
+        -0.18693700831690466,
+        0.780013148363987,
+        -0.7859441121843981
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 696.1618712093077,
+      "score": 6.667369234492071e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.44630968737945137,
+        0.683523489854845,
+        -0.0637160366386272
+      ],
+      "id": 177
+    },
+    {
+      "beta": [
+        0.27463437243312083,
+        -0.4876614071248465,
+        0.8389366695222722,
+        -0.6525479363308527
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 680.5430989417406,
+      "score": 8.209285056182125e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.3949923396459233,
+        0.6089330893295493,
+        -0.056591181430737034
+      ],
+      "id": 178
+    },
+    {
+      "beta": [
+        0.7395161821120805,
+        -0.026894922571244186,
+        0.8959788632249129,
+        -1.107198298355817
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 665.3662020626209,
+      "score": 5.3664280130760744e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4372701120272076,
+        0.6681313662820797,
+        -0.06286363657726099
+      ],
+      "id": 179
+    },
+    {
+      "beta": [
+        0.7615767162356896,
+        0.07915007201657089,
+        0.8142887644607876,
+        -1.3046060865829516
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 685.3719083557844,
+      "score": 9.604110573491198e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4256494184625408,
+        0.6527700044713589,
+        -0.061932854489841115
+      ],
+      "id": 180
+    },
+    {
+      "beta": [
+        0.6349780677548374,
+        -0.23939477672129755,
+        0.8515840821056176,
+        -0.7802757067298309
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 10,
+      "NLL": 681.5306049356897,
+      "score": 1.7964225662581157e-09,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.43328754747945647,
+        0.6679285163729783,
+        -0.06225212940259613
+      ],
+      "id": 181
+    },
+    {
+      "beta": [
+        0.5673586081077753,
+        -0.1819312389591908,
+        0.8717718397858147,
+        -0.8209941595136349
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 7,
+      "NLL": 680.8286896967512,
+      "score": 1.5390924090752378e-09,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.42858138654136496,
+        0.6560063153908726,
+        -0.06122695488083467
+      ],
+      "id": 182
+    },
+    {
+      "beta": [
+        0.2978214084411896,
+        -0.784543677912919,
+        0.8235368762346099,
+        -0.5626928278656376
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 682.4617655584135,
+      "score": 1.49379388858506e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4178655647421493,
+        0.643056747281711,
+        -0.05957974161114592
+      ],
+      "id": 183
+    },
+    {
+      "beta": [
+        0.46649308662440453,
+        -0.44525561835370653,
+        0.7232096505152006,
+        -0.7203681304547095
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 700.9164562936652,
+      "score": 4.77390926789667e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.43043988698286456,
+        0.6585013722360733,
+        -0.06132420312399474
+      ],
+      "id": 184
+    },
+    {
+      "beta": [
+        0.28370548844409416,
+        -0.47478417970093395,
+        0.6629147549195776,
+        -0.674118968437807
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 725.1532174382494,
+      "score": 4.6525008201570017e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.40281044525239085,
+        0.6177978988791311,
+        -0.05754611093173592
+      ],
+      "id": 185
+    },
+    {
+      "beta": [
+        0.7235734441207115,
+        0.11548052899567397,
+        0.8641927638621669,
+        -1.3044998146921511
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 675.1605497310695,
+      "score": 1.7601564650249202e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4145807209664831,
+        0.6318545064717406,
+        -0.059920338316408216
+      ],
+      "id": 186
+    },
+    {
+      "beta": [
+        0.5340328109349175,
+        -0.20694980514209585,
+        0.7926129702719243,
+        -0.9945517404669876
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 691.0943423631193,
+      "score": 3.226561489100277e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.41721783046896915,
+        0.6354254626815387,
+        -0.05970410885790219
+      ],
+      "id": 187
+    },
+    {
+      "beta": [
+        0.6831012997798039,
+        -0.08377046819033157,
+        0.8103646452535517,
+        -1.2025985519732116
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 7,
+      "NLL": 681.4742379070415,
+      "score": 9.906693776429165e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.41428494028405893,
+        0.6354183737373433,
+        -0.06010076848684575
+      ],
+      "id": 188
+    },
+    {
+      "beta": [
+        0.9935400727920526,
+        0.29498190757920945,
+        0.839108124225721,
+        -1.6941729060517094
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 9,
+      "NLL": 669.069966441188,
+      "score": 1.1041373682019184e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4187236736735103,
+        0.6333334601051825,
+        -0.0607908555639449
+      ],
+      "id": 189
+    },
+    {
+      "beta": [
+        0.699023207092092,
+        -0.23059367255729624,
+        0.7673867618817892,
+        -1.3068822333004477
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 681.7084839202042,
+      "score": 1.5728471680631628e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.43711603797791304,
+        0.6688029173598476,
+        -0.0634613640202642
+      ],
+      "id": 190
+    },
+    {
+      "beta": [
+        0.5843328640142897,
+        -0.3697460719300241,
+        0.7904904818460432,
+        -0.8872663293612791
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 7,
+      "NLL": 680.3989835133932,
+      "score": 7.59685406137578e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.44119263187852903,
+        0.6744330853045567,
+        -0.06307291004778674
+      ],
+      "id": 191
+    },
+    {
+      "beta": [
+        0.7227795522698737,
+        -0.25458886815107834,
+        0.8901059656290667,
+        -1.07754384513993
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 644.4919215178874,
+      "score": 4.812899874195864e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4655743556683356,
+        0.7141731918321343,
+        -0.06700046986086237
+      ],
+      "id": 192
+    },
+    {
+      "beta": [
+        0.34809783533863575,
+        -0.7925944356606206,
+        0.7381527889219113,
+        -0.4228838445543046
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 692.0979473844137,
+      "score": 7.708241582804476e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.44652476851463974,
+        0.6861202238859283,
+        -0.06323448824271939
+      ],
+      "id": 193
+    },
+    {
+      "beta": [
+        0.5062137423947443,
+        -0.33485333969611275,
+        0.9536940982454137,
+        -0.7513642089038366
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 7,
+      "NLL": 652.9000225934727,
+      "score": 2.324673573639302e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4326406730435397,
+        0.6646586303425315,
+        -0.06182396873161995
+      ],
+      "id": 194
+    },
+    {
+      "beta": [
+        0.5583904107086252,
+        -0.42807978244181005,
+        0.7439821704475802,
+        -0.6295750634487562
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 10,
+      "NLL": 699.8908532882344,
+      "score": 7.155938419600716e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.45166351405078303,
+        0.6943938248675015,
+        -0.06441482900323313
+      ],
+      "id": 195
+    },
+    {
+      "beta": [
+        0.5603550143638177,
+        -0.20034095903374652,
+        0.7187520836389643,
+        -0.877045648852941
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 10,
+      "NLL": 698.3721361075615,
+      "score": 1.0223510571449879e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.4300475072975632,
+        0.6572000711208819,
+        -0.061494462231449436
+      ],
+      "id": 196
+    },
+    {
+      "beta": [
+        0.4670134683747505,
+        -0.7347194813984925,
+        0.8831165873982793,
+        -0.5873166668336273
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 10,
+      "NLL": 654.7750745981476,
+      "score": 8.09817493063747e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.46261872499655554,
+        0.7090681767060961,
+        -0.06559595321456756
+      ],
+      "id": 197
+    },
+    {
+      "beta": [
+        0.6894851622145377,
+        -0.06222067278763808,
+        0.7764754094068738,
+        -1.1028153130384641
+      ],
+      "raw_success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "nit": 8,
+      "NLL": 685.2328006309623,
+      "score": 3.346178800711641e-08,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "accepted": true,
+      "targets": [
+        0.431429988439195,
+        0.6587698184391959,
+        -0.062068178633190293
+      ],
+      "id": 198
+    }
+  ],
+  "checks_order": [
+    "finite_parameters",
+    "finite_objective",
+    "score<=1e-4",
+    "negative_price",
+    "finite_probabilities",
+    "probability_sum<=1e-10",
+    "finite_policy"
+  ],
+  "exercise": "5.11",
+  "seed": 20261516,
+  "evidence": "Simulated data",
+  "canonical": "Retained repository version and original outputs are separate.",
+  "source_sha256": "dc1ffb76c6135b14f11b0d3d55f9520c2cb91bdac1c20bffad12a6ac3e2e2cc8",
+  "runtime_seconds": 0.8177641670044977
+}

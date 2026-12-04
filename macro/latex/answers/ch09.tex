@@ -1,0 +1,131 @@
+\section{Chapter 09: Identification in structural macroeconomics}\label{answers:ch09}
+\begin{referenceanswer}{09.1}
+Assume $b,\sigma>0$, $|\rho|<1$, stationary initialization, and Gaussian innovations. The observation law determines its population covariances. In particular,
+\[
+ \Gamma_0=\frac{b^2\sigma^2}{1-\rho^2}>0,\qquad
+ \Gamma_1=\rho\Gamma_0.
+\]
+Taking their ratio gives $\rho=\frac{\Gamma_1}{\Gamma_0}$. Substituting this value into the variance gives the positive product $s=b\sigma=\sqrt{\Gamma_0(1-\rho^2)}$. Every candidate with those same two numbers has the same zero mean and all the same autocovariances $\Gamma_j=\Gamma_0\rho^j$. Joint Gaussianity then gives the same distribution for every finite history. The complete identified set for the positive scale pair is
+\[
+ \{(b,\sigma):b>0,\ \sigma=\frac{s}{b}\}.
+\]
+For a one-standard-deviation innovation, the horizon-$h$ response is $s\rho^h$. Absolute convergence follows from $|\rho|<1$, and the cumulative response is
+\[
+ \sum_{h=0}^\infty s\rho^h=\frac{s}{1-\rho}.
+\]
+Both numerator and denominator are identified, so this policy-response summary is identified. A unit innovation to the latent state gives response $b\rho^h$, which varies with $b$ along the class. The substantive distinction is the shock unit: a standard deviation is measured by the observed product, and a physical state unit requires its own scale restriction. A larger observed sample improves estimation of the identified covariances and leaves this population equivalence intact.
+
+A sign restriction is part of this inverse. If negative loadings were allowed, the observed product magnitude would identify only its absolute value from the covariance law; a sign normalization or another measurement would fix the orientation of the shock. With the positive domain used here, taking the positive square root supplies a unique convention. The observation variance must also be strictly positive. A zero product would remove the persistence information because every observed series would be identically zero.
+\end{referenceanswer}
+\begin{referenceanswer}{09.2}
+The public-good condition is $G=\gamma\eta c$. With $c=y-G=y(1-s)$, divide by $y$ to obtain $s=\gamma\eta(1-s)$. Solving gives $s=\frac{\gamma\eta}{1+\gamma\eta}$ and $\eta=\frac{s}{\gamma(1-s)}$. The labor condition with $n=\frac{y}{A}$ becomes
+\[
+ \left(\frac{y}{A}\right)^\psi=\frac{A}{y(1-s)}.
+\]
+Multiplying by $A^\psi y(1-s)$ yields $y^{1+\psi}(1-s)=A^{1+\psi}$. Taking its positive $(1+\psi)$th root gives the displayed inverse for $A$.
+
+For the intervention, hold productivity fixed, impose $G$ externally, and retain labor optimality and resources. Differentiate $y^{1+\psi}-Gy^\psi=A^{1+\psi}$:
+\[
+ \big[(1+\psi)y^\psi-\psi Gy^{\psi-1}\big]dy=y^\psi dG.
+\]
+Division by $y^\psi$ gives $\frac{dy}{dG}=\frac{1}{1+\psi(1-s)}$. The denominator exceeds one at the interior allocation, so the goods-unit response lies strictly between zero and one.
+
+The allocation depends on $\gamma$ and $\eta$ through their product. For any positive $a$, the pair $(a\gamma,\frac{\eta}{a})$ preserves choices. A known location or scale of the shifter distribution is needed to distinguish the weight. In observational data, productivity changes move both purchases and output through optimal choices. Preference changes alter the public spending share. Their relative variances and covariance therefore affect a regression slope. The intervention derivative follows a fixed-productivity choice locus, and a regression identifies it only under a design that isolates the corresponding movement.
+
+For the fixed-purchases welfare comparison, the utility value of public services remains in the objective. A positive output response is therefore one component of the welfare calculation, alongside private consumption, labor disutility, and public services.
+\end{referenceanswer}
+\begin{referenceanswer}{09.3}
+The Jacobian is
+\[
+ D=\begin{pmatrix}1&1\\\theta_2&\theta_1\end{pmatrix},
+ \qquad \det D=\theta_1-\theta_2.
+\]
+Off the diagonal it is nonsingular. The inverse function theorem supplies a locally unique inverse there. Equality of the two moments globally only identifies the unordered roots of
+\[
+ z^2-(\theta_1+\theta_2)z+\theta_1\theta_2=0.
+\]
+Interchanging two unequal parameters preserves the polynomial, so the ordered pair is globally ambiguous on $\R^2$. An ordering restriction such as $\theta_1\leq\theta_2$ assigns the roots to coordinates and removes this ambiguity within the restricted domain.
+
+At the point $(a,a)$, the observed sum is $2a$ and product is $a^2$. Any pair with those moments consists of roots of $(z-a)^2$, so it equals $(a,a)$. Thus the rank-one derivative occurs at a point-identified parameter value. The rank result is a sufficient regular local condition and does not exclude identification through higher-order movement.
+
+Point identification at one parameter does not require the map to be one-to-one throughout a neighborhood. Every neighborhood of $(a,a)$ contains $(a+\epsilon,a-\epsilon)$ and its coordinate interchange. Their sums and products coincide. The diagonal point remains isolated within its own equivalence class, and the surrounding map retains nearby pairs with duplicate images. This example explains why the precise definition and the point at which rank is evaluated belong in the identification statement.
+
+At the diagonal point a first-order perturbation that raises one coordinate and lowers the other leaves both moments unchanged to first order. The product changes at second order, which is enough to isolate the repeated-root point itself. A finite-difference calculation can therefore report a small derivative in that direction without implying an exact class through the point with identical moments. Global interchange symmetry and local point isolation coexist under their respective definitions.
+\end{referenceanswer}
+\begin{referenceanswer}{09.4}
+Set $x=\theta_1$ and use the identified sum to write $\theta_2=a-x$. The box restrictions imply $0\leq x\leq1$ and $0\leq a-x\leq1$. Intersecting them gives
+\[
+ x\in[\max(0,a-1),\min(1,a)].
+\]
+This interval is nonempty for every $a\in[0,2]$. The product is $q(x)=x(a-x)$, with derivative $a-2x$ and second derivative $-2$. Its unique unconstrained maximum is at $x=\frac{a}{2}$, which belongs to the feasible interval. The maximum is therefore $\frac{a^2}{4}$.
+
+A concave function takes its minimum over this interval at an endpoint. For $a\in[0,1]$, the endpoints are zero and $a$, both giving product zero. For $a\in[1,2]$, the endpoints are $a-1$ and one, both giving $a-1$. Since $q$ is continuous and the interval is connected, every value between the extrema is attained. The exact range is
+\[
+ \begin{cases}
+ [0,\frac{a^2}{4}],&0\leq a\leq1,\\
+ [a-1,\frac{a^2}{4}],&1\leq a\leq2.
+ \end{cases}
+\]
+Its width is zero at $a=0$ and $a=2$, giving products zero and one respectively. At every interior sum the width is positive. Identification of a sum therefore gives partial information about a product whose remaining ambiguity can be stated exactly.
+
+The endpoint restrictions use the original box domain. If the parameters were unrestricted real numbers, the sum would still be identified and the product could become arbitrarily negative along the line. If both parameters were merely nonnegative, the lower bound would be zero at every nonnegative sum. Thus the data restriction and the economic domain jointly determine the reported range.
+\end{referenceanswer}
+\begin{referenceanswer}{09.5}
+All covariance formulas use independent measurement noise that is unrelated to the latent state and the exact observation error in the first indicator. Correlation between the two measurement errors would add a term to their cross-covariance and break the simple inverse. A second indicator with an unknown loading would also introduce another scale. Use the known physical loading and specified joint measurement law for the inverse below.
+
+Let $V_x=\Var(x_t)$ and suppose it is positive. Under the known error variance and independence assumptions,
+\[
+ \Var(z_t)=V_x+r,\qquad
+ \Cov(y_t,z_t)=bV_x.
+\]
+Subtract the known noise variance from the observed variance to obtain $V_x$. The cross-covariance then gives $b=\frac{\Cov(y_t,z_t)}{V_x}$, and stationarity gives $\sigma^2=(1-\rho^2)V_x$. The positive-root convention identifies $\sigma$. The original $y$ autocovariances identify $\rho$ whenever its variance is positive.
+
+With unknown $r$ and nonzero persistence, write $C_j=\Cov(z_t,z_{t-j})$. Independent measurement noise drops out for positive lags, giving $C_1=\rho V_x$ and $C_2=\rho^2V_x$. Hence $\rho=\frac{C_2}{C_1}$, $V_x=\frac{C_1}{\rho}$, and $r=\Var(z_t)-V_x$. The resulting candidate must satisfy $r\geq0$ and $|\rho|<1$. The previously derived cross-covariance identifies $b$.
+
+At $\rho=0$, this lag-based inverse is unavailable because $C_1=C_2=0$. In the full two-measurement experiment, another inverse remains available: $\Var(y_t)=b^2V_x$ and $\Cov(y_t,z_t)=bV_x$ imply $b=\frac{\Var(y_t)}{\Cov(y_t,z_t)}$ and $V_x=\frac{\Cov(y_t,z_t)^2}{\Var(y_t)}$. Thus the failure is specific to the lag-based argument, and the additional exactly measured $y$ equation can still identify the scale. Stating the measurement system prevents a failure of one proof from being mistaken for nonidentification of the complete experiment.
+
+\end{referenceanswer}
+\begin{referenceanswer}{09.6}
+Iterate the one-period transition twice:
+\[
+ x_{2j}=\rho^2x_{2j-2}
+       +\sigma\rho\varepsilon_{2j-1}+\sigma\varepsilon_{2j}.
+\]
+The two innovations are independent standard normals, so their linear combination is Gaussian with variance $\sigma^2(1+\rho^2)$. Nonoverlapping two-period innovation blocks are independent. The subsampled series is therefore a stationary first-order autoregression with coefficient $\rho^2$ and that innovation variance. Its stationary variance is still $\frac{\sigma^2}{1-\rho^2}$, because
+\[
+ \frac{\sigma^2(1+\rho^2)}{1-\rho^4}
+ =\frac{\sigma^2}{1-\rho^2}.
+\]
+The observed law identifies $\rho^2$ and the positive scale $\sigma$ after solving the variance equation. For nonzero persistence it leaves the two possibilities $\rho=\pm\sqrt{\rho^2}$. At zero the sign distinction collapses.
+
+An intermediate observation gives access to a one-period covariance $\Cov(x_t,x_{t-1})=\rho V_x$. Its sign identifies the sign of persistence when $V_x>0$. A restriction $\rho>0$ removes the ambiguity through the parameter domain; intermediate observations remove it through additional information. This distinction matters for a policy response at an odd horizon, whose sign changes between the two equivalent subsampled models. Even-horizon responses have identical persistence factors under the two signs.
+
+The sign ambiguity is exact under the sampled Gaussian law. It remains at every subsampled history length because the coefficient and innovation variance of that sampled autoregression depend only on the squared persistence. The two models imply opposite one-period intervention responses under the same precisely specified sampled law. An even-period response is invariant to this sign, showing again why the target must be specified before interpreting the identified parameter combination.
+\end{referenceanswer}
+\begin{referenceanswer}{09.7}
+Use the same parameter units and sampling scale for both evidence sources; convert information from a differently sized sample to that scale first. For a local movement $(\Delta a,\Delta\lambda)$, the information quadratic is $4(\Delta a)^2+6\Delta a\Delta\lambda+4(\Delta\lambda)^2$. Differentiating with respect to the nuisance movement gives $6\Delta a+8\Delta\lambda=0$, so $\Delta\lambda^\star=-\frac34\Delta a$. Substitution leaves profile information
+\[
+ I_{a\mid\lambda}=4-\frac{3^2}{4}=\frac74.
+\]
+The local variance per unit inverse sample size is its reciprocal, $\frac47$. If $\lambda$ is known, no offsetting nuisance movement is available, and information is four with variance $\frac14$. The loss in precision follows from the ability of a nuisance change to imitate part of the target parameter's observable effect.
+
+Adding independent information of size five about $\lambda$ changes only the lower diagonal entry, giving $I_{\lambda\lambda}=9$. The new profile information is $4-\frac99=3$, and the target variance becomes $\frac13$. The new evidence improves the target parameter by restricting the nuisance adjustment that offsets a change in $a$. Its own measurement derivative in the $a$ direction is zero.
+
+The extra nuisance evidence approaches the known-nuisance case only as its precision grows without bound. At any finite additional precision, the target and nuisance can still move jointly to some extent. The Schur complement records that remaining adjustment. This provides an experimental-design interpretation: information about a nuisance can be valuable for the policy-sensitive parameter when their observable implications overlap. It also explains why treating an external estimate as exactly known gives a conditional variance smaller than the complete joint uncertainty.
+\end{referenceanswer}
+\begin{referenceanswer}{09.8}
+On the original box domain with $u,v\in[0,1]$, the moment-null direction is $(1,-1)'$. The gradient of $\tau_1$ is $e^{u+v}(1,1)'$, whose inner product with the null direction is zero. The gradient of $\tau_2$ is $(e^u,0)'$, whose inner product is $e^u>0$. Proposition~\ref{prop:09-rev-functional} therefore establishes first-order invariance of the first target and first-order variation of the second along an observationally silent movement.
+
+The global calculation gives a stronger conclusion. An identified sum $a$ fixes $\tau_1=e^a$ everywhere on its equivalence class. For the second target, the feasible values of $u$ are
+\[
+ \max(0,a-1)\leq u\leq\min(1,a).
+\]
+Exponentiation is continuous and strictly increasing, so the exact identified range is
+\[
+ \left[e^{\max(0,a-1)},e^{\min(1,a)}\right].
+\]
+The endpoints are attained by feasible pairs because $v=a-u$ then also lies in $[0,1]$. The interval collapses at $a=0$ and $a=2$. At every interior $a$, it has positive width. A local derivative diagnostic at an interior parameter detects the direction in which the second target changes. The complete box restriction determines how far the movement can proceed and supplies its global range. This combination of local geometry and global economic restrictions supports a precise policy-information statement.
+
+For an interior sum, the exponentiated endpoint range gives an immediate robustness statement. A policy conclusion depending only on a threshold below the lower endpoint holds for every observationally equivalent pair. A threshold inside the range is crossed by admissible pairs and remains unresolved by the current evidence. This conclusion uses the entire identified class and its economic bounds. Evaluating the target at one convenient pair would supply only one conditional policy value within that range.
+\end{referenceanswer}
+\answerexerciseslink{09}

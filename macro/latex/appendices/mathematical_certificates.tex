@@ -1,0 +1,148 @@
+\chapter{Mathematical certificates and their scope}
+\label{app:certificates}
+
+A numerical residual becomes an accuracy statement when its relation to the desired solution is known. The arguments collected here give that relation for contractions, probability transport, interpolation, and Gaussian learning. Each result states its domain and hypotheses before the derivation. The additional textbook proofs provide reusable prerequisites for the economic arguments that cite them.
+
+\section{Norms, contractions, and fixed-point accuracy}
+
+For a finite vector $v\in\R^n$, the maximum norm is $\|v\|_\infty=\max_i|v_i|$ and the one norm is $\|v\|_1=\sum_i|v_i|$. Both satisfy the triangle inequality. If a row vector has nonnegative entries summing to one, its weighted average of $v$ lies between the smallest and largest components. Hence a row-stochastic matrix satisfies $\|Pv\|_\infty\leq\|v\|_\infty$. This elementary probability bound supplies the norm estimate in a finite-state Bellman contraction.
+
+Let $(X,d)$ be a nonempty complete metric space and $T:X\to X$ satisfy $d(Tx,Ty)\leq\beta d(x,y)$ with $0\leq\beta<1$. The requirement that $T$ maps $X$ into itself keeps every iteration inside the domain. Completeness makes the limit of every Cauchy sequence in that domain available. These premises give existence as well as the conditional accuracy inequalities used below.
+
+\begin{theorem}[Contraction and iteration]\label{thm:app-contraction}
+Under the preceding assumptions, $T$ has one fixed point $x^*$. For every initial $x_0\in X$, iteration $x_{n+1}=Tx_n$ converges to it. Its errors satisfy $d(x_n,x^*)\leq\beta^n d(x_0,x^*)$.
+\end{theorem}
+\begin{proof}
+Repeated contraction gives $d(x_{n+1},x_n)\leq\beta^n d(x_1,x_0)$. For integers $m>n$, apply the triangle inequality along the successive iterates:
+\[
+ d(x_m,x_n)\leq\sum_{j=n}^{m-1}d(x_{j+1},x_j)
+ \leq\frac{\beta^n}{1-\beta}d(x_1,x_0).
+\]
+The bound tends to zero with $n$, so the sequence is Cauchy. Completeness gives a limit $x^*\in X$. The contraction inequality makes $T$ continuous: $d(Tx_n,Tx^*)\leq\beta d(x_n,x^*)\to0$. Since $Tx_n=x_{n+1}\to x^*$, it follows that $Tx^*=x^*$. If $y^*$ is another fixed point, $d(x^*,y^*)\leq\beta d(x^*,y^*)$. Subtracting the right term and using $1-\beta>0$ gives zero distance and therefore equality. Finally apply contraction $n$ times to $(x_0,x^*)$ to obtain the displayed error bound.
+\end{proof}
+
+A finite Bellman map has a particularly transparent domain. There are finitely many states, each has a finite nonempty feasible action set, rewards are finite, transitions are row-stochastic, and $0\leq\beta<1$. For bounded vectors $v,w$, the elementary inequality $|\max_a f_a-\max_a g_a|\leq\max_a|f_a-g_a|$ bounds the difference between Bellman updates. The continuation difference is at most $\beta\|v-w\|_\infty$. The complete space $\R^n$ satisfies the theorem, establishing a unique value vector and convergence of value iteration.
+
+For an approximate solution $x$ in a normed space, suppose the contraction inequality and the fixed point are already given. The triangle inequality gives
+\[
+ \|x-x^*\|
+ \leq\underbrace{\|x-Tx\|}_{\text{computed residual}}
+ +\underbrace{\|Tx-Tx^*\|}_{\text{propagated solution error}}
+ \leq\|x-Tx\|+\beta\|x-x^*\|.
+\]
+Rearrange and divide by $1-\beta$:
+\begin{equation}\label{eq:app-residual}
+ \|x-x^*\|\leq\frac{\|x-Tx\|}{1-\beta}.
+\end{equation}
+The residual therefore gives an explicit upper bound on the distance to the fixed point assumed in this calculation.
+
+A desired error $\eta$ can be enforced through residual tolerance $(1-\beta)\eta$. For $\beta=0.99$ and $\eta=10^{-4}$, a sufficient residual threshold is $10^{-6}$. For a finite-grid operator $T_h$, suppose its computed residual is at most $\tau$ and its approximation satisfies $\|T_hx-Tx\|\leq\epsilon_h$. The triangle inequality gives $\|x-Tx\|\leq\tau+\epsilon_h$. Applying \eqref{eq:app-residual} yields error bound $\frac{\tau+\epsilon_h}{1-\beta}$, which accounts for iteration and operator approximation together.
+
+\section{Probability transport, stationary mass, and mixing}
+
+Let $P$ be a finite nonnegative matrix with row sums one, and let $\mu$ be a nonnegative probability column. The propagated distribution is $\mu'=P^{\mathsf T}\mu$. Finite sums can be interchanged without a limiting argument, so
+\[
+ \sum_j\mu_j'=\sum_j\sum_i\mu_iP_{ij}
+ =\sum_i\mu_i\sum_jP_{ij}=\sum_i\mu_i=1.
+\]
+Every term is nonnegative, so transport preserves probabilities. The same mass identity applies to an unnormalized nonnegative measure. A firm population with entry and exit then adds entrant mass and subtracts incumbent loss explicitly.
+
+Uniqueness of a stationary probability needs a property of the transition. One sufficient condition is a common minorization: there exist probability vector $\lambda$ and $0<\epsilon<1$ such that $P_{ij}\geq\epsilon\lambda_j$ for every origin $i$ and destination $j$. Write
+\[
+ P=\epsilon\mathbf1\lambda^{\mathsf T}+(1-\epsilon)R,
+\]
+where $R_{ij}=\frac{P_{ij}-\epsilon\lambda_j}{1-\epsilon}$ is again row-stochastic. The first component redraws from the same distribution independently of the origin. It gives the process a common mixing event at each step.
+
+For any two probability columns $\mu,\nu$, their difference has zero total mass. The common component cancels, leaving $P^{\mathsf T}(\mu-\nu)=(1-\epsilon)R^{\mathsf T}(\mu-\nu)$. For any finite vector $v$, triangle inequality and row sums give $\|R^{\mathsf T}v\|_1\leq\sum_i|v_i|\sum_jR_{ij}=\|v\|_1$. Therefore
+\[
+ \|P^{\mathsf T}\mu-P^{\mathsf T}\nu\|_1
+ \leq(1-\epsilon)\|\mu-\nu\|_1.
+\]
+The probability simplex is closed and complete. The contraction theorem supplies a unique invariant probability and geometric convergence under this sufficient minorization condition.
+
+If $\widehat\mu$ is a probability vector and the condition holds, the residual bound becomes
+\[
+ \|\widehat\mu-\mu^*\|_1
+ \leq\frac{\|P^{\mathsf T}\widehat\mu-\widehat\mu\|_1}{\epsilon}.
+\]
+A small stationary residual can coexist with a larger distribution error when mixing is slow and $\epsilon$ is small. A transition with several closed classes can have distinct invariant probabilities concentrated in those classes. Row sums establish mass preservation. The common minorization establishes a unique invariant law and geometric convergence.
+
+For a two-state chain with switching probabilities $p,q\in(0,1)$, stationarity is $p\mu_1=q\mu_2$ and normalization is $\mu_1+\mu_2=1$. Solving gives $\mu_1=\frac{q}{p+q}$ and $\mu_2=\frac{p}{p+q}$. Substitution into both transition rows verifies invariance. The probability interpretation additionally uses the stated bounds on transition parameters.
+
+\section{Interpolation and moment preservation}
+
+Suppose a saving choice $a'$ lies between distinct grid points $a_0<a_1$. Define upper lottery weight $\omega=\frac{a'-a_0}{a_1-a_0}$ and lower weight $1-\omega$. The interval premise gives $0\leq\omega\leq1$, so these are probabilities. Their total is one, and their first moment is
+\[
+ (1-\omega)a_0+\omega a_1
+ =a_0+\frac{a'-a_0}{a_1-a_0}(a_1-a_0)=a'.
+\]
+This identity explains why two-point probability transport can preserve mean saving exactly at a fixed interpolated policy.
+
+Higher moments carry interpolation error. For the squared asset function, substitute the first-moment representation and expand:
+\[
+ (1-\omega)a_0^2+\omega a_1^2-(a')^2
+ =\omega(1-\omega)(a_1-a_0)^2.
+\]
+The lottery adds nonnegative variance conditional on the off-grid choice. It vanishes at a node and is largest at the interval midpoint. The displayed expression quantifies the second-moment error and shows how a finer grid reduces it.
+
+For a twice continuously differentiable function $f$ with $|f''|\leq M$ on the interval, Taylor expand around $a'$ at each endpoint. Averaging with the lottery weights cancels the first derivative term because mean deviations sum to zero. The weighted remainder has magnitude bounded by
+\[
+ \frac{M}{2}\big[(1-\omega)(a_0-a')^2+\omega(a_1-a')^2\big]
+ =\frac{M}{2}\omega(1-\omega)(a_1-a_0)^2.
+\]
+The smoothness bound therefore controls interpolation error on the stated interval. For an out-of-grid saving choice, clipping replaces the policy value at the boundary. Its transported mean equals that boundary value, as derived in Exercise~\ref{ex:28-8}.
+
+\section{Gaussian conditioning and covariance reduction}
+
+Let $X\in\R^n$ and $Y\in\R^m$ be jointly Gaussian, with means $a,d$ and covariance blocks $P,C,F$ arranged as
+\[
+ \Var\begin{pmatrix}X\\Y\end{pmatrix}
+ =\begin{pmatrix}P&C\\C^{\mathsf T}&F\end{pmatrix},
+ \qquad F\text{ positive definite}.
+\]
+Define $K=CF^{-1}$ and residual $U=X-a-K(Y-d)$. Its covariance with $Y$ is $C-KF=0$. The pair $(U,Y)$ remains jointly Gaussian because it is a linear transformation of $(X,Y)$. A Gaussian vector with zero cross-covariance has a characteristic function whose quadratic exponent factors into the product of the two marginal characteristic functions, establishing independence of $U$ and $Y$.
+
+The residual's mean is zero and its covariance is
+\[
+ \Var(U)=P-KC^{\mathsf T}-CK^{\mathsf T}+KFK^{\mathsf T}
+ =P-CF^{-1}C^{\mathsf T}.
+\]
+Since $X=a+K(Y-d)+U$ and $U$ is independent of $Y$, conditioning yields mean $a+K(Y-d)$ and covariance $P-CF^{-1}C^{\mathsf T}$. These are the Kalman update formulas used in Chapter~\ref{ch:11}.
+
+The covariance reduction is positive semidefinite. For any vector $v$, $v^{\mathsf T}CF^{-1}C^{\mathsf T}v$ is nonnegative because $F^{-1}$ is positive definite. The posterior covariance is also a covariance matrix by the residual construction. Conditioning therefore weakly reduces variance in every linear state combination. A direction with zero covariance with the measurement retains its prior variance.
+
+For scalar prior variance $P>0$ and independent observation-noise variance $R>0$, the observation $Y=X+\nu$ has innovation variance $P+R$ and gain $K=\frac{P}{P+R}$. The updated variance is
+\[
+ P^+=P-KP=\frac{PR}{P+R}.
+\]
+The denominator is positive. The numerator is positive, giving $P^+>0$. Comparing $PR$ with $P(P+R)$ gives $P^+\leq P$. These identities and inequalities are included in the exact formal library.
+
+\section{Observable equivalence and policy functionals}
+
+Suppose an observable mean is $abx$, and the domain admits replacing $(a,b)$ with $(sa,\frac{b}{s})$ for a nonzero $s$. Multiplication gives
+\[
+ (sa)\left(\frac{b}{s}\right)x=abx.
+\]
+The transformation preserves the observable mean. A normalization selects a representative from this equivalence class when scale has no separate economic meaning. Evidence on the separate parameter levels constrains the class when those levels enter the policy question.
+
+If a policy functional depends only on the same product, it is constant along this class. A functional depending on the sum can vary. Chapter~\ref{ch:09} develops this distinction for macroeconomic identification, and Chapter~\ref{ch:27} gives the row-space criterion for a linear policy map. Statistical identification of a richer economic model uses its full maintained observation map.
+
+\section{Labor flows and their time units}
+
+With private employment $e$, public employment $g$, and unemployment $u$, let $s_e,s_g\in[0,1]$, $f_e,f_g\geq0$, and $f_e+f_g\leq1$. The hiring probabilities include any acceptance decision under the stated timing. The discrete transitions are
+\begin{align*}
+ e'&=(1-s_e)e+f_eu,\\
+ g'&=(1-s_g)g+f_gu,\\
+ u'&=s_ee+s_gg+(1-f_e-f_g)u.
+\end{align*}
+Adding the equations cancels every movement between the three groups and gives $e'+g'+u'=e+g+u$. The probability restrictions make each destination mass nonnegative, so the transition preserves the worker population.
+
+For continuous-time separation and finding hazards $s,f\geq0$ with $s+f>0$, stationary unemployment solves $s(1-u)-fu=0$, giving $u=\frac{s}{s+f}$. The same algebraic ratio can occur in a discrete model. Hazards measure event intensity per unit of time; discrete probabilities measure transition events over an interval and obey their own probability bounds. A frequency conversion or multiple within-period transitions needs a transition law before their numerical values are compared.
+
+\section{Matching mathematical and numerical objects}
+
+
+
+The residual and uniqueness certificates assume a fixed point and a contraction inequality. The existence theorem in this appendix supplies the fixed point on complete invariant domains. Together these results establish the mathematical conditions for the numerical bounds.
+
+A correspondence to Python requires matching the mathematical object, its timing, and its units. The probability identities match row-stochastic transitions acting on distribution columns. The interpolation identity matches two distinct asset endpoints and an in-interval choice. The scalar-filtering inequalities match positive variances. Numerical residual tests, grid refinement, data documentation, and empirical assessment examine the additional links needed for the economic conclusion.

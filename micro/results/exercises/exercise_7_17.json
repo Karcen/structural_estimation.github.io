@@ -1,0 +1,125 @@
+{
+  "adaptation": "Four pricing-root starts with explicit nonvanishing-demand and joint-owned-product deviation checks on declared20-point price grids; no global Nash claim.",
+  "records": [
+    {
+      "start": [
+        0.7,
+        0.8,
+        0.9
+      ],
+      "endpoint": [
+        1.5671644060873378,
+        1.5855316608482195,
+        1.2648808162022154
+      ],
+      "success": true,
+      "message": "The solution converged.",
+      "nfev": 20,
+      "shares": [
+        0.48763578423349363,
+        0.18959315456135564,
+        0.1694911906066932,
+        0.15327987059845757
+      ],
+      "raw_FOC": 2.7755575615628914e-17,
+      "scaled_FOC": 1.6375821962355634e-16,
+      "grid_deviation_gains": [
+        0.0,
+        0.0
+      ],
+      "accepted_candidate": true
+    },
+    {
+      "start": [
+        1,
+        1,
+        1
+      ],
+      "endpoint": [
+        1.5671644060873378,
+        1.5855316608482193,
+        1.2648808162022156
+      ],
+      "success": true,
+      "message": "The solution converged.",
+      "nfev": 19,
+      "shares": [
+        0.4876357842334935,
+        0.18959315456135561,
+        0.1694911906066933,
+        0.1532798705984575
+      ],
+      "raw_FOC": 8.326672684688674e-17,
+      "scaled_FOC": 4.912746588706687e-16,
+      "grid_deviation_gains": [
+        0.0,
+        0.0
+      ],
+      "accepted_candidate": true
+    },
+    {
+      "start": [
+        2,
+        2.5,
+        2
+      ],
+      "endpoint": [
+        1.4810233729947075,
+        328.43266574708946,
+        326.78016555865446
+      ],
+      "success": false,
+      "message": "The number of calls to function has reached maxfev = 800.",
+      "nfev": 802,
+      "shares": [
+        0.6943745630315779,
+        0.3056254369684221,
+        2.8842269840671523e-214,
+        2.009752393278585e-213
+      ],
+      "raw_FOC": 9.817544944524754e-211,
+      "scaled_FOC": 490.3983905868969,
+      "grid_deviation_gains": [
+        0.14975438857036638,
+        0.1448497042609147
+      ],
+      "accepted_candidate": false
+    },
+    {
+      "start": [
+        4,
+        3,
+        5
+      ],
+      "endpoint": [
+        335.4109065966103,
+        334.33833565937465,
+        360.2144856821505
+      ],
+      "success": false,
+      "message": "The number of calls to function has reached maxfev = 800.",
+      "nfev": 802,
+      "shares": [
+        1.0,
+        1.2833399448197566e-218,
+        5.907954326541361e-218,
+        4.7497101227025344e-235
+      ],
+      "raw_FOC": 2.952190027700121e-215,
+      "scaled_FOC": 538.6467285232258,
+      "grid_deviation_gains": [
+        0.4434675768787408,
+        0.19166597460936857
+      ],
+      "accepted_candidate": false
+    }
+  ],
+  "maximum_accepted_difference": 2.220446049250313e-16,
+  "deviation_price_grid": "Each owned price ranges from its cost+0.01 to6 with20 points; grid search is bounded evidence.",
+  "exercise": "7.17",
+  "seed": 20261722,
+  "evidence": "Simulated model calculation",
+  "canonical": "Retained repository version and original outputs are separate.",
+  "source_sha256": "d8825022b0bbebb062714b2c1e78ae06ec7815b6788cb4ec898cddda92464890",
+  "runtime_seconds": 0.34948816598625854
+}

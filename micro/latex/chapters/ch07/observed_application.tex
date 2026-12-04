@@ -1,0 +1,78 @@
+\section{An observed automobile demand investigation}
+\label{sec:ch07-observed-application}
+
+
+The three-product laboratory makes the inversion easy to inspect. An observed market adds measurement choices, endogenous prices, and sampling uncertainty. The retained automobile file provides 2,217 product-year records in twenty annual markets, 1971--1990. The source is the product-data release distributed with PyBLP, version 1.2.0. Its documentation traces the records to Andrews, Gentzkow, and Shapiro's extraction of the BLP 1999 GAUSS code, commonly treated as the automobile data used in the 1995 paper. This chain should accompany the file: the release contains prepared research records, not the original household purchase data.\footnote{The retained source release and documentation are available from \href{https://github.com/jeffgortmaker/pyblp/tree/v1.2.0/pyblp/data}{PyBLP's versioned data directory}. The local provenance record stores the source URLs, download time, hashes, and license text.}
+
+The application retains every product-year row and uses the annual market definition and reported shares as supplied. The outside share is therefore part of the inherited measurement convention.\footnote{The retained product-year input, observed-car-demand implementation, and retained demand-output directory hold the source records, specification, and numerical outputs. Running the estimator requires no network access, and the companion notebook imports the same implementation.}
+
+The teaching model keeps one normal random coefficient, on horsepower per weight. It uses a common price coefficient:
+\begin{equation}
+ \begin{aligned}
+ u_{ijm}&=\beta_0+\beta_p p_{jm}+\beta_h h_{jm}
+ +\beta_a a_{jm}+\beta_d d_{jm}+\beta_s\mathrm{space}_{jm}\\
+ &\quad+\xi_{jm}+\sigma_h h_{jm}\nu_i+\varepsilon_{ijm},
+ \qquad \nu_i\sim N(0,1).
+ \end{aligned}
+ \label{eq:ch07-observed-specification}
+\end{equation}
+Here \(h\) is horsepower per weight, \(a\) is air conditioning, \(d\) is the supplied miles-per-dollar characteristic, and \(\mathrm{space}\) is vehicle space. The symbols describe the columns used by this application; prices and characteristics retain the units in the source file. The fitted \(\beta_p\) is negative, corresponding to \(-\alpha\) in \cref{eq:ch07-mean-utility}. The characteristic coefficients therefore describe the supplied units and the normalized utility scale.
+
+This specification estimates seven parameters: six linear coefficients and \(\sigma_h\). It omits income interactions, random coefficients on other characteristics, a cost equation, and the original paper's joint demand-and-supply estimation. Its smaller parameter vector lets the reader follow the complete estimator, while leaving substantive restrictions that can be assessed with the data.
+
+The thirteen-dimensional vector \(\mathbf z_{jm}\) contains the five exogenous demand regressors and eight supplied excluded instruments. Those eight columns are rebuilt independently in the tests as counts and sums of constant, horsepower-per-weight, air-conditioning, and miles-per-dollar characteristics for other products of the same firm and for rivals. Agreement with the supplied columns checks the construction. Exclusion still requires that these product-set variables be orthogonal to omitted quality conditional on the included regressors. Product design responding to unobserved demand can invalidate that restriction even when the columns are reproduced exactly.
+
+For each candidate \(\sigma_h\), the implementation uses 192 Gauss--Hermite nodes to integrate the one-dimensional normal distribution, inverts the observed shares, and profiles the six linear coefficients with \cref{eq:ch07-profile-linear-estimate}. Every contraction must reach a maximum log-share residual below \(10^{-11}\). Common nodes make the objective deterministic. A check at 384 nodes distinguishes integration error from the stopping residual of the share solver.
+
+The first step uses \(W_1=(\frac{Z^\top Z}{N})^{-1}\). Let \(\widehat\xi^{(1)}\) denote its demand residuals and let
+\begin{equation}
+ u_m^{(1)}=\sum_{j\in m}\mathbf z_{jm}\widehat\xi_{jm}^{(1)},
+ \qquad
+ \widehat S_1=\underbrace{\frac{1}{N}\sum_{m=1}^{M}u_m^{(1)}u_m^{(1)\top}}_{\text{market-cluster moment covariance}}.
+ \label{eq:ch07-observed-cluster-weight}
+\end{equation}
+The second step fixes \(W_2=\widehat S_1^{-1}\) and reestimates all parameters. Instrument columns are scaled by their root mean square before the matrix operations. The transformation changes the numerical conditioning and the coordinate representation of the weight matrix, while leaving the corresponding GMM criterion unchanged.
+
+Let \(G\) be the derivative of the sample moments with respect to the full parameter vector at the final estimate, and let \(\widehat S\) use the final residuals in the same market-cluster calculation. The reported covariance is
+\begin{equation}
+ \widehat{\operatorname{Var}}(\widehat\theta)
+ =\frac{1}{N}(G^\top W_2G)^{-1}
+ G^\top W_2\widehat S W_2G
+ (G^\top W_2G)^{-1}.
+ \label{eq:ch07-observed-sandwich}
+\end{equation}
+The derivative of mean utility with respect to \(\sigma_h\) is checked with centered differences after resolving the shares. The calculation allows arbitrary dependence among products within a year. It treats annual clusters as independent and applies no small-cluster correction. With twenty years, serial dependence and small-cluster inference remain material concerns. The standard error of \(\sigma_h\) uses an interior normal approximation; an estimate at zero would need boundary inference.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Observed processed teaching extract.} Automobile records, reduced demand specification. Standard errors use twenty annual market clusters.}
+\label{tab:ch07-observed-estimates}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+Parameter & Estimate & \shortstack{Cluster\\standard error} \\
+\midrule
+Constant & -7.9816 & 0.3361 \\
+Price & -0.1802 & 0.0178 \\
+Horsepower per weight & -11.6876 & 1.8894 \\
+Air conditioning & 0.9331 & 0.2006 \\
+Miles per dollar & 0.2781 & 0.0441 \\
+Space & 2.7535 & 0.1638 \\
+Horsepower-per-weight standard deviation & 8.4360 & 1.0696 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The second-step objective is 0.0076251 and the maximum log-share residual is below \(10^{-11}\). The estimated heterogeneity parameter lies inside the declared search interval, \([0,12]\). The profile in \cref{fig:ch07-observed-profile} reports the criterion around the estimate. A converged optimizer identifies a numerical minimum of this specified criterion; assessing the economic model requires the residual moments and the restrictions behind them.
+
+With twenty annual clusters, the conventional chi-square reference is approximate. Thirteen moments and seven fitted parameters leave six overidentifying restrictions. The usual overidentification\idx{overidentification} statistic, \(NQ_N=16.9048\), exceeds the conventional 5\% chi-square reference for six degrees of freedom. The result warrants investigating the restricted taste distribution, omitted year effects, and instrument exclusions. The cluster moment covariance has a condition number near \(2.1\times10^5\), another reason to examine sensitivity to the instrument set. Exact share fit after inversion does not resolve either concern.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{../results/ch07/observed_car_profile.pdf}
+\caption{\textbf{Observed processed teaching extract.} Profiled second-step GMM criterion for the reduced automobile demand model, using all 2,217 records and a fixed first-step cluster weight matrix. Each point resolves shares with the same 192-node quadrature. The curve describes objective sensitivity, not a confidence interval or a test of the maintained model.}
+\label{fig:ch07-observed-profile}
+\end{figure}
+
+The fitted median own-price elasticity is \(-1.5660\). A conditional experiment raises every inside price by 10\%, holds measured characteristics and recovered quality fixed, and reintegrates demand. The mean annual inside share falls from 0.107885 to 0.100451. These are calculations under the fitted restricted model. Firms have not repriced in a supply equilibrium, and the experiment contains no estimate of marginal cost, welfare, or a tax incidence effect. Given the diagnostic concerns, a policy report would first need reestimation under alternative instruments and richer demand specifications.\footnote{The application leaves parameter estimates, standard errors, product-level elasticities, conditional shares, the objective profile, and numerical diagnostics as CSV or JSON files. The raw records remain unchanged. Tests reconstruct the excluded instruments, verify share inversion at finer quadrature, and check that a common proportional price rise reduces aggregate inside demand when the common price coefficient is negative. These checks address different claims and should be read separately.}
+
+A classroom report should change one disputed assumption at a time. Compare the common-price specification with a richer taste distribution; compare the supplied instruments with a smaller defended set; and examine annual dependence in the moment covariance. Record which changes move the price response relative to its sampling uncertainty. The comparisons separate mechanisms that one fitted coefficient combines. Changing market size changes the participation margin and every inverted utility. Changing the instrument set changes which residual covariances identify price sensitivity. Changing the taste distribution changes which buyers overlap across products, even if share inversion remains exact. Reestimation is needed in each case before the conditional price experiment is repeated.

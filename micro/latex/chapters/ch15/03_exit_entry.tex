@@ -1,0 +1,68 @@
+A closure removes an incumbent from the industry measure. Entry adds a plant with a new productivity draw. Together these flows determine the population on which production estimates and aggregate productivity statistics are based, while the exit cutoff determines which future innovations survive into the panel.
+
+A plant that has observed its current state $(K_{it}, \omega_{it})$ compares the value of
+continuation $V(K_{it}, \omega_{it})$ with the scrap value $\Phi$, which is assumed to be
+constant and observed. The exit decision rule is:
+
+\begin{equation}
+  \label{eq:ch19-exit-rule}
+  D_{it} = \mathbf{1}\bigl[\underbrace{V(K_{it}, \omega_{it})}_{\text{continuation value}} \geq \underbrace{\Phi}_{\text{scrap value}}\bigr].
+\end{equation}
+
+Because $V(K_{it}, \omega_{it})$ is increasing in $\omega_{it}$ for any fixed $K_{it}$, there exists
+a threshold $\underline\omega(K_{it})$ such that a plant exits if and only if
+$\omega_{it} < \underline\omega(K_{it})$. The threshold depends on capital: a larger
+capital stock increases the continuation value through higher expected future revenues, which
+\emph{lowers} the threshold relative to a small plant. Holding the constant scrap value fixed, the cutoff identity implies
+\[
+\begin{aligned}
+ V(K,\underline\omega(K))&=\Phi,\\
+ V_K(K,\underline\omega(K))+V_\omega(K,\underline\omega(K))\underline\omega'(K)&=0,\\
+ \underline\omega'(K)&=-\frac{V_K(K,\underline\omega(K))}{V_\omega(K,\underline\omega(K))}<0.
+\end{aligned}
+\]
+The final inequality uses $V_K>0$ and $V_\omega>0$ at the cutoff. Adjustment costs, capital-dependent scrap values, or other state variables can alter the cutoff. Its empirical slope must be estimated.
+
+The exit probability conditional on the state is:
+
+\begin{equation}
+  \label{eq:ch19-exit-prob}
+  \Prb(\text{exit} \mid K_{it}, \omega_{it}) = \mathbf{1}[\omega_{it} < \underline\omega(K_{it})].
+\end{equation}
+
+Conditional on $(K_{it},\omega_{it})$, the current operating decision is deterministic in this specification. For a currently operating plant, next-period survival $S_{it}=1$ depends on the next productivity draw and predetermined $K_{i,t+1}$. Under the stated state and policy restrictions, the estimable survival probability\idx{survival probability} is $P_{it}=\Prb(S_{it}=1\mid K_{it},I_{it},D_{it}=1)$. It describes truncation of the next-period innovation. Current-period productivity information continues to come from the investment inversion.
+
+Potential entrants decide whether to pay a sunk entry cost $c_e$ in exchange for the right to
+draw an initial productivity $\omega_0$ from the entry distribution $G_0(\omega)$ and begin
+production. After the draw, entrants face the same operation-or-exit choice as incumbents, so their value is $\max\{\Phi,V(\bar K,\omega_0)\}$. With a positive mass of entrants, the free-entry margin equates the expected value of entry with its cost:
+
+\begin{equation}
+  \label{eq:ch19-free-entry}
+  \underbrace{\int \max\{\Phi,V(\bar K, \omega_0)\} \, dG_0(\omega_0)}_{\text{expected entry value}} = \underbrace{c_e}_{\text{entry cost}},
+\end{equation}
+
+where $\bar K$ is the initial capital stock of a new entrant, typically taken to be zero or a small
+predetermined value. In a competitive equilibrium, product price adjusts until this condition holds
+with equality. If the entry value exceeds $c_e$, entry occurs until the price falls to restore the
+condition; if it falls short, no entry occurs. Free entry helps determine price. Demand and the stationary mass-balance condition are also needed to determine the mass of active plants.
+
+\citet{Hopenhayn1992} characterizes the steady state of an industry with free entry and
+endogenous exit. In a stationary equilibrium, the distribution of active plants over productivity
+levels is time-invariant. The exit condition \eqref{eq:ch19-exit-rule} defines the productivity cutoff, and free entry requires \eqref{eq:ch19-free-entry} to hold with equality. These value restrictions must be accompanied by mass balance: entrants replace exiters while productivity transitions and investment reproduce the same state distribution. Equality of entry and exit flows alone fixes total mass, so stationarity also requires balance across states.
+
+The stationary distribution $\mu(\omega)$ satisfies a functional equation that equates the inflow
+of new plants above each productivity level (from entrants who draw $\omega_0 \geq \omega$ and from
+incumbents whose productivity evolves to $\omega$ from below) with the outflow from exit and
+downward transitions. In Hopenhayn's model, the equilibrium entry and exit rates are both positive
+in steady state, and the size distribution is skewed to the right: many small plants coexist with a few
+large, productive plants accounting for a disproportionate share of output. This skewness is a persistent
+feature of plant-level data in manufacturing \citep{Syverson2011}.
+
+Exit is a systematic function of the
+plant's state in this equilibrium. Conditioning on survival can change the productivity distribution relevant to a regression. A balanced panel therefore needs a selection argument; the size and sign of the coefficient bias depend on the model and conditional moments. The
+next-period survival probability $P_{it}=\Prb(S_{it}=1 \mid K_{it}, I_{it},D_{it}=1)$
+can be estimated from observed plant histories and used to index selection of the next productivity draw. The deterministic current rule instead concerns $D_{it}$:
+$\Prb(D_{it}=1 \mid K_{it}, \omega_{it})=\mathbf{1}[\omega_{it} \geq \underline\omega(K_{it})]$.
+Conditional on a currently operating plant's state and investment, next-period survival still depends on the random draw $\omega_{i,t+1}$. The Olley--Pakes estimator\idx{olley-pakes estimator} exploits both implications: it
+acknowledges that exit is endogenous and uses the estimated survival probability to purge the
+selection bias\idx{selection bias} from the production function estimates.

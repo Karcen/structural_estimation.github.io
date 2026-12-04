@@ -1,0 +1,450 @@
+\chapter{Numerical computation, error budgets, and inference}
+\label{ch:computation-uncertainty}
+\chaptercode{05}
+
+\section{The numerical problem behind a sampling interval}
+\label{sec:ch05-opening}
+\label{sec:ch05-three-objects}
+\label{sec:ch05-error-budget}
+
+
+\lettrine{I}{n} the simulated multinomial logit (MNL) project of Chapter~\ref{ch:multinomial-logit}, numerical acceptance requires finite parameter and policy outputs, choice probabilities that sum to unity, a negative price slope, and a vanishing score residual. Across the 199 nonparametric bootstrap\idx{bootstrap} replications, the raw SciPy optimizer flag reports convergence for 185 draws and warnings for fourteen; however, because all fourteen flagged draws satisfy the prespecified numerical acceptance criteria, the reported confidence interval retains all 199 replications.\footnote{The calculations reuse the Chapter~\ref{ch:multinomial-logit} MNL numerical record.}
+
+A warning may indicate failed optimization, or it may mean that a line search stopped under one software rule after the estimating equations had reached the accuracy required for this exercise. Deleting the fourteen replications without diagnosis would select the bootstrap sample by numerical convenience; retaining them without checking would leave the same numerical question unanswered.
+
+The uncertainty record combines solver diagnostics\idx{solver diagnostics} with the sampling and approximation design. Sampling randomness comes from drawing a different set of people or markets, while simulation randomness comes from draws introduced by the researcher. Grid, integration, and solver discrepancies are approximation errors. These sources enter the reported uncertainty in different ways.
+
+The printed report of an estimation exercise often compresses a complex forecast—such as the 1975 BART comparison—into a few percentages \citep{McFadden2000BART}. Under the hood, generating a structural estimate couples numerical probability evaluation, differentiation, optimization, resampling, and counterfactual simulation; the MNL diagnostics expose the numerical precision required along that pipeline, while the historical BART case provides the motivating policy context.
+
+Diagnosing a warning starts by separating the population object, the exact sample problem, and the approximation that the software evaluates. Let \(Q(\theta)\) be a population criterion and \(Q_N(\theta)\) its exact sample counterpart.
+The computer evaluates an approximation \(\widetilde Q_{N,a_N}(\theta)\), where \(a_N\) records grid sizes, tolerances, integration rules, simulation draws, and related settings.
+Three parameter objects follow:
+\begin{align}
+  \theta_0
+  &\in\argmin_{\theta\in\ThetaSpace}\underbrace{Q(\theta)}_{\text{population criterion}},
+  \label{eq:ch05-population-target}\\
+  \widehat\theta_N
+  &\in\argmin_{\theta\in\ThetaSpace}\underbrace{Q_N(\theta)}_{\text{exact sample criterion}},
+  \label{eq:ch05-exact-estimator}\\
+  \widetilde\theta_{N,a_N}
+  &\in\argmin_{\theta\in\ThetaSpace}
+  \underbrace{\widetilde Q_{N,a_N}(\theta)}_{\text{implemented criterion}}.
+  \label{eq:ch05-computed-estimator}
+\end{align}
+The first is the population estimand, the second the ideal sample estimator, and the third the computed estimator—the quantity actually printed in output tables.
+
+\begin{definition}[Numerical estimand]
+Fix an approximation rule \(a\) that does not vanish as \(N\) grows.
+If \(\widetilde Q_{N,a}(\theta)\xrightarrow{p}Q_a(\theta)\) in the sense needed for extremum estimation, define
+\begin{equation}
+  \theta_a^*
+  \in\argmin_{\theta\in\ThetaSpace}\underbrace{Q_a(\theta)}_{\text{approximate population criterion}}
+  \label{eq:ch05-numerical-estimand}
+\end{equation}
+as the numerical estimand\idx{numerical estimand} induced by \(a\).
+\end{definition}
+
+The numerical estimand is the limit created by a fixed approximation rule.
+A coarse grid or fixed clipping rule can change that limiting problem, so a stable program can repeatedly estimate \(\theta_a^*\) at a value different from \(\theta_0\).
+
+\begin{proposition}[Uniform computation preserves consistency]
+\label{prop:ch05-uniform-computation}
+Suppose \(\ThetaSpace\) is compact, \(Q\) is continuous with unique minimizer \(\theta_0\), and
+\begin{align}
+  \underbrace{\sup_{\theta\in\ThetaSpace}|Q_N(\theta)-Q(\theta)|}_{\text{uniform statistical discrepancy}}&\xrightarrow{p}0,
+  \label{eq:ch05-statistical-uniform}\\
+  \underbrace{\sup_{\theta\in\ThetaSpace}
+  |\widetilde Q_{N,a_N}(\theta)-Q_N(\theta)|}_{\text{uniform computational discrepancy}}&\xrightarrow{p}0.
+  \label{eq:ch05-numerical-uniform}
+\end{align}
+If \(\widetilde\theta_{N,a_N}\) is an \(o_p(1)\) approximate global minimizer of \(\widetilde Q_{N,a_N}\), then \(\widetilde\theta_{N,a_N}\xrightarrow{p}\theta_0\).
+\end{proposition}
+
+\begin{proof}
+The triangle inequality and \cref{eq:ch05-statistical-uniform,eq:ch05-numerical-uniform} imply uniform convergence of \(\widetilde Q_{N,a_N}\) to \(Q\).
+The separation argument in \cref{thm:ch04-extremum-consistency} then applies to the computed criterion.
+\end{proof}
+
+Every link in this chain introduces its own potential error: an equation solver leaves a residual whenever a fixed point, equilibrium system, or stationary distribution is only solved approximately; discretization replaces continuous objects with finite grids; quadrature and Monte Carlo approximate expectations; ill-conditioned linear algebra magnifies rounding and derivative errors; and an outer optimizer can stop short of the true minimum. Because these discrepancies arise before the final search, checking inner residuals along the outer path—not only at convergence—is essential.
+
+Suppose the exact criterion can be written as \(Q_N(\theta)=q_N(h_1(\theta),\ldots,h_K(\theta))\), while the program computes \(\widetilde h_k=h_k+e_k\). First-order expansion gives
+\begin{equation}
+  \widetilde Q_N(\theta)-Q_N(\theta)
+  \approx
+  \sum_{k=1}^K
+  \underbrace{\nabla_{h_k}q_N(\theta)}_{\text{criterion sensitivity}}^{\top}\underbrace{e_k(\theta)}_{\text{component error}}.
+  \label{eq:ch05-error-propagation}
+\end{equation}
+The same numerical residual can be harmless for one object and damaging for another: a welfare difference obtained by subtracting two large value levels is far more sensitive than either level on its own. Accuracy targets should therefore be translated into the units of the reported conclusion—such as ridership percentage points, expected receipts per rider, or consumer-surplus currency units—and judged relative to sampling variation.
+
+\section{Residuals, curvature, and numerical accuracy}
+\label{sec:ch05-fixed-point}
+\label{sec:ch05-optimization}
+
+
+The Chapter~\ref{ch:multinomial-logit} MNL probability has a closed form.
+Later demand and dynamic models place a fixed point\idx{fixed point} inside every objective evaluation.
+The residual bound below lets us judge an inner solve\idx{inner solve} before it enters an estimator.
+
+Let \(T\) be a contraction\idx{contraction} on a complete normed space with modulus \(\kappa\in[0,1)\), and let \(V^*=T(V^*)\).
+For an approximate solution \(\widetilde V\), define the fixed-point residual
+\begin{equation}
+  r(\widetilde V):=\norm{\underbrace{\widetilde V-T(\widetilde V)}_{\text{fixed-point discrepancy}}}.
+  \label{eq:ch05-fixed-point-residual}
+\end{equation}
+
+\begin{proposition}[Residual bound for a contraction]
+\label{prop:ch05-fixed-point-bound}
+Under the stated contraction condition,
+\begin{equation}
+  \norm{\widetilde V-V^*}
+  \leq\underbrace{\frac{r(\widetilde V)}{1-\kappa}}_{\text{residual amplified by persistence}}.
+  \label{eq:ch05-fixed-point-bound}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Use the fixed-point identity \(V^*=T(V^*)\), then add and subtract \(T(\widetilde V)\):
+\begin{align*}
+ \norm{\widetilde V-V^*}
+ &=\norm{\{\widetilde V-T(\widetilde V)\}
+       +\{T(\widetilde V)-T(V^*)\}}\\
+ &\leq\norm{\widetilde V-T(\widetilde V)}
+       +\norm{T(\widetilde V)-T(V^*)}\\
+ &\leq r(\widetilde V)+\kappa\norm{\widetilde V-V^*}.
+\end{align*}
+The second line uses the triangle inequality; the third uses the contraction bound in the same norm. Subtract the last term to obtain
+\[
+ (1-\kappa)\norm{\widetilde V-V^*}\leq r(\widetilde V).
+\]
+Since \(1-\kappa>0\), division gives \cref{eq:ch05-fixed-point-bound}.
+\end{proof}
+
+If \(\kappa=0.99\), a residual of \(10^{-6}\) guarantees only that the solution error is no larger than \(10^{-4}\) in the same norm.
+Reporting the residual and modulus makes that accuracy claim checkable.
+Outside the contraction case, several fixed points may exist and a small residual does not identify an equilibrium-selection rule.
+
+An inner residual measures an equation discrepancy. The outer optimization\idx{outer optimization} needs a corresponding relation between its stopping diagnostic and parameter accuracy. An optimizer can stop because a gradient is small, a step is small, a function value changes little, or an iteration limit is reached.
+Each condition makes a different numerical statement.
+None proves global optimality.
+
+Local curvature\idx{curvature} determines what a small gradient says about the parameter.
+If a differentiable criterion \(q\) is \(\mu\)-strongly convex on a convex neighborhood containing both its interior minimizer \(\theta^*\) and the candidate \(\widetilde\theta\), then
+\begin{equation}
+  \norm{\widetilde\theta-\theta^*}
+  \leq
+  \underbrace{\frac{\norm{\nabla q(\widetilde\theta)}}{\mu}}_{\text{gradient scaled by curvature}}.
+  \label{eq:ch05-gradient-bound}
+\end{equation}
+A small gradient is weak evidence about parameter accuracy when \(\mu\) is close to zero.
+That circumstance may reflect weak identification, poor scaling, or redundant parameters.
+
+For the Euclidean norm, the bound follows from strong monotonicity of the gradient. Put \(d=\widetilde\theta-\theta^*\). Since the minimizer is interior, \(\nabla q(\theta^*)=0\), and
+\[
+ \begin{aligned}
+ \mu\|d\|^2
+ &\leq d^{\top}\{\nabla q(\widetilde\theta)-\nabla q(\theta^*)\}\\
+ &=d^{\top}\nabla q(\widetilde\theta)
+ \leq\|d\|\,\|\nabla q(\widetilde\theta)\|.
+ \end{aligned}
+\]
+If \(d=0\), the desired bound already holds. Otherwise division by \(\mu\|d\|>0\) gives \cref{eq:ch05-gradient-bound}. The curvature lower bound \(\mu\) and the gradient must refer to the same parameter units.
+
+Multiple starting values provide evidence about the basins explored by a search.
+A numerical record should retain each start, endpoint, objective, first-order residual, model-equation residual, and termination message.
+
+Check derivatives independently.
+For a scalar function, the centered difference\idx{centered difference} is
+\begin{equation}
+  D_h\widetilde f(x)
+  :=\underbrace{\frac{\widetilde f(x+h)-\widetilde f(x-h)}{2h}}_{\text{symmetric computed slope}}.
+  \label{eq:ch05-centered-difference}
+\end{equation}
+Suppose \(|f'''(t)|\leq M\) near \(x\) and each computed function value has absolute error at most \(\eta\).
+
+\begin{proposition}[Finite-difference error with inexact function values]
+\label{prop:ch05-finite-difference}
+Under these conditions,
+\begin{equation}
+  |D_h\widetilde f(x)-f'(x)|
+  \leq\underbrace{\frac{M}{6}h^2}_{\text{Taylor remainder}}+\underbrace{\frac{\eta}{h}}_{\text{function-value error}}.
+  \label{eq:ch05-finite-difference-bound}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Take \(h>0\) and use Taylor expansions at \(x\):
+\[
+ f(x\pm h)=f(x)\pm hf'(x)+\frac{h^2}{2}f''(x)+R_\pm,
+ \qquad |R_\pm|\leq\frac{Mh^3}{6}.
+\]
+Subtracting cancels the constant and second-derivative terms. Dividing by \(2h\) bounds the exact centered-difference error by \(\frac{|R_+|+|R_-|}{2h}\leq\frac{Mh^2}{6}\). Now write \(\widetilde f(x\pm h)=f(x\pm h)+e_\pm\), where \(|e_\pm|\leq\eta\). The extra error is
+\[
+ \left|\frac{e_+-e_-}{2h}\right|
+ \leq\frac{|e_+|+|e_-|}{2h}\leq\frac{\eta}{h}.
+\]
+Adding these two bounds proves the result.
+\end{proof}
+
+To validate analytic and automatic derivatives, compare them with independently computed directional differences. As \(h\) decreases in the finite-difference calculation, the truncation term falls and subtraction amplifies function-value error. Analytic and automatic derivatives avoid this particular step choice.
+
+\section{Computation on the statistical scale}
+\label{sec:ch05-first-order}
+\label{sec:ch05-simulation-variance}
+
+
+Whereas consistency requires only that the computed estimate approach the population target as sample size grows, valid first-order inference requires a tighter condition: the numerical discrepancy between the computed and exact sample estimators must vanish faster than the \(N^{-\frac{1}{2}}\) sampling scale.
+
+\begin{proposition}[First-order computational equivalence]
+\label{prop:ch05-first-order-equivalence}
+Suppose
+\begin{equation}
+  \sqrt N(\widehat\theta_N-\theta_0)
+  \xrightarrow{d}\mathcal N(0,V)
+  \label{eq:ch05-exact-limit}
+\end{equation}
+and
+\begin{equation}
+  \underbrace{\sqrt N(\widetilde\theta_{N,a_N}-\widehat\theta_N)}_{\text{sampling-scale computation error}}
+  \xrightarrow{p}0.
+  \label{eq:ch05-root-n-computation}
+\end{equation}
+Then
+\begin{equation}
+  \sqrt N(\widetilde\theta_{N,a_N}-\theta_0)
+  \xrightarrow{d}\mathcal N(0,V).
+  \label{eq:ch05-computed-limit}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Decompose the left side of \cref{eq:ch05-computed-limit} into the terms in \cref{eq:ch05-exact-limit,eq:ch05-root-n-computation} and apply Slutsky's theorem.
+
+The decomposition is
+\[
+ \sqrt N(\widetilde\theta_{N,a_N}-\theta_0)
+ =\underbrace{\sqrt N(\widehat\theta_N-\theta_0)}_{\text{sampling fluctuation}}
+ +\underbrace{\sqrt N(\widetilde\theta_{N,a_N}-\widehat\theta_N)}_{\text{computational discrepancy}}.
+\]
+The second term converges in probability to zero, so it does not alter the limiting law of the first.
+\end{proof}
+
+First-order inference using the exact estimator's limit law requires numerical approximation error to vanish at the relevant statistical rate. Consistency alone permits larger errors.
+Numerical refinement should compare the computed difference with the \(N^{-\frac{1}{2}}\) statistical scale and with the policy scale.
+
+For an estimator defined by
+\begin{equation}
+  \underbrace{\frac{1}{N}\sum_{i=1}^N\psi(Z_i,\widehat\theta_N)}_{\text{sample estimating discrepancy}}=0,
+  \label{eq:ch05-estimating-equation}
+\end{equation}
+let
+\[
+  A:=\E\!\left[\frac{\partial\psi(Z_i,\theta_0)}{\partial\theta^{\top}}\right],
+  \qquad
+  B:=\Var[\psi(Z_i,\theta_0)].
+\]
+Under an independent sampling design and regularity conditions that justify linearization,
+\begin{equation}
+  \sqrt N(\widehat\theta_N-\theta_0)
+  \xrightarrow{d}
+  \mathcal N\!\left(0,\underbrace{A^{-1}BA^{-\top}}_{\text{sensitivity-adjusted score variation}}\right).
+  \label{eq:ch05-sandwich}
+\end{equation}
+Here \(Z_i\) is the complete sampled record and \(\psi(Z_i,\theta)\) is a column of estimating functions with as many entries as \(\theta\). Thus \(A\) is the square Jacobian of their population mean and \(B\) is their covariance at \(\theta_0\). The inverse requires nonsingular \(A\), as part of the regularity conditions used in the linearization.
+
+Because the sensitivity matrix \(A\) and score variation \(B\) are distinct objects, an inverse optimizer Hessian does not generally estimate the sandwich variance\idx{sandwich variance} in \cref{eq:ch05-sandwich}. Dependence changes \(B\) directly: when commuters are sampled within routes or markets that share shocks, the independent unit is no longer the person row, so variance estimation and the bootstrap must resample at the independent units specified by the sampling design \citep{CameronMiller2015}.
+
+Consider a data mean based on \(N\) observations and an independent global simulated mean based on \(R\) draws.
+At the population target, suppose each mean averages independent, identically distributed draws with mean \(\mu\), finite variances \(\sigma_X^2\) and \(\sigma_Y^2\), and a central limit theorem. The data draws and simulation draws are independent of one another.
+
+\begin{proposition}[Variance from an independent global simulation]
+\label{prop:ch05-simulation-ratio}
+If \(N,R\rightarrow\infty\) and \(\frac{N}{R}\rightarrow\lambda\in[0,\infty)\), then
+\begin{equation}
+  \sqrt N\left(\widehat\mu_N^{\mathrm{data}}
+  -\widehat\mu_R^{\mathrm{sim}}\right)
+  \xrightarrow{d}
+  \mathcal N(0,\underbrace{\sigma_X^2}_{\text{data variance}}+\underbrace{\lambda\sigma_Y^2}_{\text{simulation variance}}).
+  \label{eq:ch05-simulation-ratio}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write the difference as a root-\(N\) data fluctuation minus \(\sqrt{\frac{N}{R}}\) times a root-\(R\) simulation fluctuation.
+The two central limit theorems and independence yield the stated variance.
+\end{proof}
+
+If the simulation size \(R\) grows faster than the sample size \(N\) (so that \(\lambda=0\)), global simulation noise vanishes from the first-order asymptotic distribution; if \(R\) and \(N\) grow at the same rate, however, simulation variance inflates the limiting covariance through \(\lambda\sigma_Y^2\), and if global \(R\) is held fixed, the simulation error never vanishes as \(N\) increases. In contrast, observation-level simulation draws independent shocks for each sampled unit, allowing the outer sample average to average out zero-mean simulation noise across observations \citep{McFadden1989,PakesPollard1989}.
+
+\section{From solver diagnostics to policy uncertainty}
+\label{sec:ch05-worked-bootstrap}
+\label{sec:ch05-policy-uncertainty}
+\label{sec:ch05-return}
+\label{sec:ch05-established}
+
+
+The Chapter~\ref{ch:multinomial-logit} repository manifest records a simulated sample of \(N=20{,}000\), data seed 20260831, and bootstrap seed 20260902.
+The baseline run uses the Broyden, Fletcher, Goldfarb, and Shanno (BFGS) quasi-Newton method, starts at zero, sets the gradient tolerance to \(10^{-6}\), stops after 12 iterations, and returns a negative log likelihood of 16,597.281940.
+Its maximum absolute score component is \(8.86\times10^{-7}\).
+
+Four dispersed starts return the same objective to the displayed precision.
+Their parameter vectors differ from the baseline by no more than \(2.45\times10^{-10}\).
+That agreement is evidence about the four searched paths in the simulated MNL criterion, not a proof of global optimality for an arbitrary structural model.
+
+Each bootstrap replication resamples a complete simulated person record and reestimates the model.
+The acceptance rule requires finite parameters, objective, probabilities, and policy outputs.
+It also requires a negative price coefficient, probabilities adding to one within \(10^{-10}\), and a maximum absolute score component below \(10^{-4}\).
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Simulated data.} Bootstrap record for the 10\% price increase, \(N=20{,}000\), 199 replications}
+\label{tab:ch05-bootstrap-record}
+\small
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+Object & \shortstack{Point\\estimate} & \shortstack{2.5th\\percentile} & \shortstack{97.5th\\percentile} \\
+\midrule
+Alternative 1 share & 0.4173 & 0.4095 & 0.4250 \\
+Expected payment receipts & 0.6391 & 0.6268 & 0.6513 \\
+Mean consumer surplus change & -0.0601 & -0.0611 & -0.0590 \\
+\midrule
+Raw optimizer successes & \multicolumn{3}{c}{185 of 199} \\
+Numerically accepted replications & \multicolumn{3}{c}{199 of 199} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The table answers a conditional sampling question.
+It describes individual-level resampling under the fitted simulated specification and the declared acceptance rule.
+The intervals do not cover endogenous prices, correlated route shocks, an incorrect choice set, a supply response, or failure of the MNL substitution pattern.
+
+Had the fourteen warnings been silently deleted, the percentile calculation would describe a selected set of samples.
+Had any replication failed the explicit numerical rule, the failure would need to remain in the record while the cause was investigated.
+The raw status and the economic numerical checks answer different questions, so both counts belong in the report.
+
+The accepted estimates are inputs to a policy calculation. Their uncertainty must be propagated through that entire map, including any endogenous solution. Let the policy target be \(\tau=g(\theta)\).
+If \(g\) is differentiable at \(\theta_0\) and \(\widehat\theta_N\) has asymptotic variance \(V\), the delta method\idx{delta method} gives
+\begin{equation}
+  \sqrt N\{g(\widehat\theta_N)-g(\theta_0)\}
+  \xrightarrow{d}
+  \mathcal N\!\left(0,
+  \underbrace{\nabla g(\theta_0)^{\top}V\nabla g(\theta_0)}_{\text{policy-output variance}}\right).
+  \label{eq:ch05-delta-method}
+\end{equation}
+If \(g\) includes an inner equilibrium or policy solution, its gradient must include that endogenous response.
+
+The ordinary delta method can fail at a boundary, under weak identification, at an equilibrium switch, or for a set-identified target.
+Numerical error control, statistical regularity, and policy assessment address distinct parts of the uncertainty report.
+
+
+The estimating equations and declared numerical rule determine which bootstrap replications are accepted. All 199 draws met that rule, including the fourteen raw optimizer warnings, so their intervals retain the complete resampling record. Had the warnings concealed unresolved scores or policy outputs, a selected set of successful runs would have described a different procedure.
+
+A reported interval is useful when the computational discrepancies are smaller than the precision claimed for the policy conclusion. First-order inference requires those discrepancies to vanish on the root-\(N\) scale. That comparison requires the starts, residuals, tolerances, simulation design, sampling unit, and failures. Resampling repeats the full estimator, including first stages and the policy solve. The resulting interval still refers to the maintained substitution model and policy closure; numerical accuracy establishes a conditional calculation whose economic adequacy requires separate evidence.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../results/ch05/residual_and_target_bound.pdf}
+\caption{Computed numerical example. The upper panel compares the retained scalar fixed-point residual with error against its analytic solution. If the target is this scalar value, the residual certificate gives a target range of width $\frac{2r}{1-\beta}$, plotted below for three discount factors. This numerical range is separate from a sampling confidence interval; a nonlinear policy target additionally requires its sensitivity to the value.}
+\label{fig:ch05-residual-and-target-bound}
+\end{figure}
+
+\FloatBarrier
+\section{Exercises}\label{exercises:ch05}
+\label{sec:ch05-exercises}
+
+
+\subsection*{Interpretation}
+
+
+  \begin{exercise}\label{ex:ch05:01}
+ Classify each item as sampling randomness, simulation randomness, or deterministic approximation error: a different commuter sample, a new Monte Carlo seed, a coarse state grid, and a loose fixed-point tolerance.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch05:02}
+ Explain why an optimizer's inverse Hessian need not estimate the sandwich variance in \cref{eq:ch05-sandwich}.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch05:03}
+ A bootstrap replication has \texttt{success=False} and a score residual of \(10^{-8}\). Another has \texttt{success=True} and a score residual of \(10^{-2}\). State what else you would inspect before accepting either result.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch05:04}
+ Explain why resampling individual product rows is generally wrong when demand shocks are shared within markets.
+
+\end{exercise}
+
+
+\subsection*{Derivation}
+
+
+  \begin{exercise}\label{ex:ch05:05}
+ Prove \cref{prop:ch05-uniform-computation}. Identify the step that would fail under pointwise numerical convergence alone.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch05:06}
+ Prove \cref{prop:ch05-fixed-point-bound}. Compute the bound for residual \(10^{-7}\) when \(\kappa\) equals 0.9, 0.99, and 0.999.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch05:07}
+ Derive \cref{eq:ch05-gradient-bound} from strong convexity.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch05:08}
+ Prove \cref{prop:ch05-finite-difference}. Find the order of the step \(h\) that balances its two terms.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch05:09}
+ Derive \cref{eq:ch05-sandwich} by a first-order expansion of \cref{eq:ch05-estimating-equation}.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch05:10}
+ Prove \cref{prop:ch05-simulation-ratio} and discuss the cases \(\lambda=0\), \(0<\lambda<\infty\), and fixed \(R\).
+
+\end{exercise}
+
+
+\subsection*{Computation and reproducibility}
+
+
+  \begin{exercise}\label{ex:ch05:11}
+ {\raggedright Run the canonical MNL-output generator. Reconcile the 185 raw successes with the 199 accepted replications using the retained MNL manifest and the bootstrap records. \par}
+
+\end{exercise}
+\begin{exercise}\label{ex:ch05:12}
+ Reestimate the simulated MNL from the four recorded starts. Save every start, endpoint, objective, score residual, iteration count, and message.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch05:13}
+ Check the analytic MNL gradient with centered differences over a grid of step sizes. Plot absolute derivative error against \(h\) and explain its shape using \cref{eq:ch05-finite-difference-bound}.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch05:14}
+ Tighten and loosen the gradient acceptance threshold. Report which bootstrap replications change status and whether the policy percentiles move.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch05:15}
+ Recompute the 10\% price target under at least three numerical settings. Express the largest discrepancy in share points, receipts per simulated person, and artificial money units.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch05:16}
+ Construct a contraction with known fixed point. Compare iterate change, fixed-point residual, and true solution error as \(\kappa\) approaches one.
+
+\end{exercise}
+
+
+\chapteranswers{05}
+
+\Needspace{10\baselineskip}
+\section{Notes and further reading}
+\label{sec:ch05-reading}
+
+
+\citet{NocedalWright2006} develop numerical optimization and stopping conditions.
+\citet{Judd1998} and \citet{Rust1996} treat numerical methods for economic models and dynamic programming.
+\citet{DubeFoxSu2012} document how inner-loop accuracy can affect estimates in aggregate discrete-choice demand models.
+
+For extremum and M-estimator asymptotics, see \citet{NeweyMcFadden1994}.
+\citet{McFadden1989} and \citet{PakesPollard1989} analyze simulation estimators, while \citet{CameronMiller2015} discuss inference with clustered dependence.
+
+The BART comparison mentioned in the opening comes from \citet{McFadden2000BART}; all optimizer and bootstrap quantities in the worked thread come from the simulated sample in Chapter~\ref{ch:multinomial-logit}.

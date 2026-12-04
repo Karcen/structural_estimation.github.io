@@ -1,0 +1,28 @@
+The fixed-price household calculation supplies assets at a quoted return and wage. To ask what the economy's return should be, pair that supply with firm capital demand and the associated wage, then solve the asset-market residual. Every candidate return changes both the household policy and the stationary distribution.
+
+From Section~\ref{sec:ha-aiyagari}, equilibrium requires
+\begin{equation}
+K^s(r) = K^d(r),
+\label{eq:ch24-ge-market-clearing}
+\end{equation}
+where $K^s(r)$ is aggregate household savings at $r$: solve the household problem at $r$ and the associated firm wage $w(r)$, compute the stationary distribution $\mu^*(r)$, and integrate $K^s(r) = \int a \, d\mu^*(a, e; r)$. Capital demand follows from the firm's first-order condition with $L=1$. The condition $r + \delta = \alpha (K^d)^{\alpha - 1}$ gives $K^d(r) = \left[\frac{\alpha}{r + \delta}\right]^{\frac{1}{1-\alpha}}$ and $w(r)=(1-\alpha)[K^d(r)]^\alpha$. Define the excess demand function
+\begin{equation}
+\zeta(r) \equiv \underbrace{K^s(r)}_{\text{household asset supply}} - \underbrace{K^d(r)}_{\text{firm capital demand}}.
+\label{eq:excess-demand}
+\end{equation}
+Equilibrium is the root $\zeta(r^*) = 0$.
+
+Capital demand decreases in $r$ for Cobb-Douglas production with $r+\delta>0$, while capital supply responds through substitution, income, wages, constraints and the stationary distribution. If a continuous supply schedule increases and brackets a decreasing demand schedule, their crossing is unique, which is an additional condition to check. Each evaluation of $\zeta$ repeats the household and distribution solves.
+
+Bisection halves the bracket each iteration and reaches $\epsilon=10^{-5}$ in about 15--25 iterations. Brent's method combines bisection with inverse quadratic interpolation for superlinear convergence (SciPy: \codepath{scipy.optimize.brentq}); its guarantee needs continuity and a sign-changing bracket, which jumps from a discrete asset-choice grid can break. Newton's method updates $r^{(n+1)} = r^{(n)} - \frac{\zeta(r^{(n)})}{\zeta'(r^{(n)})}$, using the response of the policy function and the stationary distribution to $r$ from the implicit function theorem, automatic differentiation or finite differences. It converges quadratically near the root and can diverge when the initial guess is poor or $\zeta'(r^*) \approx 0$, so a hybrid method starts with bisection and switches to Newton near the root. Exercise~\ref{ex:ch21:16} derives the bracket and convergence rates.
+
+A sign-changing bracket supports bisection, and a same-sign pair requires sampling the admissible price range for interior crossings before choosing a method. A truncated upper asset grid can conceal excessive saving at its boundary, so it cannot establish global existence or uniqueness.
+
+To calibrate $\beta$ to a target capital-output ratio, start from a candidate such as $\beta=0.96$, solve $r^*(\beta)$ and $K^*(\beta)=K^s(r^*(\beta))$, and compute $Y^*(\beta)=[K^*(\beta)]^\alpha$ with $L=1$. Then
+\begin{equation}
+\frac{K}{Y} = \frac{K}{K^\alpha} = K^{1-\alpha} = 12 \quad\text{when $Y$ is quarterly output}.
+\label{eq:ky-target}
+\end{equation}
+The annual target $\frac{K}{Y}=3$ becomes $\frac{K}{Y_{\text{quarter}}}=12$; every target, depreciation rate and discount factor must use the same period. A ratio below target calls for raising $\beta$ on a target map that increases in $\beta$, followed by a new full equilibrium solve with a recorded target residual. Exercise~\ref{ex:ch21:16} works through the target conversion.
+
+A nearby price candidate can reuse the previous solution $(V, g, \mu)$ as the initial guess, and an accurate inner solution is needed at every candidate price: bisection relies on a continuous sign-changing bracket, and Newton on local derivative and regularity conditions. The market residual carries the same consistency requirement as the DSGE equilibrium, with household Bellman choices and the stationary measure supplying savings and firm first-order conditions supplying capital demand.

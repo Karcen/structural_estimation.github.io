@@ -1,0 +1,83 @@
+\section{Chapter 04: Competitive equilibrium, welfare, and generations}\label{answers:ch04}
+\begin{referenceanswer}{04.1}
+Assume positive bond prices and define $p_0=1$, $p_{t+1}=p_tq_t$. Recursive substitution gives $p_t=\prod_{j=0}^{t-1}q_j$. Multiply the period budget by $p_t$ to obtain $p_tc_t+p_{t+1}a_{t+1}=p_te_t+p_ta_t$. Summing dates zero through $T$ cancels each intermediate asset term because its purchase at one date has the same dated-goods value as its delivery at the next. The consolidated budget is
+\[
+ \sum_{t=0}^Tp_tc_t+p_{T+1}a_{T+1}
+ =a_0+\sum_{t=0}^Tp_te_t.
+\]
+The finite-horizon identity retains the terminal asset value explicitly.
+
+If the expenditure and endowment sums converge, an infinite-horizon equality of consumption expenditure and lifetime wealth requires $p_{T+1}a_{T+1}\to0$. A no-Ponzi condition constrains negative limiting asset values and supplies admissibility against perpetual borrowing. Exhaustion of usable positive wealth follows from optimality with appropriate nonsatiation and feasible consumption perturbations. The two statements have different roles. A binding sequential borrowing constraint restricts feasible lifetime plans, so equivalence also requires the same admissible plans in dated-goods trade. The equivalence claim must therefore identify both the asset admissibility conditions and the available consumption plans.
+\end{referenceanswer}
+\begin{referenceanswer}{04.2}
+Let $R(K)=1-\delta+r(K)$ and write consumption as $c=R(K)k+w(K)-k'$. The private household takes $K$, the price functions, and the aggregate law $G$ as given. Its interior choice condition is $u'(c)=\beta V_k(k',G(K))$, with $V_k$ denoting the derivative in the private-asset argument. The private envelope is $V_k(k,K)=u'(c)R(K)$ because the derivative holds aggregate capital fixed.
+
+Apply that envelope at the next date and substitute it into the choice condition:
+\[
+ u'(c_t)=\beta u'(c_{t+1})[1-\delta+r(K_{t+1})].
+\]
+After private optimization, impose the symmetric consistency restrictions $k_t=K_t$, $k_{t+1}=G(K_t)$, and competitive rental pricing $r(K)=F_K(K,1)$. The resulting equation is the planner's Euler condition in the undistorted representative-household economy. Aggregating the budget and using zero pure profits gives the common resource constraint.
+
+Differentiating $r(K)$ or $G(K)$ with respect to a household's own assets before imposing consistency would assign an aggregate influence to a price taker. Its resulting first-order condition would belong to a household internalizing its effect on market prices. In a heterogeneous economy of atomistic households, each can know the aggregate price functions and take those prices as fixed under an individual deviation of measure zero. The first-order condition follows the household's market power.
+\end{referenceanswer}
+\begin{referenceanswer}{04.3}
+The household chooses $s\in(0,w)$ and treats the future gross return as given. Differentiating $\log(w-s)+\beta\log(Rs)$ gives $-\frac{1}{w-s}+\frac{\beta}{s}=0$. Strict concavity yields the unique solution $s=\frac{\beta w}{1+\beta}$. Under full depreciation and Cobb--Douglas production, competitive wages are $(1-\alpha)k^\alpha$, and capital clearing with one young per old gives
+\[
+ k'=\frac{\beta(1-\alpha)}{1+\beta}k^\alpha.
+\]
+At a positive steady state, divide by $k^\alpha$ to find $(k^*)^{1-\alpha}=\frac{\beta(1-\alpha)}{1+\beta}$. Inverting and multiplying by $\alpha$ gives $R^*=\frac{\alpha(1+\beta)}{\beta(1-\alpha)}$.
+
+The condition $R^*<1$ is $\alpha(1+\beta)<\beta(1-\alpha)$, equivalently $\alpha(1+2\beta)<\beta$. Thus $\alpha<\frac{\beta}{1+2\beta}$. For $\alpha=\frac{1}{5}$ and $\beta=1$, the threshold is $\frac{1}{3}$ and the return is $\frac{1}{2}$. Capital is above the golden-rule stock under these deterministic full-depreciation assumptions. Reducing replacement investment slightly frees more goods each future date than the associated output loss. The feasible improvement and its transfer distribution are the basis of the dynamic-inefficiency conclusion. Applying the condition to a risky economy would require matching the relevant capital return, population growth, and production boundary.
+\end{referenceanswer}
+\begin{referenceanswer}{04.4}
+Hold the baseline labor path fixed during the compensation calculation and scale every baseline consumption by $1+\lambda>0$. Log utility adds $\log(1+\lambda)$ at every date and history. Its discounted total is $\frac{\log(1+\lambda)}{1-\beta}$. Equating the compensated baseline value to $W^1$ gives $\log(1+\lambda)=(1-\beta)(W^1-W^0)$, so $\lambda=\exp[(1-\beta)(W^1-W^0)]-1$.
+
+For the stated numbers, the exact gain is $e^{0.01}-1$, approximately $1.005$ percent of baseline consumption at every date and history. Any change in labor disutility under the reform is already included in the full difference $W^1-W^0$; the scaling operation keeps baseline labor fixed. A different compensation convention would need its own equation.
+
+For a transition Pareto comparison, include the households and cohorts alive at announcement and require weak gains for all relevant households with a strict gain for at least one. Taxes, asset-price movements, and employment effects determine their individual welfare changes. A social average summarizes gains under its weights; a stationary-entry average evaluates future entrants. Individual gains for the transition population establish the Pareto claim.
+\end{referenceanswer}
+\begin{referenceanswer}{04.5}
+At an interior dated-goods optimum under log utility, $\beta^t\frac{1}{c_{it}}=\lambda_ip_t$. Therefore $c_{it}=\frac{\beta^t}{\lambda_ip_t}$. Summing over households and imposing aggregate endowment clearing gives $E_t=\frac{\beta^t}{p_t}\sum_i\frac{1}{\lambda_i}$. Since $p_0=1$, the date-zero equation implies $\sum_i\frac{1}{\lambda_i}=E_0$. The price is consequently $p_t=\frac{\beta^tE_0}{E_t}$.
+
+Substitution gives $c_{it}=\omega_iE_t$ with $\omega_i=\frac{1}{\lambda_iE_0}$. Household expenditure is $\sum_tp_tc_{it}=\frac{1}{\lambda_i(1-\beta)}$. Equate this to wealth $W_i=a_{i0}+\sum_tp_te_{it}$ and solve for $\omega_i=\frac{1-\beta}{E_0}W_i$. Positive interior wealth and convergence of the present-value endowment sum are required for this expression.
+
+Endowment timing matters through the weights $p_t$. Delivering one good at a date with a smaller aggregate endowment raises its scarcity value relative to a date with abundant goods, after accounting for discounting. Two households with equal unweighted sums of endowment can therefore have different present-value wealth and different consumption shares. Complete deterministic trade lets each spend that wealth on a constant share of aggregate resources. It does not change the initial wealth comparison supplied by the prices and endowments.
+\end{referenceanswer}
+\begin{referenceanswer}{04.6}
+Let disposable young resources be $w-\tau>0$ and require positive old-age consumption. For an interior choice, differentiating the two log terms gives
+\[
+ \frac{1}{w-\tau-s}=\frac{\beta R}{Rs+b}.
+\]
+Cross multiplication yields $Rs+b=\beta R(w-\tau-s)$ and therefore $s^u=\frac{\beta(w-\tau)-\frac{b}{R}}{1+\beta}$. The interior condition is $\beta R(w-\tau)>b$. This also keeps $s^u<w-\tau$. If the condition fails, the nonnegative-saving constraint selects $s=0$, provided $b>0$ supplies positive retirement consumption. When $b=0$ and resources are positive, log utility makes the optimum strictly interior.
+
+At an interior solution the derivative with respect to the announced benefit is $-\frac{1}{R(1+\beta)}$. A larger benefit supplies retirement resources and reduces private saving at fixed wages and return. At the zero-saving boundary, further benefit increases leave saving at zero under these fixed-price conditions. A general-equilibrium pension reform can also change wages and returns, which must then be solved from market clearing.
+
+Balanced pay-as-you-go financing at date $t$ requires $N_{t-1}b_t=N_t\tau$. With $N_t=G_NN_{t-1}$, the benefit per old person is $b_t=G_N\tau$. This is a contemporaneous government financing identity. The initial old receive a benefit financed by current workers without a past contribution to the new system. Their transfer and the saving changes of young cohorts must both be included in a transition welfare calculation.
+\end{referenceanswer}
+\begin{referenceanswer}{04.7}
+Household dated-goods conditions are $\beta^tu_i'(c_{it})=\lambda_ip_t$, with positive marginal wealth multipliers. A planner using positive weights $\mu_i$ has $\mu_i\beta^tu_i'(c_{it})=\xi_t$ for a common resource multiplier. Combining the conditions gives $\mu_i\lambda_ip_t=\xi_t$. Therefore $\mu_i\lambda_i$ is common across households, so supporting weights are proportional to $\frac{1}{\lambda_i}$. Their common positive scale does not change the planner allocation.
+
+Equal social weights require equal wealth multipliers at the allocation being supported. That is a restriction on resources and preferences, not a consequence of competitive clearing. An unequal market allocation can be efficient with different supporting planner weights. Selecting equal weights expresses a distributional objective and can require a wealth redistribution to decentralize its solution.
+
+For two positive consumption levels with equal population weights, average marginal utility is $\frac{c_1+c_2}{2c_1c_2}$, and marginal utility at the mean is $\frac{2}{c_1+c_2}$. Subtraction and a common denominator give
+\[
+ \frac{(c_1+c_2)^2-4c_1c_2}{2c_1c_2(c_1+c_2)}
+ =\frac{(c_1-c_2)^2}{2c_1c_2(c_1+c_2)}\geq0.
+\]
+Equality requires $c_1=c_2$. The algebra identifies the distributional information omitted by inserting average consumption into log marginal utility. A representative Euler relation needs restrictions that address this aggregation step.
+\end{referenceanswer}
+\begin{referenceanswer}{04.8}
+Assume $0<\beta<1$, positive baseline consumption, finite regime values, finite $S_0=\E\sum_t\beta^t(c_t^0)^{1-\sigma}>0$, and $1+\frac{(1-\sigma)(W^1-W^0)}{S_0}>0$. The compensation domain is $\lambda>-1$. Scale baseline consumption by $1+\lambda$ at every date and history, keeping baseline labor fixed. The change in the consumption-dependent utility term is
+\[
+ \frac{(1+\lambda)^{1-\sigma}-1}{1-\sigma}S_0.
+\]
+Set this equal to the full welfare difference $W^1-W^0$. Rearrangement gives equation~\eqref{eq:04-rev-crra-ce}, and hence
+\[
+ 1+\lambda=
+ \left[1+\frac{(1-\sigma)(W^1-W^0)}{S_0}\right]^{\frac{1}{1-\sigma}}.
+\]
+
+
+For heterogeneous households, apply the same construction separately using each household's baseline path, inherited state, and reform utility. The fraction of positive compensations describes who gains; their distribution describes incidence. A social objective first weights and aggregates utilities, which generally yields a different compensation from averaging individual percentages. Nonlinear utility and different baseline resources make those operations noninterchangeable. For a transition interpretation, compare the same initial population and announcement information. Report the distribution of individual compensations for incidence and the stated social-weighted utility aggregate for the normative comparison.
+\end{referenceanswer}
+\answerexerciseslink{04}

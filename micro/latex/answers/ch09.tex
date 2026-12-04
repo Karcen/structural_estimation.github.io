@@ -1,0 +1,228 @@
+\Needspace{10\baselineskip}
+\section{Chapter 9: Static entry games and incomplete models}\label{answers:ch09}
+
+\begin{referenceanswer}{9.1}[Information among firms]
+Complete information describes the firms' information set: both observe the realized shocks and the payoff functions before choosing. The econometrician can still lack those shocks. Firms therefore play PSNE in each realized game, while the researcher integrates equilibrium restrictions over a maintained shock distribution conditional on observed covariates. This differs from a private-information game in which each firm integrates over the rival's unknown type when forming its best response.
+\end{referenceanswer}
+
+\begin{referenceanswer}{9.2}[An asymmetric observation]
+An observed $(1,0)$ implies that Firm 1 weakly prefers entry when Firm 2 is absent and Firm 2 weakly prefers staying out when Firm 1 is present:
+$\kappa_1+\varepsilon_1\ge0$ and $\kappa_2-\Delta+\varepsilon_2\le0$.
+If this profile is unique, its probability is pinned down by the corresponding unique-region mass. If $(0,1)$ is also an equilibrium, both firms want to enter alone and stay out against entry. The observation then also reflects which equilibrium was selected. It restricts payoffs and selection jointly.
+\end{referenceanswer}
+
+\begin{referenceanswer}{9.3}[Competition and units]
+$\Delta$ is the fall in a firm's entry profit caused by rival entry, holding its standalone profit shifters fixed. Multiplying $\kappa_i$, $\Delta$, and the shock scale by the same positive constant preserves every best-response sign and equilibrium profile. Fixing standard normal shock variance sets profit-index units; an estimated $\Delta$ is measured relative to that scale. Converting it to dollars requires an additional profit measurement or scale mapping.
+\end{referenceanswer}
+
+\begin{referenceanswer}{9.4}[Enumeration order as selection]
+When several profiles satisfy all best responses, taking the first one assigns all that market's probability to the profile favored by the enumerator's order. Changing the order can change the observed simulation while leaving the payoff game unchanged. Separate correspondence enumeration from an explicit selection routine, record its probabilities or economic rule, and vary it when assessing selection-sensitive outcomes.
+\end{referenceanswer}
+
+\begin{referenceanswer}{9.5}[Selection under repeal]
+Carrying a selection mechanism across policy regimes maintains that the same conditional selection law applies to the counterfactual equilibrium sets, given the modeled covariates and shocks. Repeal may change coordination, incumbent status, airport presence, or network incentives, which can alter that law. State which selection determinants are held fixed and which update under the policy. For selection-invariant targets, verify invariance in the counterfactual model itself; parameter and covariate stability still matter.
+\end{referenceanswer}
+
+\begin{referenceanswer}{9.6}[Unilateral deviations]
+Staying out gives zero. Entry against an absent rival gives $\kappa_i+\varepsilon_i$; against an entrant it gives $\kappa_i-\Delta+\varepsilon_i$. Checking both firms yields
+\[
+\begin{array}{c|ll}
+\text{Profile}&\text{Firm 1 condition}&\text{Firm 2 condition}\\
+\hline
+(0,0)&\varepsilon_1\le-\kappa_1&\varepsilon_2\le-\kappa_2\\
+(1,0)&\varepsilon_1\ge-\kappa_1&\varepsilon_2\le\Delta-\kappa_2\\
+(0,1)&\varepsilon_1\le\Delta-\kappa_1&\varepsilon_2\ge-\kappa_2\\
+(1,1)&\varepsilon_1\ge\Delta-\kappa_1&\varepsilon_2\ge\Delta-\kappa_2
+\end{array}
+\]
+Weak inequalities include indifferent best responses. With continuous shocks the boundary events have probability zero.
+\end{referenceanswer}
+
+\begin{referenceanswer}{9.7}[The multiplicity rectangle]
+For both asymmetric profiles to be equilibria, intersect their Firm 1 restrictions and their Firm 2 restrictions:
+\[
+-\kappa_i\le\varepsilon_i\le\Delta-\kappa_i,\qquad i=1,2.
+\]
+The interior has side length $\Delta>0$. There both firms prefer to enter alone and to stay out when the rival enters. The two asymmetric profiles satisfy these preferences. Continuous shocks make the choice of boundary tie convention irrelevant for their population probabilities.
+\end{referenceanswer}
+
+\begin{referenceanswer}{9.8}[Necessary probability bounds]
+For any realized shock vector and any selection rule supported on the equilibrium set,
+\[
+\mathbf1\{\mathcal E=\{a\}\}
+\le\mathbf1\{Y=a\}
+\le\mathbf1\{a\in\mathcal E\}.
+\]
+Taking conditional expectations given $X=x$ gives $L_a(x;\theta)\le p_a(x)\le U_a(x;\theta)$. The lower event forces profile $a$; the upper event includes every realization at which selecting $a$ is allowed. A necessary-bound rejection rules out the candidate model. Sharpness additionally requires that a common selection mechanism can reproduce all observed profile probabilities together.
+\end{referenceanswer}
+
+\begin{referenceanswer}{9.9}[Joint feasibility]
+Consider four abstract outcomes $a,b,c,d$ and equilibrium sets $\{a,b\}$ with probability $\frac{1}{2}$ and $\{c,d\}$ with probability $\frac{1}{2}$. Each individual lower bound is zero and each upper bound is $\frac{1}{2}$. The probability vector $(\frac{1}{2},\frac{1}{2},0,0)$ sums to one and satisfies all these separate bounds. It is nevertheless impossible: every selection rule must assign total probability $\frac{1}{2}$ to $\{a,b\}$ and $\frac{1}{2}$ to $\{c,d\}$.
+
+The missing restriction concerns mass allocated to a group of outcomes. The chapter's special two-firm model has only one asymmetric multiplicity region; adding-up and its fixed unique-outcome probabilities permit an explicit sufficient construction. Richer correspondences need their own joint allocation analysis.
+\end{referenceanswer}
+
+\begin{referenceanswer}{9.10}[Unconditional moments]
+Multiply $p_a(X)-U_a(X;\theta)\le0$ and $L_a(X;\theta)-p_a(X)\le0$ by a nonnegative instrument $Z(X)$ and take expectations. The law of iterated expectations gives
+\[
+\E[Z(X)\{\mathbf1(Y=a)-\mathbf1(a\in\mathcal E_\theta)\}]\le0,
+\]
+and the analogous lower moment uses
+$\mathbf1(\mathcal E_\theta=\{a\})-\mathbf1(Y=a)$.
+The shock event is integrated under the maintained conditional shock law. A negative instrument can reverse an inequality, so arbitrary signed instruments are not admissible. Cells or nonnegative basis functions preserve the sign.
+\end{referenceanswer}
+
+\begin{referenceanswer}{9.11}[Normal rectangle probability]
+Independence gives
+\[
+\mu(\kappa,\Delta)
+=\prod_{i=1}^{2}
+\{\Phi(\Delta-\kappa_i)-\Phi(-\kappa_i)\}.
+\]
+The limits are the two sides of the multiplicity interval. Correlated normal shocks instead require a bivariate rectangle probability. Its boundaries remain the same best-response thresholds, but multiplying marginal probabilities is no longer valid.
+\end{referenceanswer}
+
+\begin{referenceanswer}{9.12}[Classifying the entry tests]
+The five tests in \codepath{tests/python/test_ch12_static_game.py} map as follows:
+
+\begin{itemize}\raggedright
+\item \codepath{test_multiplicity_box_has_two_asymmetric_equilibria} checks enumeration inside the intersected best-response intervals.
+\item \codepath{test_unique_regions_match_analytic_examples} checks the four unique-profile regions.
+\item \codepath{test_selected_frequencies_lie_inside_selection_free_bounds} checks unique-event, selected-event, and membership-event inclusion on common simulated markets.
+\item \codepath{test_competition_expands_multiplicity_region} checks a simulated comparative static at fixed profit indices.
+\item \codepath{test_subsidy_reenumerates_correspondence_not_mechanical_flip} checks the policy operation on best responses.
+\end{itemize}
+All five passed in the reference execution. They check the two-firm simulated implementation, not empirical airline identification.
+
+\par\smallskip
+\begingroup\raggedright
+The self-contained synthetic program listed in the \hyperref[repo:ch09]{Chapter~9 repository entry} checks the same five mathematical targets with seed $20261917$. It compares each firm's payoff with the payoff after its unilateral deviation, verifies the four unique examples and the two-profile rectangle, and checks event inclusion on 10,000 common markets. Selected frequencies in profile order $(00,10,01,11)$ are $(0.2322,0.4370,0.2899,0.0409)$, all within the bounds computed from those same markets. The competition comparison preserves set inclusion, and the subsidy changes the example's set from $\{01\}$ to $\{10,01\}$, excluding $11$. The retained result in the same repository entry keeps these calculations, and that entry supplies the original task and reference outputs.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{9.13}[Correspondence grid]
+Set $\kappa=(0.2,0.2)$ and $\Delta=1$. Form the $181$ by $181$ grid on $[-1.4,1.4]^2$. At each point enumerate all four profiles. For each firm compare the payoff at the profile with its payoff after changing only its own action; retain the profile if both weak inequalities hold. Color the point by the resulting set and distinguish the two-profile rectangle.
+
+Cross-check the calculated boundaries at $-\kappa_i=-0.2$ and $\Delta-\kappa_i=0.8$. Use the enumerator as the primary classification and the analytic regions as an independent check, with an explicit tolerance for floating-point ties. The grid is an exact finite set of model evaluations, not a sample of airline observations.
+
+\par\smallskip
+\begingroup\raggedright
+The exact finite-grid model calculation listed in the \hyperref[repo:ch09]{Chapter~9 repository entry} implements this entire $181\times181$ design. The recorded seed $20261918$ is unused because no shocks are randomly sampled. With deviation tolerance $10^{-12}$, payoff enumeration and the independent threshold-region check disagree at zero points. There are 28,665 grid points with one equilibrium and 4,096 with two; the latter carry the distinct multiplicity color in the SVG. The full set codes, color legend, and image are saved in the retained result listed in the same repository entry.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{9.14}[Selected frequencies and bounds]
+Use 100,000 standard normal shock pairs with seed 991, $\kappa=(0.15,-0.05)$, and $\Delta=0.9$. Enumerate once, then select $(1,0)$ with probability $0.8$ in the multiplicity region using seed 123. The reproduced rows are
+\[
+\begin{array}{c|rrr}
+ &L_a&\hat p_a&U_a\\\hline
+(0,0)&0.22929&0.22929&0.22929\\
+(1,0)&0.36100&0.44396&0.46318\\
+(0,1)&0.26862&0.28784&0.37080\\
+(1,1)&0.03891&0.03891&0.03891
+\end{array}
+\]
+Every selected frequency lies between its two bounds because the same market sets underlie all three columns. The multiplicity frequency is $0.10218$. These finite-sample event inclusions are exact; comparison with analytic normal probabilities also contains Monte Carlo error.
+
+\par\smallskip
+\begingroup\raggedright
+Run the fallback script listed in the \hyperref[repo:ch09]{Chapter~9 repository entry} for a separate 100,000-market synthetic realization at the same payoff parameters. Shock seed $20261919$ and the independent selection stream constructed from $(20261919,1)$ give selected frequencies $(0.22890,0.44383,0.28879,0.03848)$. The asymmetric profiles' sample bound intervals are $[0.36168,0.46479]$ and $[0.26783,0.37094]$; the two unique-profile bounds coincide with their selected frequencies. Multiplicity is $0.10311$ and there are zero event-inclusion violations. Analytic normal probabilities and Monte Carlo standard errors are recorded alongside these sample bounds in the retained result listed in the same repository entry. The seed-991 and seed-123 reference is retained above.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{9.15}[Changing selection]
+Keep the seed-991 shocks and all equilibrium sets fixed, and repeat \texttt{select\_outcomes} with $\lambda_{10}=0.2$ and selection seed 123. The selected frequencies become
+$(p_{00},p_{10},p_{01},p_{11})=(0.22929,0.38178,0.35002,0.03891)$.
+Only the two asymmetric frequencies change; no-entry and joint-entry frequencies remain fixed.
+
+In expectation the change in $p_{10}$ is $(0.2-0.8)\mu=-0.6\mu$, with the opposite change in $p_{01}$. The realized difference need not equal $-0.6$ times the simulated rectangle mass because selection is itself randomly drawn. Total service probability and mean entry count are unchanged on these common markets.
+
+\par\smallskip
+\begingroup\raggedright
+The synthetic program listed in the \hyperref[repo:ch09]{Chapter~9 repository entry} uses seed $20261920$ for 100,000 markets and holds both shocks and selection uniforms fixed while changing $\lambda_{10}$ from $0.8$ to $0.2$. Its profile-frequency change is $(0,-0.060970,0.060970,0)$, compared with conditional expectation $(0,-0.061740,0.061740,0)$; the paired standard error of the $10$ change is $0.0007567$. Every market's entrant count is unchanged, giving service probability $0.77206$ and mean count $0.81053$ under both rules. Both full frequency vectors and the count-invariance check are saved in the retained result listed in the same repository entry.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{9.16}[Varying competition]
+Fix $\kappa$ and use the same standard normal shocks over a declared nonnegative $\Delta$ grid. Tabulate the frequency of equilibrium sets with more than one profile and compare with
+$[\Phi(\Delta-\kappa_1)-\Phi(-\kappa_1)]
+[\Phi(\Delta-\kappa_2)-\Phi(-\kappa_2)]$.
+For $\Delta>0$, differentiating this product gives a sum of two nonnegative terms and it increases at fixed indices.
+
+The chapter's seed-88 experiment with 80,000 shocks and $\kappa=(0,0)$ records $0.02370$ at $\Delta=0.4$ and $0.11611$ at $\Delta=1$. Report simulation error, use common draws to compare differences, and increase the draw count near small changes. Varying $\kappa$ at the same time would change the comparative-static question.
+
+\par\smallskip
+\begingroup\raggedright
+The self-contained synthetic version listed in the \hyperref[repo:ch09]{Chapter~9 repository entry} uses seed $20261921$, 80,000 common shocks, fixed $\kappa=(0,0)$, and nine competition values from $0$ to $1.6$ at spacing $0.2$. Its multiplicity frequencies at $0.4$ and $1$ are $0.022900$ and $0.115400$, with Monte Carlo standard errors $0.0005289$ and $0.0011296$. The corresponding analytic probabilities are $0.0241559$ and $0.1165162$. All successive simulated multiplicity sets are nested. The full grid, analytic derivatives, and paired increments with their simulation errors are retained in the output listed in the same repository entry.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{9.17}[A sample outer region]
+State a compact search box and grid spacings for $(\kappa_1,\kappa_2,\Delta)$ with $\Delta>0$. Obtain observed profile frequencies from a fixed simulated market sample. At each parameter point compute $L_a$ and $U_a$ using the analytic normal formulas or common shock draws, then sum squared positive violations:
+\[
+Q_N(\theta)=\sum_a[(L_a-\hat p_a)_+^2+(\hat p_a-U_a)_+^2].
+\]
+Save all moment values and retain points whose violations satisfy the declared numerical zero tolerance. Refine near the boundary and report projection ranges with their grid resolution.
+
+Label this the sample zero-violation outer region. Sampling error can exclude a true parameter at an exact zero rule, and grid resolution can miss feasible values. A sharpness construction and a confidence-region calibration are separate steps. The special two-firm population construction does not remove those finite-sample issues.
+
+\par\smallskip
+\begingroup\raggedright
+The \hyperref[repo:ch09]{Chapter~9 repository entry} lists a complete synthetic grid calculation with seed $20261922$ and 3,000 markets generated at $(0.15,-0.05,0.9)$ under $\lambda_{10}=0.8$. The coarse search uses $[-0.3,0.6]\times[-0.5,0.4]\times[0.3,1.5]$ with spacing $0.1$ in each coordinate, giving 1,300 points. It adds 125 local points at spacing $0.025$ around the best coarse point. At the declared criterion tolerance $Q_N\le10^{-12}$, no evaluated point is accepted. The minimum is $2.519767\times10^{-7}$ at $(0.175,-0.075,0.95)$, so projection ranges are recorded as absent. All bounds, eight moment slacks, and criterion values are in the retained result listed in the same repository entry. This empty finite-grid result does not establish an empty population set or supply a confidence region.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{9.18}[Common integration draws]
+Generate one shock array and evaluate every candidate parameter with it. Each shock realization then crosses a best-response boundary as parameters change, producing reproducible local changes in the simulated bounds. Fresh draws add unrelated Monte Carlo fluctuation to every evaluation.
+
+Compare the two criteria on the same ordered parameter grid using plots, adjacent differences, repeated integration seeds, and distance from the analytic normal criterion. Common draws reduce noise in differences but a finite indicator simulation remains stepwise and its absolute error remains. Optimizers and boundary searches must accommodate those discontinuities or use analytic probabilities when available.
+
+\par\smallskip
+\begingroup\raggedright
+The synthetic comparison listed in the \hyperref[repo:ch09]{Chapter~9 repository entry} records seed $20261923$, one 3,000-market observed sample, 5,000 integration draws, and three independent integration repeats on 41 competition points from $0.3$ to $1.5$ with $\kappa=(0.15,-0.05)$ fixed. The second-difference RMS values for common draws are $(2.813,3.420,3.086)\times10^{-4}$, compared with $(1.143,1.115,1.469)\times10^{-3}$ for fresh draws. Thus all three recorded common-draw curves have smaller fluctuations in local differences. Their distances from the analytic criterion vary by repeat, so this result does not establish uniformly smaller absolute integration error. All curves, adjacent differences, integration seed rules, and SVGs are in the retained result listed in the same repository entry.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{9.19}[A declared bootstrap confidence rule]
+For independent simulated markets, resample complete market outcomes. One conservative construction bootstraps a simultaneous band for the four profile probabilities, then accepts parameters whose necessary bounds overlap that band. For $M$ markets, put $\hat\sigma_a^2=\hat p_a(1-\hat p_a)$ and use the bootstrap quantile of
+\[
+T^*=\max_a\frac{\sqrt M|\hat p_a^*-\hat p_a|}{\hat\sigma_a}
+\]
+as $c_{1-\alpha}$. Retain a candidate when both
+$\frac{\sqrt M(L_a-\hat p_a)}{\hat\sigma_a}\le c_{1-\alpha}$
+and $\frac{\sqrt M(\hat p_a-U_a)}{\hat\sigma_a}\le c_{1-\alpha}$ for all profiles. Use analytical bounds to isolate sampling uncertainty.
+
+Declare the confidence level, bootstrap replication count, seed, search grid, and coverage target. Under independent markets and profile probabilities bounded away from zero, the simultaneous probability band supports asymptotic coverage of population parameters satisfying the bounds on the searched domain. Boundary probabilities, dependent markets, and simulated bounds require adapted inference. Record moments close to the critical boundary and unique-profile equality restrictions, which contribute both sides. A raw zero-violation region is not this confidence region.
+
+\par\smallskip
+\begingroup\raggedright
+The self-contained synthetic calculation listed in the \hyperref[repo:ch09]{Chapter~9 repository entry} applies this rule at level $0.95$ to 3,000 independent markets with seed $20261924$. It retains all 399 valid whole-market bootstrap draws and takes the empirical $0.95$ quantile using the next-higher order statistic, giving $c_{0.95}=2.466894$. Analytical normal bounds are evaluated on $[-0.3,0.6]\times[-0.5,0.4]\times[0.3,1.5]$, with spacings $(0.05,0.05,0.1)$. Of 4,693 points, 34 satisfy all eight standardized inequalities. Their projection ranges are $[0.05,0.30]$, $[-0.30,0.05]$, and $[0.80,0.90]$. The generating parameter's statistic is $0.795072$, satisfying the rule. Draw frequencies, all candidate moments, and near-critical moment indices are retained in the output listed in the same repository entry. The stated coverage target is asymptotic under independent markets, positive cell probabilities, and growing sample and bootstrap counts; one simulated sample and a finite grid do not verify that coverage rate.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{9.20}[Re-solving after a subsidy]
+With $\varepsilon=(-0.2,0.3)$, $\kappa=(0,0)$ and $\Delta=1$, Firm 1's standalone profit is negative and Firm 2's is positive. The unique equilibrium is $(0,1)$. A subsidy of $0.5$ changes Firm 1's index to $0.5$: both firms then have positive standalone profits and negative duopoly profits, so both $(1,0)$ and $(0,1)$ are equilibria.
+
+Mechanically turning Firm 1's zero into one would produce $(1,1)$. Firm 2 would then prefer to stay out, violating equilibrium. The correct policy operation updates payoffs, enumerates all counterfactual best responses, and applies a stated selection rule or reports selection-free bounds.
+\end{referenceanswer}
+
+\begin{referenceanswer}{9.21}[Selection-free service target]
+For each retained $\theta$, update $\kappa_1$ to $\kappa_1+s$ and enumerate the counterfactual sets. Compute the probability that all admissible profiles have at least one entrant and that at least one admissible profile has an entrant. In this two-firm substitutes model these events coincide: every multiplicity profile has exactly one entrant. Under independent normal shocks both bounds equal
+\[
+T(\theta;s)=1-\Phi(-\kappa_1-s)\Phi(-\kappa_2).
+\]
+Report the minimum and maximum of this expression across the retained parameter grid, with its numerical resolution. Their spread is parameter-region uncertainty; conditional on each parameter, selection contributes zero spread to this target. Carrier-specific service can retain selection uncertainty. An outer parameter region can make the reported range wider than the sharp policy range.
+\end{referenceanswer}
+
+\begin{referenceanswer}{9.22}[A Wright Amendment memo]
+A defensible memo separates three evidence sources.
+
+\begin{itemize}
+\item Published study: \citet{CilibertoTamer2009} estimate a heterogeneous many-carrier entry model and analyze removal of the Wright restrictions in 93 markets. Their reported ranges are short-run within-model predictions over estimated parameters.
+\item Local calculation: the two-firm normal-shock game classifies pure equilibria, bounds profile probabilities, varies an explicit asymmetric selection rule, and re-enumerates after an artificial profit subsidy. Its frequencies are simulated model checks.
+\item Required extension: an observed repeal study must construct routes and carrier presence from documented data and specify airport, network, cost, demand, and shock relationships. Network adjustment, capacity, prices, and changes in coordination need additional equations or maintained short-run restrictions.
+\end{itemize}
+State the requested target and separate parameter variation from equilibrium selection. A local two-firm subsidy result supplies the selection logic; it supplies no estimated repeal effect for a real airline. Carrying the published or fitted parameters across regimes also requires defended economic stability assumptions.
+\end{referenceanswer}
+
+\answerexerciseslink{09}

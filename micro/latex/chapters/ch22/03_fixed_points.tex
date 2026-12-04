@@ -1,0 +1,97 @@
+\section{Sensitivity of solved fixed points and optima}
+\label{sec:ch25-fixed-points}
+\label{sec:ch25-kkt-envelope}
+
+The BLP inversion, a Bellman solution and a stationary household distribution all emerge from fixed-point calculations. Differentiating every iteration answers how the executed program responds to a parameter. Differentiating the residual at a regular solution answers how the fixed point responds. These derivatives agree only when the primal and derivative calculations have converged under the required smoothness conditions.
+
+
+Suppose the fixed point\idx{fixed point} is computed by the iteration $x^{(k+1)} = T(x^{(k)}, \theta)$
+starting from $x^{(0)}(\theta)$. For $x\in\R^n$ and $\theta\in\R^d$, let $S_k=\frac{dx^{(k)}}{d\theta}$ be an $n\times d$ matrix. The chain rule applied separately to each coordinate gives
+\[
+ \frac{d x_i^{(k+1)}}{d\theta_j}
+ =\sum_{\ell=1}^n\frac{\partial T_i}{\partial x_\ell}
+       \frac{d x_\ell^{(k)}}{d\theta_j}
+   +\frac{\partial T_i}{\partial\theta_j}.
+\]
+Collecting these entries yields
+\begin{equation}
+    \frac{dx^{(k+1)}}{d\theta} = \underbrace{\frac{\partial T}{\partial x}\bigg|_{x^{(k)}}
+                                   \frac{dx^{(k)}}{d\theta}}_{\text{propagated sensitivity}}
+                                 + \underbrace{\frac{\partial T}{\partial \theta}\bigg|_{x^{(k)}}}_{\text{direct parameter effect}},
+\end{equation}
+which is the linear recurrence $S_{k+1}=A_kS_k+B_k$, with $A_k$ of size $n\times n$ and $B_k$ of size $n\times d$. Initialize $S_0$ from the starting rule; a parameter-independent start has $S_0=0$. At a finite $K$, this is the derivative of the $K$-step program. Convergence to the solved-object derivative additionally requires derivative convergence. For example, if the local Jacobians are continuous, $x^{(k)}\to x^*$ and $\|A_k\|\le q<1$ eventually, then $A_k\to A_*$, $B_k\to B_*$ and $S_*=(I-A_*)^{-1}B_*$ exists. Subtracting that equation gives
+\[
+ S_{k+1}-S_*=A_k(S_k-S_*)+(A_k-A_*)S_*+(B_k-B_*).
+\]
+The last two terms vanish. The norm is eventually bounded by $q\|S_k-S_*\|+\eta$ for any $\eta>0$; iterating this bound gives $\limsup_k\|S_k-S_*\|\le\frac{\eta}{1-q}$. Letting $\eta\downarrow0$ proves convergence. Running the recurrence costs an amount proportional to the number of forward-mode AD passes through $T$. Each additional parameter direction
+requires one additional vector recurrence, so the total cost for $d$ parameters is
+$d$ times the cost of the primal iteration. This is forward-mode differentiation of the unrolled iteration. When $A_k=A$ and $B_k=B$ are constant, repeated substitution makes the finite horizon explicit:
+\[
+ S_K=\underbrace{A^KS_0}_{\text{initialization sensitivity}}+\underbrace{\sum_{j=0}^{K-1}A^jB}_{\text{accumulated parameter response}}.
+\]
+For a parameter-independent start, $S_0=0$. Under $\rho(A)<1$, the limit is $(I-A)^{-1}B$, while the remaining derivative error is $S_*-S_K=A^KS_*$ in this constant-Jacobian case. The finite sum and its infinite limit therefore differentiate different objects until the tail is negligible.
+
+
+Automatic differentiation systems can also differentiate through the unrolled iteration
+in reverse mode. The computation graph records every application of $T$ from $x^{(0)}$
+to $x^{(K)}$, and backpropagation\idx{backpropagation} traverses this graph backward, accumulating
+vector-Jacobian products. The cost per backward pass is $O(1)$ in the number of
+parameters, which is the main advantage over forward mode. The cost in memory is
+$O(K)$, because the intermediate iterates $x^{(0)}, x^{(1)}, \ldots, x^{(K)}$
+must be stored for the backward pass.
+
+For a contraction mapping that requires $K = 1000$ iterations to converge, storing
+all iterates may require gigabytes of memory if $x$ is high-dimensional. Two standard
+remedies exist. Gradient checkpointing recomputes some intermediate values during
+the backward pass at the cost of additional forward passes. Truncated
+backpropagation unrolls only the last $K'$ steps and treats the earlier
+iterates as constants.
+
+
+Implicit differentiation uses the fixed-point condition,
+$x^* = T(x^*, \theta)$, so $F(x^*, \theta) = x^* - T(x^*, \theta) = 0$.
+Applying the IFT from Section~\ref{sec:ch25-implicit-function},
+\begin{equation}
+    \frac{dx^*}{d\theta} = \underbrace{\left(I - \frac{\partial T}{\partial x}\bigg|_{x^*}\right)^{-1}}_{\text{feedback multiplier}}
+                             \underbrace{\frac{\partial T}{\partial \theta}\bigg|_{x^*}}_{\text{direct parameter effect}}.
+    \label{eq:fixed-point-ift}
+\end{equation}
+Implicit differentiation requires only the converged fixed point $x^*$ and the Jacobians
+of $T$ at $x^*$. Its storage cost depends on the converged object and derivative solve, so the
+memory cost is $O(1)$ in the number of iterations. The linear system
+$(I - \frac{\partial T}{\partial x}) v = \frac{\partial T}{\partial \theta} \cdot u$ for a
+given direction $u$ can be solved iteratively using the Neumann series
+\begin{equation}
+    v = \sum_{k=0}^\infty \left(\frac{\partial T}{\partial x}\right)^k
+         \frac{\partial T}{\partial \theta} u,
+\end{equation}
+which converges if the spectral radius of $\frac{\partial T}{\partial x}$ at $x^*$ is
+less than one. This is a local stability condition; a global contraction supplies a stronger sufficient condition, and a fixed point can be differentiable even when simple iteration does not converge.
+
+\citet{BaiKolterKoltun2019} formalized this approach as the Deep Equilibrium Model (DEQ),
+framing any fixed-point computation as a single implicit layer whose backward pass
+is defined by~\eqref{eq:fixed-point-ift}. The implicit approach applies to the BLP and Bellman residuals when their solution Jacobians are nonsingular. For a stationary-distribution residual, the stochastic transition has a unit eigenvalue: $I-Q^\top$ is singular. Include the total-mass normalization and restrict the distribution derivative to zero-sum perturbations before solving. Implicit differentiation stores the converged state and derivative-solve workspace, with memory independent of the iteration count.
+
+For a differentiable finite irreducible row-stochastic $Q(\theta)$, let $\mu$ be its normalized invariant column vector. Differentiating $Q^\top\mu=\mu$ and $\mathbf1^\top\mu=1$ in coordinate $\theta_j$ gives
+\[
+ (I-Q^\top)\mu_j=Q_j^\top\mu,
+ \qquad \mathbf1^\top\mu_j=0,
+ \qquad \mu_j=\frac{\partial\mu}{\partial\theta_j}.
+\]
+Since $Q_j\mathbf1=0$, the right-hand side has zero sum. A nonsingular formulation is
+\[
+ (I-Q^\top+\mu\mathbf1^\top)\mu_j=Q_j^\top\mu.
+\]
+To check nonsingularity, suppose the left matrix annihilates $z$. Multiplying by $\mathbf1^\top$ gives $\mathbf1^\top z=0$ and hence $(I-Q^\top)z=0$. Irreducibility makes that nullspace the span of $\mu$, and normalization then forces $z=0$. Multiplication of the derivative equation by $\mathbf1^\top$ similarly recovers its zero-sum condition. This removes the mass ambiguity without assuming that the unnormalized transition is a strict contraction.
+
+
+Unrolled reverse mode differentiates the finite $K$-step program with $O(K)$ memory and suits small $K$ and low-dimensional $x$. Forward mode through iteration uses $O(d)$ parameter cost and $O(1)$ memory, making it useful for small $d$. IFT or DEQ uses $O(1)$ memory in iteration count and one derivative linear solve per call, suiting large $K$ and state spaces. For the BLP inner loop, avoiding long contraction histories can offset the implicit solve's cost; for a small value-function state space, retaining the unroll may be cheaper.
+
+
+The linear system in the IFT approach may be ill-conditioned
+if the spectral radius of $\frac{\partial T}{\partial x}$ is close to one. Near a
+slow-converging contraction, the Neumann series converges slowly. In practice,
+direct linear algebra (sparse LU or Krylov methods) is more reliable than the
+series expansion when the contraction is not fast. For the BLP contraction,
+\citet{DubeFoxSu2012} show that the standard Berry--Levinsohn--Pakes iteration
+can be slow-converging; a Newton inner loop can accelerate the solve. The conditioning of the residual Jacobian determines the sensitivity of the solved economic object under either iteration method.

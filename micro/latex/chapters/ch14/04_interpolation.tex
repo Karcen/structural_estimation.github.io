@@ -1,0 +1,64 @@
+\section{Career estimation and tuition experiments}
+\label{sec:ch17-interpolation}
+\label{sec:ch17-estimation}
+\label{sec:ch17-returns}
+\label{sec:ch17-identification}
+
+For the specified Keane--Wolpin state space, backward induction can evaluate every feasible
+state. Adding state variables increases the number of evaluations and can make full enumeration
+computationally prohibitive. When each additional year of age adds new feasible experience combinations,
+the state space grows polynomially. \citet{KeaneWolpin1994} introduced a method that solves the Bellman equation\idx{bellman equation} exactly at a random subset of
+states and interpolates the value function at the remaining states.
+
+Suppose the state at age $t$ includes $k$ distinct experience stocks plus years at home,
+and these $k+1$ categories must sum to $t - 16$. The number of feasible states at age $t$
+is then the number of non-negative integer solutions, $\binom{t-16+k}{k}$, whose leading
+term is $\frac{(t-16)^k}{k!}$. With $k = 4$ stocks this is $\binom{t-12}{4}$, and summing over
+the eleven periods $t = 16, \ldots, 26$ gives
+\[
+  \sum_{t=16}^{26}\binom{t-12}{4} = \binom{15}{5} = 3{,}003,
+\]
+about three thousand. Exact backward induction is feasible at this size. The
+curse of dimensionality appears as the polynomial growth in the number of stocks: adding a
+fifth stock, such as years of self-employment, multiplies the count by a further factor
+linear in $t - 16$, and several more stocks quickly make exact backward induction at every
+point expensive as the number of feasible histories grows combinatorially.
+
+The approximation uses regularity in the integrated value across nearby states. Shock integration can smooth action comparisons, while feasibility changes and terminal conditions can still create difficult regions, so a polynomial fitted at selected states is useful only if its errors at other relevant states remain small.
+
+At each age $t$, the approximation selects a random subset $\mathcal{X}^*_t \subset \mathcal{X}_t$ of $N^*$ states, with $N^*$ much smaller than $|\mathcal{X}_t|$. At each selected state $x \in \mathcal{X}^*_t$, Monte Carlo integration approximates the shock expectation:
+\begin{equation}
+  \hat{V}_t(x) = \frac{1}{S} \sum_{s=1}^{S}
+    \max_{a \in \mathcal{A}}
+    \bigl\{ u^a(x, \varepsilon^{(s)}) + \underbrace{\beta \, \bar{V}_{t+1}(x_{t+1}(x, a))}_{\text{approximated continuation}} \bigr\}.
+  \label{eq:ch17-kw-exact}
+\end{equation}
+
+The solved values $\hat{V}_t(x)$ are fitted to a polynomial basis $\phi(x)$ by ordinary
+least squares on the $N^*$ solved points:
+\begin{equation}
+  \hat{V}_t(x) \approx \underbrace{\phi(x)^\top \hat\gamma_t}_{\text{fitted value approximation}},
+  \label{eq:ch17-kw-regression}
+\end{equation}
+where $\phi(x)$ typically includes levels, squares, and cross-products of the state
+components.
+
+The fitted polynomial $\phi(x)^\top \hat\gamma_t$ then supplies the continuation approximation at the remaining states $x \in \mathcal{X}_t \setminus \mathcal{X}^*_t$.
+
+The cost of the exact-solve step is $O(N^* \times |\mathcal{A}| \times S)$, independent of
+$|\mathcal{X}_t|$. As long as $N^*$ is fixed, say, a few hundred points per period, the
+total computation across all periods is approximately
+\[
+  O\bigl(T \times N^* \times |\mathcal{A}| \times S\bigr),
+\]
+for the selected-state shock integrations. This count excludes evaluating the approximation at other queried states; filling every state still costs at least its number of queries. The
+polynomial regression itself is cheap given a fixed basis dimension. The approximation
+error is controlled by the smoothness of $\bar{V}_t$ and the richness of $\phi$; assess a quadratic basis using held-out solved states, boundary coverage, and design rank.
+
+The scheme relies on the value function being well approximated by a low-degree polynomial
+in the state. Near kinks in the value function, for instance, at the boundary of a
+binding constraint such as a maximum years-of-schooling limit, the polynomial may fit
+poorly on the subset $\mathcal{X}^*_t$ and predict badly elsewhere. A practical remedy is
+to replace uniform draws from the feasible set with a stratified grid that covers corners and boundaries. Assess whether the
+out-of-sample prediction error on a held-out set of exactly solved states is small relative
+to the variation in the value function.

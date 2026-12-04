@@ -1,0 +1,159 @@
+\Needspace{10\baselineskip}
+\section{Chapter 7: Random-coefficients demand and oligopoly pricing}
+\label{answers:ch07}
+
+\begin{referenceanswer}{7.1}
+Aggregate shares fix \(\E[P_j]\), while diversion depends on \(\E[P_jP_k]\) and the own-response denominator. For example, equally weighted types with \((P_1,P_2,P_0)=(0.4,0.25,0.35)\) and \((0.1,0.25,0.65)\) give both products share \(0.25\). With common price sensitivity one, their cross derivative is \(0.0625\), but own derivative magnitudes are \(0.165\) and \(0.1875\). Diversion from 1 to 2 is approximately \(0.3788\), versus \(0.3333\) in the reverse direction. The products' customer overlap and within-type probabilities determine these responses.
+\end{referenceanswer}
+
+\begin{referenceanswer}{7.2}
+Market size converts unit sales into choice shares; the outside option represents choices beyond the modeled products and anchors mean utility. Doubling \(H_m\) halves every inside share while leaving sales fixed. The outside share becomes \(1-\frac{1}{2}\sum_js_{jm}\), which rises. The resulting inversion and estimated demand depend on that changed observation map.
+\end{referenceanswer}
+
+\begin{referenceanswer}{7.3}
+A cost shifter must move price through supply, be excluded from demand utility conditional on included characteristics, and satisfy \(\E[Z\xi]=0\). Its price variation must provide sufficient rank for the price coefficient and the other demand parameters in the chosen specification. Institutional or engineering evidence supports the exclusion; a first-stage relationship supports relevance.
+\end{referenceanswer}
+
+\begin{referenceanswer}{7.4}
+For each candidate taste distribution, inversion selects mean utilities that match the same shares. Different distributions can therefore have identical baseline fit and different \(\E[P_jP_k]\), price derivatives, and diversion ratios. Additional price variation, micro moments, or independent substitution observations distinguish these implications.
+\end{referenceanswer}
+
+\begin{referenceanswer}{7.5}
+The fixed-product calculation maintains preferences and their distribution, product characteristics and set, marginal costs, market size, and static price-setting conduct while changing ownership. Invariance is doubtful if the merger changes service or quality, removes products, achieves cost efficiencies, alters market coverage, or changes pricing contracts and dynamic incentives. Model each response that belongs to the specified horizon.
+\end{referenceanswer}
+
+\begin{referenceanswer}{7.6}
+At a fixed point, \(\delta_j=\delta_j+\log s_j^{obs}-\log s_j(\delta,\theta_2)\), so the two log shares and hence positive shares coincide. Conversely, equal positive shares make every update zero. An observed zero share has no finite logarithm, so the fixed-point identity and finite-utility inversion require another treatment.
+\end{referenceanswer}
+
+\begin{referenceanswer}{7.7}
+For common positive price sensitivity \(\alpha\), utility contains \(-\alpha p_k\). Differentiating the individual softmax gives
+\[
+\frac{\partial P_j}{\partial p_k}
+=-\alpha P_j(\mathbf1\{j=k\}-P_k).
+\]
+Thus the own derivative is \(-\alpha P_k(1-P_k)\), and cross derivatives are \(\alpha P_jP_k\). Integrate over consumers using the same preference distribution and common draws. If sensitivity varies across people, retain \(\alpha_i\) inside the expectation.
+\end{referenceanswer}
+
+\begin{referenceanswer}{7.8}
+Differentiate \(s_0+\sum_js_j=1\):
+\[
+\frac{\partial s_0}{\partial p_k}
++\sum_j\frac{\partial s_j}{\partial p_k}=0.
+\]
+At the individual level, summing the formula in Answer 7.7 over all alternatives, including the outside option, gives zero because their probabilities sum to one. Integration preserves the identity.
+\end{referenceanswer}
+
+\begin{referenceanswer}{7.9}
+Conditional on \(\theta_2\), minimize
+\((\delta-X_1\theta_1)^\top ZWZ^\top(\delta-X_1\theta_1)\).
+The first-order equation is
+\[
+X_1^\top ZWZ^\top X_1\theta_1
+=X_1^\top ZWZ^\top\delta.
+\]
+Invert the left matrix when nonsingular. Sample-size factors cancel from the minimizer. Under misspecification, changing \(W\) can change the pseudo-true parameter as well as precision.
+\end{referenceanswer}
+
+\begin{referenceanswer}{7.10}
+Differentiate \(s(\delta(\theta_2),\theta_2)=s^{obs}\), holding observed shares fixed:
+\[
+s_\delta\delta_{\theta_2}+s_{\theta_2}=0,\qquad
+\delta_{\theta_2}=-s_\delta^{-1}s_{\theta_2}.
+\]
+The inverse-function step requires a nonsingular share Jacobian and consistent differentiation of the same integration rule. Use a linear solve and record its residual.
+\end{referenceanswer}
+
+\begin{referenceanswer}{7.11}
+Differentiate \(H\sum_{k\in\mathcal J_f}(p_k-c_k)s_k(p)\) with respect to firm \(f\)'s price \(p_j\). Divide by \(H\) to obtain \(s_j+\sum_{k\in\mathcal J_f}(p_k-c_k)\frac{\partial s_k}{\partial p_j}=0\). Defining \(\Omega_{jk}=-\mathbf1\{f(j)=f(k)\}\frac{\partial s_k}{\partial p_j}\) gives
+\[
+s-\Omega(p-c)=0,\qquad p-c=\Omega^{-1}s.
+\]
+The matrix uses the derivative transpose specified in the chapter. The inversion additionally uses the conduct and cost assumptions.
+\end{referenceanswer}
+
+\begin{referenceanswer}{7.12}
+Probability adding-up is checked at \(10^{-13}\). Inversion recovers mean utilities within \(2\times10^{-10}\), with maximum log-share residual below \(2\times10^{-13}\). Price-Jacobian and outside-share adding-up comparisons use \(2\times10^{-8}\). Markup inversion checks the pricing residual below \(10^{-9}\) and recovered costs within \(2\times10^{-9}\). The ownership-change test checks both first-order residuals below \(10^{-9}\), higher prices for the two jointly owned products, and a price change above \(10^{-4}\). These assertions correspond to the probability, inversion, derivative, markup, and ownership equations; the last sign is specific to the simulated design.
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Deterministic artificial example).} The separate two-product random-coefficient benchmark gives inversion log-share residual \(8.55982\times10^{-13}\) and maximum analytic-price-derivative error \(3.76805\times10^{-11}\). The JSON matches probability, inversion, derivative, outside-share and ownership/markup checks to their formulas and tolerances. Pricing roots are first-order candidates. Seed \(20261717\). The fallback script and its retained output are listed in the \hyperref[repo:ch07]{Chapter~7 repository entry}, alongside the canonical calculation.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{7.13}
+Use \(\nu_r=\Phi^{-1}\left(\frac{r-\frac{1}{2}}{8000}\right)\), equally weighted; this rule is deterministic. Invert \((0.25,0.25,0.20)\) separately at \(\sigma=0\) and \(1.5\), with \(x=(0,1,1.25)\). Both have outside share \(0.30\). Lower Product 2's mean utility by \(0.6\). The homogeneous share changes, in outside-first order, are approximately \((0.0381,0.0318,-0.0954,0.0254)\). The random-coefficients changes are \((0.0281848,0.0234873,-0.0891909,0.0375188)\). Adding-up holds before rounding. The computation is retained in \codepath{scripts/check_reference_answers.py}.
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Deterministic artificial example).} Standalone deterministic integration of the stated 8,000-node artificial design gives random-coefficient share changes \((0.0281848, 0.0234873, -0.0891909, 0.0375188)\), in outside-first order. Maximum adding-up error across the two models is \(1.66533\times10^{-16}\). Both baselines, inversion diagnostics and the diversion SVG are recorded. Seed \(20261718\). The fallback script and its retained output are listed in the \hyperref[repo:ch07]{Chapter~7 repository entry}, alongside the canonical calculation.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{7.14}
+Repeat the same midpoint rule at each stated \(R\), keeping the observed target shares fixed and resolving mean utilities. Maximum log-share residuals are below \(7\times10^{-14}\). At \(\sigma=1.5\), Product 3's share gain is approximately \(0.03752205\), \(0.03751943\), and \(0.03751863\) at \(R=500,2000,32000\). Relative to the largest rule, the maximum difference among the four share changes is about \(3.42\times10^{-6}\) for 500 nodes and \(7.94\times10^{-7}\) for 2000 nodes. These are integration-refinement differences; the much smaller inversion residual measures a separate error source.
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Deterministic artificial example).} The standalone midpoint calculation gives Product 3 gains \((0.0375221, 0.0375194, 0.0375186)\) at 500, 2,000 and 32,000 nodes. Differences from the largest rule are \((3.4155\times10^{-6}, 7.93982\times10^{-7}, 0)\); inversion residuals remain separate fields. The largest rule is a refinement reference rather than an exact integration bound. Seed \(20261719\). The fallback script and its retained output are listed in the \hyperref[repo:ch07]{Chapter~7 repository entry}, alongside the canonical calculation.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{7.15}
+At \(R=8000\), \(x=(0,1,-1)\), and \(\sigma=1.5\), the outside-first share changes are approximately
+\[
+(0.0357337,0.0297781,-0.0723800,0.0068683).
+\]
+Products 2 and 3 now appeal to opposite ends of the random taste distribution. Their probability overlap falls, reducing diversion to Product 3. Inversion still reproduces the same four baseline shares. The homogeneous comparison is unchanged because its random coefficient is zero.
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Deterministic artificial example).} The standalone opposite-taste design gives share changes \((0.0357337, 0.0297781, -0.07238, 0.0068683)\). Product 2--3 probability overlap falls from \(0.0691844\) to \(0.0137652\), while both baselines are reinverted to the same shares. Seed \(20261720\). The fallback script and its retained output are listed in the \hyperref[repo:ch07]{Chapter~7 repository entry}, alongside the canonical calculation.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{7.16}
+One retained check draws twenty markets with seed 20261004: normally distributed characteristics and mean intercepts, prices in \([0.5,2]\), common positive price sensitivities in \([0.7,1.8]\), and \(\sigma\in[0.2,1.2]\). Use 1201 standardized normal draws, seed 20260831, fixed within every perturbed calculation. With centered price step \(10^{-6}\), the largest absolute analytic-versus-numerical discrepancy is approximately \(6.91\times10^{-10}\). All market errors and the exact design are retained by \codepath{scripts/check_reference_answers.py}. A step-size sweep distinguishes differentiation error from changing integration draws.
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Simulated data).} In twenty new simulated markets with 1,201 fixed standardized normal draws, centered step \(10^{-6}\) gives maximum error \(6.51476\times10^{-11}\). The step sweep retains all market records; prices are perturbed with utility intercepts and integration draws fixed, without share reinversion. Seed \(20261721\). The fallback script and its retained output are listed in the \hyperref[repo:ch07]{Chapter~7 repository entry}, alongside the canonical calculation.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{7.17}
+Use the merger-test primitives: \(a=(1.4,1.32,0.65)\), \(c=(0.52,0.54,0.45)\), \(x=(-0.15,-0.05,1.1)\), \(\alpha=1.5\), \(\sigma=0.45\), and ownership \((0,0,2)\). The four retained starts are \((0.7,0.8,0.9)\), \((1,1,1)\), \((2,2.5,2)\), and \((4,3,5)\). The first two converge to approximately
+\[
+p=(1.5670711,1.5854299,1.2643309),
+\]
+with 19 and 18 function evaluations, raw success, and maximum first-order residuals below \(4\times10^{-14}\). Their price difference is below \(2\times10^{-13}\). The last two exhaust 802 evaluations and fail. The third ends near \((1.4810,332.5683,331.1523)\): products 2 and 3 lose almost all demand, while Product 1 retains a share near \(0.30562\). In the fourth, all three prices become extremely large and all inside shares nearly vanish. These limits make some raw first-order residuals tiny despite unsuccessful searches. Preserve the failure messages and demand at each endpoint. A small unscaled residual at vanishing demand is an inadequate acceptance rule, and a first-order candidate still needs profitable-deviation checks for a Nash-equilibrium claim.
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Deterministic artificial example).} The standalone four-start search accepts 2 pricing candidates under the declared residual, demand and bounded joint-price-deviation checks. Maximum distance between accepted prices is \(2.22045\times10^{-16}\). Every raw failure, vanishing-share endpoint and termination message remains recorded. The 20-point deviation grids do not establish global Nash equilibrium. Seed \(20261722\). The fallback script and its retained output are listed in the \hyperref[repo:ch07]{Chapter~7 repository entry}, alongside the canonical calculation.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{7.18}
+Declare a multi-market utility and supply DGP, true parameters, independent sampling units, market sizes, preference draws, costs, and exogenous instruments. Population moments are \(\E[Z\xi(\theta_0)]=0\), with a rank or global identification argument for the chosen features. Sample GMM replaces the expectation with market-consistent averages and estimates its weighting matrix. The computed estimator additionally fixes integration draws, inversion tolerance, and an outer acceptance rule. Compare parameter and counterfactual recovery across simulated datasets, retaining cluster dependence and all solver failures. A change in any of those layers belongs in the report.
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Simulated data).} Five separate 40-market economies maintain dispersion 0.4 and estimate common linear demand and supply cost coefficients. Mean demand estimate is \((0.686248, 0.491669, -1.1426)\), and mean cost estimate is \((0.945056, 0.196782)\). The JSON distinguishes the DGP, population exclusion, clustered sample moments, estimated weights, inversion/price-solver diagnostics and the 10\% cost counterfactual. This fixed-heterogeneity adaptation keeps the unrestricted nonlinear canonical task separate. Seed \(20261723\). The fallback script and its retained output are listed in the \hyperref[repo:ch07]{Chapter~7 repository entry}, alongside the canonical calculation.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{7.19}
+Report the observed prices, sales, characteristics, market-size construction, and provenance first. Then state instrument exclusions and rank, the taste distribution, and price-endogeneity treatment. The pricing closure records ownership, costs, conduct, and feasible deviations. The counterfactual maintains or explicitly changes product availability, characteristics, costs, preferences, and market coverage. Separate an observed-data demand estimate from a simulated merger illustration and from an equilibrium counterfactual conditional on the supply assumptions.
+\end{referenceanswer}
+
+\begin{referenceanswer}{7.20}
+Let \(p^*\) solve \(s(p^*)-\Omega(p^*)(p^*-c)=0\). With costs \(0.95c\), that same vector has residual
+\[
+s(p^*)-\Omega(p^*)(p^*-0.95c)
+=-0.05\Omega(p^*)c,
+\]
+generally nonzero. Subtracting the cost saving from accounting after the solve changes profit at fixed prices. Re-solving with lower costs allows all firms' prices and demand to respond and gives the new equilibrium candidate.
+\end{referenceanswer}
+
+\answerexerciseslink{07}

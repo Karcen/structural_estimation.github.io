@@ -1,0 +1,267 @@
+<!doctype html>
+
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="宏观经济学结构估计教材：正文、习题、参考答案与 Python 交互实验。"><title>最大似然与频率学派不确定性 | 宏观经济学中的结构估计</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="../../assets/vendor/katex/katex.min.js"></script><script defer src="../../assets/locale.js"></script><script defer src="../../assets/reader.js"></script>
+</head><body class="reader-page" data-chapter="12"><a class="skip-link" href="ch12.html#main">跳至正文</a>
+<header class="mobile-bar"><button class="icon-button" data-open-nav aria-controls="reading-sidebar" aria-expanded="false">目录</button><a href="../index.html">宏观经济学</a><a href="../../../interactive_html/index.html?lang=zh">课程</a><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch12.html">English</a></header>
+<aside class="reading-sidebar" id="reading-sidebar" aria-label="教材导航">
+  <div class="sidebar-top"><a class="book-home" href="../index.html">宏观经济学中的 <br><span>结构估计</span></a><button class="nav-close icon-button" type="button" data-close-nav aria-label="关闭教材导航">×</button></div>
+  <div class="sidebar-language"><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch12.html">English</a></div><label class="nav-search-label" for="nav-search">查找章节</label><input class="nav-search" id="nav-search" type="search" placeholder="章名或篇名" autocomplete="off" data-nav-search>
+  <p class="visually-hidden" role="status" data-nav-status></p><nav class="chapter-navigation" aria-label="章节"><details class="nav-part"><summary>问题、测量与均衡</summary><ol><li data-nav-item data-search="Structural questions and policy experiments Questions, measurement, and equilibrium 结构问题与政策实验 问题、测量与均衡 结构研究的对象 一个财政实验的完整推导 为什么均衡观测需要识别限制 从证据到估计后的实验 闭合政策预算与选择证据 数值工作坊：先恢复参数，再进行应用 延伸阅读 习题 参考文献"><a href="ch01.html"><span class="nav-number">01</span><span>结构问题与政策实验</span></a></li><li data-nav-item data-search="Macroeconomic data and measurement Questions, measurement, and equilibrium 宏观数据与测量 问题、测量与均衡 模型的核算边界 存量、流量与时间单位 构造的状态：资本与生产率 观测方程是一种统计模型 趋势、周期与信息日期 数值工作坊：测量审计 延伸阅读 习题 参考文献"><a href="ch02.html"><span class="nav-number">02</span><span>宏观数据与测量</span></a></li><li data-nav-item data-search="Growth and dynamic optimization Questions, measurement, and equilibrium 增长与动态优化 问题、测量与均衡 资源、增长与收敛 最优储蓄与无穷远处的边界 递归选择与精确解 增长、税收与平稳数量的识别内容 连续时间与数值步长 数值工作坊：三项独立求解核对 延伸阅读 习题 参考文献"><a href="ch03.html"><span class="nav-number">03</span><span>增长与动态优化</span></a></li><li data-nav-item data-search="Competitive equilibrium, welfare, and generations Questions, measurement, and equilibrium 竞争均衡、福利与世代 问题、测量与均衡 竞争交易与资源核算 私人状态与递归一致性 效率、社会权重与福利单位 有限寿命、储蓄与代际政策 分配归宿与政策总体 数值工作坊：均衡与世代核算 延伸阅读 习题 参考文献"><a href="ch04.html"><span class="nav-number">04</span><span>竞争均衡、福利与世代</span></a></li><li data-nav-item data-search="Uncertainty and recursive macroeconomics Questions, measurement, and equilibrium 不确定性与递归宏观经济学 问题、测量与均衡 信息、可容许计划与充分状态 概率转移与平稳风险 状态依存选择、资产价格与保险 贝尔曼迭代与数值证书 精确增长、预防性储蓄与可观测风险 数值工作坊：已知答案的期望计算 延伸阅读 习题 参考文献"><a href="ch05.html"><span class="nav-number">05</span><span>不确定性与递归宏观经济学</span></a></li></ol></details><details class="nav-part"><summary>宏观经济模型求解</summary><ol><li data-nav-item data-search="Local solutions and determinacy Solving macroeconomic models 局部解与均衡确定性 宏观经济模型求解 时序、稳态与导数单位 稳定路径与投影条件 广义矩阵束 RBC 政策与归一化脉冲反应 可观测矩与近似阶数 数值工作坊：先求解，再检验近似 延伸阅读 习题 参考文献"><a href="ch06.html"><span class="nav-number">06</span><span>局部解与均衡确定性</span></a></li><li data-nav-item data-search="Global methods and endogenous grids Solving macroeconomic models 全局方法与内生网格 宏观经济模型求解 储蓄问题与数值定义域 近似、政策评价与政策改进 内生节点与借贷约束分支 条件风险与期望精度 决策误差与估计误差 数值工作坊：控制精度的方法比较 延伸阅读 习题 参考文献"><a href="ch07.html"><span class="nav-number">07</span><span>全局方法与内生网格</span></a></li><li data-nav-item data-search="Transition paths and occasionally binding constraints Solving macroeconomic models 转移路径与偶尔绑定约束 宏观经济模型求解 宣布、继承状态与实验 有限边值问题与尾部 打靶法、稀疏系统与延续法 不可逆性与资本边际价值 互补区域、识别与价格 数值工作坊：求解路径与不等式 延伸阅读 习题 参考文献"><a href="ch08.html"><span class="nav-number">08</span><span>转移路径与偶尔绑定约束</span></a></li></ol></details><details class="nav-part" open><summary>识别与统计推断</summary><ol><li data-nav-item data-search="Identification in structural macroeconomics Identification and statistical inference 结构宏观经济学中的识别 识别与统计推断 识别的对象是观测规律 联立决定的财政例子 完整的观测等价 局部导数与弱信息 弱识别与矩反演置信集合 测量、冲击与政策不变性 Python 工作坊：诊断脊线 延伸阅读 习题 参考文献"><a href="ch09.html"><span class="nav-number">09</span><span>结构宏观经济学中的识别</span></a></li><li data-nav-item data-search="Calibration, GMM, and simulated moments Identification and statistical inference 校准、广义矩估计与模拟矩 识别与统计推断 校准是一个经济逆问题 从经济限制到 GMM 模拟矩方法 间接推断与目标选择 Python 实践：受控的矩实验 用最小距离法匹配脉冲响应 RBC与新凯恩斯模型的受控比较 延伸阅读 习题 参考文献"><a href="ch10.html"><span class="nav-number">10</span><span>校准、广义矩估计与模拟矩</span></a></li><li data-nav-item data-search="State-space models and the Kalman likelihood Identification and statistical inference 状态空间模型与卡尔曼似然 识别与统计推断 从均衡动态到测量 预测与高斯条件分布 新息似然 预测及预测不确定性的来源 平滑使用完整样本 Python实践：似然与学习检验 延伸阅读 习题 参考文献"><a href="ch11.html"><span class="nav-number">11</span><span>状态空间模型与卡尔曼似然</span></a></li><li data-nav-item data-search="Maximum likelihood and frequentist uncertainty Identification and statistical inference 最大似然与频率学派不确定性 识别与统计推断 最大化的是哪个概率模型？ 结构模型的求逆需要雅可比 寻找并核对最大值 剖面、边界与自助法推断 嵌套求解与约束估计 Python实践：可复现的恢复研究 延伸阅读 习题 参考文献"><a href="ch12.html" aria-current="page"><span class="nav-number">12</span><span>最大似然与频率学派不确定性</span></a></li><li data-nav-item data-search="Bayesian estimation and posterior diagnostics Identification and statistical inference 贝叶斯估计与后验诊断 识别与统计推断 后验及其经济支撑集 先验、单位与变换 从后验比率得到Metropolis–Hastings 预测检验与识别 后验政策分析与模型证据 边际似然的精确先验宽度实验 Python实践：从精确后验到RBC后验 延伸阅读 习题 参考文献"><a href="ch13.html"><span class="nav-number">13</span><span>贝叶斯估计与后验诊断</span></a></li><li data-nav-item data-search="Nonlinear filtering and particle methods Identification and statistical inference 非线性滤波与粒子方法 识别与统计推断 超出高斯分布的滤波问题 重要性采样与序贯权重 无偏似然与有偏对数似然 非线性详例：随机波动率 固定样本下的粒子对数似然方差测量 粒子参数估计与平滑 Python实践：非线性估计之前的精确基准 延伸阅读 习题 参考文献"><a href="ch14.html"><span class="nav-number">14</span><span>非线性滤波与粒子方法</span></a></li></ol></details><details class="nav-part"><summary>结构宏观经济应用</summary><ol><li data-nav-item data-search="An estimated real business cycle model Structural macroeconomic applications 一个估计的真实经济周期模型 结构宏观经济应用 经济实验及其来源 稳态与增长约定 推导局部解 测量、恢复与识别 Python实践：求解、模拟、估计与评估 恢复与历史预测的数值证据 使用模拟测量的最大似然 独立模拟样本的后验 观测测量与留出预测 延伸阅读 习题 参考文献"><a href="ch15.html"><span class="nav-number">15</span><span>一个估计的真实经济周期模型</span></a></li><li data-nav-item data-search="New Keynesian models and monetary policy Structural macroeconomic applications 新凯恩斯模型与货币政策 结构宏观经济应用 RBC均衡框架的扩展 价格设定与菲利普斯曲线 政策规则与局部均衡确定性 什么识别货币政策参数？ 政策比较、福利与利率下限 Python实践：系数、根与干预 实践：估计简化三方程系统 延伸阅读 习题 参考文献"><a href="ch16.html"><span class="nav-number">16</span><span>新凯恩斯模型与货币政策</span></a></li><li data-nav-item data-search="Fiscal policy and the composition of public spending Structural macroeconomic applications 财政政策与公共支出构成 结构宏观经济应用 财政实验及其核算 偏好与公共服务价值 搜寻、工资支出与匹配剩余 可比乘数与再配置 教学经济中的生产性投资 识别与Python执行 延伸阅读 习题 参考文献"><a href="ch17.html"><span class="nav-number">17</span><span>财政政策与公共支出构成</span></a></li><li data-nav-item data-search="Deterministic policy experiments and Japan Structural macroeconomic applications 确定性政策实验与日本 结构宏观经济应用 历史实验、信息与继承状态 家庭价值、工时与税收日期 匹配流量、职位销毁与议价 作为双边界均衡的转移 定义并解释政策比较 Python执行与转移检验 延伸阅读 习题 参考文献"><a href="ch18.html"><span class="nav-number">18</span><span>确定性政策实验与日本</span></a></li><li data-nav-item data-search="Growth, development, and business cycle accounting Structural macroeconomic applications 增长、发展与经济周期核算 结构宏观经济应用 生产边界与残差生产率 增长与发展分解 投资价格与安装资本 原型楔子与条件实验 测量与机制评估 Python 执行与独立核算检查 延伸阅读 习题 参考文献"><a href="ch19.html"><span class="nav-number">19</span><span>增长、发展与经济周期核算</span></a></li><li data-nav-item data-search="Search, matching, and labor market estimation Structural macroeconomic applications 搜寻、匹配与劳动市场估计 结构宏观经济应用 劳动市场对象、风险率与匹配 价值、议价与稳态进入 比较静态与招聘效率 转移证据与结构识别 动态价值与财政干预 Python执行与闭式基准 延伸阅读 习题 参考文献"><a href="ch20.html"><span class="nav-number">20</span><span>搜寻、匹配与劳动市场估计</span></a></li></ol></details><details class="nav-part"><summary>异质性与分布动态</summary><ol><li data-nav-item data-search="Incomplete markets and household heterogeneity Heterogeneity and distributional dynamics 不完全市场与家庭异质性 异质性与分布动态 家庭风险、资产与市场机会 最优储蓄、约束与预防性动机 内生网格与经济误差检查 稳态债券与资本市场均衡 家庭证据与结构识别 Python执行与精确储蓄比较 延伸阅读 习题 参考文献"><a href="ch21.html"><span class="nav-number">21</span><span>不完全市场与家庭异质性</span></a></li><li data-nav-item data-search="Stationary distributions and aggregate transitions Heterogeneity and distributional dynamics 稳态分布与总量转移 异质性与分布动态 人口输运与矩保持 稳态、混合与残差证书 分布统计量与比较静态 已宣布改革与均衡转移路径 原始人群的转移福利 Python执行与分布检查 延伸阅读 习题 参考文献"><a href="ch22.html"><span class="nav-number">22</span><span>稳态分布与总量转移</span></a></li><li data-nav-item data-search="Aggregate risk and the Krusell--Smith method Heterogeneity and distributional dynamics"><a href="ch23.html"><span class="nav-number">23</span><span>总量风险与Krusell–Smith方法</span></a></li><li data-nav-item data-search="Sequence-space methods and HANK Heterogeneity and distributional dynamics 序列空间方法与HANK 异质性与分布动态 逐期家庭反应与消息 分布导数与假消息构造 均衡组合与资本时序 单资产货币经济及财政账户 传导渠道与结构推断 Python执行与局部均衡精度 延伸阅读 习题 参考文献"><a href="ch24.html"><span class="nav-number">24</span><span>序列空间方法与HANK</span></a></li><li data-nav-item data-search="Firm dynamics, misallocation, and environmental policy Heterogeneity and distributional dynamics 企业动态、资源错配与环境政策 异质性与分布动态 给定价格的生产与继续经营决策 进入、占用测度与行业规模 再配置基准与生产率计量 环境收费、技术采用与财政归宿 调度约束与可再生能源进入价值 估计、实现与政策比较 不可逆采用、选择与企业面板信息 延伸阅读 习题 参考文献"><a href="ch25.html"><span class="nav-number">25</span><span>企业动态、资源错配与环境政策</span></a></li></ol></details><details class="nav-part"><summary>敏感性、政策评估与可复现性</summary><ol><li data-nav-item data-search="Derivatives, sensitivity, and surrogate models Sensitivity, policy assessment, and reproducibility 导数、敏感性与代理模型 敏感性、政策评估与可复现性 均衡映射与求导对象 残差、近似与经济精度预算 有限扰动与受控求导 自动导数、不动点与有效约束 近似误差如何进入估计与政策 代理与最终决策精度 均衡曲率与政策决策精度 延伸阅读 习题 参考文献"><a href="ch26.html"><span class="nav-number">26</span><span>导数、敏感性与代理模型</span></a></li><li data-nav-item data-search="Model assessment and policy uncertainty Sensitivity, policy assessment, and reproducibility 模型评估与政策不确定性 敏感性、政策评估与可复现性 哪些观测能评估拟合模型？ 预测分布与诊断比较 政策不变性与报告效应的识别 状态、冲击、参数与模型不确定性 预期损失、遗憾与信息价值 遵循证据的政策评估 明确有界模型模糊性下的政策选择 延伸阅读 习题 参考文献"><a href="ch27.html"><span class="nav-number">27</span><span>模型评估与政策不确定性</span></a></li><li data-nav-item data-search="Reproducible structural macroeconomics Sensitivity, policy assessment, and reproducibility 可复现的结构宏观经济学 敏感性、政策评估与可复现性 结果及其依赖结构 快照、日期与观测定义 移植时序、单位与频率 嵌套计算与可复现随机设计 独立检查与比较容差 重建与扩展研究记录 从投资决策到政策报告的完整解析基准 延伸阅读 习题 参考文献"><a href="ch28.html"><span class="nav-number">28</span><span>可复现的结构宏观经济学</span></a></li></ol></details></nav>
+  <nav class="reference-navigation" aria-label="参考资料"><h2>参考资料</h2><ul><li><a href="../appendices/mathematical-certificates.html">数学误差界及其适用范围</a></li><li><a href="../appendices/computational-record.html">计算实验</a></li><li><a href="../appendices/python-guide.html">使用与修改 Python 配套程序</a></li><li><a href="../appendices/references.html">参考文献</a></li><li><a href="../../../interactive_html/index.html?lang=zh">交互课程</a></li></ul></nav>
+</aside><button class="nav-scrim" data-close-nav aria-label="关闭教材导航" tabindex="-1"></button>
+<div class="reader-layout"><main class="reading-main" id="main"><header class="chapter-heading" id="ch:12"><p class="chapter-identity">第 12 章</p><h1>最大似然与频率学派不确定性</h1><nav class="page-resources" aria-label="本页资源"><a href="../../../book/Structural_Estimation_in_Macroeconomics.pdf#page=221" title="在教材 PDF 中打开本节">PDF 第 189 页</a> <a href="../answers/ch12.html">参考答案</a> <a href="../../../notebooks/02_rbc.ipynb" download>Python 笔记本</a> <a href="../../../latex/chapters/ch12/main.tex">LaTeX 源文件</a></nav></header>
+<article class="manuscript"><p>每当研究者提出一个新的生产率持续性候选值时，均衡解便随之移动，测量载荷相应调整，初始状态不确定性跟着变化，滤波器也为已记录的产出历史赋予新的密度。最大似然对这套完整的概率计算一并评分，将参数搜索直接系紧于观测到的时间序列。</p>
+<p>经济均衡解、观测系统、初始分布与数值求值共同决定了已记录历史的概率密度。给定这些组成部分，最大化过程在参数化模型族中寻找拟合最佳的成员。来自指定数据生成过程的重复样本则揭示整套估计程序的不确定性。</p>
+<div class="learningobjectives">
+<div class="block-title">
+<p><strong>学习目标</strong></p>
+</div>
+<ul>
+<li><p>通过必要的密度变换推导条件似然与边际似然。</p></li>
+<li><p>区分经济可行性、数值最大化与统计识别。</p></li>
+<li><p>在各自相关假设下构造曲率、夹心、剖面与自助法不确定性度量。</p></li>
+<li><p>在优化准则之外，用新息和预测表现评估拟合模型。</p></li>
+</ul>
+</div>
+<h2 id="what-probability-model-is-being-maximized"><span class="section-number">12.1</span> 最大化的是哪个概率模型？</h2>
+<p>对于指定观测实验下的历史<span class="math inline">\(y_{1:T}\)</span>，最大似然选择<span class="math inline">\(\widehat\theta\in\argmax_{\Theta}\ell_T(\theta)\)</span>，满足<span class="math inline">\(\ell_T=\log p_\theta(y_{1:T})\)</span>。随机潜在初始状态按其初始分布积分消去；条件似然则将已观测初始值或显式施加的状态视为给定。由于这一选择决定了早期预测密度，在比较模拟结果或解释历史估计时应保持该约定不变。</p>
+<p>在结构模型中，从 <span class="math inline">\(\theta\)</span> 到密度的映射通常经过稳态与均衡解。令 <span class="math inline">\(s(\theta)\)</span> 表示求得的政策系数。实际计算的准则为 <span class="math inline">\(\ell_T(\theta,s(\theta))\)</span>。求导必须包含 <span class="math inline">\(s\)</span> 对 <span class="math inline">\(\theta\)</span> 的依赖。扰动参数时固定已求解系数，会遗漏均衡响应，通常产生错误的得分。</p>
+<p>可行集由经济条件定义。正方差、可行的稳态消费与唯一稳定均衡都可能是要求。候选参数违反这些要求时，优化器应收到明确的失败状态。对均衡不确定的候选值，应先在参数空间中规定均衡选择规律，再计算似然。</p>
+<p>数值容差也进入计算。在长样本中，微小的稳态残差可能累积成较大似然误差，测量噪声很小时尤为明显。在候选最优值附近采用更严格求解容差计算准则，将变化与推断所使用的似然差异比较。精度应满足统计问题的需要，并以准则单位和参数敏感性衡量。</p>
+<div class="example">
+<div class="block-title">
+<p><strong>例 12.1（已知初始观测时的似然）。</strong></p>
+</div>
+<p><span id="example:12-ar1" data-label="example:12-ar1"></span> 设 <span class="math inline">\(y_t=\rho y_{t-1}+\varepsilon_t\)</span>，<span class="math inline">\(\varepsilon_t\sim N(0,q)\)</span> 相互独立，并以 <span class="math inline">\(y_0\)</span> 为条件。对数似然为 <span class="equation-wrap"><span class="math-anchor" id="eq:12-ar1-likelihood"></span><span class="math display">\[\begin{equation}
+\tag{12.1}
+ \ell(\rho,q)=-\frac T2\log(2\pi q)
+ -\frac{1}{2q}\sum_{t=1}^T(y_t-\rho y_{t-1})^2.
+\end{equation}\]</span></span>。对 <span class="math inline">\(q&gt;0\)</span>，对条件自回归准则求导。定义 <span class="math inline">\(e_t=y_t-\rho y_{t-1}\)</span> 与 <span class="math inline">\(S(\rho)=\sum_te_t^2\)</span>。两个得分分量为 <span class="equation-wrap"><span class="math-anchor" id="eq:12-rev-ar-score"></span><span class="math display">\[\begin{equation}
+\tag{12.2}
+ s_\rho=\underbrace{\frac1q\sum_ty_{t-1}e_t}_{\text{persistence score}},
+ \qquad
+ s_q=\underbrace{-\frac{T}{2q}+\frac{S(\rho)}{2q^2}}_{\text{variance score}}.
+\end{equation}\]</span></span>。在内部最大值处，第一项令滞后回归量与残差的交叉乘积为零，第二项使新息方差等于平均残差平方。当 <span class="math inline">\(\sum_ty_{t-1}^2&gt;0\)</span> 时，持续性方程具有唯一解。若所有回归量均为零，该条件样本不提供关于 <span class="math inline">\(\rho\)</span> 的曲率。有限正方差最大值要求残差平方和为正。</p>
+<p>先对方差作剖面化，再优化持续性。对每个候选 <span class="math inline">\(\rho\)</span>，若 <span class="math inline">\(S(\rho)&gt;0\)</span>，其最优方差为 <span class="math inline">\(q(\rho)=\frac{S(\rho)}{T}\)</span>。代入得到 <span class="math display">\[\ell_p(\rho)=-\frac{T}{2}
+ \left[\log(2\pi)+1+\log\frac{S(\rho)}{T}\right].\]</span>。对数函数递增，因此最大化该剖面等价于最小化 <span class="math inline">\(S(\rho)\)</span>。紧约束 <span class="math inline">\(|\rho|\leq\bar\rho&lt;1\)</span> 保证约束解能够取到。在开放平稳区域中，可能存在沿边界逼近的有限上确界，且不存在取到该值的最大化解。此时，开放区域内部的数值端点体现一种约束约定，报告应明确这一约定。</p>
+<p>内部解要求残差平方和与滞后回归量平方和均为正。<span class="equation-wrap"><span class="math-anchor" id="eq:12-ar1-mle"></span><span class="math display">\[\begin{equation}
+\tag{12.3}
+ \widehat\rho=\frac{\sum_ty_ty_{t-1}}{\sum_ty_{t-1}^2},\qquad
+ \widehat q=\frac1T\sum_t(y_t-\widehat\rho y_{t-1})^2.
+\end{equation}\]</span></span>。方差分母为 <span class="math inline">\(T\)</span>，因为这里求的是似然最大化解。以自由度修正替代该分母会得到另一个估计量。</p>
+</div>
+<p>若 <span class="math inline">\(y_0\)</span> 从平稳分布抽取，边际似然包含 <span class="math inline">\(-\frac12[\log\frac{2\pi q}{1-\rho^2}+\frac{y_0^2(1-\rho^2)}{q}]\)</span>，其条件为 <span class="math inline">\(|\rho|&lt;1\)</span>。该项依赖两个参数，因此精确平稳似然的最大化解通常不同于 <a href="ch12.html#eq:12-ar1-mle" data-reference-type="eqref" data-reference="eq:12-ar1-mle" title="Printed PDF page 191">(12.3)</a>。短样本或持续性接近一时，这一区别会产生实质影响。</p>
+<p>这一解析例子为数值优化器和状态空间实现提供核对基准。若程序与条件闭式解不同，应先检查截距、样本索引、方差定义及初始条件。比较数值与解析结果之前，应统一似然约定。</p>
+<p>完整似然区分随机初始状态与初始观测。在潜在状态模型中，以已观测的初始产出发布值为条件后，资本和生产率仍具有条件分布。必须按条件初始分布对这一不确定性积分。在完全观测的自回归例子中，以 <span class="math inline">\(y_0\)</span> 为条件就固定了完整的初始标量状态。将条件闭式估计量用于带噪测量模型，会以没有依据的已知状态假设替代积分问题。正因其信息约定明确，这一解析基准才有用。</p>
+<p>得分也揭示了平稳初始密度的作用。其对数贡献为 <span class="math display">\[-\frac12\log\left(\frac{2\pi q}{1-\rho^2}\right)
+ -\frac{y_0^2(1-\rho^2)}{2q}.\]</span>。对 <span class="math inline">\(\rho\)</span> 求导，会在条件持续性得分上增加 <span class="math inline">\(-\frac{\rho}{1-\rho^2}+\frac{\rho y_0^2}{q}\)</span>。对 <span class="math inline">\(q\)</span> 求导，会增加 <span class="math inline">\(-\frac1{2q}+\frac{y_0^2(1-\rho^2)}{2q^2}\)</span>。这些项明确说明平稳初始观测为什么改变有限样本最优值。在持续性很强的短样本中，其信息可以具有实质作用。</p>
+<p>对于位于内点的稳定参数并在充分混合条件下，固定数量初始密度项的影响相对于长样本准则会变得很小。局部接近单位根的参数序列，或尺度随样本长度增长的初始条件，则定义了另一种渐近实验。</p>
+<p>当宏观经济似然仅选用可用记录的一部分时，其边际密度描述的是这些被选中的观测。信息减少后，单个扰动尺度可能吸收来自多个来源的波动。在 GDP 应用中，第<a href="ch15.html#ch:15" data-reference-type="ref" data-reference="ch:15" title="Printed PDF page 247">15</a>章先明确观测序列、固定系数与测量规律，再解释冲击估计。这些选择决定了似然所拟合的概率实验。</p>
+<h2 id="inverting-a-structural-model-requires-a-jacobian"><span class="section-number">12.2</span> 结构模型的求逆需要雅可比</h2>
+<p>第 <a href="ch09.html#ch:09" data-reference-type="ref" data-reference="ch:09" title="Printed PDF page 131">9</a> 章的静态财政模型存在一个从 <span class="math inline">\((y,G)\)</span> 出发、满足 <span class="math inline">\(y&gt;G&gt;0\)</span> 的可逆映射，将其映射至生产率 <span class="math inline">\(A\)</span> 与偏好移动项 <span class="math inline">\(\eta\)</span>：<span class="equation-wrap"><span class="math-anchor" id="eq:12-fiscal-inverse"></span><span class="math display">\[\begin{equation}
+\tag{12.4}
+ A=y^{1-a}(y-G)^a,\qquad
+ \eta=\frac{G}{\gamma(y-G)},\qquad a=\frac1{1+\psi}.
+\end{equation}\]</span></span>。若冲击具有独立密度 <span class="math inline">\(f_A\)</span> 与 <span class="math inline">\(f_\eta\)</span>，则观测密度为 <span class="equation-wrap"><span class="math-anchor" id="eq:12-fiscal-density"></span><span class="math display">\[\begin{equation}
+\tag{12.5}
+ p(y,G\mid\psi,\gamma)
+ =f_A(A)f_\eta(\eta)
+ \left|\det\frac{\partial(A,\eta)}{\partial(y,G)}\right|.
+\end{equation}\]</span></span>。仅把冲击密度相乘，赋予的是冲击坐标上的密度而非产出与支出的数据坐标上的密度；这两套坐标系之间的局部体积变化正是雅可比行列式的来源。</p>
+<p>写出二阶行列式即可推导密度变换。给定 <span class="math inline">\(c=y-G\)</span> 和 <span class="math inline">\(a=\frac1{1+\psi}\)</span>，对 <span class="math inline">\(\log A=(1-a)\log y+a\log c\)</span> 求导，得到 <span class="math inline">\(A_y=A(\frac{1-a}{y}+\frac{a}{c})\)</span> 和 <span class="math inline">\(A_G=-\frac{aA}{c}\)</span>。对 <span class="math inline">\(\eta=\frac{G}{\gamma c}\)</span> 求导，得到 <span class="math inline">\(\eta_y=-\frac{G}{\gamma c^2}\)</span> 和 <span class="math inline">\(\eta_G=\frac{y}{\gamma c^2}\)</span>。因此，<span class="math display">\[\begin{align*}
+ A_y\eta_G-A_G\eta_y
+ &amp;=\frac{A}{\gamma c^2}
+ \left[(1-a)+\frac{ay}{c}-\frac{aG}{c}\right]\\
+ &amp;=\frac{A}{\gamma c^2}\big[(1-a)+a\big]
+ =\frac{A}{\gamma c^2}.
+\end{align*}\]</span>。在 <span class="math inline">\(y&gt;G&gt;0\)</span> 和 <span class="math inline">\(\gamma&gt;0\)</span> 上，行列式为正，其绝对值就等于该表达式。约消使用 <span class="math inline">\(y-G=c\)</span>，并要求保留逆映射的两个导数。</p>
+<p>为计算该因子，令 <span class="math inline">\(c=y-G\)</span>。各导数为 <span class="math inline">\(A_y=A[\frac{1-a}{y}+\frac ac]\)</span>、<span class="math inline">\(A_G=-\frac{aA}{c}\)</span>、<span class="math inline">\(\eta_y=-\frac{G}{\gamma c^2}\)</span> 和 <span class="math inline">\(\eta_G=\frac{y}{\gamma c^2}\)</span>。因此 <span class="equation-wrap"><span class="math-anchor" id="eq:12-fiscal-jacobian"></span><span class="math display">\[\begin{equation}
+\tag{12.6}
+ \left|\det\frac{\partial(A,\eta)}{\partial(y,G)}\right|
+ =\frac{A}{\gamma(y-G)^2}.
+\end{equation}\]</span></span>。该因子通过 <span class="math inline">\(A\)</span> 和 <span class="math inline">\(\gamma\)</span> 依赖参数。遗漏它通常会改变估计。若原始扰动为 <span class="math inline">\(\log A\)</span> 和 <span class="math inline">\(\log\eta\)</span>，额外因子 <span class="math inline">\(\frac1A\)</span> 与 <span class="math inline">\(\frac1\eta\)</span> 将行列式化为 <span class="math inline">\(\frac{1}{G(y-G)}\)</span>。正确公式取决于指定密度描述的是哪些原始随机变量。</p>
+<p>对于不依赖参数的一一数据变换，雅可比贡献一个已知的数据因子，不会改变似然最大化点。依赖参数的归一化或不可逆滤波则会改变这一结论。构造密度之前，应先明确变换本身、其支撑集以及所保留的信息。</p>
+<p>若原始冲击为对数量，雅可比链式法则给出 <span class="math display">\[\left|\det\frac{\partial(\log A,\log\eta)}{\partial(y,G)}\right|
+ =\frac{1}{A\eta}\frac{A}{\gamma c^2}
+ =\frac{1}{Gc}.\]</span>。在对数冲击坐标中，不依赖参数的行列式乘以密度，密度自变量 <span class="math inline">\(\log A\)</span> 与 <span class="math inline">\(\log\eta\)</span> 依赖结构参数。因此，似然保留这一依赖。实现时可以分别用带有变换后归一化因子的水平冲击密度，以及直接使用的对数冲击密度，计算同一观测密度。两者一致即可核对完整的测度变换。</p>
+<p>参数重参数化与观测变换进入似然的方式不同。若 <span class="math inline">\(\theta=h(v)\)</span> 为一一参数映射，则以 <span class="math inline">\(v\)</span> 为自变量的似然就是 <span class="math inline">\(p(y\mid h(v))\)</span>。观测未改变坐标，因此最大似然目标无需加入参数雅可比。对观测映射 <span class="math inline">\(z=f(y)\)</span> 及其逆映射 <span class="math inline">\(y=f^{-1}(z)\)</span>，<span class="math inline">\(z\)</span> 中的密度包含 <span class="math inline">\(|\det Df^{-1}(z)|\)</span>。若该因子不依赖参数，它使每个候选对数似然增加同一个数据常数，保留最大化解。</p>
+<p>模型比较需要相同的观测测度。对数产出的对数似然与产出水平的对数似然，以不同数据体积单位表示同一个概率模型，二者相差取对数变换的雅可比。将其原始最大值当作同一坐标中的密度来比较，会产生无意义的得分差异。统一到同一测度即可恢复有效比较。不可逆的数据滤波定义另一种观测实验，其似然无法仅用一一变换的行列式得到。</p>
+<p>精确财政逆映射定义在<span class="math inline">\(y&gt;G&gt;0\)</span>上。在该观测模型下，定义域之外的记录概率为零。核算噪声可以通过另一条显式不同的测量方程扩展支撑集。应在估计前规定这一扩展，使全部记录样本在所选测量假设与参数解释下进入密度。</p>
+<h2 id="finding-and-checking-a-maximum"><span class="section-number">12.3</span> 寻找并核对最大值</h2>
+<p>对于内点正方差与稳定的标量持续性，坐标<span class="math inline">\(q=\exp v\)</span>与<span class="math inline">\(\rho=\tanh r\)</span>可直接施加这些限制；具有正对角线的三角因子则提供多元协方差参数化。在每个候选参数处，经济求解先确立该支撑集上均衡的存在性与唯一性，随后由观测规律比较确立数据能够识别哪些参数。</p>
+<p>实际最大化应从若干分散的初始值出发，记录每次最终准则、梯度和终止原因。准则相近而参数不同提示存在脊线；多次得到更低最优值可能表明存在多个峰。成功标志记录优化器的停止规则；分散初始值和准则比较用于评估其他最大值。对经济影响较大的参数检查剖面，并在邻近可行点核对似然。</p>
+<p>导数检验应比较独立计算。可在若干内部点，包括最终估计附近，将解析或自动微分导数与有限差分比较。中心差分在步长较大时有截断误差，步长极小时有相消误差。在确定性边界、不同稳态分支之间或非光滑惩罚下，软件生成的导数可能缺少得分计算所要求的可微性前提。参数域与推断方法应明确处理这些特征。</p>
+<p>对变换坐标 <span class="math inline">\(v\)</span>，驻点处的海森矩阵通过 <span class="math inline">\(\theta(v)\)</span> 的雅可比变换。偏离驻点时，还会出现包含得分的额外项。因此，最大化未收敛时，将报告的海森矩阵按梯度为零来变换并不可靠。应始终在经核对的候选最大值处，使用不确定性报告所采用的坐标评估曲率 <span class="citation" data-cites="NocedalWright2006">(<a href="ch12.html#ref-NocedalWright2006" role="doc-biblioref">Nocedal and Wright 2006</a>)</span>。</p>
+<p>令 <span class="math inline">\(s_t(\theta)=\frac{\partial\log p_\theta(y_t\mid y_{1:t-1})}{\partial\theta}\)</span>。在设定正确、内部识别、可微性及适当时间序列正则条件下，<span class="equation-wrap"><span class="math-anchor" id="eq:12-asymptotic"></span><span class="math display">\[\begin{equation}
+\tag{12.7}
+ \sqrt T(\widehat\theta-\theta_0)\Rightarrow
+ N(0,\mathcal I^{-1}),
+\end{equation}\]</span></span>，其中 <span class="math inline">\(\mathcal I\)</span> 为每项观测的信息。在模型下，得分为鞅差；信息恒等式使期望负海森矩阵等于得分协方差。因此，观测负海森矩阵 <span class="math inline">\(-\frac{\partial^2\ell_T(\widehat\theta)}{\partial\theta\partial\theta'}\)</span> 估计总信息。其逆已经估计 <span class="math inline">\(\widehat\theta\)</span> 的协方差，不应再除以 <span class="math inline">\(T\)</span>。</p>
+<p>对政策量 <span class="math inline">\(\tau(\theta)\)</span>，德尔塔方法给出 <span class="equation-wrap"><span class="math-anchor" id="eq:12-delta"></span><span class="math display">\[\begin{equation}
+\tag{12.8}
+ \Var(\widehat\tau)\approx
+ \nabla\tau(\widehat\theta)'
+ \widehat{\Var}(\widehat\theta)
+ \nabla\tau(\widehat\theta).
+\end{equation}\]</span></span>。这一近似沿用反事实的局部斜率。较强曲率、小分母比率与政策制度切换会使该近似不充分。在参数抽样值或自助估计值下重新计算经济实验，可以揭示这些非线性。</p>
+<p>对满足极值估计正则条件、设定有误的高斯准似然，估计量收敛至伪真参数 <span class="citation" data-cites="White1982">(<a href="ch12.html#ref-White1982" role="doc-biblioref">White 1982</a>)</span>。记 <span class="math inline">\(H=-\plim T^{-1}\partial^2\ell_T\)</span>，并令 <span class="math inline">\(J\)</span> 为得分的长期协方差。缩放误差的协方差为 <span class="math inline">\(H^{-1}JH^{-1}\)</span>，样本协方差需除以 <span class="math inline">\(T\)</span>。夹心公式估计在所维持结构模型族内、围绕这一伪真目标的离散程度。</p>
+<p>完整结构得分包含均衡导数。假设 <span class="math inline">\(F(s,\theta)=0\)</span> 定义可微的均衡系数向量，且 <span class="math inline">\(F_s\)</span> 在候选参数处非奇异。隐式求导得到 <span class="math inline">\(s_\theta=-F_s^{-1}F_\theta\)</span>。对所计算的对数似然 <span class="math inline">\(L(\theta,s)\)</span>，全导数为 <span class="equation-wrap"><span class="math-anchor" id="eq:12-rev-total-score"></span><span class="math display">\[\begin{equation}
+\tag{12.9}
+ \frac{d\ell}{d\theta'}
+ =\underbrace{L_\theta}_{\text{direct density effect}}
+ -\underbrace{L_sF_s^{-1}F_\theta}_{\text{equilibrium response}}.
+\end{equation}\]</span></span>。若有限差分得分在每个扰动参数下重新求解均衡，就包含两项。固定系数的导数计算仅包含第一项。遗漏这一导数路径时，准确的似然值可以与明显不准确的标准误或优化方向同时出现。</p>
+<p>对光滑的一一参数变换 <span class="math inline">\(\theta=h(v)\)</span>，其雅可比为 <span class="math inline">\(J\)</span>，得分为 <span class="math inline">\(s_v=J's_\theta\)</span>。海森矩阵为 <span class="math display">\[H_v=J'H_\theta J+
+ \sum_j s_{\theta,j}\frac{\partial^2 h_j}{\partial v\partial v'}.\]</span>。在经过核对的内部驻点，得分项消失。偏离该点时这些项仍存在，这解释了为什么未收敛的海森矩阵无法仅用 <span class="math inline">\(J'H_\theta J\)</span> 变换。变换后的坐标也改变梯度的数值单位，因此，相同的绝对梯度容差可以对持续性与对数新息尺度意味着不同精度。</p>
+<p>信息恒等式来自对积分为一的密度求导，其条件要求微分与积分可交换。对每个过去历史，条件密度的积分均为一。因此，一阶导数给出条件均值为零的得分。二阶导数给出：海森矩阵与得分外积之和的条件期望为零。在正确设定下，不同日期的得分不相关，因为较晚得分在给定较早历史下的条件均值为零。因此，总信息等于各条件方差之和的期望。这些步骤明确了常规曲率公式所需的支撑集、光滑性与可积性假设。</p>
+<p>对完全观测的平稳高斯自回归，一期得分分量为 <span class="math inline">\(\frac{y_{t-1}\varepsilon_t}{q}\)</span> 和 <span class="math inline">\(\frac{\varepsilon_t^2-q}{2q^2}\)</span>。独立性与高斯矩给出 <span class="equation-wrap"><span class="math-anchor" id="eq:12-rev-ar-information"></span><span class="math display">\[\begin{equation}
+\tag{12.10}
+ \mathcal I(\rho,q)=
+ \begin{pmatrix}
+ \frac{1}{1-\rho^2}&amp;0\\
+ 0&amp;\frac{1}{2q^2}
+ \end{pmatrix}.
+\end{equation}\]</span></span>。交叉项为零，因为新息的三阶中心矩为零，且与滞后状态独立。这是所维持稳定内部模型下的每项观测信息。乘以 <span class="math inline">\(T\)</span> 近似总信息，其逆给出估计量的协方差尺度。</p>
+<p>似然的数值近似可以转化为最大化准则的界。假设在指定可行集上一致满足 <span class="math inline">\(|\widetilde\ell(\theta)-\ell(\theta)|\leq\epsilon\)</span>，且 <span class="math inline">\(\widetilde\theta\)</span> 最大化近似准则。若 <span class="math inline">\(\widehat\theta\)</span> 最大化精确准则，则 <span class="math display">\[\ell(\widehat\theta)-\ell(\widetilde\theta)
+ \leq[\ell(\widehat\theta)-\widetilde\ell(\widehat\theta)]
+ +[\widetilde\ell(\widetilde\theta)-\ell(\widetilde\theta)]
+ \leq2\epsilon.\]</span>。中间的最大化不等式给出被省略的非正项。若负对数似然在相关区域强凸，曲率至少为 <span class="math inline">\(m&gt;0\)</span>，则其损失通过 <span class="math inline">\(\frac{m}{2}\|\widetilde\theta-\widehat\theta\|^2\)</span> 约束参数距离的平方。因此，参数误差至多为 <span class="math inline">\(2\sqrt{\frac{\epsilon}{m}}\)</span>。平坦脊线的 <span class="math inline">\(m\)</span> 很小，会将较小准则误差放大为较大坐标变化。</p>
+<p>在给出误差界所需的局部曲率与正则条件下，减小数值偏差<span class="math inline">\(\epsilon\)</span>可以收紧参数误差界，有界政策梯度则将其换算为政策单位。在更严格的均衡与协方差容差下重新计算拟合似然和政策量，并将变动幅度与所报告的抽样尺度或决策尺度比较。真正观测等价的参数方向由于总体准则不提供曲率，仍将保持不可分辨。</p>
+<h2 id="profiles-boundaries-and-bootstrap-inference"><span class="section-number">12.4</span> 剖面、边界与自助法推断</h2>
+<p>对标量参数 <span class="math inline">\(a\)</span>，剖面似然在每个候选值处重新优化全部干扰参数。在正则条件下，似然比置信集满足 <span class="equation-wrap"><span class="math-anchor" id="eq:12-profile"></span><span class="math display">\[\begin{equation}
+\tag{12.11}
+ 2[\ell_T(\widehat\theta)-\ell_p(a)]\leq\chi^2_{1,1-\alpha}.
+\end{equation}\]</span></span>。该集合可以不对称或不连通。持续性与冲击方差相互抵消时，其形状通常比对称标准误更能传达不确定性。将干扰参数固定于估计值的似然切片并非剖面，会低估这一不确定性。</p>
+<p>正则内点似然比近似要求原假设下干扰参数可识别。考察平稳潜在过程<span class="math inline">\(z_t=\rho z_{t-1}+s\varepsilon_t\)</span>。在<span class="math inline">\(s=0\)</span>下，其状态恒为零，使<span class="math inline">\(\rho\)</span>从观测规律中消失。备择假设则同时引入一个边界方差和一个在原假设下无法识别的持续性参数。因此，该参数化超出了常规内点卡方定理的适用范围。零方差、单位根与确定性边界在计数约束之前，都需要各自对应的推断论证。</p>
+<p>针对此类原假设的自助法，需要为非正则统计量论证适当的参考实验。仅在无约束估计值处模拟，会施加正冲击尺度，产生另一个原假设分布。在所维持原假设下模拟，可以保留边界分布；其在备择假设下对持续性干扰参数的优化，必须与观测数据上使用的统计量一致。应选择适合这一非正则实验的自助法理论与设计。稳定内部情形的自助练习，采用题目所规定的原假设模型和优化设计。</p>
+<p>参数自助法必须规定原假设观测分布、统计量及完整估计程序。边界问题的设计需要重现其受约束原假设实验。</p>
+<p>对所维持内部模型，参数自助法在拟合参数处模拟完整数据集，使用相同观测变换和初始状态约定，并按原约束重新估计每个数据集。应同时记录优化失败和成功重复。未作说明就删除困难样本，可能使所报告分布产生偏差。残差自助法或区块自助法回答另一个问题，需要关于依赖性及重抽扰动有效性的假设。</p>
+<p>令 <span class="math inline">\(p_0\)</span> 为真实观测分布，<span class="math inline">\(p_\theta\)</span> 为所维持模型族。收敛结论采用通常的极值估计正则条件及唯一总体最优值。以独立观测为例，最大化期望对数似然等价于最小化 <span class="equation-wrap"><span class="math-anchor" id="eq:12-kl"></span><span class="math display">\[\begin{equation}
+\tag{12.12}
+ \E_0\left[\log\frac{p_0(y)}{p_\theta(y)}\right].
+\end{equation}\]</span></span>。含 <span class="math inline">\(p_0\)</span> 的项不依赖 <span class="math inline">\(\theta\)</span>。在这些前提下，设定有误的最大似然估计量收敛到按这一期望对数评分最接近真实分布的模型分布。在时间序列中，相应目标使用条件预测密度与依赖结构。其参数是所维持的数据分布近似的属性。</p>
+<p>这一目标处的经济参数无需等于基础经济的偏好或技术参数。设所维持模型仅允许技术扰动，数据生成经济还包含变化的利用率。由于技术是模型可用于解释观测的唯一渠道，估计的技术新息会吸收利用率变化。夹心协方差描述伪真估计周围的离散程度。结构解释还要求经济识别限制成立。</p>
+<p>这一视角有助于解释模型比较。最大化似然衡量允许模型族内的样本内拟合。增加冲击、误差过程或参数会扩展该模型族，并可机械提高拟合程度。信息准则在指定近似论证下施加明确惩罚。预测评估衡量拟合密度赋予估计时留出观测的概率。政策不变性评估使用反事实所规定的干预和原始要素稳定性前提。评估准则应对应模型的预期用途。</p>
+<p>剖面似然的局部曲率可由联合二次展开得到。将参数分为标量 <span class="math inline">\(a\)</span> 与干扰向量 <span class="math inline">\(\lambda\)</span>。设最大值处的负海森矩阵为 <span class="math inline">\(H=\left(\begin{smallmatrix}H_{aa}&amp;H_{a\lambda}\\H_{\lambda a}&amp;H_{\lambda\lambda}\end{smallmatrix}\right)\)</span>，其干扰参数块正定。固定 <span class="math inline">\(\Delta a\)</span> 后，优化干扰参数得到 <span class="math inline">\(\Delta\lambda^\star=-H_{\lambda\lambda}^{-1}H_{\lambda a}\Delta a\)</span>。代入后剩余曲率为 <span class="math display">\[H_{a\cdot\lambda}=H_{aa}-H_{a\lambda}H_{\lambda\lambda}^{-1}H_{\lambda a}.\]</span>。因此，剖面反映了干扰参数的补偿。似然切片使用 <span class="math inline">\(H_{aa}\)</span>，通常给出更窄的二次近似区间。这两种曲率差异较大，表明存在有经济意义、需要解释的混淆方向。</p>
+<p>基于正则似然比的置信集在光滑一一参数变换下保持不变。集合由同一拟合观测分布上的似然差异定义，因此映射集合中的点只改变坐标。对称沃尔德区间在所报告坐标中使用线性近似，非线性变换后可能产生不同端点。对接近一的持续性或接近零的正新息尺度，剖面区间或变换区间比水平坐标中的对称区间更直接地表达支撑集和不对称性。</p>
+<p>参数自助法是额外的抽样实验。对所维持内部模型，固定拟合参数、初始化约定、缺失模式、测量变换、样本长度和估计器设定。在该分布下生成每个完整合成样本，并采用同一估计程序。统计量可以是参数估计、标准化估计量、指定原假设下的似然比或非线性政策函数。每项选择均有自己的参考分布。原始估计值的直方图不能自动用作似然比临界值。</p>
+<p>自助重复次数控制另一项蒙特卡洛不确定性。若用 <span class="math inline">\(B\)</span> 次独立重复估计拒绝概率或覆盖概率 <span class="math inline">\(p\)</span>，二项标准误为 <span class="math inline">\(\sqrt{\frac{p(1-p)}{B}}\)</span>。因此，报告接近名义水平的覆盖率时，必须同时给出模拟不确定性。若某些重复无法产生可靠估计，必须保留其数量和失败机制。使用原模型和更稳健的数值设定重新计算这些重复，可以提高可靠性。删除它们会改变所汇总统计实验的样本。</p>
+<p>在设定有误时，概率极限可描述为期望预测对数评分的最优值。作为简单标量例子，设所维持模型族为 <span class="math inline">\(N(\mu,q)\)</span>，真实观测具有有限均值 <span class="math inline">\(m\)</span> 和方差 <span class="math inline">\(v&gt;0\)</span>。略去常数，其期望高斯负对数似然为 <span class="math display">\[\frac12\log q+\frac{v+(m-\mu)^2}{2q}.\]</span>。最小化先得到 <span class="math inline">\(\mu=m\)</span>，再得到 <span class="math inline">\(q=v\)</span>。对满足所述有限矩条件的非高斯分布，该目标匹配其前两阶矩。高斯模型的信息恒等式会失效，因为得分方差涉及真实四阶矩。在其正则条件下，夹心协方差处理这一抽样差异。</p>
+<p>在受约束的结构模型族内，均值与协方差共享跨方程限制。伪真参数平衡它们偏离数据的程度，而未建模的测量变异可能进入可用的扰动通道。数值精度描述的是在所选得分准则下该拟合模型成员的性质。若要解释其政策效应，应在求解干预之前明确传导机制与不变性条件。</p>
+<h2 id="nested-solution-and-constrained-estimation"><span class="section-number">12.5</span> 嵌套求解与约束估计</h2>
+<p>在嵌套估计中，每个候选参数先进入均衡求解器，再进入观测密度计算。邻近的已接受解可以用来初始化下一步的稳态或均衡系数计算。计算似然前应先核验当前均衡及其所属分支。这一流程利用热启动减少计算量，同时保留与每个候选参数相对应的完整模型。</p>
+<p>另一种方法将均衡系数或配置作为优化变量，并将定义它们的方程施加为约束。约束精确满足时，这一数学规划表达改变数值组织方式，不改变统计准则 <span class="citation" data-cites="SuJudd2012">(<a href="ch12.html#ref-SuJudd2012" role="doc-biblioref">Su and Judd 2012</a>)</span>。除非近似均衡误差相对于统计尺度得到控制，否则近似均衡拟合定义另一个估计量。应以经济单位报告约束残差，以评估其对似然的影响。</p>
+<p>在小模型中，这两种方法可以相互独立核对。在相同参数域和初始条件下，嵌套实现与约束实现应在最大化准则和经济解上保持一致。差异会揭示导数错误、宽松约束或局部优化失败。稀疏性、日期数量和均衡求解成本决定计算比较。</p>
+<p>标准化新息用于评估似然声称描述的条件分布。序列相关提示遗漏动态；方差的系统变化提示未建模波动率；较强不对称性或厚尾对高斯假设提出疑问。这些检验均与模型观测分布比较。若模型经常报告过多或过少不确定性，较小原始预测误差可以与较差密度预测同时存在。</p>
+<p>预测评估应保留时间顺序。先用初始样本估计模型，再仅使用每次预测之前可用的信息，预测或评价后续观测。应说明参数保持固定，还是在扩展窗口上重新估计。在这一练习中，不能以完整样本估计的平滑状态替代实时滤波状态。数据修订和测量定义改变也会改变预测日期可知的信息。</p>
+<p>进行结构解释时，应检验未作为目标的经济推论。若似然依靠较大测量误差方差拟合产出增长，它对技术的学习可能很少。支出冲击与生产率冲击之间不合理的波动分配也能匹配平均持续性。解释既依赖整体密度评分，也依赖这些潜在限制。</p>
+<p>极值估计量的一致性同样需要区分总体前提与数值前提。在紧参数集上，假设平均准则依概率一致收敛到连续函数，且该函数在 <span class="math inline">\(\theta_0\)</span> 处具有唯一最大值。假设实际达到的平均准则与其最大值相差不超过 <span class="math inline">\(o_p(1)\)</span>。对 <span class="math inline">\(\theta_0\)</span> 的任意邻域，连续性与紧性使总体最大值与邻域外最大值之间存在严格正间隔。一致收敛与近似最大化使选择邻域外参数的概率逐渐趋零。这是 <span class="citation" data-cites="NeweyMcFadden1994">Newey and McFadden (<a href="ch12.html#ref-NeweyMcFadden1994" role="doc-biblioref">1994</a>)</span> 中的基本一致性论证。</p>
+<p>优化器可以停在平均准则仍与全局最大值有间隔的局部最大值，也可以停在参数不稳定、准则差异极小的平坦区域。多个起点、解析基准、剖面和独立重新求值分别处理这一问题的不同部分。报告应说明哪项比较支持候选最优值、其参数域，以及均衡和密度计算的精度。</p>
+<p>约束表达必须重现相同经济方程。若政策系数 <span class="math inline">\(s\)</span> 为变量，并精确施加 <span class="math inline">\(F(s,\theta)=0\)</span>，则在该约束集上最大化 <span class="math inline">\(L(\theta,s)\)</span>，当每个 <span class="math inline">\(\theta\)</span> 都具有同一个指定的唯一 <span class="math inline">\(s(\theta)\)</span> 时，与嵌套问题等价。两种表达中的多分支问题均需要均衡选择规则。有限约束容差允许近似配置。它们通过观测规律对配置的敏感性影响准则，因此，通用可行性范数需要转化为经济与似然单位。</p>
+<p>似然评估从拟合模型下的标准化新息开始。对乔列斯基因子 <span class="math inline">\(F_t=L_tL_t'\)</span>，定义 <span class="math inline">\(z_t=L_t^{-1}e_t\)</span>。在已知正确参数和高斯性下，这些向量的坐标跨期相互独立，服从标准正态分布。估计参数改变其有限样本分布，参数模拟可以重现这一估计效应。序列相关、离散程度变化和尾部差异分别对应拟合预测分布中的不同限制。</p>
+<p>进行样本外保留比较时，应为所有模型规定相同的预测目标、数据修订版本、评估日期与评分规则。平方误差评估条件均值，密度评分则同时评估位置与离散度。沿 GDP 示例所用的共同样本切分同时执行这两项比较，其结果分别回答各自评分规则对应的预测问题。</p>
+<h2 id="python-workshop-a-reproducible-recovery-study"><span class="section-number">12.6</span> Python实践：可复现的恢复研究</h2>
+<p>从条件自回归似然开始本工作坊，将其数值最大值与<a href="ch12.html#eq:12-ar1-mle" data-reference-type="eqref" data-reference="eq:12-ar1-mle" title="Printed PDF page 191">(12.3)</a>比较。在同一样本上，利用指定的初始分布计算平稳似然。随后在已知参数下重复模拟，展示随着持续性与样本长度变化，初始化方式如何影响两者的比较。由于数据生成过程已知，这直接检验了似然计算的准确性。</p>
+<p>接着，对RBC模拟使用第 <a href="ch11.html#ch:11" data-reference-type="ref" data-reference="ch:11" title="Printed PDF page 171">11</a> 章的状态空间似然。在每个候选参数处重建均衡解和平稳协方差。估计实验规定的冲击参数向量，将信息较弱的结构输入外部固定。使用若干起点，计算剖面，将曲率区间与参数自助分布比较。在重复模拟样本中评估偏差与区间覆盖率，并报告蒙特卡洛不确定性。</p>
+<p>扩展到观测数据时，应随结果保存数据来源、数据版本、变换、固定测量误差假设及估计日期。选定的产出增长序列与固定测量假设为这一应用定义受约束的观测数据似然。</p>
+<p>实践第一阶段可以用精确求和核对。保存条件自回归的残差平方和、回归量平方和、闭式估计、数值估计、梯度和目标差异。由此可将差异追溯至概率约定或优化。使用同一闭式密度和相同纳入日期重新计算数值候选值。这一比较在匹配的似然约定下核对有限样本最大化准则。</p>
+<p>第二阶段将实验扩展到结构状态空间似然。在每个候选参数处，重建稳态和政策系数，计算初始协方差，并使用保留的观测掩码运行滤波器。在最优值附近及各剖面点采用更严格数值容差比较似然。仅当每个固定目标值处的干扰参数优化可靠时，剖面才有意义。数值失败会产生人工间断或峰值，看起来像经济条件所排除的区域。</p>
+<p>对政策量，应在每个用于不确定性计算的自助估计值或参数抽样值处重新计算完整干预。在各次计算中固定改革的融资规则和信息假设。若某个抽样值下该改革的均衡未定义，应记录参数域失败，并判断预期政策问题允许怎样处理。静默删除会使所报告政策分布条件于反事实成功求解。因此，估计、推断程序与经济实验通过明确的可行性和观测规则保持联系。</p>
+<p>似然比计算同样对约束最大值的数值误差敏感。设精确的无约束与有约束最大值各自的近似误差界为 <span class="math inline">\(\epsilon\)</span>。二者之差的误差至多为 <span class="math inline">\(2\epsilon\)</span>，两倍对数似然比的误差至多为 <span class="math inline">\(4\epsilon\)</span>。若经济结论取决于接近临界值的统计量，这一误差可能具有实质影响。对两个最大值采用更严格核对，比报告以参数单位表示的一般优化容差更有信息。剖面的每个用于定义端点的候选值都需要同样核对。</p>
+<p>目标尺度改变优化报告，不改变精确最大化解。将总对数似然除以 <span class="math inline">\(T\)</span>，其梯度与海森矩阵都除以 <span class="math inline">\(T\)</span>。平均准则的逆海森矩阵估计每项观测信息的逆，计算协方差时还需除以 <span class="math inline">\(T\)</span>。总准则的逆海森矩阵已经具有估计量协方差的尺度。软件报告应说明优化的是哪种目标。否则，同一个导数矩阵可能因错误地额外加入样本量因子而被误解。</p>
+<p>似然作为准似然使用时，得分协方差需要一个依赖模型。在正确设定的条件密度下，得分为鞅差，跨期得分协方差为零。在设定有误时，得分可能存在序列依赖。此时，夹心中间矩阵是包含滞后项的得分长期协方差。只使用同期外积可能低估或高估伪真目标周围的离散程度。考虑依赖性的估计量或经论证的区块重抽样程序，可以处理这一抽样问题，同时保持拟合模型所假设的结构机制。</p>
+<p>长期政策量可以放大原本满足正则条件的参数不确定性。对标量响应和 <span class="math inline">\(\tau=\frac{s}{1-\rho}\)</span>，取 <span class="math inline">\(\rho&lt;1\)</span>，其导数为 <span class="math inline">\(\frac{\partial\tau}{\partial s}=\frac1{1-\rho}\)</span> 和 <span class="math inline">\(\frac{\partial\tau}{\partial\rho}=\frac{s}{(1-\rho)^2}\)</span>。接近高持续性时，第二个导数的绝对值使持续性不确定性尤其重要。德尔塔方差包含持续性与尺度估计之间的协方差，该项可以抵消或强化各自贡献。对各坐标分别应用标准误再相加响应范围，会遗漏该协方差及函数的曲率。</p>
+<p>对定义在所保留参数域上的反事实，在通常的内部似然比条件下，假设约束优化器可靠且政策梯度非零。若目标跨政策制度发生不连续变化，推断问题必须处理这一参数域变化。施加 <span class="math inline">\(\tau(\theta)=t\)</span>，在每个候选 <span class="math inline">\(t\)</span> 处最大化似然，即可对政策目标作剖面化。这一过程跟随具有经济意义的干扰参数调整，并可揭示：单个参数值存在脊线时，乘数仍可能得到紧密约束。</p>
+<p>预测比较还应保留拟合状态的不确定性。一步密度预测对给定训练历史的潜在状态积分。以使用留出观测得到的单个平滑状态替代，会泄漏未来信息，并改善表观表现。只代入滤波均值而不纳入协方差，会遗漏状态不确定性，产生过度集中的预测密度。卡尔曼预测似然同时使用均值与协方差，可直接维持所指定的预测实验。</p>
+<p>估计结束时，点估计对应于指定定义域上使观测密度最大化的参数；置信区间来自所选的曲率、夹心、剖面或重抽样程序；政策效应则来自在相应不变性假设下求得的干预解。独立的密度检验与容差比较按与这些结论相关的单位确立数值精度。</p>
+<figure id="fig:round2-12" data-latex-placement="tbp">
+<img src="../../../results/figures/recovery_likelihood_profile.svg" alt="模拟数据：基于单个恢复样本并在其余坐标上重新优化的六坐标 RBC 似然剖面。虚线水平为常规单参数似然比参考。">
+<figcaption><strong>图 12.1.</strong> 模拟数据：由单个恢复样本得到的六维 RBC 似然剖面图，其中每次固定一个坐标并重新优化其余坐标。虚线水平为常规单参数似然比参考线。</figcaption>
+</figure>
+<h2 id="further-reading"><span class="section-number">12.7</span> 延伸阅读</h2>
+<p><span class="citation" data-cites="NeweyMcFadden1994">Newey and McFadden (<a href="ch12.html#ref-NeweyMcFadden1994" role="doc-biblioref">1994</a>)</span> 给出一般极值估计框架。<span class="citation" data-cites="White1982">White (<a href="ch12.html#ref-White1982" role="doc-biblioref">1982</a>)</span> 讨论设定有误时的最大似然。<span class="citation" data-cites="Hamilton1994">Hamilton (<a href="ch12.html#ref-Hamilton1994" role="doc-biblioref">1994</a>)</span> 发展时间序列似然方法，<span class="citation" data-cites="AnSchorfheide2007">An and Schorfheide (<a href="ch12.html#ref-AnSchorfheide2007" role="doc-biblioref">2007</a>)</span> 将其与估计的宏观均衡模型联系起来。<span class="citation" data-cites="NocedalWright2006">Nocedal and Wright (<a href="ch12.html#ref-NocedalWright2006" role="doc-biblioref">2006</a>)</span> 可用于核对这些估计量所依赖的数值优化。</p>
+<h2 id="exercises:ch12"><span class="section-number">12.8</span> 习题</h2>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 12.1（条件最大似然）。</strong></p>
+</div>
+<p><span id="ex:12-1" data-label="ex:12-1"></span><span class="sans-serif">[D] 难度 2</span> 推导 <a href="ch12.html#eq:12-ar1-mle" data-reference-type="eqref" data-reference="eq:12-ar1-mle" title="Printed PDF page 191">(12.3)</a> 及 <span class="math inline">\(\rho\)</span> 的剖面对数似然。说明这些公式给出内部有限最大值的条件，并解释施加平稳性约束时的变化。</p>
+<p><a href="../answers/ch12.html#answer:12-1" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 12.2（密度变换）。</strong></p>
+</div>
+<p><span id="ex:12-2" data-label="ex:12-2"></span><span class="sans-serif">[D] 难度 2</span> 计算 <a href="ch12.html#eq:12-fiscal-jacobian" data-reference-type="eqref" data-reference="eq:12-fiscal-jacobian" title="Printed PDF page 192">(12.6)</a> 中的行列式。若原始密度针对 <span class="math inline">\((\log A,\log\eta)\)</span> 指定，推导 <span class="math inline">\((y,G)\)</span> 的密度，并解释其雅可比的哪一部分依赖 <span class="math inline">\(\psi\)</span> 和 <span class="math inline">\(\gamma\)</span>。</p>
+<p><a href="../answers/ch12.html#answer:12-2" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 12.3（信息与变换）。</strong></p>
+</div>
+<p><span id="ex:12-3" data-label="ex:12-3"></span><span class="sans-serif">[D] 难度 1</span> 假设 <span class="math inline">\(v\in\R\)</span>、<span class="math inline">\(q=e^v\)</span>，某个内部估计的方差估计为 <span class="math inline">\(V_v\)</span>。给出 <span class="math inline">\(\widehat q\)</span> 的德尔塔方法方差，以及通过变换 <span class="math inline">\(v\)</span> 的对称区间得到的正值置信区间。这两种区间为什么通常不同？</p>
+<p><a href="../answers/ch12.html#answer:12-3" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 12.4（自助法设计）。</strong></p>
+</div>
+<p><span id="ex:12-4" data-label="ex:12-4"></span><span class="sans-serif">[C] 难度 2</span> 某研究者采用平稳卡尔曼初始化估计冲击持续性，自助模拟从零初始状态开始，并删除所有优化失败的重复。指出两个问题，并为所维持的稳定内部模型给出完整修正后的参数自助程序。</p>
+<p><a href="../answers/ch12.html#answer:12-4" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 12.5（高斯自回归中的信息）。</strong></p>
+</div>
+<p><span id="ex:12-5" data-label="ex:12-5"></span><span class="sans-serif">[D] 难度 2</span> 在平稳内部高斯自回归下，推导 <span class="math inline">\((\rho,q)\)</span> 的一期得分及信息矩阵 <a href="ch12.html#eq:12-rev-ar-information" data-reference-type="eqref" data-reference="eq:12-rev-ar-information" title="Printed PDF page 196">(12.10)</a>。使用新息独立性和正态二阶、三阶及四阶矩。说明基于 <span class="math inline">\(T\)</span> 次转移的估计量所对应的协方差尺度。</p>
+<p><a href="../answers/ch12.html#answer:12-5" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 12.6（近似似然最大化）。</strong></p>
+</div>
+<p><span id="ex:12-6" data-label="ex:12-6"></span><span class="sans-serif">[D] 难度 2</span> 假设在可行集上一致满足 <span class="math inline">\(|\widetilde\ell-\ell|\leq\epsilon\)</span>，且精确与近似最大值均存在。证明 <span class="math inline">\(2\epsilon\)</span> 损失界。若精确负对数似然强凸，曲率至少为 <span class="math inline">\(m\)</span>，推导相应距离界。解释沿平坦脊线为什么无法得到有用的距离界。</p>
+<p><a href="../answers/ch12.html#answer:12-6" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 12.7（非高斯分布的高斯近似）。</strong></p>
+</div>
+<p><span id="ex:12-7" data-label="ex:12-7"></span><span class="sans-serif">[D] 难度 2</span> 设独立观测的均值为 <span class="math inline">\(m\)</span>，正方差为 <span class="math inline">\(v\)</span>，四阶矩有限。拟合均值与方差均自由的高斯密度。推导其总体似然目标。对均值已知时的方差估计量，用四阶中心矩表示其渐近方差，并与高斯信息公式比较。</p>
+<p><a href="../answers/ch12.html#answer:12-7" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 12.8（剖面与切片曲率）。</strong></p>
+</div>
+<p><span id="ex:12-8" data-label="ex:12-8"></span><span class="sans-serif">[D] 难度 2</span> <span class="math inline">\((a,\lambda)\)</span> 的局部负海森矩阵为 <span class="math inline">\(\left(\begin{smallmatrix}9&amp;6\\6&amp;9\end{smallmatrix}\right)\)</span>。推导沿剖面的干扰参数移动、标量曲率，以及剖面标准误与切片标准误之比。给出标量光滑重参数化下的似然比集合，并将其不变性与对称沃尔德区间比较。</p>
+<p><a href="../answers/ch12.html#answer:12-8" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<p><a href="../answers/ch12.html#answers:ch12">阅读参考答案。</a></p>
+<h2 class="unnumbered" id="bibliography">参考文献</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-AnSchorfheide2007" class="csl-entry" role="listitem">
+An, Sungbae, and Frank Schorfheide. 2007. <span>“<span>Bayesian</span> Analysis of <span>DSGE</span> Models.”</span> <em>Econometric Reviews</em> 26 (2–4): 113–72. <a href="https://doi.org/10.1080/07474930701220071">https://doi.org/10.1080/07474930701220071</a>.
+</div>
+<div id="ref-Hamilton1994" class="csl-entry" role="listitem">
+Hamilton, James D. 1994. <em>Time Series Analysis</em>. Princeton University Press.
+</div>
+<div id="ref-NeweyMcFadden1994" class="csl-entry" role="listitem">
+Newey, Whitney K., and Daniel McFadden. 1994. <span>“Large Sample Estimation and Hypothesis Testing.”</span> Chap. 36 in <em>Handbook of Econometrics</em>, edited by Robert F. Engle and Daniel L. McFadden, vol. 4. Elsevier. <a href="https://doi.org/10.1016/S1573-4412(05)80005-4">https://doi.org/10.1016/S1573-4412(05)80005-4</a>.
+</div>
+<div id="ref-NocedalWright2006" class="csl-entry" role="listitem">
+Nocedal, Jorge, and Stephen J. Wright. 2006. <em>Numerical Optimization</em>. 2nd ed. Springer. <a href="https://doi.org/10.1007/978-0-387-40065-5">https://doi.org/10.1007/978-0-387-40065-5</a>.
+</div>
+<div id="ref-SuJudd2012" class="csl-entry" role="listitem">
+Su, Che-Lin, and Kenneth L. Judd. 2012. <span>“Constrained Optimization Approaches to Estimation of Structural Models.”</span> <em>Econometrica</em> 80 (5): 2213–30. <a href="https://doi.org/10.3982/ECTA7925">https://doi.org/10.3982/ECTA7925</a>.
+</div>
+<div id="ref-White1982" class="csl-entry" role="listitem">
+White, Halbert. 1982. <span>“Maximum Likelihood Estimation of Misspecified Models.”</span> <em>Econometrica</em> 50 (1): 1–25. <a href="https://doi.org/10.2307/1912526">https://doi.org/10.2307/1912526</a>.
+</div>
+</div>
+</article>
+<nav class="page-turns" aria-label="继续阅读"><a rel="prev" href="ch11.html"><span>上一章</span>状态空间模型与卡尔曼似然</a><a rel="next" href="ch13.html"><span>下一章</span>贝叶斯估计与后验诊断</a></nav><footer class="reader-footer"><a href="../index.html">全部章节</a><a href="ch12.html#main">返回顶部</a><p>支持中英文与离线阅读。</p><div class="creator-credit"><span class="credit-lead">由</span> <strong>Jiacheng Zheng</strong><span class="credit-suffix"> 制作</span> <a href="https://karcen.github.io/zhengjiacheng.github.io/" target="_blank" rel="noopener"><strong>联系我</strong></a></div></footer></main>
+<aside class="on-this-page" aria-label="本页目录"><h2>本页目录</h2><nav><ol><li class="toc-level-2"><a href="ch12.html#what-probability-model-is-being-maximized">最大化的是哪个概率模型？</a></li><li class="toc-level-2"><a href="ch12.html#inverting-a-structural-model-requires-a-jacobian">结构模型的求逆需要雅可比</a></li><li class="toc-level-2"><a href="ch12.html#finding-and-checking-a-maximum">寻找并核对最大值</a></li><li class="toc-level-2"><a href="ch12.html#profiles-boundaries-and-bootstrap-inference">剖面、边界与自助法推断</a></li><li class="toc-level-2"><a href="ch12.html#nested-solution-and-constrained-estimation">嵌套求解与约束估计</a></li><li class="toc-level-2"><a href="ch12.html#python-workshop-a-reproducible-recovery-study">Python实践：可复现的恢复研究</a></li><li class="toc-level-2"><a href="ch12.html#further-reading">延伸阅读</a></li><li class="toc-level-2"><a href="ch12.html#exercises:ch12">习题</a></li><li class="toc-level-2"><a href="ch12.html#bibliography">参考文献</a></li></ol></nav></aside></div><p class="visually-hidden" id="reader-status" role="status" aria-live="polite"></p></body></html>

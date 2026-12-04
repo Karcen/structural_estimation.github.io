@@ -1,0 +1,65 @@
+\chapter{Using and modifying the Python companion}
+\label{app:python}
+\section{A calculation has several distinct objects}
+The package separates economic parameters, a solved policy or equilibrium,
+observations, an estimation criterion, and a computed result. For example,
+\codepath{rbc.RBCParameters} defines the maintained calibration;
+\codepath{rbc.solve} obtains a stable coefficient system;
+\codepath{rbc.simulate} produces explicitly simulated observations;
+and \codepath{inference.fit_rbc} estimates four parameters from those observations.
+After changing parameters, recompute the solution before generating a
+counterfactual. Each saved solution retains the parameters used to construct it.
+
+The recovery design fixes positive Gaussian measurement noise and
+estimates four shock-process parameters, retaining each optimization start
+with its likelihood and convergence status.
+
+For the executable recovery example and its computational settings, see \codepath{docs/REPRODUCE.md}.
+
+
+\section{Module map}
+\begin{longtable}{p{.26\textwidth}p{.66\textwidth}}
+\toprule Module & Main operations\\\midrule
+\codepath{growth} & Solow accumulation, Ramsey perfect foresight, and a log-utility Bellman benchmark.\\
+\codepath{rbc} & Steady state, endogenous-hours local equilibrium, IRFs, covariance, and simulation.\\
+\codepath{statespace} & Gaussian filtering and smoothing, missing observations, systematic resampling, and bootstrap filtering.\\
+\codepath{inference} & RBC likelihood and multistart MLE, moment matching, finite differences, Metropolis sampling, rank-normalized chain diagnostics.\\
+\codepath{observed} & Restricted GDP-growth measurement system, training-sample estimation, and held-out forecast comparison.\\
+\codepath{heterogeneity} & EGM, lottery transport, stationary capital clearing, household transitions, sequence derivatives and linear equilibrium closure.\\
+\codepath{aggregate_risk} & Coarse Krusell--Smith household and aggregate forecasting-rule iteration.\\
+\codepath{applications} & NK responses, fiscal public capital, deterministic adjustment, matching, and firm entry/exit.\\
+\bottomrule
+\end{longtable}
+The sequence-space laboratory differentiates the one-asset household and
+distribution block, then closes a linear capital-market system. The HANK
+chapter develops the nominal, labor, and fiscal equations that complete a
+monetary model.
+
+\section{Reproduction and extensions}
+\input{../results/round2_release_tag}
+
+Environment setup, data acquisition, numerical runs, and build commands appear in \codepath{docs/REPRODUCE.md}.
+
+An extension defines the restriction being changed and the economic question
+that change answers.
+Examples include allowing a second household asset, replacing an AR(1)
+technology process, estimating measurement noise, changing a government budget
+rule, or extending a terminal horizon. Compare the affected equilibrium
+conditions, identification diagnostics, and policy outcomes.
+
+\section{Numerical interpretation}
+A local RBC solution uses log deviations; its IRFs are multiplied by 100 for
+percentage deviations. NK inflation and interest rates are quarterly log-rate
+objects multiplied by 400 for annualized percentage points. Household saving
+returns are net returns, and the discrete borrowing constraint is enforced
+before distribution transport. The matching laboratory uses
+continuous-time hazards. Transferring a calibration between these examples
+requires converting its units and decision dates.
+
+The perfect-foresight solver fixes a terminal steady state. Check a longer
+horizon before interpreting a late transition response. The Aiyagari laboratory
+uses a bounded asset grid. Its top-grid mass and interior Euler errors accompany
+market clearing. The Euler diagnostics assess household optimality, the top-grid
+mass assesses the numerical support, and the market residual assesses aggregate
+consistency. The KS laboratory checks the household policy,
+forecasting-law iteration, and realized forecast errors separately.

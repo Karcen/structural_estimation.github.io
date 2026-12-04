@@ -1,0 +1,62 @@
+\section{Training design, inference error, and adaptive refinement}
+\label{sec:ch26-design-training}
+\label{sec:ch26-error-propagation}
+\label{sec:ch26-active-learning}
+
+A training design for discount factors and income-risk parameters must cover combinations that produce different wealth distributions. Good marginal coverage alone can miss an interaction near a borrowing constraint or a weakly identified direction. The design therefore needs both broad exploration and accurate exact solves in the region used by estimation.
+
+
+For a $d$-dimensional parameter space with box constraints
+$\theta \in [\theta_{\min}, \theta_{\max}]$, Latin hypercube sampling (LHS)
+provides a space-filling design with better coverage than simple random sampling.
+In a Latin hypercube with $N$ points, the $[0,1]^d$ unit cube is divided into
+$N$ equally spaced intervals along each dimension, and exactly one point occupies each one-dimensional stratum in each coordinate. This is marginal stratification, not one point in every joint cell. This ensures that the
+marginal distribution of training points is uniform along each parameter dimension,
+preventing the clustering that occurs with independent uniform sampling.
+
+For $d = 10$ parameters and $N = 1000$ training points, there are $N^{10}$ joint stratum cells and only $N$ points. LHS stratifies each marginal. Those marginal constraints leave most joint interaction cells unvisited. The improvement in coverage is most pronounced in
+low dimensions; in high dimensions, space-filling in the joint sense requires
+more sophisticated designs.
+
+
+The training budget is chosen against a validation target. \citet{Creel2017}
+uses neural networks to map simulated summary statistics to parameters;
+its experiments provide model-specific training designs. For a new application,
+hold out parameter points and relevant policy cases, fit at successively larger
+training budgets, and compare approximation, parameter, and policy errors.
+Record the exact-solve cost as well as the network's fitting and evaluation costs.
+
+Use a separate validation set to choose the budget and architecture. Preserve
+an untouched test set for the final comparison, including the parameter region
+used by estimation and the counterfactuals reported in the study. Increase the
+budget or revise the design where these checks reveal economically relevant error.
+
+
+Uniform coverage over the prior support\idx{support} can waste training budget on parameter
+regions that are unlikely given the data. A preliminary GMM estimate or inspection of the moment function can suggest
+where the posterior concentrates. A prior-informed design weights training
+points toward high-prior-density regions. A mixture design places a fraction of
+points uniformly over the prior support for coverage and a fraction in a tighter
+region around the preliminary estimate for accuracy near the posterior mode.
+
+
+After fitting the surrogate on $N$ training points, an independent held-out test set assesses accuracy under its specified sampling distribution. Repeated architecture selection on that set makes it a validation set; preserve a final untouched test set. The test mean squared error
+\begin{equation}
+    \text{MSE}_{\text{test}} = \frac{1}{N_{\text{test}}} \sum_{j=1}^{N_{\text{test}}}
+        \underbrace{\| g_\phi(\theta_j) - f(\theta_j) \|^2}_{\text{held-out prediction error}}
+\end{equation}
+measures how well the surrogate generalizes. A useful normalized metric is the
+relative error
+\begin{equation}
+    \text{RRMSE} = \underbrace{\sqrt{\frac{\text{MSE}_{\text{test}}}{\text{Var}(f)}}}_{\text{scale-normalized test error}}
+\end{equation}
+where $\text{Var}(f)$ is the variance of the moment vector over the test set.
+No universal relative-RMSE threshold guarantees inference accuracy. Compare errors in covariance-weighted moment or log-likelihood units, inspect sensitive parameter directions, and evaluate the exact model in the posterior region.
+
+
+Training accuracy is sensitive to the scale and shape of the input space. Parameters
+with very different natural scales (a discount factor near 0.99 and a risk aversion
+coefficient near 2) should be normalized before training. A standard transformation
+maps each parameter to $[0,1]$ using its prior bounds. For parameters with highly
+skewed priors, a log transformation before normalization can improve surrogate
+accuracy by stretching the region of high prior density. Store this transformation with the training design. Apply it to structural parameters before passing them to the surrogate; apply the inverse when reporting structural coordinates or sending normalized design points to the reference economic solver.

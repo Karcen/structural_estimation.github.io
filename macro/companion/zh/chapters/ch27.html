@@ -1,0 +1,219 @@
+<!doctype html>
+
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="宏观经济学结构估计教材：正文、习题、参考答案与 Python 交互实验。"><title>模型评估与政策不确定性 | 宏观经济学中的结构估计</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="../../assets/vendor/katex/katex.min.js"></script><script defer src="../../assets/locale.js"></script><script defer src="../../assets/reader.js"></script>
+</head><body class="reader-page" data-chapter="27"><a class="skip-link" href="ch27.html#main">跳至正文</a>
+<header class="mobile-bar"><button class="icon-button" data-open-nav aria-controls="reading-sidebar" aria-expanded="false">目录</button><a href="../index.html">宏观经济学</a><a href="../../../interactive_html/index.html?lang=zh">课程</a><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch27.html">English</a></header>
+<aside class="reading-sidebar" id="reading-sidebar" aria-label="教材导航">
+  <div class="sidebar-top"><a class="book-home" href="../index.html">宏观经济学中的 <br><span>结构估计</span></a><button class="nav-close icon-button" type="button" data-close-nav aria-label="关闭教材导航">×</button></div>
+  <div class="sidebar-language"><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch27.html">English</a></div><label class="nav-search-label" for="nav-search">查找章节</label><input class="nav-search" id="nav-search" type="search" placeholder="章名或篇名" autocomplete="off" data-nav-search>
+  <p class="visually-hidden" role="status" data-nav-status></p><nav class="chapter-navigation" aria-label="章节"><details class="nav-part"><summary>问题、测量与均衡</summary><ol><li data-nav-item data-search="Structural questions and policy experiments Questions, measurement, and equilibrium 结构问题与政策实验 问题、测量与均衡 结构研究的对象 一个财政实验的完整推导 为什么均衡观测需要识别限制 从证据到估计后的实验 闭合政策预算与选择证据 数值工作坊：先恢复参数，再进行应用 延伸阅读 习题 参考文献"><a href="ch01.html"><span class="nav-number">01</span><span>结构问题与政策实验</span></a></li><li data-nav-item data-search="Macroeconomic data and measurement Questions, measurement, and equilibrium 宏观数据与测量 问题、测量与均衡 模型的核算边界 存量、流量与时间单位 构造的状态：资本与生产率 观测方程是一种统计模型 趋势、周期与信息日期 数值工作坊：测量审计 延伸阅读 习题 参考文献"><a href="ch02.html"><span class="nav-number">02</span><span>宏观数据与测量</span></a></li><li data-nav-item data-search="Growth and dynamic optimization Questions, measurement, and equilibrium 增长与动态优化 问题、测量与均衡 资源、增长与收敛 最优储蓄与无穷远处的边界 递归选择与精确解 增长、税收与平稳数量的识别内容 连续时间与数值步长 数值工作坊：三项独立求解核对 延伸阅读 习题 参考文献"><a href="ch03.html"><span class="nav-number">03</span><span>增长与动态优化</span></a></li><li data-nav-item data-search="Competitive equilibrium, welfare, and generations Questions, measurement, and equilibrium 竞争均衡、福利与世代 问题、测量与均衡 竞争交易与资源核算 私人状态与递归一致性 效率、社会权重与福利单位 有限寿命、储蓄与代际政策 分配归宿与政策总体 数值工作坊：均衡与世代核算 延伸阅读 习题 参考文献"><a href="ch04.html"><span class="nav-number">04</span><span>竞争均衡、福利与世代</span></a></li><li data-nav-item data-search="Uncertainty and recursive macroeconomics Questions, measurement, and equilibrium 不确定性与递归宏观经济学 问题、测量与均衡 信息、可容许计划与充分状态 概率转移与平稳风险 状态依存选择、资产价格与保险 贝尔曼迭代与数值证书 精确增长、预防性储蓄与可观测风险 数值工作坊：已知答案的期望计算 延伸阅读 习题 参考文献"><a href="ch05.html"><span class="nav-number">05</span><span>不确定性与递归宏观经济学</span></a></li></ol></details><details class="nav-part"><summary>宏观经济模型求解</summary><ol><li data-nav-item data-search="Local solutions and determinacy Solving macroeconomic models 局部解与均衡确定性 宏观经济模型求解 时序、稳态与导数单位 稳定路径与投影条件 广义矩阵束 RBC 政策与归一化脉冲反应 可观测矩与近似阶数 数值工作坊：先求解，再检验近似 延伸阅读 习题 参考文献"><a href="ch06.html"><span class="nav-number">06</span><span>局部解与均衡确定性</span></a></li><li data-nav-item data-search="Global methods and endogenous grids Solving macroeconomic models 全局方法与内生网格 宏观经济模型求解 储蓄问题与数值定义域 近似、政策评价与政策改进 内生节点与借贷约束分支 条件风险与期望精度 决策误差与估计误差 数值工作坊：控制精度的方法比较 延伸阅读 习题 参考文献"><a href="ch07.html"><span class="nav-number">07</span><span>全局方法与内生网格</span></a></li><li data-nav-item data-search="Transition paths and occasionally binding constraints Solving macroeconomic models 转移路径与偶尔绑定约束 宏观经济模型求解 宣布、继承状态与实验 有限边值问题与尾部 打靶法、稀疏系统与延续法 不可逆性与资本边际价值 互补区域、识别与价格 数值工作坊：求解路径与不等式 延伸阅读 习题 参考文献"><a href="ch08.html"><span class="nav-number">08</span><span>转移路径与偶尔绑定约束</span></a></li></ol></details><details class="nav-part"><summary>识别与统计推断</summary><ol><li data-nav-item data-search="Identification in structural macroeconomics Identification and statistical inference 结构宏观经济学中的识别 识别与统计推断 识别的对象是观测规律 联立决定的财政例子 完整的观测等价 局部导数与弱信息 弱识别与矩反演置信集合 测量、冲击与政策不变性 Python 工作坊：诊断脊线 延伸阅读 习题 参考文献"><a href="ch09.html"><span class="nav-number">09</span><span>结构宏观经济学中的识别</span></a></li><li data-nav-item data-search="Calibration, GMM, and simulated moments Identification and statistical inference 校准、广义矩估计与模拟矩 识别与统计推断 校准是一个经济逆问题 从经济限制到 GMM 模拟矩方法 间接推断与目标选择 Python 实践：受控的矩实验 用最小距离法匹配脉冲响应 RBC与新凯恩斯模型的受控比较 延伸阅读 习题 参考文献"><a href="ch10.html"><span class="nav-number">10</span><span>校准、广义矩估计与模拟矩</span></a></li><li data-nav-item data-search="State-space models and the Kalman likelihood Identification and statistical inference 状态空间模型与卡尔曼似然 识别与统计推断 从均衡动态到测量 预测与高斯条件分布 新息似然 预测及预测不确定性的来源 平滑使用完整样本 Python实践：似然与学习检验 延伸阅读 习题 参考文献"><a href="ch11.html"><span class="nav-number">11</span><span>状态空间模型与卡尔曼似然</span></a></li><li data-nav-item data-search="Maximum likelihood and frequentist uncertainty Identification and statistical inference 最大似然与频率学派不确定性 识别与统计推断 最大化的是哪个概率模型？ 结构模型的求逆需要雅可比 寻找并核对最大值 剖面、边界与自助法推断 嵌套求解与约束估计 Python实践：可复现的恢复研究 延伸阅读 习题 参考文献"><a href="ch12.html"><span class="nav-number">12</span><span>最大似然与频率学派不确定性</span></a></li><li data-nav-item data-search="Bayesian estimation and posterior diagnostics Identification and statistical inference 贝叶斯估计与后验诊断 识别与统计推断 后验及其经济支撑集 先验、单位与变换 从后验比率得到Metropolis–Hastings 预测检验与识别 后验政策分析与模型证据 边际似然的精确先验宽度实验 Python实践：从精确后验到RBC后验 延伸阅读 习题 参考文献"><a href="ch13.html"><span class="nav-number">13</span><span>贝叶斯估计与后验诊断</span></a></li><li data-nav-item data-search="Nonlinear filtering and particle methods Identification and statistical inference 非线性滤波与粒子方法 识别与统计推断 超出高斯分布的滤波问题 重要性采样与序贯权重 无偏似然与有偏对数似然 非线性详例：随机波动率 固定样本下的粒子对数似然方差测量 粒子参数估计与平滑 Python实践：非线性估计之前的精确基准 延伸阅读 习题 参考文献"><a href="ch14.html"><span class="nav-number">14</span><span>非线性滤波与粒子方法</span></a></li></ol></details><details class="nav-part"><summary>结构宏观经济应用</summary><ol><li data-nav-item data-search="An estimated real business cycle model Structural macroeconomic applications 一个估计的真实经济周期模型 结构宏观经济应用 经济实验及其来源 稳态与增长约定 推导局部解 测量、恢复与识别 Python实践：求解、模拟、估计与评估 恢复与历史预测的数值证据 使用模拟测量的最大似然 独立模拟样本的后验 观测测量与留出预测 延伸阅读 习题 参考文献"><a href="ch15.html"><span class="nav-number">15</span><span>一个估计的真实经济周期模型</span></a></li><li data-nav-item data-search="New Keynesian models and monetary policy Structural macroeconomic applications 新凯恩斯模型与货币政策 结构宏观经济应用 RBC均衡框架的扩展 价格设定与菲利普斯曲线 政策规则与局部均衡确定性 什么识别货币政策参数？ 政策比较、福利与利率下限 Python实践：系数、根与干预 实践：估计简化三方程系统 延伸阅读 习题 参考文献"><a href="ch16.html"><span class="nav-number">16</span><span>新凯恩斯模型与货币政策</span></a></li><li data-nav-item data-search="Fiscal policy and the composition of public spending Structural macroeconomic applications 财政政策与公共支出构成 结构宏观经济应用 财政实验及其核算 偏好与公共服务价值 搜寻、工资支出与匹配剩余 可比乘数与再配置 教学经济中的生产性投资 识别与Python执行 延伸阅读 习题 参考文献"><a href="ch17.html"><span class="nav-number">17</span><span>财政政策与公共支出构成</span></a></li><li data-nav-item data-search="Deterministic policy experiments and Japan Structural macroeconomic applications 确定性政策实验与日本 结构宏观经济应用 历史实验、信息与继承状态 家庭价值、工时与税收日期 匹配流量、职位销毁与议价 作为双边界均衡的转移 定义并解释政策比较 Python执行与转移检验 延伸阅读 习题 参考文献"><a href="ch18.html"><span class="nav-number">18</span><span>确定性政策实验与日本</span></a></li><li data-nav-item data-search="Growth, development, and business cycle accounting Structural macroeconomic applications 增长、发展与经济周期核算 结构宏观经济应用 生产边界与残差生产率 增长与发展分解 投资价格与安装资本 原型楔子与条件实验 测量与机制评估 Python 执行与独立核算检查 延伸阅读 习题 参考文献"><a href="ch19.html"><span class="nav-number">19</span><span>增长、发展与经济周期核算</span></a></li><li data-nav-item data-search="Search, matching, and labor market estimation Structural macroeconomic applications 搜寻、匹配与劳动市场估计 结构宏观经济应用 劳动市场对象、风险率与匹配 价值、议价与稳态进入 比较静态与招聘效率 转移证据与结构识别 动态价值与财政干预 Python执行与闭式基准 延伸阅读 习题 参考文献"><a href="ch20.html"><span class="nav-number">20</span><span>搜寻、匹配与劳动市场估计</span></a></li></ol></details><details class="nav-part"><summary>异质性与分布动态</summary><ol><li data-nav-item data-search="Incomplete markets and household heterogeneity Heterogeneity and distributional dynamics 不完全市场与家庭异质性 异质性与分布动态 家庭风险、资产与市场机会 最优储蓄、约束与预防性动机 内生网格与经济误差检查 稳态债券与资本市场均衡 家庭证据与结构识别 Python执行与精确储蓄比较 延伸阅读 习题 参考文献"><a href="ch21.html"><span class="nav-number">21</span><span>不完全市场与家庭异质性</span></a></li><li data-nav-item data-search="Stationary distributions and aggregate transitions Heterogeneity and distributional dynamics 稳态分布与总量转移 异质性与分布动态 人口输运与矩保持 稳态、混合与残差证书 分布统计量与比较静态 已宣布改革与均衡转移路径 原始人群的转移福利 Python执行与分布检查 延伸阅读 习题 参考文献"><a href="ch22.html"><span class="nav-number">22</span><span>稳态分布与总量转移</span></a></li><li data-nav-item data-search="Aggregate risk and the Krusell--Smith method Heterogeneity and distributional dynamics"><a href="ch23.html"><span class="nav-number">23</span><span>总量风险与Krusell–Smith方法</span></a></li><li data-nav-item data-search="Sequence-space methods and HANK Heterogeneity and distributional dynamics 序列空间方法与HANK 异质性与分布动态 逐期家庭反应与消息 分布导数与假消息构造 均衡组合与资本时序 单资产货币经济及财政账户 传导渠道与结构推断 Python执行与局部均衡精度 延伸阅读 习题 参考文献"><a href="ch24.html"><span class="nav-number">24</span><span>序列空间方法与HANK</span></a></li><li data-nav-item data-search="Firm dynamics, misallocation, and environmental policy Heterogeneity and distributional dynamics 企业动态、资源错配与环境政策 异质性与分布动态 给定价格的生产与继续经营决策 进入、占用测度与行业规模 再配置基准与生产率计量 环境收费、技术采用与财政归宿 调度约束与可再生能源进入价值 估计、实现与政策比较 不可逆采用、选择与企业面板信息 延伸阅读 习题 参考文献"><a href="ch25.html"><span class="nav-number">25</span><span>企业动态、资源错配与环境政策</span></a></li></ol></details><details class="nav-part" open><summary>敏感性、政策评估与可复现性</summary><ol><li data-nav-item data-search="Derivatives, sensitivity, and surrogate models Sensitivity, policy assessment, and reproducibility 导数、敏感性与代理模型 敏感性、政策评估与可复现性 均衡映射与求导对象 残差、近似与经济精度预算 有限扰动与受控求导 自动导数、不动点与有效约束 近似误差如何进入估计与政策 代理与最终决策精度 均衡曲率与政策决策精度 延伸阅读 习题 参考文献"><a href="ch26.html"><span class="nav-number">26</span><span>导数、敏感性与代理模型</span></a></li><li data-nav-item data-search="Model assessment and policy uncertainty Sensitivity, policy assessment, and reproducibility 模型评估与政策不确定性 敏感性、政策评估与可复现性 哪些观测能评估拟合模型？ 预测分布与诊断比较 政策不变性与报告效应的识别 状态、冲击、参数与模型不确定性 预期损失、遗憾与信息价值 遵循证据的政策评估 明确有界模型模糊性下的政策选择 延伸阅读 习题 参考文献"><a href="ch27.html" aria-current="page"><span class="nav-number">27</span><span>模型评估与政策不确定性</span></a></li><li data-nav-item data-search="Reproducible structural macroeconomics Sensitivity, policy assessment, and reproducibility 可复现的结构宏观经济学 敏感性、政策评估与可复现性 结果及其依赖结构 快照、日期与观测定义 移植时序、单位与频率 嵌套计算与可复现随机设计 独立检查与比较容差 重建与扩展研究记录 从投资决策到政策报告的完整解析基准 延伸阅读 习题 参考文献"><a href="ch28.html"><span class="nav-number">28</span><span>可复现的结构宏观经济学</span></a></li></ol></details></nav>
+  <nav class="reference-navigation" aria-label="参考资料"><h2>参考资料</h2><ul><li><a href="../appendices/mathematical-certificates.html">数学误差界及其适用范围</a></li><li><a href="../appendices/computational-record.html">计算实验</a></li><li><a href="../appendices/python-guide.html">使用与修改 Python 配套程序</a></li><li><a href="../appendices/references.html">参考文献</a></li><li><a href="../../../interactive_html/index.html?lang=zh">交互课程</a></li></ul></nav>
+</aside><button class="nav-scrim" data-close-nav aria-label="关闭教材导航" tabindex="-1"></button>
+<div class="reader-layout"><main class="reading-main" id="main"><header class="chapter-heading" id="ch:27"><p class="chapter-identity">第 27 章</p><h1>模型评估与政策不确定性</h1><nav class="page-resources" aria-label="本页资源"><a href="../../../book/Structural_Estimation_in_Macroeconomics.pdf#page=507" title="在教材 PDF 中打开本节">PDF 第 475 页</a> <a href="../answers/ch27.html">参考答案</a> <a href="../../../notebooks/09_policy.ipynb" download>Python 笔记本</a> <a href="../../../latex/chapters/ch27/main.tex">LaTeX 源文件</a></nav></header>
+<article class="manuscript"><p>转移支付触达处于各自收入和资产历史不同位置上的家庭：其支出推动总需求与价格，而融资方式则改变未来资源。在信赖估计反应以指导政策之前，分析者必须检验能够分离各个传导边际的观测证据——例如，将平均资产水平与受流动性约束受助者的支出区分开来。</p>
+<p>在给定总体和信息集下，期望反应对未来冲击取平均，而实现路径则保留其波动性；后验区间在同一个既定模型和先验内改变参数，而比较财政闭合规则则改变了结构机制本身。由于每个区间带都在不同的变异来源上取平均，其经济含义取决于可容许的替代设定以及所选的决策准则。</p>
+<div class="learningobjectives">
+<div class="block-title">
+<p><strong>学习目标</strong></p>
+</div>
+<p>设计针对经济机制的评估；在统计条件下推导预测与过度识别检查；检验政策泛函识别；区分状态、冲击、参数、模型与数值不确定性；用预期损失或明确遗憾选择行动；确定哪些额外证据可改变政策决策。</p>
+</div>
+<h2 id="what-observations-can-assess-a-fitted-model"><span class="section-number">27.1</span> 哪些观测能评估拟合模型？</h2>
+<p>对指定模型，设<span class="math inline">\(\theta\)</span>生成<span class="math inline">\(m(\theta)\)</span>并拟合样本目标<span class="math inline">\(\widehat m\)</span>。其偏差衡量对这些选定观测的复现程度，校准可通过目标方程直接施加这一拟合。应选择具有不同参数含义的额外证据：条件消费、队列流动性与财富离散度随后可检验仅拟合平均资产时留下的自由限制。模型评估通过这种反应差异获得信息。</p>
+<p>评估统计量需要观测定义。按转移前流动资产分类的家庭转移反应，以初始状态为条件；转移后分类则选择受处理影响的结果。一年流动率记录该区间转移，稳态财富直方图记录人口存量。比较有经济含义前，模型须复现同一定义、人口权重与信息日期。</p>
+<p>核算恒等式提供有用实现检查。模型施加<span class="math inline">\(Y=C+I+G\)</span>时，小资源残差确认计算总量一致。若四总量均由该恒等式构造，它检查维持核算体系内的实现一致性。家庭面板观测消费收入协方差可增加资源恒等式未约束的限制。应说明评估的额外含义，使证据在区分机制中有明确作用。</p>
+<p>线性化最小距离计算明确过度识别检验。假设<span class="math inline">\(\sqrt T(\widehat m-m(\theta_0))\)</span>收敛至<span class="math inline">\(N(0,\Omega)\)</span>，<span class="math inline">\(\Omega\)</span>正定，具有<span class="math inline">\(q\)</span>个矩、<span class="math inline">\(p&lt;q\)</span>个局部已识别参数，以及满列秩导数<span class="math inline">\(D\)</span>。采用权重<span class="math inline">\(\Omega^{-1}\)</span>。白化坐标下，设<span class="math inline">\(z=\Omega^{-\frac12}\sqrt T(\widehat m-m(\theta_0))\)</span>和<span class="math inline">\(A=\Omega^{-\frac12}D\)</span>。局部拟合参数把<span class="math inline">\(z\)</span>投影到<span class="math inline">\(A\)</span>列空间，剩余差异为<span class="math display">\[(I-H)z,\qquad H=A(A^{\mathsf T}A)^{-1}A^{\mathsf T}.\]</span>矩阵<span class="math inline">\(I-H\)</span>为秩<span class="math inline">\(q-p\)</span>的对称幂等投影。其平方范数收敛至自由度<span class="math inline">\(q-p\)</span>的卡方变量。在这些正则性与协方差假设下，得到通常过度识别统计量。</p>
+<p>序列依赖、第一阶段估计量和模拟不确定性进入<span class="math inline">\(\Omega\)</span>。矩使用持久总量时间序列时，独立观测协方差不适用。模型矩若以有限独立路径模拟，模拟误差贡献额外协方差分量。权重误设或参数位于边界时，所示卡方论证不再给出声称参考规律。前提决定哪些概率命题有效。</p>
+<p>拒绝表明联合限制间存在差异，可来自目标测量不佳、机制遗漏或样本定义不相容。检查经济单位下有符号矩差异，确定哪些观测驱动统计量。有符号差异定位实证失效；概率值在参考规律下衡量统计幅度，其对政策相关替代的功效取决于样本信息。报告应结合统计计算、差异大小及经济位置。</p>
+<p>保留证据可改善评估设计。时间留出评价后来日期预测，家庭群体留出评价跨观测初始条件的迁移，改革留出评价政策环境改变后的模块。划分遵循目标用途。短期转移实验可提供其宣布与融资机制下边际支出反应信息；永久税改还改变预期、价格和未来预算，因此需额外限制。</p>
+<p>当竞争机制对某评估观测预测不同取值时，该观测便富有信息。对校准目标作近似代数重排几乎不增加区分度；沿约束较弱边际的条件反应则可分离不同解释。</p>
+<h2 id="forecast-distributions-and-diagnostic-comparisons"><span class="section-number">27.2</span> 预测分布与诊断比较</h2>
+<p>一步预测分布以观测前可得信息为条件。设<span class="math inline">\(\mathcal Y_{t-1}\)</span>表示该信息，<span class="math inline">\(p_t(y)\)</span>为模型预测密度。连续条件分布<span class="math inline">\(F_t\)</span>正确设定时，概率积分变换<span class="math inline">\(u_t=F_t(y_t)\)</span>条件于<span class="math inline">\(\mathcal Y_{t-1}\)</span>均匀。对<span class="math inline">\(u\in(0,1)\)</span>，单调性给出<span class="math display">\[\Pr(u_t\leq u\mid\mathcal Y_{t-1})
+ =\Pr(y_t\leq F_t^{-1}(u)\mid\mathcal Y_{t-1})=u.\]</span>完整条件规律正确时，这些变换还具有相应跨日期独立性。估计参数、离散结果和重复使用评价数据，会改变实现与参考分布。变换是诊断，其理论目标来自规定条件规律。</p>
+<p>在高斯状态空间模型下，用预测协方差标准化创新。序列依赖揭示条件均值中缺失的可预测分量，其平方的依赖则揭示波动率变化。对孤立的大残差，在归因前先检查发布记录与拟合尾部。预测误差结合潜在扰动；赋予其经济冲击名称需要识别该扰动的结构限制。</p>
+<p>适当预测评分奖励观测分布，包括不确定性。留出实现值<span class="math inline">\(y_t\)</span>的对数评分为<span class="math inline">\(\log p_t(y_t)\)</span>。真实密度<span class="math inline">\(f\)</span>与候选密度<span class="math inline">\(p\)</span>具有恰当共同支持与可积性时，<span class="math display">\[\E_f[\log f(Y)-\log p(Y)]
+ =\int f(y)\log\frac{f(y)}{p(y)}\,dy\geq0.\]</span>验证不等式，使用<span class="math inline">\(-\log u\geq1-u\)</span>，条件为<span class="math inline">\(u&gt;0\)</span>，代入<span class="math inline">\(u=\frac{p(y)}{f(y)}\)</span>并积分，所得下界为<span class="math inline">\(\int(f-p)=0\)</span>。因此，这些前提下真实预测分布最大化预期对数评分。准则同时评估预测不确定性的集中度与校准。</p>
+<p>均方根误差在平方损失下评估条件均值预测。<span class="math inline">\(Y\)</span>二阶矩有限、点预测为<span class="math inline">\(a\)</span>时，恒等式<span class="math inline">\(\E[(Y-a)^2]=\Var(Y)+(\E Y-a)^2\)</span>说明条件均值为何最优。均值预测精度与尾部校准评估预测分布不同特征。因此，预测比较须说明用途是均值精度、密度精度、尾部事件还是经济损失。看结果后再换指标，会改变评估问题。</p>
+<p>GDP预测比较采用修订历史观测的固定快照、仅训练样本均值，并将最后二十四个增长观测留出。回溯设计评价该样本上的预测。受限实际经济周期模型估计两个技术冲击系数，固定其余结构与测量噪声。自回归基准与结构预测使用同一对数增长单位和留出日期。对这一仅GDP设定，样本排序有利于自回归；成对损失检验未拒绝平方损失或密度评分精度相等。附录<a href="../appendices/computational-record.html#app:record" data-reference-type="ref" data-reference="app:record" title="Printed PDF page 511">B</a>列出计算比较与来源版本条件。</p>
+<p>结构政策解释需要额外限制，识别改革下保持不变的机制。产出增长预测精度与这些政策机制的识别，是不同评估准则。</p>
+<p>后验预测检查回答相关模型问题。从后验抽取<span class="math inline">\(\theta\)</span>，模拟潜在状态和冲击，通过观测方程生成复制观测。在实际与复制数据中比较明确差异量，例如条件消费离散度。复制测量规则重要，因为模型预测观测不仅有潜在经济量，还含报告噪声和样本选择。用嘈杂数据与无噪声潜在产出比较，会施加另一诊断。</p>
+<p>后验预测概率既用观测估计参数分布，也用观测评价差异。参考为规定复制分布，参数后验由同一观测拟合。其值确定观测差异在该分布的位置，可揭示拟合模型认为不寻常的条件模式。机制诊断随后研究：改变哪个方程或信息限制，能改变该模式并保留模型已解释证据？</p>
+<p>若拟合模型中的投资波动大于数据，应比较明确的解释。调整成本、投资测量与技术波动率对投资价格、持续性、消费和交叉协方差给出不同预测。选择分离这些预测的观测，并在相应限制下估计。自由扰动可吸收偏差，其经济解释来自额外的识别证据。</p>
+<h2 id="policy-invariance-and-identification-of-the-reported-effect"><span class="section-number">27.3</span> 政策不变性与报告效应的识别</h2>
+<p>对政策变化，规定跨制度保留的偏好、技术和机制，以及主体关于新规则的信息。先求解其修正后的预期和选择，再计算配置。<span class="citation" data-cites="Lucas1976">Lucas (<a href="ch27.html#ref-Lucas1976" role="doc-biblioref">1976</a>)</span>的论证说明在历史规则下估计的预测关系为何随规则而变。历史拟合提供关于原观测规律的证据，所声明的不变结构支持改革计算。</p>
+<p>所需不变性取决于干预规模与内容。信贷可及性不变的小转移，可检验家庭收入反应边际；永久信贷监管可改变筛选、资格及家庭模块代表的借款机会。输电扩张可改变电价与可再生进入；全经济项目还可改变建设工资和融资成本。每个额外均衡反馈都是维持机制，须说明证据与校准。</p>
+<p>核算实验的干预定义不同。条件分解压制一个拟合楔子，固定其他对象实现路径；可行财政改革满足政府预算，并在融资规则下改变家庭预期。相应比较可能需要多个楔子移动。含义来自实验方程和信息集，因此复现应将明确干预与产出路径一同保留。</p>
+<p>设观测与维持限制支持参数集<span class="math inline">\(\Theta_I\)</span>。政策泛函<span class="math inline">\(q(\theta)\)</span>的识别范围为<span class="equation-wrap"><span class="math-anchor" id="eq:27-policyset"></span><span class="math display">\[\begin{equation}
+\tag{27.1}
+ \mathcal Q_I=\{q(\theta):\theta\in\Theta_I\}.
+\end{equation}\]</span></span>集合只含一个值时，政策点识别。个体参数可在识别集内取多值，政策相关组合仍可已知。改革若暴露观测未约束边际，拟合良好模型也可产生宽政策范围。应报告决策使用的效应或排序，以及定义可容许参数集的限制。</p>
+<p>线性例子提供精确准则。无额外限制仿射参数域上，观测限制为<span class="math inline">\(D\theta=m\)</span>，政策为<span class="math inline">\(q(\theta)=a^{\mathsf T}\theta\)</span>。每个观测等价位移<span class="math inline">\(v\)</span>满足<span class="math inline">\(Dv=0\)</span>。政策在仿射识别集上恒定，当且仅当每个零空间向量均满足<span class="math inline">\(a^{\mathsf T}v=0\)</span>。有限维线性代数将该正交补识别为<span class="math inline">\(D\)</span>行空间。因此，所有零方向局部可容许时，<span class="math inline">\(q\)</span>点识别，当且仅当<span class="math inline">\(a\)</span>在该行空间。</p>
+<div class="proposition">
+<div class="block-title">
+<p><strong>命题27.1（线性政策识别）。</strong></p>
+</div>
+<p><span id="prop:27-rev-linear-policy" data-label="prop:27-rev-linear-policy"></span>设非空参数集为<span class="math inline">\(\{\theta:D\theta=m\}\)</span>，无额外边界，政策为<span class="math inline">\(q(\theta)=a^{\mathsf T}\theta\)</span>。政策在该集合上恒定，当且仅当<span class="math inline">\(a=D^{\mathsf T}b\)</span>对某个<span class="math inline">\(b\)</span>成立。</p>
+</div>
+<div class="proof">
+<div class="block-title">
+<p><em>证明。</em> <strong>证明</strong></p>
+</div>
+<p>若<span class="math inline">\(a=D^{\mathsf T}b\)</span>，每个可容许参数均有<span class="math inline">\(q(\theta)=b^{\mathsf T}D\theta=b^{\mathsf T}m\)</span>。反之，选一解<span class="math inline">\(\theta_0\)</span>。任意<span class="math inline">\(\theta_0+v\)</span>在<span class="math inline">\(Dv=0\)</span>时也是解。恒定性意味着<span class="math inline">\(a^{\mathsf T}v=0\)</span>对每个此类<span class="math inline">\(v\)</span>成立。将<span class="math inline">\(\R^p\)</span>正交分解到<span class="math inline">\(D\)</span>行空间与其零空间，可将<span class="math inline">\(a\)</span>置于行空间，给出所述表示。◻</p>
+</div>
+<p>有界参数域上，在受限识别集内优化政策泛函。若只观测<span class="math inline">\(\theta_1+\theta_2=1\)</span>，各参数位于<span class="math inline">\([0,1]\)</span>，差的范围为负一至一，和仍精确为一。两政策报告使用相同观测，识别状态不同。估计限制的置信域在总体集合周围增加抽样变化，有别于一组所选校准。</p>
+<p>非线性矩中，局部方向<span class="math inline">\(v\)</span>具有小<span class="math inline">\(\|Dv\|\)</span>时，拟合矩变化很小；政策暴露由<span class="math inline">\(|q_\theta v|\)</span>衡量。有用剖面沿近等价参数化重求均衡，记录政策报告。解释范围前，需要可容许域、拟合阈值和数值容差。似然剖面、识别范围、置信集与校准敏感性范围，采用不同参数接纳规则。</p>
+<p>政策排序可比政策水平稳定。设<span class="math inline">\(\Delta(\theta)=q_A(\theta)-q_B(\theta)\)</span>。其在<span class="math inline">\(\Theta_I\)</span>上的下确界为正时，整个可容许集合均偏好A，各政策水平仍可不精确。范围跨零时，观测与维持限制不能确定排序。直接求约束极值并验证均衡，比可能遗漏边界值的粗网格更有信息。</p>
+<p>对政策差，定位与<span class="math inline">\(\Delta_\theta\)</span>对齐的弱参数方向，并寻找对其敏感的观测。集中于已精确方向的证据可收紧参数，却不改变排序；沿有影响弱方向的矩则可缩窄关系到决策的范围。政策剖面由此将模型评估转化为收集缺失证据的设计。</p>
+<h2 id="state-shock-parameter-and-model-uncertainty"><span class="section-number">27.4</span> 状态、冲击、参数与模型不确定性</h2>
+<p>设<span class="math inline">\(Q\)</span>表示政策<span class="math inline">\(a\)</span>、初始潜在状态、参数、未来冲击与模型<span class="math inline">\(M\)</span>下的福利。先定义报告是对未来冲击取平均还是追踪其实现路径：前者在形成不确定性带之前先在福利内部积分未来冲击；后者保留其抽样。所得区间带分别描述关于期望或关于结果路径的不确定性。</p>
+<p>二阶矩有限的随机变量与条件对象<span class="math inline">\(Z\)</span>下，写作<span class="math inline">\(Q-\E Q=(Q-\E[Q\mid Z])+(\E[Q\mid Z]-\E Q)\)</span>。交叉乘积期望为零，因为<span class="math inline">\(\E[Q-\E(Q\mid Z)\mid Z]=0\)</span>。平方取期望得到全方差。给定<span class="math inline">\(Z=M\)</span>和观测数据<span class="math inline">\(D\)</span>，有<span class="equation-wrap"><span class="math-anchor" id="eq:27-totalvariance"></span><span class="math display">\[\begin{equation}
+\tag{27.2}
+ \Var(Q\mid D)=
+ \underbrace{\E_M[\Var(Q\mid M,D)]}_{\text{within-model variation}}
+ +\underbrace{\Var_M[\E(Q\mid M,D)]}_{\text{between-model means}}.
+\end{equation}\]</span></span>重复条件于参数和潜在状态，进一步分解第一项。条件化顺序和<span class="math inline">\(Q\)</span>定义决定报告的分量。</p>
+<p>固定模型下，可在每次参数和初始状态后验抽取内独立模拟未来冲击。各抽取内平均多条未来路径，估计条件期望报告；平均值跨抽取的变化，反映参数与状态学习以及有限内层模拟误差。预测分布须保留每个未来路径实现。后验参数不确定性不大、未来冲击持久时，预测区间可明显宽于条件期望区间。</p>
+<p>模型权重需要统计或决策含义。贝叶斯模型概率采用先验模型概率，以及在明确正常参数先验和共同观测定义下计算的边际似然。两财政闭合等权，表达所选敏感性约定；无指定概率的模型集合可用于稳健决策规则。数值和为一仅提供算术标准化，证据含义取决于获得方式。</p>
+<p>误设模型的参数分布可随样本增长而狭窄。<span class="citation" data-cites="White1982">White (<a href="ch27.html#ref-White1982" role="doc-biblioref">1982</a>)</span>分析误设下趋向最佳近似的似然估计。集中涉及维持族内部估计，该族与观测规律的分歧仍是另一问题。更多模拟抽取减少特定族结果的数值不确定性；其他模型、新观测或明确偏差假设处理其与经济的关系。</p>
+<p>数值误差也需明确处理。某些参数抽取下均衡失败，删除这些抽取会改变有效分布；失败若聚集于政策边界附近，可改变排序。应记录经济模型不可行，还是算法未找到可行解。经济限制确立零概率，可支持排除；仅收敛标记提供计算信息，改变统计目标前需诊断。</p>
+<p>可对报告政策概率评估蒙特卡洛误差。独立精确后验抽取下，A优于B的指示变量样本均值为<span class="math inline">\(\widehat p\)</span>，方差为<span class="math inline">\(\frac{p(1-p)}{N}\)</span>。相关马尔可夫抽取在有效中心极限定理近似下，用适合该指示变量的有效样本量替换<span class="math inline">\(N\)</span>。参数均值有效样本量未必等于阈值事件的有效样本量。结论接近二分之一概率时，实际决策统计量须有足够精度。</p>
+<p>在货币规则比较中，固定其余新凯恩斯系数，使用模拟冲击过程后验的持续性与尺度，在两个固定规则下评价每次抽样。其分位数衡量在该模型与模拟数据设计下所得反应的条件变异，区间带的来源是估计的冲击模块。</p>
+<figure id="fig:27-uncertainty" data-latex-placement="tbp">
+<img src="../../../results/figures/policy_uncertainty.svg" alt="冲击过程的后验抽样基于模拟数据，其余结构系数与模型固定。在两个给定的货币规则系数下，计算通胀当期响应的条件后验，区间带概括这项条件计算。">
+<figcaption><strong>图27.1。</strong>两个固定货币规则系数下，即期通胀反应的条件后验变化。冲击过程抽取估计于模拟数据，其余结构系数和模型固定。区间概括明确的条件计算。</figcaption>
+</figure>
+<h2 id="expected-loss-regret-and-the-value-of-information"><span class="section-number">27.5</span> 预期损失、遗憾与信息价值</h2>
+<p>设<span class="math inline">\(a\)</span>属于可行政策集合，<span class="math inline">\(L(a,\theta,M)\)</span>为规定社会目标下损失。可行集包括资源预算、可实施性及规则限制。概率指定后，贝叶斯行动最小化预期损失：<span class="equation-wrap"><span class="math-anchor" id="eq:27-decision"></span><span class="math display">\[\begin{equation}
+\tag{27.3}
+ a^*=\argmin_a\E[L(a,\theta,M)\mid D].
+\end{equation}\]</span></span>福利权重、排放损害或通胀惩罚是规范性投入。观测家庭选择可提供模型内偏好信息，对不同家庭赋予的社会权重则是决策问题额外投入。</p>
+<p>在目标为<span class="math inline">\(b(\theta)\)</span>的二次损失下，计算<span class="math inline">\(\E[(a-b)^2]=(a-\E b)^2+\Var(b)\)</span>并将其最小化以得到<span class="math inline">\(a^*=\E b\)</span>。将非线性完全信息规则应用于后验均值参数给出<span class="math inline">\(b(\E\theta)\)</span>，它可以不同于<span class="math inline">\(\E[b(\theta)]\)</span>。在规定损失内部对目标积分可保留这一区分。决策遵循问题所规定不确定性上的期望损失。</p>
+<p>分配目标也能改变排序。某项转移政策可能提高平均消费，同时使小规模低财富群体受损。赋予该群体更大边际福利权重的目标会以不同方式评价同一预测配置；这种规范敏感性反映所选总体与效用权重，有别于预测配置的不确定性或估计支出反应的抽样误差。</p>
+<p>给定可容许模型集且未赋予概率时，定义遗憾为<span class="math inline">\(R(a,M)=L(a,M)-\min_{a'}L(a',M)\)</span>。最小最大遗憾选择<span class="math inline">\(a\)</span>以最小化最大的<span class="math inline">\(R(a,M)\)</span>；最大最小福利准则评价每项行动的最坏福利水平并选择最大者。两准则减去不同基线，可能选择不同行动。其建议以指定的模型集与可行政策为条件。</p>
+<div class="example">
+<div class="block-title">
+<p><strong>例27.2。</strong></p>
+</div>
+<p><span id="ex:27-worked" data-label="ex:27-worked"></span>构造两种模型福利收益：模型一中A为二、B为一，模型二中A为负一、B为一。模型一概率<span class="math inline">\(p\)</span>时，A期望福利为<span class="math inline">\(3p-1\)</span>，B为一。两确定政策中，<span class="math inline">\(p&gt;\frac23\)</span>时偏好A，<span class="math inline">\(p&lt;\frac23\)</span>时偏好B，取等时均可。</p>
+<p>两模型下，A遗憾为<span class="math inline">\((0,2)\)</span>，B为<span class="math inline">\((1,0)\)</span>。最大遗憾分别二和一，因此确定政策最小最大遗憾选择B。若有意随机化可行，福利按随机行动的线性期望评价，以概率<span class="math inline">\(r\)</span>选A，遗憾为<span class="math inline">\(1-r\)</span>和<span class="math inline">\(2r\)</span>。令两者相等得<span class="math inline">\(r=\frac13\)</span>，最坏遗憾<span class="math inline">\(\frac23\)</span>。可容许行动集解释建议差异。</p>
+</div>
+<p>证据能改变最优行动时，就有决策价值。设拟议信号<span class="math inline">\(S\)</span>具有给定模型与参数的明确似然。观察前，按福利单位计的样本信息期望价值，等于信号后预期后验最优福利，减当前信息下最优福利。信号免费且决策者可保留原政策时，该值非负。证明来自可行动作：每个信号条件选择集含原行动，扩大决策规则集合后优化，不会降低期望福利。</p>
+<p>二元信号使价值可计算。双模型例中，先验为<span class="math inline">\(p=\frac12\)</span>，信号对称地以概率<span class="math inline">\(0.8\)</span>识别正确模型。有利信号使模型一概率升至<span class="math inline">\(0.8\)</span>，高于A阈值；不利信号降至<span class="math inline">\(0.2\)</span>，偏好B。各信号概率为<span class="math inline">\(\frac12\)</span>。获信息后的预期最优福利为<span class="math inline">\(\frac12(3\times0.8-1)+\frac12(1)=1.2\)</span>。当前最优福利为一，因此信号在构造单位下值<span class="math inline">\(0.2\)</span>。这些前提下，研究成本高于该值，就超过预期决策价值。</p>
+<p>在相同行动、福利目标与二分之一先验下，完全信息在模型一中选A，在模型二中选B。其期望福利为<span class="math inline">\(\frac12(2)+\frac12(1)=1.5\)</span>，比当前决策改善<span class="math inline">\(0.5\)</span>。由于任何不完全信号仅允许完全信息下状态依存行动的一个子集，<span class="math inline">\(0.5\)</span>从上方约束样本信息的期望决策价值。</p>
+<h2 id="a-policy-assessment-that-follows-the-evidence"><span class="section-number">27.6</span> 遵循证据的政策评估</h2>
+<p>在转移评估中，从基准与改革相同的家庭出发，规定资格、宣布、融资与均衡闭合。求解家庭选择，向前推进总体，并核验公共预算与市场清算。所得配置记录原总体的资源和价格如何变化。完成这些均衡比较后，再应用规定的福利准则。</p>
+<p>实证评估随后使用与转移机制相关的含义。按转移前流动财富划分的条件支出反应可区分流动性可及性与一般不耐心；收入历史可区分持久风险与一次性转移；总量价格反应可约束均衡闭合。若模型错失某一群体特定反应，应检查决定该群体流动性与转移归宿的方程；改变无关的总量持续性系数只能改善另一统计量。</p>
+<p>再沿观测收入、财富和反应证据允许的参数值，描绘政策差。每个允许向量下重求转移，为同一初始家庭计算福利，记录排序随弱家庭参数还是财政融资改变。前者可用暴露行为边际的额外证据缩窄决策；后者需要实质确定政策定义或公共预算闭合。</p>
+<p>可行时，模型比较设计应在看结果前保留评估准则。检查许多差异后挑最有利矩，会改变证据选择。探索性评估记录检查过的差异及选择规则；预先声明检验事先固定统计量。经济解释须遵循完整模式，包括相同单位条件下不利结果。</p>
+<p>实现时，每个参数或模型抽取保留一行，包含政策报告、群体福利、残差与状态。区分内层未来冲击重复和外层参数抽取。目标若为条件期望，应先构造期望，再组合为参数区间。成对政策差使用共同初始状态和未来抽取，减少无关模拟变化。以足够独立模拟复查最终决策统计量，评估数值精度。</p>
+<p>对货币规则、环境收费与劳动项目，选择能够区分被干预改变的决策的评估证据。先规定总体、信息、目标、模型替代与不确定性，再求解比较。最终结论便可说明在该定义明确的决策问题中，证据支持哪项政策。</p>
+<h2 id="sec:27-short-core"><span class="section-number">27.7</span> 明确有界模型模糊性下的政策选择</h2>
+<p><span id="t7:section7:27:start" data-label="t7:section7:27:start"></span></p>
+<p>设<span class="math inline">\(i\in\{1,\ldots,m\}\)</span>索引有限结果集，其参考概率<span class="math inline">\(p_i&gt;0\)</span>加总为一。设<span class="math inline">\(w_i(a)\)</span>以共同福利单位和总体权重评价可行政策<span class="math inline">\(a\)</span>。引入对不利概率变化的惩罚前，先将参考概率构造为后验或明确声明的校准。模糊性准则随后在定义好的参考偏离下评价该决策。下文例子使用各自指定的福利表求解这一有限问题。</p>
+<p>对另一概率向量<span class="math inline">\(q\)</span>，定义相对熵<span class="math display">\[K(q\Vert p)=\sum_i q_i\log\frac{q_i}{p_i},
+ \qquad 0\log0=0.\]</span><span class="math inline">\(p\)</span>的正支持确保整个概率单纯形上该量有限。参考概率为零时，有限熵要求可容许替代也向该事件赋零概率。因此，熵邻域在明确支持内改变概率。加入此前排除的灾难，需要改变参考支持并规定福利后果。</p>
+<p>固定以福利单位计的惩罚<span class="math inline">\(\vartheta&gt;0\)</span>，每个结果的福利值<span class="math inline">\(w_i\)</span>有限。给定政策，定义模糊性调整价值为<span class="equation-wrap"><span class="math-anchor" id="eq:27-entropy-choice"></span><span class="math display">\[\begin{equation}
+\tag{27.4}
+ \mathcal R_\vartheta(w)
+ =\min_{q_i\geq0,\,\sum_iq_i=1}
+ \left\{\underbrace{\sum_iq_iw_i}_{\text{adverse expected welfare}}
+ +\underbrace{\vartheta K(q\Vert p)}_{\text{cost of probability distortion}}\right\}.
+\end{equation}\]</span></span>决策者在可行政策上最大化该值。惩罚记录对替代概率约束多强，是与可行行动集和福利单位同时选择的规范或敏感性投入。<span class="citation" data-cites="HansenSargent2008">Hansen and Sargent (<a href="ch27.html#ref-HansenSargent2008" role="doc-biblioref">2008</a>)</span>为认识到模型可能误设的经济决策发展稳健控制。有限设定可直接推导准则与决策含义。</p>
+<p>为概率和引入乘子<span class="math inline">\(\lambda\)</span>。在内点极小值处，一阶条件为<span class="math display">\[w_i+\vartheta\left(\log\frac{q_i}{p_i}+1\right)+\lambda=0.\]</span>求解并施加标准化得到<span class="equation-wrap"><span class="math-anchor" id="eq:27-adverse-weights"></span><span class="math display">\[\begin{equation}
+\tag{27.5}
+ q_i^*=\frac{p_i\exp(-\frac{w_i}{\vartheta})}
+ {\sum_jp_j\exp(-\frac{w_j}{\vartheta})},
+ \qquad
+ \mathcal R_\vartheta(w)
+ =-\vartheta\log\sum_i p_i\exp\left(-\frac{w_i}{\vartheta}\right).
+\end{equation}\]</span></span>福利有限时，全部权重严格为正。为验证全局最优性，设<span class="math inline">\(Z=\sum_i p_i\exp(-\frac{w_i}{\vartheta})\)</span>并代入<span class="math inline">\(\log\frac{q_i^*}{p_i}=-\frac{w_i}{\vartheta}-\log Z\)</span>。对任意可容许<span class="math inline">\(q\)</span>，<a href="ch27.html#eq:27-entropy-choice" data-reference-type="eqref" data-reference="eq:27-entropy-choice" title="Printed PDF page 486">(27.4)</a>中的目标变为<span class="math display">\[-\vartheta\log Z+\vartheta K(q\Vert q^*).\]</span>由前文证明的对数不等式，相对熵非负，且仅当两个概率向量一致时等于零，从而直接确立唯一最小化权重与目标值。</p>
+<p>不利权重向低福利结果倾斜。价值对每个福利坐标求导得<span class="math display">\[\frac{\partial\mathcal R_\vartheta}{\partial w_i}=q_i^*,
+ \qquad
+ \nabla_w^2\mathcal R_\vartheta
+ =-\frac{1}{\vartheta}
+ \{\operatorname{diag}(q^*)-q^*(q^*)^{\mathsf T}\}.\]</span>任意向量<span class="math inline">\(v\)</span>下，海森二次型的负值为<span class="math inline">\(\frac{1}{\vartheta}\operatorname{Var}_{q^*}(v_i)\geq0\)</span>，价值因此对福利向量凹。每个坐标上递增，全部结果加常数<span class="math inline">\(c\)</span>使价值增加<span class="math inline">\(c\)</span>。这些性质解释决策规则：共同福利改善精确保留，不确定模型结果间离散度在准则下受到惩罚。</p>
+<p>补充材料<a href="../appendices/supplementary-derivations.html#supp:27-details" data-reference-type="ref" data-reference="supp:27-details" title="Printed PDF page 670">E.3</a>推导极限情形、精确政策逆转、熵敏感性与检验界、高斯学习及动态模糊性。<span id="t7:section7:27:end" data-label="t7:section7:27:end"></span></p>
+<h2 id="further-reading"><span class="section-number">27.8</span> 延伸阅读</h2>
+<p><span class="citation" data-cites="Lucas1976">Lucas (<a href="ch27.html#ref-Lucas1976" role="doc-biblioref">1976</a>)</span>提供政策不变性论证。<span class="citation" data-cites="White1982">White (<a href="ch27.html#ref-White1982" role="doc-biblioref">1982</a>)</span>研究误设下估计。<span class="citation" data-cites="Manski2003">Manski (<a href="ch27.html#ref-Manski2003" role="doc-biblioref">2003</a>)</span>发展部分识别量的推断。<span class="citation" data-cites="KennedyOHagan2001">Kennedy and O’Hagan (<a href="ch27.html#ref-KennedyOHagan2001" role="doc-biblioref">2001</a>)</span>讨论计算机模型校准与偏差。本章精确决策例子是给定福利表下的构造计算。</p>
+<h2 id="exercises:ch27"><span class="section-number">27.9</span> 习题</h2>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题27.1。</strong></p>
+</div>
+<p><span id="ex:27-1" data-label="ex:27-1"></span><span class="sans-serif">[D] 难度1</span> 两等权模型的政策均值为一和负一，条件方差均为<span class="math inline">\(0.25\)</span>。计算组合均值和方差，展示模型内与模型间分量。</p>
+<p><a href="../answers/ch27.html#answer:27-1" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题27.2。</strong></p>
+</div>
+<p><span id="ex:27-2" data-label="ex:27-2"></span><span class="sans-serif">[I] 难度1</span> 数据识别<span class="math inline">\(\theta_1+\theta_2=1\)</span>，各参数位于<span class="math inline">\([0,1]\)</span>。求和与差的识别范围，解释对政策识别的不同含义。</p>
+<p><a href="../answers/ch27.html#answer:27-2" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题27.3。</strong></p>
+</div>
+<p><span id="ex:27-3" data-label="ex:27-3"></span><span class="sans-serif">[D] 难度1</span> 损失为<span class="math inline">\(L(a,\theta)=(a-\theta^2)^2\)</span>，后验对负一和一等质量。求预期损失最优行动，与将平均参数代入完全信息规则比较。</p>
+<p><a href="../answers/ch27.html#answer:27-3" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题27.4。</strong></p>
+</div>
+<p><span id="ex:27-4" data-label="ex:27-4"></span><span class="sans-serif">[I] 难度2</span> 双政策例中，模型一概率限于<span class="math inline">\([0.4,0.8]\)</span>。求预期福利差范围、每种确定政策的最坏预期福利，并指出可能影响选择的一类经济相关观测。</p>
+<p><a href="../answers/ch27.html#answer:27-4" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题27.5。</strong></p>
+</div>
+<p><span id="ex:27-5" data-label="ex:27-5"></span><span class="sans-serif">[I] 难度3</span> 对<span class="math inline">\(D\theta=m\)</span>，参数集非空、仿射、无其他限制，证明线性政策<span class="math inline">\(a^{\mathsf T}\theta\)</span>已识别，当且仅当<span class="math inline">\(a\)</span>位于<span class="math inline">\(D\)</span>行空间。构造双参数例子，使政策已识别、单独参数未识别。</p>
+<p><a href="../answers/ch27.html#answer:27-5" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题27.6。</strong></p>
+</div>
+<p><span id="ex:27-6" data-label="ex:27-6"></span><span class="sans-serif">[D] 难度2</span> 设<span class="math inline">\(Y\sim N(0,1)\)</span>。比较预测<span class="math inline">\(N(0,s^2)\)</span>的预期对数评分，取<span class="math inline">\(s&gt;0\)</span>。求最大化的<span class="math inline">\(s\)</span>，解释离散度惩罚与标准化误差如何进入计算。</p>
+<p><a href="../answers/ch27.html#answer:27-6" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题27.7。</strong></p>
+</div>
+<p><span id="ex:27-7" data-label="ex:27-7"></span><span class="sans-serif">[I] 难度3</span> 使用双政策福利表，模型一先验概率为<span class="math inline">\(\frac12\)</span>。对称二元信号以概率<span class="math inline">\(0.8\)</span>正确。推导后验概率、最优决策、样本信息期望价值与完全信息期望价值。说明按该福利单位计值得承担的最高研究成本。</p>
+<p><a href="../answers/ch27.html#answer:27-7" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题27.8。</strong></p>
+</div>
+<p><span id="ex:27-8" data-label="ex:27-8"></span><span class="sans-serif">[I] 难度3</span> 在双政策例中允许A与B随机化。推导最小最大遗憾下选择A的概率，与各确定政策的最坏遗憾比较。说明这种解释所需行动和福利条件。</p>
+<p><a href="../answers/ch27.html#answer:27-8" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<p><a href="../answers/ch27.html#answers:ch27">阅读参考答案。</a></p>
+<h2 class="unnumbered" id="bibliography">参考文献</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-HansenSargent2008" class="csl-entry" role="listitem">
+Hansen, Lars Peter, and Thomas J. Sargent. 2008. <em>Robustness</em>. Princeton University Press. <a href="https://larspeterhansen.org/lph_research/robustness/">https://larspeterhansen.org/lph_research/robustness/</a>.
+</div>
+<div id="ref-KennedyOHagan2001" class="csl-entry" role="listitem">
+Kennedy, Marc C., and Anthony O’Hagan. 2001. <span>“<span>Bayesian</span> Calibration of Computer Models.”</span> <em>Journal of the Royal Statistical Society: Series B (Statistical Methodology)</em> 63 (3): 425–64. <a href="https://doi.org/10.1111/1467-9868.00294">https://doi.org/10.1111/1467-9868.00294</a>.
+</div>
+<div id="ref-Lucas1976" class="csl-entry" role="listitem">
+Lucas, Robert E., Jr. 1976. <span>“Econometric Policy Evaluation: A Critique.”</span> <em>Carnegie-Rochester Conference Series on Public Policy</em> 1: 19–46. <a href="https://doi.org/10.1016/S0167-2231(76)80003-6">https://doi.org/10.1016/S0167-2231(76)80003-6</a>.
+</div>
+<div id="ref-Manski2003" class="csl-entry" role="listitem">
+Manski, Charles F. 2003. <em>Partial Identification of Probability Distributions</em>. Springer Series in Statistics. Springer. <a href="https://doi.org/10.1007/b97478">https://doi.org/10.1007/b97478</a>.
+</div>
+<div id="ref-White1982" class="csl-entry" role="listitem">
+White, Halbert. 1982. <span>“Maximum Likelihood Estimation of Misspecified Models.”</span> <em>Econometrica</em> 50 (1): 1–25. <a href="https://doi.org/10.2307/1912526">https://doi.org/10.2307/1912526</a>.
+</div>
+</div>
+</article>
+<nav class="page-turns" aria-label="继续阅读"><a rel="prev" href="ch26.html"><span>上一章</span>导数、敏感性与代理模型</a><a rel="next" href="ch28.html"><span>下一章</span>可复现的结构宏观经济学</a></nav><footer class="reader-footer"><a href="../index.html">全部章节</a><a href="ch27.html#main">返回顶部</a><p>支持中英文与离线阅读。</p><div class="creator-credit"><span class="credit-lead">由</span> <strong>Jiacheng Zheng</strong><span class="credit-suffix"> 制作</span> <a href="https://karcen.github.io/zhengjiacheng.github.io/" target="_blank" rel="noopener"><strong>联系我</strong></a></div></footer></main>
+<aside class="on-this-page" aria-label="本页目录"><h2>本页目录</h2><nav><ol><li class="toc-level-2"><a href="ch27.html#what-observations-can-assess-a-fitted-model">哪些观测能评估拟合模型？</a></li><li class="toc-level-2"><a href="ch27.html#forecast-distributions-and-diagnostic-comparisons">预测分布与诊断比较</a></li><li class="toc-level-2"><a href="ch27.html#policy-invariance-and-identification-of-the-reported-effect">政策不变性与报告效应的识别</a></li><li class="toc-level-2"><a href="ch27.html#state-shock-parameter-and-model-uncertainty">状态、冲击、参数与模型不确定性</a></li><li class="toc-level-2"><a href="ch27.html#expected-loss-regret-and-the-value-of-information">预期损失、遗憾与信息价值</a></li><li class="toc-level-2"><a href="ch27.html#a-policy-assessment-that-follows-the-evidence">遵循证据的政策评估</a></li><li class="toc-level-2"><a href="ch27.html#sec:27-short-core">明确有界模型模糊性下的政策选择</a></li><li class="toc-level-2"><a href="ch27.html#further-reading">延伸阅读</a></li><li class="toc-level-2"><a href="ch27.html#exercises:ch27">习题</a></li><li class="toc-level-2"><a href="ch27.html#bibliography">参考文献</a></li></ol></nav></aside></div><p class="visually-hidden" id="reader-status" role="status" aria-live="polite"></p></body></html>

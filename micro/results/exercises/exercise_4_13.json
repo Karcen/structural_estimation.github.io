@@ -1,0 +1,658 @@
+{
+  "adaptation": "Declared known-nonprice three-moment random-price design; near-zero fitted dispersion is weak and nonregular here; no money-metric welfare under a normal price coefficient.",
+  "R": 400,
+  "estimate": [
+    -0.9199620567139689,
+    5.995440694291239e-06
+  ],
+  "status": [
+    true,
+    "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+  ],
+  "criterion": 0.00016227435598313182,
+  "moments": [
+    0.008894933385508346,
+    0.0034327454205826326,
+    -0.008448122568237857
+  ],
+  "moment_singular_values": [
+    0.04263949797576114,
+    7.456484606430324e-08
+  ],
+  "near_boundary": true,
+  "true_theta": [
+    -1.1,
+    0.45
+  ],
+  "known_nonprice": [
+    0.6,
+    -0.25,
+    0.9
+  ],
+  "weight": "Identity3",
+  "profiles": [
+    {
+      "mode": "fixed",
+      "rows": [
+        {
+          "sigma": 0.0,
+          "mu": -0.9199634225236568,
+          "criterion": 0.00016227435597226817,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            1
+          ]
+        },
+        {
+          "sigma": 0.049999999999999996,
+          "mu": -0.9221439112496348,
+          "criterion": 0.0001626413690317657,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            1
+          ]
+        },
+        {
+          "sigma": 0.09999999999999999,
+          "mu": -0.9236085381747134,
+          "criterion": 0.00016374473729502222,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            1
+          ]
+        },
+        {
+          "sigma": 0.15,
+          "mu": -0.9243571344400271,
+          "criterion": 0.00016559153340550887,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            1
+          ]
+        },
+        {
+          "sigma": 0.19999999999999998,
+          "mu": -0.9243884826406054,
+          "criterion": 0.0001681935744732144,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            1
+          ]
+        },
+        {
+          "sigma": 0.24999999999999997,
+          "mu": -0.923700386224237,
+          "criterion": 0.00017156737289430595,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            1
+          ]
+        },
+        {
+          "sigma": 0.3,
+          "mu": -0.922289723663444,
+          "criterion": 0.0001757340713336549,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            1
+          ]
+        },
+        {
+          "sigma": 0.35,
+          "mu": -0.9201526405398446,
+          "criterion": 0.0001807193644866753,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            1
+          ]
+        },
+        {
+          "sigma": 0.39999999999999997,
+          "mu": -0.9172844207822466,
+          "criterion": 0.0001865534106108998,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            1
+          ]
+        },
+        {
+          "sigma": 0.44999999999999996,
+          "mu": -0.9136798699291101,
+          "criterion": 0.00019327073603677092,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            1
+          ]
+        },
+        {
+          "sigma": 0.49999999999999994,
+          "mu": -0.9093333762654807,
+          "criterion": 0.0002009101359604547,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            1
+          ]
+        },
+        {
+          "sigma": 0.5499999999999999,
+          "mu": -0.9042390247215826,
+          "criterion": 0.00020951457481212905,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            1
+          ]
+        },
+        {
+          "sigma": 0.6,
+          "mu": -0.8983907617386804,
+          "criterion": 0.00021913108938936108,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            1
+          ]
+        },
+        {
+          "sigma": 0.6499999999999999,
+          "mu": -0.8917827431305396,
+          "criterion": 0.00022981069774312694,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            1
+          ]
+        },
+        {
+          "sigma": 0.7,
+          "mu": -0.8844093950830018,
+          "criterion": 0.00024160831649989293,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            1
+          ]
+        },
+        {
+          "sigma": 0.7499999999999999,
+          "mu": -0.8762656417964835,
+          "criterion": 0.00025458268890494703,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            1
+          ]
+        },
+        {
+          "sigma": 0.7999999999999999,
+          "mu": -0.8673472937688513,
+          "criterion": 0.0002687963254054018,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            1
+          ]
+        },
+        {
+          "sigma": 0.85,
+          "mu": -0.8576511374219785,
+          "criterion": 0.0002843154580935922,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            1
+          ]
+        },
+        {
+          "sigma": 0.8999999999999999,
+          "mu": -0.847175301967643,
+          "criterion": 0.0003012100098385749,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            1
+          ]
+        },
+        {
+          "sigma": 0.95,
+          "mu": -0.8359194469245559,
+          "criterion": 0.0003195535784605479,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            1
+          ]
+        },
+        {
+          "sigma": 0.9999999999999999,
+          "mu": -0.8238852196386246,
+          "criterion": 0.000339423435831686,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            1
+          ]
+        },
+        {
+          "sigma": 1.0499999999999998,
+          "mu": -0.8110764320208526,
+          "criterion": 0.0003609005412601845,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            1
+          ]
+        },
+        {
+          "sigma": 1.0999999999999999,
+          "mu": -0.797499393624027,
+          "criterion": 0.0003840695678511612,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            1
+          ]
+        },
+        {
+          "sigma": 1.15,
+          "mu": -0.7831633327849967,
+          "criterion": 0.00040901893966169137,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            1
+          ]
+        },
+        {
+          "sigma": 1.2,
+          "mu": -0.7680807685246855,
+          "criterion": 0.00043584087634399173,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            1
+          ]
+        }
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"640\" height=\"420\"><rect width=\"640\" height=\"420\" fill=\"white\"/><polyline points=\"60.00,340.00 81.67,339.65 103.33,338.60 125.00,336.85 146.67,334.37 168.33,331.17 190.00,327.21 211.67,322.47 233.33,316.92 255.00,310.54 276.67,303.28 298.33,295.10 320.00,285.96 341.67,275.81 363.33,264.60 385.00,252.27 406.67,238.76 428.33,224.01 450.00,207.95 471.67,190.52 493.33,171.64 515.00,151.22 536.67,129.20 558.33,105.49 580.00,80.00\" fill=\"none\" stroke=\"#155e75\"/><text x=\"70\" y=\"24\">fixed</text><text x=\"240\" y=\"390\">Sigma</text><text x=\"8\" y=\"75\">Profile SMM; simulated data R400</text><text x=\"60\" y=\"360\">0</text><text x=\"540\" y=\"360\">1.2</text><text x=\"5\" y=\"340\">0.000162</text><text x=\"5\" y=\"85\">0.000436</text></svg>"
+    },
+    {
+      "mode": "fresh",
+      "rows": [
+        {
+          "sigma": 0.0,
+          "mu": -0.9199634225236568,
+          "criterion": 0.00016227435597226817,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            2,
+            0
+          ]
+        },
+        {
+          "sigma": 0.049999999999999996,
+          "mu": -0.9174663916893097,
+          "criterion": 0.00016264556910599453,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            2,
+            1
+          ]
+        },
+        {
+          "sigma": 0.09999999999999999,
+          "mu": -0.9146343354500865,
+          "criterion": 0.00016380580220998458,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            2,
+            2
+          ]
+        },
+        {
+          "sigma": 0.15,
+          "mu": -0.9047421363569405,
+          "criterion": 0.0001653228566761749,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            2,
+            3
+          ]
+        },
+        {
+          "sigma": 0.19999999999999998,
+          "mu": -0.9059588059469801,
+          "criterion": 0.00016848144344664307,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            2,
+            4
+          ]
+        },
+        {
+          "sigma": 0.24999999999999997,
+          "mu": -0.9004923489294497,
+          "criterion": 0.00017091254313519308,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            2,
+            5
+          ]
+        },
+        {
+          "sigma": 0.3,
+          "mu": -0.9032870694671389,
+          "criterion": 0.0001754753908671557,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            2,
+            6
+          ]
+        },
+        {
+          "sigma": 0.35,
+          "mu": -0.926768566005861,
+          "criterion": 0.00018126584833554798,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            2,
+            7
+          ]
+        },
+        {
+          "sigma": 0.39999999999999997,
+          "mu": -0.8813035762825923,
+          "criterion": 0.00018593537567074394,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            2,
+            8
+          ]
+        },
+        {
+          "sigma": 0.44999999999999996,
+          "mu": -0.9026401093662396,
+          "criterion": 0.00019821717460583724,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            2,
+            9
+          ]
+        },
+        {
+          "sigma": 0.49999999999999994,
+          "mu": -0.902247039285467,
+          "criterion": 0.00019739066426596171,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            2,
+            10
+          ]
+        },
+        {
+          "sigma": 0.5499999999999999,
+          "mu": -0.90058480916195,
+          "criterion": 0.00021342760253610958,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            2,
+            11
+          ]
+        },
+        {
+          "sigma": 0.6,
+          "mu": -0.8674628867213331,
+          "criterion": 0.0002266407982515592,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            2,
+            12
+          ]
+        },
+        {
+          "sigma": 0.6499999999999999,
+          "mu": -0.8068324821378108,
+          "criterion": 0.0002400939348071018,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            2,
+            13
+          ]
+        },
+        {
+          "sigma": 0.7,
+          "mu": -0.8538651145052494,
+          "criterion": 0.00024161221120720238,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            2,
+            14
+          ]
+        },
+        {
+          "sigma": 0.7499999999999999,
+          "mu": -0.8595590455180607,
+          "criterion": 0.00025521345388947,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            2,
+            15
+          ]
+        },
+        {
+          "sigma": 0.7999999999999999,
+          "mu": -0.7935665798080613,
+          "criterion": 0.000293725806167956,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            2,
+            16
+          ]
+        },
+        {
+          "sigma": 0.85,
+          "mu": -0.7647625749158596,
+          "criterion": 0.0002963698044671659,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            2,
+            17
+          ]
+        },
+        {
+          "sigma": 0.8999999999999999,
+          "mu": -0.8216680985676801,
+          "criterion": 0.00031165277121211266,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            2,
+            18
+          ]
+        },
+        {
+          "sigma": 0.95,
+          "mu": -0.7445928566432575,
+          "criterion": 0.00032776331186293344,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            2,
+            19
+          ]
+        },
+        {
+          "sigma": 0.9999999999999999,
+          "mu": -0.8974687517882566,
+          "criterion": 0.0003442148850004425,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            2,
+            20
+          ]
+        },
+        {
+          "sigma": 1.0499999999999998,
+          "mu": -0.7051756835637227,
+          "criterion": 0.0003576870830505503,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            2,
+            21
+          ]
+        },
+        {
+          "sigma": 1.0999999999999999,
+          "mu": -0.7749373650493759,
+          "criterion": 0.00039852273437675266,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            2,
+            22
+          ]
+        },
+        {
+          "sigma": 1.15,
+          "mu": -0.6855479125664498,
+          "criterion": 0.0003706084427383974,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            2,
+            23
+          ]
+        },
+        {
+          "sigma": 1.2,
+          "mu": -0.6380612119586244,
+          "criterion": 0.0004394991359247361,
+          "success": true,
+          "message": "Solution found.",
+          "seed": [
+            20261418,
+            2,
+            24
+          ]
+        }
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"640\" height=\"420\"><rect width=\"640\" height=\"420\" fill=\"white\"/><polyline points=\"60.00,340.00 81.67,339.65 103.33,338.56 125.00,337.14 146.67,334.18 168.33,331.90 190.00,327.62 211.67,322.19 233.33,317.81 255.00,306.29 276.67,307.07 298.33,292.03 320.00,279.63 341.67,267.02 363.33,265.59 385.00,252.84 406.67,216.72 428.33,214.24 450.00,199.90 471.67,184.79 493.33,169.36 515.00,156.73 536.67,118.43 558.33,144.61 580.00,80.00\" fill=\"none\" stroke=\"#155e75\"/><text x=\"70\" y=\"24\">fresh</text><text x=\"240\" y=\"390\">Sigma</text><text x=\"8\" y=\"75\">Profile SMM; simulated data R400</text><text x=\"60\" y=\"360\">0</text><text x=\"540\" y=\"360\">1.2</text><text x=\"5\" y=\"340\">0.000162</text><text x=\"5\" y=\"85\">0.000439</text></svg>"
+    }
+  ],
+  "quadrature": [
+    {
+      "nodes": 128,
+      "shares": [
+        0.39191587228466884,
+        0.42777172473613706,
+        0.18031240297919382
+      ],
+      "moments": [
+        0.008894941930529398,
+        0.0034327469648139774,
+        -0.008448112943698901
+      ]
+    },
+    {
+      "nodes": 256,
+      "shares": [
+        0.39191587228466934,
+        0.42777172473613745,
+        0.1803124029791939
+      ],
+      "moments": [
+        0.008894941930528984,
+        0.0034327469648139843,
+        -0.008448112943699017
+      ]
+    }
+  ],
+  "sigma_zero_error": 9.103828801926284e-15,
+  "weak_rank_ratio": 1.7487271099366694e-06,
+  "exercise": "4.13",
+  "seed": 20261418,
+  "evidence": "Simulated data",
+  "canonical": "Retained repository version and original outputs are separate.",
+  "source_sha256": "875736c81f8c8124b73af84b2c1f2fa2489652c3135405caf8373d6417d80f4e",
+  "runtime_seconds": 12.288868875009939
+}

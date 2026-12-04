@@ -1,0 +1,142 @@
+\FloatBarrier
+\section{Exercises}\label{exercises:ch23}
+\label{sec:ch26-exercises-notes}
+
+The bus-replacement and household exercises provide reference solves against which an approximation can be checked. Keep the generated data, summaries and statistical target fixed when comparing algorithms. Compare interval widths together with the statistical target and approximation error.
+
+\begin{exercise}[Neural network surrogate for the Rust model]\label{ex:ch23:01}
+Use the bus-engine replacement model from Chapter~\ref{ch:rust-full}
+as the exact model. For $\theta=(RC,\theta_{11})$, define the moment vector
+\begin{equation*}
+f(\theta)=(m_1(\theta),m_2(\theta),m_3(\theta)),
+\end{equation*}
+where $m_1$ is expected mileage at replacement, $m_2$ is replacement frequency, and $m_3$ is average mileage between replacements.
+
+(a) Generate a Latin hypercube training set of $N = 500$ points over
+$RC \in [4, 20]$ and $\theta_{11} \in [0.02, 0.20]$. Solve the model
+exactly at each design point. Train a two-hidden-layer network (128 units,
+ReLU activations) to predict the three moments from the two parameters.
+
+(b) Evaluate in-sample and out-of-sample RRMSE on a held-out test set of
+100 points. Compare error with sampling covariance and parameter sensitivity; does a design-wide RRMSE by itself establish accurate inference?
+
+(c) Using the trained surrogate, minimize the SMM criterion
+$Q(\theta) = (\hat{m} - g_\phi(\theta))' W (\hat{m} - g_\phi(\theta))$
+with $\hat{m}$ set to the exact model moments at $\theta^* = (11.7, 0.094)$.
+Compare $\tilde{\theta}$ to $\theta^*$.
+
+(d) Validate by evaluating the exact model at $\tilde{\theta}$ and comparing
+the exact and surrogate moment vectors. Is the relative surrogate error at
+$\tilde{\theta}$ below 1\%?
+\end{exercise}
+
+\begin{exercise}[Active learning for a two-parameter DSGE]\label{ex:ch23:02}
+Specify a closed New Keynesian model with an output-gap equation, Phillips curve, policy rule, and shock laws
+with parameters $(\kappa, \phi_\pi)$ (slope of the Phillips curve and monetary
+policy response to inflation). The model-implied second moments of output and
+inflation are the targets.
+
+(a) Draw $N_0 = 50$ initial training points from a Latin hypercube over
+$\kappa \in [0.05, 0.5]$ and $\phi_\pi \in [1.1, 3.0]$. Train a surrogate
+on this initial set.
+
+(b) Run 5000 draws of surrogate MCMC using a Gaussian likelihood with
+$\hat{m}$ set to the exact model moments at $(\kappa^*, \phi_\pi^*) = (0.15, 1.5)$
+and $\sigma^2 = 0.01$. Identify the 100 draws with highest posterior density
+as new candidate training points.
+
+(c) Evaluate the exact model at the 100 candidate points and add them to the
+training set. Retrain the surrogate and repeat the MCMC. Compare the surrogate
+posterior before and after the active learning round.
+
+(d) Assess convergence: does the 90\% credible interval for $\kappa$ change
+materially between round 1 and round 2? How does the active-learning surrogate
+posterior compare to the exact-model posterior?
+\end{exercise}
+
+\begin{exercise}[Comparing ABC and surrogate MCMC posteriors]\label{ex:ch23:03}
+Generate artificial data from the Rust model at $\theta^* = (11.7, 0.094)$.
+Estimate the posterior using two methods.
+
+(a) ABC with tolerance $\varepsilon$ chosen so that 1\% of proposals are accepted.
+Use the three moments from Exercise~\ref{ex:ch23:01} as summary statistics. Draw 50,000
+proposals from the prior.
+
+(b) Surrogate MCMC using the neural network from Exercise~\ref{ex:ch23:01} as the
+moment surrogate. Run 10,000 draws using the stated Gaussian summary likelihood, declaring its covariance and the same parameter prior.
+
+(c) Plot the marginal posteriors for $RC$ and $\theta_{11}$ from both methods
+on the same axes. Report the posterior mean and 90\% credible intervals.
+Which method produces narrower credible intervals, and why?
+
+(d) Evaluate the ABC posterior sensitivity to the choice of summary statistics:
+replace the three-moment vector with only the replacement frequency.
+How does the posterior change, and what does this reveal about the sufficiency
+of the one-moment summary?
+\end{exercise}
+
+\begin{exercise}[Neural network value function for a savings model]\label{ex:ch23:04}
+Consider a partial-equilibrium savings problem with CRRA utility $u(c) = \frac{c^{1-\gamma}}{1-\gamma}$,
+$\gamma = 2$, discount $\beta = 0.96$, and log-normal income shocks with
+persistence $\rho = 0.9$ and standard deviation $\sigma_\varepsilon = 0.2$.
+The state space is $(a, z) \in [0, 50] \times \R$, discretized to
+50 asset grid points and 7 income states. Set \(r=0.02\), \(y=\exp(z)\), no borrowing, and \(c=(1+r)a+y-a^\prime>0\). Use Tauchen discretization for \(z^\prime=\rho z+\varepsilon^\prime\) with seven nodes spanning three stationary standard deviations on each side of zero; restrict next assets to \([0,50]\). Declare interpolation and training seeds.
+
+(a) Solve the model by standard value function iteration on the grid.
+
+(b) Train a neural network value function $V_\psi(a, z)$ using the Bellman
+residual loss on a set of 5000 randomly sampled state points.
+
+(c) Compare the neural network value function to the grid solution at 200
+out-of-sample state points. What is the RRMSE of the neural approximation?
+
+(d) Train the neural network value function for a version of the model with
+a 200-asset-point grid and compare training time and accuracy to the
+50-point grid. How does the neural network's accuracy scale with the
+grid density of the reference solution?
+\end{exercise}
+
+\begin{exercise}[A bound for surrogate minimizers]\label{ex:ch23:05}
+Suppose \(\sup_\theta|\widetilde Q(\theta)-Q(\theta)|\le\delta\),
+both criteria attain their global minima, and
+\(Q(\theta)-Q(\theta^*)\ge c\|\theta-\theta^*\|^2\), with \(c>0\).
+Derive a parameter-error bound for a global minimizer of \(\widetilde Q\).
+State the role of additional derivative control in obtaining a sharper rate.
+\end{exercise}
+
+\begin{exercise}[Prediction error in a weak direction]\label{ex:ch23:06}
+Let \(f(\theta)=(\theta_1,10^{-3}\theta_2)\), with identity moment weighting and observed moments zero.
+Use a surrogate \(g(\theta)=f(\theta)+(0,10^{-3})\) on a domain containing both minimizers.
+Find the exact and surrogate minimizers. Explain why small moment error can create a large parameter error.
+\end{exercise}
+
+\begin{exercise}[When one summary is sufficient]\label{ex:ch23:07}
+For \(N\) independent Bernoulli observations with probability \(\theta\) and prior \(\operatorname{Beta}(a,b)\),
+show that the success count is sufficient and derive the posterior.
+Explain how an ABC kernel on the count differs from this exact posterior when its tolerance admits unequal counts.
+\end{exercise}
+
+\begin{exercise}[End-to-end break-even cost]\label{ex:ch23:08}
+An exact solve costs 2 seconds and a surrogate evaluation costs 0.01 seconds.
+Training uses 500 exact design solves and 1000 seconds of fitting; validation uses 100 exact solves.
+Ignoring parallelization and holding statistical accuracy fixed, find the smallest number of subsequent evaluations for which the surrogate pipeline is faster.
+State what additional measurements a posterior-sampling comparison needs.
+\end{exercise}
+
+\chapteranswers{23}
+
+\section{Notes and further reading}\label{sec:ch26-reading}
+
+\citet{PapamakariosMurray2016} develop neural posterior estimation and its sequential variant. The density learned from simulated parameter-data pairs differs from the discrepancy kernel and tolerance used by ABC, reviewed in \citet{SissonFanBeaumont2018}. \citet{CranmerBrehmerLouppe2020} place these methods within simulation-based scientific inference, while \citet{PapamakariosEtAl2021} review the normalizing flows used to represent densities. Their training targets determine which calibration checks transfer to a structural application.
+
+Neural network solutions for heterogeneous-agent models are developed by
+\citet{MaliarMaliarWinant2021}, who apply deep learning to solve models with aggregate
+shocks that are intractable with grid methods. The universal differential
+equation framework is introduced by \citet{RackauckasEtAl2020} as a tool
+for combining mechanistic models with learned components. For an overview of
+deep reinforcement learning methods as computational tools for economics, see
+\citet{MaliarMaliarWinant2021}.
+
+Surrogate-based econometric estimation is discussed by \citet{Creel2017},
+who trains neural network surrogates for indirect inference in structural models.
+Surrogate-based estimation is closely connected to approximate Bayesian computation. Assess approximation error relative to the sensitivity of model moments to parameters. \citet{BaiKolterKoltun2019} develop implicit neural equilibrium layers, whose differentiation connects to Chapter~\ref{ch:differentiable-structural}.

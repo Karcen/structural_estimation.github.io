@@ -1,0 +1,62 @@
+A joint participation and control model must specify the information available before either choice and the transition after both.
+
+The agent lives in discrete time $t = 0, 1, 2, \ldots, T$ (with $T$ possibly infinite). At the beginning of each period, the agent observes a state vector $x_t \in \mathcal{X} \subseteq \R^k$. The state may include asset holdings, human capital, productivity shocks, demographic characteristics, and any other payoff-relevant variables that the agent knows when making decisions.
+
+The agent makes two choices each period. The discrete choice $d_t$ takes values in a finite set $\mathcal{D} = \{0, 1, \ldots, D\}$. The continuous choice $c_t$ takes values in $\mathcal{C}(d_t) \subseteq \R$, where the feasible set for $c_t$ may depend on $d_t$. In the labor supply application, $d_t \in \{0,1\}$ indicates non-participation versus participation, and $c_t = h_t \geq 0$ is hours worked, with $\mathcal{C}(0) = \{0\}$ and $\mathcal{C}(1) = [0, \bar{h}]$.
+
+Flow utility takes the form:
+\begin{equation}
+  U_t = \underbrace{u(d_t, c_t, x_t; \theta)}_{\text{deterministic utility}} + \underbrace{\varepsilon_t(d_t)}_{\text{action taste}},
+  \label{eq:ch16-flow-utility}
+\end{equation}
+where $u(\cdot)$ is a deterministic utility function that depends on both choices and the state, $\theta$ is a vector of structural parameters, and $\varepsilon_t(d)$ is a choice-specific preference shock observed by the agent and absent from the econometrician's data. The shocks $\{\varepsilon_t(d)\}_{d \in \mathcal{D}}$ are drawn i.i.d.\ across periods from a known distribution $F_\varepsilon$, independent of $x_t$. In the standard specification, $F_\varepsilon$ is the product of centered, unit-scale Type I extreme-value laws so that the discrete choice probabilities have a closed logit form.
+
+Because the action taste shock enters additively, it shifts the discrete comparison while leaving each action's continuous optimum unchanged conditional on the state. The agent therefore optimizes the continuous controls using the resource constraint and continuation value, although borrowing constraints or nonconcavity can produce corner solutions or competing conditional optima. Explaining cross-sectional variation in observed continuous outcomes conditional on the state and discrete action additionally requires an explicit measurement-error or continuous-heterogeneity law.
+
+The agent observes the state $x_t$ and the current shocks $\varepsilon_t(d)$ for all $d \in \mathcal{D}$ before choosing $d_t \in \mathcal{D}$. Conditional on $d_t$, the continuous control is $c_t \in \mathcal{C}(d_t)$. The payoff $u(d_t, c_t, x_t; \theta) + \varepsilon_t(d_t)$ is then received, and the next state is drawn from $x_{t+1} \sim P(\cdot \mid x_t, d_t, c_t)$.
+
+Nested maximization is a computational decomposition: with all current information observed before either choice, the agent compares each discrete action after anticipating its optimized continuous controls and need not describe two separate real-time decision dates. In models where $c_t$ directly determines $x_{t+1}$ (as in savings or investment models), the continuous choice is a control variable for the state transition.
+
+The agent maximizes expected discounted utility $\E[\sum_{t=0}^{T} \beta^t U_t]$ with discount factor $\beta \in (0,1)$. Define the choice-specific value\idx{choice-specific value} function before the continuous choice is made as:
+\begin{equation}
+  \tilde{V}(d, x, \varepsilon; \theta) = \max_{c \in \mathcal{C}(d)} \left\{ \underbrace{u(d, c, x; \theta)}_{\text{flow utility}} + \beta \E[V^*(x') \mid x, d, c] \right\} + \underbrace{\varepsilon(d)}_{\text{action taste}},
+  \label{eq:ch16-csv}
+\end{equation}
+where $V^*(x)$ is the ex-ante value function, integrated over the preference shocks and the optimal policies:
+\begin{equation}
+  V^*(x) = \underbrace{\E_\varepsilon}_{\text{average over current tastes}} \left[ \max_{d \in \mathcal{D}} \tilde{V}(d, x, \varepsilon; \theta) \right].
+  \label{eq:ch16-exante-value}
+\end{equation}
+Let $W(d, x; \theta)$ denote the value of the continuous optimum for discrete choice $d$, excluding the preference shock:
+\begin{equation}
+  W(d, x; \theta) = \max_{c \in \mathcal{C}(d)} \left\{ \underbrace{u(d, c, x; \theta)}_{\text{current utility}} + \underbrace{\beta \E[V^*(x') \mid x, d, c]}_{\text{continuation}} \right\}.
+  \label{eq:ch16-W}
+\end{equation}
+Under the Type I extreme-value assumption on $\varepsilon$, the ex-ante value function takes the log-sum form:
+\begin{equation}
+  V^*(x) = \log \sum_{d \in \mathcal{D}} \exp\{\underbrace{W(d, x; \theta)}_{\text{optimized action value}}\},
+  \label{eq:ch16-logsum}
+\end{equation}
+The shocks have unit scale and mean zero, so their location is already absorbed in the value convention. The conditional choice probability\idx{conditional choice probability} for discrete action $d$ is:
+\begin{equation}
+  p(d \mid x; \theta) = \underbrace{\frac{\exp\{W(d, x; \theta)\}}{\sum_{d' \in \mathcal{D}} \exp\{W(d', x; \theta)\}}}_{\text{choice after continuous optimization}}.
+  \label{eq:ch16-ccp}
+\end{equation}
+
+At a differentiable interior optimum, suppose the transition has a differentiable representation $x'=g(x,d,c,\eta)$ with an innovation law for $\eta$ that is independent of $c$. Assume also that, in a neighborhood of the candidate control, the derivative of $V^*(g(x,d,c,\eta))$ exists almost surely and is bounded in absolute value by an integrable function of $\eta$. Dominated convergence then permits differentiation under the expectation. Write the conditional objective as $F_d(c;x)=u(d,c,x;\theta)+\beta\E[V^*(g(x,d,c,\eta))]$. Holding $(d,x)$ fixed, the chain rule and the stated dominated-convergence condition yield
+\[
+\begin{aligned}
+ F_{d,c}(c;x)
+ &=u_c(d,c,x;\theta)
+   +\beta\int V^*_{x'}(g(x,d,c,\eta))\,g_c(x,d,c,\eta)\,
+          \mathrm dF_\eta(\eta).
+\end{aligned}
+\]
+If the next state has $k$ coordinates and $c$ is scalar, $V^*_{x'}$ is a $1\times k$ row and $g_c$ is a $k\times1$ column. Their product is the scalar marginal continuation return. Independence of the innovation law from $c$ is why no derivative of $F_\eta$ appears.
+
+The optimal continuous choice $c^*(d, x; \theta)$ satisfies the first-order condition:
+\begin{equation}
+  \underbrace{\frac{\partial u}{\partial c}(d, c^*, x; \theta)}_{\text{current marginal payoff}} + \beta \E\left[\frac{\partial V^*}{\partial x'}(x') \cdot \frac{\partial x'}{\partial c} \,\bigg|\, x, d, c^*\right] = 0.
+  \label{eq:ch16-foc}
+\end{equation}
+The second term captures the future value of the current continuous choice through its effect on the state transition. When $x_{t+1}$ depends on $c_t$ (as when assets accumulate with savings), this term is nonzero and connects the current continuous choice to the entire future value function. Computing $c^*$ therefore requires knowledge of $\frac{\partial V^*}{\partial x}$, which requires an accurate continuation-value representation at the states reached by the solver. This feedback between the continuous policy and the value function motivates the endogenous grid methods developed in Sections~\ref{sec:ch16-conditional-continuous} and~\ref{sec:ch16-eem-algorithm}.

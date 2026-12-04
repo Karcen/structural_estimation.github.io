@@ -1,0 +1,142 @@
+\section{Chapter 16: New Keynesian models and monetary policy}\label{answers:ch16}
+\begin{referenceanswer}{16.1}
+For the stated Calvo model with $0<\vartheta<1$ and the zero-inflation first-order approximation, substitute $q_t=\frac{\vartheta\pi_t}{1-\vartheta}$ and the corresponding expression at $t+1$ into the reset recursion. Multiplying by $\frac{1-\vartheta}{\vartheta}$ gives $\pi_t=\lambda\widehat{mc}_t+\beta\vartheta\E_t\pi_{t+1}+\beta(1-\vartheta)\E_t\pi_{t+1}$, hence $\pi_t=\lambda\widehat{mc}_t+\beta\E_t\pi_{t+1}$. The output-gap form additionally requires a mapping from real marginal cost to the flexible-price output gap. With common labor markets, linear production, CRRA consumption utility, and separable labor disutility, that slope is $\sigma+\varphi$. Other production or wage-setting structures change the slope. Cost-push wedges add a separate term.
+\end{referenceanswer}
+\begin{referenceanswer}{16.2}
+For the determinate baseline with $0\leq\rho<1$, use the response conjecture. It gives $b=\beta\rho b+\kappa a$. The IS equation gives $\sigma(1-\rho)a=-[\phi_xa+(\phi_\pi-\rho)b+1]$. Substituting for $b$ gives $a=-\frac1D$ and $b=\frac{\kappa a}{1-\beta\rho}$. For $\rho=0$, let $D_0=\sigma+\phi_x+\kappa\phi_\pi$. Then $\frac xv=-\frac1{D_0}$, $\frac\pi v=-\frac\kappa{D_0}$, and $\frac iv=1-\frac{\phi_x}{D_0}-\frac{\phi_\pi\kappa}{D_0}=\frac\sigma{D_0}$. The endogenous decline in inflation and activity lowers the systematic rule component, partly offsetting the exogenous disturbance.
+\end{referenceanswer}
+\begin{referenceanswer}{16.3}
+For the contemporaneous two-jump-variable model with $0<\beta<1$, positive $\sigma,\kappa$, and nonnegative rule coefficients, the trace is $1+\frac{\phi_x}{\sigma}+\frac{\kappa}{\sigma\beta}+\frac1\beta$. The determinant is $\frac{1+\frac{\phi_x}{\sigma}}{\beta}+\frac{\kappa\phi_\pi}{\sigma\beta}$. Direct subtraction gives the stated expression at one. To put both eigenvalues of $M$ outside the unit circle, apply the second-order stability conditions to $M^{-1}$: $\det M>1$, $1-\operatorname{tr}M+\det M>0$, and $1+\operatorname{tr}M+\det M>0$. The first and third hold on this domain. The second is exactly the generalized Taylor condition. Interest-rate inertia introduces a predetermined endogenous state, changes the matrix and root count, and therefore requires a new determinacy calculation.
+\end{referenceanswer}
+\begin{referenceanswer}{16.4}
+For the determinate baseline and a natural-rate disturbance with $0\leq\rho<1$, the Phillips equation gives $b_r=\frac{\kappa a_r}{1-\beta\rho}$. The IS equation now has a positive natural-rate term, so $\sigma(1-\rho)a_r=-\phi_xa_r-(\phi_\pi-\rho)b_r+1$. Thus $a_r=\frac1D$ and $b_r=\frac{\kappa}{(1-\beta\rho)D}$, positive under the determinate baseline. The systematic nominal rate also rises when the rule coefficients are nonnegative and at least one is positive. A positive monetary disturbance can also raise the nominal rate, accompanied by lower gap and inflation. Rate movements alone therefore mix systematic responses to the natural rate with exogenous policy disturbances; joint measurements and identification restrictions are needed.
+\end{referenceanswer}
+\begin{referenceanswer}{16.5}
+Fix the chapter's discount factor $0<\beta<1$, take positive consumption curvature and labor-supply slope, and restrict the price-retention probability to $0<\vartheta<1$. Define the Calvo component as $C(\vartheta)=\frac{(1-\vartheta)(1-\beta\vartheta)}{\vartheta}$. Expanding its numerator before dividing gives
+\[
+ C(\vartheta)=\frac1\vartheta-(1+\beta)+\beta\vartheta,
+ \qquad
+ C'(\vartheta)=\beta-\frac1{\vartheta^2}<\beta-1<0.
+\]
+The first inequality uses $\vartheta^{-2}>1$ on the specified domain. Each factor in the original numerator is positive, so $C(\vartheta)>0$. Its limits are infinity as $\vartheta$ approaches zero and zero as $\vartheta$ approaches one. It therefore maps the retention-probability domain continuously and strictly decreasingly onto the positive slope domain.
+
+For the identification question, let the fitted Phillips slope be $\kappa>0$ and maintain the chapter's marginal-cost mapping. The observable slope supplies the restriction
+\[
+ \kappa=
+ \underbrace{C(\vartheta)}_{\text{price adjustment}}
+ \underbrace{(\sigma+\varphi)}_{\text{marginal-cost response}}.
+\]
+At any admissible $\vartheta$, the positive sum $\sigma+\varphi=\frac{\kappa}{C(\vartheta)}$ reproduces that slope. Every positive split of this sum gives another curvature and labor-supply pair with the same Phillips coefficient. The fitted $\kappa$ identifies this composite product. Its two factors and the separate terms in the marginal-cost response remain unrestricted by that coefficient alone.
+
+Under the constant independent reset probability, outside price-duration evidence can discipline the first factor. Let $D$ count the quarters in a newly reset price spell, including its first quarter. The probability of a spell of length $d\geq1$ is $(1-\vartheta)\vartheta^{d-1}$, and its survival probability is $\Pr(D\geq d)=\vartheta^{d-1}$. Summing these survival probabilities gives
+\[
+ \mathbb E D=\sum_{d=1}^{\infty}\vartheta^{d-1}
+ =\frac1{1-\vartheta}.
+\]
+For an externally measured mean duration greater than one under this spell definition, inversion gives $\vartheta=1-\frac1{\mathbb E D}$. Together with $\kappa$ and known $\beta$, it then fixes $\sigma+\varphi$. Separate evidence on consumption curvature or labor supply allocates that sum between its components. Outside duration evidence thus supplies the price-adjustment restriction needed to interpret the fitted composite slope.
+\end{referenceanswer}
+\begin{referenceanswer}{16.6}
+Use the contemporaneous rule with $r_t^n=u_t=0$, $0<\beta<1$, $\sigma,\kappa>0$, nonnegative rule coefficients satisfying \eqref{eq:16-taylor}, and $0\leq\rho<1$. The disturbance has conditional mean $\mathbb E_t v_{t+1}=\rho v_t$. The solved coefficients are $a=-\frac1D$ and $b=-\frac{\kappa}{(1-\beta\rho)D}$, with $D$ from \eqref{eq:16-shock-solution}. On this determinate domain, the chapter's denominator calculation gives $D>0$.
+
+For a nonzero current disturbance, substitute $x_t=a v_t$ and $\pi_t=b v_t$ into the policy rule. Combining the terms over their positive common denominator gives
+\begin{align*}
+ \frac{i_t}{v_t}
+ &=1-\frac{\phi_x}{D}
+       -\frac{\phi_\pi\kappa}{(1-\beta\rho)D}\\
+ &=\frac{(1-\beta\rho)D-\phi_x(1-\beta\rho)-\kappa\phi_\pi}
+          {(1-\beta\rho)D}.
+\end{align*}
+Multiplication of the definition of $D$ gives
+\[
+ (1-\beta\rho)D
+ =\sigma(1-\rho)(1-\beta\rho)
+   +\phi_x(1-\beta\rho)+\kappa(\phi_\pi-\rho).
+\]
+The gap-feedback terms cancel in the numerator, and the inflation-feedback terms leave $-\kappa\rho$. The observed-rate response is therefore
+\[
+ \frac{i_t}{v_t}
+ =\frac{\underbrace{\sigma(1-\rho)(1-\beta\rho)-\kappa\rho}
+                    _{\text{net nominal-rate response}}}
+        {(1-\beta\rho)D},
+\]
+which is \eqref{eq:16-rev-rate-response}.
+
+Define its numerator as $N(\rho)$. Direct evaluation gives $N(0)=\sigma>0$ and $\lim_{\rho\uparrow1}N(\rho)=-\kappa<0$. Continuity therefore makes it negative for persistence sufficiently close to one. Its derivative is
+\[
+ N'(\rho)=-\sigma(1+\beta-2\beta\rho)-\kappa<0,
+\]
+since $1+\beta-2\beta\rho\geq1-\beta>0$ on $[0,1]$. There is a unique crossing between zero and one. Above that crossing, a positive $v_t$ produces a negative observed nominal-rate response.
+
+The economic response follows from the endogenous rule terms and expected inflation. A positive disturbance lowers the gap and inflation, making both systematic feedback terms nonpositive. With sufficiently persistent disturbances, that feedback exceeds the disturbance's direct positive nominal-rate term. The demand equation also gives
+\[
+ \frac{i_t-\mathbb E_t\pi_{t+1}}{v_t}
+ =-\sigma(1-\rho)a
+ =\frac{\sigma(1-\rho)}D>0.
+\]
+Expected inflation falls enough to raise the expected real rate relative to the zero natural-rate deviation. The falling observed nominal rate is therefore consistent with the model's contractionary gap and inflation responses.
+\end{referenceanswer}
+\begin{referenceanswer}{16.7}
+Take the finite deterministic plan for dates $0,\ldots,T$, with $0<\beta<1$, $\omega_x>0$, and $\kappa>0$. At date zero the authority knows the full disturbance sequence, can commit to all chosen gaps and inflation rates, and faces the fixed terminal inflation $\pi_{T+1}=0$. Use the chapter's implementable-gap, slack-bound policy domain. The authority chooses $\{x_t,\pi_t\}_{t=0}^T$ subject to $\pi_t-\beta\pi_{t+1}-\kappa x_t-u_t=0$ at each date.
+
+Attach multiplier $\beta^t\lambda_t$ to the date-$t$ Phillips constraint. The Lagrangian is
+\begin{align*}
+ \mathcal L
+ &=\frac12\sum_{t=0}^T\beta^t
+      (\pi_t^2+\omega_xx_t^2)\\
+ &\quad+\sum_{t=0}^T\beta^t\lambda_t
+      (\pi_t-\beta\pi_{t+1}-\kappa x_t-u_t).
+\end{align*}
+Differentiation with respect to the current gap gives
+\[
+ \frac{\partial\mathcal L}{\partial x_t}
+ =\beta^t(\omega_xx_t-\kappa\lambda_t)=0,
+ \qquad \lambda_t=\frac{\omega_x}{\kappa}x_t.
+\]
+For $t\geq1$, current inflation enters its own loss and constraint and the preceding constraint through $-\beta\pi_t$. Those derivatives are $\beta^t\pi_t$, $\beta^t\lambda_t$, and $-\beta^{t-1}\beta\lambda_{t-1}$. Their sum gives
+\[
+ \frac{\partial\mathcal L}{\partial\pi_t}
+ =\beta^t\left(\pi_t+\lambda_t
+       -\underbrace{\lambda_{t-1}}_{\text{earlier promise}}\right)=0.
+\]
+At the initial commitment date there is no preceding constraint in the objective, so the inflation condition is $\pi_0+\lambda_0=0$. Set $\lambda_{-1}=0$ to write all inflation conditions as $\pi_t+\lambda_t-\lambda_{t-1}=0$. The fixed terminal inflation has zero variation. The last free inflation choice is $\pi_T$, whose condition includes $\lambda_T$ and $\lambda_{T-1}$ as above.
+
+Substituting the gap condition into the inflation condition and multiplying by $\kappa$ yields
+\[
+ \kappa\pi_t+
+ \underbrace{\omega_x(x_t-x_{t-1})}_{\text{change in the promised gap}}=0,
+ \qquad x_{-1}=0.
+\]
+Here $x_{-1}=0$ represents the zero inherited multiplier at the initial commitment date. This is \eqref{eq:16-rev-commitment-target}. The loss has a positive-definite quadratic Hessian in the free allocation variables, and the constraints are affine. A feasible path exists, for example $\pi_t=0$ and $x_t=-\frac{u_t}{\kappa}$ at every choice date. The first-order system consequently characterizes the unique minimizing plan.
+
+Under discretion, the policymaker takes expected future inflation as given at each choice date and obtains $\kappa\pi_t+\omega_xx_t=0$. Under commitment, changing $\pi_t$ also changes the preceding Phillips constraint and the value of the earlier promise. That additional derivative supplies $\lambda_{t-1}$ and the lagged gap in the target. The targets coincide at the initialized first date; subsequent commitment choices retain this intertemporal promise through the change in the gap.
+\end{referenceanswer}
+\begin{referenceanswer}{16.8}
+Let $\pi_t=\log P_t-\log P_{t-1}$ denote quarterly log inflation. Form each year-over-year observation by adding four consecutive recorded quarterly rates. Let the quarterly measurement error $\nu_t$ have mean zero and variance $r$, be independent across quarters, and be independent of the economic inflation process. Write the recorded quarterly rate as $y_t^q=\pi_t+\nu_t$.
+
+Telescoping the four price changes gives $\log P_t-\log P_{t-4}=\sum_{j=0}^3\pi_{t-j}$. The corresponding observation equation is
+\[
+ y_t^{\mathrm{yy}}
+ =\underbrace{\sum_{j=0}^3\pi_{t-j}}_{\text{four-quarter log inflation}}
+  +\underbrace{\sum_{j=0}^3\nu_{t-j}}_{\text{summed measurement error}}.
+\]
+Its state-space loading includes current inflation and its three lags. Annualized quarterly log inflation is $4\pi_t$ and uses the current quarter's rate extrapolated over a year. Year-over-year log inflation records the sum of four realized quarterly rates. A common quarterly rate over those four dates makes the two statistics coincide.
+
+Define the summed error as $e_t=\nu_t+\nu_{t-1}+\nu_{t-2}+\nu_{t-3}$. Independence removes all off-diagonal terms from its variance:
+\[
+ \operatorname{Var}(e_t)
+ =\underbrace{r+r+r+r}_{\text{four independent quarterly errors}}
+ =4r.
+\]
+Adjacent year-over-year errors share the quarterly errors at $t-1$, $t-2$, and $t-3$. Each shared term contributes its variance, giving
+\begin{align*}
+ \operatorname{Cov}(e_t,e_{t-1})
+ &=\operatorname{Cov}\left(
+     \sum_{j=0}^3\nu_{t-j},
+     \sum_{k=0}^3\nu_{t-1-k}\right)\\
+ &=\underbrace{r+r+r}_{\text{three shared quarterly errors}}=3r.
+\end{align*}
+The same overlap count gives lag-two covariance $2r$, lag-three covariance $r$, and zero covariance at lags of four or more. For positive $r$, adjacent summed errors have correlation $\frac34$.
+
+An independent-error likelihood with observation variance $4r$ matches the summed error's marginal variance and assigns zero cross-date covariance. The four-quarter construction has the finite dependence just derived. Its likelihood can carry the current and three lagged quarterly errors in an augmented state or evaluate the equivalent correlated observation law. For annualized recorded quarterly inflation, the error is $4\nu_t$, with variance $16r$ and zero covariance across dates under the stated quarterly independence. The measurement statistic therefore determines both the loading and the error covariance used by the likelihood.
+\end{referenceanswer}
+\answerexerciseslink{16}

@@ -1,0 +1,301 @@
+\chapter{Bayesian estimation and posterior diagnostics}\label{ch:13}\chaptercode{13}
+
+\lettrine[lines=2]{A}{} spending reform alters the household's consumption and labor path, yet assigning probabilities to welfare gains requires both a distribution over unknown structural parameters and a solved reform across every admissible draw. Bayesian estimation supplies that parameter distribution; propagating posterior draws through the equilibrium model turns sample evidence into a distribution over policy outcomes.
+
+With a stated likelihood and prior, Bayesian learning combines the aggregate record with external parameter information. A household study, a sign restriction, and a short macroeconomic history enter through different parts of that specification. Compare their separate implications before interpreting posterior concentration. A narrow posterior can reflect the observed likelihood, the prior, or their joint restrictions. The policy exercise carries that combined information into each solved counterfactual.
+
+\begin{learningobjectives}
+\begin{itemize}
+\item Construct a posterior with coherent parameter support and density transformations.
+\item Derive a conjugate posterior and interpret the contributions of prior and sample information.
+\item Implement a Metropolis--Hastings sampler and evaluate simulation error for relevant economic quantities.
+\item Use predictive checks and prior sensitivity to assess what a macroeconomic posterior has learned.
+\end{itemize}
+\end{learningobjectives}
+
+\section{The posterior and its economic support}
+
+On the admissible stable-equilibrium domain, specify a proper prior and a likelihood measurable on its support. The normalizing integral $Z=\int p(y\mid\theta)\pi(\theta)\,d\theta$ must satisfy $0<Z<\infty$ for the observed sample. Normalizing their product then defines a posterior probability distribution.
+
+Let $\pi(\theta)$ be a proper prior on an admissible parameter set $\Theta$. Bayes' rule gives
+\begin{equation}\label{eq:13-posterior}
+ \pi(\theta\mid y)=
+ \frac{p(y\mid\theta)\pi(\theta)}
+ {\int_\Theta p(y\mid\vartheta)\pi(\vartheta)\,d\vartheta}.
+\end{equation}
+The likelihood must use the measurement model and initial-state convention stated for the data. Specify an equilibrium law and observation density throughout the prior support.
+
+Economic restrictions shape prior support. A discount factor may lie between zero and one; shock standard deviations must be positive; and a particular linear solution may be valid only in a determinate region. If an initially specified density is restricted to that region, the resulting prior is a truncated distribution. Its normalizing constant cancels in posterior ratios within the model. Marginal likelihoods and comparisons across different admissible regions require that constant.
+
+The RBC Bayesian example in \citet{PfeiferDSGE} generates simulated consumption and government-spending growth before estimating its shock parameters. Its generated sample defines a parameter-recovery experiment.
+
+\begin{example}[Learning a Gaussian mean]\label{example:13-normal}
+Suppose $y_t\mid\mu\sim N(\mu,\sigma^2)$ independently, with known $\sigma^2>0$, and $\mu\sim N(m_0,\tau_0^2)$ with $\tau_0^2>0$.
+
+Retain the entire square in the posterior kernel. Ignoring factors independent of the unknown mean, the exponent is
+\[
+ -\frac12\left[
+ \frac{(\mu-m_0)^2}{\tau_0^2}
+ +\frac{\sum_t(y_t-\mu)^2}{\sigma^2}\right].
+\]
+Expanding gives the coefficient $A=\frac1{\tau_0^2}+\frac{T}{\sigma^2}$ on $\mu^2$ and the coefficient $B=\frac{m_0}{\tau_0^2}+\frac{T\bar y}{\sigma^2}$ on the linear term $-2\mu$. Completing the square uses $A\mu^2-2B\mu=A(\mu-\frac BA)^2-\frac{B^2}{A}$. The posterior variance is $A^{-1}$ and the mean is $\frac BA$, giving the posterior parameters below.
+
+Thus the posterior parameters are
+\begin{equation}\label{eq:13-conjugate}
+ V_T=\left(\tau_0^{-2}+T\sigma^{-2}\right)^{-1},\qquad
+ m_T=V_T\left(\frac{m_0}{\tau_0^2}+
+                        \frac{T\bar y}{\sigma^2}\right),
+\end{equation}
+and $\mu\mid y\sim N(m_T,V_T)$. The posterior mean is a precision-weighted average of the prior mean and the sample mean.
+\end{example}
+
+The formula gives an exact way to discuss prior influence. Prior precision is $\frac1{\tau_0^2}$ and sample precision is $\frac T{\sigma^2}$. Increasing $T$ eventually makes the likelihood dominate for this identified regular model. If the likelihood is constant in a parameter direction, additional observations do not create that comparison: the posterior distribution along the direction continues to depend on the prior and its interaction with identified combinations.
+
+Posterior probability is conditional on the stated likelihood and prior. A credible interval contains a specified posterior probability. A frequentist confidence procedure concerns coverage across repeated samples. Regular large-sample approximations can make their numerical endpoints similar. Their probability statements retain these separate conditioning conventions. The prior and likelihood contributions to a credible interval's width follow from their relative precision or the conditional ridge calculation below.
+
+Multiplying the posterior mean's numerator and denominator by $\sigma^2\tau_0^2$ gives
+\begin{equation}\label{eq:13-rev-convex-learning}
+ m_T=\underbrace{\frac{\sigma^2}{\sigma^2+T\tau_0^2}}_{\text{prior weight}}m_0
+ +\underbrace{\frac{T\tau_0^2}{\sigma^2+T\tau_0^2}}_{\text{sample weight}}\bar y.
+\end{equation}
+Both weights are positive and sum to one. A more precise prior increases its weight; a larger sample or smaller observation noise increases the sample weight. This interpretation has a direct economic unit: both precision contributions measure information about a common mean in the reciprocal square of its units. A prior on a growth mean and a prior on a log level cannot be combined through this formula without defining their relationship.
+
+A new observation equals the unknown mean plus a fresh independent error. Integrating over the posterior gives predictive mean $m_T$ and variance $V_T+\sigma^2$. The first component is uncertainty about the common mean and the second is future observation noise. A credible interval for the mean uses only $V_T$. A predictive interval for the new observation uses their sum. As mean uncertainty shrinks, fresh observation noise retains its variance. The same distinction reappears between structural-parameter uncertainty and future macroeconomic shocks.
+
+An identified likelihood and a regular large sample can make prior influence shrink in this simple model. A likelihood ridge requires a different argument. Suppose its parameter coordinates are an identified combination $a$ and a remaining coordinate $b$, and $p(y\mid a,b)=p(y\mid a)$. Bayes' rule gives
+\begin{equation}\label{eq:13-rev-prior-on-ridge}
+ \pi(b\mid a,y)=\pi(b\mid a).
+\end{equation}
+The observations update the distribution of $a$. Any change in the marginal posterior of $b$ follows from averaging its prior conditional distribution over that updated $a$. This can create a concentrated marginal without new likelihood information about $b$ conditional on $a$. Pairwise posterior dependence and prior sensitivity are therefore relevant to an identification interpretation.
+
+Before using external evidence, state the economic link that brings it into the model. A household study of risk aversion or labor supply needs an aggregation mapping. A positivity premise restricts the allowed persistence sign. A prior concentrated on a multiplier range supplies information about that range when the aggregate likelihood leaves it unresolved. The posterior carries these stated premises together with the selected observations.
+
+\section{Priors, units, and transformations}
+
+A parameter prior is defined in economic units. Quarterly innovation scale and annualized growth volatility describe different objects. A density on $\rho$ induces another density on mean reversion $1-\rho$ and on shock half-life. Near unit persistence, small coefficient changes produce large changes in cumulative effects. Evaluating those effects under the prior exposes information that a plot of $\rho$ alone can hide.
+
+For persistence constrained to $(0,1)$, choose mean $m$ and variance $s^2$ with $0<s^2<m(1-m)$. The beta prior's shape conversion follows from its mean and variance. Let $k=a+b$. Its mean is $\frac ak=m$ and variance is $\frac{m(1-m)}{k+1}$. Solving the latter gives $k=\frac{m(1-m)}{s^2}-1$, then $a=mk$ and $b=(1-m)k$. Positive shapes require the variance to lie strictly between zero and $m(1-m)$. For a truncated beta prior on a smaller stable region, include that support explicitly.
+
+The beta shape parameters are
+\begin{equation}\label{eq:13-beta}
+ a=m\left[\frac{m(1-m)}{s^2}-1\right],\qquad
+ b=(1-m)\left[\frac{m(1-m)}{s^2}-1\right].
+\end{equation}
+This support excludes negative persistence by assumption. A stationary AR(1) permits $|\rho|<1$. The beta support therefore imposes the economic restriction to positive persistence.
+
+Variance priors require particular care. An inverse-gamma density on a variance $q$ has the form $\pi(q)\propto q^{-a-1}\exp(-\frac bq)$. Transforming to a standard deviation $s=\sqrt q$ gives $\pi_s(s)=2s\pi_q(s^2)$. Distribution names used by different software can attach the inverse-gamma family to different powers of a scale parameter. Specify the density, support, and required moments of the intended prior explicitly before translating it between programs.
+
+Suppose an unconstrained sampling coordinate is $v$, with $q=e^v$. The posterior density in $v$ is
+\begin{equation}\label{eq:13-transform}
+ \pi_v(v\mid y)\propto
+ p(y\mid e^v)\pi_q(e^v)e^v.
+\end{equation}
+The final factor is the Jacobian. Omitting it samples a different prior on $q$. With several transformed parameters, add the log absolute determinant of the transformation to the log target. A smooth one-to-one reparameterization preserves the likelihood maximizer after mapping it into the new coordinates. A posterior density includes volume units, so its mode can change with the coordinate system.
+
+A prior transformation can be understood as conservation of probability mass. If $q=e^v$, a small interval of width $dv$ corresponds to width approximately $e^v\,dv$ in variance units. Equating probabilities gives $\pi_v(v)\,dv=\pi_q(e^v)e^v\,dv$. This is the origin of the Jacobian term. For a positive scale $s=e^u$ whose prior is directly specified on $u$, the reverse transformation is $\pi_s(s)=\frac{\pi_u(\log s)}{s}$. The two specifications coincide only after their volume factors are translated.
+
+The Jacobian for multiple independent scalar transformations is the product of their derivatives. For persistence $\rho=\frac{e^r}{1+e^r}$, the derivative is $\rho(1-\rho)$. For scale $s=e^u$, it is $s$. A prior originally stated on $(\rho,s)$ therefore adds $\log\rho+\log(1-\rho)+u$ to the log target in $(r,u)$. If the intended prior is already normal on the log scale $u$, its log-density term is evaluated directly there, and the scale Jacobian must not be added a second time. The sampling coordinate and the prior's original coordinate identify the required calculation.
+
+Frequency and unit conversion affect priors jointly. Suppose a log-deviation observation is multiplied by a positive constant $c$. Its innovation standard deviation becomes $cs$, and a normal prior on $\log s$ shifts its mean by $\log c$ and retains its log-coordinate spread. A persistence prior needs a separate frequency map: observing every two periods changes the autoregressive coefficient to $\rho^2$ for the scalar model. Assigning the same beta density to quarterly and semiannual persistence therefore expresses different assumptions about the underlying dynamics.
+
+A useful prior predictive experiment draws a complete admissible parameter vector and then applies the same equilibrium and measurement map used in estimation. The resulting output-growth volatility, consumption-hours comovement, and cumulative responses reveal the implications of joint prior dependence. Independent priors can induce highly dependent economic outcomes because the solution map combines the parameters nonlinearly. Constraints can also truncate the joint distribution in a nonrectangular region. Sampling each marginal independently and discarding invalid draws produces the conditional prior on that region; its normalizing probability belongs in evidence calculations.
+
+With positive innovation scale $s$, the cumulative response $\tau=\frac{s}{1-\rho}$ becomes large as persistence approaches one. A modest spread near that boundary can give $\tau$ a long right tail. Before observing aggregate data, compute the prior distribution of the welfare, multiplier, or cumulative effect used by the decision. Comparing it across the proposed domain makes its economic restrictions visible beyond the density of $\rho$.
+
+\section{Metropolis--Hastings from posterior ratios}
+\citet{ChibGreenberg1995} derive the acceptance rule from detailed balance and explain its implementation.
+
+
+For a current draw $\theta$, propose $\theta^\star\sim q(\cdot\mid\theta)$. Accept it with probability
+\begin{equation}\label{eq:13-mh}
+ \alpha(\theta,\theta^\star)=
+ \min\left\{1,
+ \frac{p(y\mid\theta^\star)\pi(\theta^\star)
+       q(\theta\mid\theta^\star)}
+      {p(y\mid\theta)\pi(\theta)
+       q(\theta^\star\mid\theta)}\right\}.
+\end{equation}
+A symmetric random-walk proposal cancels the proposal terms. At rejection, retain the current draw as the next chain state.
+
+Detailed balance can be written as an identity for accepted probability flows. Let $h$ be a nonnegative unnormalized posterior target and assume the proposal has the support required for exploration. For distinct states $\theta$ and $\vartheta$,
+\[
+ h(\theta)q(\vartheta\mid\theta)\alpha(\theta,\vartheta)
+ =\min\{h(\theta)q(\vartheta\mid\theta),
+         h(\vartheta)q(\theta\mid\vartheta)\}.
+\]
+The right side is symmetric. The rejection probability contributes a diagonal point mass at the current state, which is also symmetric. Dividing by the finite evidence normalizer and integrating the balance identity over the initial state proves invariance of the posterior under one transition. Irreducibility and appropriate recurrence supply the additional long-run convergence premises.
+
+
+
+At each structural parameter proposal, rebuild the steady state, equilibrium, and Kalman likelihood \citep{AnSchorfheide2007,HerbstSchorfheide2015}. A covariance near a mode can scale efficient local random-walk steps. Dispersed admissible starts then examine curved ridges and separated regions beyond that mode.
+
+Proposal adaptation can improve efficiency during warm-up. A simple teaching implementation can adapt a scale or covariance during a recorded warm-up phase and then freeze it for retained sampling. Continuing adaptation requires conditions that preserve convergence; arbitrary continual retuning does not inherit the validity of a fixed Metropolis kernel. Retain the proposal specification and warm-up rule as part of the computational record.
+
+For an economic quantity $f(\theta)$, posterior averaging estimates $\E[f(\theta)\mid y]$ by a chain mean. The finite-chain variance formula is explicit for a stationary sequence of a square-integrable functional. If its variance is $v$ and autocorrelation is $\rho_f(j)$, then
+\begin{equation}\label{eq:13-rev-finite-chain}
+ \Var(\bar f_M)=\frac vM
+ \left[1+2\sum_{j=1}^{M-1}
+ \left(1-\frac jM\right)\rho_f(j)\right].
+\end{equation}
+The weight counts the number of pairs separated by lag $j$. Summable autocorrelation gives the limiting long-run variance factor. A slowly explored ridge can give a small-variance posterior quantity a large dependence factor. The simulation precision of the reported mean depends on posterior variance together with this dependence factor.
+
+Under a suitable Markov-chain central limit theorem, the chain-mean variance is approximately
+\begin{equation}\label{eq:13-mcse}
+ \Var(\bar f_M\mid y)\approx
+ \frac{\Var_\pi(f)}{M}
+ \left(1+2\sum_{j\geq1}\rho_f(j)\right).
+\end{equation}
+The effective sample size is $M$ divided by the parenthesized autocorrelation factor. The Monte Carlo standard error is approximately the posterior standard deviation divided by the square root of effective sample size. These formulas quantify Monte Carlo error in the estimated posterior mean.
+
+Efficiency depends on $f$. A sampler can combine rapid shock-variance exploration with slow movement along a persistence-risk-aversion ridge. A fiscal multiplier or welfare difference can have much lower effective sample size than any single parameter. Assess the quantities used in conclusions, including tail probabilities and quantiles. Thinning generally discards information at a fixed number of likelihood evaluations; it is mainly a storage choice when retaining every state is impractical.
+
+For the posterior regions visited by the chains, multiple-chain diagnostics compare between-chain and within-chain behavior. Split-chain, rank-normalized diagnostics can detect differences in location or scale and tail-specific effective sample sizes assess parts of the distribution that a mean diagnostic can overlook \citep{VehtariEtAl2021}. Trace plots remain useful for sticking and drift. Use dispersed starts, alternate parameterizations, and independent exploration to investigate separated regions.
+
+Acceptance rates must be interpreted alongside exploration: tiny steps achieve high acceptance only through nearly identical consecutive draws, whereas overly large steps provoke long strings of rejections. The relevant computational standard is precise estimation of posterior policy quantities per unit of work, assessed via functional effective sample size and mixing across parameter regions rather than acceptance rate alone.
+
+Retain the chain's rejected states, warm-up boundary, and parameter coordinates in the saved output. A table of accepted proposals alone cannot reconstruct posterior frequencies or their autocorrelation. When combining chains, use draws from the same target and a declared retained phase. If chains disagree materially, report the disagreement and improve exploration before pooling their posterior summaries.
+
+A symmetric proposal simplifies the ratio only when it is symmetric in the actual sampling coordinate. A normal random walk in $\log s$ is symmetric in log-scale space and asymmetric in scale space. Evaluating a scale-space target without the log-coordinate Jacobian therefore changes the invariant measure. An independence proposal also has a noncanceling ratio of its densities. Explicitly writing the proposal and target in the same coordinate system is a useful safeguard before simplifying the acceptance expression.
+
+The retained sequence contains one state for every transition, including rejection. Consider two parameter regions with different proposal acceptance probabilities. Discarding repeated states records departures from those regions at different rates and changes their occupancy frequencies. The ordinary chain mean weights each period of residence and estimates the posterior expectation under its convergence conditions. An accepted-move-only sequence requires a different weighting scheme and cannot be substituted directly for the retained Markov chain.
+
+Acceptance computation is stable on a log scale. Let $\Delta$ be the proposed minus current log target plus the reverse-minus-forward log proposal terms. Draw $U$ uniformly on $(0,1)$ and accept when $\log U<\min(0,\Delta)$. This comparison avoids exponentiating a large likelihood ratio. An inadmissible parameter receives zero target probability, represented by a negative-infinite log target. A nonfinite value caused by a numerical solver failure should be recorded as that failure and diagnosed; it has a different meaning from an economic restriction defining zero support.
+
+For multiple chains, disagreements in location or scale signal that pooling is premature. Splitting chains exposes within-chain drift, and rank transformation makes comparisons less sensitive to heavy marginal tails. Folding around a center adds sensitivity to scale differences \citep{VehtariEtAl2021}. These diagnostics assess explored regions and finite-run behavior. A separated region absent from every chain requires additional mode searches, different starts, or alternative exploration. The posterior target remains defined by the likelihood and prior, and the computational report states how thoroughly that target was explored.
+
+Quantiles and tail probabilities have their own simulation accuracy. For the event that a reform improves welfare, evaluate the indicator at every retained draw and estimate its autocorrelation-aware Monte Carlo uncertainty. An indicator can change only during rare transitions along a policy-sensitive ridge, giving it slower exploration than an adequately mixed parameter mean. A posterior quantile near a feasibility boundary can also require many tail-effective draws. Report precision for each quantity used in the economic conclusion using its own retained sequence and dependence-aware error estimate.
+
+During warm-up, adaptation changes proposals and moves the chain toward the posterior region. Fixing the kernel afterward gives the sampling phase its stated invariant distribution. Its starting point is the warm-up endpoint, so dispersed starts and finite-run diagnostics examine the remaining transient behavior. Longer runs address the transients they reveal. Continual adaptation requires convergence conditions for the changing kernel itself.
+
+\section{Predictive checks and identification}
+
+Draw $\theta$ from the prior, solve the economy, and generate measurements. The resulting prior-predictive histories show the volatility, growth, and persistence implied before the observed sample enters. Interacting parameter restrictions can produce large consumption movements or forecast errors even when their separate densities appear diffuse.
+
+Posterior predictive simulation integrates over $\pi(\theta\mid y)$:
+\begin{equation}\label{eq:13-predictive}
+ p(y^{\mathrm{rep}}\mid y)=
+ \int p(y^{\mathrm{rep}}\mid\theta)\pi(\theta\mid y)\,d\theta.
+\end{equation}
+For an unconditional replicated sample, draw its initial state according to the stated sampling design. For a forecast conditional on the final observation, draw the last state from its filtered distribution before propagating future shocks. These are distinct predictive questions. Both should include measurement uncertainty if predictions concern recorded observations.
+
+Compare replicated and observed features that matter economically: consumption smoothness, hours volatility, joint comovement, or recession asymmetry. A fitted marginal output distribution can coexist with discrepancies in these joint relations. Posterior predictive checks reuse the estimation data and need an interpretation appropriate to that reuse. Their discrepancies assess the chosen observable features under the fitted model.
+
+Prior sensitivity is especially informative along weak likelihood directions. Reestimate with alternative defensible prior spreads, locations, or parameterizations, and report the impact on the policy target. Comparing prior and posterior marginal densities alone can hide dependence changes. A ridge can rotate a joint distribution with little change in some marginal spreads. Likelihood profiles, pairwise plots, and prior-to-posterior changes in economically meaningful combinations give a fuller account.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{../results/figures/posterior.pdf}
+\caption{Bayesian learning from a fully observed simulated scalar AR(1) sample. The left panel shows the persistence posterior and its generating value; the right panel shows four retained chain traces. }\label{fig:13-posterior}
+\end{figure}
+
+A fully observed Gaussian AR(1) provides a dynamic check beyond the mean example. Condition on $y_0$ and write $y_t=\rho y_{t-1}+\varepsilon_t$, with innovation variance $q$. Give $q$ an inverse-gamma prior with shape $a_0$ and scale $b_0$, independently of a prior for $\rho$. Conditional on a fixed $\rho$, the posterior is
+\begin{equation}\label{eq:13-ar-variance}
+ q\mid\rho,y\sim\operatorname{IG}\left(
+ a_0+\frac T2,\ b_0+\frac12\sum_t(y_t-\rho y_{t-1})^2\right).
+\end{equation}
+The updated shape counts the Gaussian observations and the updated scale adds half their squared residuals. This posterior concerns the innovation variance. The corresponding unconditional variance is $\frac{q}{1-\rho^2}$.
+
+If the prior for $\rho$ is Gaussian with mean $m_0$ and variance $V_0$, its conditional posterior given $q$ is Gaussian before imposing a stationarity restriction. Its precision and precision-weighted mean are
+\begin{equation}\label{eq:13-ar-rho}
+ V_\rho^{-1}=V_0^{-1}+q^{-1}\sum_ty_{t-1}^2,\qquad
+ m_\rho=V_\rho\left(V_0^{-1}m_0+q^{-1}\sum_ty_ty_{t-1}\right).
+\end{equation}
+A prior truncated to $|\rho|<1$ yields the corresponding truncated conditional normal. Gibbs updates based on these conditional distributions provide a useful independent benchmark for a joint random-walk sampler. The comparison must use the same conditional likelihood and prior support.
+
+Stationary initialization changes the benchmark. Including the density of $y_0$ introduces a factor involving $1-\rho^2$ and a quadratic term for $y_0$. The simple conditional normal formula for persistence no longer applies without accounting for that factor. The initial-state convention is therefore part of the statistical experiment and the computational record.
+
+Posterior uncertainty in long-run volatility can be much more asymmetric than uncertainty in $q$. As $\rho$ approaches one, the denominator $1-\rho^2$ becomes small. Two chains with similar central posteriors of $q$ can assign different frequencies to rare large unconditional variances. Checking a long-run variance or cumulative impulse-response functional therefore tests a part of the posterior that a coordinate-wise mean can miss. The quantity may also have infinite posterior moments under some prior-tail and likelihood configurations, in which case a Monte Carlo estimate of its mean does not gain a well-defined target merely by running longer.
+
+The conditional autoregressive variance posterior follows by collecting powers of the variance in the likelihood-prior product. With $S(\rho)=\sum_t(y_t-\rho y_{t-1})^2$, its kernel is
+\[
+ q^{-\frac T2}\exp\left[-\frac{S(\rho)}{2q}\right]
+ q^{-a_0-1}\exp\left[-\frac{b_0}{q}\right].
+\]
+Combining the exponents gives the inverse-gamma shape $a_0+\frac T2$ and scale $b_0+\frac{S(\rho)}2$. The conditional persistence posterior comes from completing a different square in $\rho$. Its quadratic coefficient is $V_0^{-1}+\frac1q\sum_ty_{t-1}^2$ and its linear coefficient is $V_0^{-1}m_0+\frac1q\sum_ty_ty_{t-1}$. These calculations supply two independent target checks for a joint random-walk sampler under the same likelihood convention.
+
+A stationary initial density changes both conditional calculations. Its factor is proportional to $\sqrt{1-\rho^2}\,q^{-\frac12}\exp[-\frac{(1-\rho^2)y_0^2}{2q}]$ on the stable domain. Conditional on $\rho$, the inverse-gamma variance update incorporates the extra half observation and its initial quadratic term. Conditional on $q$, the factor $\sqrt{1-\rho^2}$ prevents the simple unrestricted normal form for persistence. The initial law therefore changes the posterior algebra, and an exact benchmark comparison must use the same version on both sides.
+
+Posterior predictive moments separate parameter variation from future sampling variation. Let a replicated statistic have conditional mean $m(\theta)$ and variance $V(\theta)$. Total expectation and variance give
+\[
+ \E[T^{\mathrm{rep}}\mid y]=\E[m(\theta)\mid y],\qquad
+ \Var(T^{\mathrm{rep}}\mid y)
+ =\E[V(\theta)\mid y]+\Var(m(\theta)\mid y).
+\]
+The first variance component includes shocks and measurement noise under a fixed parameter. The second includes variation in the statistic's conditional mean across the posterior. A simulation that generates one noise-free response at the posterior mean parameter evaluates a different object and omits both nonlinear averaging and stochastic replication.
+
+For a forecasting experiment, the final latent state is drawn from its conditional distribution under each parameter draw. Then propagate new shocks and measurement errors. For an unconditional sample replication, draw the initial state from the sampling design. For a historical shock decomposition, condition on the observed history and use a smoother. These calculations share a posterior over parameters and use different conditional state laws. Their information sets determine which economic question the resulting distribution answers.
+
+Posterior predictive checks use the data twice through fitting and comparison. Their purpose is to locate features that the maintained model has difficulty reproducing, such as joint consumption-hours volatility or asymmetric output changes. They supply a model assessment conditional on the posterior and the chosen discrepancy statistic. A held-out predictive score asks about new data under a declared training procedure. A prior-sensitivity experiment asks about the influence of external information. The declared discrepancy identifies the model implication assessed by each comparison.
+
+Define the shock as one standard deviation, one physical unit, or a specified instrument movement before processing posterior draws. A draw-specific standard deviation changes both shock size and transmission; a fixed instrument movement normalizes the draws differently. Solve and compare regimes under the same chosen definition.
+
+\section{Posterior policy analysis and model evidence}
+
+A proposed policy can lack the maintained equilibrium at some posterior draws, and a numerical routine can fail at a feasible draw. Separate these cases before reporting outcomes. Define economic feasibility as $F$ and calculate its posterior probability. A response distribution restricted to successful economic draws is conditional on $F$. Repair numerical failures or record their unresolved calculations so that the stated conditioning corresponds to economic feasibility.
+
+For posterior draws on the declared feasible policy domain, solve the counterfactual under the new rule and calculate $\tau(\theta)$. Summarizing those draw-specific outcomes propagates parameter uncertainty through the economic experiment.
+
+Calculate nonlinear welfare and multiplier ratios within each draw before taking summaries. A ratio of posterior mean numerator and denominator generally differs from the posterior mean ratio. Pointwise credible bands for an impulse response also differ from a simultaneous band for the complete path. Their labels should state which object they describe. The maintained model and prior define the mechanisms represented by these posterior bands.
+
+The marginal likelihood, the denominator in \eqref{eq:13-posterior}, averages the likelihood over the prior. Model-evidence comparisons require the same observations and probability measure. The resulting integral depends on prior mass in poorly fitting regions. A broader prior can change model evidence with little movement in a well-identified posterior. Reliable marginal-likelihood calculations require normalized priors and methods that account for posterior tail behavior; a posterior-mode height alone is not model evidence \citep{Geweke1999,MengWong1996}.
+
+Posterior model evidence is an average likelihood under a normalized prior. A conjugate mean example gives a useful analytic calculation. The sample mean conditional on $\mu$ has variance $\frac{\sigma^2}{T}$, and integrating the normal prior gives $\bar y\sim N(m_0,\tau_0^2+\frac{\sigma^2}{T})$. The remaining centered observation contrasts have a distribution independent of $\mu$. Their density times this prior predictive sample-mean density gives the marginal likelihood under a common coordinate convention. Broadening the prior increases its prior predictive spread and can lower density near the observed mean. In a large identified sample, the posterior mean can be insensitive to the same prior change.
+
+A likelihood value at the posterior mode omits this integration over prior volume. Two models can attain similar peak likelihoods and allocate very different prior probability to regions near those peaks. Their evidence reflects both fit and the normalized prior over the full domain. A prior truncated to stable equilibria must include its truncation probability when evidence is compared. Within-model Metropolis ratios can omit a constant common to all parameter values, and that computational convenience does not remove the constant from model probabilities.
+
+Policy uncertainty over a path also requires a declared probability statement. A pointwise credible interval at each date contains the selected marginal posterior probability for that date. The probability that the entire path lies inside all those intervals can be smaller. A simultaneous band can be constructed from a posterior distribution of a maximum standardized deviation under its specified path metric. Its interpretation depends on the chosen horizon and scaling. Calling pointwise intervals a complete-path probability statement would change the claimed event.
+
+Nonlinear welfare should be evaluated within each draw. For positive consumption equivalent $\lambda(\theta)$ solving a draw-specific welfare equation, first compute both policy values at the same parameter and population weights, then solve for $\lambda$. Averaging welfare levels and then transforming generally gives a different object because the transformation is nonlinear. A welfare comparison also requires common initial conditions or a declared population redistribution. Those economic premises enter before posterior integration, so the resulting probability summarizes the stated comparison.
+
+For uncertainty across mechanisms, specify the alternative model classes, comparable welfare units and populations, and the interpretation of their weights. Solve the policy within each class and combine its outcomes using those weights. The resulting distribution includes the stated model variation. A posterior within a single class carries only the uncertainty represented by that class and its information.
+
+\input{chapters/ch13/prior_width.tex}
+
+\section{Python workshop: from an exact posterior to an RBC posterior}
+
+Begin with the Gaussian-mean example and its exact posterior \eqref{eq:13-conjugate}. Compare sampled means, variances, and quantiles using Monte Carlo standard errors. Then transform the parameter coordinate and include the corresponding Jacobian. Agreement across the two calculations verifies the target density as well as the sampler's visible histogram.
+
+Then estimate shock persistence and scale in a simulated state-space model or the RBC system. Record all prior densities, parameter transformations, warm-up rules, and chain starts. Run multiple chains and evaluate effective sample sizes for both parameters and a selected impulse-response functional. Compare posterior predictive moments with the generating model and repeat under an alternative defensible prior. The report should distinguish posterior spread, Monte Carlo error, and repeated-sample recovery. They measure different sources of uncertainty.
+
+The workshop's first benchmark checks a posterior that is fully available in closed form. Simulate Gaussian observations, fix their known variance and prior, and compare chain means with the exact precision-weighted mean. Compare sampled variance and selected quantiles with the normal target. Scale differences by their appropriate Monte Carlo errors. A histogram with a plausible shape can conceal a missing Jacobian, so repeat the calculation in a transformed coordinate and map the draws back to the original mean scale.
+
+For the dynamic benchmark, use the fully observed conditional autoregression and the stated priors. A Gibbs sampler based on the two conditional distributions and a joint random-walk sampler should target the same posterior under matched initialization and stationarity support. Their Monte Carlo variation and dependence can differ. The comparison should therefore use estimated precision for the same posterior means, quantiles, and response functionals. A disagreement larger than that precision calls for checking target densities, transformations, rejection storage, and conditional-update formulas.
+
+The structural extension then replaces the observed-state likelihood with the equilibrium solution and Kalman integration. Retain the fixed economic coefficients, measurement noise, parameter support, and independent chains. For each proposed shock parameter, rebuild every component that depends on it, including the stationary covariance. A posterior result for this restricted vector is conditional on the other economic and measurement inputs. Prior sensitivity along weak directions and draw-specific policy calculations show which conclusions those inputs discipline.
+
+Bayesian estimation has now produced an explicit distribution for parameter uncertainty under a declared likelihood and prior. The next filtering problem keeps that logic and changes the numerical representation of the observation likelihood when nonlinear economic dynamics or stochastic volatility prevent exact Gaussian integration. Simulation error in that likelihood must then be distinguished from uncertainty represented by the posterior itself.
+
+Using the same observations, reproduce the three prior-width calculations in Section~\ref{sec:13-prior-width-workshop}. Evaluate the evidence analytically, through the joint Gaussian density, and by numerical integration. Compare the posterior means and Bayes factors after those checks agree.
+
+\section{Further reading}
+
+\citet{AnSchorfheide2007} and \citet{HerbstSchorfheide2015} develop Bayesian DSGE estimation. \citet{Geweke1999} treats simulation-based Bayesian econometrics. \citet{VehtariEtAl2021} study modern multiple-chain diagnostics. \citet{MengWong1996} supply a foundation for bridge-sampling calculations used in model evidence.
+
+\section{Exercises}\label{exercises:ch13}
+\begin{exercise}[Conjugate learning]\label{ex:13-1}\exercisetag{D}{2}
+Derive \eqref{eq:13-conjugate}. Express $m_T$ as a convex combination of $m_0$ and $\bar y$, and determine the posterior predictive distribution of one new observation.
+\end{exercise}
+\begin{exercise}[A transformed variance prior]\label{ex:13-2}\exercisetag{D}{2}
+Let $q$ have density proportional to $q^{-a-1}e^{-\frac bq}$ on $(0,\infty)$. Derive its densities in $s=\sqrt q$ and $v=\log q$. Show what prior on $q$ is induced if a sampler uses $\pi_q(e^v)$ without the Jacobian in $v$ coordinates.
+\end{exercise}
+\begin{exercise}[A posterior ridge]\label{ex:13-3}\exercisetag{I}{2}
+Suppose the likelihood depends on positive parameters $(b,\sigma)$ only through $b\sigma$. Explain why proper priors can produce proper concentrated marginal posteriors without identifying $b$ and $\sigma$ from the data. Give two policy response definitions with different identification status.
+\end{exercise}
+\begin{exercise}[Monte Carlo precision]\label{ex:13-4}\exercisetag{D}{2}
+For a stationary chain and an economic functional with posterior variance $v$, suppose the autocorrelation function is $\rho_f(j)=r^j$ for $0<r<1$. Derive effective sample size and Monte Carlo standard error for $M$ draws. Explain why an acceptable parameter diagnostic does not establish the same precision for a welfare functional.
+\end{exercise}
+
+\begin{exercise}[Conditioning along a posterior ridge]\label{ex:13-5}\exercisetag{I}{2}
+Suppose $L(y\mid a,b)=L(y\mid a)$ and the proper joint prior has conditional density $\pi(b\mid a)$. Derive $\pi(b\mid a,y)$ and the marginal posterior for $b$. Explain how its marginal distribution can change after observing $y$ without conditional likelihood information about $b$.
+\end{exercise}
+\begin{exercise}[Detailed balance and rejected states]\label{ex:13-6}\exercisetag{D}{2}
+Prove the accepted-flow detailed-balance identity for Metropolis--Hastings and explain the diagonal rejection mass. For a two-state chain with posterior probabilities $(\frac34,\frac14)$ and a proposal that always switches states, calculate the acceptance probabilities and show the bias from retaining only accepted moves.
+\end{exercise}
+\begin{exercise}[Posterior predictive variance]\label{ex:13-7}\exercisetag{D}{1}
+A posterior parameter has distribution $\mu\mid y\sim N(m,V)$. A future observation is $Y=\mu+\varepsilon$, with independent $N(0,\sigma^2)$ noise. Derive its predictive distribution and the probability that $Y>c$. Compare it with the probability that $\mu>c$ and identify the source of the difference.
+\end{exercise}
+\begin{exercise}[Policy feasibility and conditional reporting]\label{ex:13-8}\exercisetag{I}{2}
+A proposed rule has an equilibrium on an event $F$ with posterior probability $\frac45$. Conditional on $F$, its welfare improvement probability is $\frac34$. Compute the joint posterior probability of feasibility and improvement. Explain why reporting $\frac34$ as an unconditional success probability changes the event, and state what additional loss specification is needed to compare the rule with a feasible baseline in expected welfare.
+\end{exercise}
+
+\chapteranswers{13}

@@ -1,0 +1,73 @@
+\section{Chapter 27: Model assessment and policy uncertainty}\label{answers:ch27}
+
+\begin{referenceanswer}{27.1}
+Treat the half-half model weights as the probabilities defining the mixture. They can be declared sensitivity weights or posterior model probabilities; the latter interpretation requires a statistical model-probability calculation. Its mean is $\frac12(1)+\frac12(-1)=0$. The expected conditional variance is $\frac12(0.25)+\frac12(0.25)=0.25$. The conditional means differ from zero by one in either model, giving between-model variance $\frac12(1^2)+\frac12((-1)^2)=1$. Total variance is $1.25$.
+
+A direct second-moment calculation gives the same result. Within either model, $\E[Q^2\mid M]=\Var(Q\mid M)+(\E[Q\mid M])^2=1.25$. Averaging gives $\E Q^2=1.25$, and subtracting the squared mixture mean leaves $1.25$. Averaging only conditional variances would remove uncertainty about which conditional mean applies. The supplied weights make that uncertainty part of the question.
+
+The mixture calculation combines the supplied conditional distributions under the stated weights. A plotted band inherits the declared sensitivity or posterior interpretation of those weights.
+\end{referenceanswer}
+
+\begin{referenceanswer}{27.2}
+Parameterize the identified set by $t\in[0,1]$ as $(\theta_1,\theta_2)=(t,1-t)$. The sum is one at every point, so its range is the singleton $\{1\}$. The difference is $2t-1$, increasing continuously from minus one to one. Its range is $[-1,1]$ and its sign is unresolved by these restrictions.
+
+For a direction preserving the observation, let $v=(1,-1)^{\mathsf T}$. The observation derivative $(1,1)v$ is zero. The sum's gradient is $(1,1)$, which also annihilates that direction. The difference's gradient is $(1,-1)$ and its product with $v$ is two. This local calculation recovers the exact geometry of the example. The individual parameter ranges are both $[0,1]$, so individual uncertainty does not determine how precise a particular policy combination is.
+
+A sampling confidence set would add uncertainty about the observation restriction itself, such as an estimated sum near one. The displayed ranges concern population identification under the exact equality. A calibration exercise choosing several $t$ values samples this set, and its selected endpoints need not recover the full range unless they include the true extrema.
+\end{referenceanswer}
+
+\begin{referenceanswer}{27.3}
+The action domain is the real line, and $\theta^2=1$ at both posterior states. Conditional expected loss is therefore exactly $(a-1)^2$, minimized uniquely at $a=1$. Its expected loss is zero. The full-information optimum is the rule $a(\theta)=\theta^2$.
+
+The posterior mean parameter is zero. Applying the rule to that mean gives $a(\E\theta)=0$, with expected loss one. The difference follows from $\E(\theta^2)=1$ and $(\E\theta)^2=0$. The decision problem integrates the loss at each parameter state, and its optimal action depends on the mean of the state-dependent target. In general, that target's mean cannot be reconstructed by substituting a mean parameter into a nonlinear function.
+
+The two-point posterior varies the parameter's sign and fixes its square. Both states consequently agree on the optimal target. The example illustrates a policy target that is constant across a posterior support containing distinct parameter values. The proper expected-loss calculation exposes that agreement.
+\end{referenceanswer}
+
+\begin{referenceanswer}{27.4}
+The welfare difference A minus B is $(3p-1)-1=3p-2$. It increases with $p$, so its range on $[0.4,0.8]$ is $[-0.8,0.4]$. Policy A has expected welfare $3p-1$, whose minimum is $0.2$ at $p=0.4$. Policy B gives one in either model and has minimum one. A maximin expected-welfare criterion over this probability interval therefore selects B. The interval crosses the deterministic choice threshold $p=\frac23$, so a different probability criterion can favor A at some admitted values.
+
+Useful evidence distinguishes the mechanism responsible for A's different welfare across models. If the models differ in transfer incidence across liquidity groups, a credible spending response by pre-transfer liquid wealth under the relevant financing arrangement can affect the model probabilities or eliminate one mechanism. If they differ in equilibrium wage feedback, evidence about that feedback is more direct. The competing models specify the different mechanism and thereby the observation whose likelihood can distinguish them.
+
+A further unconditional fit statistic can leave this decision unchanged when both models already match it. The value of evidence follows its likelihood under the competing explanations and its ability to move the probability across the threshold. It is assessed in the policy problem's welfare units, with study cost included when deciding whether to collect it.
+\end{referenceanswer}
+
+\begin{referenceanswer}{27.5}
+Choose one solution $\theta_0$ of $D\theta=m$. Every other solution is $\theta_0+v$ with $Dv=0$. The policy is constant exactly when $a^{\mathsf T}v=0$ for every null vector. The row space of a finite matrix is the orthogonal complement of its null space. Hence constancy is equivalent to $a=D^{\mathsf T}b$ for some vector $b$. In that case the common policy value is $b^{\mathsf T}m$.
+
+On the unrestricted affine domain, decompose $a$ into its row-space component and null-space component $a_N$ for a direct converse. If $a_N\ne0$, take $v=a_N$. Then $Dv=0$ and $a^{\mathsf T}v=\|a_N\|^2>0$. The policy changes along the admissible line $\theta_0+tv$, proving nonidentification. Additional parameter bounds define a restricted identified set and can turn this line into a finite policy interval.
+
+As an example, let $D=(1,1)$ and $m=3$. The policy $q=2\theta_1+2\theta_2$ has row-space coefficient and equals six everywhere. The individual parameter $\theta_1$ changes along $(1,-1)$ and is unidentified. A numerical optimizer returning one point on the line merely selects a representative; the policy is identified because its value is constant over the whole line.
+\end{referenceanswer}
+
+\begin{referenceanswer}{27.6}
+For forecast density $p_s$ of $N(0,s^2)$, the realized log score is $-\frac12\log(2\pi)-\log s-\frac{Y^2}{2s^2}$. Since the actual $Y$ has second moment one, its expectation is
+\[
+ H(s)=-\frac12\log(2\pi)-\log s-\frac{1}{2s^2}.
+\]
+Differentiate to get $H'(s)=-\frac1s+\frac{1}{s^3}=\frac{1-s^2}{s^3}$. It is positive below one and negative above one, so $s=1$ uniquely maximizes the expected score. The score tends to minus infinity as $s$ approaches zero or infinity, confirming the global comparison.
+
+The term $-\log s$ penalizes a diffuse predictive density. The expected standardized-error term $-\frac{1}{2s^2}$ penalizes excessive concentration under the true unit-variance observation law. Their balance recovers the actual standard deviation. A point-forecast criterion would give the same mean forecast zero for every $s$ and leave these variance differences unassessed. A density assessment therefore adds an empirical restriction beyond a comparison of mean forecasts.
+
+The expected calculation uses the known constructed distribution. A finite held-out sample replaces $\E Y^2$ with its realized average, producing sampling variability in the observed scores. That finite comparison should be reported under common dates and units, as in the book's GDP forecast comparison.
+\end{referenceanswer}
+
+\begin{referenceanswer}{27.7}
+Retain the two feasible deterministic actions, linear expected welfare, and the same implementation opportunities before and after information. The signal causes no delay or additional implementation effect. Call a signal favorable when it supports model one. With prior one half and symmetric accuracy $0.8$, its probability is $\frac12(0.8)+\frac12(0.2)=\frac12$. Bayes' rule gives posterior model-one probability $0.8$ after a favorable signal and $0.2$ after an unfavorable signal. At $0.8$, A has expected welfare $1.4$ and B has one, so A is chosen. At $0.2$, A has welfare $-0.4$ and B has one, so B is chosen.
+
+Before information, A has expected welfare $0.5$ and B has one. The current optimum is B. After optimizing contingent on the signal, expected welfare is $\frac12(1.4)+\frac12(1)=1.2$. Expected value of sample information is $0.2$. A study costing up to $0.2$ in the same welfare units is weakly worthwhile under this design; a strictly smaller cost gives a positive net value.
+
+Perfect information selects A in model one and B in model two, giving expected welfare $\frac12(2)+\frac12(1)=1.5$. Its value is $0.5$. This exceeds the value of the imperfect signal because the signal can lead to the action suited to the wrong model. The declared action set and information timing give the welfare units in which the study cost is compared.
+\end{referenceanswer}
+
+\begin{referenceanswer}{27.8}
+Assume deliberate randomization is feasible, each model values the lottery by its expected realized welfare, and implementation adds no extra cost or equilibrium consequence beyond the selected action. Let $r\in[0,1]$ be the probability of A. In model one, the mixture gives welfare $2r+1(1-r)=1+r$. Its full-information best welfare is two, giving regret $1-r$. In model two, welfare is $-r+1(1-r)=1-2r$. Its full-information best welfare is one, giving regret $2r$. The maximum of a decreasing and an increasing affine function is minimized at their intersection:
+\[
+ 1-r=2r,\qquad r=\frac13,
+ \qquad \max R=\frac23.
+\]
+At $r=1$ the worst regret is two; at $r=0$ it is one. The feasible mixture therefore lowers worst regret relative to either deterministic choice.
+
+A random choice of a nationwide tax regime with expectation or administrative effects changes these premises. Its welfare then follows from a model including those effects. Restricting the action set to deterministic policies returns B as the minimax-regret choice in the original example. The criterion and feasible action set together determine the recommendation.
+\end{referenceanswer}
+\answerexerciseslink{27}

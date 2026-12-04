@@ -1,0 +1,38 @@
+\section{Household welfare and trade-policy incidence}
+\label{sec:ch21-welfare}
+\label{sec:ch21-trade-application}
+\label{sec:ch21-established}
+
+A worker and a capital owner can face the same lower goods price and experience different income changes. Money-metric welfare makes that difference visible by asking how much income at specified prices would reproduce each household's utility. Ownership, the price numeraire and the treatment of government revenue must be held consistent across the comparison.
+
+A policy changes both equilibrium prices and household incomes. Write the baseline and policy equilibria as $(p^0,I^{h,0})$ and $(p^1,I^{h,1})$, with $u^{h,r}=V^h(p^r,I^{h,r})$. Using a positive sign for a gain, equivalent variation is the amount added to baseline income at old prices that delivers post-policy utility:
+\begin{equation}
+ V^h(p^0,\underbrace{I^{h,0}+EV^h}_{\text{adjusted baseline income}})=u^{h,1}.
+ \label{eq:ge-ev}
+\end{equation}
+Compensating variation is the amount that can be removed from policy income at new prices while leaving baseline utility:
+\begin{equation}
+ V^h(p^1,\underbrace{I^{h,1}-CV^h}_{\text{adjusted policy income}})=u^{h,0}.
+ \label{eq:ge-cv}
+\end{equation}
+The expenditure-function expressions are
+\begin{equation}
+ EV^h=\underbrace{e^h(p^0,u^{h,1})}_{\substack{\text{old-price cost}\\\text{of policy utility}}}-I^{h,0},\qquad
+ CV^h=I^{h,1}-e^h(p^1,u^{h,0}).
+ \label{eq:ge-ev-expenditure}
+\end{equation}
+For a policy changing several prices and incomes, equivalent and compensating variation have no general ordering. Compare households using a common numeraire, consistent ownership and tax-transfer accounting, and an explicit aggregation rule for their money metrics.
+
+Aggregate welfare can rise while some households lose. Distributional analysis decomposes the welfare effect across household types. For a trade liberalization that lowers real wages and raises real capital returns, workers who supply only labor lose while capital owners gain. For a consumption tax that falls on necessities, low-income households lose proportionally more. To characterize these effects, the model must specify the distribution of endowments (labor, capital, land) and expenditure shares across household types. If household types are indexed by income percentile, the analysis produces an incidence curve mapping income percentile to welfare change.
+
+Whether the aggregate gain justifies the distributional cost is a normative question; the model supplies the positive inputs: the magnitude of the aggregate gain and the identity of the losers.
+
+Optimal commodity taxation requires a revenue constraint, a compensated demand system and a specified set of tax instruments; Ramsey's conditions generally include cross-price effects, and the inverse-own-elasticity simplification needs additional restrictions. The Atkinson--Stiglitz no-differentiation result requires common consumption subpreferences weakly separable from labor and an appropriate nonlinear income tax, together with the model's other regularity and information assumptions. The trade application below takes the tax instruments as given and studies incidence, so it does not derive an optimal tax schedule.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../results/ch21/exchange_welfare.pdf}
+\caption{Exact model calculation for the two-household Cobb--Douglas exchange checkpoint. Each bar subtracts utility at the household's own endowment from utility at the market-clearing allocation. The coefficients sum to one, so the vertical axis is in log-utility units. The comparison measures gains from trade at this benchmark.}
+\label{fig:ch21-exchange-welfare}
+\end{figure}

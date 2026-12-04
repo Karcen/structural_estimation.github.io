@@ -1,0 +1,186 @@
+\Needspace{10\baselineskip}
+\section{Chapter 5: Numerical computation, error budgets, and inference}
+\label{answers:ch05}
+
+\begin{referenceanswer}{5.1}[Three error sources]
+A different commuter sample introduces sampling randomness. A new Monte Carlo seed introduces researcher-generated simulation randomness. A coarse state grid creates deterministic discretization error, and a loose fixed-point tolerance leaves a deterministic solution error conditional on the data, draws, and algorithm. A program can contain several of these at once. Record the sampling unit, simulation draws, grid, and residual separately so that changing one source has a clear interpretation.
+\end{referenceanswer}
+
+\begin{referenceanswer}{5.2}[Bread and score variation]
+For an estimating equation, \(A\) measures sensitivity to the parameter and \(B\) measures variation of its observation-level contributions. The asymptotic covariance of \(\sqrt N(\widehat\theta-\theta_0)\) is \(A^{-1}BA^{-\top}\), giving parameter covariance approximately \(\frac{A^{-1}BA^{-\top}}{N}\). An inverse optimizer Hessian approximates curvature of a particular objective, possibly with a sum rather than an average normalization. It does not automatically estimate \(B\), and a quasi-Newton approximation may also differ from the actual Hessian. Under a correctly specified independent likelihood, the information equality supplies the relation between expected curvature and score variance that permits an inverse-information covariance. Misspecification or clustering changes the score variation and requires the corresponding sandwich meat and scaling.
+\end{referenceanswer}
+
+\begin{referenceanswer}{5.3}[Accepting a numerical endpoint]
+First establish whether each residual uses a summed or averaged score, which norm it uses, and how parameters are scaled. Inspect finite parameters and objective, feasibility and boundary conditions, probability sums, the required price sign, and finite policy outputs. Compare the objective with other starts, examine weak curvature directions, and read the termination message and iteration limit. In the canonical MNL rule, the residual is the maximum absolute component of the summed score and its threshold is \(10^{-4}\). The \(10^{-8}\) candidate meets that component of the rule even with a warning; the \(10^{-2}\) candidate fails it despite a success flag. A small score alone can also accompany a saddle point, weak curvature, or an inappropriate boundary condition, so the remaining checks still matter.
+\end{referenceanswer}
+
+\begin{referenceanswer}{5.4}[Resampling the independent unit]
+Products within one market share demand shocks, instruments, and equilibrium prices. Resampling their rows independently destroys that joint record and treats within-market information as independent across products. When markets are the independent sampling units, resample complete markets, retaining every product, attribute, instrument, and common variable in each selected market. Recompute market shares and all estimation stages within each bootstrap draw. Serial dependence across markets or additional sampling strata require a matching block or stratified design; the appropriate unit follows the data-generating and sampling process.
+\end{referenceanswer}
+
+\begin{referenceanswer}{5.5}[Why uniform numerical accuracy is needed]
+Let \(u_N=\sup_\theta|Q_N-Q|\) and \(v_N=\sup_\theta|\widetilde Q_{N,a_N}-Q_N|\). The triangle inequality gives \(\sup_\theta|\widetilde Q_{N,a_N}-Q|\leq u_N+v_N=o_p(1)\). For the separation constant \(\delta_\epsilon\) in Answer 4.5 and optimization error \(a_N=o_p(1)\),
+\[
+Q(\widetilde\theta_{N,a_N})-Q(\theta_0)
+\leq 2(u_N+v_N)+a_N.
+\]
+The right side falls below \(\delta_\epsilon\) with probability tending to one, proving consistency. Pointwise convergence cannot control the discrepancy at the data-dependent minimizer or exclude a moving spurious well. For example, on \([0,1]\), take \(Q(\theta)=\theta^2\) and subtract a continuous bump of height 2, centered at \(1-\frac{1}{N}\) with width \(N^{-3}\), from the exact criterion. The computed criterion converges to \(Q\) at each fixed point, but its minimizer lies near one. Uniform convergence rules out that well.
+\end{referenceanswer}
+
+\begin{referenceanswer}{5.6}[Residuals in solution units]
+Since \(T(V^*)=V^*\),
+\[
+\norm{\widetilde V-V^*}
+\leq\norm{\widetilde V-T(\widetilde V)}
++\norm{T(\widetilde V)-T(V^*)}
+\leq r(\widetilde V)+\kappa\norm{\widetilde V-V^*}.
+\]
+Moving the last term to the left gives \(\norm{\widetilde V-V^*}\leq \frac{r}{1-\kappa}\). A residual of \(10^{-7}\) therefore gives error bounds \(10^{-6}\), \(10^{-5}\), and \(10^{-4}\) for \(\kappa=0.9,0.99,0.999\), respectively. The residual and the contraction modulus must refer to the same norm and a domain on which the contraction holds.
+\end{referenceanswer}
+
+\begin{referenceanswer}{5.7}[Curvature converts a gradient into a distance]
+Strong convexity implies strong monotonicity of the gradient:
+\[
+(\nabla q(\widetilde\theta)-\nabla q(\theta^*))^{\top}
+(\widetilde\theta-\theta^*)\geq\mu\norm{\widetilde\theta-\theta^*}^2.
+\]
+At an interior minimizer, \(\nabla q(\theta^*)=0\). Cauchy--Schwarz bounds the left side above by \(\norm{\nabla q(\widetilde\theta)}\norm{\widetilde\theta-\theta^*}\). Divide by the nonzero distance to obtain \(\norm{\widetilde\theta-\theta^*}\leq\frac{\norm{\nabla q(\widetilde\theta)}}{\mu}\); equality of the points is immediate. The neighborhood must contain both points and satisfy the stated curvature bound. A constrained boundary solution instead requires its constrained first-order condition.
+\end{referenceanswer}
+
+\begin{referenceanswer}{5.8}[The finite-difference balance]
+Taylor expansions of \(f(x+h)\) and \(f(x-h)\) cancel the even second-order term. With \(|f'''|\leq M\), the centered-difference truncation error is at most \(\frac{Mh^2}{6}\). Writing \(\widetilde f=f+e\), with \(|e|\leq\eta\), the contribution of function error is
+\[
+\left|\frac{e(x+h)-e(x-h)}{2h}\right|\leq\frac{\eta}{h}.
+\]
+Adding the bounds proves \cref{eq:ch05-finite-difference-bound}. The two terms balance at order \(h\asymp\left(\frac{\eta}{M}\right)^{\frac{1}{3}}\). Minimizing this particular upper bound gives \(h=\left(\frac{3\eta}{M}\right)^{\frac{1}{3}}\) when \(M,\eta>0\), provided the Taylor neighborhood contains the chosen step. Smaller steps eventually magnify function error. When a term is zero or the bound is only local, that interior balance need not apply.
+\end{referenceanswer}
+
+\begin{referenceanswer}{5.9}[Linearizing the estimating equation]
+Set \(\bar\psi_N(\theta)=N^{-1}\sum_i\psi(Z_i,\theta)\). Under continuous differentiability along the segment from \(\theta_0\) to the consistent estimate, define
+\[
+\bar A_N=\int_0^1\frac{\partial\bar\psi_N
+(\theta_0+t(\widehat\theta_N-\theta_0))}{\partial\theta^{\top}}\,dt.
+\]
+A suitable derivative law of large numbers gives \(\bar A_N\xrightarrow{p}A\). The estimating equation implies \(0=\bar\psi_N(\theta_0)+\bar A_N(\widehat\theta_N-\theta_0)\). Under a central limit theorem for the independent observations, \(\sqrt N\bar\psi_N(\theta_0)\Rightarrow\mathcal N(0,B)\). With nonsingular \(A\),
+\[
+\sqrt N(\widehat\theta_N-\theta_0)
+=-\bar A_N^{-1}\sqrt N\bar\psi_N(\theta_0)
+\Rightarrow\mathcal N(0,A^{-1}BA^{-\top}).
+\]
+Consistency, finite second moments, differentiability, and adequate local identification support the argument. With dependence, replace \(B\) by the covariance of the relevant cluster sums or long-run process and use its sampling normalization.
+\end{referenceanswer}
+
+\begin{referenceanswer}{5.10}[A global simulator contributes another fluctuation]
+Decompose the discrepancy as
+\[
+\sqrt N(\widehat\mu_N^{\mathrm{data}}-\widehat\mu_R^{\mathrm{sim}})
+=\sqrt N(\widehat\mu_N^{\mathrm{data}}-\mu)
+-\sqrt{\frac{N}{R}}\,\sqrt R(\widehat\mu_R^{\mathrm{sim}}-\mu).
+\]
+The two central limit theorems, independence, and Slutsky's theorem give variance \(\sigma_X^2+\lambda\sigma_Y^2\). For \(\lambda=0\), simulation vanishes at the root-\(N\) scale. For \(0<\lambda<\infty\), both sources enter first-order variance. With fixed \(R\) and nondegenerate simulation error, the simulated mean remains random as \(N\to\infty\), while the data mean approaches \(\mu\). Their unscaled difference generally approaches \(\mu-\widehat\mu_R^{\mathrm{sim}}\), rather than zero, and the displayed root-\(N\) limit does not apply. Observation-level integration has a different averaging structure, as explained in Answer 4.4.
+\end{referenceanswer}
+
+\begin{referenceanswer}{5.11}[Reconciling the bootstrap counts]
+The retained bootstrap CSV has 199 rows with bootstrap seed 20260902. Raw failures occur in replications 17, 28, 36, 42, 44, 53, 54, 60, 150, 151, 161, 175, 178, and 180. These fourteen rows satisfy every declared economic and numerical check, including a maximum summed-score residual no larger than \(10^{-4}\), negative price coefficient, finite values, and probability-sum error no larger than \(10^{-10}\). Thus the raw flag gives 185 successes, while the declared rule accepts 199. Reconcile each row's individual check fields with the manifest counts, keeping the termination messages. The retained policy percentile intervals are \([0.4095304920,0.4250332380]\) for alternative 1's share, \([0.6268285205,0.6513255707]\) for receipts, and \([-0.0610683858,-0.0590379662]\) for mean surplus. These are the intervals from all 199 accepted simulated resamples.
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Simulated data).} The separate 199-resample experiment has 198 raw successes and 196 numerically accepted rows. Raw-warning-but-accepted IDs are [4]; raw-success-but-rejected IDs are [39, 111, 158]. Every status, component check, target and accepted-draw percentile interval is retained; this does not reproduce the canonical count pattern. Seed \(20261516\). The fallback script and its retained output are listed in the \hyperref[repo:ch05]{Chapter~5 repository entry}, alongside the canonical calculation.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{5.12}[Four recorded search paths]
+Recreate the sample with \(N=20{,}000\) and seed 20260831. The starts are
+\[
+\begin{aligned}
+&(0,0,0,0),\quad (0.6,-0.25,0.9,-1.1),\\
+&(1,-1,0.5,-0.5),\quad\text{and}\quad (-2,2,-1,2).
+\end{aligned}
+\]
+Use the canonical BFGS routine with \(\texttt{gtol}=10^{-6}\) and at most 2000 iterations. The retained run records iterations \(12,7,13,13\) and summed-score maximum norms
+\[
+8.8599\times10^{-7},\quad3.7931\times10^{-7},\quad
+1.4916\times10^{-7},\quad7.1890\times10^{-8}.
+\]
+All four flags indicate success and all negative log likelihoods equal 16,597.2819402443 to the displayed precision. Endpoint differences from the baseline are at most \(2.45\times10^{-10}\). Save the full endpoint and message returned by each rerun alongside these diagnostics: the retained multistart CSV gives differences from baseline rather than every endpoint coordinate and message. Agreement assesses these four paths; global conclusions require properties of the criterion or a separate global argument.
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Simulated data).} The four recorded starts on a separate 800-person sample have maximum endpoint difference \(8.31203\times10^{-9}\) and objective difference \(0\). Full endpoints, iterations, messages, score residuals and information eigenvalues are saved. Seed \(20261517\). The fallback script and its retained output are listed in the \hyperref[repo:ch05]{Chapter~5 repository entry}, alongside the canonical calculation.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{5.13}[Checking the summed MNL gradient]
+At \(\beta=(0.7,-0.30,0.98,-1.06)\), keep the simulated sample fixed and compare each analytic derivative with \(\frac{q(\beta+h e_k)-q(\beta-h e_k)}{2h}\), where \(q\) is the summed negative log likelihood. The canonical sample gives maximum absolute errors across the four components approximately
+\[
+\begin{array}{c|r}
+h&\text{maximum absolute error}\\
+\hline
+10^{-2}&0.1021\\
+10^{-3}&0.001021\\
+10^{-4}&1.022\times10^{-5}\\
+10^{-5}&2.167\times10^{-7}\\
+10^{-6}&1.798\times10^{-6}\\
+10^{-7}&1.725\times10^{-5}\\
+10^{-8}&1.492\times10^{-4}
+\end{array}
+\]
+Plot both axes logarithmically, reporting the objective normalization and componentwise or maximum-error rule. The coarse-step region follows the \(h^2\) truncation term; subtraction and finite-precision evaluation dominate as \(h\) becomes very small. The independent retained benchmark also checks twenty parameter points on a separate \(N=1200\), seed-2 sample, with maximum absolute error \(1.14\times10^{-7}\) at \(h=10^{-6}\). That sample supplies an additional check, rather than the same experiment with a different reported error.
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Simulated data).} For the separate fixed sample, maximum centered-difference errors at the seven steps are \((0.00406334, 4.06336\times10^{-5}, 4.05721\times10^{-7}, 6.11203\times10^{-9}, 4.89907\times10^{-8}, 1.78383\times10^{-7}, 7.40627\times10^{-6})\). The twenty extra parameter checks have maximum error \(8.6392\times10^{-8}\). Component errors and a log--log SVG use the summed objective. Seed \(20261518\). The fallback script and its retained output are listed in the \hyperref[repo:ch05]{Chapter~5 repository entry}, alongside the canonical calculation.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{5.14}[Sensitivity of the acceptance rule]
+Hold all stored bootstrap endpoints and the other acceptance checks fixed. Their score residuals range from \(2.77\times10^{-10}\) to \(1.7447\times10^{-5}\). Tightening the threshold from \(10^{-4}\) to \(10^{-5}\) changes replications 54 and 178 from accepted to rejected. At \(10^{-6}\), the fourteen rows listed in Answer 5.11 change status. Loosening it to \(10^{-3}\) changes no status. Recomputing percentiles on the diagnostic subsets gives
+\[
+\begin{array}{c|rrr}
+\text{threshold}&\text{retained}&\text{share interval}&\text{surplus interval}\\
+\hline
+10^{-6}&185&[0.4094415,0.4250634]&[-0.0610725,-0.0590256]\\
+10^{-5}&197&[0.4095178,0.4250375]&[-0.0610695,-0.0590362]\\
+10^{-4}&199&[0.4095305,0.4250332]&[-0.0610684,-0.0590380]
+\end{array}
+\]
+The receipts intervals are, in the same threshold order,
+\[
+\begin{gathered}
+[0.6265689,0.6513412],\\
+[0.6267914,0.6513278],\\
+[0.6268285,0.6513256].
+\end{gathered}
+\] These small changes arise from selecting stored draws by a diagnostic rule. The prespecified inference retains all 199; a stricter rule would first call for refinement and diagnosis of the failed endpoints, with the resulting failures and revisions kept in the record.
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Simulated data).} Holding the separate 199-draw endpoint table fixed, thresholds \(10^{-6},10^{-5},10^{-4},10^{-3}\) accept \((175, 182, 182, 182)\) draws. The JSON lists every changed ID and each recomputed share, receipts and mean-surplus interval. These nested diagnostic subsets are separate from prespecified inference. Seed \(20261519\). The fallback script and its retained output are listed in the \hyperref[repo:ch05]{Chapter~5 repository entry}, alongside the canonical calculation.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{5.15}[Refinement in policy units]
+Keep the sample, starts, and price intervention fixed and vary only BFGS \(\texttt{gtol}\) over \(10^{-4},10^{-6},10^{-8}\). The first two runs have success flags; the last gives a warning at the same endpoint as \(10^{-6}\). Their maximum summed-score residuals are \(8.4255\times10^{-5}\), \(8.8599\times10^{-7}\), and \(8.8599\times10^{-7}\). Across these three endpoints, the largest policy discrepancies are approximately \(2.19\times10^{-9}\) in the alternative 1 share, \(3.29\times10^{-9}\) receipts per simulated person, and \(3.45\times10^{-10}\) artificial money units of mean surplus. The share discrepancy is \(2.19\times10^{-7}\) percentage points. These settings test the outer optimization tolerance for a closed-form MNL calculation; a model with numerical integration or an equilibrium additionally needs refinement of those inner settings. Report the achieved residuals along with the requested tolerances.
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Simulated data).} On the separate fixed sample, the three outer tolerances give maximum differences \(2.27717\times10^{-7}\) percentage points, \(3.602\times10^{-9}\) receipts per person and \(2.69233\times10^{-10}\) artificial money units. Requested tolerances, achieved scores and raw messages are recorded separately. Seed \(20261520\). The fallback script and its retained output are listed in the \hyperref[repo:ch05]{Chapter~5 repository entry}, alongside the canonical calculation.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{5.16}[A contraction whose bound is exact]
+Take \(T_\kappa(v)=\kappa v+(1-\kappa)\), with \(0<\kappa<1\), fixed point \(v^*=1\), and initial value \(v_0=0\). The iterates satisfy \(v_n=1-\kappa^n\), so
+\[
+|v_n-v^*|=\kappa^n,\qquad
+|v_n-T_\kappa(v_n)|=(1-\kappa)\kappa^n,
+\qquad |v_n-v_{n-1}|=(1-\kappa)\kappa^{n-1}.
+\]
+The residual bound is an equality in this example. At a fixed residual tolerance \(\epsilon\), solution error can be as large as \(\frac{\epsilon}{1-\kappa}\). If stopping uses the latest iterate change, the residual at the new iterate is \(\kappa\) times that change and the bound is \(\frac{\kappa\epsilon}{1-\kappa}\). Save all three quantities for \(\kappa=0.9,0.99,0.999\). As \(\kappa\) approaches one, a small step increasingly understates distance from the fixed point and the iteration count rises.
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Deterministic artificial example).} The deterministic contraction reaches the step threshold in \((154, 1376, 11509)\) iterations for the three stated contraction factors. Final true errors are \((8.98145\times10^{-8}, 9.86343\times10^{-7}, 9.98169\times10^{-6})\). Same-iterate residuals, steps, exact bounds and closed-form checks accompany the paths. Seed \(20261521\). The fallback script and its retained output are listed in the \hyperref[repo:ch05]{Chapter~5 repository entry}, alongside the canonical calculation.
+\par\endgroup
+\end{referenceanswer}
+
+\answerexerciseslink{05}

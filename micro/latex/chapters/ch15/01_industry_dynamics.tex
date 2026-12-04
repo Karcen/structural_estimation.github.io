@@ -1,0 +1,42 @@
+\section{Plant decisions, private information, and industry turnover}
+\label{sec:ch19-industry-dynamics}
+\label{sec:ch19-firm-state}
+\label{sec:ch19-exit-entry}
+
+A longitudinal plant panel records production while the industry itself continuously reorganizes: new establishments enter, unprofitable plants close, and surviving producers adjust their scale and technology. Because following only a balanced panel of survivors removes that turnover from view, entry, exit, and plant-level investment must be analyzed jointly whenever the empirical question concerns industry productivity.
+
+The unit of observation in most production function studies is the plant. A plant
+is a physical establishment at a single location; a firm may operate multiple plants. The panel
+structure records, for each plant $i$ in year $t$: output $Y_{it}$, capital stock $K_{it}$, labor
+$L_{it}$, intermediate inputs $M_{it}$, and a survival indicator $S_{it} \in \{0,1\}$ equal to one if
+the plant is observed in period $t+1$. The sampling frame must distinguish a true closure from a missing survey record or an identifier change. The researcher also observes whether a plant is new in period
+$t$ (entrant) or was present in all prior periods (incumbent).
+
+At date $t$, incumbents are plants present in both period $t-1$ and period $t$, whose histories identify adjustment costs and learning. Entrants appear for the first time in period $t$, either as new firms or as additional plants opened by an existing firm. Exiters are present in period $t$ and absent in period $t+1$. Closure is irreversible in the maintained model, so temporary nonresponse and identifier changes must be resolved before an absent record is classified as an exit.
+
+\citet{Syverson2011} reviews substantial within-industry productivity dispersion\idx{productivity dispersion}. The magnitude and persistence of a percentile gap depend on the industry, productivity measure and sample. Productivity measures can reflect technology, management, demand, factor-market conditions and measurement choices.
+
+Wide and persistent productivity dispersion creates an identification\idx{identification} challenge. Let TFP be denoted
+$\omega_{it}$, unobserved by the econometrician. The production function is:
+
+\begin{equation}
+  \label{eq:ch19-prod-fn}
+  y_{it} = \underbrace{\beta_K k_{it} + \beta_L l_{it}}_{\text{observed input contribution}} + \underbrace{\omega_{it}}_{\text{persistent productivity}} + \underbrace{\varepsilon_{it}}_{\text{measurement error}},
+\end{equation}
+
+where lowercase letters denote logs and $\varepsilon_{it}$ is a white-noise measurement error. OLS
+estimates of $\beta_K$ and $\beta_L$ are biased if $\omega_{it}$ is correlated with $k_{it}$ or
+$l_{it}$, which it will be whenever firms with higher productivity choose to operate at larger scale.
+
+Endogenous survival selection compounds this input simultaneity. Although a low productivity draw $\omega_{it}$ reduces current profits for any producer, a plant with a larger installed capital stock enjoys a higher continuation value and therefore faces a \emph{lower} productivity threshold for continued operation, making it less likely to exit after an adverse shock than a low-capital plant. Consequently, the low-capital plants that remain in the surviving panel are disproportionately those that drew high productivity, whereas low-productivity, low-capital plants have exited. At the same time, persistently productive plants invest more and accumulate larger capital stocks, generating a positive correlation between $k_{it}$ and $\omega_{it}$. Because input accumulation and selective exit push in opposite directions, the net survivor covariance cannot be signed from the downward-sloping exit threshold alone.
+
+Formally, let $\chi_{it}$ be an indicator equal to one if the plant survives to period $t+1$.
+Because survival depends on productivity, the conditional distribution of $\omega_{it}$ given
+$(k_{it}, l_{it}, \chi_{it}=1)$ differs from its unconditional distribution. OLS on a selected panel combines simultaneity with survival selection. In a regression including labor, the capital coefficient's bias is governed by productivity's covariance with capital \emph{after residualizing capital on labor}. The marginal covariance of $k$ and $\omega$ leaves this partial relationship unresolved. Its sign is not determined by the downward-sloping exit threshold alone. A balanced panel further conditions on future survival, potentially changing that partial covariance in either direction. The proxy-variable approach addresses these mechanisms under explicit timing and exclusion assumptions.
+
+Dynamic selection also affects aggregate statistics. As time passes, unproductive plants exit and
+more productive plants survive. The average productivity of survivors can therefore rise even if no
+individual plant improves; entrants and other productivity changes can offset this effect in the whole industry. A researcher who attributes rising industry-level productivity entirely to
+within-plant improvement conflates selection-driven compositional change with genuine technological
+progress. Decomposing the two requires explicit modeling of exit probabilities as functions of plant
+state variables.

@@ -1,0 +1,247 @@
+\chapter{Aggregate risk and the Krusell--Smith method}\label{ch:23}\chaptercode{23}
+
+\lettrine[lines=2]{A}{ household} enters an aggregate downturn with assets already in hand, knowing its saving decision turns on future wages and returns shaped by everyone else's capital accumulation and earnings risk. Because those future aggregates depend on the evolving cross-sectional distribution, each household needs a forecast of how aggregate outcomes follow from many individual choices; the Krusell--Smith method closes that forecasting problem through a small set of distributional moments.
+
+\begin{learningobjectives}
+Explain why aggregate risk makes the household distribution an aggregate state; formulate an approximate recursive equilibrium using forecast moments; implement the Krusell--Smith perceived-law iteration; distinguish forecasting accuracy from equilibrium accuracy; and test whether a proposed state reduction remains adequate for a policy experiment.
+\end{learningobjectives}
+
+\section{Aggregate information and exact distribution consistency}
+When there is no aggregate uncertainty, a stationary wealth distribution and constant prices can coexist with continual household movements across states. Aggregate shocks change that environment. The saving decisions made today depend on tomorrow's wages and returns, which depend on tomorrow's aggregate capital and labor. Those aggregates in turn depend on the distribution of households today. A household therefore needs a forecast of the distribution, or a sufficiently informative summary of it.
+
+For a specified calibration and counterfactual, choose the moments used to forecast aggregate prices. \citet{KrusellSmith1998} propose a small set, especially mean wealth, and find close aggregate approximation in its calibrated environment. At fixed total wealth, reallocating assets toward constrained households can still change saving. Comparing such cross sections under the proposed law establishes whether the selected moments carry enough information for the experiment.
+
+Following the aggregate forecasting-law approach of \citet{KrusellSmith1998}, the computational companion solves a forecasting fixed point in a teaching economy with independent aggregate productivity and idiosyncratic earnings shocks. Its stated calibration and simulation support define the numerical approximation assessed here.
+
+
+Let aggregate productivity $z_t$ follow a finite Markov chain with transition $\Pi_{zz'}$. Households have assets $a_t$ and earnings efficiency $e_t$, and let $\mu_t$ be the cross-sectional distribution over these states. Aggregate capital is $K_t=\int a\,d\mu_t$ and labor is $L_t=\int e\,d\mu_t$. Competitive production gives
+\begin{equation}\label{eq:23-prices}
+r_t=\alpha z_t(\frac{K_t}{L_t})^{\alpha-1}-\delta,\qquad
+w_t=(1-\alpha)z_t(\frac{K_t}{L_t})^\alpha.
+\end{equation}
+The timing follows Chapter~\ref{ch:21}: beginning assets are predetermined, earnings and aggregate productivity are observed, consumption occurs, and next assets are chosen.
+
+In an exact recursive equilibrium, use a joint aggregate and idiosyncratic transition consistent with the aggregate employment law. The household value depends on $(a,e,\mu,z)$ and the distribution follows $\mu'=\mathcal H(\mu,z,z')$. Its Bellman equation is
+\begin{equation}\label{eq:23-exact}
+V(a,e,\mu,z)=\max_{a'\geq\underline a}
+\left\{u(Ra+we-a')+\beta\E[V(a',e',\mu',z')\mid e,\mu,z]\right\}.
+\end{equation}
+A common specification lets employment risk depend on current and next aggregate conditions through that joint transition. In the companion's simpler independent process, an invariant earnings marginal stays invariant under aggregate shocks, so $L$ can be normalized to one.
+
+Households are atomistic: an individual changes her own future assets without changing the aggregate distribution. Aggregate policy consistency additionally requires integrating all individual choices. This is the source of the computational difficulty. A household state with two individual coordinates generates a high-dimensional distribution across combinations of those coordinates. Using its mean compresses the household's forecasting state. Simulation continues to propagate the cross section whose saving choices determine realized capital.
+
+
+The exact distribution law can be written before introducing any moment approximation. For a measurable destination set $D$ of assets and earnings, conditional on the next aggregate state $z'$, the law integrates the household policy and the conditional idiosyncratic transition:
+\begin{equation}\label{eq:23-rev-exact-law}
+ \mu'(D)=\int\sum_{e'}P(e'\mid e,z,z')
+ \boldsymbol1\{(g(a,e,\mu,z),e')\in D\}\,d\mu(a,e).
+\end{equation}
+The policy chooses next assets using current information. The next aggregate realization changes the conditional earnings transition and next prices, according to the primitives. This equation states the policy-consistency requirement of the recursive equilibrium and defines the object being compressed by a forecasting law.
+
+Aggregate capital is predetermined at the next production date when assets are chosen before the next productivity draw. Integrating the policy gives $K'=\int g(a,e,\mu,z)d\mu$. If the next earnings marginal changes with $z'$, effective labor can depend on that next state. A model with aggregate employment risk must therefore forecast both capital and the relevant labor quantity or use a transition system that determines labor from the aggregate state. The independent-process companion fixes the invariant earnings marginal and normalizes labor to one, which removes that additional forecasting margin under the independent-shock design.
+
+Individual and aggregate uncertainty remain separate. Each household's next earnings can be random even conditional on the aggregate realization. A continuum cross section integrates that idiosyncratic transition exactly under the aggregation assumption. The aggregate productivity path remains stochastic, so all households share uncertain future wages and returns. A histogram simulation removes finite-population sampling noise from idiosyncratic histories and retains the common aggregate risk. The resulting capital series is one realization of that aggregate process.
+
+A finite moment vector $m(\mu)$ is sufficient for a particular forecast only if distributions with the same vector generate the same relevant future aggregates under the stated policies and shocks. The sufficiency question concerns a mapping on distributions. A low regression residual measures accuracy on the visited cross sections. Assessing sufficiency compares distributions sharing the retained moments over the region relevant to the policy. This distinction explains why a well-fitting stationary law can require reassessment after a redistribution that moves the cross section away from that support.
+
+If taxes follow a Markov rule, households need its current state and transition to value saving. If a reform is announced, they need the relevant implementation date or path. Put this policy information into the aggregate state before fitting its forecasting coefficients. The resulting law then describes expectations under the specified institution and announcement. A surprise productivity experiment supplies a different information sequence.
+
+
+\section{Household choices under a perceived capital law}
+Suppose aggregate labor is known from $z$ or constant. Approximate the distribution's forecasting role with current capital $K$ and use
+\begin{equation}\label{eq:23-law}
+\log K'=b_{0,z}+b_{1,z}\log K.
+\end{equation}
+The perceived future capital is determined before next aggregate productivity is drawn because current saving determines $K_{t+1}$. Next productivity changes next returns and wages. More flexible laws can condition on other current moments or interact them with aggregate states. Adding next period's realized productivity to a law intended to describe predetermined capital would give the household information unavailable when saving.
+
+For fixed coefficients $b$, write current consumption as $c=R(K,z)a+w(K,z)e-a'$. The approximate household problem is
+\begin{equation}\label{eq:23-approx}
+v_b(a,e,K,z)=\max_{a'\geq\underline a}
+\left\{u(c)+\beta\E[v_b(a',e',\widehat K'(K,z;b),z')]\right\}.
+\end{equation}
+The household treats the perceived aggregate law as given. Its optimal policy $g_b$ depends on both individual and aggregate states. Solving only one stationary saving problem at the average productivity misses the response to aggregate news and the covariance of next marginal utility with next returns.
+
+The conditional Euler equation is
+\begin{equation}\label{eq:23-euler}
+u'(c)=\beta\sum_{z',e'}\Pi(z',e'\mid z,e)
+R(\widehat K',z')u'(c'_b)+\lambda.
+\end{equation}
+The multiplier handles the borrowing limit. For capital forecast by a deterministic function, returns and income remain functions of $z'$. The expectation therefore integrates aggregate risk through those payoffs. Certainty-equivalent substitution of mean productivity would generally change the global household problem.
+
+
+In the teaching economy with independent aggregate and earnings processes, weight successor states by $\Pi_{zz'}P_{ee'}$. The common state $z'$ and perceived capital jointly determine next returns and continuation consumption, while individual assets and earnings also enter consumption. Summing the marginal-utility-weighted return over those joint successors preserves the covariance produced by aggregate conditions inside the household's Euler expectation.
+
+An endogenous-grid version can use the same inversion as in Chapter~\ref{ch:21}. Fix next individual assets $a'_j$, current earnings and aggregate state, and current aggregate-capital node. Use the perceived law to obtain $\widehat K'$, interpolate next consumption in aggregate capital, and calculate
+\[
+M_j=\beta\sum_{z',e'}\Pi_{zz'}P_{ee'}R(\widehat K',z')c'(a'_j,e',\widehat K',z')^{-\sigma}.
+\]
+Positive $M_j$ gives current consumption $M_j^{-\frac1\sigma}$. Current prices then map that choice into the endogenous current asset. The method solves the household problem conditional on the supplied aggregate expectation law.
+
+Aggregate-capital interpolation needs two distinct support checks. The perceived $\widehat K'$ must lie within the aggregate grid when continuation values are evaluated. The capital realized from the propagated distribution must also lie within that grid when current policies are evaluated. The first tests the expected-law domain and the second tests the simulated-equilibrium domain. Silent clipping at either step changes the household forecast or realized behavior. Enlarging the grid requires resolving households over the new domain, followed by a new distribution simulation.
+
+The log-linear forecast has a transparent stationary point within a fixed regime. With $k=\log K$, solve $k=b_0+b_1k$ to obtain $k^*=\frac{b_0}{1-b_1}$ when $b_1\ne1$. Stability of repeated forecasts requires $|b_1|<1$. An intercept and slope estimated on a narrow region can imply a distant or implausible stationary point. Examining the fixed point and the forecasted range provides information that a regression $R^2$ alone omits. With stochastic regimes, the combined law also depends on the transition and sequence of regime-specific slopes.
+
+At a fixed center $k_c$, rewrite the forecasting law as $k'=a_z+b_{1,z}(k-k_c)$ with $a_z=b_{0,z}+b_{1,z}k_c$. The new coefficients give exactly the same capital predictions. Over a narrow simulated range, intercept and slope changes can offset each other, so the raw norm of $b_0$ depends on its coordinates. Compare forecasts on the economic support as the primary convergence object. A recorded parameterization makes coefficient norms an additional numerical diagnostic.
+
+
+\section{The forecasting-law fixed point and its records}
+Given coefficients, solve the household problem on grids for assets and aggregate capital, with one policy for each earnings and aggregate state. Simulate an aggregate-shock path. Starting from a cross section, use current realized aggregate capital and current productivity to evaluate household policies, then propagate the cross section. The realized next aggregate capital is the mean of those saving decisions. Regress its logarithm on the forecasting variables separately by current aggregate state.
+
+The estimated regression coefficients define a map $\mathcal B(b)$ from perceived to simulated forecasting laws. An approximate rational-expectations fixed point satisfies
+\begin{equation}\label{eq:23-fixedpoint}
+b=\mathcal B(b).
+\end{equation}
+Damped iteration uses $b^{n+1}=(1-\omega)b^n+\omega\mathcal B(b^n)$, with $0<\omega\leq1$. Coefficient stability checks the forecasting-law iteration. Equilibrium accuracy additionally depends on forecasting residuals and the household and distribution approximations. The regression residual is itself an approximation error, and the household and cross-sectional solutions have their own tolerances.
+
+Across coefficient updates, a common aggregate-shock history holds simulation circumstances fixed. After the initial transient, each regime's remaining observations supply its forecasting regression. Rare regimes provide less precise coefficient information. Under this common-history design, coefficient movements can be traced to the updated expectation-consistency calculation separately from changes in the simulated history.
+
+A histogram simulation propagates cross-sectional masses using the policy-induced transition conditional on the common aggregate shock. This avoids Monte Carlo noise from a finite panel of idiosyncratic histories. The asset grid determines its cross-sectional approximation, and the retained aggregate sequence determines its common-shock realization. A finite-agent simulation requires enough agents that sampling noise does not dominate capital forecasts; the number of simulated dates and the number of households address different sources of error.
+
+
+The forecasting-law iteration combines a deterministic approximation with a finite aggregate simulation. Given $b$, household computation produces policies $g_b$. The retained aggregate shock sequence and initial distribution then produce a capital path. Within each current aggregate regime, the ordinary least-squares projection returns fitted coefficients $\mathcal B_T(b)$. The finite-simulation fixed point is $b=\mathcal B_T(b)$, which can differ from the population projection fixed point obtained with an arbitrarily long simulation. Reusing the same shocks across updates stabilizes the finite map being solved.
+
+A scalar local calculation explains when damping helps. If the coefficient map near a fixed point has derivative $d$, a damped update has derivative $1-\omega+\omega d$. Local convergence requires its absolute value below one. When $d$ is negative with large magnitude, a smaller positive $\omega$ can reduce oscillation. When $d>1$, the damped derivative exceeds one for every positive weight. For that derivative, convergence requires a different map or root-solving strategy. In a vector system, the eigenvalues of the update derivative play the corresponding role.
+
+OLS projection error and expectation consistency are distinct records. Let $b^{used}$ be the coefficients used to solve final household policies and let $b^{fit}$ be the coefficients fitted to the resulting simulation. The used-law error is $e_t^{used}=k_{t+1}-x_t^{\mathsf T}b^{used}_{z_t}$ and the refitted residual is $e_t^{fit}=k_{t+1}-x_t^{\mathsf T}b^{fit}_{z_t}$, where $x_t=(1,k_t)^{\mathsf T}$. Their difference is $x_t^{\mathsf T}(b^{fit}_{z_t}-b^{used}_{z_t})$. OLS minimizes the sum of squared refitted residuals on its estimation sample. Households' realized forecasting discrepancy concerns the used-law error.
+
+At a finite stopping threshold, the final fitted law minimizes squared residuals on the final path, and the household policies use the preceding expectation coefficients. Resolving households under the fitted coefficients and simulating again checks the next consistency step. Saving both vectors identifies the expectation law used in decisions and its remaining difference from the fitted projection. The coefficient difference and forecast errors belong to separate columns of a numerical report.
+
+Burn-in and regime counts also define the projection experiment. Removing the first $B$ dates excludes the initial distribution's transient from coefficient fitting. The simulated path retains these dates for an all-date forecast assessment. Errors over all dates and errors over post-burn-in dates therefore answer different accuracy questions. A long total simulation can contain few observations in a rare aggregate regime. The regime-specific sample determines information about its slope. The report should retain the count in each regime and the capital support it spans.
+
+The calibrated experiment uses two aggregate productivity states, two independent earnings states, seven capital nodes, and ninety individual-asset nodes. Hold its nine hundred-period aggregate history fixed and omit two hundred periods from projection fitting. Use deterministic population transport in the outer iteration and the coefficient criterion $3\times10^{-4}$ in its stated coordinates. Appendix~\ref{app:record} compares errors under the law households used with errors under the refitted law.
+
+
+\section{Forecast accuracy and the information in moments}
+\citet{Winberry2018} approximate the distribution with a flexible parametric family and apply perturbation methods to aggregate dynamics and estimation.
+
+Capital is persistent and often fluctuates within a narrow range. A high $R^2$ describes error relative to total variation. Assess economic accuracy using errors in levels or log points together with the fraction of variation explained. Compare the maximum error and its state dependence with the magnitude of the aggregate response being studied. A forecast error negligible relative to total capital can be large relative to the response to a small policy shock.
+
+For a one-step comparison, use realized current capital to forecast next capital. For a multi-step comparison, iterate the fitted law without replacing its forecasts with realized capital. Persistent errors can then accumulate into drift. The accuracy comparisons in \citet{DenHaan2010} assess the forecast households rely on. Euler residuals assess optimal choices conditional on that forecast.
+
+Out-of-sample aggregate paths help detect a law that fits only a particular simulated sequence. Evaluate long runs with different aggregate realizations, and stress paths with unusually persistent low or high productivity. Monitor every interpolation point in the aggregate capital dimension. A forecast or realization outside the grid requires expanding the grid or revising the approximation. Silent clipping generates an apparent forecasting success by forcing capital back into the permitted range.
+
+Approximate aggregation is also policy dependent. An estimated forecasting law describes the equilibrium generated by a particular tax system, borrowing limit, and shock process. A counterfactual that changes these primitives requires resolving households and refitting the law. Feeding a new policy through old coefficients holds expectations to an equilibrium law that the reform may invalidate.
+
+
+Consider two distributions $\mu$ and $\widetilde\mu$ with the same mean capital and aggregate labor. Under a fixed policy function, their aggregate saving difference is
+\begin{equation}\label{eq:23-distributioneffect}
+K'(\mu)-K'(\widetilde\mu)=
+\int g(a,e,K,z)\,d(\mu-\widetilde\mu).
+\end{equation}
+If $g$ is affine in assets with a common slope across earnings states and the earnings marginals coincide, the difference is zero. This sufficient condition explains why nearly linear saving policies over states holding most wealth can support accurate mean forecasts. Borrowing constraints, state-dependent slopes, and persistent changes in earnings-wealth correlation undermine it.
+
+A practical diagnostic saves residuals from the capital regression and tests whether a constrained share, a second wealth moment, or an earnings-wealth covariance predicts them. The moments in this approximation diagnostic come from a simulated equilibrium path and can be serially correlated. Their role is to detect information omitted by the forecasting state. The decisive step is to add the candidate state, resolve the household problem, and assess whether forecast and policy errors improve.
+
+An omitted state with little variation in the original stationary simulation can acquire a large policy-relevant loading or a wider support under a reform. Redistribution changes population weights near nonlinear parts of the saving policy. A credit tightening can move many households onto the borrowing constraint at once. Testing only routine productivity variation cannot establish the adequacy of the same moment set for such experiments. The state reduction is justified by the scope of the intended calculation.
+
+
+\begin{example}\label{ex:23-worked}
+Suppress earnings heterogeneity and let the constructed saving policy be
+\[
+g(a)=\max\{0,0.8a-0.4\}.
+\]
+Population A holds wealth one with probability one. Population B has half its households at zero and half at two. Both have mean wealth one. Under the stated policy, A saves $0.4$ on average; B saves $\frac{0+1.2}{2}=0.6$. Mean wealth is therefore not sufficient for forecasting this saving map.
+
+Under the common affine rule $g(a)=0.2+0.7a$, both save $0.9$. The difference is the kink and the distribution of households around it. The fixed policy and common prices make this a comparison of how the two wealth distributions aggregate saving. Quantitative assessment of an equilibrium forecast uses its solved policy and visited distributions.
+\end{example}
+
+
+Approximate aggregation has a useful uniform-policy bound. Suppose $g(a,e,K,z)=b_e(K,z)+s(K,z)a+r(a,e,K,z)$ and $|r|\leq\epsilon$ on the union of the two distributions' supports. Consider two probability distributions with equal mean assets and identical earnings marginals at common $K,z$. The affine terms integrate equally, so their aggregate-saving difference is the integral of $r$ against the distribution difference. Bounding the two expectations of $r$ separately gives
+\begin{equation}\label{eq:23-rev-affine-bound}
+ |K'(\mu)-K'(\widetilde\mu)|\leq2\epsilon.
+\end{equation}
+The uniform policy bound over both supports gives the stated aggregate-saving bound. For a redistribution reaching additional asset states, establish the corresponding policy bound over that enlarged support before applying the same argument.
+
+A finite-state linear-algebra characterization identifies the content of exact moment sufficiency. Let columns of a matrix $X$ contain the constant, assets, and any retained state indicators. Two distribution vectors share those moments when $X^{\mathsf T}(d-\widetilde d)=0$. A saving vector $g$ integrates equally for all such pairs whenever it lies in the column space of $X$, since then $g=Xb$ and $g^{\mathsf T}(d-\widetilde d)=b^{\mathsf T}X^{\mathsf T}(d-\widetilde d)=0$. Conversely, at a strictly positive interior distribution, any sufficiently small zero-moment direction is feasible in both signs. If saving is equal in all those directions, $g$ is orthogonal to the nullspace of $X^{\mathsf T}$ and therefore lies in the column space of $X$. This is a local finite-state necessity statement with its feasibility premise explicit.
+
+Earnings-specific slopes show why a mean can omit relevant correlation. If $g(a,e)=b_e+s_ea$, aggregate saving is $\sum_eb_e\pi_e+\sum_es_e\int a\,d\mu(a,e)$. A common asset mean and common earnings shares do not fix the conditional asset means in the second sum. Asset concentration among households with higher saving slopes raises aggregate saving under this fixed policy. A cross moment of assets and the relevant earnings indicator can restore sufficiency for that particular affine-by-type map. The economic reason to add a moment comes from the policy's dependence on that moment.
+
+A bound on each one-step error permits accumulation through repeated forecast updates. In a single regime with slope $b_1$, let the actual log-capital recursion differ by residual $\varepsilon_t$ and let the recursively forecast path start at the same capital. The error satisfies $e_{t+1}=b_1e_t+\varepsilon_t$, so $e_h=\sum_{j=0}^{h-1}b_1^{h-1-j}\varepsilon_j$. If $|b_1|<1$ and $|\varepsilon_j|\leq\bar\varepsilon$, then $|e_h|\leq\bar\varepsilon\frac{1-|b_1|^h}{1-|b_1|}$. Persistent slopes can make accumulated error large relative to a small policy response.
+
+With regime changes, replace powers by products of the intervening regime-specific slopes. A multi-step test fixes the same realized productivity sequence for actual and recursively forecast paths. After the initial date, the forecast recursion uses its own capital predictions. This evaluates the accumulation of forecasting discrepancies conditional on that sequence. A fresh sequence evaluates sensitivity to the aggregate history. These tests assess forecast propagation. Household Euler, resource, and population residuals assess optimization and accounting in the same saved solution.
+
+Choose two populations sharing the retained moments and expose them to the same aggregate shocks. At fixed policies, compare their immediate saving. Then enrich the state and re-solve household choices and the forecasting law. Movement in the final policy statistic establishes the quantitative role of the omitted information. Residual predictability motivates this refinement, and the new equilibrium measures its consequence.
+
+
+\section{Policy scope and estimation accuracy}
+The aggregate law is estimated on an endogenous simulated support. A narrow stationary sample supplies information about ordinary fluctuations on its support. A large redistribution or extended crisis can reach distributional states outside that support. An enlarged aggregate-capital grid supports the comparison when households are resolved over that domain and the resulting distributional states are assessed. Numerical support and economic support are different requirements.
+
+Hold aggregate capital and earnings marginals common across two cross sections with different constrained shares. Apply the same productivity path and compare their saving responses. Re-solve the relevant equilibria when assessing the forecasting law. Material divergence reveals information missing from a mean-only state; a small difference supports that compression over the checked region. The comparison ties the state choice to the experiment's actual population.
+
+Aggregate shocks and policy announcements also differ in their information content. A surprise productivity innovation is followed by the household's usual stochastic forecast of future productivity. A deterministic tax reform can reveal an entire future policy sequence at date zero. To represent that tax news in a recursive forecast, include the policy state and its announced future in household information. An announced-policy transition can be more naturally solved with the backward--forward methods of Chapter~\ref{ch:22}.
+
+The distinction is helpful when combining methods. A Krusell--Smith approximation describes a stationary stochastic economy under its perceived law. A local sequence-space or deterministic-transition calculation studies an aggregate perturbation around a selected distribution with its declared information structure. Each requires its own conditioning statement. Agreement for small shocks requires compatible conditioning and approximation assumptions. Retaining aggregate uncertainty and evaluating a known aggregate path are different expectation experiments and can produce different responses.
+
+A reproduction saves the forecast coefficients together with the state variables, simulated support, shock history, initial distribution, and information structure that generated them. The numerical fit assesses the approximation over those retained inputs. Resolving the expectation law under changed policy primitives gives the corresponding counterfactual approximation.
+
+
+The forecasting regression estimates the projection coefficients conditional on a solved household economy. To estimate $\beta$, risk aversion, shock persistence, or borrowing limits requires an outer statistical criterion. For each trial parameter vector, solve the forecasting fixed point and compute the likelihood or simulated moments under that solution. Holding the forecasting coefficients fixed as structural parameters change omits part of the model response.
+
+Observed macro data discipline aggregate shock processes. Household panels discipline earnings transitions and asset positions. The distinction between aggregate and idiosyncratic shocks requires common and household-specific variation in the measurement model. A persistent survey measurement error should not be assigned automatically to persistent earnings risk. Likewise, residual output movements do not uniquely identify aggregate productivity if utilization or markups are unmodeled.
+
+Simulation error can contaminate the outer estimation criterion. Common random numbers reduce simulation variation between candidate parameter vectors. Assessment on additional sequences checks sensitivity to fitting the particular retained history. Use additional sequences for assessment, and keep numerical forecast error smaller than the data discrepancies relevant to parameter estimation. If a likelihood is based on an approximate state reduction, report the approximation as part of the statistical model and assess its consequences for the estimation criterion.
+
+
+An estimation criterion adds another accuracy scale. Suppose data moments are compared with simulated moments from the approximate equilibrium. If a change in forecast accuracy moves those moments by as much as an economically meaningful parameter change, the outer estimator can trade off parameter values against numerical approximation. A practical assessment recomputes the criterion and policy statistic under a finer household grid, a richer forecasting law, and fresh aggregate sequences at selected fitted and nearby parameter vectors.
+
+Common random numbers reduce differences caused solely by drawing a new aggregate history at every trial vector. They make the finite-simulation criterion more reproducible and can improve optimization. The resulting estimate conditions on the retained simulation design. Replicating the calculation with additional independent aggregate histories assesses that component. Increasing cross-sectional resolution addresses distribution approximation, and increasing aggregate sample length addresses the finite projection and shock-path experiment. The two refinements have different roles.
+
+The forecasting coefficients are endogenous equilibrium summaries. A tax, borrowing-limit, preference, or earnings-process change affects household saving and therefore changes the coefficient map. A counterfactual should resolve the map under its new primitives, using initial conditions and information appropriate to the reform. Keeping the original coefficients fixed is a deliberate fixed-expectations experiment if that is the question. An approximate rational-expectations counterfactual recomputes consistency under the changed policy.
+
+Specify the fiscal and asset-transfer accounts of an unexpected redistribution before changing the initial population. Moving assets among households and creating aggregate assets imply different market constraints. Households then forecast from the resulting cross section, which can lie outside the original stationary support. A richer moment law or an announced transition calculation incorporates that state and follows its price consequences.
+
+
+\section{Python execution and forecast assessment}
+Start from the stationary Aiyagari solution. Introduce two aggregate productivity states, a persistent aggregate transition matrix, and an aggregate-capital grid around stationary capital. Keep the idiosyncratic earnings transition independent of aggregate productivity in this first laboratory. This preserves a constant earnings marginal and isolates capital forecasting under common productivity risk.
+
+Solve households with endogenous-grid updates and aggregate-capital interpolation under a proposed forecast law. Simulate the fixed history with population transport, regress next capital by the current aggregate state, and damp the coefficient update. Save the used coefficients with the policies and the refitted coefficients with the regression so their difference measures the expectation-consistency gap at the final iteration.
+
+The Python companion performs a coarse version of this calculation. Its output is a calibrated numerical approximation. Inspect coefficient changes, regime counts, maximum forecast errors, policy residuals, and aggregate-grid coverage. Repeat the forecast assessment on another history before making a claim about accuracy. For a distributional extension, compare populations with common capital and different constrained shares and assess whether adding that share improves the approximation sufficiently to change the policy conclusion.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{../results/figures/ks_forecast.pdf}
+\caption{A calibrated Krusell--Smith forecasting illustration. Realized simulated capital is compared with the perceived law used by households; accuracy concerns this teaching economy and its stated moment approximation.}\label{fig:23-forecast}
+\end{figure}
+
+
+The retained simulation diagnostics distinguish a terminal mass discrepancy from a pathwise maximum. Deterministic histogram transport can preserve mass to floating-point accuracy at every step, and cumulative rounding can vary over the path. A stored terminal discrepancy measures the final normalization. A pathwise maximum requires checking and retaining the discrepancy at every date. Report the computed quantity with its actual date coverage. The same rule applies to maximum forecast errors: state whether the maximization includes burn-in and which expectation coefficients are used.
+
+The learning experiment can display actual and used-law capital on a common axis, with a separate panel for their log difference. Its caption states the teaching calibration and aggregate-history design. Compare the gap in the same units as the policy response being assessed, with the capital level supplied as context. The numerical values in the computational record are generated from the retained arrays, so the plotted comparison and the printed diagnostic refer to the same final household policies and forecast law.
+
+With a finite moment state and the specified aggregate law, the method joins household optimality to consistency of price forecasts. The following chapter takes a small announced perturbation around a chosen stationary population and differentiates the dated decisions and transport directly. Both methods use saving policies and population movement. Their different conditioning premises determine whether the calculation follows stochastic aggregate forecasts or a local announced sequence.
+
+
+\input{chapters/ch23/teaching_figure.tex}
+
+\section{Further reading}
+\citet{KrusellSmith1998} introduce the moment-based forecasting approach. \citet{DenHaan2010} and \citet{AlganAllaisDenHaan2010} examine accuracy and alternative representations of cross-sectional distributions. \citet{Reiter2009} offers a complementary approach that retains distributional states in a local aggregate solution. These readings supply methodological extensions to the course foundations.
+
+\section{Exercises}\label{exercises:ch23}
+\begin{exercise}\label{ex:23-1}\exercisetag{D}{2}
+Prove that a common affine saving policy $g(a,e)=b_e+sa$ implies identical aggregate saving for distributions with equal mean assets and identical earnings marginals. Give a counterexample when the asset slope depends on earnings.
+\end{exercise}
+\begin{exercise}\label{ex:23-2}\exercisetag{D}{2}
+For a single aggregate regime, let $\log K'=b_0+b_1\log K$ with $|b_1|<1$. Derive the forecast steady state and the accumulated $h$-step log error when the actual recursion has a constant additive residual $\varepsilon$ and starts at the same capital.
+\end{exercise}
+\begin{exercise}\label{ex:23-3}\exercisetag{D}{2}
+Suppose the exact coefficient map is scalar, $\mathcal B(b)=c+db$. Derive the damped iteration's convergence condition and fixed point. Can a positive damping weight stabilize the map when $d>1$?
+\end{exercise}
+\begin{exercise}\label{ex:23-4}\exercisetag{I}{2}
+A forecast law has $R^2=0.9999$, a maximum one-period capital error of $0.002$ in log points, and a policy response of interest of $0.001$ log point. Design a concrete decision about whether the law is adequate, including one distributional diagnostic and one equilibrium re-solution. Explain why the reported $R^2$ does not settle the decision.
+\end{exercise}
+
+\begin{exercise}[A uniform aggregation bound]\label{ex:23-5}\exercisetag{D}{2}
+Suppose a fixed saving policy differs by at most $\epsilon$ from a common-slope affine-in-assets rule with earnings-specific intercepts. Two probability distributions have the same asset mean and earnings marginal. Prove \eqref{eq:23-rev-affine-bound}. Explain why accuracy on only one stationary support does not establish the same bound after an arbitrary redistribution.
+\end{exercise}
+\begin{exercise}[Used coefficients and fitted residuals]\label{ex:23-6}\exercisetag{D}{2}
+Let $x_t=(1,\log K_t)^{\mathsf T}$, household expectation coefficients be $b^u$, and refitted OLS coefficients be $b^f$. Derive the relation between their one-step errors. If $\|b^f-b^u\|_\infty\leq\delta$ and $|\log K_t|\leq M$, bound the difference in errors. Explain which error assesses the expectations used by households.
+\end{exercise}
+\begin{exercise}[Moment sufficiency on a finite grid]\label{ex:23-7}\exercisetag{D}{3}
+Let $X$ contain retained moment functions, including a constant, on a finite household state grid. Prove that a saving vector in the column space of $X$ integrates equally under distributions with common retained moments. Under a strictly positive initial distribution, prove the local converse using feasible zero-moment directions.
+\end{exercise}
+\begin{exercise}[Accumulated forecast error]\label{ex:23-8}\exercisetag{I}{2}
+A single-regime forecast has slope $b_1=0.95$ and bounded one-step log error $\bar\varepsilon=10^{-4}$. Derive a worst-case bound at horizon $h$ and its infinite-horizon limit. Compare the limiting bound with a policy effect of $5\times10^{-4}$. State which additional equilibrium comparison is needed before accepting the approximation for that policy.
+\end{exercise}
+
+\chapteranswers{23}

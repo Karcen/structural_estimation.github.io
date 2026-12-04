@@ -1,0 +1,54 @@
+{
+  "adaptation": "Uniform IPV identity, first-stage kernel error, and reserve policy are three separate targets.",
+  "identity_rows": [
+    {
+      "n": 2,
+      "identity_error": 0.0,
+      "slope": 0.5
+    },
+    {
+      "n": 4,
+      "identity_error": 1.1102230246251565e-16,
+      "slope": 0.75
+    },
+    {
+      "n": 8,
+      "identity_error": 1.1102230246251565e-16,
+      "slope": 0.875
+    }
+  ],
+  "kernel_bandwidth": 0.04379591768552862,
+  "interior_MAE": 0.002325749480057078,
+  "kernel_target": "Finite-sample density approximation, not an exact inversion identity.",
+  "reserve_rows": [
+    {
+      "reserve": 0.0,
+      "sale": 1.0,
+      "sale_target": 1.0,
+      "revenue": 0.5995272397374749,
+      "revenue_target": 0.6,
+      "revenue_MCSE": 0.0006149757625480098
+    },
+    {
+      "reserve": 0.45,
+      "sale": 0.95795,
+      "sale_target": 0.95899375,
+      "revenue": 0.6107547124602309,
+      "revenue_target": 0.61148175,
+      "revenue_MCSE": 0.0007696918139292336
+    }
+  ],
+  "policy_target": "Simulated counterfactual with analytic population oracle.",
+  "institutions": "Artificial uniform values do not validate a timber-auction specification.",
+  "exercise": "8.12",
+  "seed": 20261817,
+  "evidence": "Simulated data",
+  "canonical": "Retained repository task and outputs are separate.",
+  "source_sha256": "680719fc6fa22ce2f552f2200f16b0f2f421fb85ecfb31a1c5ce75d2b4c325ca",
+  "runtime_seconds": 0.2878457499900833,
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.18.1"
+  }
+}

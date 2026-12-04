@@ -1,0 +1,52 @@
+\section{Nominal transmission and heterogeneous-agent estimation}
+\label{sec:ha-hank}
+\label{sec:ha-estimation}
+
+The transfer investigation becomes a monetary-policy investigation once household budgets are coupled to sticky prices and a nominal-rate rule. Heterogeneous-agent New Keynesian (HANK) models\idx{hank model} bring incomplete-market distributional mechanisms into that New Keynesian closure, where direct cash-flow and substitution effects operate alongside the income and price responses generated in equilibrium.
+
+Flexible-price Aiyagari and Krusell--Smith economies determine the return through the asset market. Calvo pricing or menu costs add price adjustment, a Taylor rule sets the nominal rate, and a Phillips curve connects marginal costs to inflation. Because households differ in liquidity and income exposure, the monetary response changes their distribution through budgets and saving.
+
+In the minimal HANK model, households face idiosyncratic productivity shocks $e_{it}$ and save in bonds $a_{it}$, with budget constraint
+\begin{equation}
+c_{it} + a_{it+1} = \underbrace{(1 + r_t)a_{it}}_{\text{realized asset payoff}} + \underbrace{w_t e_{it}}_{\text{labor income}} + \underbrace{T_t}_{\text{transfers}},
+\end{equation}
+where $r_t$ is the realized return on assets carried into period $t$, $w_t$ is the real wage, and $T_t$ includes specified transfers and profit distributions. A nominal bond contracted at $t$ pays gross real return $\frac{1+i_t}{1+\pi_{t+1}}$ next period, approximately $i_t-\E_t\pi_{t+1}$ in logs; expected and realized returns enter the budget at different dates.
+
+Differentiated-goods firms face Calvo price adjustment, so
+\begin{equation}
+\pi_t = \beta \E_t[\pi_{t+1}] + \kappa\widehat{mc}_t,
+\end{equation}
+where $\widehat{mc}_t$ is log real marginal cost relative to its pricing steady state; with linear labor production it depends on the wage divided by productivity. The central bank follows the Taylor rule
+\begin{equation}
+i_t = \underbrace{\phi_\pi \pi_t + \phi_y \widehat{Y}_t}_{\text{policy feedback}} + \underbrace{\varepsilon_t^m}_{\text{policy innovation}},
+\end{equation}
+where $\widehat{Y}_t = \log(\frac{Y_t}{Y^*})$ is output relative to the stated steady state, and a natural-output gap would require a separate flexible-price benchmark. In this closed economy without investment, goods market clearing equates aggregate consumption with output:
+\begin{equation}
+Y_t = \underbrace{\int c_{it} \, d\mu_t(a, e)}_{\text{distribution-weighted consumption}}.
+\end{equation}
+
+In representative-agent New Keynesian (NK) models, monetary easing works almost entirely through intertemporal substitution: a lower nominal rate lowers the real rate and shifts spending forward. That channel is weak for the constrained households who matter for aggregate demand, since they have no buffer stock and no access to additional credit. A cut in the nominal rate can still raise demand: firms expand and hire, wages rise, and constrained households, whose resources come mainly from labor income, spend most of the larger wage payment. The additional demand raises wages further, while the representative-agent model offsets higher wages with lower asset returns and leaves the net income effect muted.
+
+\citet{KaplanMollViolante2018} show that this indirect income channel can account for the majority of monetary transmission in calibrated models. Its importance depends on the fraction of hand-to-mouth households, the persistence of the wage response and the tightness of the borrowing constraint. A comparison requires the same policy experiment and fiscal closure across models. Neither a larger response than representative-agent NK nor a fixed doubling factor follows from heterogeneity alone.
+
+The sequence-space calculation starts from the Aiyagari-type steady state and zero inflation. Compute the household Jacobians $\mathcal M_r^C$ and $\mathcal M_w^C$ with the fake-news construction in Section~\ref{sec:ha-ssj}, then combine them with the Phillips-curve, policy-rule and market-clearing derivatives. Stacking those blocks gives the linear system for local impulse responses, and the full per-parameter cost determines estimation feasibility.
+
+Two-asset models include liquid bonds and illiquid housing, so households with high net worth can remain liquidity-constrained, as in \citet{KaplanViolante2014}; \citet{HagedornManovskiiMitman2019} study fiscal transmission with alternative financing rules, and \citet{RavnSterk2017} make unemployment risk depend on labor-market tightness.
+
+Calibration sets parameters from external evidence and then checks the model against moments it was not targeted to match. The discount factor comes from the average real interest rate, risk aversion from micro consumption Euler equation studies, the capital share from national accounts, and the income process from Panel Study of Income Dynamics (PSID) panel estimates. Model wealth statistics are compared with survey targets for a documented population, price base, imputations and weight convention; the SCF moments in Section~\ref{sec:ha-real-data} still need an asset and population map. Uncertainty in the external evidence is propagated into untargeted predictions, and a conflict with observed moments calls for a statistical comparison and a review of the maintained restrictions.
+
+The method of simulated moments (MSM) selects parameters to minimize a weighted distance between model-simulated and observed moments:
+\begin{equation}
+  \widehat{\theta} = \argmin_\theta
+    \underbrace{\bigl[m(\theta) - m^{\text{data}}\bigr]^\top W
+    \bigl[m(\theta) - m^{\text{data}}\bigr]}_{\text{weighted model-data discrepancy}},
+\end{equation}
+where $m(\theta)$ is the vector of model-implied moments and $W$ is a weighting matrix, typically the inverse of the moment covariance. A moment vector can combine SCF wealth statistics with expenditure responses from tax-rebate studies and aggregate consumption dynamics. Each target needs a common population and observation definition, and the lottery study cited earlier measures labor supply. Standard errors use the sandwich formula in Chapter~\ref{ch:estimation}, accounting for sampling error and simulation noise.
+
+Indirect inference estimates a parsimonious auxiliary model on the actual data, simulates the HA model at each candidate $\theta$, re-estimates the auxiliary model on the simulated series, and minimizes the distance between the two sets of estimates. Identified monetary-shock impulse responses retain timing and persistence that unconditional moments miss, at the cost of a long simulated series.
+
+Sequence-space impulse responses can imply the covariance of macro observables under a linear model with Gaussian shocks, giving a time-series Gaussian likelihood as in \citet{AuclertEtAl2021}. A criterion proportional to $\exp\{-\frac{1}{2}[m(\theta)-\hat m]^\top\Sigma^{-1}[m(\theta)-\hat m]\}$ instead defines an approximate moment likelihood whose normalization and treatment of $\Sigma(\theta)$ matter.
+
+Identification\idx{identification} mirrors the discussion of the discount factor and income process. Cross-sectional wealth moments (Gini, top-decile share, mean) are primarily informative about $\beta$ and the variance of the idiosyncratic income shock $\sigma_e$, which govern accumulation and precautionary saving. MPC heterogeneity moments can inform liquidity constraints and preferences under a matching shock and outcome definition; they do not identify a borrowing limit without the joint model and rank conditions. Aggregate consumption dynamics and responses to identified monetary shocks can inform the nominal rigidity and policy coefficients $\theta$ and $\phi_\pi$. Identification is a joint rank question involving all maintained household, disturbance and measurement restrictions, as in Chapter~\ref{ch:dsge}.
+
+Changing $\beta$ affects the wealth distribution and buffer stock, which in turn affects the response to aggregate shocks, so the two groups of moments are not cleanly separated. An over-identification test based on the $J$-statistic for the full moment vector checks whether the model's cross-equation restrictions are consistent with the data; a joint rejection points to incompatible maintained restrictions, and additional diagnostics locate the responsible moments.

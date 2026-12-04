@@ -1,0 +1,494 @@
+\chapter{Static entry games and incomplete models}
+\label{ch:entry-games}\label{ch:static-entry}
+\chaptercode{09}
+
+\section{From observed market structure to an equilibrium correspondence}
+\label{sec:ch09-opening}
+\label{sec:ch09-binary-game}
+\label{sec:ch09-four-profiles}
+\label{sec:ch09-multiplicity}
+
+
+\lettrine{I}{n} the airline data studied by \citet{CilibertoTamer2009}, a market is defined as a trip between two airports served by carriers such as American, Delta, United, or Southwest. For routes out of Dallas Love Field, this observed market structure also sits beside an unusual legal constraint: the Wright Amendment restricted service from Love Field until its partial repeal in 2006 reshaped the routes carriers could offer.
+
+An airport departure board records the market structure that actually materialized, but it neither reveals the operating profit each carrier expected from entry nor indicates whether an alternative set of carriers could also have formed a Nash equilibrium under the same demand, cost, airport-presence, and payoff-shock\idx{payoff shock} realizations. Those unrecorded equilibrium possibilities become decisive whenever a policy intervention shifts several carriers' entry incentives simultaneously.
+
+Consider a city-pair market served by only one of two potential carriers, yielding the observed entry profile \((1,0)\). Under one economic account, only Carrier 1 can operate profitably even as a monopolist; under another, either carrier could profit alone, but strategic substitution makes duopoly unprofitable for both. Although both accounts generate the observed profile \((1,0)\), they imply very different responses to an entry subsidy, a gate reallocation, or the repeal of a route restriction.
+
+\citet{CilibertoTamer2009} estimate a richer complete-information entry game\idx{entry game} with airline heterogeneity and use it to study the Wright Amendment.
+A two-player teaching model with simulated payoff shocks makes the correspondence visible at a smaller scale. Its equilibrium map fixes base-profit indices of \(0.2\) and competition effect \(1.0\), while its market-frequency experiment uses normal simulated payoff shocks.\footnote{The Dallas Love setting and Wright Amendment exercise come from \citet{CilibertoTamer2009}. The canonical static-entry implementation supplies the map labeled \textbf{Exact model classification} and the frequency experiment labeled \textbf{Simulated data}. It does not load the airline data or reproduce the paper's estimates.}
+
+To formalize these competing accounts, specify entry payoffs and the information available to both carriers. Index firms by \(i\in\{1,2\}\).
+Each firm chooses \(A_i\in\{0,1\}\), where \(1\) means entry and \(0\) means staying out.
+Let \(A_{-i}\) denote the rival's action.
+Firm \(i\)'s payoff is
+\begin{equation}
+  \begin{aligned}
+  \pi_i(A_i,A_{-i})
+  &=A_i\left(\underbrace{\kappa_i}_{\text{stand-alone index}}-\underbrace{\Delta A_{-i}}_{\text{competition loss}}+\underbrace{\varepsilon_i}_{\text{common-information shock}}\right),\\
+  &\qquad \Delta>0.
+  \end{aligned}
+  \label{eq:ch09-entry-payoff}
+\end{equation}
+The index \(\kappa_i=x_i^{\top}\beta\) contains observed determinants of stand-alone entry profit.
+The term \(\varepsilon_i\) is observed by both firms before they act and is absent from the researcher's data.
+The parameter \(\Delta\) is the fall in profit when the rival is present.
+Staying out yields zero.
+
+In this baseline specification, the game features complete information\idx{complete information} among the competing firms—both carriers observe the realized shock pair \(\varepsilon=(\varepsilon_1,\varepsilon_2)\) and each other's profit functions before acting—even though information is incomplete from the perspective of the econometrician, who does not observe \(\varepsilon\). The corresponding solution concept is pure-strategy Nash equilibrium\idx{pure-strategy nash equilibrium} (PSNE).
+
+\begin{definition}[Pure-strategy Nash equilibrium]
+\label{def:ch09-psne}
+For realized \((x,\varepsilon)\), an action profile
+\(a=(a_1,a_2)\) is a PSNE when neither firm gains by changing its own action while holding the rival's action fixed:
+\begin{equation}
+  \underbrace{\pi_i(a_i,a_{-i})}_{\text{payoff from chosen action}}
+  \geq
+  \underbrace{\pi_i(1-a_i,a_{-i})}_{\text{payoff from deviating}}
+  \quad\text{for }i=1,2.
+  \label{eq:ch09-psne-condition}
+\end{equation}
+\end{definition}
+
+Let \(\mathcal E_\theta(x,\varepsilon)\) be the set of PSNE under parameter
+\(\theta=(\beta^{\top},\Delta,\gamma^{\top})^{\top}\), where \(\gamma\) indexes the joint distribution of payoff shocks.
+The mapping is an equilibrium correspondence\idx{equilibrium correspondence} because it can return more than one profile.
+
+The observed route board is a realization of an action profile after the firms have seen the shocks. At each shock realization, retain profiles that satisfy both firms' best responses. The researcher integrates these equilibrium events over the unobserved shocks. A single-firm probability model would miss that restriction: the rival's entry changes the payoff to entering, so the two decisions must be reconciled within one game before their probabilities are compared with the record.
+
+The equilibrium correspondence is obtained by testing each possible profile against unilateral deviations. For a fixed rival action \(a_{-i}\), the gain from entry is
+\[
+ \underbrace{\pi_i(1,a_{-i})-\pi_i(0,a_{-i})}_{\text{gain from unilateral entry}}
+ =\kappa_i-\Delta a_{-i}+\varepsilon_i.
+\]
+An entrant needs this gain to be nonnegative; a firm staying out needs it to be nonpositive. Applying those two rules at each rival action generates the four profile conditions below. Equality permits either own action because the firm is indifferent.
+
+The profile \((0,0)\) is an equilibrium when neither firm would profit from entering alone:
+\begin{equation}
+  \underbrace{\kappa_1+\varepsilon_1}_{\text{stand-alone entry profit}}\leq 0,
+  \qquad
+  \kappa_2+\varepsilon_2\leq 0.
+  \label{eq:ch09-eq-00}
+\end{equation}
+
+The profile \((1,0)\) requires Firm 1 to prefer entry and Firm 2 to prefer staying out against an incumbent:
+\begin{equation}
+  \underbrace{\kappa_1+\varepsilon_1}_{\text{entrant profit}}\geq 0,
+  \qquad
+  \underbrace{\kappa_2-\Delta+\varepsilon_2}_{\text{rival profit from entry}}\leq 0.
+  \label{eq:ch09-eq-10}
+\end{equation}
+
+Likewise, \((0,1)\) is an equilibrium when
+\begin{equation}
+  \kappa_1-\Delta+\varepsilon_1\leq 0,
+  \qquad
+  \kappa_2+\varepsilon_2\geq 0.
+  \label{eq:ch09-eq-01}
+\end{equation}
+
+Both firms enter when each earns a nonnegative payoff with its rival present:
+\begin{equation}
+  \kappa_1-\Delta+\varepsilon_1\geq 0,
+  \qquad
+  \kappa_2-\Delta+\varepsilon_2\geq 0.
+  \label{eq:ch09-eq-11}
+\end{equation}
+
+These inequalities link the model primitives to observed entry profiles, and strategic substitution causes them to overlap: because a firm's willingness to enter alone can coexist with reluctance to enter beside a rival, two distinct action profiles remain consistent with the same realized payoffs.
+
+Each observed profile rules out some shock realizations while retaining others. No entry places both stand-alone profits below zero. Joint entry places both duopoly profits above zero. An asymmetric outcome combines an entrant willing to operate alone with a rival unwilling to enter beside it. The same asymmetric observation can therefore come from a unique-equilibrium region or from the overlap. Distinguishing those sources is necessary before its frequency can be interpreted as evidence about a carrier's profitability.
+
+Intersecting the two asymmetric profiles' conditions reveals where the same payoffs support more than one market structure. Profiles \((1,0)\) and \((0,1)\) are both equilibria when
+\begin{equation}
+  \underbrace{-\kappa_i}_{\text{stand-alone cutoff}}
+  \leq \varepsilon_i
+  \leq \underbrace{\Delta-\kappa_i}_{\text{duopoly cutoff}},
+  \qquad i=1,2.
+  \label{eq:ch09-multiplicity-box}
+\end{equation}
+For Firm 1, intersecting the conditions for \((1,0)\) and \((0,1)\) gives
+\[
+ \kappa_1+\varepsilon_1\geq0,
+ \quad\kappa_1-\Delta+\varepsilon_1\leq0
+ \quad\Longleftrightarrow\quad
+ -\kappa_1\leq\varepsilon_1\leq\Delta-\kappa_1.
+\]
+The corresponding two inequalities for Firm 2 give its identical interval form. Taking their Cartesian product produces the rectangle.
+
+In the strict interior of this rectangle, each firm wants to enter if the rival stays out and wants to stay out if the rival enters.
+The model predicts a set:
+\begin{equation}
+  \mathcal E_\theta(x,\varepsilon)
+  =\{(1,0),(0,1)\}.
+  \label{eq:ch09-two-equilibria}
+\end{equation}
+
+The two asymmetric profiles also satisfy the weak inequalities on the boundary. At the lower-left corner, \(\varepsilon_i=-\kappa_i\) for both firms, \((0,0)\) is an additional equilibrium; at the upper-right corner, \(\varepsilon_i=\Delta-\kappa_i\), \((1,1)\) is an additional equilibrium. Continuous payoff shocks give these boundaries probability zero, so the probability calculations are unaffected. The enumerator retains all weak best responses.
+
+The interior and boundary play different roles in computation and inference. Under continuous shocks, an indifference boundary has zero population mass. A finite grid can land exactly on that boundary. An enumerator that imposes strict inequalities everywhere can then omit a valid best response at a displayed point. The probability calculation still depends on the areas and densities of the regions. Retaining weak best responses keeps the finite classification faithful to the game without assigning positive population probability to an indifference line.
+
+The generated map fixes \(\kappa_1=\kappa_2=0.2\) and \(\Delta=1.0\).
+Multiplicity therefore occurs for
+\(-0.2\leq\varepsilon_1\leq0.8\) and
+\(-0.2\leq\varepsilon_2\leq0.8\).
+At \(\varepsilon=(0.2,0.5)\), both asymmetric profiles satisfy their best-response inequalities.
+At \(\varepsilon=(-1.0,-0.5)\), neither firm enters.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{../results/shared/entry_correspondence.pdf}
+\caption{\textbf{Exact model classification.} Pure-strategy Nash equilibrium outcomes in the two-firm entry model with \(\kappa_1=\kappa_2=0.2\) and \(\Delta=1.0\). The colored regions classify a \(181\) by \(181\) grid over \((\varepsilon_1,\varepsilon_2)\in[-1.4,1.4]^2\). The central rectangle contains both \((1,0)\) and \((0,1)\); it is a deterministic classification of the model, not sampled market data.}
+\label{fig:ch09-entry-correspondence}
+\end{figure}
+
+\section{Selection and restrictions on outcome probabilities}
+\label{sec:ch09-selection}
+\label{sec:ch09-probability-bounds}
+\label{sec:ch09-moment-inequalities}
+\label{sec:ch09-selection-workshop}
+
+
+The equilibrium correspondence alone does not assign a probability to the observed profile inside the multiplicity region\idx{multiplicity region}.
+One complete model adds an equilibrium-selection mechanism\idx{selection mechanism}.
+For example, let
+\(\lambda(x,\varepsilon)\in[0,1]\) be the conditional probability of selecting \((1,0)\) when both asymmetric profiles are equilibria.
+The probability of \((0,1)\) in that region is then \(1-\lambda(x,\varepsilon)\).
+
+A constant \(\lambda\) restricts the selection rule to be the same across markets and payoff realizations. Allowing airport presence, incumbent status, firm identity or a pre-play coordination process to affect selection requires a rule that depends on those objects. An optimizer returning the first equilibrium in a list implements the list's ordering rule. An economic account of coordination must specify how firms select an outcome.
+
+A selection rule completes the model as a data-generating process (DGP). With selection left unspecified, the equilibrium correspondence restricts the admissible outcome probabilities.
+The restrictions use events on which selection has no discretion and events on which a profile is at least available.
+
+Selection changes which firm occupies a market in the central rectangle. Both firms are willing to be the sole entrant, and both decline entry against the rival. Giving one firm priority raises its observed entry frequency without changing either profit equation. If that priority is absorbed into a stand-alone profit coefficient, a policy that removes the priority can be mistaken for a change in profitability. A defended selection mechanism or selection-free probability restrictions keep these two explanations distinct.
+
+When selection is left unspecified, the unique-equilibrium and equilibrium-membership events still constrain the frequencies observed in the route record. Let \(Y\in\{(0,0),(1,0),(0,1),(1,1)\}\) denote the observed market structure.
+For profile \(a\), define
+\begin{align}
+  L_a(x;\theta)
+  &:=
+  \Prb_\theta\left(
+    \underbrace{\mathcal E_\theta(x,\varepsilon)=\{a\}}_{\text{profile is unique}}
+    \mid X=x
+  \right),
+  \label{eq:ch09-lower-bound}\\
+  U_a(x;\theta)
+  &:=
+  \Prb_\theta\left(
+    \underbrace{a\in\mathcal E_\theta(x,\varepsilon)}_{\text{profile is available}}
+    \mid X=x
+  \right).
+  \label{eq:ch09-upper-bound}
+\end{align}
+
+Whenever \(a\) is the unique equilibrium, it must be observed.
+Whenever \(a\) is observed under the model, it must belong to the equilibrium set.
+Thus every selection mechanism supported on the equilibrium correspondence satisfies
+\begin{equation}
+  \underbrace{L_a(x;\theta)}_{\text{unique-event probability}}
+  \leq
+  \Prb(Y=a\mid X=x)
+  \leq
+  \underbrace{U_a(x;\theta)}_{\text{membership probability}}.
+  \label{eq:ch09-necessary-probability-bounds}
+\end{equation}
+
+Equation \eqref{eq:ch09-necessary-probability-bounds} supplies necessary probability bounds. Unless sufficiency is established, the parameter values satisfying them form an outer region\idx{outer region} rather than the sharp identified set, because outcome-by-outcome bounds may fail to impose all joint restrictions required by a single selection distribution across the equilibrium correspondence. Calling that region an identified set would assert that every retained parameter can generate the observed distribution under some admissible selection rule; the inequalities establish only that rejected parameters cannot, leaving the reverse direction to a sharpness proof.
+
+Adding-up links the four outcome frequencies. Increasing the assigned mass of one equilibrium requires taking mass from another equilibrium available at the same shock realization. In the two-firm rectangle, the entire adjustable mass moves between the two asymmetric profiles. In a richer game, different equilibrium sets can overlap without giving the same freedom to every outcome. A list of individually admissible probabilities can therefore fail to describe a single admissible allocation of selection mass.
+
+Conditional probability bounds can enter estimation after they are multiplied by nonnegative instrument functions and averaged over covariates. Let \(Z(X)\) be a nonnegative instrument or a vector of indicators for regions of the covariate space.
+
+For one component of \(Z\), iterated expectations and nonnegativity imply
+\[
+ \begin{aligned}
+ \E[Z(X)\{\ind(Y=a)-U_a(X;\theta)\}]
+ &=\E[Z(X)\{\Prb(Y=a\mid X)-U_a(X;\theta)\}]\leq0,\\
+ \E[Z(X)\{L_a(X;\theta)-\ind(Y=a)\}]
+ &=\E[Z(X)\{L_a(X;\theta)-\Prb(Y=a\mid X)\}]\leq0.
+ \end{aligned}
+\]
+The expectation exists for the chosen instruments. A vector instrument applies this argument to each component. The latent membership and unique-event indicators below have conditional expectations \(U_a\) and \(L_a\); in estimation, their model probabilities replace unobserved realizations of \(\varepsilon\).
+The upper probability bound implies
+\begin{equation}
+  \E\left[
+    Z(X)
+    \left\{
+      \underbrace{\ind(Y=a)}_{\text{recorded outcome}}
+      -\underbrace{\ind\bigl(a\in\mathcal E_\theta(X,\varepsilon)\bigr)}_{\text{model membership event}}
+    \right\}
+  \right]
+  \leq 0.
+  \label{eq:ch09-upper-moment}
+\end{equation}
+The lower bound implies
+\begin{equation}
+  \E\left[
+    Z(X)
+    \left\{
+      \underbrace{\ind\bigl(\mathcal E_\theta(X,\varepsilon)=\{a\}\bigr)}_{\text{model unique-event indicator}}
+      -\ind(Y=a)
+    \right\}
+  \right]
+  \leq 0.
+  \label{eq:ch09-lower-moment}
+\end{equation}
+
+In practice, probabilities involving \(\varepsilon\) may be evaluated analytically for a simple shock distribution or approximated with common simulation draws.
+The chosen distribution and its correlation structure are part of the maintained model.
+Allowing \(\varepsilon_1\) and \(\varepsilon_2\) to be correlated can change the probability mass assigned to the multiplicity rectangle without changing the best-response inequalities.
+
+For an unconditional teaching case with sample frequency \(\widehat p_a\), one sample criterion is
+\begin{equation}
+  Q_N(\theta)
+  :=
+  \sum_a
+  \left[
+    \underbrace{\bigl(L_a(\theta)-\widehat p_a\bigr)_+^2}_{\text{lower-bound violation}}
+    +
+    \underbrace{\bigl(\widehat p_a-U_a(\theta)\bigr)_+^2}_{\text{upper-bound violation}}
+  \right],
+  \label{eq:ch09-violation-criterion}
+\end{equation}
+where \(r_+:=\max\{r,0\}\).
+A zero value means none of these sample inequalities is violated.
+Sampling variation means a confidence region cannot generally be defined by the exact zero set alone.
+
+Inference with moment inequalities depends on which moments bind at a candidate parameter.
+A moment far below zero contributes little evidence against that point.
+A moment near zero affects the limiting distribution and critical value.
+\citet{PakesEtAl2015} discuss estimation and inference for moment-inequality models in applied work.
+
+\input{chapters/ch09/selection_workshop.tex}
+
+A fixed-parameter simulation checks these probability formulas and the enumeration step, drawing 100,000 independent pairs of standard normal payoff shocks with seed 991.
+It sets the base-profit indices to
+\(\kappa=(0.15,-0.05)\) and the competition effect to \(\Delta=0.9\).
+For each simulated market, it enumerates all four profiles and records the PSNE set.
+
+Unique-equilibrium frequencies provide the lower bounds.
+Equilibrium-membership frequencies provide the upper bounds.
+The simulated multiplicity rate is \(0.10218\).
+The selection experiment chooses \((1,0)\) with probability \(0.8\) in the two-equilibrium region, using seed 123.
+The resulting frequencies are shown in \cref{tab:ch09-simulated-bounds}.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Simulated data.} Selection-free probability bounds and selected outcome frequencies in 100,000 two-firm markets, payoff-shock seed 991, selection seed 123}
+\label{tab:ch09-simulated-bounds}
+\begin{tabular}{lrrr}
+\toprule
+Outcome & Lower bound & Selected frequency & Upper bound \\
+\midrule
+\((0,0)\) & 0.22929 & 0.22929 & 0.22929 \\
+\((1,0)\) & 0.36100 & 0.44396 & 0.46318 \\
+\((0,1)\) & 0.26862 & 0.28784 & 0.37080 \\
+\((1,1)\) & 0.03891 & 0.03891 & 0.03891 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Multiplicity affects only the two asymmetric outcomes in this specification. Because the simulation selects \((1,0)\) with probability \(0.8\) inside the multiplicity region, its realized frequency sits closer to its upper bound, whereas \((0,0)\) and \((1,1)\) equal both bounds because they are unique wherever they arise. Throughout, the laboratory holds \(\theta\) fixed and varies equilibrium selection\idx{equilibrium selection} under the known shock law, verifying enumeration and the logical containment between unique events, selected outcomes, and membership bounds; a separate parameter-recovery check verifies estimation under the simulated DGP.\footnote{The canonical static-entry implementation retains the payoff-shock draws, equilibrium sets, selection draws, and frequency checks.}
+
+The correspondence also shows how stronger strategic substitution increases the probability mass whose carrier identity remains unresolved. Each side of the multiplicity rectangle in \cref{eq:ch09-multiplicity-box} has width \(\Delta\), so raising the competitive effect expands the region where each firm profits alone yet avoids duopoly—and under independent continuous shocks, raises the multiplicity rate in the symmetric fixed-index baseline. The test suite illustrates this mechanism across 80,000 standard normal shock pairs with seed 88: at \(\kappa=(0,0)\), the simulated multiplicity probability rises from \(0.02370\) at \(\Delta=0.4\) to \(0.11611\) at \(\Delta=1.0\). Those numbers reflect simulation frequencies at fixed parameters rather than empirical estimates of airline competition, yet they clarify why fierce rivalry makes a single observed market structure less informative about stand-alone profitability: as more realizations admit two asymmetric equilibria, more of the observed outcome frequency reflects selection rather than profit fundamentals.
+
+\section{A new policy and the scope of the entry model}
+\label{sec:ch09-counterfactual}
+\label{sec:ch09-wright-policy}
+\label{sec:ch09-failure}
+\label{sec:ch09-return}
+\label{sec:ch09-established}
+
+
+Suppose a policy adds subsidy \(s\) to Firm 1's entry payoff.
+Its base-profit index becomes \(\kappa_1+s\).
+The counterfactual equilibrium set is
+\begin{equation}
+  \mathcal E_\theta^{cf}(x,\varepsilon;s)
+  :=
+  \mathcal E_\theta
+  \bigl((\underbrace{\kappa_1+s}_{\text{subsidized profit index}},\kappa_2),\Delta,\varepsilon\bigr).
+  \label{eq:ch09-policy-correspondence}
+\end{equation}
+The researcher must recompute all best responses.
+Changing an observed zero to one for Firm 1 while leaving Firm 2's action fixed can produce a profile that is not a counterfactual equilibrium.
+
+The policy can turn a unique outcome into a multiple-equilibrium set.
+In the local test, shocks \((-0.2,0.3)\), indices \((0,0)\), and \(\Delta=1\) yield the unique profile \((0,1)\).
+Raising Firm 1's index by \(0.5\) changes the equilibrium set to
+\(\{(1,0),(0,1)\}\).
+The profile \((1,1)\) remains outside the set.
+
+If selection is unspecified, a policy probability usually remains set valued.
+Let \(q\) denote an admissible selection rule.
+For a target \(T\), such as the probability that Carrier 1 serves the market, the reported policy set should account for parameter and selection uncertainty:
+\begin{equation}
+  \mathcal T^{cf}
+  :=
+  \left\{
+    T(\theta,q;s):
+    \theta\in\Theta_{\mathrm{outer}},
+    \ q\in\mathcal Q(\theta)
+  \right\}.
+  \label{eq:ch09-counterfactual-set}
+\end{equation}
+Here \(\Theta_{\mathrm{outer}}\) is the parameter region retained by necessary inequalities, not a sharp identified set.
+Using an outer region can widen the policy set beyond the sharp range.
+The reported range should identify the additional width introduced by that outer approximation.
+
+Holding the payoff shocks fixed across baseline and subsidy calculations isolates the effect of changing incentives in the model. It still leaves a decision about selection after the boundaries move. A shock realization that enters the multiplicity region has two admissible outcomes where it previously had one. Carrying a constant selection probability into that region is an additional policy-invariance claim. Allowing all admissible choices gives a wider answer, whose width reflects precisely the part of the response the model has left unresolved.
+
+The airline application gives this change in the feasible equilibrium set an institutional interpretation. \citet{CilibertoTamer2009} apply a many-firm version of this logic to markets out of Dallas Love.
+Their policy exercise removes the Wright restriction from 93 markets and recomputes predicted market structures.
+The model predicts that repeal increases the number of markets served from Love Field.
+The paper describes the exercise as a short-run within-model prediction and reports ranges across parameters in the estimated set.
+
+The two-player implementation illustrates the equilibrium and selection calculations at a smaller model size.
+It lacks the airline data, firm identities, airport presence, market covariates, correlated shocks, and the paper's estimation procedure.
+The artificial subsidy illustrates how selection affects predicted outcomes after a policy change.
+
+A policy that changes airport presence or a carrier's network can also change covariates treated as fixed in a short-run entry equation.
+Extending the horizon then requires a model of network adjustment.
+The static game does not supply that response.
+
+A short-run route exercise therefore treats the profit shifters and shock distribution as belonging to a fixed economic environment apart from the policy entry point. Over a longer horizon, network or airport changes can alter the same shifters used to identify stand-alone profitability. Recomputing the static best responses handles strategic adjustment within the specified game. It does not by itself determine the new network variables that would enter a different game. The time horizon decides which additional equations the policy question requires.
+
+Both the information structure and the static horizon place substantive restrictions on counterfactual predictions. Complete information assumes firms observe the payoff shocks relevant to each other's entry decisions; if firms instead hold private information, both the equilibrium concept and the probability mapping change, so observed timing, route announcements, and institutional rules should guide that choice. Likewise, the static model treats each market as having settled into a one-shot equilibrium, leaving sunk entry costs, repeated interaction, capacity constraints, and network complementarities unresolved by cross-sectional fit whenever those dynamic forces drive the policy response.
+
+The shock specification and equilibrium selection carry additional identifying force. Normality, cross-firm independence, and scale normalization shape the probability assigned to every equilibrium region, and stable optimization under one parametric family does not test alternatives. Moreover, an equilibrium-selection rule estimated under regulation need not remain invariant once a route restriction is repealed, whereas selection-free bounds allow the full set of admissible selection mechanisms and can therefore yield a wide policy range.
+
+Selection uncertainty affects policy targets differently. Two equilibria with one entrant both provide service and assign it to different carriers. They need not imply the same carrier profit or consumer outcome, since the model allows different stand-alone indices and does not specify route quality or fares. Agreement on an entrant count therefore supplies an answer about market structure, while welfare needs the additional outcomes and accounts that the entry equation leaves outside its scope.
+
+
+A route-policy range should name the uncertainty that remains in its target. At fixed payoff parameters, the independent-normal two-firm construction gives selection-free any-service and entrant-count outcomes while leaving carrier identity dependent on the allocation of the multiplicity mass. Uncertainty over the payoff parameters can still move all three targets. In richer games, the joint feasibility of the probability bounds also needs to be established before an outer parameter region is called an identified set.
+
+The Wright Amendment exercise places that distinction in a concrete policy setting. Its airline estimates and short-run ranges belong to the cited empirical model. The two-firm subsidy illustration verifies the smaller model's change in correspondence. Extending either conclusion to a new horizon requires evidence for the profit shifters, information structure, and selection conditions that the policy will carry forward.
+
+\section{Exercises}\label{exercises:ch09}
+\label{sec:ch09-exercises}
+
+
+\subsection*{Interpretation}
+
+
+  \begin{exercise}\label{ex:ch09:01}
+ Explain how firms can play a complete-information game while the researcher faces unobserved payoff shocks.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch09:02}
+ For an observed profile \((1,0)\), compare what the researcher learns when that profile is unique with what is learned when \((0,1)\) is also an equilibrium.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch09:03}
+ Give an economic interpretation of \(\Delta\) and explain why its scale depends on the normalization of \(\varepsilon_i\).
+
+\end{exercise}
+\begin{exercise}\label{ex:ch09:04}
+ Explain why taking the first equilibrium returned by software is an equilibrium-selection rule.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch09:05}
+ State the policy-invariance claim required to carry a selection mechanism from regulated routes to routes after repeal.
+
+\end{exercise}
+
+
+\subsection*{Derivations}
+
+
+  \begin{exercise}\label{ex:ch09:06}
+ Derive \cref{eq:ch09-eq-00,eq:ch09-eq-10,eq:ch09-eq-01,eq:ch09-eq-11} from unilateral deviations.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch09:07}
+ Intersect the conditions for \((1,0)\) and \((0,1)\) to derive \cref{eq:ch09-multiplicity-box}.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch09:08}
+ Prove the necessary probability bounds in \cref{eq:ch09-necessary-probability-bounds}.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch09:09}
+ Explain why separate necessary bounds need not establish joint sufficiency. Construct a simple abstract example in which marginal bounds are feasible but no single joint selection distribution exists.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch09:10}
+ Derive the unconditional moment inequalities in \cref{eq:ch09-upper-moment,eq:ch09-lower-moment} from the conditional bounds.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch09:11}
+ For independent standard normal shocks, write the multiplicity probability as a product of normal CDF differences.
+
+\end{exercise}
+
+
+\subsection*{Computation and reproducibility}
+
+
+  \begin{exercise}\label{ex:ch09:12}
+ Run the static-entry test suite. Match each test to an equilibrium condition, bound, or policy operation in the chapter. 
+
+\end{exercise}
+\begin{exercise}\label{ex:ch09:13}
+ Reproduce \cref{fig:ch09-entry-correspondence}. Check every grid point by testing all unilateral deviations rather than using hard-coded regions.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch09:14}
+ Reproduce \cref{tab:ch09-simulated-bounds} with the declared seeds. Verify every selected frequency lies within its selection-free interval.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch09:15}
+ Change the multiplicity selection probability from \(0.8\) to \(0.2\). Report which outcome frequencies move and which remain fixed.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch09:16}
+ Repeat the multiplicity experiment for a grid of \(\Delta\) values. Compare simulation frequencies with the analytic normal-CDF expression.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch09:17}
+ Construct a grid over \((\kappa_1,\kappa_2,\Delta)\) and evaluate \cref{eq:ch09-violation-criterion}. Label the zero-violation set an outer region.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch09:18}
+ Add common simulation draws across parameter values. Compare the smoothness of the violation criterion with fresh draws at every value.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch09:19}
+ Bootstrap simulated markets and construct a confidence region using a declared critical-value rule. Record which moments bind near the boundary.
+
+\end{exercise}
+
+
+\subsection*{Counterfactual report}
+
+
+  \begin{exercise}\label{ex:ch09:20}
+ Reproduce the subsidy example in \cref{sec:ch09-counterfactual}. Explain why mechanically changing Firm 1's action would produce the wrong object.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch09:21}
+ For every parameter in a simulated outer region, compute lower and upper probabilities that at least one firm enters after a subsidy. Separate parameter uncertainty from selection uncertainty.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch09:22}
+ Write a one-page memo on the Wright Amendment exercise. Mark statements sourced from \citet{CilibertoTamer2009}, results from the local simulation, and mechanisms the two-player model omits.
+
+\end{exercise}
+
+
+\chapteranswers{09}
+
+\section{Notes and further reading}
+\label{sec:ch09-reading}
+
+
+\citet{BresnahanReiss1991} use entry thresholds to study competition in concentrated markets. The question begins with what market structure can reveal about competitive effects when profits are unobserved. \citet{Tamer2003} examines incomplete simultaneous discrete-response models with multiple equilibria, where the correspondence itself prevents an unrestricted outcome probability from being read directly from the payoff model.
+
+\citet{CilibertoTamer2009} carry set estimation into heterogeneous airline entry and the Wright Amendment. Firm identity and institutional route restrictions give the equilibrium ranges an empirical meaning beyond the symmetric teaching game. Their application also shows why a policy target should be stated before demanding a point estimate for every payoff parameter: the relevant range is the one implied for the requested market-structure outcome.
+
+\citet{PakesEtAl2015} develop moment-inequality methods and applications, connecting restrictions that reject parameter values to estimation and inference with binding and slack moments. The broader partial-identification treatments in \citet{Tamer2010} and \citet{KlineTamer2023} help separate the population admissible set from its finite-sample confidence region. A zero sample violation therefore needs to be interpreted separately from a population identification result.
+
+Matching markets impose another form of strategic feasibility: each person can occupy at most one match, and the two sides must agree on the resulting type-pair counts. In the transferable-utility marriage model of \citet{ChooSiow2006}, transfers redistribute a match's joint payoff between its partners. In its large-market formulation, positive match and single counts recover systematic joint surplus relative to singlehood under separable preferences, independent unit-scale Type I extreme-value heterogeneity, and market clearing. This identifies a different object from each partner's separate preferences or bargaining share. Counterfactual changes in population composition require resolving both sides' matching conditions; a binary entry equation cannot supply that allocation.
+
+
+The main local model keeps two firms, binary entry, strategic substitutes, and normal simulated shocks. The supplementary \texttt{SGame} class in the same Python module assigns each firm a private extreme-value payoff shock and computes Bayes-Nash entry probabilities. Its likelihood profiles over a common equilibrium index. Those probabilities describe a different information structure and a restricted selection model; they are not PSNE frequencies or selection-free bounds for the complete-information model.  An observed airline application requires sourced market construction, firm-specific profit shifters, an information structure and shock distribution supported by the setting, set estimation and inference, and a counterfactual treatment of selection.

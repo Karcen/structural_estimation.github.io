@@ -1,0 +1,30 @@
+\section{Latent information, filtering, and retrospective smoothing}
+\label{sec:ch23-latent-states}
+\label{sec:ch23-filtering-smoothing}
+
+A plant manager chooses inputs with knowledge of productivity that the econometrician does not observe, just as a central bank interprets quarterly GDP growth without directly observing potential output. In both settings, a persistent latent state links current decisions to future outcomes. A state-space model separates the dynamic law of motion for that latent state from the noisy measurement equations used to infer it, keeping the conditioning information set explicit at every date.
+
+A linear Gaussian state-space model\idx{state-space model} has two components. The observation equation links the observed vector $y_t \in \R^p$ to the unobserved state vector $\alpha_t \in \R^m$:
+\begin{equation}
+    y_t = \underbrace{Z \alpha_t}_{\text{latent-state signal}} + \underbrace{\eta_t}_{\text{observation noise}}, \quad \eta_t \sim \mathcal{N}(0, H),
+    \label{eq:ch23-ss-observation}
+\end{equation}
+where $Z$ is a $p \times m$ matrix linking states to observables and $H$ is the $p \times p$ covariance matrix of measurement error. The state transition equation governs the dynamics of the unobserved state:
+\begin{equation}
+    \alpha_{t+1} = \underbrace{T \alpha_t}_{\text{inherited state}} + \underbrace{R \varepsilon_t}_{\text{new state shock}}, \quad \varepsilon_t \sim \mathcal{N}(0, Q),
+    \label{eq:ch23-ss-transition}
+\end{equation}
+where $T$ is the $m \times m$ transition matrix, $R$ is the $m \times g$ selection matrix, and $Q$ is the $g \times g$ covariance matrix of state innovations. Maintain Gaussian shocks independent across dates, between the two shock sequences, and of the initial state $\alpha_1 \sim \mathcal{N}(a_1, P_1)$.
+
+The output gap is the canonical example: with $y_t^{obs}$ observed log output and $y_t^*$ log potential output, the gap $g_t = y_t^{obs} - y_t^*$ is unobserved. A bivariate model for output and inflation, with state vector $\alpha_t = (y_t^*, g_t, \pi_t^*)^\top$ evolving by \eqref{eq:ch23-ss-transition} and observed through \eqref{eq:ch23-ss-observation}, estimates the gap and its contribution to inflation dynamics.
+
+In discrete-choice models with unobserved heterogeneity, the latent state may represent a firm's time-varying productivity \citep{OlleyPakes1996} or a consumer's latent preference type (Chapter~\ref{ch:ccp}). A filtering approach then requires a joint observation and decision model, because a linear productivity transition alone does not make endogenous inputs conditionally exogenous.
+
+The filtering problem computes the conditional distribution of the state given the history of observations:
+\begin{equation}
+    \alpha_t \mid y_1, \ldots, y_t; \theta \sim \mathcal{N}(\underbrace{a_{t|t}}_{\text{filtered mean}},\, \underbrace{P_{t|t}}_{\text{filtered covariance}}),
+    \label{eq:ss-filter-dist}
+\end{equation}
+where $a_{t|t} = \E[\alpha_t \mid y_1,\ldots,y_t;\theta]$ is the filtered state estimate and $P_{t|t} = \text{Var}(\alpha_t \mid y_1,\ldots,y_t;\theta)$ is its covariance. Under the linear Gaussian model \eqref{eq:ch23-ss-observation}--\eqref{eq:ch23-ss-transition}, the conditional distribution \eqref{eq:ss-filter-dist} is Gaussian, and the Kalman filter computes the mean and covariance exactly in closed form.
+
+The smoothing problem computes $\E[\alpha_t \mid y_1, \ldots, y_T; \theta]$, the estimate of the state using all observations in the sample. Conditional on known parameters, smoothing covariance is no larger than filtering covariance because smoothing uses additional observations.

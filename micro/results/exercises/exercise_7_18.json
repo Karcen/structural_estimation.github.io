@@ -1,0 +1,2997 @@
+{
+  "adaptation": "Five end-to-end40-market two-product economies; preference dispersion0.4 is maintained, common linear demand and supply costs estimated. This is a declared fixed-heterogeneity GMM fallback.",
+  "population_restriction": "Cost instruments independent of utility shocks; E[Z*xi]=0. Markets independent; within-market moments clustered.",
+  "computed_settings": {
+    "integration": "401 midpoint normal quantiles",
+    "share_inversion_tolerance": 1e-12,
+    "market_size": 1000,
+    "weight": "Two-step cluster moment covariance"
+  },
+  "records": [
+    {
+      "repetition": 0,
+      "true_demand": [
+        0.8,
+        0.5,
+        -1.2
+      ],
+      "estimate": [
+        0.5770855671300781,
+        0.4779920586105306,
+        -1.092447305966906
+      ],
+      "true_cost": [
+        1,
+        0.2
+      ],
+      "cost_estimate": [
+        0.9017982697393095,
+        0.20091869964255363
+      ],
+      "sample_moments": [
+        0.006158082974894397,
+        0.006222111184469137,
+        -0.018901155454243757,
+        -0.026640121152773213,
+        0.005018970408902652
+      ],
+      "cluster_weight": [
+        [
+          41.95483766527345,
+          20.457589927682935,
+          5.547805932158315,
+          0.3558228678194776,
+          -46.06582726308529
+        ],
+        [
+          20.457589927682925,
+          146.93766938514304,
+          49.20805478033209,
+          -20.214780209416542,
+          -133.5817260713067
+        ],
+        [
+          5.547805932158277,
+          49.20805478033195,
+          144.0596739604735,
+          -99.8319670374445,
+          -42.95059025044641
+        ],
+        [
+          0.3558228678195001,
+          -20.21478020941642,
+          -99.83196703744446,
+          111.13906014152579,
+          10.400138210840767
+        ],
+        [
+          -46.06582726308527,
+          -133.58172607130675,
+          -42.95059025044655,
+          10.400138210840876,
+          236.6702246431108
+        ]
+      ],
+      "design_singular_values": [
+        2.260228079104566,
+        0.950413336368105,
+        0.07535789802459636
+      ],
+      "supply_status": [
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 5.551115123125783e-17,
+          "inversion_residual": 2.7400304247748863e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 8.326672684688674e-17,
+          "inversion_residual": 6.579181643928678e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 0.0,
+          "inversion_residual": 4.292122213200855e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 4.3576253716537394e-15,
+          "inversion_residual": 9.250378241176804e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-17,
+          "inversion_residual": 9.738876372011873e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.942890293094024e-16,
+          "inversion_residual": 7.491784970170556e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.3877787807814457e-17,
+          "inversion_residual": 6.181721801112872e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.3877787807814457e-17,
+          "inversion_residual": 6.781242234410456e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.249000902703301e-16,
+          "inversion_residual": 8.29558643999917e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 9.020562075079397e-16,
+          "inversion_residual": 8.459899447643693e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.6653345369377348e-16,
+          "inversion_residual": 7.73159314348959e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 4.718447854656915e-16,
+          "inversion_residual": 8.286704655802168e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 5.551115123125783e-17,
+          "inversion_residual": 6.872280522429719e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-17,
+          "inversion_residual": 2.6689761511988763e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-17,
+          "inversion_residual": 3.419486915845482e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 3.191891195797325e-16,
+          "inversion_residual": 7.014389069581739e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 5.551115123125783e-17,
+          "inversion_residual": 4.694022948115162e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 0.0,
+          "inversion_residual": 3.446132268436486e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-17,
+          "inversion_residual": 6.492584248007915e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.0269562977782698e-15,
+          "inversion_residual": 4.1744385725905886e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.249000902703301e-16,
+          "inversion_residual": 3.375077994860476e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.124100812432971e-15,
+          "inversion_residual": 3.743672039036028e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.1102230246251565e-16,
+          "inversion_residual": 5.964118088286341e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 8.326672684688674e-17,
+          "inversion_residual": 9.07718344933528e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 3.608224830031759e-16,
+          "inversion_residual": 9.636735853746359e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 8.326672684688674e-17,
+          "inversion_residual": 5.611067166455541e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 5.551115123125783e-17,
+          "inversion_residual": 4.796163466380676e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-17,
+          "inversion_residual": 5.266898028821743e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 0.0,
+          "inversion_residual": 8.411049634560186e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-17,
+          "inversion_residual": 4.722888746755416e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-17,
+          "inversion_residual": 3.3240077357277187e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.942091015256665e-15,
+          "inversion_residual": 7.636113963371827e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.0408340855860843e-15,
+          "inversion_residual": 5.480060849549773e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.0539125955565396e-15,
+          "inversion_residual": 9.85878045867139e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 5.551115123125783e-17,
+          "inversion_residual": 4.518607710224387e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-17,
+          "inversion_residual": 4.4630965589931293e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 5.551115123125783e-17,
+          "inversion_residual": 1.6830981053317373e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 4.440892098500626e-16,
+          "inversion_residual": 6.932232565759477e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 7.022160630754115e-15,
+          "inversion_residual": 3.588240815588506e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 8.326672684688674e-17,
+          "inversion_residual": 5.819789095085071e-13
+        }
+      ],
+      "counterfactuals": [
+        {
+          "oracle_share": 0.14658990337962607,
+          "estimated_share": 0.14668853458920958,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.3877787807814457e-17
+        },
+        {
+          "oracle_share": 0.2021153172491974,
+          "estimated_share": 0.21554750230638794,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.63202784619898e-14
+        },
+        {
+          "oracle_share": 0.23180598695249008,
+          "estimated_share": 0.22296800916054602,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.23150312204327853,
+          "estimated_share": 0.2235686282946386,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.1094237467877974e-15
+        },
+        {
+          "oracle_share": 0.2198705450448723,
+          "estimated_share": 0.21704190682329993,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 8.326672684688674e-17
+        },
+        {
+          "oracle_share": 0.1805967660992931,
+          "estimated_share": 0.17299726545633645,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.4988010832439613e-15
+        },
+        {
+          "oracle_share": 0.07654319912276836,
+          "estimated_share": 0.07552519170636211,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 7.494005416219807e-16
+        },
+        {
+          "oracle_share": 0.18889216806825312,
+          "estimated_share": 0.182770669014342,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.07918976550517862,
+          "estimated_share": 0.08019256071353217,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 5.551115123125783e-17
+        },
+        {
+          "oracle_share": 0.08383834723550546,
+          "estimated_share": 0.10564918444713742,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.28138402984316274,
+          "estimated_share": 0.26900569319647466,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.220446049250313e-16
+        },
+        {
+          "oracle_share": 0.13590452069072173,
+          "estimated_share": 0.14336212124011788,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.1967663689761204,
+          "estimated_share": 0.20881981655999646,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 6.38378239159465e-16
+        },
+        {
+          "oracle_share": 0.13451514171172332,
+          "estimated_share": 0.13540760835273447,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 5.551115123125783e-17
+        },
+        {
+          "oracle_share": 0.18998245528741203,
+          "estimated_share": 0.1805793127670813,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.9698465908722937e-15
+        },
+        {
+          "oracle_share": 0.09875566247954942,
+          "estimated_share": 0.09887577410474507,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 3.3306690738754696e-16
+        },
+        {
+          "oracle_share": 0.26574890106463483,
+          "estimated_share": 0.28561544881434536,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.1712852909795402e-14
+        },
+        {
+          "oracle_share": 0.15173196136203482,
+          "estimated_share": 0.14871749359210606,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.09953668698615055,
+          "estimated_share": 0.10141552081193206,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 5.551115123125783e-17
+        },
+        {
+          "oracle_share": 0.19723299286462095,
+          "estimated_share": 0.1908508771232477,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.4147350785597155e-15
+        },
+        {
+          "oracle_share": 0.1007984120250406,
+          "estimated_share": 0.11017752436446163,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 5.551115123125783e-17
+        },
+        {
+          "oracle_share": 0.1621479794448476,
+          "estimated_share": 0.18521695611350636,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 5.551115123125783e-17
+        },
+        {
+          "oracle_share": 0.12703900234479348,
+          "estimated_share": 0.1230021108604127,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.17285861558929086,
+          "estimated_share": 0.17149840797397242,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.858824288409778e-15
+        },
+        {
+          "oracle_share": 0.2470712288558169,
+          "estimated_share": 0.26196179507813616,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 5.551115123125783e-17
+        },
+        {
+          "oracle_share": 0.17452422741417445,
+          "estimated_share": 0.1859430990697492,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 5.551115123125783e-17
+        },
+        {
+          "oracle_share": 0.13157639729222548,
+          "estimated_share": 0.12275340371533622,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.08423144192994772,
+          "estimated_share": 0.10470622952298382,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 8.326672684688674e-16
+        },
+        {
+          "oracle_share": 0.1185162815852099,
+          "estimated_share": 0.10401398794020285,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 5.551115123125783e-17
+        },
+        {
+          "oracle_share": 0.2505668933126606,
+          "estimated_share": 0.23553347353289905,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.16256406694266673,
+          "estimated_share": 0.16291082206729043,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.1102230246251565e-16
+        },
+        {
+          "oracle_share": 0.22953514882676754,
+          "estimated_share": 0.22874348157185564,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.220446049250313e-16
+        },
+        {
+          "oracle_share": 0.11591483028787478,
+          "estimated_share": 0.1366636416517202,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 4.4797499043625066e-14
+        },
+        {
+          "oracle_share": 0.11472059655337384,
+          "estimated_share": 0.10085152511447451,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 8.326672684688674e-17
+        },
+        {
+          "oracle_share": 0.19708951629162982,
+          "estimated_share": 0.20666765092760964,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 5.551115123125783e-17
+        },
+        {
+          "oracle_share": 0.20809512545996414,
+          "estimated_share": 0.19626873055927513,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.3877787807814457e-17
+        },
+        {
+          "oracle_share": 0.12473872095401453,
+          "estimated_share": 0.1238393383076216,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 6.106226635438361e-16
+        },
+        {
+          "oracle_share": 0.12868661012655547,
+          "estimated_share": 0.12854266609643442,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.1754259031379053,
+          "estimated_share": 0.17421374319533633,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 8.326672684688674e-17
+        },
+        {
+          "oracle_share": 0.09114718580398941,
+          "estimated_share": 0.0861376695281387,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 0.0
+        }
+      ]
+    },
+    {
+      "repetition": 1,
+      "true_demand": [
+        0.8,
+        0.5,
+        -1.2
+      ],
+      "estimate": [
+        0.6826373837852113,
+        0.4767537220844618,
+        -1.1361655871950456
+      ],
+      "true_cost": [
+        1,
+        0.2
+      ],
+      "cost_estimate": [
+        0.9399825392257893,
+        0.2030345934233171
+      ],
+      "sample_moments": [
+        -0.005919364477832367,
+        -0.007077032444173709,
+        -0.020763885982749947,
+        -0.02391187863493694,
+        -0.010397479378407626
+      ],
+      "cluster_weight": [
+        [
+          48.02463711493287,
+          14.19998746776634,
+          2.2051451168219938,
+          -5.044292826697212,
+          -42.1023508650275
+        ],
+        [
+          14.199987467766357,
+          173.81741813216448,
+          37.53483513292936,
+          -28.94360291106832,
+          -147.1553232366034
+        ],
+        [
+          2.205145116822041,
+          37.53483513292959,
+          184.12377284145032,
+          -146.96351331282304,
+          -50.041165920536045
+        ],
+        [
+          -5.044292826697232,
+          -28.943602911068496,
+          -146.963513312823,
+          204.12111107083217,
+          57.020559269743806
+        ],
+        [
+          -42.10235086502753,
+          -147.15532323660338,
+          -50.04116592053582,
+          57.02055926974365,
+          209.92754875793608
+        ]
+      ],
+      "design_singular_values": [
+        2.3341852910820187,
+        0.8197384465538176,
+        0.08144491172733082
+      ],
+      "supply_status": [
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.1102230246251565e-16,
+          "inversion_residual": 9.07718344933528e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-17,
+          "inversion_residual": 5.351274978693255e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.887379141862766e-15,
+          "inversion_residual": 4.425348976155874e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.1102230246251565e-16,
+          "inversion_residual": 5.448974604860268e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 8.240630400280224e-14,
+          "inversion_residual": 7.627232179174825e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-17,
+          "inversion_residual": 8.681944052568724e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 8.631984016460592e-15,
+          "inversion_residual": 4.4142467459096224e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.0824674490095276e-15,
+          "inversion_residual": 6.685763054292693e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 8.326672684688674e-17,
+          "inversion_residual": 8.713030297258229e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 5.551115123125783e-17,
+          "inversion_residual": 8.071321389024888e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 3.608224830031759e-16,
+          "inversion_residual": 6.872280522429719e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.6653345369377348e-15,
+          "inversion_residual": 2.815525590449397e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 0.0,
+          "inversion_residual": 9.623413177450857e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.3877787807814457e-17,
+          "inversion_residual": 4.849454171562684e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 3.747002708109903e-15,
+          "inversion_residual": 3.936850845320805e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 5.689893001203927e-16,
+          "inversion_residual": 3.992361996552063e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 0.0,
+          "inversion_residual": 6.703526622686695e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-17,
+          "inversion_residual": 9.987566329527908e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.9559688030644793e-15,
+          "inversion_residual": 4.587441537751147e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.3877787807814457e-17,
+          "inversion_residual": 2.922107000813412e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 5.551115123125783e-17,
+          "inversion_residual": 5.233591338082988e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.6653345369377348e-16,
+          "inversion_residual": 6.761258219967203e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 8.326672684688674e-17,
+          "inversion_residual": 6.092903959142859e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 0.0,
+          "inversion_residual": 6.714628852932947e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 8.743006318923108e-16,
+          "inversion_residual": 7.260858581048524e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-17,
+          "inversion_residual": 6.430411758628907e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-17,
+          "inversion_residual": 8.757439218243235e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 6.50868248186498e-15,
+          "inversion_residual": 5.040412531798211e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-17,
+          "inversion_residual": 3.3217872896784684e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 5.551115123125783e-17,
+          "inversion_residual": 7.513989430663059e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 0.0,
+          "inversion_residual": 6.534772722943671e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 4.163336342344337e-17,
+          "inversion_residual": 3.2507330161024584e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-17,
+          "inversion_residual": 4.263256414560601e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-17,
+          "inversion_residual": 4.949374243778948e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 8.743006318923108e-16,
+          "inversion_residual": 5.493383525845275e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 5.551115123125783e-17,
+          "inversion_residual": 4.141131881851834e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.6653345369377348e-16,
+          "inversion_residual": 3.361755318564974e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.1094237467877974e-15,
+          "inversion_residual": 8.266720641358916e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 5.551115123125783e-17,
+          "inversion_residual": 6.115108419635362e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-17,
+          "inversion_residual": 9.86322135076989e-13
+        }
+      ],
+      "counterfactuals": [
+        {
+          "oracle_share": 0.3068859754090191,
+          "estimated_share": 0.3087664899049365,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.18058703895523476,
+          "estimated_share": 0.18077748792414117,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 3.0531133177191805e-16
+        },
+        {
+          "oracle_share": 0.19323597259703376,
+          "estimated_share": 0.1936525354485835,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7228219678931964e-14
+        },
+        {
+          "oracle_share": 0.2847025942982856,
+          "estimated_share": 0.2924255659349641,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 5.029310301551959e-14
+        },
+        {
+          "oracle_share": 0.2508878262586746,
+          "estimated_share": 0.24795058618393556,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.1506807458821297,
+          "estimated_share": 0.1439287265008007,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.6653345369377348e-16
+        },
+        {
+          "oracle_share": 0.1845123032000995,
+          "estimated_share": 0.19210169049686446,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.1102230246251565e-16
+        },
+        {
+          "oracle_share": 0.14162381139836083,
+          "estimated_share": 0.12979992373870106,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 3.608224830031759e-16
+        },
+        {
+          "oracle_share": 0.2617431483676712,
+          "estimated_share": 0.25496868123420624,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 5.551115123125783e-17
+        },
+        {
+          "oracle_share": 0.2075308478609234,
+          "estimated_share": 0.21016372252723675,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 5.551115123125783e-17
+        },
+        {
+          "oracle_share": 0.20757898689035034,
+          "estimated_share": 0.21418956780396445,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 8.326672684688674e-17
+        },
+        {
+          "oracle_share": 0.17866025069611133,
+          "estimated_share": 0.19329477262231204,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.3877787807814457e-17
+        },
+        {
+          "oracle_share": 0.08909320434969478,
+          "estimated_share": 0.09932334320517053,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 5.551115123125783e-17
+        },
+        {
+          "oracle_share": 0.08106681410146306,
+          "estimated_share": 0.08169030412965622,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.3877787807814457e-17
+        },
+        {
+          "oracle_share": 0.11441321789891609,
+          "estimated_share": 0.11573007069629598,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 3.0800362260663405e-13
+        },
+        {
+          "oracle_share": 0.2342021809843584,
+          "estimated_share": 0.2226262597968609,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.0968739839590504,
+          "estimated_share": 0.09961815595798937,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 0.0
+        },
+        {
+          "oracle_share": 0.15414291246713216,
+          "estimated_share": 0.13847053661954448,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 8.021361352916756e-15
+        },
+        {
+          "oracle_share": 0.12418474345297939,
+          "estimated_share": 0.10881629317990976,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 5.551115123125783e-17
+        },
+        {
+          "oracle_share": 0.10461023107754397,
+          "estimated_share": 0.10057113163909759,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 9.992007221626409e-16
+        },
+        {
+          "oracle_share": 0.22516221321958885,
+          "estimated_share": 0.21239687210066827,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 3.957945082788683e-14
+        },
+        {
+          "oracle_share": 0.21165176883453288,
+          "estimated_share": 0.19080767801895082,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 9.71445146547012e-16
+        },
+        {
+          "oracle_share": 0.13586428459790956,
+          "estimated_share": 0.12729894316335658,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.1102230246251565e-16
+        },
+        {
+          "oracle_share": 0.16151751356658908,
+          "estimated_share": 0.15220124454152875,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.30011099861764096,
+          "estimated_share": 0.283353102598758,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 5.551115123125783e-17
+        },
+        {
+          "oracle_share": 0.15481457466492532,
+          "estimated_share": 0.17521159186480043,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 0.0
+        },
+        {
+          "oracle_share": 0.21202539158146386,
+          "estimated_share": 0.209978366308408,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.2096563770387715,
+          "estimated_share": 0.19810027205211728,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.07858263016675028,
+          "estimated_share": 0.07534116499599458,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.19623123273977744,
+          "estimated_share": 0.19675374039432234,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 4.440892098500626e-16
+        },
+        {
+          "oracle_share": 0.1642891600484245,
+          "estimated_share": 0.16153376585854456,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.11538768985186358,
+          "estimated_share": 0.10453057142882363,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.3877787807814457e-17
+        },
+        {
+          "oracle_share": 0.10364406323973717,
+          "estimated_share": 0.12317323363369992,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.3877787807814457e-16
+        },
+        {
+          "oracle_share": 0.15995234007408085,
+          "estimated_share": 0.17215638845503228,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 0.0
+        },
+        {
+          "oracle_share": 0.2548499729682664,
+          "estimated_share": 0.2316209389678928,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 0.0
+        },
+        {
+          "oracle_share": 0.10332026117672259,
+          "estimated_share": 0.09247860235615299,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 0.0
+        },
+        {
+          "oracle_share": 0.13721977953623907,
+          "estimated_share": 0.14312089454159596,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.17579811713654364,
+          "estimated_share": 0.18942941376966382,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.5210055437364645e-14
+        },
+        {
+          "oracle_share": 0.17841352053199286,
+          "estimated_share": 0.1845403834456414,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 8.326672684688674e-17
+        },
+        {
+          "oracle_share": 0.10148638414941001,
+          "estimated_share": 0.10849905769271645,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        }
+      ]
+    },
+    {
+      "repetition": 2,
+      "true_demand": [
+        0.8,
+        0.5,
+        -1.2
+      ],
+      "estimate": [
+        0.5511847693801045,
+        0.49558257501046443,
+        -1.078478985510993
+      ],
+      "true_cost": [
+        1,
+        0.2
+      ],
+      "cost_estimate": [
+        0.8929163741941601,
+        0.19261975596308473
+      ],
+      "sample_moments": [
+        0.00220010187212738,
+        0.0033418990193220255,
+        -0.0019038291976989918,
+        -0.0030798594038970936,
+        0.0034485254736723314
+      ],
+      "cluster_weight": [
+        [
+          48.76051423851211,
+          -35.02648291947249,
+          -5.981969881952883,
+          -2.0782398432838214,
+          -2.501045366763317
+        ],
+        [
+          -35.026482919472485,
+          220.51924213802542,
+          54.430526591308265,
+          8.466311412213303,
+          -154.27020633852115
+        ],
+        [
+          -5.98196988195289,
+          54.43052659130819,
+          166.18038589207166,
+          -92.26550167464872,
+          -41.80614597537457
+        ],
+        [
+          -2.078239843283827,
+          8.466311412213415,
+          -92.26550167464865,
+          142.12293065969283,
+          11.549339188119836
+        ],
+        [
+          -2.5010453667633215,
+          -154.27020633852112,
+          -41.806145975374626,
+          11.549339188119903,
+          167.8664994866859
+        ]
+      ],
+      "design_singular_values": [
+        2.302073338719545,
+        1.0714037156327785,
+        0.06306078865644711
+      ],
+      "supply_status": [
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.3877787807814457e-17,
+          "inversion_residual": 4.143352327901084e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 6.938893903907228e-15,
+          "inversion_residual": 4.878319970202938e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.3415657473814235e-13,
+          "inversion_residual": 5.799805080641818e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.3877787807814457e-17,
+          "inversion_residual": 9.265921363521556e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.5265566588595902e-16,
+          "inversion_residual": 9.983125437429408e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 6.661338147750939e-16,
+          "inversion_residual": 4.560796185160143e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 3.469446951953614e-16,
+          "inversion_residual": 4.405364961712621e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 5.551115123125783e-17,
+          "inversion_residual": 4.305444889496357e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 4.773959005888173e-15,
+          "inversion_residual": 5.46007683510652e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.3877787807814457e-16,
+          "inversion_residual": 9.032774528350274e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 4.163336342344337e-17,
+          "inversion_residual": 3.623767952376511e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 6.106226635438361e-16,
+          "inversion_residual": 4.649614027130156e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.071365218763276e-14,
+          "inversion_residual": 3.7836400679225335e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.1934897514720433e-15,
+          "inversion_residual": 8.206768598029157e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 6.369904603786836e-15,
+          "inversion_residual": 8.164580123093401e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 4.496403249731884e-15,
+          "inversion_residual": 8.917311333789257e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.3877787807814457e-16,
+          "inversion_residual": 9.85656001262214e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-17,
+          "inversion_residual": 3.7259084706420253e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 5.551115123125783e-17,
+          "inversion_residual": 3.788080960021034e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-17,
+          "inversion_residual": 6.510347816401918e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.2045919817182948e-14,
+          "inversion_residual": 4.711786516509164e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 5.551115123125783e-17,
+          "inversion_residual": 8.535394613318203e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-17,
+          "inversion_residual": 7.096545573404001e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.547373340571312e-14,
+          "inversion_residual": 4.765077221691172e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 5.551115123125783e-17,
+          "inversion_residual": 4.3098857815948577e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-17,
+          "inversion_residual": 3.3928415632544784e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-17,
+          "inversion_residual": 9.987566329527908e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.3877787807814457e-17,
+          "inversion_residual": 8.806289031326742e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-17,
+          "inversion_residual": 4.809486142676178e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 5.551115123125783e-17,
+          "inversion_residual": 6.141753772226366e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 8.279488206142105e-14,
+          "inversion_residual": 8.111289417911394e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 7.216449660063518e-16,
+          "inversion_residual": 4.900524430695441e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.3877787807814457e-17,
+          "inversion_residual": 5.870859354217828e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-17,
+          "inversion_residual": 3.423927807943983e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.3877787807814457e-17,
+          "inversion_residual": 8.575362642204709e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 8.326672684688674e-17,
+          "inversion_residual": 8.455458555545192e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-17,
+          "inversion_residual": 4.127809205556332e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 5.551115123125783e-17,
+          "inversion_residual": 8.264500195309665e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 7.494005416219807e-16,
+          "inversion_residual": 4.933831121434196e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 5.551115123125783e-17,
+          "inversion_residual": 9.72111280361787e-13
+        }
+      ],
+      "counterfactuals": [
+        {
+          "oracle_share": 0.19667169605347729,
+          "estimated_share": 0.19181417653985294,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 6.938893903907228e-17
+        },
+        {
+          "oracle_share": 0.305784197585983,
+          "estimated_share": 0.32946506033553524,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.220446049250313e-16
+        },
+        {
+          "oracle_share": 0.11538932628656733,
+          "estimated_share": 0.10318372082233322,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.12517630638279456,
+          "estimated_share": 0.11879063534769149,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.12916218535782958,
+          "estimated_share": 0.11758388504578776,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 5.023759186428833e-15
+        },
+        {
+          "oracle_share": 0.1537893622510341,
+          "estimated_share": 0.17278188042160644,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 8.465450562766819e-16
+        },
+        {
+          "oracle_share": 0.07869147311059466,
+          "estimated_share": 0.09601089697755198,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 0.0
+        },
+        {
+          "oracle_share": 0.17144695575178678,
+          "estimated_share": 0.17904280692380425,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.1102230246251565e-16
+        },
+        {
+          "oracle_share": 0.17402075854803734,
+          "estimated_share": 0.15928898584448098,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.582067810090848e-15
+        },
+        {
+          "oracle_share": 0.15912712996140507,
+          "estimated_share": 0.16419514647422453,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.17470683309257076,
+          "estimated_share": 0.17124228216741488,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.3877787807814457e-17
+        },
+        {
+          "oracle_share": 0.1769028775110562,
+          "estimated_share": 0.1584184831696505,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 8.326672684688674e-17
+        },
+        {
+          "oracle_share": 0.17650053475589644,
+          "estimated_share": 0.16228299655760675,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 5.551115123125783e-17
+        },
+        {
+          "oracle_share": 0.2437269280524551,
+          "estimated_share": 0.22579335164016046,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.582067810090848e-14
+        },
+        {
+          "oracle_share": 0.2528778535706792,
+          "estimated_share": 0.25091337540946834,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 5.551115123125783e-17
+        },
+        {
+          "oracle_share": 0.09636307461278383,
+          "estimated_share": 0.08838210088455212,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.25126250475524686,
+          "estimated_share": 0.23622424366548805,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 8.326672684688674e-17
+        },
+        {
+          "oracle_share": 0.15366655531021636,
+          "estimated_share": 0.1340612575722816,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.2214944928561226,
+          "estimated_share": 0.19186553624492325,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 9.686695889854491e-15
+        },
+        {
+          "oracle_share": 0.10366478284441447,
+          "estimated_share": 0.09287066567777369,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.6653345369377348e-16
+        },
+        {
+          "oracle_share": 0.1708313654801213,
+          "estimated_share": 0.14546451739291136,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.1102230246251565e-16
+        },
+        {
+          "oracle_share": 0.17309093014071253,
+          "estimated_share": 0.1746631655541697,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.15144880532259636,
+          "estimated_share": 0.1608324534442038,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.1102230246251565e-16
+        },
+        {
+          "oracle_share": 0.0932098637125526,
+          "estimated_share": 0.08669978569878971,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 3.680389326632394e-14
+        },
+        {
+          "oracle_share": 0.211118952904605,
+          "estimated_share": 0.19999755637348557,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 0.0
+        },
+        {
+          "oracle_share": 0.15752320015458016,
+          "estimated_share": 0.1401795356296416,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 0.0
+        },
+        {
+          "oracle_share": 0.15198940755176638,
+          "estimated_share": 0.14986271418059752,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.20087911095868172,
+          "estimated_share": 0.21509196163196742,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 3.0531133177191805e-16
+        },
+        {
+          "oracle_share": 0.2274584030357044,
+          "estimated_share": 0.23026238228612247,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.27596971505268175,
+          "estimated_share": 0.2695123805375083,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.6653345369377348e-16
+        },
+        {
+          "oracle_share": 0.183865618164672,
+          "estimated_share": 0.17360317816785145,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 5.551115123125783e-17
+        },
+        {
+          "oracle_share": 0.1840849626028231,
+          "estimated_share": 0.1579042351430532,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.970645868709653e-15
+        },
+        {
+          "oracle_share": 0.10825457918781904,
+          "estimated_share": 0.09933181397162126,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.3877787807814457e-17
+        },
+        {
+          "oracle_share": 0.21892859156746647,
+          "estimated_share": 0.19322949012946902,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.10850253815864268,
+          "estimated_share": 0.11018876137818787,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 4.163336342344337e-17
+        },
+        {
+          "oracle_share": 0.10875750303616381,
+          "estimated_share": 0.10583389832141915,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 5.551115123125783e-17
+        },
+        {
+          "oracle_share": 0.08147895331449083,
+          "estimated_share": 0.0902611001984373,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.3566925360919413e-13
+        },
+        {
+          "oracle_share": 0.3032597836209687,
+          "estimated_share": 0.28561376769942326,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.3069075136093613,
+          "estimated_share": 0.30628220524715943,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 5.551115123125783e-17
+        },
+        {
+          "oracle_share": 0.2337421545729713,
+          "estimated_share": 0.24775578133756337,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 4.718447854656915e-16
+        }
+      ]
+    },
+    {
+      "repetition": 3,
+      "true_demand": [
+        0.8,
+        0.5,
+        -1.2
+      ],
+      "estimate": [
+        0.9978019692059823,
+        0.5036960411708978,
+        -1.2971058759076046
+      ],
+      "true_cost": [
+        1,
+        0.2
+      ],
+      "cost_estimate": [
+        1.0712606384277172,
+        0.19708546505691787
+      ],
+      "sample_moments": [
+        0.0011743852392724907,
+        0.009158724345133762,
+        0.0015690300826122772,
+        0.0025995286171061893,
+        0.014894548135543265
+      ],
+      "cluster_weight": [
+        [
+          34.54304717786975,
+          -19.961446832922054,
+          1.4006156252923154,
+          -1.3592668673205262,
+          10.845999438561064
+        ],
+        [
+          -19.961446832922054,
+          125.27774147693998,
+          25.881991203325047,
+          -35.64809857967161,
+          -80.0923203869831
+        ],
+        [
+          1.4006156252923145,
+          25.88199120332506,
+          92.887366594804,
+          -62.20569094684743,
+          -17.444649804820262
+        ],
+        [
+          -1.3592668673205184,
+          -35.64809857967163,
+          -62.20569094684741,
+          89.62961495509329,
+          27.66008955968612
+        ],
+        [
+          10.84599943856106,
+          -80.09232038698308,
+          -17.444649804820298,
+          27.660089559686135,
+          111.55906058984269
+        ]
+      ],
+      "design_singular_values": [
+        2.243916904381698,
+        0.8551956656617857,
+        0.09456918124508365
+      ],
+      "supply_status": [
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 9.71445146547012e-16,
+          "inversion_residual": 6.714628852932947e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 5.551115123125783e-17,
+          "inversion_residual": 6.221689829999377e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.27675647831893e-15,
+          "inversion_residual": 7.329692408575283e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 0.0,
+          "inversion_residual": 3.04867242562068e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.0886070650760757e-14,
+          "inversion_residual": 7.274181257344026e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 5.551115123125783e-17,
+          "inversion_residual": 3.5860203695392556e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 3.3306690738754696e-16,
+          "inversion_residual": 5.291322935363496e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.4980018054066022e-15,
+          "inversion_residual": 2.402522625288839e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 5.551115123125783e-17,
+          "inversion_residual": 8.419931418757187e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-17,
+          "inversion_residual": 4.3787196091216174e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.7763568394002505e-15,
+          "inversion_residual": 5.282441151166495e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 5.662137425588298e-15,
+          "inversion_residual": 5.38680211548126e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-16,
+          "inversion_residual": 4.225508831723346e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 5.551115123125783e-17,
+          "inversion_residual": 9.35918009759007e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 3.422262473407045e-14,
+          "inversion_residual": 8.211209490127658e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.3877787807814457e-17,
+          "inversion_residual": 5.218048215738236e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 0.0,
+          "inversion_residual": 2.779998453661392e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 0.0,
+          "inversion_residual": 6.541434061091422e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.6209256159527285e-14,
+          "inversion_residual": 8.415490526658687e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.3877787807814457e-17,
+          "inversion_residual": 6.190603585309873e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 5.551115123125783e-16,
+          "inversion_residual": 7.411848912397545e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 5.551115123125783e-17,
+          "inversion_residual": 2.091660178393795e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 6.494804694057166e-15,
+          "inversion_residual": 3.750333377183779e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 3.497202527569243e-15,
+          "inversion_residual": 5.031530747601209e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.1102230246251565e-16,
+          "inversion_residual": 3.446132268436486e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 4.3021142204224816e-16,
+          "inversion_residual": 7.962519532611623e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.491862189340054e-14,
+          "inversion_residual": 4.2743586448068527e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 9.71445146547012e-17,
+          "inversion_residual": 3.623767952376511e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-17,
+          "inversion_residual": 9.14379683081279e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 5.551115123125783e-17,
+          "inversion_residual": 5.502265310042276e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 7.494005416219807e-16,
+          "inversion_residual": 4.4164671919588727e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 6.9111383282915995e-15,
+          "inversion_residual": 7.829292769656604e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 3.913536161803677e-15,
+          "inversion_residual": 5.748734821509061e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-17,
+          "inversion_residual": 4.853895063661184e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 8.520961713998076e-15,
+          "inversion_residual": 4.0811798385220754e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.942890293094024e-16,
+          "inversion_residual": 7.689404668553834e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 5.551115123125783e-17,
+          "inversion_residual": 5.220268661787486e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 8.881784197001252e-16,
+          "inversion_residual": 4.480860127387132e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 5.551115123125783e-16,
+          "inversion_residual": 5.047073869945962e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 5.551115123125783e-17,
+          "inversion_residual": 7.829292769656604e-13
+        }
+      ],
+      "counterfactuals": [
+        {
+          "oracle_share": 0.14968177594885573,
+          "estimated_share": 0.14224444710698836,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.10194917724294693,
+          "estimated_share": 0.11048999902394308,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 5.412337245047638e-16
+        },
+        {
+          "oracle_share": 0.3167372914840978,
+          "estimated_share": 0.30835723880893473,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 5.551115123125783e-17
+        },
+        {
+          "oracle_share": 0.12175537375161531,
+          "estimated_share": 0.11656175457743019,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 3.191891195797325e-16
+        },
+        {
+          "oracle_share": 0.07757981025209994,
+          "estimated_share": 0.08763400183806253,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 5.551115123125783e-17
+        },
+        {
+          "oracle_share": 0.20085270824565277,
+          "estimated_share": 0.19288818716107492,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.942890293094024e-16
+        },
+        {
+          "oracle_share": 0.14166198475897857,
+          "estimated_share": 0.1466702599451645,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 8.326672684688674e-17
+        },
+        {
+          "oracle_share": 0.1642807953329821,
+          "estimated_share": 0.15351800354172523,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.636779683484747e-16
+        },
+        {
+          "oracle_share": 0.11699751226183373,
+          "estimated_share": 0.10397304367627751,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 4.3021142204224816e-16
+        },
+        {
+          "oracle_share": 0.15742806344478133,
+          "estimated_share": 0.13011855823398094,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.304512053934559e-15
+        },
+        {
+          "oracle_share": 0.17890509677823407,
+          "estimated_share": 0.17496748646082882,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.220446049250313e-16
+        },
+        {
+          "oracle_share": 0.17243978991093395,
+          "estimated_share": 0.18628403079144018,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.1102230246251565e-16
+        },
+        {
+          "oracle_share": 0.0818309363547623,
+          "estimated_share": 0.07982229721303201,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 5.551115123125783e-17
+        },
+        {
+          "oracle_share": 0.19771503506078048,
+          "estimated_share": 0.22209190550613375,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 6.13398221105399e-15
+        },
+        {
+          "oracle_share": 0.19485460977057062,
+          "estimated_share": 0.18314507035344088,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.1307558547652206,
+          "estimated_share": 0.11182684661601526,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 6.106226635438361e-16
+        },
+        {
+          "oracle_share": 0.12181047346256794,
+          "estimated_share": 0.13233691763540106,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 5.065392549852277e-15
+        },
+        {
+          "oracle_share": 0.1694660153720677,
+          "estimated_share": 0.1578989858629953,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 5.551115123125783e-17
+        },
+        {
+          "oracle_share": 0.19423972580416005,
+          "estimated_share": 0.2151984754127954,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.13384709092865485,
+          "estimated_share": 0.1442037667230045,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 6.938893903907228e-16
+        },
+        {
+          "oracle_share": 0.12678958825385367,
+          "estimated_share": 0.11682085074918379,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.09615440471179855,
+          "estimated_share": 0.09736578890462007,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 4.163336342344337e-17
+        },
+        {
+          "oracle_share": 0.1101725430582732,
+          "estimated_share": 0.1052721168250372,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.1102230246251565e-16
+        },
+        {
+          "oracle_share": 0.27911558657079094,
+          "estimated_share": 0.3044208696773691,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 4.163336342344337e-17
+        },
+        {
+          "oracle_share": 0.11706008591549279,
+          "estimated_share": 0.10819717385429302,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 4.163336342344337e-16
+        },
+        {
+          "oracle_share": 0.13447950804163386,
+          "estimated_share": 0.1382667301929099,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.24968971385538805,
+          "estimated_share": 0.26285520675031476,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.3877787807814457e-17
+        },
+        {
+          "oracle_share": 0.09103426843427125,
+          "estimated_share": 0.08751139859005724,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.8735013540549517e-15
+        },
+        {
+          "oracle_share": 0.22427265190961657,
+          "estimated_share": 0.22752518313816653,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 3.624878175401136e-14
+        },
+        {
+          "oracle_share": 0.28007348929699927,
+          "estimated_share": 0.28661482955909645,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 8.215650382226158e-15
+        },
+        {
+          "oracle_share": 0.16226521522556814,
+          "estimated_share": 0.15077736378883008,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.049160758270773e-14
+        },
+        {
+          "oracle_share": 0.1717988732810632,
+          "estimated_share": 0.17718086838320815,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.6653345369377348e-16
+        },
+        {
+          "oracle_share": 0.17174273574255955,
+          "estimated_share": 0.16100080040186357,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.09220885215814102,
+          "estimated_share": 0.09072136955263826,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.4849232954361469e-15
+        },
+        {
+          "oracle_share": 0.16958641725868656,
+          "estimated_share": 0.17341301254183852,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.18544262351693894,
+          "estimated_share": 0.18960617302917704,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.0297318553398327e-14
+        },
+        {
+          "oracle_share": 0.25080940222387316,
+          "estimated_share": 0.24397300330726496,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.1102230246251565e-16
+        },
+        {
+          "oracle_share": 0.25005830260366096,
+          "estimated_share": 0.25292489682333386,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 5.273559366969494e-16
+        },
+        {
+          "oracle_share": 0.23949844524711428,
+          "estimated_share": 0.23042297321955227,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 5.551115123125783e-17
+        },
+        {
+          "oracle_share": 0.10655466175516701,
+          "estimated_share": 0.08217864519229785,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 3.6637359812630166e-15
+        }
+      ]
+    },
+    {
+      "repetition": 4,
+      "true_demand": [
+        0.8,
+        0.5,
+        -1.2
+      ],
+      "estimate": [
+        0.622532480340283,
+        0.5043222993711578,
+        -1.1088173717331797
+      ],
+      "true_cost": [
+        1,
+        0.2
+      ],
+      "cost_estimate": [
+        0.9193203315646632,
+        0.19024945021379658
+      ],
+      "sample_moments": [
+        0.003800644606326564,
+        0.007279122506873847,
+        0.0071816638198874405,
+        -0.0005744934546580982,
+        0.024720376378788822
+      ],
+      "cluster_weight": [
+        [
+          96.387717343175,
+          32.11113611561775,
+          -20.06091518755013,
+          -29.301864008636347,
+          -29.29635787135163
+        ],
+        [
+          32.11113611561773,
+          124.61132873533445,
+          -3.699617437490224,
+          15.181581549309623,
+          -0.4173748193184933
+        ],
+        [
+          -20.060915187550147,
+          -3.699617437490281,
+          153.0248266029195,
+          -85.06372888333556,
+          0.37763739763331655
+        ],
+        [
+          -29.301864008636347,
+          15.181581549309673,
+          -85.06372888333554,
+          245.43022922691685,
+          28.578137791671566
+        ],
+        [
+          -29.296357871351663,
+          -0.4173748193185389,
+          0.3776373976333445,
+          28.578137791671605,
+          179.86542047814842
+        ]
+      ],
+      "design_singular_values": [
+        2.291997351003983,
+        0.944573567475225,
+        0.06972137997485596
+      ],
+      "supply_status": [
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-17,
+          "inversion_residual": 4.2676973066591017e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 3.0031532816110484e-14,
+          "inversion_residual": 6.039613253960852e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 3.921585278732209e-13,
+          "inversion_residual": 4.445332990599127e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.5126788710517758e-15,
+          "inversion_residual": 4.334310688136611e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.1102230246251565e-16,
+          "inversion_residual": 3.645972412869014e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 3.7192471324942744e-15,
+          "inversion_residual": 4.4231285301066237e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 5.551115123125783e-17,
+          "inversion_residual": 9.532374889431594e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.914335439641036e-16,
+          "inversion_residual": 3.0331293032759277e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 0.0,
+          "inversion_residual": 5.848654893725325e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-17,
+          "inversion_residual": 2.935429677108914e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 5.551115123125783e-17,
+          "inversion_residual": 4.3920422854171193e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-17,
+          "inversion_residual": 4.2432724001173483e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 4.4825254619240695e-15,
+          "inversion_residual": 4.509725926027386e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 9.71445146547012e-16,
+          "inversion_residual": 8.393286066166183e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 4.163336342344337e-17,
+          "inversion_residual": 6.59472476627343e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.220446049250313e-16,
+          "inversion_residual": 3.956834859764058e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 5.551115123125783e-17,
+          "inversion_residual": 3.6637359812630166e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.3877787807814457e-17,
+          "inversion_residual": 4.4719783431901305e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.3877787807814457e-16,
+          "inversion_residual": 4.46753745109163e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.3961054534661343e-14,
+          "inversion_residual": 9.281464485866309e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-17,
+          "inversion_residual": 8.093525849517391e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-17,
+          "inversion_residual": 6.559197629485425e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 6.938893903907228e-17,
+          "inversion_residual": 3.894662370385049e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-17,
+          "inversion_residual": 7.329692408575283e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-17,
+          "inversion_residual": 3.7192471324942744e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.1102230246251565e-16,
+          "inversion_residual": 9.061640326990528e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 0.0,
+          "inversion_residual": 6.035172361862351e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 5.3013149425851225e-15,
+          "inversion_residual": 7.602807272633072e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-17,
+          "inversion_residual": 3.554934124849751e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 5.551115123125783e-17,
+          "inversion_residual": 8.684164498617974e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 8.326672684688674e-17,
+          "inversion_residual": 4.716227408607665e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 4.163336342344337e-17,
+          "inversion_residual": 4.134470543704083e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 4.85722573273506e-16,
+          "inversion_residual": 6.887823644774471e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.609823385706477e-15,
+          "inversion_residual": 4.778399897986674e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-17,
+          "inversion_residual": 9.07496300328603e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 1.1074474670635936e-14,
+          "inversion_residual": 4.563016631209393e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-17,
+          "inversion_residual": 7.240874566605271e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 2.7755575615628914e-17,
+          "inversion_residual": 6.390443729742401e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 3.0531133177191805e-16,
+          "inversion_residual": 5.395683899678261e-13
+        },
+        {
+          "success": true,
+          "message": "The solution converged.",
+          "FOC": 5.551115123125783e-17,
+          "inversion_residual": 4.996003610813204e-13
+        }
+      ],
+      "counterfactuals": [
+        {
+          "oracle_share": 0.22089503085620488,
+          "estimated_share": 0.21173881593452606,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.1102230246251565e-16
+        },
+        {
+          "oracle_share": 0.18456157348767493,
+          "estimated_share": 0.16305115491984426,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 3.3306690738754696e-16
+        },
+        {
+          "oracle_share": 0.16137687384609026,
+          "estimated_share": 0.14403184495515828,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.3159390840748009,
+          "estimated_share": 0.31513596766503266,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.1102230246251565e-16
+        },
+        {
+          "oracle_share": 0.14600046559335103,
+          "estimated_share": 0.1568230816758133,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.18620942006897964,
+          "estimated_share": 0.21682911726480975,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 5.5871973714261e-14
+        },
+        {
+          "oracle_share": 0.21387248132135933,
+          "estimated_share": 0.20559691110042663,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.12811266698313067,
+          "estimated_share": 0.10759878613171107,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.1379786002407855e-15
+        },
+        {
+          "oracle_share": 0.12007321912857201,
+          "estimated_share": 0.12047984911110297,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 4.163336342344337e-17
+        },
+        {
+          "oracle_share": 0.0916903779285726,
+          "estimated_share": 0.08726319309931836,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 9.561795799584161e-14
+        },
+        {
+          "oracle_share": 0.16358781428092345,
+          "estimated_share": 0.16119499234412024,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.1744425148971834,
+          "estimated_share": 0.17469364735859164,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 0.0
+        },
+        {
+          "oracle_share": 0.09202341563501691,
+          "estimated_share": 0.11443054847934835,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.1102230246251565e-16
+        },
+        {
+          "oracle_share": 0.14751188966316198,
+          "estimated_share": 0.14140095255195362,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.13192484810474192,
+          "estimated_share": 0.14553273725067303,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.15958231448822058,
+          "estimated_share": 0.1612527379023901,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.134630206216965,
+          "estimated_share": 0.1277445087112793,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 5.3762549967473205e-14
+        },
+        {
+          "oracle_share": 0.11692538633434328,
+          "estimated_share": 0.12150965056066267,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.3877787807814457e-17
+        },
+        {
+          "oracle_share": 0.10960710604357767,
+          "estimated_share": 0.0961866340235543,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 0.0
+        },
+        {
+          "oracle_share": 0.18539561095258186,
+          "estimated_share": 0.2005674604702218,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 3.347322419244847e-14
+        },
+        {
+          "oracle_share": 0.2231950692248245,
+          "estimated_share": 0.23013460523975013,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 6.233902283270254e-14
+        },
+        {
+          "oracle_share": 0.18840571159258332,
+          "estimated_share": 0.20934977394325102,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 5.814793091474257e-14
+        },
+        {
+          "oracle_share": 0.1635363662080965,
+          "estimated_share": 0.17828028334992563,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 5.023759186428833e-15
+        },
+        {
+          "oracle_share": 0.1772978232852553,
+          "estimated_share": 0.18384319141047992,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 8.326672684688674e-17
+        },
+        {
+          "oracle_share": 0.19308586389644145,
+          "estimated_share": 0.20466948444206742,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 3.3306690738754696e-16
+        },
+        {
+          "oracle_share": 0.22512448700322898,
+          "estimated_share": 0.21625499653213376,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 7.494005416219807e-16
+        },
+        {
+          "oracle_share": 0.15386276613662156,
+          "estimated_share": 0.15475316492538446,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.4702462297909733e-15
+        },
+        {
+          "oracle_share": 0.0985112156891411,
+          "estimated_share": 0.1067909716354267,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.3877787807814457e-16
+        },
+        {
+          "oracle_share": 0.12798473946181163,
+          "estimated_share": 0.1067953957925053,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.1694217359572926,
+          "estimated_share": 0.17054037633583877,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.3877787807814457e-16
+        },
+        {
+          "oracle_share": 0.11445383343023341,
+          "estimated_share": 0.11748790236103562,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 4.5005665860742283e-14
+        },
+        {
+          "oracle_share": 0.11350707961948751,
+          "estimated_share": 0.14024610850838068,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.09659051987644147,
+          "estimated_share": 0.10493544000638395,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.1102230246251565e-16
+        },
+        {
+          "oracle_share": 0.10398983244376632,
+          "estimated_share": 0.10820450920361611,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.3314683517128287e-15
+        },
+        {
+          "oracle_share": 0.12416079531584998,
+          "estimated_share": 0.13249536775082726,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.17673926064268086,
+          "estimated_share": 0.1887274049572539,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 1.2351231148954867e-14
+        },
+        {
+          "oracle_share": 0.1877358086203835,
+          "estimated_share": 0.2039884683015813,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 5.551115123125783e-17
+        },
+        {
+          "oracle_share": 0.14604735865759244,
+          "estimated_share": 0.16545806487267878,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 2.7755575615628914e-17
+        },
+        {
+          "oracle_share": 0.24864614153257888,
+          "estimated_share": 0.2612729146561686,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 5.551115123125783e-17
+        },
+        {
+          "oracle_share": 0.2647914914635645,
+          "estimated_share": 0.29122283772114343,
+          "oracle_success": true,
+          "estimate_success": true,
+          "estimate_residual": 0.0
+        }
+      ]
+    }
+  ],
+  "mean_demand_estimate": [
+    0.6862484339683318,
+    0.4916693392495025,
+    -1.1426030252627457
+  ],
+  "mean_cost_estimate": [
+    0.945055630630328,
+    0.19678159285993396
+  ],
+  "exercise": "7.18",
+  "seed": 20261723,
+  "evidence": "Simulated data",
+  "canonical": "Retained repository version and original outputs are separate.",
+  "source_sha256": "5583f54fca1f49646782dc189beb244ef431a6db94cfa1b5ca31f495dd1c7151",
+  "runtime_seconds": 0.9601614999992307
+}

@@ -1,0 +1,141 @@
+\Needspace{10\baselineskip}
+\section{Chapter 14: Lifecycle and occupational choice}\label{answers:ch14}
+
+\begin{referenceanswer}{14.1}[Retirement thresholds]
+Specify the terminal rule before comparing alternatives. For example, let current work cost $k$, next-period work income $y>0$, and terminal consumption be $Rs+y$ after work and $Rs$ after retirement. With a common borrowing constraint,
+$W_w(a)=\max_{s\in[0,a]}\{u(a-s)-k+\beta u(Rs+y)\}$ and
+$W_r(a)=\max_{s\in[0,a]}\{u(a-s)+\beta u(Rs)\}$, with a stated floor if needed. Define $\Delta=W_w-W_r$.
+
+(a) Expanding $a$ expands feasible consumption plans and makes each optimized value nondecreasing. At fixed $s$, concavity makes an additional positive income less valuable as resources rise. Single crossing of optimized values needs the corresponding envelope comparison or monotone comparative-statics conditions. At interior optima $\Delta'(a)=u'(c_w(a))-u'(c_r(a))$; check its sign over the feasible asset range, including constrained regions.
+
+(b) Independent taste shocks of common scale $\lambda$ give
+$p(a)=\operatorname{expit}(\frac{\Delta(a)}{\lambda})$ and
+$p'(a)=\frac{p(a)[1-p(a)]\Delta'(a)}{\lambda}$.
+If $\Delta$ decreases through a unique zero $a^*$, work is more likely below $a^*$, and $p(a^*)=\frac{1}{2}$. As $\lambda\downarrow0$, work probability approaches one where $\Delta>0$ and zero where $\Delta<0$; it stays one half at an exact tie under the symmetric logit limit. The model still draws a discrete work or retire choice at positive scale.
+\end{referenceanswer}
+
+\begin{referenceanswer}{14.2}[The weighted Euler condition]
+Differentiating the logsum gives
+$\bar V_a=pW_{w,a}+(1-p)W_{r,a}$. At a smooth next-period consumption optimum with asset-independent work disutility, the action envelopes are $W_{d,a}=u'(c_d)$. Thus a household that remains able to work has the probability-weighted continuation marginal value in \eqref{eq:ch17-retirement-weighted-mu}. Retirement is absorbing, so a retired household instead has only the retirement branch. Write
+\[
+\begin{aligned}
+ m^{\mathrm{work}}_{t+1}(a')
+ &=\underbrace{p_{t+1}(a')u'(c^{\mathrm{work}}_{t+1}(a'))}_{\text{work contribution}}
+   +\underbrace{(1-p_{t+1}(a'))u'(c^{\mathrm{retire}}_{t+1}(a'))}_{\text{retirement contribution}},\\
+ m^{\mathrm{retire}}_{t+1}(a')
+ &=\underbrace{u'(c^{\mathrm{retire}}_{t+1}(a'))}_{\text{absorbing retirement branch}}.
+\end{aligned}
+\]
+For current action $d$ and transition $a'=g_d(s,y')$, differentiate the conditional saving objective on a smooth branch. The implemented finite quadrature is differentiated term by term; an exact expectation requires an integrable bound permitting differentiation under the expectation. This gives
+\[
+\begin{aligned}
+&\frac{d}{ds}\left[u(a-s,d)+\beta\E V^{\mathrm{cont},d}_{t+1}(g_d(s,y'))\right]\\
+&\qquad=-u'(a-s)+\beta\E\left[m^d_{t+1}(g_d(s,y'))\frac{\partial g_d(s,y')}{\partial s}\right],
+\end{aligned}
+\]
+where $V^{\mathrm{cont},\mathrm{work}}_{t+1}=\bar V_{t+1}$ and $V^{\mathrm{cont},\mathrm{retire}}_{t+1}=V^{\mathrm{retire}}_{t+1}$. Setting this derivative to zero at an interior saving optimum yields
+\[
+u'(c)=\beta\E\left[m^d_{t+1}(a')\frac{\partial g_d(s,y')}{\partial s}\right].
+\]
+With $R=1+r$, the chapter's floored transition is
+$g_d(s,y')=\max\{c_{\min},Rs+\mathbf1[d=\mathrm{work}]y'\}$.
+Its derivative is $R$ above the floor and zero on the flat part. At the kink use the one-sided derivatives, compare boundary candidates, and apply the relevant KKT conditions. If the work probability tends to zero, the worker's mixture tends to retiree marginal utility at the given resources. Equality with the retiree's current Euler equation additionally needs the same transition and anticipated-income law.
+
+At $s=0$, a smooth one-sided optimum requires
+\[
+u'(a)\geq\beta\E\left[m^d_{t+1}(g_d(0,y'))\frac{\partial g_d(0,y')}{\partial s}\right].
+\]
+Anticipated income changes the argument and possibly the floor-binding probability. Record binding regions after solving each branch, rather than inferring their ordering solely from income.
+\end{referenceanswer}
+
+\begin{referenceanswer}{14.3}[Phelps solver comparison]
+Use the retirement solver listed in the \hyperref[repo:ch14]{Chapter~14 repository entry} for the EGM and independent VFI routines. Keep the return quadrature, parameters, terminal rule, and interpolation convention common. On a log-spaced positive wealth grid, VFI maximizes
+$\log c+\beta\sum_jq_jV_{t+1}((w-c)R_j)$ over feasible $c$ at every date. Compare $c_t^{\mathrm{VFI}}$ and $c_t^{\mathrm{EGM}}$ at common wealth points; report the maximum absolute difference and its date and wealth.
+
+The ideal log-utility benchmark has
+$B_t=\sum_{j=0}^{T-t}\beta^j$ and $c_t=\frac{w}{B_t}$, also for positive return variance when $\E|\log R|<\infty$. With $\beta=0.95$ and $T=25$, the period-one fraction is $\frac{0.05}{1-0.95^{25}}$, while the terminal fraction is one. Compare the implemented numerical floor with the floor-free benchmark separately. Refine the savings and consumption grids, quadrature, and interpolation range independently to attribute discrepancies. A measured maximum depends on those grids and cannot be specified from the primitives alone.
+\end{referenceanswer}
+
+\begin{referenceanswer}{14.4}[Waiting to adopt]
+For finite values, $\log(e^{V^1}+e^{V^0})\ge V^1$. With $\rho\ge0$, a stochastic transition matrix and $\gamma_E\ge0$, the displayed equation gives
+\[
+V^0(s)\ge\rho\sum_{s'}p(s'\mid s)V^1(s').
+\]
+The inequality retains the paper's uncentered unit-Gumbel convention. A centered-shock convention would change the constant and requires its own expression.
+
+Waiting preserves the ability to adopt after future costs, revenue, and tastes are realized. Current positive adoption value is therefore compatible with $V^0>V^1$, which makes adoption probability below one half. Adoption compares capitalized current value with waiting value, rather than testing the sign of current revenue alone.
+\end{referenceanswer}
+
+\begin{referenceanswer}{14.5}[Installation subsidy]
+Write $q=\operatorname{expit}(V^1-V^0)$, $F>0$, and
+$\partial_sV^1=-\theta_FF>0$. Holding $V^0$ fixed gives
+$\partial_sq=q(1-q)(-\theta_FF)>0$.
+A permanent subsidy changes future adoption payoffs and therefore the waiting option. Its total derivative is
+\[
+\frac{dq}{ds}=q(1-q)\left[-\theta_FF-\frac{dV^0}{ds}\right],
+\]
+with further state or transition terms if the policy changes those objects. For fixed $P$, differentiate the waiting fixed point:
+\[
+(I-\rho P\,\operatorname{diag}(1-q))\,V^0_s
+=\rho P\,\operatorname{diag}(q)V^1_s.
+\]
+The inverse exists for $\rho<1$. If $V^1_s$ is a positive constant across states, this derivative is below that constant, yielding a positive adoption response. State-dependent costs and policy-induced revenue or transitions require checking the full derivative or re-solving. The direct logit effect alone does not settle the general policy response.
+\end{referenceanswer}
+
+\begin{referenceanswer}{14.6}[Three-sector Bellman equation]
+Let $n^{sc}=(s+1,e)$, $n^{wc}=(s,e+1)$ and $n^h=(s,e)$. With $t$ increasing by one,
+\[
+V_t(s,e,\varepsilon)=\max\left\{\begin{aligned}
+&\delta^{sc}-\tau+\varepsilon^{sc}+\beta\bar V_{t+1}(n^{sc}),\\
+&e^{\alpha_0+\alpha_1s+\alpha_2e+\varepsilon^{wc}}
++\beta\bar V_{t+1}(n^{wc}),\\
+&\delta^h+\varepsilon^h+\beta\bar V_{t+1}(n^h)
+\end{aligned}\right\}.
+\]
+The working flow is the wage level under this chapter's quasilinear specification, not its logarithm. Integrate this maximum over the joint trivariate normal shock law to obtain $\bar V_t$. State the terminal value and initial stocks explicitly.
+
+At date $t$ with zero initial stocks there are $\frac{(t+1)(t+2)}{2}$ feasible pairs $(s,e)$ because $s+e\le t$. The state has two accumulated stocks plus time. The five-sector teaching specification has four accumulated stocks plus time and $\binom{t+4}{4}$ feasible compositions when the unrecorded home-history stock completes the total. Feasibility restrictions can reduce those counts.
+\end{referenceanswer}
+
+\begin{referenceanswer}{14.7}[Random-state interpolation]
+(a) At $t=5$ enumerate $(s,e)$ by $s=0,\ldots,5$ and $e=0,\ldots,5-s$. This gives $6+5+4+3+2+1=21$ states.
+
+(b) Fix and record 500 shock draws, solve backward with $\bar V_{11}=0$, and use the parameters in the question. Compute the maximum over the three action indices for every draw, then average. Save $\bar V_0(0,0)$ with the draw seed; the prompt's draw count alone does not determine its numerical realization.
+
+(c) At each date sample at most ten solved states and fit a quadratic with columns $(1,s,e,s^2,se,e^2)$ only when the design has rank six. At small state counts solve all states or reduce the basis. Evaluate errors against the full-state solution using common shock draws, report maximum and weighted RMS errors by date, and repeat subset selection. Errors need not decline monotonically with subset size because design location, conditioning, and propagated continuation error also change. At $t=0$ the sole state is solved directly, but its continuation can retain approximation error.
+\end{referenceanswer}
+
+\begin{referenceanswer}{14.8}[Selected schooling returns]
+Simulate 1,000 complete histories using the stated solved model and recorded seeds. Store schooling, experience, sector choice, and the realized log wage offer when white-collar work is selected. The selected-sample OLS slope satisfies
+\[
+\hat\alpha_1\ \longrightarrow\
+\alpha_1+\frac{\operatorname{Cov}(\tilde s,\varepsilon^{wc}\mid d=wc)}
+{\operatorname{Var}(\tilde s\mid d=wc)},
+\]
+where $\tilde s$ is schooling residualized on experience and the other regressors. Report the slope relative to $0.08$ and the selected residual covariance. The sign depends on the joint decision and wage process; it cannot be fixed from the wage-return coefficient alone.
+
+For structural estimation, use the joint choice and selected-wage likelihood, including wage information's restriction on the observed offer shock and the $\frac{1}{w}$ Jacobian if wages enter in levels. Re-solve the model at candidate parameters, fix common integration draws, and compare sampling recovery across repeated panels. One finite sample is expected to differ from the generating value. Tighten simulation accuracy when diagnosing a recovery discrepancy.
+\end{referenceanswer}
+
+\begin{referenceanswer}{14.9}[Schooling subsidy and IV]
+(a) Use common individual shock draws and initial states for baseline and subsidy panels, and re-solve when tuition falls by $0.2$. Report mean additional schooling in each full panel and mean terminal log wages among white-collar workers, together with their selected sample sizes.
+
+(b) Divide the change in the selected log-wage mean by the change in mean schooling only when the denominator is nonzero. The selected outcome groups may change across regimes, experience changes as schooling changes, and schooling is multivalued. A binary-treatment LATE requires instrument independence, exclusion, relevance, monotonicity, and a common well-defined outcome population. Appropriate additional assumptions or a multivalued treatment-effects framework are needed for this selected wage contrast.
+
+(c) Define the structural outcome before averaging: a potential log wage offer at common experience, realized earnings under the new career path, or lifetime earnings is a different estimand. At fixed experience the stated homogeneous log-wage technology has schooling slope $0.08$. The policy-induced realized wage effect also includes experience and sector-selection changes. Simulate and report that chosen outcome under both solved policies; neither theory nor the prompt establishes a universal ordering relative to the selected Wald ratio.
+\end{referenceanswer}
+
+\begin{referenceanswer}{14.10}[Permanent career types]
+(a) Draw one permanent type per person with probabilities $(0.6,0.4)$, solve its decision problem, and simulate all eleven decisions. For each type report
+$N_k^{-1}\sum_{i:k_i=k}\mathbf1\{s_{i,11}\ge5\}$
+and the realized type sample size. The proportion is seed-dependent, so retain the seed and Monte Carlo uncertainty.
+
+(b) Let $L_{ik}(\theta_k)$ be the conditional likelihood of the whole choice and selected-wage history. Then
+$L_i=\sum_k\pi_kL_{ik}$ and the E-step computes
+$r_{ik}=\frac{\pi_kL_{ik}}{\sum_j\pi_jL_{ij}}$.
+The M-step updates $\pi_k=N^{-1}\sum_ir_{ik}$ and maximizes $\sum_ir_{ik}\log L_{ik}(\theta_k)$, re-solving the type's model for candidate parameters. Initial-state and transition densities must be included when modeled or type dependent.
+
+(c) Use a consistent type-label convention, several starts, supported histories, and simulation-accuracy checks. Report sampling recovery of $(0.10,0.05)$ schooling slopes and $(0.4,0.1)$ school tastes, with covariance or bootstrap uncertainty. Identical type-specific history laws identify only their combined distribution; a zero weight leaves that type's parameters unidentified. Equal weights alone cause no such failure when component history distributions are distinct and the finite mixture is identified.
+\end{referenceanswer}
+
+\answerexerciseslink{14}

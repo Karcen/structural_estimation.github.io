@@ -1,0 +1,30 @@
+\section{Choosing the economic and statistical approximation target}
+\label{sec:ch26-why-approximate}
+\label{sec:ch26-approximation-target}
+
+When an estimator fits a heterogeneous-agent or dynamic equilibrium model to empirical moments, it must repeat the inner policy and distribution solves across thousands of candidate parameter vectors. Total computational cost equals the measured work per model solve multiplied by the number of evaluations required by the optimizer or MCMC sampler. A machine-learning surrogate is worthwhile precisely when the up-front cost of generating a training design, fitting the network, and validating its accuracy at exact reference solutions is smaller than the repeated inner-loop work it safely replaces.
+
+
+Per-solve cost depends on state dimension, solution method, numerical tolerance, hardware and implementation. A small linear state-space likelihood\idx{likelihood} can be inexpensive, while a household/distribution equilibrium or dynamic game can require substantial work. Record actual wall time, residuals and memory at declared model sizes. \citet{Sims2002} develops a linear rational-expectations solution method; \citet{AzinovicGaegaufScheidegger2022} study deep equilibrium computation.
+
+
+Each MCMC proposal can require an expensive likelihood or model solve. Effective sample cost depends on posterior geometry, proposal design and numerical failures; scaling comparisons require the target-class and tuning assumptions used in \citet{GelmanRobertsGilks1996}. For a hypothetical heterogeneous-agent calculation with 20
+parameters and a 10-second per-solve cost:
+\begin{equation}
+    100{,}000 \text{ MCMC draws} \times 10\frac{\text{seconds}}{\text{draw}}
+        \approx 10^6 \text{ seconds} \approx 12 \text{ days.}
+\end{equation}
+The 12-day figure excludes training, parallelization and changes in mixing. GMM can require fewer evaluations than a long chain. Measure its solve count on the implemented estimator; parameter dimension does not determine it.
+
+
+Emulation, or surrogate modeling\idx{surrogate modeling}, decouples the learning problem from the estimation
+problem. The researcher first constructs a training set of parameter-moment pairs
+$\{(\theta_i, f(\theta_i))\}_{i=1}^N$ by solving the model at $N$ design points.
+The $N$ independent model solves can be parallelized and retained for subsequent fits. A
+statistical or machine learning model $g_\phi$ is then fitted to predict $f(\theta)$
+from $\theta$. Subsequent estimation uses $g_\phi$ in place of $f$, replacing each
+expensive model solve with a cheap function evaluation.
+
+Measure a surrogate's end-to-end gain including design solves, training, compilation, exact-model validation, and effective sampling cost. The 12-day calculation above illustrates the cost a surrogate replaces.
+
+Approximation error $g_\phi(\theta) \neq f(\theta)$ must be judged through the estimated moment map and posterior. A small error in a weakly identified direction can move parameters substantially, which ties the training design to exact-model checks of the estimates and policy quantities.

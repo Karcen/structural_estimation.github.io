@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Criterion-defined projections of the fare mixture. Exact declared population.}
+\label{tab:ch04-misspecification}
+\begin{tabular}{lrrrr}
+\toprule
+Criterion & Intercept & Slope $\beta$ & KL loss & Share at $p=2.5$ \\
+\midrule
+KL & 1.0974 & 1.1125 & 0.000063 & 0.1566 \\
+GMM: equal weight & 1.1050 & 1.1184 & 0.000064 & 0.1556 \\
+GMM: high-fare weight & 1.0819 & 1.0983 & 0.000070 & 0.1592 \\
+True mixture & -- & -- & 0 & 0.1841 \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.96\linewidth}\footnotesize
+All expectations are finite sums at the three observed fares. The GMM candidates are selected from the predeclared optimizer starts. The separate profile grid is a diagnostic, without a global optimality certificate.
+\end{minipage}
+\end{table}

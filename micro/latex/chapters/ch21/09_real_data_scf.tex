@@ -1,0 +1,50 @@
+How concentrated are the resources that the household model treats as a single saving asset? Net worth in the 2019 Survey of Consumer Finances combines assets with different liquidity and returns. This section computes weighted public-survey moments and develops the measurement bridge to the fixed-price household calculation.
+
+The input is the Federal Reserve's \href{https://www.federalreserve.gov/econres/scf_2019.htm}{2019 SCF public summary extract}. Its source page records release of the ZIP on 2024-04-03, and the file was downloaded on 2026-10-02; its dollar variables use 2022 dollars, not nominal 2019 dollars. The unchanged ZIP and its retrieval metadata are retained under the SCF record directory.\footnote{Public download access does not itself establish redistribution rights. Review of the rights for the retained SCF archive and extracts remains pending; the source and acquisition records identify the files used, without asserting permission to redistribute them.} The download manifest records both the ZIP SHA-256 and the hash of its retained CSV member, and the program verifies both before reading observations. 
+
+Public disclosure adjustments and the summary variables define the available inputs; these calculations need not reproduce estimates made from the Federal Reserve's internal data. The public file contains 5,777 families and 28,885 implicate rows, from five imputations of each family's missing responses. The five rows represent the same sampled family. The teaching extract keeps family and implicate identifiers, the analysis weight, reference-person age, net worth, liquid assets and income. Every family must occur once in each implicate, identifiers must agree, and weights must be positive and finite. All public-summary families enter, with no age restriction, top-tail trimming, winsorization or deletion of zero and negative net worth.
+
+Within implicate $k$, normalize its analysis weights as $p_{ik}=\frac{w_{ik}}{\sum_jw_{jk}}$. Compute each point statistic using that implicate's values and weights, then average the five results. The Federal Reserve's \href{https://www.federalreserve.gov/econres/scf_faqs.htm}{SCF FAQ} distinguishes this procedure from pooling all rows for a nonlinear statistic; in particular, the average of five weighted medians need not be the median of pooled implicates.
+
+The weighted median is the left inverse of the weighted empirical CDF. For positive mean net worth, the Gini uses the weighted pairwise absolute-difference definition, with negative observations remaining in the numerator and mean. The richest decile contains exactly 10\% of weighted population mass; when the cutoff lies inside a family's survey weight, the program includes only the required fraction of that weight.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Observed processed teaching extract.} Weighted 2019 SCF public-summary point estimates, averaged across five implicates. Dollar amounts are in 2022 dollars. Implicate ranges describe imputation variation.}
+\label{tab:scf-public-moments}
+\begin{tabular}{lrr}
+\toprule
+Statistic & Five-implicate average & Implicate range\\
+\midrule
+Mean net worth & 865,704 & 853,904--874,143\\
+Median net worth & 140,856 & 139,470--142,316\\
+Wealth Gini & 0.85236 & 0.85160--0.85323\\
+Top-decile wealth share & 0.76454 & 0.76251--0.76695\\
+Negative-net-worth fraction & 0.10433 & 0.10254--0.10521\\
+Liquid assets below 1,000 & 0.22041 & 0.21905--0.22188\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The liquid-assets threshold in Table~\ref{tab:scf-public-moments} is a declared descriptive cutoff of 1,000 in 2022 dollars, not an estimated borrowing constraint or an MPC. The Gini and top share concern total net worth, and their concentration does not identify the liquidity relevant to a household's immediate consumption choice. The moment CSV retains full precision as well as each implicate's estimate, count and total analysis weight.
+
+The separate replicate weights and the Federal Reserve's \href{https://www.federalreserve.gov/econres/files/Standard_Error_Documentation.pdf}{standard-error procedure} combine sampling and imputation uncertainty. The retained program computes point moments and imputation variation; design standard errors, confidence intervals and moment-fit tests require that separate variance procedure.
+
+The survey's \texttt{NETWORTH} includes housing, retirement accounts, business equity and financial assets, net of debt; the variable definitions are provided in the Federal Reserve's \href{https://www.federalreserve.gov/econres/files/bulletin.macro.txt}{summary-variable program}. These holdings differ in liquidity, risk, collateral value and taxation, while the executable household example has one risk-free asset, a specified income process and fixed prices $r=0.02$, $w=1$. Comparing its asset distribution to total net worth requires an explicit measurement model.
+
+One route targets liquid wealth with a liquid-asset model; another extends the household state and choices to include illiquid assets. Either requires a common population, model period and income definition: an annual income process cannot be inserted unchanged into a quarterly model, and converting model units to dollars needs a consistent income measure. The static SCF moments alone do not identify discount factors, income-shock persistence, borrowing limits and asset-return heterogeneity; a fitted derivative would need an explicit model and a survey covariance.
+
+Moving from fixed prices to the production equilibrium adds the asset-market root of Section~\ref{sec:ha-equilibrium}; the fixed-price calculation supplies its household and stationary-measure stages. A transfer counterfactual then adds financing, asset supply, labor-income and transition-price responses before an initial fixed-price consumption response can become a fiscal output multiplier.
+
+{\raggedright
+The canonical descriptive SCF program generates the retained teaching extract, separate implicate moments and the combined moment table, and its manifest records the selection, weight normalization, quantile convention and uncertainty boundary. Only an explicit \texttt{--download} refresh replaces the archived source. 
+\par}
+
+
+The weighted Lorenz curve in Figure~\ref{fig:ch24-scf-lorenz} makes the concentration of observed net worth visible without equating it to the liquid-asset model.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../results/ch24/scf_wealth_lorenz.pdf}
+\caption{\textbf{Observed processed teaching extract.} Weighted 2019 SCF net-worth Lorenz curve, averaged over the five implicates. The retained observations, weights and 2022-dollar units are the same as in Table~\ref{tab:scf-public-moments}. Negative net worth can put the initial cumulative-wealth share below zero. The curve describes total net worth; comparison with the model's liquid assets requires the measurement bridge stated in the text.}
+\label{fig:ch24-scf-lorenz}
+\end{figure}

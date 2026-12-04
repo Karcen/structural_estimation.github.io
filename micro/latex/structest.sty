@@ -1,0 +1,354 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{structest}[2026/08/31 Structural estimation English edition style]
+
+\RequirePackage[inner=20mm,outer=15mm,top=18mm,bottom=21mm,headheight=14pt,headsep=5mm,footskip=9mm]{geometry}
+\RequirePackage[english]{babel}
+\RequirePackage{fontspec}
+\RequirePackage{microtype}
+\RequirePackage{mathtools}
+\RequirePackage{unicode-math}
+\RequirePackage{amsthm}
+\RequirePackage{aliascnt}
+\RequirePackage[lines=2,findent=0.12em,nindent=0em]{lettrine}
+\renewcommand{\LettrineTextFont}{\normalfont}
+
+\defaultfontfeatures{Ligatures=TeX,Scale=MatchLowercase}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont[RawFeature={-tlig}]{TeX Gyre Cursor}
+\setmathfont{TeX Gyre Pagella Math}
+% This font supplies bold mathematical alphabets, not a separate bold font.
+\setmathfont[version=bold]{TeX Gyre Pagella Math}
+
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{longtable}
+\RequirePackage{array}
+\RequirePackage{siunitx}
+\RequirePackage{graphicx}
+\RequirePackage{placeins}
+\RequirePackage{xcolor}
+\RequirePackage{enumitem}
+\RequirePackage{needspace}
+\RequirePackage{listings}
+\RequirePackage{algorithm}
+\RequirePackage{algpseudocode}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\RequirePackage{csquotes}
+\RequirePackage[authoryear,round,semicolon]{natbib}
+\setcitestyle{aysep={,},yysep={,}}
+% Keep undated sources distinct when natbib compresses n.d.a/n.d.b citations.
+% Its standard date parser otherwise treats the initial n as a year suffix.
+\makeatletter
+\let\SE@original@parse@date\NAT@parse@date
+\def\NAT@parse@date#1#2#3#4#5#6@@{%
+  \def\SE@dateprefix{#1#2#3#4}%
+  \def\SE@undatedprefix{n.d.}%
+  \ifx\SE@dateprefix\SE@undatedprefix
+    \def\NAT@year{n.d.}\def\NAT@exlab{{#5}}%
+  \else
+    \SE@original@parse@date#1#2#3#4#5#6@@%
+  \fi}
+\makeatother
+
+\RequirePackage[automark,headsepline=0.35pt]{scrlayer-scrpage}
+\RequirePackage{xurl}
+\RequirePackage{hyperref}
+\DeclareRobustCommand{\doi}[1]{doi:\space\begingroup\urlstyle{rm}\href{https://doi.org/#1}{\nolinkurl{#1}}\endgroup}
+\RequirePackage[nameinlink,noabbrev]{cleveref}
+\RequirePackage{bookmark}
+\RequirePackage{imakeidx}
+% Topic index.  The |hyperpage encapsulation makes every page number a
+% hyperlink to that page under LuaLaTeX (hyperref only patches the index
+% writer for multind/index/amsmidx, not for imakeidx).
+\makeindex[intoc, columns=2, title={Index}]
+\newcommand{\idx}[1]{\index{#1|hyperpage}}
+\newcommand{\chaptercode}[1]{\par\nobreak\noindent{\small\sffamily\hyperref[repo:ch#1]{Code C#1}}\par\nobreak\medskip}
+
+\definecolor{SEaccent}{RGB}{34,72,120}
+\definecolor{SEgrayA}{gray}{0.96}
+\definecolor{SEgrayB}{gray}{0.78}
+\definecolor{SEgrayC}{gray}{0.45}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdfborder={0 0 0}
+}
+
+% Break paths at separators on the narrower printed page.
+\ExplSyntaxOn
+\DeclareRobustCommand{\codepath}[1]{
+  \allowbreak\group_begin:\ttfamily
+  \tl_set:Nx \l_tmpa_tl {\tl_to_str:n {#1}}
+  \tl_map_inline:Nn \l_tmpa_tl {
+    ##1\str_case:nn {##1} {
+      {/}{\allowbreak} {_}{\allowbreak}
+      {.}{\allowbreak} {-}{\allowbreak}
+    }
+  }
+  \group_end:\allowbreak
+}
+\ExplSyntaxOff
+% URL breaks use explicit separators rather than letters inside components.
+\def\UrlBreaks{\do\/\do\.\do\-\do\_\do\?\do\&\do\=\do\#}
+\def\UrlBigBreaks{\do\/}
+\Urlmuskip=0mu\relax
+% URL uses math formatting internally; retain the ASCII colon in the text font.
+\makeatletter
+\g@addto@macro\UrlSpecials{\do\:{\hbox{\UrlFont\char58}}}
+\makeatother
+
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{0.12em}
+\setlist{itemsep=0.2em,topsep=0.45em}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{3}
+\RedeclareSectionCommand[tocnumwidth=3.2em]{section}
+\RedeclareSectionCommand[tocnumwidth=4em]{subsection}
+\makeatletter
+\renewcommand*{\@pnumwidth}{2em}
+\makeatother
+
+\clearpairofpagestyles
+\automark[section]{chapter}
+\ihead{\small\headmark}
+\ohead{\small\pagemark}
+% \cfoot{\textcolor{SEaccent}{\rule{22mm}{0.35pt}}}
+% \renewcommand*{\chapterpagestyle}{plain.scrheadings}
+
+% Blank verso pages between chapters carry an explicit notice for print.
+\makeatletter
+\renewcommand{\cleardoublepage}{%
+  \clearpage
+  \if@twoside
+    \ifodd\c@page\else
+      \thispagestyle{empty}%
+      \vspace*{\fill}%
+      \begin{center}
+        \small\itshape This page is intentionally left blank.
+      \end{center}%
+      \vspace*{\fill}%
+      \newpage
+    \fi
+  \fi
+}
+\makeatother
+
+\setkomafont{chapter}{\normalfont\huge\bfseries}
+\setkomafont{section}{\normalfont\Large\bfseries}
+\setkomafont{subsection}{\normalfont\large\bfseries}
+\setkomafont{subsubsection}{\normalfont\normalsize\bfseries}
+\setkomafont{descriptionlabel}{\normalfont\bfseries}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[chapter]
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{assumption}{theorem}
+\newtheorem{assumption}[assumption]{Assumption}
+\aliascntresetthe{assumption}
+
+\theoremstyle{remark}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+\newaliascnt{example}{theorem}
+\newtheorem{example}[example]{Example}
+\aliascntresetthe{example}
+\newtheorem{exercise}{Exercise}[chapter]
+
+\crefname{definition}{definition}{definitions}
+\Crefname{definition}{Definition}{Definitions}
+\crefname{assumption}{assumption}{assumptions}
+\Crefname{assumption}{Assumption}{Assumptions}
+\crefname{theorem}{theorem}{theorems}
+\Crefname{theorem}{Theorem}{Theorems}
+\crefname{proposition}{proposition}{propositions}
+\Crefname{proposition}{Proposition}{Propositions}
+\crefname{lemma}{lemma}{lemmas}
+\Crefname{lemma}{Lemma}{Lemmas}
+\crefname{corollary}{corollary}{corollaries}
+\Crefname{corollary}{Corollary}{Corollaries}
+\crefname{remark}{remark}{remarks}
+\Crefname{remark}{Remark}{Remarks}
+\crefname{example}{example}{examples}
+\Crefname{example}{Example}{Examples}
+\crefname{exercise}{exercise}{exercises}
+\Crefname{exercise}{Exercise}{Exercises}
+
+% Chapter-level printed page reference and electronic link to reference answers.
+\newcommand{\chapteranswers}[1]{%
+  \par\smallskip\noindent
+  \hyperref[answers:ch#1]{Reference answers (page~\pageref*{answers:ch#1}).}%
+  \par\smallskip
+}
+\NewDocumentEnvironment{referenceanswer}{m o}{%
+  \par\addvspace{0.8\baselineskip}\Needspace{4\baselineskip}%
+  \noindent\textbf{Exercise #1\IfValueT{#2}{: #2}.}\par\nobreak\smallskip
+}{\par}
+\newcommand{\answerexerciseslink}[1]{%
+  \par\smallskip\noindent
+  \hyperref[exercises:ch#1]{Return to exercises (page~\pageref*{exercises:ch#1}).}%
+  \par\smallskip
+}
+
+
+\newtcolorbox{learningobjectives}{
+  breakable,
+  colback=SEgrayA,
+  colframe=black!65,
+  title=Learning outcomes,
+  fonttitle=\bfseries,
+  boxrule=0.55pt,
+  arc=1pt,
+  left=2mm,
+  right=2mm,
+  top=1.5mm,
+  bottom=1.5mm
+}
+
+\newtcolorbox{methodbox}[1]{
+  colback=SEgrayA,
+  colframe=black!65,
+  title=#1,
+  fonttitle=\bfseries,
+  boxrule=0.55pt,
+  arc=1pt,
+  left=2mm,
+  right=2mm,
+  top=1.5mm,
+  bottom=1.5mm
+}
+
+\newtcolorbox{databox}[1]{
+  colback=white,
+  colframe=black!45,
+  title=#1,
+  fonttitle=\bfseries,
+  boxrule=0.45pt,
+  arc=1pt,
+  left=2mm,
+  right=2mm,
+  top=1.5mm,
+  bottom=1.5mm
+}
+
+\newtcolorbox{warningbox}[1]{
+  colback=SEgrayA,
+  colframe=black!70,
+  title=#1,
+  fonttitle=\bfseries,
+  boxrule=0.55pt,
+  arc=1pt
+}
+
+\newtcolorbox{summarybox}[1][Chapter summary]{
+  colback=SEgrayA,
+  colframe=black!65,
+  title=#1,
+  fonttitle=\bfseries,
+  boxrule=0.55pt,
+  arc=1pt
+}
+
+% --------------------------------------------------------------------- listings
+% Base style: no frame (the tcolorbox supplies the border).
+% columns=flexible gives better character spacing than fullflexible while still
+% allowing breaklines to split long lines at word boundaries.
+% postbreak inserts a small arrow glyph so wrapped lines are unambiguous.
+\lstdefinestyle{sepython}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\bfseries,
+  commentstyle=\itshape\color{SEgrayC},
+  numbers=left,
+  numberstyle=\tiny\color{SEgrayC},
+  numbersep=8pt,
+  showstringspaces=false,
+  upquote=true,
+  breaklines=true,
+  breakatwhitespace=false,
+  postbreak=\mbox{\textcolor{SEgrayC}{$\hookrightarrow$}\space},
+  frame=none,
+  columns=flexible,
+  keepspaces=true,
+  tabsize=4,
+  xleftmargin=2mm,
+  xrightmargin=2mm
+}
+\lstset{style=sepython}
+
+% codebox: breakable tcolorbox wrapping a lstlisting, consistent with
+% methodbox/summarybox.  The optional argument accepts any tcolorbox key-value
+% options, so the common cases are:
+%
+%   Untitled block (most common):
+%     \begin{codebox}
+%     def foo(): ...
+%     \end{codebox}
+%
+%   Titled block:
+%     \begin{codebox}[title={Replication: BLP contraction}, fonttitle=\bfseries\small]
+%     def contraction(...): ...
+%     \end{codebox}
+%
+% The pass-through design means any tcolorbox option can be overridden per
+% block without changing this definition.
+\newtcblisting{codebox}[1][]{
+  listing only,
+  breakable,
+  colback=SEgrayA,
+  colframe=black!55,
+  boxrule=0.45pt,
+  arc=1pt,
+  left=1mm,
+  right=1mm,
+  top=1mm,
+  bottom=1mm,
+  listing options={style=sepython},
+  #1
+}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\X}{\mathcal X}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ThetaSpace}{\Theta}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+\newcommand{\plim}{\operatorname*{plim}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+
+\newcommand{\chapterprerequisites}[1]{%
+  \par\noindent\textit{Prerequisites:} #1\par\medskip
+}
+% Permit comfortable prose breaks; literal paths break only before or after the box.
+\setlength{\emergencystretch}{2em}
+\DeclareTOCStyleEntry[pagenumberwidth=3.5em]{tocline}{chapter}
+
+% Preserve reference destinations when a repeated equation is consolidated.
+\makeatletter
+\newcommand{\labelalias}[2]{\ifmeasuring@\else\AtEndDocument{\@ifundefined{r@#2}{}{\immediate\write\@auxout{\string\newlabel{#1}{\csname r@#2\endcsname}}}\@ifundefined{r@#2@cref}{}{\immediate\write\@auxout{\string\newlabel{#1@cref}{\csname r@#2@cref\endcsname}}}}\fi}
+\makeatother

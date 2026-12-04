@@ -1,0 +1,232 @@
+<!doctype html>
+
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="宏观经济学结构估计教材：正文、习题、参考答案与 Python 交互实验。"><title>导数、敏感性与代理模型 | 宏观经济学中的结构估计</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="../../assets/vendor/katex/katex.min.js"></script><script defer src="../../assets/locale.js"></script><script defer src="../../assets/reader.js"></script>
+</head><body class="reader-page" data-chapter="26"><a class="skip-link" href="ch26.html#main">跳至正文</a>
+<header class="mobile-bar"><button class="icon-button" data-open-nav aria-controls="reading-sidebar" aria-expanded="false">目录</button><a href="../index.html">宏观经济学</a><a href="../../../interactive_html/index.html?lang=zh">课程</a><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch26.html">English</a></header>
+<aside class="reading-sidebar" id="reading-sidebar" aria-label="教材导航">
+  <div class="sidebar-top"><a class="book-home" href="../index.html">宏观经济学中的 <br><span>结构估计</span></a><button class="nav-close icon-button" type="button" data-close-nav aria-label="关闭教材导航">×</button></div>
+  <div class="sidebar-language"><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch26.html">English</a></div><label class="nav-search-label" for="nav-search">查找章节</label><input class="nav-search" id="nav-search" type="search" placeholder="章名或篇名" autocomplete="off" data-nav-search>
+  <p class="visually-hidden" role="status" data-nav-status></p><nav class="chapter-navigation" aria-label="章节"><details class="nav-part"><summary>问题、测量与均衡</summary><ol><li data-nav-item data-search="Structural questions and policy experiments Questions, measurement, and equilibrium 结构问题与政策实验 问题、测量与均衡 结构研究的对象 一个财政实验的完整推导 为什么均衡观测需要识别限制 从证据到估计后的实验 闭合政策预算与选择证据 数值工作坊：先恢复参数，再进行应用 延伸阅读 习题 参考文献"><a href="ch01.html"><span class="nav-number">01</span><span>结构问题与政策实验</span></a></li><li data-nav-item data-search="Macroeconomic data and measurement Questions, measurement, and equilibrium 宏观数据与测量 问题、测量与均衡 模型的核算边界 存量、流量与时间单位 构造的状态：资本与生产率 观测方程是一种统计模型 趋势、周期与信息日期 数值工作坊：测量审计 延伸阅读 习题 参考文献"><a href="ch02.html"><span class="nav-number">02</span><span>宏观数据与测量</span></a></li><li data-nav-item data-search="Growth and dynamic optimization Questions, measurement, and equilibrium 增长与动态优化 问题、测量与均衡 资源、增长与收敛 最优储蓄与无穷远处的边界 递归选择与精确解 增长、税收与平稳数量的识别内容 连续时间与数值步长 数值工作坊：三项独立求解核对 延伸阅读 习题 参考文献"><a href="ch03.html"><span class="nav-number">03</span><span>增长与动态优化</span></a></li><li data-nav-item data-search="Competitive equilibrium, welfare, and generations Questions, measurement, and equilibrium 竞争均衡、福利与世代 问题、测量与均衡 竞争交易与资源核算 私人状态与递归一致性 效率、社会权重与福利单位 有限寿命、储蓄与代际政策 分配归宿与政策总体 数值工作坊：均衡与世代核算 延伸阅读 习题 参考文献"><a href="ch04.html"><span class="nav-number">04</span><span>竞争均衡、福利与世代</span></a></li><li data-nav-item data-search="Uncertainty and recursive macroeconomics Questions, measurement, and equilibrium 不确定性与递归宏观经济学 问题、测量与均衡 信息、可容许计划与充分状态 概率转移与平稳风险 状态依存选择、资产价格与保险 贝尔曼迭代与数值证书 精确增长、预防性储蓄与可观测风险 数值工作坊：已知答案的期望计算 延伸阅读 习题 参考文献"><a href="ch05.html"><span class="nav-number">05</span><span>不确定性与递归宏观经济学</span></a></li></ol></details><details class="nav-part"><summary>宏观经济模型求解</summary><ol><li data-nav-item data-search="Local solutions and determinacy Solving macroeconomic models 局部解与均衡确定性 宏观经济模型求解 时序、稳态与导数单位 稳定路径与投影条件 广义矩阵束 RBC 政策与归一化脉冲反应 可观测矩与近似阶数 数值工作坊：先求解，再检验近似 延伸阅读 习题 参考文献"><a href="ch06.html"><span class="nav-number">06</span><span>局部解与均衡确定性</span></a></li><li data-nav-item data-search="Global methods and endogenous grids Solving macroeconomic models 全局方法与内生网格 宏观经济模型求解 储蓄问题与数值定义域 近似、政策评价与政策改进 内生节点与借贷约束分支 条件风险与期望精度 决策误差与估计误差 数值工作坊：控制精度的方法比较 延伸阅读 习题 参考文献"><a href="ch07.html"><span class="nav-number">07</span><span>全局方法与内生网格</span></a></li><li data-nav-item data-search="Transition paths and occasionally binding constraints Solving macroeconomic models 转移路径与偶尔绑定约束 宏观经济模型求解 宣布、继承状态与实验 有限边值问题与尾部 打靶法、稀疏系统与延续法 不可逆性与资本边际价值 互补区域、识别与价格 数值工作坊：求解路径与不等式 延伸阅读 习题 参考文献"><a href="ch08.html"><span class="nav-number">08</span><span>转移路径与偶尔绑定约束</span></a></li></ol></details><details class="nav-part"><summary>识别与统计推断</summary><ol><li data-nav-item data-search="Identification in structural macroeconomics Identification and statistical inference 结构宏观经济学中的识别 识别与统计推断 识别的对象是观测规律 联立决定的财政例子 完整的观测等价 局部导数与弱信息 弱识别与矩反演置信集合 测量、冲击与政策不变性 Python 工作坊：诊断脊线 延伸阅读 习题 参考文献"><a href="ch09.html"><span class="nav-number">09</span><span>结构宏观经济学中的识别</span></a></li><li data-nav-item data-search="Calibration, GMM, and simulated moments Identification and statistical inference 校准、广义矩估计与模拟矩 识别与统计推断 校准是一个经济逆问题 从经济限制到 GMM 模拟矩方法 间接推断与目标选择 Python 实践：受控的矩实验 用最小距离法匹配脉冲响应 RBC与新凯恩斯模型的受控比较 延伸阅读 习题 参考文献"><a href="ch10.html"><span class="nav-number">10</span><span>校准、广义矩估计与模拟矩</span></a></li><li data-nav-item data-search="State-space models and the Kalman likelihood Identification and statistical inference 状态空间模型与卡尔曼似然 识别与统计推断 从均衡动态到测量 预测与高斯条件分布 新息似然 预测及预测不确定性的来源 平滑使用完整样本 Python实践：似然与学习检验 延伸阅读 习题 参考文献"><a href="ch11.html"><span class="nav-number">11</span><span>状态空间模型与卡尔曼似然</span></a></li><li data-nav-item data-search="Maximum likelihood and frequentist uncertainty Identification and statistical inference 最大似然与频率学派不确定性 识别与统计推断 最大化的是哪个概率模型？ 结构模型的求逆需要雅可比 寻找并核对最大值 剖面、边界与自助法推断 嵌套求解与约束估计 Python实践：可复现的恢复研究 延伸阅读 习题 参考文献"><a href="ch12.html"><span class="nav-number">12</span><span>最大似然与频率学派不确定性</span></a></li><li data-nav-item data-search="Bayesian estimation and posterior diagnostics Identification and statistical inference 贝叶斯估计与后验诊断 识别与统计推断 后验及其经济支撑集 先验、单位与变换 从后验比率得到Metropolis–Hastings 预测检验与识别 后验政策分析与模型证据 边际似然的精确先验宽度实验 Python实践：从精确后验到RBC后验 延伸阅读 习题 参考文献"><a href="ch13.html"><span class="nav-number">13</span><span>贝叶斯估计与后验诊断</span></a></li><li data-nav-item data-search="Nonlinear filtering and particle methods Identification and statistical inference 非线性滤波与粒子方法 识别与统计推断 超出高斯分布的滤波问题 重要性采样与序贯权重 无偏似然与有偏对数似然 非线性详例：随机波动率 固定样本下的粒子对数似然方差测量 粒子参数估计与平滑 Python实践：非线性估计之前的精确基准 延伸阅读 习题 参考文献"><a href="ch14.html"><span class="nav-number">14</span><span>非线性滤波与粒子方法</span></a></li></ol></details><details class="nav-part"><summary>结构宏观经济应用</summary><ol><li data-nav-item data-search="An estimated real business cycle model Structural macroeconomic applications 一个估计的真实经济周期模型 结构宏观经济应用 经济实验及其来源 稳态与增长约定 推导局部解 测量、恢复与识别 Python实践：求解、模拟、估计与评估 恢复与历史预测的数值证据 使用模拟测量的最大似然 独立模拟样本的后验 观测测量与留出预测 延伸阅读 习题 参考文献"><a href="ch15.html"><span class="nav-number">15</span><span>一个估计的真实经济周期模型</span></a></li><li data-nav-item data-search="New Keynesian models and monetary policy Structural macroeconomic applications 新凯恩斯模型与货币政策 结构宏观经济应用 RBC均衡框架的扩展 价格设定与菲利普斯曲线 政策规则与局部均衡确定性 什么识别货币政策参数？ 政策比较、福利与利率下限 Python实践：系数、根与干预 实践：估计简化三方程系统 延伸阅读 习题 参考文献"><a href="ch16.html"><span class="nav-number">16</span><span>新凯恩斯模型与货币政策</span></a></li><li data-nav-item data-search="Fiscal policy and the composition of public spending Structural macroeconomic applications 财政政策与公共支出构成 结构宏观经济应用 财政实验及其核算 偏好与公共服务价值 搜寻、工资支出与匹配剩余 可比乘数与再配置 教学经济中的生产性投资 识别与Python执行 延伸阅读 习题 参考文献"><a href="ch17.html"><span class="nav-number">17</span><span>财政政策与公共支出构成</span></a></li><li data-nav-item data-search="Deterministic policy experiments and Japan Structural macroeconomic applications 确定性政策实验与日本 结构宏观经济应用 历史实验、信息与继承状态 家庭价值、工时与税收日期 匹配流量、职位销毁与议价 作为双边界均衡的转移 定义并解释政策比较 Python执行与转移检验 延伸阅读 习题 参考文献"><a href="ch18.html"><span class="nav-number">18</span><span>确定性政策实验与日本</span></a></li><li data-nav-item data-search="Growth, development, and business cycle accounting Structural macroeconomic applications 增长、发展与经济周期核算 结构宏观经济应用 生产边界与残差生产率 增长与发展分解 投资价格与安装资本 原型楔子与条件实验 测量与机制评估 Python 执行与独立核算检查 延伸阅读 习题 参考文献"><a href="ch19.html"><span class="nav-number">19</span><span>增长、发展与经济周期核算</span></a></li><li data-nav-item data-search="Search, matching, and labor market estimation Structural macroeconomic applications 搜寻、匹配与劳动市场估计 结构宏观经济应用 劳动市场对象、风险率与匹配 价值、议价与稳态进入 比较静态与招聘效率 转移证据与结构识别 动态价值与财政干预 Python执行与闭式基准 延伸阅读 习题 参考文献"><a href="ch20.html"><span class="nav-number">20</span><span>搜寻、匹配与劳动市场估计</span></a></li></ol></details><details class="nav-part"><summary>异质性与分布动态</summary><ol><li data-nav-item data-search="Incomplete markets and household heterogeneity Heterogeneity and distributional dynamics 不完全市场与家庭异质性 异质性与分布动态 家庭风险、资产与市场机会 最优储蓄、约束与预防性动机 内生网格与经济误差检查 稳态债券与资本市场均衡 家庭证据与结构识别 Python执行与精确储蓄比较 延伸阅读 习题 参考文献"><a href="ch21.html"><span class="nav-number">21</span><span>不完全市场与家庭异质性</span></a></li><li data-nav-item data-search="Stationary distributions and aggregate transitions Heterogeneity and distributional dynamics 稳态分布与总量转移 异质性与分布动态 人口输运与矩保持 稳态、混合与残差证书 分布统计量与比较静态 已宣布改革与均衡转移路径 原始人群的转移福利 Python执行与分布检查 延伸阅读 习题 参考文献"><a href="ch22.html"><span class="nav-number">22</span><span>稳态分布与总量转移</span></a></li><li data-nav-item data-search="Aggregate risk and the Krusell--Smith method Heterogeneity and distributional dynamics"><a href="ch23.html"><span class="nav-number">23</span><span>总量风险与Krusell–Smith方法</span></a></li><li data-nav-item data-search="Sequence-space methods and HANK Heterogeneity and distributional dynamics 序列空间方法与HANK 异质性与分布动态 逐期家庭反应与消息 分布导数与假消息构造 均衡组合与资本时序 单资产货币经济及财政账户 传导渠道与结构推断 Python执行与局部均衡精度 延伸阅读 习题 参考文献"><a href="ch24.html"><span class="nav-number">24</span><span>序列空间方法与HANK</span></a></li><li data-nav-item data-search="Firm dynamics, misallocation, and environmental policy Heterogeneity and distributional dynamics 企业动态、资源错配与环境政策 异质性与分布动态 给定价格的生产与继续经营决策 进入、占用测度与行业规模 再配置基准与生产率计量 环境收费、技术采用与财政归宿 调度约束与可再生能源进入价值 估计、实现与政策比较 不可逆采用、选择与企业面板信息 延伸阅读 习题 参考文献"><a href="ch25.html"><span class="nav-number">25</span><span>企业动态、资源错配与环境政策</span></a></li></ol></details><details class="nav-part" open><summary>敏感性、政策评估与可复现性</summary><ol><li data-nav-item data-search="Derivatives, sensitivity, and surrogate models Sensitivity, policy assessment, and reproducibility 导数、敏感性与代理模型 敏感性、政策评估与可复现性 均衡映射与求导对象 残差、近似与经济精度预算 有限扰动与受控求导 自动导数、不动点与有效约束 近似误差如何进入估计与政策 代理与最终决策精度 均衡曲率与政策决策精度 延伸阅读 习题 参考文献"><a href="ch26.html" aria-current="page"><span class="nav-number">26</span><span>导数、敏感性与代理模型</span></a></li><li data-nav-item data-search="Model assessment and policy uncertainty Sensitivity, policy assessment, and reproducibility 模型评估与政策不确定性 敏感性、政策评估与可复现性 哪些观测能评估拟合模型？ 预测分布与诊断比较 政策不变性与报告效应的识别 状态、冲击、参数与模型不确定性 预期损失、遗憾与信息价值 遵循证据的政策评估 明确有界模型模糊性下的政策选择 延伸阅读 习题 参考文献"><a href="ch27.html"><span class="nav-number">27</span><span>模型评估与政策不确定性</span></a></li><li data-nav-item data-search="Reproducible structural macroeconomics Sensitivity, policy assessment, and reproducibility 可复现的结构宏观经济学 敏感性、政策评估与可复现性 结果及其依赖结构 快照、日期与观测定义 移植时序、单位与频率 嵌套计算与可复现随机设计 独立检查与比较容差 重建与扩展研究记录 从投资决策到政策报告的完整解析基准 延伸阅读 习题 参考文献"><a href="ch28.html"><span class="nav-number">28</span><span>可复现的结构宏观经济学</span></a></li></ol></details></nav>
+  <nav class="reference-navigation" aria-label="参考资料"><h2>参考资料</h2><ul><li><a href="../appendices/mathematical-certificates.html">数学误差界及其适用范围</a></li><li><a href="../appendices/computational-record.html">计算实验</a></li><li><a href="../appendices/python-guide.html">使用与修改 Python 配套程序</a></li><li><a href="../appendices/references.html">参考文献</a></li><li><a href="../../../interactive_html/index.html?lang=zh">交互课程</a></li></ul></nav>
+</aside><button class="nav-scrim" data-close-nav aria-label="关闭教材导航" tabindex="-1"></button>
+<div class="reader-layout"><main class="reading-main" id="main"><header class="chapter-heading" id="ch:26"><p class="chapter-identity">第 26 章</p><h1>导数、敏感性与代理模型</h1><nav class="page-resources" aria-label="本页资源"><a href="../../../book/Structural_Estimation_in_Macroeconomics.pdf#page=491" title="在教材 PDF 中打开本节">PDF 第 459 页</a> <a href="../answers/ch26.html">参考答案</a> <a href="../../../notebooks/09_policy.ipynb" download>Python 笔记本</a> <a href="../../../latex/chapters/ch26/main.tex">LaTeX 源文件</a></nav></header>
+<article class="manuscript"><p>税制改革改变家庭面对的价格，促使其调整储蓄，进而重塑未来资本存量并反向推动价格变化。用局部导数评估该改革需要沿整条均衡反馈环路追踪传导——又因为家庭储蓄中的数值偏差沿着完全相同的系统传播，敏感性分析也由此确立内层模型须求解到何种精度才能保持政策排序不变。</p>
+<p>对雅可比矩阵非奇异的选定平滑均衡，有限条件向量决定局部导数。在约束处或活跃集改变处，规定适当的方向与分支。下文例子使用已知构造解衡量计算偏差。定义这一数值映射后，抽样与机制不确定性通过应用所用的证据和经济限制进入。</p>
+<div class="learningobjectives">
+<div class="block-title">
+<p><strong>学习目标</strong></p>
+</div>
+<p>推导直接与伴随均衡敏感性；将残差转为经济报告误差；在内层精度受控时选择有限差分步长；解释迭代与有效约束下导数；将矩近似传播至估计；按代理实际支持的似然、导数或决策评估代理。</p>
+</div>
+<h2 id="the-equilibrium-map-and-the-quantity-being-differentiated"><span class="section-number">26.1</span> 均衡映射与求导对象</h2>
+<p>设<span class="math inline">\(y\in\R^n\)</span>收集均衡价格、政策系数或有限转移路径，<span class="math inline">\(\theta\in\R^p\)</span>收集参数与政策工具。均衡定义为<span class="equation-wrap"><span class="math-anchor" id="eq:26-equilibrium"></span><span class="math display">\[\begin{equation}
+\tag{26.1}
+ F(y,\theta)=0,
+\end{equation}\]</span></span>其中<span class="math inline">\(F\)</span>有<span class="math inline">\(n\)</span>个分量。假设均衡<span class="math inline">\((y_0,\theta_0)\)</span>在开域内，<span class="math inline">\(F\)</span>邻近连续可微，<span class="math inline">\(n\times n\)</span>矩阵<span class="math inline">\(F_y\)</span>非奇异。隐函数定理给出局部唯一可微分支<span class="math inline">\(y(\theta)\)</span>。这些是所选均衡的局部前提，规定以下导数沿哪个分支定义。</p>
+<p>对单个参数方向，将链式法则用于每条均衡方程。<span class="math inline">\(F\)</span>总变化等于<span class="math inline">\(y\)</span>引发的变化加直接参数变化。收集导数得到<span class="equation-wrap"><span class="math-anchor" id="eq:26-implicit"></span><span class="math display">\[\begin{equation}
+\tag{26.2}
+ \underbrace{F_y y_\theta}_{\text{endogenous adjustment}}
+ +\underbrace{F_\theta}_{\text{direct parameter change}}=0,
+ \qquad y_\theta=-F_y^{-1}F_\theta.
+\end{equation}\]</span></span>这里<span class="math inline">\(y_\theta\)</span>为<span class="math inline">\(n\times p\)</span>，<span class="math inline">\(F_\theta\)</span>为<span class="math inline">\(n\times p\)</span>。各列以相同均衡矩阵解一个线性系统。实用实现对<span class="math inline">\(F_y\)</span>分解一次，求所需各列。显式求逆增加不必要工作，并可放大舍入误差。</p>
+<p>报告量可以不同于均衡向量。设<span class="math inline">\(\psi(y,\theta)\)</span>为连续可微标量报告，如消费等价福利或累计财政乘数。总导数为<span class="equation-wrap"><span class="math-anchor" id="eq:26-total"></span><span class="math display">\[\begin{equation}
+\tag{26.3}
+ \frac{d\psi}{d\theta}
+ =\underbrace{\psi_\theta}_{\text{direct report effect}}
+ -\underbrace{\psi_yF_y^{-1}F_\theta}_{\text{equilibrium feedback}}.
+\end{equation}\]</span></span>行向量<span class="math inline">\(\psi_y\)</span>长度为<span class="math inline">\(n\)</span>。若报告包含累计反应比值，求导也须对分母求导。冻结价格或分母定义条件效应；完整均衡报告使用所述依赖生成的所有项。</p>
+<p>多参数、单标量报告时，定义列伴随<span class="math inline">\(\lambda\)</span>，满足<span class="math inline">\(F_y^{\mathsf T}\lambda=\psi_y^{\mathsf T}\)</span>。转置给出<span class="math inline">\(\lambda^{\mathsf T}=\psi_yF_y^{-1}\)</span>，因此<span class="equation-wrap"><span class="math-anchor" id="eq:26-adjoint"></span><span class="math display">\[\begin{equation}
+\tag{26.4}
+ \frac{d\psi}{d\theta}=\psi_\theta-\lambda^{\mathsf T}F_\theta.
+\end{equation}\]</span></span>一次伴随求解替代每参数一次直接求解。报告为向量时，每项报告需要一个伴随列。参数方向数与报告数决定计算选择，两种实现的经济导数均是同一链式法则。</p>
+<p>考虑构造的两方程市场，需求<span class="math inline">\(q=a-bp+\theta\)</span>，供给<span class="math inline">\(q=cp\)</span>，其中<span class="math inline">\(b,c&gt;0\)</span>。设<span class="math inline">\(y=(q,p)^{\mathsf T}\)</span>，写出<span class="math inline">\(F_1=q+bp-a-\theta\)</span>和<span class="math inline">\(F_2=q-cp\)</span>。均衡为<span class="math inline">\(p=\frac{a+\theta}{b+c}\)</span>和<span class="math inline">\(q=\frac{c(a+\theta)}{b+c}\)</span>，雅可比与参数列为<span class="math display">\[F_y=\begin{pmatrix}1&amp;b\\1&amp;-c\end{pmatrix},
+ \qquad F_\theta=\begin{pmatrix}-1\\0\end{pmatrix}.\]</span>解<span class="math inline">\(F_y y_\theta=-F_\theta\)</span>得到<span class="math inline">\(p_\theta=\frac{1}{b+c}\)</span>与<span class="math inline">\(q_\theta=\frac{c}{b+c}\)</span>。报告<span class="math inline">\(\psi=pq\)</span>的直接导数为零，且<span class="math inline">\(\psi_y=(p,q)\)</span>。结果为<span class="math inline">\(\frac{d(pq)}{d\theta}=\frac{2c(a+\theta)}{(b+c)^2}\)</span>，与闭式销售表达式求导一致，独立核验矩阵维度与报告链式法则。</p>
+<p>在参数坐标<span class="math inline">\(\theta=\exp\xi\)</span>下，链式法则给出<span class="math inline">\(\frac{d\psi}{d\xi}=\theta\frac{d\psi}{d\theta}\)</span>。对报告取对数产生弹性<span class="math inline">\(\frac{\theta}{\psi}\frac{d\psi}{d\theta}\)</span>。百分点的税收变化与单位税率变化采用不同尺度。</p>
+<p>方程坐标也影响数值。设<span class="math inline">\(\widetilde F=DF\)</span>，其中<span class="math inline">\(D\)</span>为可逆对角缩放矩阵。精确根处，<span class="math inline">\(\widetilde F_y=DF_y\)</span>和<span class="math inline">\(\widetilde F_\theta=DF_\theta\)</span>，因此缩放系统给出相同<span class="math inline">\(y_\theta\)</span>。缩放伴随为<span class="math inline">\(\widetilde\lambda=D^{-\mathsf T}\lambda\)</span>，故<span class="math inline">\(\widetilde\lambda^{\mathsf T}\widetilde F_\theta=\lambda^{\mathsf T}F_\theta\)</span>。方程混合商品、效用和概率单位时，该不变性提供有用检查。</p>
+<p>在决定性边界或分岔附近，均衡反馈可放大微小的原始变化。检查缩放雅可比矩阵的奇异方向，定位反馈较弱的方程，并沿这些方向评价报告。其梯度决定有多少放大传至政策量。重新缩放可改善矩阵分解，同时保留这一经济敏感性。</p>
+<h2 id="residuals-approximation-and-an-economic-accuracy-budget"><span class="section-number">26.2</span> 残差、近似与经济精度预算</h2>
+<p>固定参数向量和光滑邻域内的近似解<span class="math inline">\(\widehat y\)</span>，假设<span class="math inline">\(F_y\)</span>非奇异，附近有精确解<span class="math inline">\(y^*=\widehat y+\Delta y\)</span>。在<span class="math inline">\(\widehat y\)</span>评价残差与雅可比，导数精度足以支持局部展开。定义<span class="math inline">\(r=F(\widehat y,\theta)\)</span>，泰勒展开得<span class="math inline">\(0=r+F_y\Delta y+o(\|\Delta y\|)\)</span>，首阶修正为<span class="math inline">\(\Delta y\simeq-F_y^{-1}r\)</span>。对标量报告，有<span class="equation-wrap"><span class="math-anchor" id="eq:26-outputerror"></span><span class="math display">\[\begin{equation}
+\tag{26.5}
+ \underbrace{\psi(y^*,\theta)-\psi(\widehat y,\theta)}_{\text{report correction}}
+ \simeq-\psi_yF_y^{-1}r=-\lambda^{\mathsf T}r.
+\end{equation}\]</span></span>伴随把方程残差转为报告量单位。</p>
+<p>对指定的福利报告，先计算各方程的伴随权重，再分配数值努力。较小的劳动残差可能产生较大的福利效应，而别处较大的残差可能影响甚微。按这些敏感性加权，可将方程偏差转换为报告单位。约束其加权和，并用更紧的非线性求解验证预测。</p>
+<p>分量界<span class="math inline">\(|r_i|\leq\varepsilon_i\)</span>下，线性化报告修正绝对值至多<span class="math inline">\(\sum_i|\lambda_i|\varepsilon_i\)</span>。政策收益为<span class="math inline">\(0.002\)</span>消费单位，目标比较允许数值不确定性<span class="math inline">\(0.0001\)</span>时，应使分量预算加权和低于<span class="math inline">\(0.0001\)</span>。这些数值定义构造的精度决策。实际程序随后用更紧容差重算真实收益，检查局部预测与排序稳定性。</p>
+<p>压缩残差证书提供另一精确不等式。假设<span class="math inline">\(T\)</span>在完备不变空间上以<span class="math inline">\(0\leq\beta&lt;1\)</span>压缩，设<span class="math inline">\(y^*=Ty^*\)</span>。三角不等式给出<span class="math display">\[\|\widehat y-y^*\|
+ \leq\|\widehat y-T\widehat y\|
+ +\|T\widehat y-Ty^*\|
+ \leq\|\widehat y-T\widehat y\|+\beta\|\widehat y-y^*\|.\]</span>减去最后一项，除以正的<span class="math inline">\(1-\beta\)</span>，得到附录<a href="../appendices/mathematical-certificates.html#app:certificates" data-reference-type="ref" data-reference="app:certificates" title="Printed PDF page 505">A</a>证书。它约束计算所用贝尔曼算子的迭代误差。算子本身可近似连续经济问题，因此状态截断、插值与求积需要算子间比较。</p>
+<p>设<span class="math inline">\(T_h\)</span>近似精确压缩算子<span class="math inline">\(T\)</span>，<span class="math inline">\(h\)</span>描述网格。假设计算对象为<span class="math inline">\(T_h\)</span>的不动点，包含该对象的域内满足<span class="math inline">\(\|T_hv-Tv\|\leq\eta_h\)</span>。其对<span class="math inline">\(T\)</span>的残差至多<span class="math inline">\(\eta_h\)</span>，同一论证给出距精确不动点至多<span class="math inline">\(\frac{\eta_h}{1-\beta}\)</span>。迭代以残差<span class="math inline">\(\tau_h\)</span>停止、残差针对<span class="math inline">\(T_h\)</span>时，三角不等式加总两来源，给出<span class="math inline">\(\frac{\eta_h+\tau_h}{1-\beta}\)</span>。该不等式使用假设的一致算子误差<span class="math inline">\(\eta_h\)</span>。两网格计算差衡量细化敏感性；证明其约束<span class="math inline">\(\eta_h\)</span>，还需精确算子信息。</p>
+<p>家庭模型中这一区分重要。固定资产网格的内生网格迭代，可收敛至借款限额附近插值误差显著的政策。稳态市场清算可对该近似政策精确。边际家庭跨越约束，使福利导数对细化敏感。求解器残差、网格变化和政策变化处理链条不同环节。最好将其作用与结论用相同消费或乘数单位报告。</p>
+<div class="example">
+<div class="block-title">
+<p><strong>例26.1。</strong></p>
+</div>
+<p><span id="ex:26-worked" data-label="ex:26-worked"></span>设<span class="math inline">\(F(x,\theta)=0.1x-\theta\)</span>。在<span class="math inline">\(\theta=1\)</span>，均衡为<span class="math inline">\(x=10\)</span>和<span class="math inline">\(\frac{dx}{d\theta}=10\)</span>。残差为<span class="math inline">\(0.001\)</span>的近似根具有<span class="math inline">\(x=10.01\)</span>，状态误差是残差十倍。报告<span class="math inline">\(\psi=x\)</span>的伴随为十，<a href="ch26.html#eq:26-outputerror" data-reference-type="eqref" data-reference="eq:26-outputerror" title="Printed PDF page 461">(26.5)</a>预测精确修正<span class="math inline">\(-0.01\)</span>，因为系统线性。</p>
+<p>从零开始，不动点迭代<span class="math inline">\(x_{j+1}=\theta+0.9x_j\)</span>给出<span class="math inline">\(x_n=\theta\sum_{j=0}^{n-1}0.9^j\)</span>。有限和求导得到<span class="math inline">\(\frac{1-0.9^n}{0.1}\)</span>。一次迭代时该导数为一，距均衡导数为<span class="math inline">\(10(0.9)^n\)</span>，按迭代的几何速度收敛。</p>
+</div>
+<p>对有限迭代，对其已执行步骤求导即得该有限计算的导数。分别相对已知均衡基准评估水平收敛与敏感性收敛，再用导数预测新的非线性反应。与该反应一致，即可通过独立于第二种求导程序的证据检验经济敏感性。</p>
+<h2 id="finite-perturbations-and-controlled-differentiation"><span class="section-number">26.3</span> 有限扰动与受控求导</h2>
+<p>标量函数<span class="math inline">\(g\)</span>在<span class="math inline">\(\theta\)</span>附近三阶连续可微，定义中心差分<span class="equation-wrap"><span class="math-anchor" id="eq:26-central"></span><span class="math display">\[\begin{equation}
+\tag{26.6}
+ D_hg(\theta)=\frac{g(\theta+h)-g(\theta-h)}{2h}.
+\end{equation}\]</span></span>在<span class="math inline">\(\theta\)</span>附近泰勒展开得<span class="math inline">\(g(\theta\pm h)=g(\theta)\pm hg'(\theta)+\frac{h^2}{2}g''(\theta)\pm\frac{h^3}{6}g'''(\theta)+o(h^3)\)</span>，相减消去常数与偶数阶项，除以<span class="math inline">\(2h\)</span>留下<span class="math inline">\(g'(\theta)+\frac{h^2}{6}g'''(\theta)+o(h^2)\)</span>。平滑精确函数可得时，近似误差因此二次下降。</p>
+<p>各次数值函数评价的绝对误差至多<span class="math inline">\(\varepsilon\)</span>。两项评价误差以相反符号进入分子，合计幅度至多<span class="math inline">\(2\varepsilon\)</span>。除以<span class="math inline">\(2h\)</span>后，贡献至多<span class="math inline">\(\frac{\varepsilon}{h}\)</span>。正系数下，局部误差包络为<span class="math inline">\(Ah^2+B\frac{\varepsilon}{h}\)</span>，导数为<span class="math inline">\(2Ah-B\frac{\varepsilon}{h^2}\)</span>。唯一最优步长满足<span class="math inline">\(h^3=\frac{B\varepsilon}{2A}\)</span>，因此<span class="math inline">\(h\)</span>按<span class="math inline">\(\varepsilon^{\frac13}\)</span>缩放，最小包络按<span class="math inline">\(\varepsilon^{\frac23}\)</span>缩放。</p>
+<p>这一平衡解释步长实验。选择几何排列的可容许扰动，每个扰动参数下控制内层精度求均衡，比较导数估计与扰动解残差。大步长暴露曲率与截断，极小步长放大评价噪声。估计在中间范围稳定，具有信息。内层容差收紧时稳定范围若移动，说明此前计算受数值评价误差影响。</p>
+<p>有些模型水平准确、差分嘈杂，因为优化器在数值接近的局部根间切换。步长表记录所选均衡与活跃集，可将根切换与导数一并识别。只要分支保持经济可容许，从基准连续跟踪分支可定义局部比较静态。有明确均衡选择规则的政策比较，可要求不连续切换。数学对象决定适当程序。</p>
+<p>模拟准则的局部差分应使用共同随机投入。设模拟矩为<span class="math inline">\(\widehat m(\theta,u)\)</span>，随机投入为<span class="math inline">\(u\)</span>。同一<span class="math inline">\(u\)</span>下的中心差分，可消去两评价共享的大量变化。独立投入下，两项模拟方差相加。共同投入计算估计有限模拟映射的导数；模拟长度、平滑性和微分期望可交换性，决定其对总体导数的近似。</p>
+<p>透明解析例子为<span class="math inline">\(\widehat m(\theta)=\theta+\frac{1}{N}\sum_{j=1}^Nu_j\)</span>。共同投入下，任意<span class="math inline">\(N\)</span>的差分导数精确为一。两个端点采用独立投入、<span class="math inline">\(u_j\)</span>方差为一时，导数噪声方差为<span class="math inline">\(\frac{1}{2Nh^2}\)</span>。固定<span class="math inline">\(N\)</span>缩小步长，会增加该方差。两种设计的总体导数均为一。精确比较衡量该加性模拟矩的模拟抵消。</p>
+<p>可容许性也约束扰动。概率中心差分可离开<span class="math inline">\([0,1]\)</span>，贴现因子中心差分可跨过一，货币规则系数变化可跨决定性边界。正值或logit坐标可保持简单边界，同时通过链式法则改变导数单位。变换坐标保持基本概率或正值边界。约束或均衡机制边界，需要在可行域内作方向或有限变化分析。</p>
+<p>复步长求导对解析实现使用<span class="math inline">\(\frac{\operatorname{Im}g(\theta+ih)}{h}\)</span>。复泰勒级数使虚部为<span class="math inline">\(hg'(\theta)+O(h^3)\)</span>，无需相减几乎相等的实值。方法前提排除绝对值、分支比较、裁剪，以及丢弃虚部的纯实数程序等非解析操作。<span class="citation" data-cites="MartinsSturdzaAlonso2003">Martins et al. (<a href="ch26.html#ref-MartinsSturdzaAlonso2003" role="doc-biblioref">2003</a>)</span>发展该数值方法。借款受限家庭求解器应用前，需要检查运算和经济机制区域。</p>
+<p>利用解析稳态资本公式比较导数，在已知单位下揭示截断与相消。进入Aiyagari均衡前，加入家庭最优性、总体输运与价格清算检查。细化这些内层计算可衡量其对嵌套导数的贡献。平滑公式确立单位基准，均衡检查确立被求导的更大映射。</p>
+<h2 id="automatic-derivatives-fixed-points-and-binding-constraints"><span class="section-number">26.4</span> 自动导数、不动点与有效约束</h2>
+<p>对固定的可微运算图，自动微分将链式法则应用于程序实际执行的计算。其输出可以是截断迭代、有限分布算子或特定活跃集。在作经济解释前，先识别该输出并确立其向选定均衡的收敛性。</p>
+<p>假设<span class="math inline">\(T\)</span>在均衡<span class="math inline">\(y=T(y,\theta)\)</span>附近连续可微，迭代局部收敛，雅可比<span class="math inline">\(T_y\)</span>谱半径小于一。对不动点方程求导得<span class="equation-wrap"><span class="math-anchor" id="eq:26-rev-fixed-derivative"></span><span class="math display">\[\begin{equation}
+\tag{26.7}
+ (I-T_y)y_\theta=T_\theta,
+ \qquad
+ y_\theta=\sum_{j=0}^{\infty}T_y^jT_\theta.
+\end{equation}\]</span></span>几何级数来自谱限制。对有限迭代次数求导，得到有限敏感性递推，起点有依赖时也纳入。须按实际停止规则检查水平和导数收敛。隐式导数直接在收敛均衡解该系统。</p>
+<p>稳态分布提供重要标准化例子。可微行随机矩阵<span class="math inline">\(P(\theta)\)</span>具有唯一不变概率列<span class="math inline">\(\mu(\theta)\)</span>，满足<span class="math inline">\(P^{\mathsf T}\mu=\mu\)</span>与<span class="math inline">\(\mathbf1^{\mathsf T}\mu=1\)</span>。求导得<span class="math display">\[(I-P^{\mathsf T})\mu_\theta=P_\theta^{\mathsf T}\mu,
+ \qquad \mathbf1^{\mathsf T}\mu_\theta=0.\]</span>第一矩阵因概率标准化而奇异，第二方程移除冗余方向。一种实现用标准化方程替换冗余行，另一种解加边系统。遗漏标准化会返回不变向量的任意加性倍数，制造总质量的虚假导数。</p>
+<p>右侧与标准化相容，因为<span class="math inline">\(P\)</span>行和为一。对行和求导得<span class="math inline">\(P_\theta\mathbf1=0\)</span>，因此<span class="math inline">\(\mathbf1^{\mathsf T}P_\theta^{\mathsf T}\mu=0\)</span>。零和恒等式检查微分转移规律，结合假设的唯一不变概率，给出相容标准化稳态导数。互通类变化可破坏唯一性和平滑性前提。</p>
+<p>约束可通过一阶系统分析。考虑最小化<span class="math inline">\(\frac12(x-\theta)^2\)</span>，约束<span class="math inline">\(x\geq0\)</span>，解为<span class="math inline">\(x=\max\{0,\theta\}\)</span>。参数为负区域约束生效，导数为零；为正区域约束松弛，导数为一。在零处两方向导数不同。取等处普通数学导数未定义；软件约定给计算图中该操作赋值。</p>
+<p>一般约束最优问题中，在固定活跃集内求导使用海森矩阵与活跃约束梯度。相关约束资格、二阶条件和严格互补性局部成立时，非奇异一阶系统可产生平滑导数。活跃集切换处，方向导数或有限改革可能是具有经济意义的对象。<span class="citation" data-cites="BlondelEtAl2022">Blondel et al. (<a href="ch26.html#ref-BlondelEtAl2022" role="doc-biblioref">2022</a>)</span>发展优化的模块化隐式微分，经济模型提供使用它的机制和正则条件。</p>
+<p>连续家庭分布足够正则时，对个体政策积分，可在个体政策折点之间产生平滑总量反应。有限网格给节点正质量，小扰动可使离散群体跨借款边界，总量有限网格导数因而随步长与网格变化。检查分布输运、受限质量和网格细化，有助于确定变化来自经济边界还是其离散化。</p>
+<p>在单个资产区间内，彩票权重随储蓄可微变化；在节点处，其斜率可以改变。检查每个平滑区域内转移导数的零行和以及相应的一阶矩资产导数。序列空间实验室随后在资本清算前记录其有限家庭分布扰动的日期与步长。这些检查在求导过程中同时保持概率质量与资产时序。</p>
+<h2 id="how-approximation-errors-enter-estimation-and-policy"><span class="section-number">26.5</span> 近似误差如何进入估计与政策</h2>
+<p>设<span class="math inline">\(m(\theta)\in\R^q\)</span>为模型矩，<span class="math inline">\(\widehat m\)</span>为观测目标。最小距离估计最小化<span class="math inline">\(Q(\theta)=(m(\theta)-\widehat m)^{\mathsf T}W(m(\theta)-\widehat m)\)</span>，固定权重<span class="math inline">\(W\)</span>对称正定。假设参考点精确拟合，矩映射二阶连续可微，雅可比<span class="math inline">\(D\)</span>满列秩。这些条件给出正定局部曲率矩阵<span class="math inline">\(D^{\mathsf T}WD\)</span>。</p>
+<p>若实现矩增加小误差向量<span class="math inline">\(e\)</span>，将近似估计写为<span class="math inline">\(\theta+\Delta\theta\)</span>。局部矩差为<span class="math inline">\(D\Delta\theta+e\)</span>，二次近似一阶条件为<span class="math inline">\(D^{\mathsf T}W(D\Delta\theta+e)=0\)</span>，整理得<span class="equation-wrap"><span class="math-anchor" id="eq:26-estimateerror"></span><span class="math display">\[\begin{equation}
+\tag{26.8}
+ \Delta\theta\simeq
+ -(D^{\mathsf T}WD)^{-1}D^{\mathsf T}We.
+\end{equation}\]</span></span>符号有直接解释：模拟器若高估递增目标矩，拟合目标会降低估计参数。公式局限于精确拟合与固定权重；非零误设下，海森矩阵还包含按总体差异加权的矩曲率项。</p>
+<p>奇异值分解揭示弱方向。构造<span class="math inline">\(W^{\frac12}D=U\Sigma V^{\mathsf T}\)</span>，线性化参数误差为<span class="math inline">\(-V\Sigma^{-1}U^{\mathsf T}W^{\frac12}e\)</span>。沿左奇异向量的误差分量除以对应奇异值，小奇异值使小矩差产生大参数位移。政策梯度若正交于相应右奇异向量，该位移的政策影响可很小。弱方向暴露同时取决于报告梯度和数据敏感性。</p>
+<p>对政策泛函<span class="math inline">\(q(\theta)\)</span>，将参数位移代入<span class="math inline">\(q_\theta\Delta\theta\)</span>。组合把模拟矩误差映射到政策单位，比将各矩误差与未加权标准差比较更相关。抽样方差小的矩，对某政策报告可无害，对另一报告可通过<span class="math inline">\(D\)</span>与<span class="math inline">\(q_\theta\)</span>的几何关系具有较大影响。</p>
+<p>标量例子使量级具体化。设<span class="math inline">\(m(\theta)=0.1\theta\)</span>，目标为一。精确估计为十。加性模拟误差<span class="math inline">\(0.02\)</span>使近似拟合为<span class="math inline">\(0.1\widetilde\theta+0.02=1\)</span>，给出<span class="math inline">\(\widetilde\theta=9.8\)</span>。对<span class="math inline">\(q=\theta^2\)</span>，精确报告误差为<span class="math inline">\(9.8^2-10^2=-3.96\)</span>，一阶预测为<span class="math inline">\(2(10)(-0.2)=-4\)</span>。两者的差<span class="math inline">\(0.04\)</span>是这一确定性近似例子中的精确二次余项。</p>
+<p>似然误差可通过类似局部论证沿得分传播。假设精确对数似然具有内点极大值，负海森矩阵<span class="math inline">\(H\)</span>非奇异。近似似然增加<span class="math inline">\(\delta(\theta)\)</span>时，局部一阶条件变为<span class="math inline">\(H\Delta\theta+\delta_\theta=0\)</span>，因此<span class="math inline">\(\Delta\theta\simeq-H^{-1}\delta_\theta\)</span>。对数似然水平误差小，导数仍可大并移动极大值。仅验证水平不足以支持基于梯度的估计。</p>
+<p>抽样不确定性仍是另一对象。抽样标准误衡量估计量假设下的数据变异；网格、求解器与代理误差衡量对选定数值目标的近似；蒙特卡洛标准误衡量固定后验目标的模拟，似然近似则改变该目标。数值预算可相对于统计精度选择，例如要求细化下的政策变化小于置信区间宽度。</p>
+<p>若政策排序对某劳动弹性敏感，检查约束该弹性的数据方向。工时反应或其他可信的劳动供给变异来源可补充相关信息。导数定位有影响的边际，更精细的线性代数在给定取值处更准确地衡量该边际，而关于该取值的证据决定政策比较的识别。</p>
+<h2 id="surrogates-and-the-accuracy-of-the-final-decision"><span class="section-number">26.6</span> 代理与最终决策精度</h2>
+<p>代理模型的目标决定其所需精度。家庭政策需要可行性与总体输运以将近似连接到总量；似然近似需要推断区域内准确的对数密度差；政策排序则需要在偏好行动分界附近保持准确。</p>
+<p>定义映射使用的参数与状态域。在域内选训练点，在目标估计和改革区域保留独立精确求解作验证。估计设计包含可信参数邻域与弱方向；政策设计还含改革到达状态，可能位于估计样本稳态支持之外。改革区域验证解评估政策比较所需外推。</p>
+<p>已知结构可改善代理一致性。正变换可强制消费为正，概率输出可标准化，质量输运可按构造保持总量。这些性质检查可行性。均衡值、导数和福利准确性需另与原求解器比较。平滑近似政策可满足正值，同时在借款限额附近给出错误边际消费倾向。</p>
+<p>后验推断中，一致对数似然误差具有精确含义。假设精确与近似对数似然在先验支持的整个推断域满足<span class="math inline">\(|\widetilde\ell(\theta)-\ell(\theta)|\leq\epsilon\)</span>。两目标使用同一正常先验，似然标准化常数有限且正，比较点密度为正。未标准化密度比位于<span class="math inline">\([e^{-\epsilon},e^\epsilon]\)</span>；积分使标准化常数比满足同样界；两比相除得<span class="equation-wrap"><span class="math-anchor" id="eq:26-rev-density-bound"></span><span class="math display">\[\begin{equation}
+\tag{26.9}
+ e^{-2\epsilon}\leq
+ \frac{\widetilde\pi(\theta\mid D)}{\pi(\theta\mid D)}
+ \leq e^{2\epsilon}.
+\end{equation}\]</span></span>比较两点后验赔率时，标准化相消，近似与精确赔率之比同样受界约束。一致界控制每个先验支持点，包括决定尾部损失或政策边界的点。平均误差概括验证分布，未限制逐点误差。</p>
+<p>总对数似然误差跨观测累积。<span class="math inline">\(T\)</span>项贡献各误差由<span class="math inline">\(\epsilon_0\)</span>约束时，三角不等式允许总误差<span class="math inline">\(T\epsilon_0\)</span>。逐观测一致小误差在长样本仍可改变后验赔率。应验证总量或估计方法所用差值。代理若基于重缩放平均目标训练，作后验声明前须将容差转回总对数似然单位。</p>
+<p>混合算法可用代理筛选提议，再用校正保持精确目标。对称提议下，假设精确与代理目标密度在访问支持上为正，两阶段一致使用比值。先按近似目标比接受提议状态；通过后，再用按近似比校正精确比的第二接受概率。当前与提议状态不同时，正向接受概率乘积除以反向对应乘积，等于精确目标比。该细致平衡校正使精确求解器似然定义最终稳态目标。</p>
+<p>不改变抽样器时，同一区分仍有用。代理可寻找有希望参数区域、初始化求解或提供预条件器；最终目标值和政策量由维持的求解器评价。设计以近似辅助搜寻，以维持求解器提供报告目标和政策量。相同精度下的运行时间衡量计算收益。</p>
+<p><span class="citation" data-cites="KennedyOHagan2001">Kennedy and O’Hagan (<a href="ch26.html#ref-KennedyOHagan2001" role="doc-biblioref">2001</a>)</span>区分计算机模型校准与模型偏差。此处代理近似误差涉及选定经济模型定义的映射，经济偏差涉及模型与观测结果的关系。灵活偏差过程可吸收原本识别结构参数的模式，纳入它会改变推断模型。没有联合误差模型时，将验证均方根误差加到抽样标准误，一般没有概率解释。</p>
+<p>配套导数练习从解析稳态资本映射出发，保存下图扰动序列和相对误差。有意义扩展选择经济相关的已求解报告，求直接或伴随导数，检查是否预测新的小改革计算；另一扩展在政策排序边界附近保留精确求解，验证代理。两者均以报告后果作为评估准则。</p>
+<figure id="fig:26-sensitivity" data-latex-placement="tbp">
+<img src="../../../results/figures/sensitivity.svg" alt="稳态资本导数的解析检验基准。将中心有限差分与已知导数比较，并让扰动步长按等比序列变化，衡量相对误差。图中展示这项构造计算的截断误差与浮点相消。">
+<figcaption><strong>图26.1。</strong>解析稳态资本导数基准。沿几何扰动序列，以已知导数衡量中心有限差分相对误差。该图描述构造计算中的截断与浮点抵消。</figcaption>
+</figure>
+<p>固定所报告的政策量，并沿均衡方程追踪其依赖关系。用导数定位有影响的方向，再在数值细化下重新计算以检验预测变化。对有限改革或不确定参数下的决策，在比较中纳入曲率。</p>
+<h2 id="sec:26-short-core"><span class="section-number">26.7</span> 均衡曲率与政策决策精度</h2>
+<p><span id="t7:section7:26:start" data-label="t7:section7:26:start"></span></p>
+<p>具有实质幅度的税改可暴露一阶导数未衡量的曲率。考虑所选均衡<span class="math inline">\(F(y,\theta)=0\)</span>，其中<span class="math inline">\(y\in\mathbb R^n\)</span>与<span class="math inline">\(\theta\in\mathbb R^p\)</span>。假设<span class="math inline">\(F\)</span>和标量报告<span class="math inline">\(\psi\)</span>在相关分支邻域三阶连续可微，<span class="math inline">\(F_y\)</span>在邻域内处处非奇异，任何有效约束保持同一活跃集。条件给出二阶可微均衡映射和受控局部泰勒展开。跨越约束或均衡边界的改革，需要单独分支计算。</p>
+<p>设<span class="math inline">\(a,b\in\mathbb R^p\)</span>为固定参数方向，对应一阶均衡导数为<span class="math inline">\(y_a\)</span>与<span class="math inline">\(y_b\)</span>，满足<span class="math inline">\(F_y y_a=-F_\theta a\)</span>和<span class="math inline">\(F_y y_b=-F_\theta b\)</span>。构造联合向量<span class="math inline">\(z=(y,\theta)\)</span>、<span class="math inline">\(z_a=(y_a,a)\)</span>与<span class="math inline">\(z_b=(y_b,b)\)</span>。沿两方向分别对<span class="math inline">\(F(z(\theta))=0\)</span>求导一次，得到<span class="equation-wrap"><span class="math-anchor" id="eq:26-second-system"></span><span class="math display">\[\begin{equation}
+\tag{26.10}
+ \underbrace{F_y y_{ab}}_{\text{second equilibrium adjustment}}
+ +\underbrace{F_{zz}[z_a,z_b]}_{\text{curvature along first responses}}=0.
+\end{equation}\]</span></span>记号<span class="math inline">\(F_{zz}[u,v]\)</span>表示<span class="math inline">\(n\)</span>维向量，第<span class="math inline">\(i\)</span>分量是双线性型<span class="math inline">\(u^{\mathsf T}(\nabla^2 F_i)v\)</span>。参数方向固定，二阶导数为零。展开双线性式，明确直接和诱发项：<span class="math display">\[F_{zz}[z_a,z_b]
+ =F_{yy}[y_a,y_b]+F_{y\theta}[y_a,b]
+  +F_{\theta y}[a,y_b]+F_{\theta\theta}[a,b].\]</span>连续二阶导数允许这里的混合偏导对称。各项与左侧具有相同<span class="math inline">\(n\)</span>方程单位。用新右侧解原雅可比系统得到<span class="math inline">\(y_{ab}\)</span>，无需重新分解矩阵。</p>
+<p>报告也直接随参数变化，二阶总导数为<span class="math display">\[\psi_{ab}^{\mathrm{total}}
+ =\psi_{zz}[z_a,z_b]+\psi_y y_{ab}.\]</span>。设<span class="math inline">\(F_y^{\mathsf T}\lambda=\psi_y^{\mathsf T}\)</span>为一阶报告伴随，代入<a href="ch26.html#eq:26-second-system" data-reference-type="eqref" data-reference="eq:26-second-system" title="Printed PDF page 471">(26.10)</a>得到<span class="equation-wrap"><span class="math-anchor" id="eq:26-second-adjoint"></span><span class="math display">\[\begin{equation}
+\tag{26.11}
+ \frac{d^2\psi}{d a\,d b}
+ =\underbrace{\psi_{zz}[z_a,z_b]}_{\text{report curvature}}
+ -\underbrace{\lambda^{\mathsf T}F_{zz}[z_a,z_b]}_{\text{equilibrium curvature correction}}.
+\end{equation}\]</span></span>表达式使用一阶均衡反应与报告伴随。单方向曲率下，无需显式储存完整三阶均衡导数集合。程序可通过方向微分评价双线性二阶导数；数学对象始终是<a href="ch26.html#eq:26-second-adjoint" data-reference-type="eqref" data-reference="eq:26-second-adjoint" title="Printed PDF page 471">(26.11)</a>中的海森矩阵缩并，与微分软件无关。</p>
+<p>在同一选定分支上，在<span class="math inline">\(\theta+ha\)</span>和<span class="math inline">\(\theta-ha\)</span>处计算方向一阶导数，其中心差分估计沿<span class="math inline">\(a\)</span>的二阶导数。将其与<a href="ch26.html#eq:26-second-adjoint" data-reference-type="eqref" data-reference="eq:26-second-adjoint" title="Printed PDF page 471">(26.11)</a>在多个<span class="math inline">\(h\)</span>取值上比较，并在<span class="math inline">\(h\)</span>减小时收紧内层求解。稳定的一致区间检验二阶求导与分支一致性，也揭示内层数值噪声主导步长细化的临界点。</p>
+<p>补充材料<a href="../appendices/supplementary-derivations.html#supp:26-details" data-reference-type="ref" data-reference="supp:26-details" title="Printed PDF page 664">E.2</a>推导精确市场曲率、有限改革、参数不确定性、政策遗憾、标准化概率导数与导数尾部。<span id="t7:section7:26:end" data-label="t7:section7:26:end"></span></p>
+<h2 id="further-reading"><span class="section-number">26.8</span> 延伸阅读</h2>
+<p><span class="citation" data-cites="Judd1998">Judd (<a href="ch26.html#ref-Judd1998" role="doc-biblioref">1998</a>)</span>发展经济模型数值近似，<span class="citation" data-cites="NocedalWright2006">Nocedal and Wright (<a href="ch26.html#ref-NocedalWright2006" role="doc-biblioref">2006</a>)</span>提供优化与线性代数基础。<span class="citation" data-cites="MartinsSturdzaAlonso2003">Martins et al. (<a href="ch26.html#ref-MartinsSturdzaAlonso2003" role="doc-biblioref">2003</a>)</span>分析复步长求导。<span class="citation" data-cites="BlondelEtAl2022">Blondel et al. (<a href="ch26.html#ref-BlondelEtAl2022" role="doc-biblioref">2022</a>)</span>发展优化系统隐式微分。<span class="citation" data-cites="KennedyOHagan2001">Kennedy and O’Hagan (<a href="ch26.html#ref-KennedyOHagan2001" role="doc-biblioref">2001</a>)</span>提供代理讨论所用的校准与模型偏差区分。</p>
+<h2 id="exercises:ch26"><span class="section-number">26.9</span> 习题</h2>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题26.1。</strong></p>
+</div>
+<p><span id="ex:26-1" data-label="ex:26-1"></span><span class="sans-serif">[D] 难度2</span> 设<span class="math inline">\(F(x,\theta)=x^2-\theta\)</span>、<span class="math inline">\(x&gt;0\)</span>，报告量为<span class="math inline">\(\psi=x^3+\theta\)</span>。推导直接与伴随均衡敏感性，验证一致。分析<span class="math inline">\(\theta\)</span>从正侧趋零的极限。</p>
+<p><a href="../answers/ch26.html#answer:26-1" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题26.2。</strong></p>
+</div>
+<p><span id="ex:26-2" data-label="ex:26-2"></span><span class="sans-serif">[D] 难度1</span> 正常数下最小化<span class="math inline">\(E(h)=Ah^2+\frac{B\varepsilon}{h}\)</span>。推导最优步长与最小误差阶。解释内层评价误差缩小八倍的影响。</p>
+<p><a href="../answers/ch26.html#answer:26-2" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题26.3。</strong></p>
+</div>
+<p><span id="ex:26-3" data-label="ex:26-3"></span><span class="sans-serif">[D] 难度1</span> 某矩为<span class="math inline">\(m(\theta)=0.1\theta\)</span>，目标为一，模拟器加上<span class="math inline">\(0.02\)</span>。求精确与近似最小距离估计。报告量<span class="math inline">\(\psi=\theta^2\)</span>下，比较精确误差与一阶预测。</p>
+<p><a href="../answers/ch26.html#answer:26-3" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题26.4。</strong></p>
+</div>
+<p><span id="ex:26-4" data-label="ex:26-4"></span><span class="sans-serif">[I] 难度2</span> 仿真代理在拟议推断区域内的对数似然误差均位于<span class="math inline">\([-0.05,0.05]\)</span>。约束其对后验赔率的扭曲。解释区域外和仅有平均验证误差时需要哪些额外验证。</p>
+<p><a href="../answers/ch26.html#answer:26-4" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题26.5。</strong></p>
+</div>
+<p><span id="ex:26-5" data-label="ex:26-5"></span><span class="sans-serif">[D] 难度3</span> 设<span class="math inline">\(F(y,\theta)=0\)</span>，报告<span class="math inline">\(\psi(y)\)</span>，伴随<span class="math inline">\(F_y^{\mathsf T}\lambda=\psi_y^{\mathsf T}\)</span>。将<span class="math inline">\(F\)</span>替换为<span class="math inline">\(DF\)</span>，采用可逆对角常数矩阵。推导缩放伴随，证明一阶报告误差估计不变。讨论残差容差单位。</p>
+<p><a href="../answers/ch26.html#answer:26-5" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题26.6。</strong></p>
+</div>
+<p><span id="ex:26-6" data-label="ex:26-6"></span><span class="sans-serif">[D] 难度2</span> 双状态转移矩阵第一行切换概率<span class="math inline">\(a\in(0,1)\)</span>，第二行切换概率<span class="math inline">\(b\in(0,1)\)</span>。推导状态一不变概率及其对<span class="math inline">\(a\)</span>、<span class="math inline">\(b\)</span>的导数。验证概率导数和为零，并解微分稳态方程。</p>
+<p><a href="../answers/ch26.html#answer:26-6" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题26.7。</strong></p>
+</div>
+<p><span id="ex:26-7" data-label="ex:26-7"></span><span class="sans-serif">[D] 难度2</span> 对<span class="math inline">\(x_{j+1}=\theta+cx_j\)</span>、<span class="math inline">\(x_0=0\)</span>和<span class="math inline">\(0&lt;c&lt;1\)</span>，推导<span class="math inline">\(n\)</span>次迭代后水平与参数导数误差。求充分<span class="math inline">\(n\)</span>使导数误差低于<span class="math inline">\(\varepsilon\)</span>，解释<span class="math inline">\(c\)</span>接近一时的含义。</p>
+<p><a href="../answers/ch26.html#answer:26-7" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题26.8。</strong></p>
+</div>
+<p><span id="ex:26-8" data-label="ex:26-8"></span><span class="sans-serif">[D] 难度3</span> 有限状态空间上，精确后验<span class="math inline">\(\pi\)</span>和近似后验<span class="math inline">\(\widetilde\pi\)</span>严格为正。对称提议先以概率<span class="math inline">\(\min\{1,\frac{\widetilde\pi(y)}{\widetilde\pi(x)}\}\)</span>通过，再以概率<span class="math inline">\(\min\{1,\frac{\pi(y)\widetilde\pi(x)}{\pi(x)\widetilde\pi(y)}\}\)</span>通过。证明精确目标的细致平衡，说明拒绝和共同支持假设的作用。</p>
+<p><a href="../answers/ch26.html#answer:26-8" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<p><a href="../answers/ch26.html#answers:ch26">阅读参考答案。</a></p>
+<h2 class="unnumbered" id="bibliography">参考文献</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-BlondelEtAl2022" class="csl-entry" role="listitem">
+Blondel, Mathieu, Quentin Berthet, Marco Cuturi, et al. 2022. <span>“Efficient and Modular Implicit Differentiation.”</span> <em>Advances in Neural Information Processing Systems</em> 35: 5230–42. <a href="https://doi.org/10.52202/068431-0378">https://doi.org/10.52202/068431-0378</a>.
+</div>
+<div id="ref-Judd1998" class="csl-entry" role="listitem">
+Judd, Kenneth L. 1998. <em>Numerical Methods in Economics</em>. MIT Press.
+</div>
+<div id="ref-KennedyOHagan2001" class="csl-entry" role="listitem">
+Kennedy, Marc C., and Anthony O’Hagan. 2001. <span>“<span>Bayesian</span> Calibration of Computer Models.”</span> <em>Journal of the Royal Statistical Society: Series B (Statistical Methodology)</em> 63 (3): 425–64. <a href="https://doi.org/10.1111/1467-9868.00294">https://doi.org/10.1111/1467-9868.00294</a>.
+</div>
+<div id="ref-MartinsSturdzaAlonso2003" class="csl-entry" role="listitem">
+Martins, Joaquim R. R. A., Peter Sturdza, and Juan J. Alonso. 2003. <span>“The Complex-Step Derivative Approximation.”</span> <em>ACM Transactions on Mathematical Software</em> 29 (3): 245–62.
+</div>
+<div id="ref-NocedalWright2006" class="csl-entry" role="listitem">
+Nocedal, Jorge, and Stephen J. Wright. 2006. <em>Numerical Optimization</em>. 2nd ed. Springer. <a href="https://doi.org/10.1007/978-0-387-40065-5">https://doi.org/10.1007/978-0-387-40065-5</a>.
+</div>
+</div>
+</article>
+<nav class="page-turns" aria-label="继续阅读"><a rel="prev" href="ch25.html"><span>上一章</span>企业动态、资源错配与环境政策</a><a rel="next" href="ch27.html"><span>下一章</span>模型评估与政策不确定性</a></nav><footer class="reader-footer"><a href="../index.html">全部章节</a><a href="ch26.html#main">返回顶部</a><p>支持中英文与离线阅读。</p><div class="creator-credit"><span class="credit-lead">由</span> <strong>Jiacheng Zheng</strong><span class="credit-suffix"> 制作</span> <a href="https://karcen.github.io/zhengjiacheng.github.io/" target="_blank" rel="noopener"><strong>联系我</strong></a></div></footer></main>
+<aside class="on-this-page" aria-label="本页目录"><h2>本页目录</h2><nav><ol><li class="toc-level-2"><a href="ch26.html#the-equilibrium-map-and-the-quantity-being-differentiated">均衡映射与求导对象</a></li><li class="toc-level-2"><a href="ch26.html#residuals-approximation-and-an-economic-accuracy-budget">残差、近似与经济精度预算</a></li><li class="toc-level-2"><a href="ch26.html#finite-perturbations-and-controlled-differentiation">有限扰动与受控求导</a></li><li class="toc-level-2"><a href="ch26.html#automatic-derivatives-fixed-points-and-binding-constraints">自动导数、不动点与有效约束</a></li><li class="toc-level-2"><a href="ch26.html#how-approximation-errors-enter-estimation-and-policy">近似误差如何进入估计与政策</a></li><li class="toc-level-2"><a href="ch26.html#surrogates-and-the-accuracy-of-the-final-decision">代理与最终决策精度</a></li><li class="toc-level-2"><a href="ch26.html#sec:26-short-core">均衡曲率与政策决策精度</a></li><li class="toc-level-2"><a href="ch26.html#further-reading">延伸阅读</a></li><li class="toc-level-2"><a href="ch26.html#exercises:ch26">习题</a></li><li class="toc-level-2"><a href="ch26.html#bibliography">参考文献</a></li></ol></nav></aside></div><p class="visually-hidden" id="reader-status" role="status" aria-live="polite"></p></body></html>

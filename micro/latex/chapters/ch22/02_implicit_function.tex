@@ -1,0 +1,107 @@
+The observed market shares stay fixed while a BLP preference parameter changes. Mean utilities must move to keep the model's shares equal to those observations. The share-matching equation defines that response implicitly. The implicit function theorem\idx{implicit function theorem} computes its local derivative from the solved residual and the Jacobians\idx{jacobian} of that residual.
+
+
+Let $F: \R^n \times \R^d \to \R^n$ be continuously differentiable
+in a neighborhood of $(x^*, \theta^*)$, and suppose $F(x^*, \theta^*) = 0$.
+If the Jacobian $\frac{\partial F}{\partial x}$ evaluated at $(x^*, \theta^*)$ is nonsingular,
+then there exists a continuously differentiable function $x^*: \Theta \to \R^n$
+defined in a neighborhood of $\theta^*$ such that $F(x^*(\theta), \theta) = 0$ for all
+$\theta$ near $\theta^*$. The derivative of this function is
+\begin{equation}
+    \frac{dx^*}{d\theta} = -\underbrace{\left(\frac{\partial F}{\partial x}\right)^{-1}}_{\text{solution response}}
+                             \underbrace{\frac{\partial F}{\partial \theta}}_{\text{direct residual shift}}
+    \label{eq:ift-derivative}
+\end{equation}
+where both Jacobians are evaluated at $(x^*(\theta), \theta)$.
+
+\begin{proof}
+Write the reference root as $(x_0,\theta_0)$ and set $A=F_x(x_0,\theta_0)$, where $A$ is $n\times n$ and invertible. Define
+\[
+ G_\theta(x)=x-A^{-1}F(x,\theta).
+\]
+At the reference point, $D_xG_{\theta_0}(x_0)=I-A^{-1}A=0$. Continuity of $F_x$ therefore supplies a closed ball $B_r(x_0)$ and a parameter neighborhood on which $\|D_xG_\theta(x)\|\le q<1$. The mean-value bound gives $\|G_\theta(x)-G_\theta(z)\|\le q\|x-z\|$ inside the ball. Shrink the parameter neighborhood until $\|G_\theta(x_0)-x_0\|\le(1-q)r$; then
+\[
+ \|G_\theta(x)-x_0\|\le q\|x-x_0\|+(1-q)r\le r.
+\]
+Thus the iteration stays in the ball. Its successive increments satisfy $\|x^{(k+1)}-x^{(k)}\|\le q^k\|x^{(1)}-x^{(0)}\|$, so their geometric sum is finite. Completeness gives a limit, and continuity makes that limit a fixed point. Two fixed points must satisfy $\|x-z\|\le q\|x-z\|$, hence are equal. Since $A$ is invertible, $G_\theta(x)=x$ is equivalent to $F(x,\theta)=0$.
+
+Bounded $D_\theta G$ on a smaller neighborhood gives a constant $L$ with
+\[
+ \|x^*(\theta+h)-x^*(\theta)\|\le
+ q\|x^*(\theta+h)-x^*(\theta)\|+L\|h\|.
+\]
+The root is therefore locally Lipschitz, with bound $\frac{L}{1-q}\|h\|$. Put $\Delta x=x^*(\theta+h)-x^*(\theta)$. The first-order expansion of the two zero residuals now gives
+\begin{align*}
+ 0&=F(x^*(\theta)+\Delta x,\theta+h)-F(x^*(\theta),\theta)\\
+  &=F_x\Delta x+F_\theta h+o(\|h\|),\\
+ \Delta x&=-F_x^{-1}F_\theta h+o(\|h\|).
+\end{align*}
+Here $F_\theta$ is $n\times d$, so the root Jacobian is $n\times d$. Nonsingularity persists locally. Continuity of $F_x$, $F_\theta$, the root and matrix inversion makes the displayed derivative continuous, completing the claim.
+\end{proof}
+
+Once the solution $x^*(\theta)$ is in hand, Equation~\eqref{eq:ift-derivative} computes
+its sensitivity to parameters by solving a linear system whose coefficient matrix
+is the Jacobian of $F$ with respect to $x$.
+
+
+In the \citet{BerryLevinsohnPakes1995} random-coefficients logit model, market shares
+$s(\delta, \theta)$ are functions of mean utilities $\delta$ and preference parameters
+$\theta$. The inversion step finds $\delta^*$ such that
+\begin{equation}
+    F(\delta, \theta) \equiv \underbrace{s(\delta, \theta)}_{\text{predicted shares}} - \underbrace{\hat{s}}_{\text{observed shares}} = 0,
+\end{equation}
+where $\hat{s}$ is the vector of observed market shares. By the IFT,
+\begin{equation}
+    \frac{d\delta^*}{d\theta} = -\underbrace{\left(\frac{\partial s}{\partial \delta}\right)^{-1}}_{\text{share-response correction}}
+                                  \underbrace{\frac{\partial s}{\partial \theta}}_{\text{direct preference effect}}.
+\end{equation}
+The Jacobian $\frac{\partial s}{\partial \delta}$ is the $J \times J$ matrix of share derivatives with respect to own and other mean utilities, which is available analytically from the logit formula.
+The Jacobian $\frac{\partial s}{\partial \theta}$ is the sensitivity of simulated shares
+to the preference parameters, also available analytically. Given the solution $\delta^*$,
+the IFT delivers the full Jacobian $\frac{d\delta^*}{d\theta}$ by factoring one coefficient matrix and solving for $d$ right-hand sides. Reusing the factorization saves repeated factorizations. Forming and solving the full Jacobian requires the stated number of right-hand sides.
+
+The outer optimizer uses this Jacobian. If the GMM criterion is
+$Q(\theta) = m(\theta)' W m(\theta)$ where $m(\theta)$ are moment conditions that
+depend on $\delta^*(\theta)$ and $W$ is fixed and symmetric, then
+\begin{equation}
+    \frac{dQ}{d\theta} = 2 \left(\frac{dm}{d\theta}\right)' W m(\theta),
+    \quad
+    \frac{dm}{d\theta} = \underbrace{\frac{\partial m}{\partial \delta} \frac{d\delta^*}{d\theta}}_{\text{through recovered utilities}}
+                       + \underbrace{\frac{\partial m}{\partial \theta}}_{\text{direct parameter effect}}.
+\end{equation}
+For $m\in\R^\ell$ and $\theta\in\R^d$, the total moment Jacobian is $\ell\times d$ and the criterion gradient is a $d$-component column vector. The two terms arise by differentiating each occurrence of $m$ in $m'Wm$; symmetry of $W$ makes them equal. A parameter-dependent weight adds the component $m'\frac{\partial W}{\partial\theta_k}m$ to the $k$th derivative.
+Each gradient evaluation costs one inner contraction (to find $\delta^*$) plus one
+linear solve (to find $\frac{d\delta^*}{d\theta}$), not $2d$ contractions as with finite
+differences.
+
+
+A scalar criterion $Q(x^*(\theta),\theta)$ does not require the full $n\times d$ solution Jacobian. With column gradients, the chain rule and $x_\theta^*=-F_x^{-1}F_\theta$ imply
+\[
+ \nabla_\theta Q=\partial_\theta Q-F_\theta^\top F_x^{-\top}\nabla_xQ.
+\]
+Solve the adjoint system\idx{adjoint system} $F_x^\top\lambda=\nabla_xQ$ once, then compute
+\[
+ \nabla_\theta Q=\underbrace{\partial_\theta Q}_{\text{direct criterion effect}}
+ -\underbrace{F_\theta^\top\lambda}_{\text{effect through the solved object}}.
+\]
+Here $\lambda\in\mathbb R^n$ and $F_\theta^\top\lambda\in\mathbb R^d$. This rearrangement reduces the number of right-hand-side solves for a scalar output, while still requiring the residual Jacobians or their products.
+
+In the logit bus model, the integrated value solves $V^*=T_\theta(V^*)$, where $T_\theta$ includes the log-sum-exp across actions and their controlled transitions. Define the nonlinear residual $F(V,\theta)=V-T_\theta(V)$. Then
+\begin{equation}
+ \frac{dV^*}{d\theta}=
+ \underbrace{[I-D_VT_\theta(V^*)]^{-1}}_{\text{dynamic propagation}}\underbrace{D_\theta T_\theta(V^*)}_{\text{direct Bellman effect}}.
+\end{equation}
+The sign is positive because $D_\theta F=-D_\theta T$. The coefficient matrix contains the derivative of the Bellman map, not the nonlinear operator itself. Solve the linear system and include both direct payoff and transition derivatives in the likelihood score. A fixed-policy linear value equation is a separate special case.
+
+
+In a static game, Nash equilibrium strategies $\sigma^*$ satisfy
+\begin{equation}
+    F(\sigma, \theta) \equiv \sigma - \underbrace{\text{BR}(\sigma, \theta)}_{\text{best response}} = 0,
+\end{equation}
+where $\text{BR}$ is a single-valued local best-response map. With a smooth map and a nonsingular residual Jacobian, the IFT applies on that solution branch. A general best-response correspondence cannot be differentiated as an ordinary function. In a Markov perfect equilibrium,
+the strategy profile and value function are jointly defined by a fixed-point system.
+The IFT generalizes to this joint system by stacking the equilibrium conditions
+and solving the resulting block-structured Jacobian.
+
+
+The IFT requires a smooth residual and a nonsingular $F_x$ on the local solution branch. Bifurcations can violate nonsingularity, and active-set changes can violate smoothness. Derivative amplification also depends on the directions loaded by $F_\theta$: zero loadings can leave a derivative finite as the minimum singular value becomes small. For the scalar residual $ax-\theta$ with $a>0$, the condition number is one and the derivative is $\frac{1}{a}$. Inspect inverse amplification and linear-solve residuals in declared units alongside the condition number. Equilibrium-derivative conditioning and statistical identification concern separate objects.

@@ -1,0 +1,371 @@
+\chapter{Fiscal policy and the composition of public spending}\label{ch:17}\chaptercode{17}
+
+\lettrine[lines=2]{A}{ dollar} alters the economy differently when it pays a public employee, purchases current goods, or builds infrastructure: hiring shifts workers between jobs and search queues, current purchases absorb today's output, and infrastructure accumulates into a productive stock for future dates. Given preferences and financing rules, these three categories follow distinct paths into employment and production, whereas an aggregate spending total sums them together and obscures composition.
+
+\begin{learningobjectives}
+\begin{itemize}
+\item Distinguish spending categories, financing instruments, and the economic decisions that connect them.
+\item Derive the marginal-utility condition behind public-private consumption complementarity.
+\item Explain public hiring, directed search, and public-capital channels in the two-sector model.
+\item Define comparable fiscal experiments and a budget-neutral reallocation without dividing by zero net spending.
+\end{itemize}
+\end{learningobjectives}
+
+\section{The fiscal experiment and its accounts}
+
+Under the source application's sample, identifying restrictions, calibration, and spending innovations,\footnote{From Meng lecture materials \citep{MengStructural2026}.} compare the empirical innovations with a calibrated two-sector search economy. The exercise follows public payroll, purchases, and spending reallocations through output and unemployment. Public payroll has the largest source-reported cumulative output response and unemployment reduction among the compared innovations. In the calibrated explanation, a household wealth effect and a change in match surplus jointly produce that ordering.
+
+The source structural vector autoregression (SVAR) supplies the empirical comparison, and its two-sector equilibrium supplies the search and service mechanisms. The independent analytical and Python teaching exercises below isolate selected channels with their own declared instruments, financing, and production rules.
+
+A payroll intervention specifies whether public wages, the number of public workers, or hours change. Each of these margins can raise the payroll bill. These changes have different implications for private job opportunities, public services, and the tax burden. The source's stochastic formulation specifies processes for public hours, public investment, and nonproductive purchases, together with a public wage premium and recruiting assumptions. Its payroll response is an equilibrium outcome of those choices. An exogenous payroll shock must therefore be mapped to a concrete instrument.
+
+
+
+Write private and public employment as $n_t^p$ and $n_t^g$, with hours per worker $h_t^p$ and $h_t^g$. Unemployment is $u_t=1-n_t^p-n_t^g$. An aggregate representation of the productive channels is
+\begin{align}
+ Y_t^p&=A_t^p(K_t^p)^{\alpha_p}(n_t^ph_t^p)^{1-\alpha_p}
+                         (K_t^g)^{\alpha_g},\label{eq:17-private-production}\\
+ C_t^g&=A_t^g(K_t^g)^\gamma(n_t^gh_t^g)^{1-\gamma}
+                            -\iota_gv_t^g,\label{eq:17-public-production}\\
+ K_{t+1}^g&=(1-\delta_g)K_t^g+I_t^g.\label{eq:17-public-capital}
+\end{align}
+Public capital is an external productive input for private firms when $\alpha_g>0$. Public services are net of recruiting resources paid in public goods in this representation. Public investment affects the next period's installed public capital, so a physical accumulation channel generally arrives with a lag.
+
+Let $W_t^g=w_t^gn_t^gh_t^g$ be public compensation and $G_t^c$ nonproductive purchases. A transparent lump-sum financing closure is
+\begin{equation}\label{eq:17-government-budget}
+ T_t=W_t^g+I_t^g+G_t^c+\mathcal B_t,
+\end{equation}
+where $\mathcal B_t$ denotes any government-financed unemployment transfers included in the household budget. Home-produced unemployment income enters household resources and the resource boundary. A government unemployment transfer enters the fiscal budget and its recipient's budget. Each specification assigns the receipt to its actual producer or payer once.
+
+Use a private-goods boundary that excludes home production, counts private recruiting in private goods, and deducts public recruiting from public services. Adding the household and government budgets cancels public wage payments and transfers. The consolidated constraint is
+\begin{equation}\label{eq:17-private-resources}
+ C_t^p+I_t^p+I_t^g+G_t^c+\iota_pv_t^p=Y_t^p.
+\end{equation}
+Public employment uses time that households could allocate to private production or leisure and produces services with utility value. The payroll bill records the payment associated with that allocation.
+
+National-account output also needs a convention. Some national accounts value public production using payroll expenditure. A model with public services measured in physical service units requires a valuation rule linking those services to the output aggregate. A reported output multiplier depends on that definition. A response of private market output and a response of total measured output need not rank policies identically.
+
+
+For the consolidation, let household private-goods receipts be private wages, public wages, private capital income, private profits, and a government transfer. The household spends those receipts on consumption, private investment, and its lump-sum tax. Private factor payments and profits sum to private output net of private recruiting costs. Substituting the government budget cancels the public wage bill and the transfer. The remaining uses of private output are private consumption, private investment, public investment, residual purchases, and private recruiting. These substitutions give equation~\eqref{eq:17-private-resources}.
+
+With lump-sum financing, complete income pooling, and fixed public employment and hours, a public-wage increase raises the government's financing need and the household's wage receipt by the same amount. The cancellation leaves consolidated private resources unchanged. Its behavioral effect requires a specified margin such as bargaining outside options, search allocation, hours, or the incidence of taxation. The consolidated constraint therefore counts public compensation through its financing and receipt, with the real labor allocation evaluated separately.
+
+The instrument behind a payroll movement can be made explicit by log differentiation. At positive baseline wage, employment, and hours,
+\begin{equation}\label{eq:17-rev-payroll}
+ \underbrace{d\log W^g}_{\text{payroll change}}
+ =\underbrace{d\log w^g}_{\text{wage margin}}
+ +\underbrace{d\log n^g}_{\text{employment margin}}
+ +\underbrace{d\log h^g}_{\text{hours margin}}.
+\end{equation}
+Each margin has its own economic equation. A wage-premium rule connects the first margin to private wages. The matching flow connects the second to recruiting and separation. An hours rule or hours optimality condition connects the third to labor intensity. Observing total compensation alone supplies one equation for these three changes. Employment and hours records therefore improve the mapping from the measured fiscal series to the structural intervention.
+
+A debt-financed version also needs a dated budget. Let $B_t$ be inherited real government debt, $R_t^B$ its gross contractual return during date $t$, and $E_t^g$ total primary expenditure including transfers. With taxes $T_t$, write $B_{t+1}=R_t^BB_t+E_t^g-T_t$. Define $D_0=1$ and $D_{t+1}=\frac{D_t}{R_t^B}$ for a deterministic positive return path. Multiply the budget at date $t$ by $D_{t+1}$ and sum through $H$. Adjacent debt terms cancel, giving
+\begin{equation}\label{eq:17-rev-pvbudget}
+ B_0=\underbrace{\sum_{t=0}^{H}D_{t+1}(T_t-E_t^g)}_{
+ \text{discounted primary surpluses}}
+ +\underbrace{D_{H+1}B_{H+1}}_{\text{terminal debt value}}.
+\end{equation}
+A solvency restriction sets the limiting terminal term to zero under the chosen financing experiment. Spending today then changes a dated tax burden or some other primary expenditure.
+
+Hold fiscal instruments, technology paths, and inherited stocks at their baseline values before introducing a shock. Evaluate household, firm, employment, and public-budget restrictions at the baseline allocation. Their residuals should vanish to the numerical tolerance. Add the expenditure change only after this comparison. The changed equations then locate the response's economic source and expose any simultaneous change in the budget convention.
+
+
+\section{Preferences and the value of public services}
+
+Take strictly positive private and public consumption, $C_t^p,C_t^g>0$, share $0<\phi<1$, elasticity $\zeta>0$, and consumption curvature $\sigma>0$. The household uses a constant elasticity of substitution (CES) aggregate
+\begin{equation}\label{eq:17-ces}
+ C_t=\left[\phi(C_t^p)^{\frac{\zeta-1}{\zeta}}
+ +(1-\phi)(C_t^g)^{\frac{\zeta-1}{\zeta}}\right]^{\frac{\zeta}{\zeta-1}},
+ \qquad 0<\phi<1,\quad\zeta>0,
+\end{equation}
+with the continuous Cobb--Douglas limit at $\zeta=1$. Consumption utility is $\frac{C_t^{1-\sigma}}{1-\sigma}$ for $\sigma\ne1$ and $\log C_t$ for $\sigma=1$, with work disutility entered separately.
+
+Set $\rho=\frac{\zeta-1}{\zeta}$ and $S=\phi(C^p)^\rho+(1-\phi)(C^g)^\rho$. For $\zeta\ne1$, the aggregate satisfies $C=S^{\frac1\rho}$. Its derivative is
+\[
+ C_{C^p}=\frac1\rho S^{\frac1\rho-1}\phi\rho(C^p)^{\rho-1}
+ =\phi C^{\frac1\zeta}(C^p)^{-\frac1\zeta}.
+\]
+The cancellation of $\rho$ is valid for this nonunit-elasticity case. Multiplying by $u'(C)=C^{-\sigma}$ gives equation~\eqref{eq:17-marginal-utility}. The logarithmic consumption-utility case uses $u'(C)=\frac1C$ and is included by setting $\sigma=1$. At $\zeta=1$, the continuous aggregate is $(C^p)^\phi(C^g)^{1-\phi}$; direct differentiation of that expression gives the same limiting marginal-utility formula.
+
+The chain rule therefore gives private marginal utility
+\begin{equation}\label{eq:17-marginal-utility}
+ \lambda_t=\phi(C_t^p)^{-\frac1\zeta}C_t^{\frac1\zeta-\sigma}.
+\end{equation}
+Define the contribution of public consumption to the CES aggregator in log derivatives as
+\[
+ s_t^{g,C}=\frac{(1-\phi)(C_t^g)^{\frac{\zeta-1}{\zeta}}}
+ {\phi(C_t^p)^{\frac{\zeta-1}{\zeta}}+(1-\phi)(C_t^g)^{\frac{\zeta-1}{\zeta}}}.
+\]
+Holding private consumption fixed gives
+\begin{equation}\label{eq:17-cross-derivative}
+ \frac{\partial\log\lambda_t}{\partial\log C_t^g}
+ =\left(\frac1\zeta-\sigma\right)s_t^{g,C}.
+\end{equation}
+Thus public services raise the marginal utility of private consumption precisely when $\sigma\zeta<1$. The product of the substitution elasticity and consumption curvature determines the sign. At equality the marginal utility is locally independent of public services, and above it the sign reverses.
+
+In the source search equilibrium, the partial marginal-utility response enters the worker's continuation value and the wage bargain. Private consumption, taxes, wages, and the outside option then adjust together.
+
+
+
+
+At fixed private consumption, the public-service elasticity in equation~\eqref{eq:17-cross-derivative} isolates the service margin. For a joint consumption change, $d\log C=s^{p,C}d\log C^p+s^{g,C}d\log C^g$ and the two positive contribution shares sum to one,
+\begin{align}\label{eq:17-rev-full-marginal}
+ d\log\lambda={}&\underbrace{\left[-\frac1\zeta+
+ \left(\frac1\zeta-\sigma\right)s^{p,C}\right]d\log C^p}_{
+ \text{private-consumption contribution}}\\
+ &+\underbrace{\left(\frac1\zeta-\sigma\right)s^{g,C}
+ d\log C^g}_{\text{public-service contribution}}.\nonumber
+\end{align}
+Equation~\eqref{eq:17-cross-derivative} holds the first quantity fixed. Along an equilibrium response, private consumption also moves, and its contribution can reinforce or offset the service contribution. The sum in this display is the total marginal-utility response. Subtracting the measured private-consumption contribution recovers the public-service contribution.
+
+Strictly concave utility in consumption provides a useful check on signs. With positive consumption and $\sigma>0$, increasing private consumption lowers its marginal utility under the regular CES specification. The public cross derivative can have either sign because it combines substitution inside the aggregate with declining marginal utility of the aggregate itself. At $\sigma\zeta=1$, the exponent on $C$ in $\lambda$ vanishes, giving $\lambda=\phi(C^p)^{-\frac1\zeta}$. Public services then disappear from that particular marginal utility. They retain their direct utility and production roles.
+
+For an exact teaching comparison, take $\phi=\frac12$, $C^p=C^g=1$, and $\sigma=1$. The public contribution share is one half. When $\zeta=\frac12$, the elasticity of $\lambda$ with respect to public services is $\frac12$. When $\zeta=2$, it is $-\frac14$. These are derivatives at a common constructed allocation with the same curvature of aggregate utility. The calculation fixes the sign channel before employment, private consumption, or taxes respond. It can be reproduced directly from the derivative and supplies a target for a finite-difference check of a utility routine.
+
+Let an additional hour carry fixed utility cost $\nu_h>0$ and express that cost in private-consumption units as $\frac{\nu_h}{\lambda}$. With that utility cost held fixed, its elasticity with respect to public services is the negative of the public-service elasticity of $\lambda$. For the case $\sigma\zeta<1$ established above, more services reduce this consumption-equivalent cost. The wage bargain and vacancy equation then incorporate that changed work cost through the worker surplus. The complete equilibrium calculates the simultaneous effects on the wage, taxes, and job arrival probabilities.
+
+For the service channel, specify the quantity households value and the production mapping from public inputs to that service. Payroll expenditure contains wages as well as employment and can move differently from service quantity. Compare service, consumption, hours, and sectoral employment responses under the stated mapping. These records distinguish a utility channel from the future production supplied by public capital more closely than output alone.
+
+
+\section{Search, payroll, and match surplus}
+
+The source stochastic model allows unemployed workers to choose which sector to search. Let $s_t^g$ be the share searching publicly, with $s_t^p=1-s_t^g$. A teaching representation of sectoral matching is
+\begin{equation}\label{eq:17-matching}
+ m_t^i=\eta_i(s_t^iu_t)^{\mu_i}(v_t^i)^{1-\mu_i},\qquad
+ p_t^i=\frac{m_t^i}{s_t^iu_t},\qquad
+ q_t^i=\frac{m_t^i}{v_t^i},\quad i\in\{p,g\}.
+\end{equation}
+Here $p_t^i$ is a job-finding probability conditional on searching in sector $i$, and $q_t^i$ is a vacancy-filling probability. The discrete-time specification must keep these quantities between zero and one. Estimated durations and matching rates need conversion to the model period before calibration.
+
+With separations and new matches becoming employed next period, one consistent law is
+\begin{equation}\label{eq:17-employment}
+ n_{t+1}^i=(1-\lambda_i)n_t^i+m_t^i,
+ \qquad u_{t+1}=1-n_{t+1}^p-n_{t+1}^g.
+\end{equation}
+Alternative within-period timing changes the law and the probability interpretation. A mass-conservation check is essential when moving from per-searcher probabilities to aggregate job flows.
+
+Let $J_t$ be the value of an operating private job and $\Delta_t^i$ the worker's employment surplus in sector $i$, both in compatible consumption-value units. With household stochastic discount factor $M_{t,t+1}=\beta\frac{\lambda_{t+1}}{\lambda_t}$, free entry implies
+\begin{equation}\label{eq:17-free-entry}
+ \frac{\iota_p}{q_t^p}=\E_t[M_{t,t+1}J_{t+1}],
+\end{equation}
+when a vacancy posted at $t$ creates a productive job at $t+1$. An interior search allocation equates the expected gains from the two search destinations,
+\begin{equation}\label{eq:17-search-indifference}
+ p_t^p\E_t[M_{t,t+1}\Delta_{t+1}^p]
+ =p_t^g\E_t[M_{t,t+1}\Delta_{t+1}^g].
+\end{equation}
+Nash bargaining divides private match surplus between the firm and worker. Changes in public opportunities can alter both the allocation of search and the worker's bargaining outside option.
+
+With the matching elasticities, wage bargain, and payroll financing fixed, public vacancies attract searchers into the public queue. Some enter from unemployment and some leave private search. Public wages alter that queue's appeal, and the number of vacancies limits its new matches. Solving these movements together determines the private-employment effect. Total unemployment can fall while private employment also falls because workers and search effort have changed sectors.
+
+
+
+All three spending categories can create a wealth effect under lump-sum taxation. Higher present-value taxes reduce household resources, changing the value of nonwork and the willingness to supply labor or accept employment. In a matching model those changes affect surplus and vacancy creation. This mechanism differs from a demand effect generated by sticky prices; the two-sector model generates a labor-market response without nominal rigidity.
+
+Public payroll can have an additional channel when it expands productive public labor and public services. Under the positive cross-derivative condition, public services increase the marginal value of private earnings and can strengthen private match surplus. The source calls this the surplus channel. Its magnitude depends on how hours, employment, wages, and search respond, so a payroll increase caused solely by an uncompensated wage premium should not be assigned the same mechanism automatically.
+
+Public investment works through both production sectors after capital accumulates. It can increase public services through $\gamma$ and private productivity through $\alpha_g$. The resource cost arrives when investment is installed; productive benefits follow the accumulation path. A short-horizon comparison can favor payroll expansion because it assigns little weight to the later public-capital returns. A lower $\gamma$ or $\alpha_g$ weakens those productive channels; changing the investment efficiency or depreciation rate can alter the comparison as well.
+
+Nonproductive purchases use resources without directly adding public capital or services in this specification. Their effect then reflects financing, private responses, and equilibrium labor-market adjustment. The empirical mapping treats an expenditure category as nonproductive when the specified model assigns it this resource-only role. Health purchases, maintenance, or procurement can support services in practice, so mapping account categories into this residual requires scrutiny.
+
+
+The search allocation has a precise corner condition. Let $A_t^i$ denote the expected discounted employment surplus available after finding a sector-$i$ job, conditional on the household's information. For an interior choice, the two expected gains per searcher satisfy $p_t^pA_t^p=p_t^gA_t^g$. At a corner with no public search, the gain from entering the public queue must be weakly below the private gain, using the appropriate limiting arrival technology. A numerical routine that always imposes equality can generate a negative search share when one sector is unattractive. The inequalities belong to the economic problem before an equilibrium root is computed.
+
+At fixed unemployment and vacancies, public congestion supplies an adjustment mechanism. From the matching equation, $p^g=\eta_g(v^g)^{1-\mu_g}(s^gu)^{\mu_g-1}$. Taking its logarithm and differentiating with respect to $s^g$ yields $\frac{\partial\log p^g}{\partial\log s^g}=\mu_g-1<0$. The vacancy-filling probability is $q^g=\eta_g(s^gu)^{\mu_g}(v^g)^{-\mu_g}$, so its corresponding elasticity is $\mu_g>0$. Public search becomes less rewarding per searcher as more people join the queue, and public recruiting becomes more successful per vacancy. The two effects refer to different denominators and are consistent with the same aggregate matches.
+
+An announced public wage increase at fixed vacancies first changes the expected value of a public job. In a configuration with higher public worker surplus, unemployed workers redirect search toward the public queue. The falling public job-finding probability and the rising private job-finding probability then enter the interior indifference condition. Private firms also reconsider vacancies because their filling probability and bargained wage change. Computing the response with fixed private vacancies isolates congestion, and computing it with free entry adds recruiting behavior.
+
+Public employment and unemployment respond according to an accounting identity even before their signs are known. Since $u=1-n^p-n^g$, a local change obeys
+\begin{equation}\label{eq:17-rev-employment-decomposition}
+ -du=\underbrace{dn^g}_{\text{added public jobs}}
+ +\underbrace{dn^p}_{\text{private employment response}}.
+\end{equation}
+If public employment rises and private employment falls, total employment rises precisely when the public gain exceeds the private loss in absolute units. Reporting only unemployment leaves the sectoral movement unresolved.
+
+Goods and worker units must remain consistent in a match-surplus equation. A household value written in utility units must be divided by current marginal utility before it is added to a firm value in goods units. With uncertainty, a payoff in goods next period is discounted by $M_{t,t+1}=\beta\frac{\lambda_{t+1}}{\lambda_t}$. The factor includes both time preference and state-contingent marginal utility. Replacing it by $\beta$ imposes a constant marginal-utility ratio or a risk-neutral valuation convention. That restriction changes how fiscal risk affects vacancy values.
+
+Under a common baseline, hold services and productive stocks fixed while changing the present value of lump-sum taxes. This isolates the household resource effect. Hold taxes and private consumption fixed to trace the service cross derivative into worker surplus. Then change public investment and follow its installed stock into production. Solving the full equilibrium combines the channels and their interactions. The separate experiments identify the marginal mechanisms behind that combined allocation.
+
+
+\section{Comparable multipliers and reallocations}
+
+For a spending experiment $j$, use compatible output and expenditure level units and choose positive weights $d_h$ over horizon $H$. The weights can be unity, fixed discount factors, or model-based present-value weights. With a nonzero cumulative expenditure change, define
+\begin{equation}\label{eq:17-multiplier}
+ \mathcal M_j(H)=
+ \frac{\sum_{h=0}^H d_h\Delta Y_{t+h}^{(j)}}
+      {\sum_{h=0}^H d_h\Delta G_{t+h}^{(j)}},
+ \qquad d_h>0.
+\end{equation}
+The choice $d_h=1$ gives the undiscounted cumulative ratio. Converting log responses with their steady-state levels gives output per expenditure unit; a ratio of unscaled log responses gives an elasticity ratio. An unemployment response also needs units, such as percentage points per spending change equal to one percent of baseline GDP.
+
+For sufficiently small changes around a common equilibrium and financing rule, the linear comparison describes the local response. For a permanent composition reform, solve the path of capital, search incentives, and taxes under the new policy. Evaluate service and leisure changes with output along that path. This defines the allocation and welfare comparison for the specified size of reform.
+
+\begin{example}[A budget-neutral shift]\label{example:17-reallocation}
+Suppose the first-order cumulative output effects per unit of a common dated spending profile are $m_W,m_I,m_C$. Move an amount $a>0$ from residual purchases to payroll, holding investment fixed. The net spending change is zero and the cumulative output change is
+\begin{equation}\label{eq:17-reallocate}
+ \Delta Y^{\mathrm{cum}}=a(m_W-m_C).
+\end{equation}
+The gain per unit reallocated is $m_W-m_C$. A multiplier formed by dividing by the net aggregate spending change is undefined because that denominator is zero.
+\end{example}
+
+The source reallocation experiment changes the composition of an aggregate expansion and compares its effectiveness. One can report the multiplier of that expansion using its positive common aggregate denominator. For a pure composition reform, report output, employment, public services, and welfare changes per unit shifted. These definitions prevent a mechanically large ratio from a nearly zero net-spending denominator.
+
+
+A vector representation clarifies the common scale needed for comparisons. Let $x_h=(W_h^g,I_h^g,G_h^c)^{\mathsf T}$ contain expenditure changes in goods units and let $y_h$ be an output change. Around one equilibrium, suppose linear response matrices $\Psi_j$ satisfy
+\begin{equation}\label{eq:17-rev-convolution}
+ y_h=\sum_{j=0}^{h}\Psi_j x_{h-j}.
+\end{equation}
+The row $\Psi_j$ has three entries, one for each dated fiscal input under the same financing rule and announcement convention. A one-unit payroll change at one date and a permanent one-unit annual payroll increase are different vectors of inputs whose cumulative responses combine different columns and horizons of the same linear map, separating an instrument's persistence from its contemporaneous technological effect.
+
+For an expenditure category $j$ with baseline share $\bar G_j$ and output $\bar Y$, a log response $\widehat G_{j,h}$ corresponds locally to $\bar G_j\widehat G_{j,h}$. The output response in level units is $\bar Y\widehat Y_h$. With common weights $d_h$, the multiplier is therefore
+\[
+ \frac{\bar Y\sum_h d_h\widehat Y_h}
+ {\bar G_j\sum_h d_h\widehat G_{j,h}}.
+\]
+The ratio $\frac{\bar Y}{\bar G_j}$ supplies the unit conversion. When profiles differ across categories, use each dated level profile in the denominator or rescale them to a declared common present value. A policy ranking should then report the resulting output gain and its time horizon in the same units.
+
+A nonlinear composition reform has a useful local remainder. Let $Q(W,I,C)$ be a twice continuously differentiable output statistic and let a reform shift $a$ from purchases to payroll. Along direction $v=(1,0,-1)^{\mathsf T}$, Taylor's theorem gives
+\[
+ Q(x+av)-Q(x)=a\nabla Q(x)^{\mathsf T}v
+ +\frac{a^2}{2}v^{\mathsf T}H_Q(x+\xi av)v,
+ \qquad 0<\xi<1.
+\]
+The first term is the difference of marginal category effects. The second includes the interaction created by changing the allocation. If the Hessian norm is bounded by $L$ on the reform segment, the absolute first-order error is at most $La^2$ because $\|v\|^2=2$.
+
+Under a fixed utility function and policy population, the welfare account follows real resources through the transition and its continuation. Public services can enter utility directly, and public employees give up leisure or private production to provide them. The calculation values these benefits and costs together with financing. An output multiplier measures production per spending unit. The welfare criterion determines how that production and its associated services enter the policy ranking.
+
+
+\section{Productive investment in a teaching economy}
+
+In the fixed-labor Ramsey economy, let $Y_t=A_tK_t^\alpha(K_t^g)^\omega$ produce private output and hold total government purchases at $\bar G$. Allocate share $s_t$ to investment, giving $I_t^g=s_t\bar G$ and residual purchases $(1-s_t)\bar G$. Both compositions subtract $\bar G$ from current private resources. Following investment into the public-capital stock then changes future production. This account isolates composition through the timing of productive services.
+
+An increase in $s_t$ reallocates the same current purchase total toward a different future productive stock. Its response depends on $\omega$, public depreciation, the permanence of the share change, and households' saving adjustment. The household's private-capital Euler equation determines how the additional future output is allocated between consumption and saving.
+
+The companion figure applies this fixed-purchases design to the public-capital timing and composition mechanism. The source two-sector model supplies the public-employment, directed-search, and CES-service analysis.
+
+
+The Ramsey teaching economy supplies a fully specified optimizing saving margin. With log private consumption utility, fixed labor, positive consumption, and a known policy sequence, choose private capital to maximize $\sum_{t\geq0}\beta^t\log C_t$ subject to
+\begin{align}\label{eq:17-rev-teaching-system}
+ C_t+K_{t+1}&=A_tK_t^\alpha(K_t^g)^\omega
+ +(1-\delta)K_t-\bar G,\\
+ K_{t+1}^g&=(1-\delta_g)K_t^g+s_t\bar G.\nonumber
+\end{align}
+The first equation counts public purchases once. The second allocates a subset of those purchases to a productive stock. A Lagrange multiplier on private resources gives $\lambda_t=\frac1{C_t}$. Differentiating with respect to next private capital and using its marginal product next period gives
+\begin{equation}\label{eq:17-rev-teaching-euler}
+ \underbrace{\frac1{C_t}}_{\text{utility cost of saving}}
+ =\underbrace{\beta\frac1{C_{t+1}}
+ \left[\alpha A_{t+1}K_{t+1}^{\alpha-1}(K_{t+1}^g)^\omega
+ +1-\delta\right]}_{\text{discounted marginal return}}.
+\end{equation}
+The installed public-capital effect begins at $t+1$; the known future return can change current private saving at the announcement.
+
+With constant $A,s,\bar G$ and $0<\delta_g<1$, the public steady state is $\bar K^g=\frac{s\bar G}{\delta_g}$. The private Euler equation imposes a required marginal product $\bar r^K=\frac1\beta-1+\delta$. For $0<\alpha<1$ and $\bar r^K>0$, private steady capital is
+\[
+ \bar K=\left[\frac{\alpha A(\bar K^g)^\omega}{\bar r^K}
+ \right]^{\frac1{1-\alpha}}.
+\]
+Positive consumption additionally requires $A\bar K^\alpha(\bar K^g)^\omega-\delta\bar K-\bar G>0$. These restrictions establish a feasible steady state before a transition starts. Differentiating its log capital with respect to the investment share yields $\frac{d\log\bar K}{d\log s}=\frac{\omega}{1-\alpha}$. This long-run derivative holds total purchases fixed in levels and differs from a fixed-spending-share experiment in which purchases change with output.
+
+The public-capital path itself has an exact convolution. For an initial stock and a known investment sequence,
+\[
+ K_t^g=(1-\delta_g)^tK_0^g+
+ \sum_{j=0}^{t-1}(1-\delta_g)^{t-1-j}I_j^g.
+\]
+The first term carries the inherited stock and the sum carries dated installation. A permanent increase $\Delta I^g$ from date zero produces $\Delta K_t^g=\frac{\Delta I^g}{\delta_g}[1-(1-\delta_g)^t]$. The formula supplies an independent check of the public stock update alongside a numerical private-saving solution.
+
+For the deterministic teaching experiment, hold purchases at $0.18$ of baseline output and change the investment share from $0.2$ to $0.4$. Use public-capital elasticity $0.08$ and depreciation $0.06$. Solve production and saving over the stated finite horizon and calculate utility on that same path. The figure displays the transition and the utility statistic reports its finite-horizon difference. A lifetime target requires a terminal continuation assessed at the chosen tail accuracy.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{../results/figures/fiscal_composition.pdf}
+\caption{Independent Ramsey public-capital illustration with fixed total purchases. The public-investment share rises from 0.2 to 0.4; total purchases equal 0.18 of baseline output, public-capital elasticity is 0.08, and public depreciation is 0.06. The independent teaching calibration isolates the productive public-capital channel.}\label{fig:17-fiscal}
+\end{figure}
+
+
+\section{Identification and Python execution}
+For fiscal observations, \citet{BlanchardPerotti2002} use institutional information to separate automatic tax and spending responses from innovations. \citet{Ramey2011} dates expenditure news to account for anticipations before purchases occur.
+
+
+Before interpreting spending innovations, establish when each category was announced and implemented. An investment authorization can precede construction expenditure, and a payroll decision has its own hiring schedule. Automatic stabilizers can move recorded spending with output. Apply the source's timing restrictions to those category-specific records. The innovation comparison then has the surprise interpretation supported by its information design.
+
+Calibration adds separate restrictions. Matching employment shares and durations disciplines some combinations of matching efficiency, separation, and recruiting behavior. It does not independently identify every bargaining and preference parameter. Targeted steady-state moments should be separated from untargeted comovement and response profiles. Private-public search shares, wage gaps, and spending responses supply additional implications for a model calibrated to unemployment.
+
+Sensitivity analysis of the ranking varies its governing inputs: the utility cross derivative, public-capital productivity, vacancy responses, and financing. For each country, horizon, and spending definition, resolving the model under the corresponding channels gives the policy comparison supported by that specification.
+
+
+
+Begin with a small stock-flow teaching model that evolves private and public employment and public capital. Specify the matching timing, enforce employment adding to one, and verify job-finding probabilities remain feasible. Choose a declared payroll instrument, such as public vacancies. Use the wage rule, employment flows, and hours rule to calculate the remaining payroll components jointly. Calculate the implied spending path from the resulting allocation.
+
+Next evaluate \eqref{eq:17-cross-derivative} over a grid of $(\sigma,\zeta)$ and check it against finite differences of the utility function. Implement separate payroll, investment, and purchases profiles with identical present-value scale. Report private output, measured total output under a stated valuation, unemployment, and public services. This independent adaptation isolates the selected spending mechanisms.
+
+Finally construct a balanced reallocation and verify its budget identity date by date. Compare the nonlinear reform with the first-order difference formula for successively smaller reallocations. Extend the horizon to reveal the public-capital effect, and vary the financing closure. A useful report shows which ranking survives those changes and which result depends on the maintained complementarity or public-hiring assumption.
+
+
+A fiscal innovation in recorded expenditure combines identification and measurement choices. Let $\varepsilon_t^j$ be a proposed category-$j$ shock. A causal impulse requires it to be unpredictable from the relevant predecision information and independent of contemporaneous omitted structural disturbances under the identifying restriction. Recorded expenditure can implement an earlier authorization, respond automatically to activity, or arrive after households learn the policy. A shock dated by disbursement and a shock dated by news therefore condition on different information. The expenditure classification and announcement convention enter before a multiplier is interpreted.
+
+One concrete research design uses an external series $z_t$ with nonzero covariance with the targeted fiscal innovation and zero covariance with the other contemporaneous structural shocks. In a local linear response, the covariance of $z_t$ with output and expenditure can identify a relative response under those exclusions. If the proxy also covaries with productivity news, that ratio includes another mechanism. Recording the proxy's construction, release date, and possible direct channels gives the exclusion an assessable economic content. The standard error measures sampling precision; the proxy's construction and economic channels support the exclusion restriction.
+
+The calibrated model contributes a different restriction: all parameters and equilibrium equations jointly predict the output, employment, service, and fiscal paths after a declared shock. Matching a single cumulative multiplier leaves many possible transmission mechanisms. A more informative assessment checks the private-public employment split, the timing of investment and capital, private consumption, and the service response under the same shock scale. An unfavorable response in one of these objects identifies a specific missing restriction or mechanism. The response should remain in the same reporting table and units as the favorable output fit.
+
+The Python workflow follows those dependencies. First solve and verify the baseline budgets, private Euler equation, public-capital law, and worker adding-up identities for the selected model. Then specify one intervention, its information date, and its financing path. Save the full dated inputs and outputs. Convert log responses to goods units before cumulative aggregation, and retain the denominator used for every reported multiplier. For a composition change, record gross category changes and verify their sum date by date.
+
+
+
+The measurement design for a fiscal comparison can be written as a sequence of explicit maps. Let recorded category expenditure be $x_t^{obs}$, an underlying policy instrument be $z_t$, and the model allocation be $q_t$. A measurement equation $x_t^{obs}=h(q_t,z_t)+\nu_t$ connects the instrument to the data. The equilibrium equations connect the same instrument to output, services, and employment. When payroll is recorded, $h$ includes wage, hours, and employment multiplication. When investment is recorded, $h$ states whether expenditure is an authorization, a payment, or installed capital. The observation error $\nu_t$ represents a declared discrepancy with units and a probability law.
+
+A structural vector autoregression supplies a statistical description before an economic shock is named. Let reduced-form innovations satisfy $u_t=B\varepsilon_t$, with orthonormal structural innovations under the maintained covariance convention. The reduced-form covariance identifies $BB^{\mathsf T}$. For any orthogonal matrix $O$, the matrix $BO$ has the same covariance because $OO^{\mathsf T}=I$. A label such as a payroll shock therefore requires restrictions that select an economically meaningful column. Timing restrictions, sign restrictions, or an external proxy impose different information on this factorization. Their sampling precision and their economic plausibility are separate parts of the inference.
+
+The response denominator needs the same identified innovation as the numerator. Suppose the selected shock raises output by $b_Y$ and payroll by $b_W$ on impact, both measured in level units. The impact multiplier is $\frac{b_Y}{b_W}$ when $b_W\ne0$. Scaling the shock multiplies both loadings by the same constant and leaves the ratio unchanged. Rotating the structural innovation generally changes the ratio because it changes the economic mixture. For regularly estimated individual loadings, a small denominator can amplify their joint uncertainty in the ratio.
+
+Persistence is another source of differences in cumulative multipliers. In a constructed scalar response, let output from a category follow $\Delta Y_h=a\rho_Y^h$ and spending follow $\Delta G_h=b\rho_G^h$, with $a,b>0$ and $0\leq\rho_Y,\rho_G<1$. With no discounting, the infinite cumulative ratio is $\frac ab\frac{1-\rho_G}{1-\rho_Y}$. The impact ratio is $\frac ab$. The two can rank categories differently if their propagation and spending persistence differ. The calculation isolates a horizon effect without introducing an additional service or recruiting mechanism. Empirical comparisons therefore report both the fiscal path and the output path.
+
+The household wealth effect also depends on the tax exposure assigned to workers. Under complete income pooling and lump-sum financing, all members internalize the same aggregate resource loss. With separate uninsured households, the worker receiving a new public wage and the taxpayer financing it can have different marginal propensities to consume and different search incentives. A model can introduce that heterogeneity by assigning tax liabilities and wage receipts across initial household states and solving each budget. Aggregating the resulting responses uses their population weights. A single representative-budget cancellation remains an accounting result and no longer determines each household's cash flow.
+
+A welfare comparison can be organized around the same marginal equations. Let the utility effect of a small reform be $dU=u_p\,dC^p+u_g\,dC^g-\nu_{n^p}\,dn^p-\nu_{n^g}\,dn^g$, with hours and capital effects included in the relevant total derivatives. Dividing by private marginal utility converts this expression to private-consumption units. The service term then has marginal value $\frac{u_g}{u_p}$, and the employment terms have their own shadow costs. A positive output response supports a welfare gain only through this complete allocation calculation under the chosen welfare weights. The expression supplies a precise list of the quantities needed for that judgment.
+
+The public-production technology gives one way to connect payroll to service value. At fixed public capital and productivity, gross public services are proportional to $(n^gh^g)^{1-\gamma}$. A log increase in employment contributes $(1-\gamma)d\log n^g$ to gross services and an equal log increase in hours contributes the same amount. A wage increase at fixed labor input contributes zero to that production derivative. Recruiting costs then subtract from net services under the stated public-goods convention. These equations explain why a compensation series can move strongly with a small service change, and which extra employment and hours data can identify the difference.
+
+Computational comparisons should preserve these mappings when a parameter changes. Varying the CES elasticity requires recalculating marginal utility and bargaining values at the new allocation. Varying public depreciation requires a new public steady stock and a new transition endpoint. Varying the wage premium requires the resulting payroll path and financing. Holding an old derived object fixed after changing its primitive replaces the intended model with an inconsistent set of equations.
+
+A final comparison table can therefore organize rows by intervention and columns by gross category expenditure, private output, public services, private employment, public employment, unemployment, and the declared utility statistic. Each column has a defined unit and horizon. The table's role is to expose the consequences of one solved intervention across the mechanisms that enter its interpretation. A ranking based on a stated criterion follows after these common conditions and measurements have been established.
+
+
+
+A central-difference check can verify the public-service derivative without fitting a model. Evaluate marginal utility at $C^g(1+\epsilon)$ and $C^g(1-\epsilon)$ with private consumption and parameters fixed, take the log difference, and divide by the corresponding log change in public consumption. Reduce positive $\epsilon$ over a range that avoids floating-point cancellation. The resulting ratio should approach \eqref{eq:17-cross-derivative}. Repeating at parameters on either side of $\sigma\zeta=1$ checks the sign boundary directly. The calculation concerns a utility routine, so its agreement with the formula is a numerical verification of that declared function.
+
+The same separation applies to productive capital. Feed the public-investment profile into the accumulation law and compare the numerical stock path with the exact convolution. Then feed the verified stock into the private-production derivative at fixed private inputs. Finally solve saving and labor under the complete chosen equilibrium.
+
+Once payments have been classified, financing specified, and decisions traced into a common statistic, spending composition becomes a defined fiscal comparison. Chapter~\ref{ch:18} carries these accounts into history. Inherited capital and employment meet complete policy paths, and the announcement determines when households and firms begin to adjust.
+
+
+\section{Further reading}
+
+\citet{EstebanPretelMengTanaka2022} study a related deterministic application for Japan with a different policy experiment and labor-market structure; Chapter~\ref{ch:18} develops that distinction.
+
+\section{Exercises}\label{exercises:ch17}
+\begin{exercise}[The complementarity restriction]\label{ex:17-1}\exercisetag{D}{2}
+Derive \eqref{eq:17-marginal-utility} and \eqref{eq:17-cross-derivative}. Determine the cross-derivative sign when $\sigma=1$, $\zeta=2$, and explain why a CES elasticity below one alone does not establish a positive marginal-utility channel.
+\end{exercise}
+\begin{exercise}[Matching and search allocation]\label{ex:17-2}\exercisetag{D}{2}
+Derive job-finding and vacancy-filling probabilities from \eqref{eq:17-matching}. With fixed public vacancies and unemployment, how does a rise in the public-search share affect each probability? Explain the adjustment needed for an interior search equilibrium.
+\end{exercise}
+\begin{exercise}[Capital timing]\label{ex:17-3}\exercisetag{D}{2}
+Starting from a steady state, increase public investment by one unit at date zero and leave later investment unchanged. Derive the public-capital response at each horizon and its first-order contribution to private output when all other private inputs are held fixed. Explain what this partial calculation omits.
+\end{exercise}
+\begin{exercise}[Budget-neutral reform]\label{ex:17-4}\exercisetag{D}{2}
+Let a fixed aggregate expansion $G$ have payroll share $s_W$, investment share $s_I$, and purchases share $1-s_W-s_I$, with first-order cumulative effects $m_W,m_I,m_C$. Derive its aggregate multiplier and its change when $\frac aG$ is shifted from purchases to payroll. Compare this with the pure reallocation experiment and its appropriate denominator.
+\end{exercise}
+
+\begin{exercise}[Consolidation and public wages]\label{ex:17-5}\exercisetag{D}{1}
+A household receives private factor income $Y^p-\iota_pv^p$, public wages $W^g$, and a government transfer $\mathcal B$. Its expenditure is $C^p+I^p+T$. The government satisfies $T=W^g+I^g+G^c+\mathcal B$. Derive the consolidated goods constraint. Increase $W^g$ by $a$ at fixed public employment and output under this lump-sum closure. Determine the change in consolidated resources and name a behavioral margin needed for a real allocation response.
+\end{exercise}
+\begin{exercise}[A permanent composition reform]\label{ex:17-6}\exercisetag{D}{2}
+In the public-capital teaching economy, total purchases are fixed at $\bar G>0$. At date zero the investment share changes permanently from $s_0$ to $s_1$. Starting at the original public steady state, derive $K_t^g$ and the long-run elasticity of private capital with respect to $s$. State the positive-consumption condition and explain why the date-zero private-capital stock stays fixed.
+\end{exercise}
+\begin{exercise}[An annotated service derivative]\label{ex:17-7}\exercisetag{D}{1}
+Take $\phi=\frac12$, $C^p=C^g=1$, and $\sigma=1$. Calculate the public-service elasticity of private marginal utility at $\zeta=\frac12$, $1$, and $2$. Let a unit of work have fixed utility cost $d>0$. Derive the service elasticity of its private-consumption equivalent. Explain which variables are held fixed in these calculations.
+\end{exercise}
+\begin{exercise}[A fiscal path and its present value]\label{ex:17-8}\exercisetag{D}{2}
+Let government debt obey $B_{t+1}=RB_t+E_t-T_t$, with constant $R>1$, $B_0=0$, and a no-Ponzi restriction. A one-unit spending increase occurs only at date zero; taxes adjust only at date $H\geq0$. Find that tax change. A second experiment moves $a$ units from one spending category to another at each of several dates with unchanged aggregate expenditure. Determine its change in the present-value financing requirement and explain the mechanisms that can produce a nonzero output response.
+\end{exercise}
+
+\chapteranswers{17}

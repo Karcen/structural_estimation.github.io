@@ -1,0 +1,29 @@
+{
+  "adaptation": "Known-parameter heterogeneous1200-person MNL utilities; independent two-choice recomputation.",
+  "baseline_shares": [
+    0.400510063947539,
+    0.44432340462302156,
+    0.15516653142943904
+  ],
+  "remaining_shares": [
+    0.7046629043524882,
+    0.29533709564751176
+  ],
+  "diversion_gains": [
+    0.30415284040494855,
+    0.14017056421807278
+  ],
+  "odds_error": 1.7763568394002505e-15,
+  "gain_identity_error": 1.6653345369377348e-15,
+  "conservation_error": 3.3306690738754696e-16,
+  "aggregate_proportional_comparison": [
+    -0.03623076605661635,
+    0.03623076605661618
+  ],
+  "exercise": "6.13",
+  "seed": 20261618,
+  "evidence": "Simulated data",
+  "canonical": "Retained repository version and original outputs are separate.",
+  "source_sha256": "117d7f9e4714b5adfd2e026d39e526cf5341b1dcf03b3d10e5686c68968feee8",
+  "runtime_seconds": 0.0007217919919639826
+}

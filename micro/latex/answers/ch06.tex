@@ -1,0 +1,165 @@
+\Needspace{10\baselineskip}
+\section{Chapter 6: Model assessment, validation, and counterfactual scope}
+\label{answers:ch06}
+
+\begin{referenceanswer}{6.1}[Facts and maintained restrictions]
+Aggregate fitted shares are targeted facts because the alternative-constant score forces their match. Person-level IIA odds are a model restriction; their response to an omitted fare or removal experiment is an untargeted implication that an observed intervention can assess. A negative price coefficient is a baseline sign diagnostic if the estimator is unconstrained, or a maintained restriction if imposed. Carrying that same coefficient into a new environment is a policy-invariance premise. A fixed choice set is also an invariance premise for the price-only experiment. Thus the classification of the price sign depends on whether it was estimated freely or imposed; observing the sign in one environment supplies a different statement from maintaining the coefficient across environments.
+\end{referenceanswer}
+
+\begin{referenceanswer}{6.2}[Keeping both historical comparisons]
+The BART prediction exceeds the observed share by 0.2 percentage points, while the total-transit prediction exceeds its observed share by 2.9 percentage points. The first measures the new mode's total; the second measures a broader allocation of trips. Keeping both comparisons shows that success on the BART total coexists with a larger miss on a substitution margin relevant to fare and network policies. These aggregate discrepancies direct further investigation toward mode allocation and access heterogeneity. Isolating their cause requires conditional or intervention evidence beyond the two totals in the historical record.
+\end{referenceanswer}
+
+\begin{referenceanswer}{6.3}[A policy environment held out from estimation]
+A random holdout predicts new observations from substantially the same environment as the training sample. An external validation environment changes a fare, market, year, or service arrangement while preserving a predeclared set of structural objects. For example, estimate on pre-reform person records, freeze the model, and predict mode shares and diversion following an independently imposed route-specific fare increase. Record population composition, concurrent service changes, available alternatives, and the outcome window. A credible comparison group or experimental design helps distinguish the fare response from concurrent shocks. Record the original prediction before using the new period to revise the model.
+\end{referenceanswer}
+
+\begin{referenceanswer}{6.4}[Completing the accounts]
+Expected receipts are \(\E[p_j\ind\{Y=j\}]=p_j\Prb(Y=j)\) when the fare is common, or the corresponding person-level average with heterogeneous fares. Profit subtracts operating and relevant fixed costs from all operator revenues. Social welfare combines rider welfare, operator surplus, government net revenue, and external effects under stated welfare weights. A rider's fare payment is revenue to another account; consistent aggregation counts the transfer once on each side so that it cancels, while resource costs remain. Receipts can rise with a fare increase even when riders lose welfare and profit or social welfare falls. Costs, subsidies, congestion, and the policy closure determine those further conclusions.
+\end{referenceanswer}
+
+\begin{referenceanswer}{6.5}[Precision conditional on the substitution model]
+Under the fitted MNL specification, independent-person resampling, stable money scale, and price-only closure, the simulated mean surplus change is \(-0.0601\), with percentile interval \([-0.0611,-0.0590]\). A second admissible substitution model changes the policy prediction despite fitting the estimation record. Report its target and sampling interval alongside the first model's result. The narrow first interval establishes conditional sampling precision; model disagreement locates uncertainty in a maintained substitution mechanism. State the sign or ordering that survives both models if one does, and identify the intervention evidence that could distinguish their target-relevant responses.
+\end{referenceanswer}
+
+\begin{referenceanswer}{6.6}[A matched total and a missed conditional share]
+Substituting \(\bar g_N(\widehat\theta_N)=0\) into the fit statistic gives \(F_N=\varphi(0)\), its best value. This equality checks the estimating equations used to construct the estimate. For an untargeted example, let two equally sized access-distance groups have actual choice probabilities 0.8 and 0.2 for transit. A model with a common probability 0.5 matches the aggregate share exactly but misses both conditional shares by 0.3. Distance-conditioned observations assess a restriction absent from the aggregate-share criterion. If those group moments are subsequently included in estimation, their fit becomes targeted and a new assessment fact is needed.
+\end{referenceanswer}
+
+\begin{referenceanswer}{6.7}[An intervention that confronts IIA]
+The MNL probabilities satisfy
+\[
+\frac{P_{i0}}{P_{i2}}
+=\frac{\frac{\exp(V_{i0})}{\sum_j\exp(V_{ij})}}
+{\frac{\exp(V_{i2})}{\sum_j\exp(V_{ij})}}
+=\exp(V_{i0}-V_{i2}).
+\]
+Changing alternative 1's fare or removing that route therefore leaves these odds fixed for the same person and fixed attributes of 0 and 2. An independently imposed route-1 fare change or service closure can assess this implication using conditional choices or linked person records. Population composition, simultaneous attribute changes, and choice-set measurement must be accounted for. Aggregate share ratios can move even under individual IIA because the change reweights heterogeneous people's probabilities.
+\end{referenceanswer}
+
+\begin{referenceanswer}{6.8}[Reestimation is part of structural sensitivity]
+Apply the chain rule to the composite map \(a\mapsto\tau(\theta^*(a),a)\):
+\[
+\frac{d\tau}{da}=\tau_a+\nabla_\theta\tau^{\top}\theta_a^*.
+\]
+The direct term changes the outcome holding the fitted parameter fixed; the second term accounts for the parameter adjustment induced by reestimating under the changed assumption. If the criterion is smooth, the population solution is interior, and \(Q_{\theta\theta}\) is nonsingular, differentiating \(Q_\theta(\theta^*(a),a)=0\) gives \(\theta_a^*=-Q_{\theta\theta}^{-1}Q_{\theta a}\). Boundary changes, weak identification, and switches between minimizers can invalidate that derivative. In those cases compare fully reestimated scenarios or identified sets instead of treating the fixed-parameter derivative as the complete response.
+\end{referenceanswer}
+
+\begin{referenceanswer}{6.9}[The endogenous policy response]
+At a differentiable solution branch with fixed \(\theta\), differentiate \(F(z(e),e,\theta)=0\) to obtain \(F_z z_e+F_e=0\). Nonsingularity of \(F_z\) at the solution gives a locally unique differentiable branch and
+\[
+z_e=-F_z^{-1}F_e,\qquad
+\frac{dT}{de}=T_e+T_z z_e=T_e-T_zF_z^{-1}F_e.
+\]
+The implicit function theorem requires continuous differentiability near the solution and an interior domain on which these derivatives apply. Local uniqueness concerns this branch; other distant equilibria can still exist. At a singular Jacobian, an equilibrium switch, or an active constraint change, record the relevant selection or branch comparison rather than using the inverse formula.
+\end{referenceanswer}
+
+\begin{referenceanswer}{6.10}[The two compensation questions]
+The chapter defines signed compensating variation by \(V(e^1,y-\mathrm{CV})=V(e^0,y)\). Define equivalent variation with the same sign for a beneficial change by \(V(e^0,y+\mathrm{EV})=V(e^1,y)\). If \(V(e,y)=a(e)+\alpha y\) with the same \(\alpha>0\) across the two environments, both definitions give
+\[
+\mathrm{CV}=\mathrm{EV}=\frac{a(e^1)-a(e^0)}\alpha.
+\]
+With income effects, CV values the compensation at the post-policy environment while EV values it at the baseline environment. Their magnitudes generally differ. If an expenditure function \(m(e,u)\) exists, with \(u^k=V(e^k,y)\), the definitions become \(\mathrm{CV}=y-m(e^1,u^0)\) and \(\mathrm{EV}=m(e^0,u^1)-y\). A harmful intervention has negative values under this convention. Expected indirect utility comparisons should use the same ex ante timing and shock distribution in both environments.
+\end{referenceanswer}
+
+\begin{referenceanswer}{6.11}[A target can be unique across several structures]
+Let the admissible structures be \(s^A,s^B\), each with policy solutions \(z_1(s),z_2(s)\). Then the counterfactual set is
+\[
+\begin{split}
+\mathcal T_I(e^1)=\{&T(s^A,e^1,z_1(s^A)),\ T(s^A,e^1,z_2(s^A)),\\
+&T(s^B,e^1,z_1(s^B)),\ T(s^B,e^1,z_2(s^B))\}.
+\end{split}
+\]
+It contains at most four distinct values; the union collapses any coincidences. The target is point identified exactly when every admissible structure-solution pair produces the same value. For example, an accounting total fixed by a binding policy budget can be common across equilibria whose allocations differ. Selecting one optimizer endpoint supplies a point only when the identifying or equilibrium-selection restrictions justify discarding the other admissible pairs.
+\end{referenceanswer}
+
+\begin{referenceanswer}{6.12}[Verifying the full price-only record]
+The simulated baseline shares are \((0.3979,0.4459,0.1562)\); fitted shares match within \(4\times10^{-11}\). Under the 1.1 price multiplier, they become \((0.4178285079,0.4173003147,0.1648711774)\). The manifest records baseline receipts \(0.6212640791\), policy receipts \(0.6390951197\), mean surplus \(-0.0601079106\), median \(-0.0577289026\), and cross-sectional 5th and 95th percentiles \(-0.1158832601\) and \(-0.0126182169\). Its bootstrap interval for mean surplus is \([-0.0610683858,-0.0590379662]\), based on all 199 numerically accepted resamples. Check the shares add to one and recompute receipts as \(N^{-1}\sum_i p^1_{i1}P^1_{i1}\) and surplus from the individual log-sum differences divided by \(-\widehat\beta_p\). Cross-sectional welfare percentiles describe heterogeneous simulated people; bootstrap percentiles describe sampling variation of the mean under the maintained model. Retain this distinction when comparing the CSVs with the chapter's rounded numbers.
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Simulated data).} The separate 800-person record gives policy shares \((0.439601, 0.397776, 0.162623)\) and mean surplus \(-0.0576618\) artificial money units. Its 198 accepted whole-person resamples give mean-surplus interval \([-0.0629196, -0.0537167]\). Individual welfare quantiles remain distinct fields from this sampling interval. Seed \(20261617\). The fallback script and its retained output are listed in the \hyperref[repo:ch06]{Chapter~6 repository entry}, alongside the canonical calculation.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{6.13}[Removing alternative 1]
+For each person, renormalize the remaining probabilities:
+\[
+P_{i0}^{\mathrm{remove}}=\frac{P_{i0}}{1-P_{i1}},\qquad
+P_{i2}^{\mathrm{remove}}=\frac{P_{i2}}{1-P_{i1}}.
+\]
+Their odds are unchanged. Each recipient's gain is \(\frac{P_{ik}P_{i1}}{1-P_{i1}}\), for \(k=0,2\), and the two gains add to \(P_{i1}\). The retained MNL fit gives aggregate shares \((0.7023181248,0.2976818752)\) for alternatives 0 and 2. Their gains are \(0.3044181248\) and \(0.1414818752\), adding to the removed share \(0.4459000000\). The maximum person-level numerical odds discrepancy is about \(2.84\times10^{-14}\). Aggregate diversion need not be proportional to the original aggregate shares: individual heterogeneity enters through \(\frac{1}{1-P_{i1}}\) before averaging.
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Simulated data).} The separate known-parameter removal experiment has maximum person-level log-odds error \(1.77636\times10^{-15}\). Aggregate gains are \((0.304153, 0.140171)\); the JSON checks their conservation and compares aggregate proportional diversion with the heterogeneous person-level calculation. Seed \(20261618\). The fallback script and its retained output are listed in the \hyperref[repo:ch06]{Chapter~6 repository entry}, alongside the canonical calculation.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{6.14}[A correlated-shock teaching experiment]
+Declare a sample size, seed, covariate process, \(\beta\), and \(\sigma_c>0\). One design is
+\[
+U_{ij}=X_{ij}^{\top}\beta+\sigma_c\eta_i\ind\{j\in\{1,2\}\}
++\epsilon_{ij},
+\]
+with standard normal \(\eta_i\) independent of \(X_i\) and iid type-I extreme-value \(\epsilon_{ij}\). Generate choices under this law and estimate an iid MNL with free alternative constants. Its fitted aggregate shares still match through those constants. For an untargeted route removal, compare its predicted diversion with the generating model's probabilities integrated over \(\eta_i\), recomputing the conditional denominator after removal. The correlation between 1 and 2 generally changes substitution toward the surviving correlated alternative. Use independent evaluation draws or accurate quadrature, hold the population fixed, report moment and optimizer residuals, and repeat the experiment across recorded seeds. Label all records \textbf{Simulated data}; the strength and sign of a realized discrepancy depend on the declared attributes and shock scale.
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Simulated data).} Across five separate shared-shock samples, mean iid-MNL minus generating-model diversion differences are \((0.0261785, -0.0197025)\). The shared normal shock has scale 0.8; each iid model is reestimated. Independent 128/256-node integration gives maximum diversion refinement difference \(5.55112\times10^{-16}\). Targeted-share residuals, untargeted gains and failures remain separate. Seed \(20261619\). The fallback script and its retained output are listed in the \hyperref[repo:ch06]{Chapter~6 repository entry}, alongside the canonical calculation.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{6.15}[Closing service and receipts]
+An explicit teaching closure can set \(q_1^0=0\), add \(q_1\) to alternative 1's utility with coefficient \(\beta_q=1\), keep the other attributes fixed, and use the baseline receipts as \(\bar R_1\). Declare \(\gamma\in\{0,0.05,0.10\}\) and iterate
+\[
+q_1^{(n+1)}=\gamma\{R_1(p_1^1,q_1^{(n)})-\bar R_1\}.
+\]
+At the final iterate, report the actual residual \(|q_1-\gamma(R_1-\bar R_1)|\), shares, receipts, and log-sum surplus with service included. For this closure,
+\[
+\frac{\partial R_1}{\partial q_1}
+=\frac{1}{N}\sum_i p^1_{i1}\beta_q P_{i1}(1-P_{i1}),\qquad
+\left|\gamma\frac{\partial R_1}{\partial q_1}\right|
+\leq\frac{|\gamma\beta_q|}{4N}\sum_i p^1_{i1}.
+\]
+For the retained simulated sample the contraction bounds are \(0\), \(0.01925\), and \(0.03849\), respectively. Iteration from zero to a residual below \(10^{-12}\) gives
+\[
+\begin{array}{c|rrr}
+\gamma&\text{share 1}&\text{receipts}&\text{mean surplus}\\
+\hline
+0&0.4173003147&0.6390951197&-0.0601079106\\
+0.05&0.4174731499&0.6393607797&-0.0597527140\\
+0.10&0.4176512316&0.6396345049&-0.0593866184
+\end{array}
+\]
+The service indices are \(0,0.0009048350,0.0018370426\), with residuals \(0,6.08\times10^{-13},3.36\times10^{-14}\). At \(\gamma=0\), the result is exactly the price-only outcome. Positive \(\gamma\) links higher receipts to better service in this declared rule and changes demand in turn. These \(\gamma\) values and the service coefficient are imposed teaching assumptions; profit and a financed service response further require costs and an agency budget.
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Simulated data).} With known teaching coefficients, imposed \(\gamma=0,0.05,0.10\) gives service levels \((0, 0.000828155, 0.00168134)\) and mean surplus \((-0.0601019, -0.059789, -0.0594665)\). Maximum actual closure residual is \(5.54407\times10^{-13}\); bracketed-root and derivative checks are recorded. Costs and the agency budget are outside this imposed closure. Seed \(20261620\). The fallback script and its retained output are listed in the \hyperref[repo:ch06]{Chapter~6 repository entry}, alongside the canonical calculation.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{6.16}[Keeping the money scale inside the average]
+For a common coefficient \(\alpha=-\beta_p>0\), expected money-metric surplus is
+\[
+\frac{1}{N}\sum_i\frac{\log\sum_j e^{V^1_{ij}}-\log\sum_j e^{V^0_{ij}}}{\alpha}.
+\]
+For alternative declared values of \(\alpha\), state whether only the utility-to-money conversion is being varied with utilities fixed, or the price coefficient and hence both probability maps are being changed and, where appropriate, reestimated. These are different sensitivity exercises. With person-specific \(\alpha_i>0\), quasilinearity and a stable type-specific money coefficient give \(\mathrm{CV}_i=\frac{\Delta L_i}{\alpha_i}\) and average welfare \(N^{-1}\sum_i\frac{\Delta L_i}{\alpha_i}\). Replacing the denominator by \(\bar\alpha\) generally changes the result. For example, two people with \(\Delta L_i=1\) and \(\alpha_i=1,2\) have mean CV \(0.75\), compared with \(\frac{1}{1.5}=\frac{2}{3}\) from the mean denominator. With latent types, integrate each conditional log-sum difference divided by its own positive money coefficient. A distribution that admits nonpositive money coefficients needs a revised welfare model or support restriction before this calculation is meaningful.
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Simulated data).} The common-scale sweep explicitly holds utilities fixed. The separate positive-lognormal type experiment gives mean individual CV \(-0.061848\), versus \(-0.0611159\) with the mean denominator. The generated two-person check is \(0.75\) versus \(0.666667\); transfer identities and positive support are checked. Seed \(20261621\). The fallback script and its retained output are listed in the \hyperref[repo:ch06]{Chapter~6 repository entry}, alongside the canonical calculation.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{6.17}[A table whose columns answer different questions]
+Use one row per declared policy, specification, and closure. Record the point target and its units, the sampling interval, the model restrictions, the largest numerical refinement discrepancy, the invariance premises, and the equations solved for endogenous responses. For the retained 10\% price-only experiment, one row has mean surplus \(-0.0601079\) artificial money units; sampling interval \([-0.0610684,-0.0590380]\); iid MNL substitution; outer-tolerance discrepancy about \(3.45\times10^{-10}\) money units in Answer 5.15; stable tastes, money scale, population, and nonprice attributes; and externally imposed price with fixed service and choice set. Add separate rows for an admissible correlated-taste model or the service closure in Answer 6.15, with their own reestimation, sampling design, and diagnostics. If a closure parameter is imposed rather than estimated, identify it in that column. Comparing rows reveals structural disagreement; a sampling interval and a numerical error bound retain their own interpretations rather than becoming one omnibus interval.
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Simulated data).} The separately computed price-only and imposed-service rows give mean surplus \((-0.0656758, -0.063835)\) artificial money units, with 193 accepted bootstrap records. Their sampling intervals, iid-MNL restrictions, numerical discrepancies, invariance premises and closure equations occupy separate JSON columns. Both complete reestimation/closure pipelines and all refinement settings are retained. Seed \(20261622\). The fallback script and its retained output are listed in the \hyperref[repo:ch06]{Chapter~6 repository entry}, alongside the canonical calculation.
+\par\endgroup
+\end{referenceanswer}
+
+\answerexerciseslink{06}

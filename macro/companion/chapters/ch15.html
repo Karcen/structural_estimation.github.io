@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="Structural Estimation in Macroeconomics: Identification, Computation, and Policy Analysis. Full English text, solved exercises, and Python computational resources." ><title>An estimated real business cycle model | Structural Estimation in Macroeconomics</title>
+<link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script><script defer src="../assets/locale.js"></script><script defer src="../assets/reader.js"></script>
+</head><body class="reader-page" data-chapter="15"><a class="skip-link" href="#main">Skip to the text</a>
+<header class="mobile-bar"><button class="icon-button" data-open-nav aria-controls="reading-sidebar" aria-expanded="false">Contents</button><a href="../index.html">Macroeconomics</a><a href="../../interactive_html/index.html">Course</a><a class="language-switch" data-language-to="zh" lang="zh-Hans" hreflang="zh-Hans" href="../zh/chapters/ch15.html">中文</a></header>
+<aside class="reading-sidebar" id="reading-sidebar" aria-label="Book navigation">
+  <div class="sidebar-top"><a class="book-home" href="../index.html">Structural estimation <br><span>in macroeconomics</span></a><button class="nav-close icon-button" type="button" data-close-nav aria-label="Close book navigation">×</button></div>
+  <div class="sidebar-language"><a class="language-switch" data-language-to="zh" lang="zh-Hans" hreflang="zh-Hans" href="../zh/chapters/ch15.html">中文</a></div><label class="nav-search-label" for="nav-search">Find a chapter</label><input class="nav-search" id="nav-search" type="search" placeholder="Title or part" autocomplete="off" data-nav-search>
+  <p class="visually-hidden" role="status" data-nav-status></p><nav class="chapter-navigation" aria-label="Chapters"><details class="nav-part"><summary>Questions, measurement, and equilibrium</summary><ol><li data-nav-item data-search="Structural questions and policy experiments Questions, measurement, and equilibrium"><a href="ch01.html"><span class="nav-number">01</span><span>Structural questions and policy experiments</span></a></li><li data-nav-item data-search="Macroeconomic data and measurement Questions, measurement, and equilibrium"><a href="ch02.html"><span class="nav-number">02</span><span>Macroeconomic data and measurement</span></a></li><li data-nav-item data-search="Growth and dynamic optimization Questions, measurement, and equilibrium"><a href="ch03.html"><span class="nav-number">03</span><span>Growth and dynamic optimization</span></a></li><li data-nav-item data-search="Competitive equilibrium, welfare, and generations Questions, measurement, and equilibrium"><a href="ch04.html"><span class="nav-number">04</span><span>Competitive equilibrium, welfare, and generations</span></a></li><li data-nav-item data-search="Uncertainty and recursive macroeconomics Questions, measurement, and equilibrium"><a href="ch05.html"><span class="nav-number">05</span><span>Uncertainty and recursive macroeconomics</span></a></li></ol></details><details class="nav-part"><summary>Solving macroeconomic models</summary><ol><li data-nav-item data-search="Local solutions and determinacy Solving macroeconomic models"><a href="ch06.html"><span class="nav-number">06</span><span>Local solutions and determinacy</span></a></li><li data-nav-item data-search="Global methods and endogenous grids Solving macroeconomic models"><a href="ch07.html"><span class="nav-number">07</span><span>Global methods and endogenous grids</span></a></li><li data-nav-item data-search="Transition paths and occasionally binding constraints Solving macroeconomic models"><a href="ch08.html"><span class="nav-number">08</span><span>Transition paths and occasionally binding constraints</span></a></li></ol></details><details class="nav-part"><summary>Identification and statistical inference</summary><ol><li data-nav-item data-search="Identification in structural macroeconomics Identification and statistical inference"><a href="ch09.html"><span class="nav-number">09</span><span>Identification in structural macroeconomics</span></a></li><li data-nav-item data-search="Calibration, GMM, and simulated moments Identification and statistical inference"><a href="ch10.html"><span class="nav-number">10</span><span>Calibration, GMM, and simulated moments</span></a></li><li data-nav-item data-search="State-space models and the Kalman likelihood Identification and statistical inference"><a href="ch11.html"><span class="nav-number">11</span><span>State-space models and the Kalman likelihood</span></a></li><li data-nav-item data-search="Maximum likelihood and frequentist uncertainty Identification and statistical inference"><a href="ch12.html"><span class="nav-number">12</span><span>Maximum likelihood and frequentist uncertainty</span></a></li><li data-nav-item data-search="Bayesian estimation and posterior diagnostics Identification and statistical inference"><a href="ch13.html"><span class="nav-number">13</span><span>Bayesian estimation and posterior diagnostics</span></a></li><li data-nav-item data-search="Nonlinear filtering and particle methods Identification and statistical inference"><a href="ch14.html"><span class="nav-number">14</span><span>Nonlinear filtering and particle methods</span></a></li></ol></details><details class="nav-part" open><summary>Structural macroeconomic applications</summary><ol><li data-nav-item data-search="An estimated real business cycle model Structural macroeconomic applications"><a href="ch15.html" aria-current="page"><span class="nav-number">15</span><span>An estimated real business cycle model</span></a></li><li data-nav-item data-search="New Keynesian models and monetary policy Structural macroeconomic applications"><a href="ch16.html"><span class="nav-number">16</span><span>New Keynesian models and monetary policy</span></a></li><li data-nav-item data-search="Fiscal policy and the composition of public spending Structural macroeconomic applications"><a href="ch17.html"><span class="nav-number">17</span><span>Fiscal policy and the composition of public spending</span></a></li><li data-nav-item data-search="Deterministic policy experiments and Japan Structural macroeconomic applications"><a href="ch18.html"><span class="nav-number">18</span><span>Deterministic policy experiments and Japan</span></a></li><li data-nav-item data-search="Growth, development, and business cycle accounting Structural macroeconomic applications"><a href="ch19.html"><span class="nav-number">19</span><span>Growth, development, and business cycle accounting</span></a></li><li data-nav-item data-search="Search, matching, and labor market estimation Structural macroeconomic applications"><a href="ch20.html"><span class="nav-number">20</span><span>Search, matching, and labor market estimation</span></a></li></ol></details><details class="nav-part"><summary>Heterogeneity and distributional dynamics</summary><ol><li data-nav-item data-search="Incomplete markets and household heterogeneity Heterogeneity and distributional dynamics"><a href="ch21.html"><span class="nav-number">21</span><span>Incomplete markets and household heterogeneity</span></a></li><li data-nav-item data-search="Stationary distributions and aggregate transitions Heterogeneity and distributional dynamics"><a href="ch22.html"><span class="nav-number">22</span><span>Stationary distributions and aggregate transitions</span></a></li><li data-nav-item data-search="Aggregate risk and the Krusell--Smith method Heterogeneity and distributional dynamics"><a href="ch23.html"><span class="nav-number">23</span><span>Aggregate risk and the Krusell–Smith method</span></a></li><li data-nav-item data-search="Sequence-space methods and HANK Heterogeneity and distributional dynamics"><a href="ch24.html"><span class="nav-number">24</span><span>Sequence-space methods and HANK</span></a></li><li data-nav-item data-search="Firm dynamics, misallocation, and environmental policy Heterogeneity and distributional dynamics"><a href="ch25.html"><span class="nav-number">25</span><span>Firm dynamics, misallocation, and environmental policy</span></a></li></ol></details><details class="nav-part"><summary>Sensitivity, policy assessment, and reproducibility</summary><ol><li data-nav-item data-search="Derivatives, sensitivity, and surrogate models Sensitivity, policy assessment, and reproducibility"><a href="ch26.html"><span class="nav-number">26</span><span>Derivatives, sensitivity, and surrogate models</span></a></li><li data-nav-item data-search="Model assessment and policy uncertainty Sensitivity, policy assessment, and reproducibility"><a href="ch27.html"><span class="nav-number">27</span><span>Model assessment and policy uncertainty</span></a></li><li data-nav-item data-search="Reproducible structural macroeconomics Sensitivity, policy assessment, and reproducibility"><a href="ch28.html"><span class="nav-number">28</span><span>Reproducible structural macroeconomics</span></a></li></ol></details></nav>
+  <nav class="reference-navigation" aria-label="Reference material"><h2>Reference desk</h2><ul><li><a href="../appendices/mathematical-certificates.html">Mathematical certificates and their scope</a></li><li><a href="../appendices/computational-record.html">Computational experiments</a></li><li><a href="../appendices/python-guide.html">Using and modifying the Python companion</a></li><li><a href="../appendices/references.html">References</a></li><li><a href="../../interactive_html/index.html">Interactive course</a></li></ul></nav>
+</aside><button class="nav-scrim" data-close-nav aria-label="Close book navigation" tabindex="-1"></button>
+<div class="reader-layout"><main class="reading-main" id="main"><header class="chapter-heading" id="ch:15"><p class="chapter-identity">Chapter 15</p><h1>An estimated real business cycle model</h1><nav class="page-resources" aria-label="Page resources"><a href="../../book/Structural_Estimation_in_Macroeconomics.pdf#page=279" title="Open this material in the printed book">PDF p. 247</a> <a href="../answers/ch15.html">Reference answers</a> <a href="../../notebooks/02_rbc.ipynb" download>Python notebook</a> <a href="../../latex/chapters/ch15/main.tex">LaTeX source</a></nav></header>
+<article class="manuscript"><p>A household begins the quarter with installed capital, observes productivity and public purchases, and chooses consumption, hours, and next quarter’s capital, while firms hire its labor, rent its capital, and divide output across consumption, investment, and government use. The econometrician tracks these linked decisions into aggregate series and asks which shock parameters their comovement reveals.</p>
+<p>The equilibrium analysis of cyclical comovement builds on <span class="citation" data-cites="KydlandPrescott1982">Kydland and Prescott (<a href="#ref-KydlandPrescott1982" role="doc-biblioref">1982</a>)</span>. Once the two-shock RBC economy and its measurement law are specified, every candidate parameter vector yields household policies, a latent state transition, and an implied distribution for observed series. This chapter traces that pipeline from equilibrium conditions to Python execution, using simulated records to verify parameter recovery and historical records to conduct empirical estimation and forecast tests under explicit measurement assumptions.</p>
+<div class="learningobjectives">
+<div class="block-title">
+<p><strong>Learning outcomes</strong></p>
+</div>
+<ul>
+<li><p>Derive the RBC equilibrium and its interior steady state with explicit capital timing.</p></li>
+<li><p>Construct linear policy coefficients from labor, resource, and Euler restrictions.</p></li>
+<li><p>Distinguish simulated parameter recovery, externally calibrated inputs, and an observed-data illustration.</p></li>
+<li><p>Interpret estimated shock processes and impulse responses conditional on the model’s measurement and information assumptions.</p></li>
+</ul>
+</div>
+<h2 id="the-economic-experiment-and-its-provenance"><span class="section-number">15.1</span> The economic experiment and its provenance</h2>
+<p>The source calibration targets US moments. Its Bayesian experiment generates artificial observations and estimates the economy that produced them, using consumption growth and government-spending growth as measurements. Johannes Pfeifer’s original implementation is distributed with a GPL notice <span class="citation" data-cites="PfeiferDSGE">(<a href="#ref-PfeiferDSGE" role="doc-biblioref">Pfeifer n.d.</a>)</span>.</p>
+<p>The Python companion independently implements the equilibrium equations. Its default teaching baseline is stationary, retains endogenous hours and log leisure, and uses two AR(1) disturbances. The simulated recovery exercise uses measured log deviations of output, consumption, hours, and government spending with explicit positive measurement noise. The four-series log-deviation experiment uses a different measurement system from the source’s two growth series. A separate observed GDP-growth fit is a restricted empirical illustration whose data source, sample, and forecast design must be reported with its results.</p>
+<p>Keeping these objects separate clarifies what success means. A calibrated impulse response describes a mechanism at chosen inputs. Recovery from simulated data checks whether an estimation procedure can learn selected parameters when its model generates the sample. A fit to observed data evaluates a maintained economic and measurement specification against historical observations.</p>
+<p>At the beginning of date <span class="math inline">\(t\)</span>, predetermined capital <span class="math inline">\(k_t\)</span> is available. Households observe productivity <span class="math inline">\(z_t\)</span> and government spending state <span class="math inline">\(g_t\)</span>, then choose consumption <span class="math inline">\(c_t\)</span>, hours <span class="math inline">\(l_t\)</span>, and next-period capital <span class="math inline">\(k_{t+1}\)</span>. In the stationary baseline, preferences are <span class="equation-wrap"><span class="math-anchor" id="eq:15-preferences"></span><span class="math display">\[\begin{equation}
+\tag{15.1}
+ \E_0\sum_{t\geq0}\beta^t
+ \left[\frac{c_t^{1-\sigma}-1}{1-\sigma}
+       +\psi\log(1-l_t)+v(G_t)\right],
+\end{equation}\]</span></span> with the log limit for <span class="math inline">\(\sigma=1\)</span>. Public spending is taken as exogenous by the household and its utility contribution is additive. The budget and capital laws combine into <span class="equation-wrap"><span class="math-anchor" id="eq:15-budget"></span><span class="math display">\[\begin{equation}
+\tag{15.2}
+ c_t+k_{t+1}=w_tl_t+(r_t+1-\delta)k_t-T_t.
+\end{equation}\]</span></span> The government balances its budget with lump-sum taxes <span class="math inline">\(T_t=G_t\)</span>. There is no borrowing constraint that binds at the interior equilibrium under study.</p>
+<p>Competitive firms produce <span class="math inline">\(y_t=e^{z_t}k_t^\alpha l_t^{1-\alpha}\)</span> and pay marginal products, <span class="equation-wrap"><span class="math-anchor" id="eq:15-prices"></span><span class="math display">\[\begin{equation}
+\tag{15.3}
+ w_t=(1-\alpha)\frac{y_t}{l_t},\qquad
+ r_t=\alpha\frac{y_t}{k_t}.
+\end{equation}\]</span></span> The rental rate <span class="math inline">\(r_t\)</span> is a per-period capital payment. The Euler equation uses the one-period gross capital payoff <span class="math inline">\(r_{t+1}+1-\delta\)</span>.</p>
+<p>The equilibrium conditions are local first-order restrictions at an interior solution. A transversality condition and the relevant concavity and feasibility assumptions connect them to an optimal infinite-horizon allocation. The exact full-depreciation example provides a direct verification in a special case. The maintained local teaching model studies perturbations around a feasible deterministic steady state and checks the corresponding stable solution. Large reforms near time-endowment or consumption boundaries require a new nonlinear analysis of the economic domain.</p>
+<p>The household conditions can be derived from a dated marginal-utility multiplier. Let <span class="math inline">\(\lambda_t\)</span> be the multiplier on its goods budget after the current shocks are observed. At an interior consumption choice, differentiation gives <span class="math inline">\(\lambda_t=c_t^{-\sigma}\)</span>. At an interior hours choice, differentiation of <span class="math inline">\(\psi\log(1-l_t)\)</span> gives <span class="math inline">\(-\frac{\psi}{1-l_t}\)</span>, and differentiation of labor income gives <span class="math inline">\(\lambda_tw_t\)</span>. Their sum is zero, so <span class="math inline">\(\frac{\psi c_t^\sigma}{1-l_t}=w_t\)</span>. The restriction <span class="math inline">\(0&lt;l_t&lt;1\)</span> makes leisure and its marginal utility well defined.</p>
+<p>A marginal unit of installed capital chosen at <span class="math inline">\(t\)</span> costs one current good and pays <span class="math inline">\(r_{t+1}+1-\delta\)</span> next period. Differentiate with respect to <span class="math inline">\(k_{t+1}\)</span> before taking the conditional expectation. The Euler condition is <span class="math inline">\(\lambda_t=\beta\E_t[\lambda_{t+1}(r_{t+1}+1-\delta)]\)</span>. The information set contains the current productivity and spending states and the known transition laws. The household does not know the next standardized innovations. This timing explains why the future rental return appears inside the expectation and the installed capital choice is current information.</p>
+<p>The firm chooses its current inputs taking factor prices and productivity as given. Its profit is <span class="math inline">\(e^{z_t}k_t^\alpha l_t^{1-\alpha}-r_tk_t-w_tl_t\)</span>. Differentiation gives the marginal-product prices. Multiplying those prices by their inputs gives <span class="math inline">\(r_tk_t=\alpha y_t\)</span> and <span class="math inline">\(w_tl_t=(1-\alpha)y_t\)</span>. Their sum equals output under constant returns to scale. Substituting these payments and the balanced lump-sum tax into the household budget yields the resource constraint. The equilibrium therefore links optimal choices and goods accounting through the same production identity.</p>
+<p>The household first-order conditions and aggregate resource constraint are <span class="equation-wrap"><span class="math-anchor" id="eq:15-euler"></span><span class="math-anchor" id="eq:15-labor"></span><span class="math-anchor" id="eq:15-resource"></span><span class="math display">\[\begin{align}
+ c_t^{-\sigma}&amp;=\beta\E_t[c_{t+1}^{-\sigma}
+                       (r_{t+1}+1-\delta)],\tag{15.4}\\
+ \frac{\psi c_t^\sigma}{1-l_t}&amp;=w_t,\tag{15.5}\\
+ c_t+k_{t+1}-(1-\delta)k_t+G_t&amp;=y_t.\tag{15.6}
+\end{align}\]</span></span> A transversality condition excludes paths that satisfy local conditions by accumulating unused wealth indefinitely. The exogenous laws are <span class="equation-wrap"><span class="math-anchor" id="eq:15-shocks"></span><span class="math display">\[\begin{equation}
+\tag{15.7}
+ z_t=\rho_z z_{t-1}+s_z\varepsilon_{zt},\qquad
+ g_t=\rho_g g_{t-1}+s_g\varepsilon_{gt},\qquad
+ G_t=\bar G e^{g_t},
+\end{equation}\]</span></span> with independent standard normal innovations in the baseline. Correlated disturbances would require an additional covariance specification and would change shock attribution.</p>
+<p>Because the household takes <span class="math inline">\(G_t\)</span> as given, the additive term <span class="math inline">\(v(G_t)\)</span> drops out of private first-order conditions. Any parameter scaling only <span class="math inline">\(v(G_t)\)</span> therefore enters welfare calculations while remaining unidentified from private allocations—a direct example of why fitting an allocation law need not identify every input to a welfare ranking.</p>
+<p>Lump-sum taxation is likewise a substantive premise: households respond to the pure wealth effect of financing public purchases, without any marginal labor-income wedge in the intratemporal condition. Financing the same expenditure path with distortionary taxes introduces an additional marginal wedge, so fiscal multipliers from this baseline remain conditional on both lump-sum finance and the stated shock persistence governing the present-value resource drain.</p>
+<p>For instance, letting <span class="math inline">\(v(G)=\omega\log G\)</span> enter utility additively with exogenous <span class="math inline">\(G_t\)</span> leaves every private marginal condition and allocation rule invariant to <span class="math inline">\(\omega\)</span>. Although private quantities carry zero likelihood information about <span class="math inline">\(\omega\)</span>, a spending–welfare comparison still values public goods and must import that preference input from external evidence or an explicit social objective.</p>
+<h2 id="steady-state-and-the-growth-convention"><span class="section-number">15.2</span> Steady state and the growth convention</h2>
+<p>Normalize steady-state productivity to one. For target hours <span class="math inline">\(\bar l\)</span> and government share <span class="math inline">\(s_G\)</span>, the stationary steady state satisfies <span class="equation-wrap"><span class="math-anchor" id="eq:15-steady-capital"></span><span class="math-anchor" id="eq:15-steady-flows"></span><span class="math-anchor" id="eq:15-steady-psi"></span><span class="math display">\[\begin{align}
+ \bar r&amp;=\beta^{-1}-1+\delta,\qquad
+ \frac{\bar k}{\bar l}=\left(\frac\alpha{\bar r}\right)^{\frac{1}{1-\alpha}},
+ \tag{15.8}\\
+ \bar y&amp;=\bar k^\alpha\bar l^{1-\alpha},\quad
+ \bar G=s_G\bar y,\quad \bar i=\delta\bar k,\quad
+ \bar c=(1-s_G)\bar y-\delta\bar k,\tag{15.9}\\
+ \psi&amp;=(1-\alpha)\frac{\bar y}{\bar l}
+                \frac{1-\bar l}{\bar c^\sigma}.\tag{15.10}
+\end{align}\]</span></span> Positive consumption is a necessary feasibility check. Targeting hours through <span class="math inline">\(\psi\)</span> is a calibration restriction, so reproducing <span class="math inline">\(\bar l\)</span> is an accounting success. Hours fluctuations and their comovement with consumption remain model implications.</p>
+<p>For the log-consumption growth convention, the course uses <span class="math inline">\(\Gamma k_{t+1}=(1-\delta)k_t+i_t\)</span> with <span class="math inline">\(\Gamma=(1+n)(1+x)\)</span> and the Euler factor <span class="math inline">\(\frac\beta\Gamma\)</span>. The companion implements those transformed units. With nonlog utility, population weighting and consumption normalization have to be derived together before defining the Euler equation. The stationary default fixes the reference allocation for the curvature cases developed here.</p>
+<p>Timing differs in appearance across software. The original end-of-period variable named capital enters current production with a lag; here <span class="math inline">\(k_t\)</span> names the same economically predetermined stock directly. Relabeling is harmless when all equations change consistently. Production uses the capital installed before the current decisions; capital selected through the accumulation equation becomes available next period.</p>
+<p>The capital-hours ratio follows by inverting a positive marginal product. The steady Euler equation gives <span class="math inline">\(\bar r=\frac1\beta-1+\delta&gt;0\)</span> for the stated domain. Since <span class="math inline">\(\bar r=\alpha(\frac{\bar k}{\bar l})^{\alpha-1}\)</span>, raising <span class="math inline">\(\frac{\alpha}{\bar r}\)</span> to <span class="math inline">\(\frac1{1-\alpha}\)</span> gives the ratio. Output per hour is then <span class="math inline">\((\frac{\bar k}{\bar l})^\alpha\)</span>, and output, capital, and consumption levels scale with the target hours. This order lets the steady state be computed analytically before a dynamic root solver is called.</p>
+<p>Divide resources by output and use <span class="math inline">\(\frac{\bar k}{\bar y}=\frac{\alpha}{\bar r}\)</span>. The consumption share is <span class="equation-wrap"><span class="math-anchor" id="eq:15-rev-consumption-share"></span><span class="math display">\[\begin{equation}
+\tag{15.11}
+ \frac{\bar c}{\bar y}
+ =\underbrace{1-s_G}_{\text{output available privately}}
+ -\underbrace{\frac{\delta\alpha}{\bar r}}_{\text{replacement investment share}}.
+\end{equation}\]</span></span> Positive consumption therefore requires <span class="math inline">\(s_G&lt;1-\frac{\delta\alpha}{\bar r}\)</span>. This condition is more restrictive than <span class="math inline">\(s_G&lt;1\)</span> whenever replacement investment is positive. It can be checked using only calibrated inputs. A parameter candidate failing it has no positive steady consumption for this interior baseline and should be excluded before its logarithmic policy system is constructed.</p>
+<p>The hours target and leisure weight define a calibration relationship. Changing consumption curvature at a fixed hours target changes the implied <span class="math inline">\(\psi\)</span>. These alternative parameter pairs reproduce the same steady hours and need not reproduce its dynamic response. A counterfactual with fixed household preferences holds <span class="math inline">\(\psi\)</span> fixed and solves for the new steady hours after a permanent fiscal change. Retargeting the old hours through a new <span class="math inline">\(\psi\)</span> changes the preference specification and answers a different comparative exercise. This distinction matters when a convenient parameter object stores a target as a calibration input.</p>
+<p>For a small stochastic spending innovation around the reference steady state, all structural preference parameters remain fixed. The labor condition then allows current hours to respond through the wage and consumption movements. Government-purchases persistence affects the size of the anticipated wealth change and can alter that response. The baseline hours target selects the leisure weight once, and the response calculation holds that common preference specification fixed across dates.</p>
+<p>Before comparing implementations, map capital and investment to the same economic dates and growth-normalized units. The stationary baseline has no deterministic growth in its reference allocation. The source specification uses growth-adjusted accumulation and its corresponding Euler factor. Translating both definitions into common units makes their steady returns and policy coefficients comparable.</p>
+<h2 id="deriving-the-local-solution"><span class="section-number">15.3</span> Deriving the local solution</h2>
+<p>For the local labor condition, take a differential of the nonlinear condition in log coordinates. A positive <span class="math inline">\(X_t\)</span> has first-order deviation <span class="math inline">\(\widehat X_t=\frac{X_t-\bar X}{\bar X}\)</span>. Logging <span class="math inline">\(\frac{\psi c_t^\sigma}{1-l_t}=w_t\)</span> yields <span class="math inline">\(\sigma\widehat c_t+\frac{\bar l}{1-\bar l}\widehat l_t=\widehat w_t\)</span>, and the wage equation supplies <span class="math inline">\(\widehat w_t=z_t+\alpha\widehat k_t-\alpha\widehat l_t\)</span>. Collect the hours terms to obtain <span class="math inline">\(D_l\widehat l_t=z_t+\alpha\widehat k_t-\sigma\widehat c_t\)</span>, with positive coefficient <span class="math inline">\(D_l\)</span>. This calculation carries the leisure and wage responses into the same local restriction.</p>
+<p>Use hats for log deviations from the deterministic steady state. Linearizing production and the labor condition yields <span class="equation-wrap"><span class="math-anchor" id="eq:15-linear-labor"></span><span class="math display">\[\begin{equation}
+\tag{15.12}
+ \widehat y_t=z_t+\alpha\widehat k_t+(1-\alpha)\widehat l_t,
+ \qquad
+ \widehat l_t=\frac{z_t+\alpha\widehat k_t-\sigma\widehat c_t}{D_l},
+ \quad D_l=\alpha+\frac{\bar l}{1-\bar l}.
+\end{equation}\]</span></span> Differentiating the stated marginal disutility of hours gives the coefficient <span class="math inline">\(\frac{\bar l}{1-\bar l}\)</span>, connecting the hours target to the local aggregate response.</p>
+<p>Resource linearization uses level shares because the original equation adds goods quantities. Differentiating each positive steady-state quantity gives <span class="math inline">\(\bar c\widehat c_t+\bar k\widehat k_{t+1}-(1-\delta)\bar k\widehat k_t+\bar Gg_t=\bar y\widehat y_t\)</span>. The public-spending deviation is <span class="math inline">\(g_t\)</span> because <span class="math inline">\(G_t=\bar G e^{g_t}\)</span>. Dividing by <span class="math inline">\(\bar k\)</span> produces the first transition row. Omitting the level multipliers would treat equal percentage movements in consumption and capital as equal goods quantities and change the accumulation law.</p>
+<p>For the stationary baseline, linearized resources give <span class="equation-wrap"><span class="math-anchor" id="eq:15-linear-resource"></span><span class="math display">\[\begin{equation}
+\tag{15.13}
+ \bar k\widehat k_{t+1}=(1-\delta)\bar k\widehat k_t
+ +\bar y\widehat y_t-\bar c\widehat c_t-\bar Gg_t.
+\end{equation}\]</span></span> The Euler approximation has a different normalization. At the steady state, <span class="math inline">\(1=\beta(\bar r+1-\delta)\)</span>. The first-order marginal-utility changes give <span class="math inline">\(-\sigma\widehat c_t=\E_t[-\sigma\widehat c_{t+1}+\beta\bar r\widehat r_{t+1}]\)</span>. Rearranging yields <span class="math inline">\(\sigma\E_t(\widehat c_{t+1}-\widehat c_t)=\beta\bar r\E_t\widehat r_{t+1}\)</span>. Here <span class="math inline">\(\widehat r\)</span> is the log deviation of the rental payment, and its coefficient is its contribution to the gross payoff. The undepreciated-capital component is constant and has zero first-order change.</p>
+<p>The linearized Euler equation is <span class="equation-wrap"><span class="math-anchor" id="eq:15-linear-euler"></span><span class="math display">\[\begin{equation}
+\tag{15.14}
+ \sigma\E_t(\widehat c_{t+1}-\widehat c_t)
+ =\chi\E_t\left[z_{t+1}+(\alpha-1)\widehat k_{t+1}
+                      +(1-\alpha)\widehat l_{t+1}\right],
+ \quad \chi=\frac{\beta\alpha\bar y}{\bar k}.
+\end{equation}\]</span></span> The future rental-rate log deviation is multiplied by its share in the gross capital return. Replacing <span class="math inline">\(\chi\)</span> by one exaggerates the influence of rental-rate movements on consumption growth.</p>
+<p>Let <span class="math inline">\(x_t=(\widehat k_t,z_t,g_t)&#39;\)</span> and conjecture <span class="math inline">\(\widehat c_t=f x_t\)</span> for a row vector <span class="math inline">\(f\)</span>. Equation <a href="ch15.html#eq:15-linear-labor" data-reference-type="eqref" data-reference="eq:15-linear-labor" title="Printed PDF page 252">(15.12)</a> gives an hours coefficient row <span class="math inline">\(h(f)\)</span>, production gives <span class="math inline">\(j(f)\)</span>, and resources give the first row of a transition matrix <span class="math inline">\(A(f)\)</span>. Its other rows are <span class="math inline">\((0,\rho_z,0)\)</span> and <span class="math inline">\((0,0,\rho_g)\)</span>. All coefficient rows can be constructed explicitly from a conjectured consumption row <span class="math inline">\(f\)</span>. Write <span class="math inline">\(e_k=(1,0,0)\)</span>, <span class="math inline">\(e_z=(0,1,0)\)</span>, and <span class="math inline">\(e_g=(0,0,1)\)</span>. Define <span class="equation-wrap"><span class="math-anchor" id="eq:15-rev-hours-row"></span><span class="math display">\[\begin{align}
+ h(f)&amp;=\frac{\alpha e_k+e_z-\sigma f}{D_l},\tag{15.15}\\
+ j(f)&amp;=\alpha e_k+e_z+(1-\alpha)h(f),\nonumber\\
+ a_k(f)&amp;=(1-\delta)e_k+\frac{\bar y}{\bar k}j(f)
+       -\frac{\bar c}{\bar k}f-\frac{\bar G}{\bar k}e_g.\nonumber
+\end{align}\]</span></span> The transition matrix stacks <span class="math inline">\(a_k(f)\)</span>, <span class="math inline">\(\rho_ze_z\)</span>, and <span class="math inline">\(\rho_ge_g\)</span>. Each is a row with three columns. The rental row is <span class="math inline">\((\alpha-1)e_k+e_z+(1-\alpha)h(f)\)</span>. Substitution into the expected Euler equation gives three scalar restrictions on the three entries of <span class="math inline">\(f\)</span>. Products between <span class="math inline">\(f\)</span> and the transition give a nonlinear coefficient problem whose solution defines a linear state law.</p>
+<p>Substituting these objects into <a href="ch15.html#eq:15-linear-euler" data-reference-type="eqref" data-reference="eq:15-linear-euler" title="Printed PDF page 252">(15.14)</a> creates three coefficient restrictions: <span class="equation-wrap"><span class="math-anchor" id="eq:15-coefficient-euler"></span><span class="math display">\[\begin{equation}
+\tag{15.16}
+ \sigma[fA(f)-f]
+ -\chi\left[(\alpha-1,1,0)+(1-\alpha)h(f)\right]A(f)=0.
+\end{equation}\]</span></span> Solve these equations and select a solution with the required stability and equilibrium properties. Check the coefficient Euler residual, transition roots, and alternative admissible solutions separately. The residual evaluates the coefficient restriction and the root calculation evaluates stability of the selected equilibrium.</p>
+<p>The transition is <span class="math inline">\(x_{t+1}=Ax_t+B\varepsilon_{t+1}\)</span>, with shock loadings only in its exogenous-state rows. Capital is chosen at <span class="math inline">\(t\)</span> and is therefore known conditional on the full economic state at that date. A contemporaneous productivity innovation changes hours and output immediately; installed capital responds through later investment.</p>
+<p>The shock loading matrix has first row zero, second row <span class="math inline">\((s_z,0)\)</span>, and third row <span class="math inline">\((0,s_g)\)</span>. A newly arriving shock changes current productivity or purchases and current controls, and installed capital responds through decisions for the following date. Past shocks reach capital through the transition row and can give it positive stationary covariance. This interpretation provides an independent timing check on simulation and impulse-response arrays.</p>
+<p>The full-depreciation, log-utility benchmark below uses <span class="math inline">\(G=0\)</span> and has no log government-purchases measurement, so a four-series measurement row for <span class="math inline">\(\log G\)</span> is undefined there. A validation run should remove the fiscal measurement and its nonexistent shock parameter before using the exact case. The companion compares allocation identities on this boundary and evaluates the four-series likelihood on the positive-purchases interior domain.</p>
+<div class="example">
+<div class="block-title">
+<p><strong>Example 15.1 (Full depreciation and log utility).</strong></p>
+</div>
+<p><span id="example:15-exact" data-label="example:15-exact"></span> Set <span class="math inline">\(G=0\)</span>, <span class="math inline">\(\delta=1\)</span>, and <span class="math inline">\(\sigma=1\)</span>, and use exogenous Markov productivity. To derive the saving share, conjecture a value function whose capital coefficient is <span class="math inline">\(b\log k\)</span>. The Bellman equation gives <span class="math inline">\(b=\alpha(1+\beta b)\)</span>, hence <span class="math inline">\(b=\frac{\alpha}{1-\alpha\beta}\)</span>. Allocating output between <span class="math inline">\(c\)</span> and <span class="math inline">\(k&#39;\)</span> then gives saving share <span class="math inline">\(\frac{\beta b}{1+\beta b}=\alpha\beta\)</span>. The labor first-order condition delivers the stated constant hours.</p>
+<p>The resulting interior allocation is <span class="equation-wrap"><span class="math-anchor" id="eq:15-exact"></span><span class="math display">\[\begin{equation}
+\tag{15.17}
+ k_{t+1}=\alpha\beta y_t,\qquad
+ c_t=(1-\alpha\beta)y_t,\qquad
+ l_t=\frac{1-\alpha}{1-\alpha+\psi(1-\alpha\beta)}.
+\end{equation}\]</span></span></p>
+</div>
+<p>Capital creates a propagation channel here: log next-period capital depends on <span class="math inline">\(\alpha\log k_t\)</span> and current productivity. For these preferences and full depreciation, the labor condition fixes hours: the proportional income and consumption movements cancel from its two sides. The example provides an exact nonlinear check for a solution routine and shows why general statements about hours amplification must specify the depreciation and preference structure.</p>
+<p>For this allocation, <span class="math inline">\(\frac{y_{t+1}}{c_{t+1}}=\frac{1}{1-\alpha\beta}\)</span> holds at every future state. Substitute it into the Euler condition; the ratio cancels inside the conditional expectation. In the labor condition, wage and consumption scale with output in the same proportion, fixing hours. These direct substitutions verify the intertemporal and intratemporal decisions behind the exact policy.</p>
+<h2 id="measurement-recovery-and-identification"><span class="section-number">15.4</span> Measurement, recovery, and identification</h2>
+<p>The default simulated observation equation stacks log deviations of output, consumption, hours, and public spending: <span class="equation-wrap"><span class="math-anchor" id="eq:15-measurement"></span><span class="math display">\[\begin{equation}
+\tag{15.18}
+ y_t^{\mathrm{obs}}=Z(\theta)x_t+\nu_t,\qquad
+ Z=\begin{pmatrix}j(f)\\f\\h(f)\\0\ \ 0\ \ 1\end{pmatrix},
+ \qquad \nu_t\sim N(0,R),\quad R&gt;0.
+\end{equation}\]</span></span> Here <span class="math inline">\(R&gt;0\)</span> means positive definite. Its magnitude is an explicit assumption in the recovery exercise. The Kalman likelihood integrates over the latent state using a stationary initial covariance. Each proposed <span class="math inline">\((\rho_z,\rho_g,s_z,s_g)\)</span> requires a new equilibrium solution and a new stationary covariance.</p>
+<p>With preference and production parameters fixed and the measurement equation specified, observed purchases locate the fiscal process. Joint consumption, hours, and output responses then carry information separating the two disturbances. Check the rank and profile of that restricted observation law. The economic loadings and numerical diagnostics together establish the separation used in estimation.</p>
+<p>Historical expenditure categories also need a bridge to the model. Household durable purchases can resemble investment services. Recorded government consumption can contain labor compensation and other inputs to public production. The simple RBC resource equation uses one private consumption good and one exogenous absorption term. Reclassifying observed series without changing their definitions can break the accounting correspondence. A small observed-data exercise should state its chosen bridge and reserve broader national-account reconciliation for a model with the required categories.</p>
+<p>The original first-difference observation system can be constructed by augmenting the state with lagged levels. Differencing reduces low-frequency information and induces a different spectral pattern in both signal and measurement error. It is not equivalent to feeding growth data into a measurement matrix designed for log deviations. An observation definition must change together with its state-space representation.</p>
+<p>For a one-standard-deviation shock of type <span class="math inline">\(j\)</span>, the linear response of observations at horizon <span class="math inline">\(h\)</span> is <span class="math inline">\(ZA^hB e_j\)</span>, where <span class="math inline">\(e_j\)</span> is the corresponding unit vector. The shock scale is already in <span class="math inline">\(B\)</span>. Multiplying by another estimated standard deviation would scale it twice. For a one-percent technology innovation, replace that column normalization explicitly. Output log responses can be read as approximate percent deviations after multiplying by one hundred.</p>
+<p>A productivity improvement expands productive opportunities and shifts the return to work and saving, whereas higher government purchases absorb private resources and raise labor supply via a negative wealth effect under lump-sum finance, with exact magnitudes governed by shock persistence, labor preferences, and capital adjustment. <span class="citation" data-cites="KingRebelo1999">King and Rebelo (<a href="#ref-KingRebelo1999" role="doc-biblioref">1999</a>)</span> analyze consumption, investment, and technology-shock propagation in the RBC framework.</p>
+<figure id="fig:15-irf" data-latex-placement="tbp">
+<img src="../../results/figures/rbc_irf.svg" alt="Calibrated RBC impulse-response illustration from the independent Python solution. Responses follow the stated shock normalization and capital timing. They use the calibrated equilibrium and declared two-shock law." />
+<figcaption><strong>Figure 15.1.</strong> Calibrated RBC impulse-response illustration from the independent Python solution. Responses follow the stated shock normalization and capital timing. They use the calibrated equilibrium and declared two-shock law.</figcaption>
+</figure>
+<p>For stable <span class="math inline">\(A\)</span>, the stationary state covariance solves <span class="math inline">\(P=APA&#39;+BB&#39;\)</span>. It also has the series representation <span class="math inline">\(P=\sum_{j\geq0}A^jBB&#39;(A^j)&#39;\)</span>. Under independent measurement errors, the observation covariance is <span class="math inline">\(ZPZ&#39;+R\)</span> and its lag-<span class="math inline">\(h\)</span> covariance for <span class="math inline">\(h\geq1\)</span> is <span class="math inline">\(ZA^hPZ&#39;\)</span>. These formulas produce persistence, relative volatility, and cross-correlation targets without Monte Carlo simulation. Comparing them with long simulated samples provides an independent check on shock scaling and timing.</p>
+<p>Even though the contemporaneous row of <span class="math inline">\(B\)</span> for capital is zero, capital acquires positive stationary variance by accumulating past technology and spending shocks through the transition matrix. Setting capital’s stationary variance to zero simply because its impact loading vanishes discards that propagated history, just as mixing steady-state capital with stationary exogenous shocks produces an inconsistent initial joint distribution; stationary recovery experiments must therefore draw the full state vector from its joint invariant covariance.</p>
+<p>With independent structural disturbances, decompose <span class="math inline">\(BB&#39;=\sum_jb_jb_j&#39;\)</span>, where <span class="math inline">\(b_j\)</span> is a loading column. Solve <span class="math inline">\(P_j=AP_jA&#39;+b_jb_j&#39;\)</span> separately for each disturbance. Then <span class="math inline">\(P=\sum_jP_j\)</span> and <span class="math inline">\(ZP_jZ&#39;\)</span> gives its contribution to unconditional observation variance. Measurement noise contributes <span class="math inline">\(R\)</span> separately. This accounting makes it possible to see whether a fitted series is explained by the economic shocks or mostly by the imposed measurement discrepancy.</p>
+<p>For a forecast beginning from a known full state, the horizon-<span class="math inline">\(H\)</span> contribution of shock <span class="math inline">\(j\)</span> is <span class="math inline">\(\sum_{h=0}^{H-1}ZA^hb_jb_j&#39;(A^h)&#39;Z&#39;\)</span>. A real-time forecast from imperfectly observed data additionally contains uncertainty about the current state. Calling every component of that forecast uncertainty a future structural shock share would mix state learning with new innovations. The horizon and information set should accompany any variance decomposition.</p>
+<p>If shocks are correlated, off-diagonal covariance terms prevent a unique additive allocation to named disturbances without a further convention. An orthogonalization produces additive components conditional on a declared ordering or rotation. The course baseline’s independence assumption determines the additive attribution to its named shocks.</p>
+<p>The deterministic steady state used for linearization is not generally the mean of the stochastic nonlinear economy. Under nondegenerate zero-mean Gaussian log variation, exponentiation gives an expected level above the deterministic reference. A first-order solution intentionally discards the curvature terms that generate risk corrections to saving, welfare, and mean allocations. Use the first-order likelihood for local dynamics. Questions driven by risk corrections require a solution retaining those curvature terms.</p>
+<p>This matters when comparing calibrated shares with empirical averages. A ratio of steady-state investment to output, an average of realized investment-output ratios, and the ratio of average investment to average output are distinct objects. In a small-fluctuation teaching economy their difference follows the omitted nonlinear terms, whose size depends on the variance and curvature. The measurement and calibration convention should state which one supplies the target. Applying an HP filter to both observed and simulated levels introduces another object and should be incorporated into the comparison explicitly.</p>
+<p>The same limits govern policy counterfactuals. Small innovations in spending can be evaluated with the linearized law, whereas a large permanent rise in the government share shifts the reference steady state, alters every policy coefficient, and can approach feasibility limits where consumption turns negative or hours hit the time endowment—requiring re-solving the stationary allocation and, where necessary, a nonlinear transition path rather than scaling up a local impulse response.</p>
+<p>The estimated shock processes determine an observation distribution through both propagation and measurement. Productivity has a direct output loading and an indirect labor and saving effect. Purchases enter absorption and the fiscal measurement row. With the other structural parameters fixed, their distinct loadings and persistence patterns can distinguish the four selected shock parameters. Allowing unknown consumption curvature, a flexible preference disturbance, or unrestricted correlated observation errors enlarges the parameter space and can create weak or equivalent directions. The four-parameter likelihood uses the stated fixed curvature, shock structure, and measurement covariance.</p>
+<p>A one-standard-deviation impulse response uses the column of <span class="math inline">\(B\)</span> containing the shock scale. If the researcher wants a fixed one-percent technology movement, replace <span class="math inline">\(s_ze_z\)</span> by <span class="math inline">\(0.01e_z\)</span> at impact. If a fiscal multiplier is expressed in goods units, divide the output-level change by the purchases-level change using their separate steady-state scales. The ratio of log responses equals an elasticity and requires conversion by <span class="math inline">\(\frac{\bar y}{\bar G}\)</span>. At horizons where purchases are close to zero, accurate response paths can give an unstable horizon-specific ratio. A cumulative multiplier needs its horizon and discount convention stated explicitly.</p>
+<p>The unconditional variance decomposition follows linearity of the Lyapunov equation. If structural innovations are independent, each covariance <span class="math inline">\(P_j\)</span> generated by one loading column satisfies its own equation, and summing those equations gives the equation for <span class="math inline">\(P\)</span>. Uniqueness under stability gives <span class="math inline">\(P=\sum_jP_j\)</span>. The contribution to an observed scalar with loading row <span class="math inline">\(z_y\)</span> is <span class="math inline">\(z_yP_jz_y&#39;\)</span>. Its denominator for an observed variance share includes the measurement-noise variance if the target is the recorded series. A latent-output share uses a different denominator. The distinction determines whether the fitted model attributes most recorded fluctuation to economic shocks or observation discrepancy.</p>
+<p>Forecast variance decomposition has an additional information condition. From a known state, future shock contributions accumulate their squared impulse loadings. From a filtered state, uncertainty about current capital and productivity contributes <span class="math inline">\(ZA^HP_{t|t}(A^H)&#39;Z&#39;\)</span> at horizon <span class="math inline">\(H\)</span>. This inherited component is not a future innovation. A real-time policy exercise should retain it when the target is a forecast interval. A historical decomposition uses smoothed states and innovations and is conditional on later observations. Its interpretation belongs to a different information experiment.</p>
+<p>A first-order solution centers log deviations at a deterministic steady state. If a scalar log deviation is Gaussian with variance <span class="math inline">\(v\)</span>, exponentiating it gives an expected level multiplied by <span class="math inline">\(e^{\frac v2}\)</span>. This elementary calculation explains one source of difference between a deterministic reference level and a stochastic mean. A local first-order solution omits the risk correction that shifts the true nonlinear saving rule and steady distribution. Small-shock impulse responses can remain informative for local dynamics, and welfare or precautionary-saving conclusions driven by those omitted terms require a higher-order or global calculation.</p>
+<p>For a permanent reform, specify its magnitude, announcement date, and feasible consumption and hours domain before selecting a solution method. Hold primitive preferences fixed, solve the new stationary allocation, and recompute the policy coefficients and transition. A local method describes an interior change near its reference; a reform reaching consumption or time-endowment boundaries requires the corresponding nonlinear solution.</p>
+<h2 id="python-workshop-solve-simulate-estimate-assess"><span class="section-number">15.5</span> Python workshop: solve, simulate, estimate, assess</h2>
+<p>Start the workshop at the stationary allocation and check its nonlinear marginal conditions and resource account. Solve the local coefficient system and independently evaluate its resource and Euler residuals, together with the transition spectral radius. In the full-depreciation case, compare the policy with the analytical solution. Agreement establishes the equilibrium calculation before it enters the likelihood.</p>
+<p>Generate a stationary simulation with a recorded parameter vector, measurement covariance, and observation definition. Estimate the four shock parameters from several starts, retaining all final criteria and convergence statuses. Compare the estimate with the generating value in the context of finite-sample variation. Use repeated independent samples with reported Monte Carlo uncertainty to assess bias and interval coverage.</p>
+<p>For posterior or likelihood-based impulse-response bands, resolve the equilibrium at every parameter draw and preserve the shock units. Use untargeted moments and standardized innovations to check whether measurement error is concealing model discrepancies. A separate observed GDP-growth illustration should retain its documented data vintage and held-out forecast sample. Its one-series likelihood estimates the selected shock parameters conditional on fixed economic and measurement inputs.</p>
+<p>The workshop can use analytical moments to separate simulation and estimation errors. Compute the stationary covariance from the solved transition and the observation covariance from its loadings. A long simulated sample should approach those moments subject to Monte Carlo variation. The likelihood of a short sample can be compared with a direct multivariate Gaussian density built from the same covariance blocks. These checks validate the solved linear observation law independently of whether an optimizer recovers the generating shock parameters in one sample.</p>
+<p>Parameter recovery is inherently a repeated-sample property whenever claims concern bias or coverage. A single simulated dataset checks one draw from the solution, simulation, and estimation pipeline, whereas ordinary sampling noise can leave an estimate away from the true parameter even when the estimator is unbiased. Assessing coverage therefore requires simulating many independent samples, applying the identical optimizer and interval rule to each, and retaining failed runs in the denominator of the computational record.</p>
+<p>For the observed GDP application, the training transformation is part of the fitted model: estimate mean growth strictly on the training sample and hold that mean fixed when scoring held-out dates, assimilating each newly observed test quarter only for filtering the next forecast rather than recentering the sample. A benchmark autoregression must match the same information calendar and target definition. Revised historical vintages support retrospective holdout evaluation, whereas genuine real-time forecasting would require contemporaneous release vintages.</p>
+<p>Each experiment below uses its stated sample, prior, and observation system: a single maximum-likelihood run and a separate posterior simulation show the estimation chain on known generated records, independent repetitions assess bias and coverage, and the historical exercises fit the GDP-only and multiseries measurements and score held-out forecasts.</p>
+<h2 id="sec:15-numerical"><span class="section-number">15.6</span> Numerical evidence from recovery and historical forecasting</h2>
+<p>Under known simulated inputs, repeated estimation measures recovery, posterior behavior, and interval coverage. Under the historical measurement systems, fitting and held-out prediction evaluate the recorded economy. Follow the calculations in that order so the evidence for each conclusion remains visible. Appendix <a href="../appendices/computational-record.html#app:record" data-reference-type="ref" data-reference="app:record" title="Printed PDF page 511">B</a> records their computational and data provenance.</p>
+<h3 id="sec:15-mle"><span class="section-number">15.6.1</span> Maximum likelihood with simulated measurements</h3>
+<p>The recovery sample contains 240 simulated quarters. Output, consumption, hours, and government spending are observed as log deviations with independent Gaussian measurement noise of known standard deviation 0.0015 in each equation. With preferences, production parameters, and measurement variance fixed, the likelihood estimates <span class="math inline">\((\rho_z,\rho_g,s_z,s_g)\)</span>. Table <a href="ch15.html#tab:15-mle" data-reference-type="ref" data-reference="tab:15-mle" title="Printed PDF page 260">15.1</a> compares the estimates with the generating parameters.</p>
+<div class="center">
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table id="tab:15-mle">
+<caption>Shock-parameter recovery from 240 simulated RBC observations. Measurement noise and the remaining economic parameters are fixed at their generating values.</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: right;">Data-generating value</th>
+<th style="text-align: right;">MLE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\rho_z\)</span></td>
+<td style="text-align: right;">0.85000</td>
+<td style="text-align: right;">0.84237</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\rho_g\)</span></td>
+<td style="text-align: right;">0.70000</td>
+<td style="text-align: right;">0.69793</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(s_z\)</span></td>
+<td style="text-align: right;">0.00700</td>
+<td style="text-align: right;">0.00769</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(s_g\)</span></td>
+<td style="text-align: right;">0.01000</td>
+<td style="text-align: right;">0.00967</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>All three optimization starts reach the maximized log likelihood of approximately 3895.270. The persistence estimates are close to their generating values. The technology innovation scale is higher and the spending innovation scale is lower. Agreement across starts checks numerical maximization for this sample. The estimated vector and its differences from the generating values describe this 240-quarter sample under known measurement variance and four observed series.</p>
+<h3 id="sec:15-bayes"><span class="section-number">15.6.2</span> A posterior from a separate simulated sample</h3>
+<p>The Bayesian experiment independently generates 120 quarters using the same four measurements and known measurement-noise scale. The persistence priors are independent <span class="math inline">\(\operatorname{Beta}(8,2)\)</span> distributions conditioned on <span class="math inline">\(0&lt;\rho_i&lt;0.995\)</span>, for <span class="math inline">\(i\in\{z,g\}\)</span>. Independently, the log-scale priors are <span class="math inline">\(N(\log 0.007,0.5^2)\)</span> for <span class="math inline">\(\log s_z\)</span> and <span class="math inline">\(N(\log 0.01,0.5^2)\)</span> for <span class="math inline">\(\log s_g\)</span>, each conditioned on <span class="math inline">\(-10\leq\log s_i\leq-2\)</span>. The normal locations specify the distributions before truncation. The prior and Kalman likelihood are evaluated in the actual sampling coordinates.</p>
+<div class="center">
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table id="tab:15-bayes">
+<caption>Central 95-percent posterior intervals from the independent 120-quarter RBC simulation. The generating vector is <span class="math inline">\((0.85,0.70,0.007,0.010)\)</span> in the displayed parameter order.</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: right;">2.5%</th>
+<th style="text-align: right;">Median</th>
+<th style="text-align: right;">97.5%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\rho_z\)</span></td>
+<td style="text-align: right;">0.84190</td>
+<td style="text-align: right;">0.85502</td>
+<td style="text-align: right;">0.86608</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\rho_g\)</span></td>
+<td style="text-align: right;">0.68127</td>
+<td style="text-align: right;">0.75814</td>
+<td style="text-align: right;">0.81847</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(s_z\)</span></td>
+<td style="text-align: right;">0.00712</td>
+<td style="text-align: right;">0.00805</td>
+<td style="text-align: right;">0.00911</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(s_g\)</span></td>
+<td style="text-align: right;">0.00863</td>
+<td style="text-align: right;">0.00973</td>
+<td style="text-align: right;">0.01129</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>Four chains each retain 4,000 draws after 1,500 warmup iterations. Their maximum rank-normalized split <span class="math inline">\(\widehat R\)</span> is 1.00736 and minimum bulk effective sample size is approximately 1,031. Figure <a href="ch15.html#fig:15-posterior" data-reference-type="ref" data-reference="fig:15-posterior" title="Printed PDF page 262">15.2</a> displays persistence densities and the four technology-persistence traces. The diagnostics quantify exploration by the four chains for this simulated sample.</p>
+<p>In particular, the central interval for <span class="math inline">\(s_z\)</span>, approximately <span class="math inline">\([0.00712,0.00911]\)</span>, misses its generating value of 0.007. This full RBC likelihood also differs from Chapter <a href="ch13.html#ch:13" data-reference-type="ref" data-reference="ch:13" title="Printed PDF page 207">13</a>’s simpler example, where a simulated scalar shock process is fully observed.</p>
+<figure id="fig:15-posterior" data-latex-placement="tbp">
+<img src="../../results/figures/rbc_posterior.svg" alt="Full RBC posterior from 120 independently simulated quarters. The panels show posterior persistence densities and four retained chains for technology persistence. These are simulated-data estimates under declared priors and fixed measurement noise." />
+<figcaption><strong>Figure 15.2.</strong> Full RBC posterior from 120 independently simulated quarters. The panels show posterior persistence densities and four retained chains for technology persistence. These are simulated-data estimates under declared priors and fixed measurement noise.</figcaption>
+</figure>
+<h3 id="sec:15-observed"><span class="section-number">15.6.3</span> Observed measurements and held-out forecasts</h3>
+<p>The historical exercise uses 93 BEA/FRED real GDP levels from 1984Q4 through 2007Q4. The original snapshot was retrieved on October 2, 2026. Its observations are revised historical data; real-time forecasting requires the separate vintages available at the decision dates. Quarterly log differences produce 92 observations without annualization. The first 68 estimate the mean growth rate and <span class="math inline">\((\rho_z,s_z)\)</span>; the final 24 are held out.</p>
+<p>The observation equation augments the state with its lag to measure output growth. Measurement-noise standard deviation is fixed at 0.002, and all remaining economic and government-shock parameters are fixed. The conditional estimates are <span class="math inline">\(\widehat\rho_z=0.96770\)</span> and <span class="math inline">\(\widehat s_z=0.00369\)</span>. During evaluation, parameters and the training mean remain fixed. Each one-step forecast uses observations available before its forecast date.</p>
+<div class="center">
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table id="tab:15-observed">
+<caption>One-step forecasts over the 24 held-out GDP-growth observations. RMSE is in quarterly log-growth units; log scores sum predictive log densities over the same held-out observations.</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Forecast</th>
+<th style="text-align: right;">RMSE (log growth)</th>
+<th style="text-align: right;">Held-out log score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Restricted RBC</td>
+<td style="text-align: right;">0.003708</td>
+<td style="text-align: right;">97.945</td>
+</tr>
+<tr>
+<td style="text-align: left;">AR(1)</td>
+<td style="text-align: right;">0.003595</td>
+<td style="text-align: right;">98.504</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table id="tab:15-gdp-noise">
+<caption>Observed data: GDP-only estimates and held-out RMSE at alternative measurement-noise scales. All other model restrictions and forecast dates are common.</caption>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(s_e\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\widehat\rho_z\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\widehat s_z\)</span></th>
+<th style="text-align: right;">Holdout RMSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">0.96597</td>
+<td style="text-align: right;">0.00388</td>
+<td style="text-align: right;">0.003711</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.002</td>
+<td style="text-align: right;">0.96770</td>
+<td style="text-align: right;">0.00369</td>
+<td style="text-align: right;">0.003708</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.003</td>
+<td style="text-align: right;">0.96979</td>
+<td style="text-align: right;">0.00331</td>
+<td style="text-align: right;">0.003706</td>
+</tr>
+</tbody>
+</table></div>
+<p>The GDP-only persistence estimate, <span class="math inline">\(0.96770\)</span>, and the earlier aggregate multiseries estimate, <span class="math inline">\(0.86770\)</span>, are reproduced from their separate observation laws. Their difference comes from adding consumption and hours and estimating production share and measurement noise jointly.</p>
+<p>For the GDP-only specification, compare the models on the same held-out losses. The paired tests yield <span class="math inline">\(p=0.522\)</span> for squared loss and <span class="math inline">\(p=0.329\)</span> for negative log score, and the block intervals span zero. Table <a href="ch15.html#tab:15-observed" data-reference-type="ref" data-reference="tab:15-observed" title="Printed PDF page 262">15.3</a> records lower realized RMSE and higher realized log score for AR(1); the tests do not reject equal predictive accuracy. Figure <a href="ch15.html#fig:15-observed" data-reference-type="ref" data-reference="fig:15-observed" title="Printed PDF page 263">15.3</a> displays the corresponding growth forecasts. The multiseries experiment below uses its expanded observation system.</p>
+<figure id="fig:15-observed" data-latex-placement="tbp">
+<img src="../../results/figures/observed_gdp.svg" alt="Restricted RBC forecasts for observed BEA/FRED GDP growth. The final 24 growth observations are held out for one-step predictive evaluation. The retrospective comparison uses the revised-data snapshot retrieved on October 2, 2026." />
+<figcaption><strong>Figure 15.3.</strong> Restricted RBC forecasts for observed BEA/FRED GDP growth. The final 24 growth observations are held out for one-step predictive evaluation. The retrospective comparison uses the revised-data snapshot retrieved on October 2, 2026.</figcaption>
+</figure>
+<h4 id="observed-multiseries-estimation-and-specification-tests"><span class="section-number">15.6.3.1</span> Observed multiseries estimation and specification tests</h4>
+<p>Use 1984Q4–2007Q4 as the baseline window inherited from the teaching exercise and extend the sample to 2019Q4, ending cleanly before the separate post-2020 stress comparison rather than treating either endpoint as an estimated break. The original BEA/FRED GDP record was retrieved on October 2, 2026, while FRED consumption (PCECC96), nonfarm-business hours (HOANBS), and the additional series below were retrieved on November 13, 2026; cross-checking the downloads reproduces the original GDP series over the overlapping window, and the extended exercise draws all observations from the common November vintage.</p>
+<p>In the aggregate design, nonfarm-business hours proxy economy-wide labor without imposing a sectoral or population identity, and quarterly GDP and consumption enter as non-annualized log differences. Demeaned growth rates and detrended log hours are estimated strictly on each training sample—removing a linear trend from log hours and subtracting sample mean growth—while holding out the final 24 observations with those training transformations fixed.</p>
+<p>Write <span class="math inline">\(j\)</span>, <span class="math inline">\(f\)</span>, and <span class="math inline">\(h\)</span> for the output, consumption, and hours loading rows obtained from the equilibrium solution, and augment the state to <span class="math inline">\(\xi_t=(x_t&#39;,x_{t-1}&#39;)&#39;\)</span>. The joint observation equation is <span class="equation-wrap"><span class="math-anchor" id="eq:15-observed-multiseries"></span><span class="math display">\[\begin{equation}
+\tag{15.19}
+ \begin{pmatrix}\Delta\log Y_t-\bar g_Y\\
+ \Delta\log C_t-\bar g_C\\ \log H_t-\widehat a_H-\widehat b_Ht\end{pmatrix}
+ =\begin{pmatrix}j&amp;-j\\f&amp;-f\\h&amp;0\end{pmatrix}\xi_t+e_t,
+ \qquad \operatorname{Var}(e_t)=s_e^2 I_3.
+\end{equation}\]</span></span> The three measurement disturbances are independent across equations and dates. Their common scale is part of the specification. Consumption and hours therefore add restrictions on the same latent equilibrium state. The hours target continues to select the leisure weight at each proposed production share.</p>
+<p>Before releasing additional parameters, fix the remaining calibration and examine local information for <span class="math inline">\((\rho_z,\log s_z,\alpha,\log s_e)\)</span> at the baseline calibration. The calculation conditions on the training transformations. For the stacked zero-mean Gaussian observations, let <span class="math inline">\(V\)</span> be their covariance and <span class="math inline">\(V_i\)</span> its derivative in a parameter coordinate. Differentiating the Gaussian log density and taking its expectation gives <span class="equation-wrap"><span class="math-anchor" id="eq:15-observed-information"></span><span class="math display">\[\begin{equation}
+\tag{15.20}
+ I_{ij}=\frac12\operatorname{tr}(V^{-1}V_iV^{-1}V_j).
+\end{equation}\]</span></span> Use coordinate scales <span class="math inline">\((0.1,1,0.1,1)\)</span> and normalize information by its diagonal before examining eigenvalues. Profile the two shock coordinates using the Schur complement developed in Chapter <a href="ch09.html#ch:09" data-reference-type="ref" data-reference="ch:09" title="Printed PDF page 131">9</a>. Central differences at two step sizes check the derivative calculation. This is a local covariance-information diagnostic on the maintained model, with a numerical rank threshold of <span class="math inline">\(10^{-7}\)</span>.</p>
+<p>Hold discounting, depreciation, consumption curvature, the hours target, the government share, and the fiscal shock process fixed. Apply the information screen to the two shock coordinates and the proposed production-share and measurement-scale coordinates. The baseline normalized information minimum eigenvalue is 0.1678, and the normalized Schur-complement minimum is 0.3334. Both added directions pass the stated local screen. The maximization consequently uses four free coordinates.</p>
+<p>The initial fit used a narrow production-share interval and selected its upper endpoint. Table <a href="ch15.html#tab:15-multiseries" data-reference-type="ref" data-reference="tab:15-multiseries" title="Printed PDF page 265">15.5</a> records that earlier restricted exercise. The expanded profiles and separate structural relaxations below evaluate which part of its outcome came from the imposed interval and which part survives a wider search.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table id="tab:15-multiseries">
+<caption>Constrained multiseries RBC estimates. The baseline uses 1984Q4–2007Q4; the extension ends in 2019Q4. The two downloaded GDP vintages coincide on the baseline dates, so the duplicate columns are merged. In each window <span class="math inline">\(\alpha=0.55\)</span> is an upper-bound solution.</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: right;">Baseline</th>
+<th style="text-align: right;">Through 2019</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\rho_z\)</span></td>
+<td style="text-align: right;">0.86770</td>
+<td style="text-align: right;">0.89477</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(s_z\)</span></td>
+<td style="text-align: right;">0.00702</td>
+<td style="text-align: right;">0.01170</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\alpha\)</span></td>
+<td style="text-align: right;">0.55000</td>
+<td style="text-align: right;">0.55000</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(s_e\)</span></td>
+<td style="text-align: right;">0.00554</td>
+<td style="text-align: right;">0.00719</td>
+</tr>
+</tbody>
+</table></div>
+<p>For each forecasting system, fix parameters at the training estimates and predict the same next-quarter GDP-growth observations on the same dates. The structural filter uses past GDP, consumption, and hours; the autoregression uses GDP alone. Compute paired loss differences for these specified predictor sets. The methods below evaluate their sampling uncertainty and connect the realized forecast gaps to an inference about predictive accuracy.</p>
+<h5 id="checking-units-and-statistical-coverage."><span class="section-number">15.6.3.1.1</span> Checking units and statistical coverage.</h5>
+<p>The stationary household model describes consumption and work per person. The preceding aggregate specification combines economy-wide GDP and household consumption with nonfarm-business hours, and total personal consumption expenditure includes durable purchases. The BLS nonfarm-business sector excludes general government, private households, nonprofit institutions, and the housing services of owner-occupied dwellings.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> These definitions motivate separate checks of population scaling, consumption flows, and output–hours coverage.</p>
+<p>Let <span class="math inline">\(N_t\)</span> be the quarterly mean of the monthly civilian noninstitutional population aged 16 and older, measured in thousands by CNP16OV. The source population-control adjustments remain in this series. GDP and expenditure levels are seasonally adjusted annual rates in billions of dollars; GDPDEF is the GDP price index with base 100. For the primary revised specification, define <span class="equation-wrap"><span class="math-anchor" id="eq:15-person-measurements"></span><span class="math display">\[\begin{equation}
+\tag{15.21}
+ \begin{aligned}
+ Y_t^*&amp;=\frac{10^6\,\mathrm{GDPC1}_t}{4N_t},\\[2pt]
+ C_t^*&amp;=\frac{10^6\,100(\mathrm{PCND}_t+\mathrm{PCESV}_t)}
+ {4\,\mathrm{GDPDEF}_tN_t},\\[2pt]
+ H_t^*&amp;=\mathrm{HOANBS}_t\frac{N_0}{N_t}.
+ \end{aligned}
+\end{equation}\]</span></span> PCND and PCESV measure nominal nondurable and services expenditure. Their sum is additive in current dollars. Deflating this sum by GDPDEF expresses the expenditure flow in GDP price units per person per quarter. This choice aligns the price unit with the model’s single resource constraint. It treats nondurables and services as the consumption-flow proxy and omits durable purchases. Nonfarm-business hours per person remain the labor proxy for this economy-wide specification.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p>The measurement comparison fixes four designs before re-estimation. Design A reproduces the aggregate specification above. Design B divides GDP, total real consumption, and hours by population. Design C uses the consumption flow and population scaling in <a href="ch15.html#eq:15-person-measurements" data-reference-type="eqref" data-reference="eq:15-person-measurements" title="Printed PDF page 266">(15.21)</a>; it is the primary revised macroeconomic specification. Design D pairs nonfarm-business real value-added output, OUTNFB, with HOANBS, both divided by population. Its observation equation selects the output and hours rows of <a href="ch15.html#eq:15-observed-multiseries" data-reference-type="eqref" data-reference="eq:15-observed-multiseries" title="Printed PDF page 264">(15.19)</a>. Aggregate household consumption is omitted from this sector pair, so both measured quantities cover the same production sector.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<p>Keep the historical windows and their training transformations common across designs. The wider search preserves the original persistence and scale bounds and expands the production-share interval. Profile over the capital share, maximizing all nuisance coordinates at each grid point. Figure <a href="ch15.html#fig:15-wide-profiles" data-reference-type="ref" data-reference="fig:15-wide-profiles" title="Printed PDF page 267">15.4</a> compares the profile shapes under the four measurement laws; each curve is normalized to its own maximum.</p>
+<figure id="fig:15-wide-profiles" data-latex-placement="tbp">
+<img src="../../results/figures/rbc_wide_profiles.svg" alt="Observed data: profile log likelihoods under the four measurement designs. Solid curves use the baseline window and dashed curves the extension. The vertical dotted line marks the former production-share upper bound. Nuisance parameters are re-estimated at each grid point." />
+<figcaption><strong>Figure 15.4.</strong> Observed data: profile log likelihoods under the four measurement designs. Solid curves use the baseline window and dashed curves the extension. The vertical dotted line marks the former production-share upper bound. Nuisance parameters are re-estimated at each grid point.</figcaption>
+</figure>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table id="tab:15-measurement-audit">
+<caption>Observed data: multiseries RBC estimates with wider production-share bounds. Windows begin in 1984Q4 and end in 2007Q4 (baseline) or 2019Q4 (extended).</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Design</th>
+<th style="text-align: left;">Window</th>
+<th style="text-align: right;"><span class="math inline">\(\rho_z\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(100s_z\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\alpha\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(100s_e\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">Baseline</td>
+<td style="text-align: right;">0.8677</td>
+<td style="text-align: right;">0.748</td>
+<td style="text-align: right;">0.6449</td>
+<td style="text-align: right;">0.552</td>
+</tr>
+<tr>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">Extended</td>
+<td style="text-align: right;">0.8916</td>
+<td style="text-align: right;">1.252</td>
+<td style="text-align: right;">0.6958</td>
+<td style="text-align: right;">0.707</td>
+</tr>
+<tr>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">Baseline</td>
+<td style="text-align: right;">0.8648</td>
+<td style="text-align: right;">0.795</td>
+<td style="text-align: right;">0.6531</td>
+<td style="text-align: right;">0.564</td>
+</tr>
+<tr>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">Extended</td>
+<td style="text-align: right;">0.8922</td>
+<td style="text-align: right;">1.260</td>
+<td style="text-align: right;">0.6997</td>
+<td style="text-align: right;">0.715</td>
+</tr>
+<tr>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">Baseline</td>
+<td style="text-align: right;">0.8559</td>
+<td style="text-align: right;">0.809</td>
+<td style="text-align: right;">0.6607</td>
+<td style="text-align: right;">0.513</td>
+</tr>
+<tr>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">Extended</td>
+<td style="text-align: right;">0.8898</td>
+<td style="text-align: right;">1.273</td>
+<td style="text-align: right;">0.7051</td>
+<td style="text-align: right;">0.708</td>
+</tr>
+<tr>
+<td style="text-align: left;">D</td>
+<td style="text-align: left;">Baseline</td>
+<td style="text-align: right;">0.8653</td>
+<td style="text-align: right;">0.845</td>
+<td style="text-align: right;">0.6612</td>
+<td style="text-align: right;">0.585</td>
+</tr>
+<tr>
+<td style="text-align: left;">D</td>
+<td style="text-align: left;">Extended</td>
+<td style="text-align: right;">0.9005</td>
+<td style="text-align: right;">1.296</td>
+<td style="text-align: right;">0.7149</td>
+<td style="text-align: right;">0.757</td>
+</tr>
+</tbody>
+</table></div>
+<p>For design C, compare three relaxations separately, with all other primitive restrictions unchanged. Free depreciation changes the steady-state investment share. An autoregressive labor wedge multiplies the wage in the household’s labor condition by an exponential disturbance. Quadratic installation expenditure, proportional to installed capital and the squared deviation of the investment–capital ratio from depreciation, changes the intertemporal return to investment. Its deterministic steady-state cost is zero. Each extended policy solution is checked against the original solver when the added friction vanishes; perturbed nonlinear labor, resource, and Euler equations check the added policy coefficients.</p>
+<p>Use training estimates to make one-step forecasts on the same holdout dates. The paired comparison follows Section <a href="ch15.html#sec:15-forecast-inference" data-reference-type="ref" data-reference="sec:15-forecast-inference" title="Printed PDF page 273">15.6.3</a>. The full set of design-specific estimates and paired losses accompanies the plotting source data; Table <a href="ch15.html#tab:15-measurement-forecast" data-reference-type="ref" data-reference="tab:15-measurement-forecast" title="Printed PDF page 268">15.7</a> gives the primary consumption-flow design.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table id="tab:15-measurement-forecast">
+<caption>Observed data: separate structural relaxations for design C. RMSE columns are in <span class="math inline">\(100\Delta\log Y_t^*\)</span> units; HLN tests use paired squared losses.</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Window</th>
+<th style="text-align: left;">Model</th>
+<th style="text-align: right;"><span class="math inline">\(\alpha\)</span></th>
+<th style="text-align: right;">RBC</th>
+<th style="text-align: right;">AR</th>
+<th style="text-align: right;">HLN <span class="math inline">\(p\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Baseline</td>
+<td style="text-align: left;">Wider bounds</td>
+<td style="text-align: right;">0.661</td>
+<td style="text-align: right;">1.176</td>
+<td style="text-align: right;">0.387</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+<tr>
+<td style="text-align: left;">Baseline</td>
+<td style="text-align: left;">Free depreciation</td>
+<td style="text-align: right;">0.900</td>
+<td style="text-align: right;">0.884</td>
+<td style="text-align: right;">0.387</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+<tr>
+<td style="text-align: left;">Baseline</td>
+<td style="text-align: left;">Labor wedge</td>
+<td style="text-align: right;">0.482</td>
+<td style="text-align: right;">0.413</td>
+<td style="text-align: right;">0.387</td>
+<td style="text-align: right;">0.120</td>
+</tr>
+<tr>
+<td style="text-align: left;">Baseline</td>
+<td style="text-align: left;">Adjustment cost</td>
+<td style="text-align: right;">0.661</td>
+<td style="text-align: right;">1.176</td>
+<td style="text-align: right;">0.387</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+<tr>
+<td style="text-align: left;">Extended</td>
+<td style="text-align: left;">Wider bounds</td>
+<td style="text-align: right;">0.705</td>
+<td style="text-align: right;">0.429</td>
+<td style="text-align: right;">0.390</td>
+<td style="text-align: right;">0.579</td>
+</tr>
+<tr>
+<td style="text-align: left;">Extended</td>
+<td style="text-align: left;">Free depreciation</td>
+<td style="text-align: right;">0.900</td>
+<td style="text-align: right;">0.395</td>
+<td style="text-align: right;">0.390</td>
+<td style="text-align: right;">0.921</td>
+</tr>
+<tr>
+<td style="text-align: left;">Extended</td>
+<td style="text-align: left;">Labor wedge</td>
+<td style="text-align: right;">0.525</td>
+<td style="text-align: right;">0.372</td>
+<td style="text-align: right;">0.390</td>
+<td style="text-align: right;">0.601</td>
+</tr>
+<tr>
+<td style="text-align: left;">Extended</td>
+<td style="text-align: left;">Adjustment cost</td>
+<td style="text-align: right;">0.705</td>
+<td style="text-align: right;">0.429</td>
+<td style="text-align: right;">0.390</td>
+<td style="text-align: right;">0.579</td>
+</tr>
+</tbody>
+</table></div>
+<p>With the wider search interval, design C selects <span class="math inline">\(\widehat\alpha=0.6607\)</span> in the baseline and <span class="math inline">\(0.7051\)</span> in the extension. Its baseline RBC RMSE is <span class="math inline">\(1.1760\)</span> against <span class="math inline">\(0.3866\)</span> for the autoregression. Adding the labor wedge moves the shares to <span class="math inline">\(0.4822\)</span> and <span class="math inline">\(0.5246\)</span> and the structural RMSEs to <span class="math inline">\(0.4131\)</span> and <span class="math inline">\(0.3720\)</span>. The corresponding paired squared-loss tests give <span class="math inline">\(p=0.120\)</span> and <span class="math inline">\(p=0.601\)</span>. These tests leave equal forecast accuracy unrejected for the labor-wedge specifications.</p>
+<p>For free depreciation, the baseline solution reaches <span class="math inline">\(\alpha=0.900\)</span> and <span class="math inline">\(\delta=0.005\)</span>, the search endpoints. The installation-cost coefficient is <span class="math inline">\(0.000\)</span> at its lower endpoint. The frictionless fit’s former boundary was imposed by the narrow search interval; a high production share and poor baseline prediction remain after widening it. The labor wedge absorbs variation that the frictionless household restrictions assign to technology and capital.</p>
+<p>For the post-2020 stress comparison with revised histories, estimate design C through 2019Q4. Carry its training transformations forward and hold parameters fixed. Make one-step forecasts for 23 quarters from 2020Q1 through 2025Q3. The FRED snapshot was retrieved on November 14, 2026. Population is unavailable for October 2025, so the contiguous complete-quarter record ends before that missing quarter. The frictionless and labor-wedge RMSEs are <span class="math inline">\(2.287\)</span> and <span class="math inline">\(2.440\)</span>, against <span class="math inline">\(2.731\)</span> for AR(1), in <span class="math inline">\(100\Delta\log Y_t^*\)</span> units. Their paired HLN tests give <span class="math inline">\(p=0.376\)</span> and <span class="math inline">\(p=0.405\)</span>.</p>
+<h4 id="sec:15-repeated-recovery"><span class="section-number">15.6.3.2</span> Recovery, misspecification, and prior-predictive calibration</h4>
+<p>For the stationary endogenous-hours economy, observe output, consumption, hours, and government purchases as log deviations with independent Gaussian measurement errors. Estimate <span class="math display">\[\theta=(\rho_z,\rho_g,s_z,s_g,\alpha,s_e),
+ \qquad
+ \eta=(\rho_z,\rho_g,\log s_z,\log s_g,\alpha,\log s_e).\]</span> The fixed-calibration experiment uses the baseline production share and shock processes, with measurement standard deviation fixed only in the data-generating process. At each proposed production share, the steady-state hours target determines the leisure weight. Each fit estimates all six coordinates. Initial states follow the exact stationary Gaussian distribution.</p>
+<p>Two data-generating laws share the same primitive parameters: the correctly specified law uses frictionless investment, whereas the misspecified law adds the installation cost defined in the observed-data specification tests and is fitted with the frictionless likelihood. Comparing the two yields empirical coverage rates under an omitted investment friction.</p>
+<p>The likelihood experiment draws independent quarterly samples and maximizes the Gaussian likelihood from two starting points, using centered finite differences for the transformed-coordinate observed Hessian. Whenever an interior optimum passes the positive-Hessian check and halved-step variance stability check, the covariance is mapped back via <span class="math display">\[J=\operatorname{diag}(1,1,\widehat s_z,\widehat s_g,1,\widehat s_e)\]</span> to form a natural-coordinate Wald interval entering the valid-interval denominator; bias and RMSE cover those same valid fits, while the source tables also record valid-and-covering frequencies across every attempted replication.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table id="tab:referee-mle-recovery">
+<caption>Simulated data: six-parameter maximum-likelihood recovery under the correct and installation-cost DGPs. Parentheses contain Monte Carlo standard errors. Coverage uses natural-coordinate nominal 95% Wald intervals among valid fits. Scale-parameter bias and RMSE are multiplied by <span class="math inline">\(10^3\)</span>.</caption>
+<thead>
+<tr>
+<th style="text-align: left;">DGP</th>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: right;">Bias (MCSE)</th>
+<th style="text-align: right;">RMSE (MCSE)</th>
+<th style="text-align: right;">Coverage (MCSE)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Correct</td>
+<td style="text-align: left;"><span class="math inline">\(\rho_z\)</span></td>
+<td style="text-align: right;">-0.0007 (0.0005)</td>
+<td style="text-align: right;">0.0079 (0.0003)</td>
+<td style="text-align: right;">0.957 (0.012)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Correct</td>
+<td style="text-align: left;"><span class="math inline">\(\rho_g\)</span></td>
+<td style="text-align: right;">-0.0012 (0.0020)</td>
+<td style="text-align: right;">0.0342 (0.0015)</td>
+<td style="text-align: right;">0.957 (0.012)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Correct</td>
+<td style="text-align: left;"><span class="math inline">\(10^3s_z\)</span></td>
+<td style="text-align: right;">-0.0367 (0.0182)</td>
+<td style="text-align: right;">0.3164 (0.0128)</td>
+<td style="text-align: right;">0.967 (0.010)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Correct</td>
+<td style="text-align: left;"><span class="math inline">\(10^3s_g\)</span></td>
+<td style="text-align: right;">-0.0228 (0.0270)</td>
+<td style="text-align: right;">0.4674 (0.0197)</td>
+<td style="text-align: right;">0.950 (0.013)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Correct</td>
+<td style="text-align: left;"><span class="math inline">\(\alpha\)</span></td>
+<td style="text-align: right;">-0.0016 (0.0008)</td>
+<td style="text-align: right;">0.0139 (0.0006)</td>
+<td style="text-align: right;">0.940 (0.014)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Correct</td>
+<td style="text-align: left;"><span class="math inline">\(10^3s_e\)</span></td>
+<td style="text-align: right;">-0.0028 (0.0027)</td>
+<td style="text-align: right;">0.0464 (0.0019)</td>
+<td style="text-align: right;">0.953 (0.012)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cost DGP</td>
+<td style="text-align: left;"><span class="math inline">\(\rho_z\)</span></td>
+<td style="text-align: right;">0.1437 (0.0000)</td>
+<td style="text-align: right;">0.1437 (0.0000)</td>
+<td style="text-align: right;">0.000 (0.000)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cost DGP</td>
+<td style="text-align: left;"><span class="math inline">\(\rho_g\)</span></td>
+<td style="text-align: right;">0.2283 (0.0007)</td>
+<td style="text-align: right;">0.2286 (0.0006)</td>
+<td style="text-align: right;">0.000 (0.000)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cost DGP</td>
+<td style="text-align: left;"><span class="math inline">\(10^3s_z\)</span></td>
+<td style="text-align: right;">0.2578 (0.0228)</td>
+<td style="text-align: right;">0.4660 (0.0180)</td>
+<td style="text-align: right;">0.877 (0.019)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cost DGP</td>
+<td style="text-align: left;"><span class="math inline">\(10^3s_g\)</span></td>
+<td style="text-align: right;">0.2720 (0.0293)</td>
+<td style="text-align: right;">0.5693 (0.0262)</td>
+<td style="text-align: right;">0.928 (0.015)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cost DGP</td>
+<td style="text-align: left;"><span class="math inline">\(\alpha\)</span></td>
+<td style="text-align: right;">0.1087 (0.0041)</td>
+<td style="text-align: right;">0.1296 (0.0032)</td>
+<td style="text-align: right;">0.192 (0.023)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cost DGP</td>
+<td style="text-align: left;"><span class="math inline">\(10^3s_e\)</span></td>
+<td style="text-align: right;">0.2385 (0.0070)</td>
+<td style="text-align: right;">0.2664 (0.0075)</td>
+<td style="text-align: right;">0.089 (0.017)</td>
+</tr>
+</tbody>
+</table></div>
+<p>For Bayesian recovery, preserve the chapter’s independent truncated beta persistence priors and normal log-shock-scale priors. Extend them with a beta prior on the capital share and a normal prior on log measurement noise. The production-share prior has support inside the unit interval and allows substantial dispersion around economically distinct technologies. The measurement prior is centered above the fixed-calibration generating noise and allows an order-of-magnitude range. The configuration accompanying the experiment specifies every prior support and hyperparameter.</p>
+<p>Two independent Metropolis–Hastings chains use an initial Student-<span class="math inline">\(t\)</span> independence proposal centered at the posterior mode, with inverse-Hessian shape. The acceptance probability includes the forward and reverse proposal densities. Equal-tailed posterior quantiles supply credible intervals. Each computation reports rank-normalized split and folded <span class="math inline">\(\widehat R\)</span>, bulk effective sample size, and acceptance. Every interval computation remains in the numerical record, with the chain-diagnostic pass count reported separately.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table id="tab:referee-bayes-recovery">
+<caption>Simulated data: six-parameter Bayesian recovery. Parentheses contain Monte Carlo standard errors. Coverage uses equal-tailed nominal 95% credible intervals; point estimates are posterior means. Scale-parameter bias and RMSE are multiplied by <span class="math inline">\(10^3\)</span>.</caption>
+<thead>
+<tr>
+<th style="text-align: left;">DGP</th>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: right;">Bias (MCSE)</th>
+<th style="text-align: right;">RMSE (MCSE)</th>
+<th style="text-align: right;">Coverage (MCSE)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Correct</td>
+<td style="text-align: left;"><span class="math inline">\(\rho_z\)</span></td>
+<td style="text-align: right;">-0.0041 (0.0012)</td>
+<td style="text-align: right;">0.0126 (0.0010)</td>
+<td style="text-align: right;">0.960 (0.020)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Correct</td>
+<td style="text-align: left;"><span class="math inline">\(\rho_g\)</span></td>
+<td style="text-align: right;">-0.0027 (0.0049)</td>
+<td style="text-align: right;">0.0483 (0.0039)</td>
+<td style="text-align: right;">0.990 (0.010)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Correct</td>
+<td style="text-align: left;"><span class="math inline">\(10^3s_z\)</span></td>
+<td style="text-align: right;">-0.0005 (0.0467)</td>
+<td style="text-align: right;">0.4642 (0.0392)</td>
+<td style="text-align: right;">0.950 (0.022)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Correct</td>
+<td style="text-align: left;"><span class="math inline">\(10^3s_g\)</span></td>
+<td style="text-align: right;">-0.0024 (0.0667)</td>
+<td style="text-align: right;">0.6635 (0.0471)</td>
+<td style="text-align: right;">0.930 (0.026)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Correct</td>
+<td style="text-align: left;"><span class="math inline">\(\alpha\)</span></td>
+<td style="text-align: right;">-0.0014 (0.0020)</td>
+<td style="text-align: right;">0.0195 (0.0014)</td>
+<td style="text-align: right;">0.940 (0.024)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Correct</td>
+<td style="text-align: left;"><span class="math inline">\(10^3s_e\)</span></td>
+<td style="text-align: right;">0.0106 (0.0068)</td>
+<td style="text-align: right;">0.0687 (0.0044)</td>
+<td style="text-align: right;">0.950 (0.022)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cost DGP</td>
+<td style="text-align: left;"><span class="math inline">\(\rho_z\)</span></td>
+<td style="text-align: right;">0.1430 (0.0001)</td>
+<td style="text-align: right;">0.1430 (0.0001)</td>
+<td style="text-align: right;">0.000 (0.000)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cost DGP</td>
+<td style="text-align: left;"><span class="math inline">\(\rho_g\)</span></td>
+<td style="text-align: right;">0.2226 (0.0021)</td>
+<td style="text-align: right;">0.2236 (0.0020)</td>
+<td style="text-align: right;">0.000 (0.000)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cost DGP</td>
+<td style="text-align: left;"><span class="math inline">\(10^3s_z\)</span></td>
+<td style="text-align: right;">0.2979 (0.0518)</td>
+<td style="text-align: right;">0.5953 (0.0408)</td>
+<td style="text-align: right;">0.880 (0.032)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cost DGP</td>
+<td style="text-align: left;"><span class="math inline">\(10^3s_g\)</span></td>
+<td style="text-align: right;">0.5798 (0.0794)</td>
+<td style="text-align: right;">0.9799 (0.0637)</td>
+<td style="text-align: right;">0.840 (0.037)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cost DGP</td>
+<td style="text-align: left;"><span class="math inline">\(\alpha\)</span></td>
+<td style="text-align: right;">0.1199 (0.0096)</td>
+<td style="text-align: right;">0.1531 (0.0060)</td>
+<td style="text-align: right;">0.290 (0.045)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cost DGP</td>
+<td style="text-align: left;"><span class="math inline">\(10^3s_e\)</span></td>
+<td style="text-align: right;">0.2209 (0.0146)</td>
+<td style="text-align: right;">0.2641 (0.0161)</td>
+<td style="text-align: right;">0.340 (0.047)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Simulation-based calibration draws a new parameter vector from that same prior for each independent dataset. Simulate conditional on the draw, fit the posterior, and locate the generating coordinate among thinned posterior draws. Figure <a href="ch15.html#fig:15-sbc-ranks" data-reference-type="ref" data-reference="fig:15-sbc-ranks" title="Printed PDF page 272">15.5</a> displays randomized rank frequencies. The reference band is a pointwise binomial sampling band under uniform ranks, with dataset as the independent unit. Correlated posterior draws and incomplete chain convergence are assessed with the accompanying diagnostics.</p>
+<figure id="fig:15-sbc-ranks" data-latex-placement="tbp">
+<img src="../../results/figures/sbc_six_ranks.svg" alt="Simulated prior-predictive data: randomized posterior ranks for all six estimated coordinates. The dashed line is the uniform-rank expected bin count; shading is the pointwise 95% binomial reference band. Each histogram uses all completed rank computations." />
+<figcaption><strong>Figure 15.5.</strong> Simulated prior-predictive data: randomized posterior ranks for all six estimated coordinates. The dashed line is the uniform-rank expected bin count; shading is the pointwise 95% binomial reference band. Each histogram uses all completed rank computations.</figcaption>
+</figure>
+<p>The ML experiment uses 300 samples of 240 quarters per DGP; the Bayesian experiment uses 100 samples of 120 quarters per DGP. The generating vector is <span class="math inline">\((0.85,0.70,0.007,0.010,0.33,0.0015)\)</span> and the misspecified installation coefficient is <span class="math inline">\(10\)</span>. Each posterior initially uses 2 chains, 750 discarded draws and 2,000 retained draws per chain. Computations failing the convergence criteria are repeated with <span class="math inline">\(20{,}000\)</span> retained independence-proposal draws per chain. Remaining failures use a symmetric Gaussian random walk with <span class="math inline">\(5{,}000\)</span> discarded tuning draws and <span class="math inline">\(50{,}000\)</span> retained draws per chain, with tuning frozen before retention. Persistence priors are independent <span class="math inline">\(\operatorname{Beta}(8,2)\)</span> restricted to <span class="math inline">\((0,0.995)\)</span>; log shock scales have normal priors centered at <span class="math inline">\(\log0.007\)</span> and <span class="math inline">\(\log0.010\)</span>, with standard deviation <span class="math inline">\(0.5\)</span> and support <span class="math inline">\([-10,-2]\)</span>. The capital-share prior is <span class="math inline">\(\operatorname{Beta}(2,2)\)</span> restricted to <span class="math inline">\((0.08,0.9)\)</span>; log measurement noise has a normal prior centered at <span class="math inline">\(\log0.003\)</span>, with standard deviation <span class="math inline">\(0.7\)</span> and support <span class="math inline">\([\log0.00005,\log0.04]\)</span>. The proposal has five degrees of freedom and scale factor <span class="math inline">\(1.15\)</span>. Convergence requires <span class="math inline">\(\widehat R\leq1.01\)</span> and bulk ESS at least <span class="math inline">\(400\)</span>.</p>
+<p>MLE under the correct DGP supplied 300 valid intervals from 300 samples; 0 computations failed the interval checks. MLE under the installation-cost DGP supplied 292 valid intervals from 300 samples; 8 computations failed the interval checks. Bayesian estimation under the correct DGP supplied 100 valid intervals from 100 samples; 0 computations failed the interval checks. Of these, 100 passed the convergence criteria. Bayesian estimation under the installation-cost DGP supplied 100 valid intervals from 100 samples; 0 computations failed the interval checks. Of these, 100 passed the convergence criteria. The prior-predictive calibration uses 500 independent datasets, giving a design MCSE of 0.0097 at nominal coverage. It supplied 500 interval computations, of which 500 passed the convergence criteria. Its coverage ranges from 0.942 to 0.952. The largest rank-normalized R-hat is 1.0086 and the smallest bulk ESS is 420.1. Exact binomial sampling intervals contain the nominal probability for every coverage entry under the correct fixed calibration. Under the installation-cost DGP, the frictionless intervals systematically miss generating persistence parameters.</p>
+<h4 id="sec:15-forecast-inference"><span class="section-number">15.6.3.3</span> Forecast differences with sampling uncertainty</h4>
+<p>The empirical comparison uses the three-series fit to GDP growth, consumption growth, and hours. The autoregression uses GDP history, and the structural filter uses all three histories; the forecast dates and target remain common. Its estimated parameter vector and measurement assumptions differ from the preceding fixed-calibration recovery experiment. In the baseline training sample the capital share reaches its imposed upper bound, <span class="math inline">\(\alpha=0.55\)</span>; the forecast comparison evaluates that constrained fit. Each forecast is one quarter ahead, parameter estimates remain fixed at their training-sample values, and the state update uses information available before the forecasted observation. The holdouts contain 24 quarters: 2002Q1–2007Q4 for the baseline and 2014Q1–2019Q4 for the extended sample. Inference conditions on those fitted forecast rules. The primary lag-zero test assumes serially uncorrelated loss differences; the Bartlett-weighted sensitivity tests and block bootstrap permit stationary short-range dependence.</p>
+<p>Let <span class="math inline">\(e_{R,t}\)</span> and <span class="math inline">\(e_{A,t}\)</span> be the real business cycle and autoregressive forecast errors. Under squared loss, define <span class="math display">\[d_t=e_{R,t}^2-e_{A,t}^2,
+\qquad
+\overline d=\frac1T\sum_{t=1}^T d_t.\]</span> A positive value favors the autoregressive benchmark. Following <span class="citation" data-cites="DieboldMariano1995">Diebold and Mariano (<a href="#ref-DieboldMariano1995" role="doc-biblioref">1995</a>)</span>, the null is <span class="math inline">\(E[d_t]=0\)</span>. With <span class="math inline">\(h=1\)</span>, the primary long-run-variance estimate uses lag <span class="math inline">\(h-1=0\)</span>, <span class="math display">\[\widehat\gamma_0=\frac1T\sum_t(d_t-\overline d)^2,
+\qquad
+DM=\frac{\overline d}{\sqrt{\frac{\widehat\gamma_0}{T}}}.\]</span> The <span class="citation" data-cites="HarveyLeybourneNewbold1997">Harvey et al. (<a href="#ref-HarveyLeybourneNewbold1997" role="doc-biblioref">1997</a>)</span> correction gives <span class="math display">\[DM_{\mathrm{HLN}}
+=\left[\frac{T+1-2h+\frac{h(h-1)}{T}}{T}\right]^{\frac{1}{2}}DM.\]</span> The two-sided <span class="math inline">\(p\)</span>-value uses a Student-<span class="math inline">\(t\)</span> reference with <span class="math inline">\(T-1\)</span> degrees of freedom. At one step and lag zero, this statistic equals the paired-loss <span class="math inline">\(t\)</span> statistic. Bartlett-weighted lags one through four provide dependence sensitivity calculations.</p>
+<p>A circular block bootstrap resamples the same paired loss-difference sequence. Blocks have length three, the ceiling of <span class="math inline">\(T^{\frac13}\)</span>; uniformly sampled starting dates wrap around the 24 observations. Concatenated blocks are truncated to 24 dates. The 2.5th and 97.5th percentiles of 50,000 resampled means give the interval. Blocks of length two, four, and six provide sensitivity calculations. This resampling holds training estimates and forecast rules fixed.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table id="tab:referee-primary-forecast">
+<caption>Primary GDP forecast comparison from the three-series model. RMSE is in percentage points of quarterly log growth. The mean squared-loss difference and its 95% circular-block interval are multiplied by <span class="math inline">\(10^6\)</span>. Positive differences favor the AR benchmark. Each row uses 24 one-step forecasts.</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Sample</th>
+<th style="text-align: right;">RBC RMSE</th>
+<th style="text-align: right;">AR RMSE</th>
+<th style="text-align: right;"><span class="math inline">\(10^6\overline d\)</span></th>
+<th style="text-align: right;">HLN <span class="math inline">\(p\)</span></th>
+<th style="text-align: right;">Block interval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">2002–2007</td>
+<td style="text-align: right;">1.131</td>
+<td style="text-align: right;">0.360</td>
+<td style="text-align: right;">115.016</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;0.001\)</span></td>
+<td style="text-align: right;">[76.459, 153.771]</td>
+</tr>
+<tr>
+<td style="text-align: left;">2014–2019</td>
+<td style="text-align: right;">0.465</td>
+<td style="text-align: right;">0.393</td>
+<td style="text-align: right;">6.126</td>
+<td style="text-align: right;">0.387</td>
+<td style="text-align: right;">[-3.050, 15.165]</td>
+</tr>
+</tbody>
+</table></div>
+<p>For the baseline holdout, the mean squared-loss difference is <span class="math inline">\(1.15016\times10^{-4}\)</span>, the corrected statistic is <span class="math inline">\(6.687\)</span>, and the two-sided <span class="math inline">\(p\)</span>-value is <span class="math inline">\(8.03\times10^{-7}\)</span>. The bootstrap interval is <span class="math inline">\([7.646\times10^{-5},1.538\times10^{-4}]\)</span>. Both calculations support lower expected squared loss for the AR forecast over this comparison. For the extended holdout, the mean difference is <span class="math inline">\(6.126\times10^{-6}\)</span>, the corrected statistic is <span class="math inline">\(0.882\)</span>, and <span class="math inline">\(p=0.387\)</span>; its interval is <span class="math inline">\([-3.050\times10^{-6},1.517\times10^{-5}]\)</span>. The extended squared-loss comparison does not reject equal predictive accuracy. The two samples therefore support different strengths of evidence for the same realized RMSE ordering.</p>
+<p>For negative Gaussian log scores, the same paired procedure compares the full predictive densities. The baseline mean loss difference is <span class="math inline">\(1.04255\)</span>, with corrected statistic <span class="math inline">\(11.029\)</span>, <span class="math inline">\(p=1.17\times10^{-10}\)</span>, and block interval <span class="math inline">\([0.84101,1.22537]\)</span>. The extended mean is <span class="math inline">\(0.91548\)</span>, with statistic <span class="math inline">\(9.803\)</span>, <span class="math inline">\(p=1.11\times10^{-9}\)</span>, and interval <span class="math inline">\([0.64973,1.07454]\)</span>. The autoregressive predictive density has lower expected negative log score in both holdouts under the stated comparisons.</p>
+<h5 id="the-earlier-gdp-only-illustration."><span class="section-number">15.6.3.3.1</span> The earlier GDP-only illustration.</h5>
+<p>The earlier two-parameter GDP-only fit uses the same baseline 24-quarter holdout and a different observation system. Applying the identical paired-loss procedure gives mean squared-loss difference <span class="math inline">\(8.240\times10^{-7}\)</span>, corrected statistic <span class="math inline">\(0.651\)</span>, and <span class="math inline">\(p=0.522\)</span>. Its block interval is <span class="math inline">\([-1.257\times10^{-6},2.897\times10^{-6}]\)</span>. For negative log score, the mean difference is <span class="math inline">\(0.02329\)</span>, <span class="math inline">\(p=0.329\)</span>, and the interval is <span class="math inline">\([-0.01580,0.06088]\)</span>. These tests leave equal predictive accuracy unrejected for the GDP-only illustration. The realized ordering in that illustration supplies a descriptive comparison, and the three-series exercise supplies the primary empirical test.</p>
+<h2 id="further-reading"><span class="section-number">15.7</span> Further reading</h2>
+<p><span class="citation" data-cites="PfeiferDSGE">Pfeifer (<a href="#ref-PfeiferDSGE" role="doc-biblioref">n.d.</a>)</span> documents the original calibration and simulated Bayesian implementation. <span class="citation" data-cites="KingRebelo1999">King and Rebelo (<a href="#ref-KingRebelo1999" role="doc-biblioref">1999</a>)</span> develop RBC mechanisms and quantitative comparisons. <span class="citation" data-cites="AnSchorfheide2007">An and Schorfheide (<a href="#ref-AnSchorfheide2007" role="doc-biblioref">2007</a>)</span> and <span class="citation" data-cites="HerbstSchorfheide2015">Herbst and Schorfheide (<a href="#ref-HerbstSchorfheide2015" role="doc-biblioref">2015</a>)</span> explain likelihood-based and Bayesian estimation of solved equilibrium models.</p>
+<h2 id="exercises:ch15"><span class="section-number">15.8</span> Exercises</h2>
+<div class="exercise">
+<div class="block-title">
+<p><strong>Exercise 15.1 (Steady-state calibration).</strong></p>
+</div>
+<p><span id="ex:15-1" data-label="ex:15-1"></span><span class="sans-serif">[D] Difficulty 2</span> Derive <a href="ch15.html#eq:15-steady-capital" data-reference-type="eqref" data-reference="eq:15-steady-capital" title="Printed PDF page 250">(15.8)</a>–<a href="ch15.html#eq:15-steady-psi" data-reference-type="eqref" data-reference="eq:15-steady-psi" title="Printed PDF page 250">(15.10)</a>. Find the upper bound on <span class="math inline">\(s_G\)</span> required for positive steady-state consumption, conditional on <span class="math inline">\(\beta,\delta,\alpha\)</span>. Explain why matching hours does not identify <span class="math inline">\(\sigma\)</span> separately from <span class="math inline">\(\psi\)</span>.</p>
+<p><a href="../answers/ch15.html#answer:15-1" class="exercise-answer-link" title="Solved exercise">Read the reference answer</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>Exercise 15.2 (Labor and Euler linearization).</strong></p>
+</div>
+<p><span id="ex:15-2" data-label="ex:15-2"></span><span class="sans-serif">[D] Difficulty 2</span> Derive <a href="ch15.html#eq:15-linear-labor" data-reference-type="eqref" data-reference="eq:15-linear-labor" title="Printed PDF page 252">(15.12)</a> and <a href="ch15.html#eq:15-linear-euler" data-reference-type="eqref" data-reference="eq:15-linear-euler" title="Printed PDF page 252">(15.14)</a>. Explain why the rental-rate deviation in the Euler equation is multiplied by <span class="math inline">\(\chi\)</span>, and why <span class="math inline">\(k_{t+1}\)</span> appears in next-period production.</p>
+<p><a href="../answers/ch15.html#answer:15-2" class="exercise-answer-link" title="Solved exercise">Read the reference answer</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>Exercise 15.3 (Exact full depreciation).</strong></p>
+</div>
+<p><span id="ex:15-3" data-label="ex:15-3"></span><span class="sans-serif">[D] Difficulty 3</span> Verify the policy in <a href="ch15.html#eq:15-exact" data-reference-type="eqref" data-reference="eq:15-exact" title="Printed PDF page 254">(15.17)</a> directly using resources, the labor condition, and the Euler equation. Derive the log-capital transition and identify its two sources of persistence when productivity is AR(1).</p>
+<p><a href="../answers/ch15.html#answer:15-3" class="exercise-answer-link" title="Solved exercise">Read the reference answer</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>Exercise 15.4 (First-difference measurements).</strong></p>
+</div>
+<p><span id="ex:15-4" data-label="ex:15-4"></span><span class="sans-serif">[D] Difficulty 2</span> Suppose a solved model has <span class="math inline">\(x_{t+1}=Ax_t+B\varepsilon_{t+1}\)</span> and a log-level observable <span class="math inline">\(v_t=Hx_t\)</span>. Construct an augmented state-space model for observed growth <span class="math inline">\(\Delta v_t\)</span>, including a possible mean growth <span class="math inline">\(\mu\)</span>. If log-level measurement errors are independent over time, what dependence appears in their first differences?</p>
+<p><a href="../answers/ch15.html#answer:15-4" class="exercise-answer-link" title="Solved exercise">Read the reference answer</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>Exercise 15.5 (A fixed-preference fiscal comparison).</strong></p>
+</div>
+<p><span id="ex:15-5" data-label="ex:15-5"></span><span class="sans-serif">[D] Difficulty 2</span> At a stationary allocation let <span class="math inline">\(\chi_c=1-s_G-\frac{\delta\alpha}{\bar r}&gt;0\)</span> and <span class="math inline">\(Q=\frac{\bar k}{\bar l}\)</span>, with <span class="math inline">\(\bar r\)</span> fixed by the Euler condition. Hold <span class="math inline">\(\psi\)</span> and other preferences fixed as <span class="math inline">\(s_G\)</span> changes. Derive the implicit equation for steady hours and its derivative with respect to <span class="math inline">\(s_G\)</span>. Explain the difference from retargeting hours through a new leisure weight.</p>
+<p><a href="../answers/ch15.html#answer:15-5" class="exercise-answer-link" title="Solved exercise">Read the reference answer</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>Exercise 15.6 (Coefficient construction).</strong></p>
+</div>
+<p><span id="ex:15-6" data-label="ex:15-6"></span><span class="sans-serif">[D] Difficulty 3</span> Derive the rows <span class="math inline">\(h(f)\)</span>, <span class="math inline">\(j(f)\)</span>, and <span class="math inline">\(a_k(f)\)</span> in <a href="ch15.html#eq:15-rev-hours-row" data-reference-type="eqref" data-reference="eq:15-rev-hours-row" title="Printed PDF page 253">(15.15)</a>. Write the shock-loading matrix with standardized innovations and derive the three-row coefficient Euler restriction. Identify which objects must be rebuilt when a persistence parameter changes.</p>
+<p><a href="../answers/ch15.html#answer:15-6" class="exercise-answer-link" title="Solved exercise">Read the reference answer</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>Exercise 15.7 (Variance shares and information).</strong></p>
+</div>
+<p><span id="ex:15-7" data-label="ex:15-7"></span><span class="sans-serif">[D] Difficulty 2</span> For stable <span class="math inline">\(A\)</span> and independent shock columns <span class="math inline">\(b_j\)</span>, prove that the stationary covariance is the sum of the separate Lyapunov solutions <span class="math inline">\(P_j\)</span>. For a scalar observed output with measurement variance <span class="math inline">\(r_y\)</span>, define structural variance shares for the latent and recorded quantities. Explain why a filtered-state forecast has an additional component.</p>
+<p><a href="../answers/ch15.html#answer:15-7" class="exercise-answer-link" title="Solved exercise">Read the reference answer</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>Exercise 15.8 (Shock normalization and multiplier units).</strong></p>
+</div>
+<p><span id="ex:15-8" data-label="ex:15-8"></span><span class="sans-serif">[D] Difficulty 2</span> Let a linear fiscal impulse give output log response <span class="math inline">\(a_h\)</span> and purchases log response <span class="math inline">\(g_h\)</span> at horizon <span class="math inline">\(h\)</span>, with positive reference levels <span class="math inline">\(\bar y,\bar G\)</span>. Derive the goods-unit multiplier and a finite-horizon cumulative multiplier with declared discount weights. Show which shock rescalings cancel and explain why a near-zero purchases denominator can destabilize the ratio.</p>
+<p><a href="../answers/ch15.html#answer:15-8" class="exercise-answer-link" title="Solved exercise">Read the reference answer</a></p>
+</div>
+<p><a href="../answers/ch15.html#answers:ch15">Read the reference answers.</a></p>
+<h2 class="unnumbered" id="bibliography">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-AnSchorfheide2007" class="csl-entry" role="listitem">
+An, Sungbae, and Frank Schorfheide. 2007. <span>“<span>Bayesian</span> Analysis of <span>DSGE</span> Models.”</span> <em>Econometric Reviews</em> 26 (2–4): 113–72. <a href="https://doi.org/10.1080/07474930701220071">https://doi.org/10.1080/07474930701220071</a>.
+</div>
+<div id="ref-DieboldMariano1995" class="csl-entry" role="listitem">
+Diebold, Francis X., and Roberto S. Mariano. 1995. <span>“Comparing Predictive Accuracy.”</span> <em>Journal of Business &amp; Economic Statistics</em> 13 (3): 253–63. <a href="https://doi.org/10.1080/07350015.1995.10524599">https://doi.org/10.1080/07350015.1995.10524599</a>.
+</div>
+<div id="ref-HarveyLeybourneNewbold1997" class="csl-entry" role="listitem">
+Harvey, David, Stephen Leybourne, and Paul Newbold. 1997. <span>“Testing the Equality of Prediction Mean Squared Errors.”</span> <em>International Journal of Forecasting</em> 13 (2): 281–91. <a href="https://doi.org/10.1016/S0169-2070(96)00719-4">https://doi.org/10.1016/S0169-2070(96)00719-4</a>.
+</div>
+<div id="ref-HerbstSchorfheide2015" class="csl-entry" role="listitem">
+Herbst, Edward P., and Frank Schorfheide. 2015. <em><span>Bayesian</span> Estimation of <span>DSGE</span> Models</em>. Princeton University Press.
+</div>
+<div id="ref-KingRebelo1999" class="csl-entry" role="listitem">
+King, Robert G., and Sergio T. Rebelo. 1999. <span>“Resuscitating Real Business Cycles.”</span> Chap. 14 in <em>Handbook of Macroeconomics</em>, edited by John B. Taylor and Michael Woodford, vol. 1B. Elsevier. <a href="https://doi.org/10.1016/S1574-0048(99)10022-3">https://doi.org/10.1016/S1574-0048(99)10022-3</a>.
+</div>
+<div id="ref-KydlandPrescott1982" class="csl-entry" role="listitem">
+Kydland, Finn E., and Edward C. Prescott. 1982. <span>“Time to Build and Aggregate Fluctuations.”</span> <em>Econometrica</em> 50 (6): 1345–70. <a href="https://doi.org/10.2307/1913386">https://doi.org/10.2307/1913386</a>.
+</div>
+<div id="ref-PfeiferDSGE" class="csl-entry" role="listitem">
+Pfeifer, Johannes. n.d. <em><span class="nocase">DSGE_mod</span>: Collection of Dynamic Stochastic General Equilibrium Model Implementations</em>. <a href="https://github.com/JohannesPfeifer/DSGE_mod">https://github.com/JohannesPfeifer/DSGE_mod</a>.
+</div>
+</div>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Statistical coverage follows the <a href="https://www.bls.gov/opub/hom/opt/concepts.htm">BLS productivity concepts</a>. The source series used for the measurement comparison were retrieved from FRED on November 13, 2026.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>FRED series definitions: <a href="https://fred.stlouisfed.org/series/CNP16OV">CNP16OV</a>, <a href="https://fred.stlouisfed.org/series/PCND">PCND</a>, <a href="https://fred.stlouisfed.org/series/PCESV">PCESV</a>, and <a href="https://fred.stlouisfed.org/series/GDPDEF">GDPDEF</a>.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>The sector output index is <a href="https://fred.stlouisfed.org/series/OUTNFB">OUTNFB</a>; its normalization is absorbed by log differencing.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+</article>
+<nav class="page-turns" aria-label="Continue reading"><a rel="prev" href="ch14.html"><span>Previous chapter</span>Nonlinear filtering and particle methods</a><a rel="next" href="ch16.html"><span>Next chapter</span>New Keynesian models and monetary policy</a></nav><footer class="reader-footer"><a href="../index.html">All chapters</a><a href="#main">Back to top</a><p>Read in English or Chinese. Available offline.</p><div class="creator-credit"><span class="credit-lead">Created by</span> <strong>Jiacheng Zheng</strong><span class="credit-suffix"></span> <a href="https://karcen.github.io/zhengjiacheng.github.io/" target="_blank" rel="noopener"><strong>Contact me</strong></a></div></footer></main>
+<aside class="on-this-page" aria-label="On this page"><h2>On this page</h2><nav><ol><li class="toc-level-2"><a href="#the-economic-experiment-and-its-provenance">The economic experiment and its provenance</a></li><li class="toc-level-2"><a href="#steady-state-and-the-growth-convention">Steady state and the growth convention</a></li><li class="toc-level-2"><a href="#deriving-the-local-solution">Deriving the local solution</a></li><li class="toc-level-2"><a href="#measurement-recovery-and-identification">Measurement, recovery, and identification</a></li><li class="toc-level-2"><a href="#python-workshop-solve-simulate-estimate-assess">Python workshop: solve, simulate, estimate, assess</a></li><li class="toc-level-2"><a href="#sec:15-numerical">Numerical evidence from recovery and historical forecasting</a></li><li class="toc-level-3"><a href="#sec:15-mle">Maximum likelihood with simulated measurements</a></li><li class="toc-level-3"><a href="#sec:15-bayes">A posterior from a separate simulated sample</a></li><li class="toc-level-3"><a href="#sec:15-observed">Observed measurements and held-out forecasts</a></li><li class="toc-level-2"><a href="#further-reading">Further reading</a></li><li class="toc-level-2"><a href="#exercises:ch15">Exercises</a></li><li class="toc-level-2"><a href="#bibliography">References</a></li></ol></nav></aside></div><p class="visually-hidden" id="reader-status" role="status" aria-live="polite"></p></body></html>

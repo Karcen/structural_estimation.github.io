@@ -1,0 +1,211 @@
+<!doctype html>
+
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="宏观经济学结构估计教材：正文、习题、参考答案与 Python 交互实验。"><title>不完全市场与家庭异质性 | 宏观经济学中的结构估计</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="../../assets/vendor/katex/katex.min.js"></script><script defer src="../../assets/locale.js"></script><script defer src="../../assets/reader.js"></script>
+</head><body class="reader-page" data-chapter="21"><a class="skip-link" href="ch21.html#main">跳至正文</a>
+<header class="mobile-bar"><button class="icon-button" data-open-nav aria-controls="reading-sidebar" aria-expanded="false">目录</button><a href="../index.html">宏观经济学</a><a href="../../../interactive_html/index.html?lang=zh">课程</a><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch21.html">English</a></header>
+<aside class="reading-sidebar" id="reading-sidebar" aria-label="教材导航">
+  <div class="sidebar-top"><a class="book-home" href="../index.html">宏观经济学中的 <br><span>结构估计</span></a><button class="nav-close icon-button" type="button" data-close-nav aria-label="关闭教材导航">×</button></div>
+  <div class="sidebar-language"><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch21.html">English</a></div><label class="nav-search-label" for="nav-search">查找章节</label><input class="nav-search" id="nav-search" type="search" placeholder="章名或篇名" autocomplete="off" data-nav-search>
+  <p class="visually-hidden" role="status" data-nav-status></p><nav class="chapter-navigation" aria-label="章节"><details class="nav-part"><summary>问题、测量与均衡</summary><ol><li data-nav-item data-search="Structural questions and policy experiments Questions, measurement, and equilibrium 结构问题与政策实验 问题、测量与均衡 结构研究的对象 一个财政实验的完整推导 为什么均衡观测需要识别限制 从证据到估计后的实验 闭合政策预算与选择证据 数值工作坊：先恢复参数，再进行应用 延伸阅读 习题 参考文献"><a href="ch01.html"><span class="nav-number">01</span><span>结构问题与政策实验</span></a></li><li data-nav-item data-search="Macroeconomic data and measurement Questions, measurement, and equilibrium 宏观数据与测量 问题、测量与均衡 模型的核算边界 存量、流量与时间单位 构造的状态：资本与生产率 观测方程是一种统计模型 趋势、周期与信息日期 数值工作坊：测量审计 延伸阅读 习题 参考文献"><a href="ch02.html"><span class="nav-number">02</span><span>宏观数据与测量</span></a></li><li data-nav-item data-search="Growth and dynamic optimization Questions, measurement, and equilibrium 增长与动态优化 问题、测量与均衡 资源、增长与收敛 最优储蓄与无穷远处的边界 递归选择与精确解 增长、税收与平稳数量的识别内容 连续时间与数值步长 数值工作坊：三项独立求解核对 延伸阅读 习题 参考文献"><a href="ch03.html"><span class="nav-number">03</span><span>增长与动态优化</span></a></li><li data-nav-item data-search="Competitive equilibrium, welfare, and generations Questions, measurement, and equilibrium 竞争均衡、福利与世代 问题、测量与均衡 竞争交易与资源核算 私人状态与递归一致性 效率、社会权重与福利单位 有限寿命、储蓄与代际政策 分配归宿与政策总体 数值工作坊：均衡与世代核算 延伸阅读 习题 参考文献"><a href="ch04.html"><span class="nav-number">04</span><span>竞争均衡、福利与世代</span></a></li><li data-nav-item data-search="Uncertainty and recursive macroeconomics Questions, measurement, and equilibrium 不确定性与递归宏观经济学 问题、测量与均衡 信息、可容许计划与充分状态 概率转移与平稳风险 状态依存选择、资产价格与保险 贝尔曼迭代与数值证书 精确增长、预防性储蓄与可观测风险 数值工作坊：已知答案的期望计算 延伸阅读 习题 参考文献"><a href="ch05.html"><span class="nav-number">05</span><span>不确定性与递归宏观经济学</span></a></li></ol></details><details class="nav-part"><summary>宏观经济模型求解</summary><ol><li data-nav-item data-search="Local solutions and determinacy Solving macroeconomic models 局部解与均衡确定性 宏观经济模型求解 时序、稳态与导数单位 稳定路径与投影条件 广义矩阵束 RBC 政策与归一化脉冲反应 可观测矩与近似阶数 数值工作坊：先求解，再检验近似 延伸阅读 习题 参考文献"><a href="ch06.html"><span class="nav-number">06</span><span>局部解与均衡确定性</span></a></li><li data-nav-item data-search="Global methods and endogenous grids Solving macroeconomic models 全局方法与内生网格 宏观经济模型求解 储蓄问题与数值定义域 近似、政策评价与政策改进 内生节点与借贷约束分支 条件风险与期望精度 决策误差与估计误差 数值工作坊：控制精度的方法比较 延伸阅读 习题 参考文献"><a href="ch07.html"><span class="nav-number">07</span><span>全局方法与内生网格</span></a></li><li data-nav-item data-search="Transition paths and occasionally binding constraints Solving macroeconomic models 转移路径与偶尔绑定约束 宏观经济模型求解 宣布、继承状态与实验 有限边值问题与尾部 打靶法、稀疏系统与延续法 不可逆性与资本边际价值 互补区域、识别与价格 数值工作坊：求解路径与不等式 延伸阅读 习题 参考文献"><a href="ch08.html"><span class="nav-number">08</span><span>转移路径与偶尔绑定约束</span></a></li></ol></details><details class="nav-part"><summary>识别与统计推断</summary><ol><li data-nav-item data-search="Identification in structural macroeconomics Identification and statistical inference 结构宏观经济学中的识别 识别与统计推断 识别的对象是观测规律 联立决定的财政例子 完整的观测等价 局部导数与弱信息 弱识别与矩反演置信集合 测量、冲击与政策不变性 Python 工作坊：诊断脊线 延伸阅读 习题 参考文献"><a href="ch09.html"><span class="nav-number">09</span><span>结构宏观经济学中的识别</span></a></li><li data-nav-item data-search="Calibration, GMM, and simulated moments Identification and statistical inference 校准、广义矩估计与模拟矩 识别与统计推断 校准是一个经济逆问题 从经济限制到 GMM 模拟矩方法 间接推断与目标选择 Python 实践：受控的矩实验 用最小距离法匹配脉冲响应 RBC与新凯恩斯模型的受控比较 延伸阅读 习题 参考文献"><a href="ch10.html"><span class="nav-number">10</span><span>校准、广义矩估计与模拟矩</span></a></li><li data-nav-item data-search="State-space models and the Kalman likelihood Identification and statistical inference 状态空间模型与卡尔曼似然 识别与统计推断 从均衡动态到测量 预测与高斯条件分布 新息似然 预测及预测不确定性的来源 平滑使用完整样本 Python实践：似然与学习检验 延伸阅读 习题 参考文献"><a href="ch11.html"><span class="nav-number">11</span><span>状态空间模型与卡尔曼似然</span></a></li><li data-nav-item data-search="Maximum likelihood and frequentist uncertainty Identification and statistical inference 最大似然与频率学派不确定性 识别与统计推断 最大化的是哪个概率模型？ 结构模型的求逆需要雅可比 寻找并核对最大值 剖面、边界与自助法推断 嵌套求解与约束估计 Python实践：可复现的恢复研究 延伸阅读 习题 参考文献"><a href="ch12.html"><span class="nav-number">12</span><span>最大似然与频率学派不确定性</span></a></li><li data-nav-item data-search="Bayesian estimation and posterior diagnostics Identification and statistical inference 贝叶斯估计与后验诊断 识别与统计推断 后验及其经济支撑集 先验、单位与变换 从后验比率得到Metropolis–Hastings 预测检验与识别 后验政策分析与模型证据 边际似然的精确先验宽度实验 Python实践：从精确后验到RBC后验 延伸阅读 习题 参考文献"><a href="ch13.html"><span class="nav-number">13</span><span>贝叶斯估计与后验诊断</span></a></li><li data-nav-item data-search="Nonlinear filtering and particle methods Identification and statistical inference 非线性滤波与粒子方法 识别与统计推断 超出高斯分布的滤波问题 重要性采样与序贯权重 无偏似然与有偏对数似然 非线性详例：随机波动率 固定样本下的粒子对数似然方差测量 粒子参数估计与平滑 Python实践：非线性估计之前的精确基准 延伸阅读 习题 参考文献"><a href="ch14.html"><span class="nav-number">14</span><span>非线性滤波与粒子方法</span></a></li></ol></details><details class="nav-part"><summary>结构宏观经济应用</summary><ol><li data-nav-item data-search="An estimated real business cycle model Structural macroeconomic applications 一个估计的真实经济周期模型 结构宏观经济应用 经济实验及其来源 稳态与增长约定 推导局部解 测量、恢复与识别 Python实践：求解、模拟、估计与评估 恢复与历史预测的数值证据 使用模拟测量的最大似然 独立模拟样本的后验 观测测量与留出预测 延伸阅读 习题 参考文献"><a href="ch15.html"><span class="nav-number">15</span><span>一个估计的真实经济周期模型</span></a></li><li data-nav-item data-search="New Keynesian models and monetary policy Structural macroeconomic applications 新凯恩斯模型与货币政策 结构宏观经济应用 RBC均衡框架的扩展 价格设定与菲利普斯曲线 政策规则与局部均衡确定性 什么识别货币政策参数？ 政策比较、福利与利率下限 Python实践：系数、根与干预 实践：估计简化三方程系统 延伸阅读 习题 参考文献"><a href="ch16.html"><span class="nav-number">16</span><span>新凯恩斯模型与货币政策</span></a></li><li data-nav-item data-search="Fiscal policy and the composition of public spending Structural macroeconomic applications 财政政策与公共支出构成 结构宏观经济应用 财政实验及其核算 偏好与公共服务价值 搜寻、工资支出与匹配剩余 可比乘数与再配置 教学经济中的生产性投资 识别与Python执行 延伸阅读 习题 参考文献"><a href="ch17.html"><span class="nav-number">17</span><span>财政政策与公共支出构成</span></a></li><li data-nav-item data-search="Deterministic policy experiments and Japan Structural macroeconomic applications 确定性政策实验与日本 结构宏观经济应用 历史实验、信息与继承状态 家庭价值、工时与税收日期 匹配流量、职位销毁与议价 作为双边界均衡的转移 定义并解释政策比较 Python执行与转移检验 延伸阅读 习题 参考文献"><a href="ch18.html"><span class="nav-number">18</span><span>确定性政策实验与日本</span></a></li><li data-nav-item data-search="Growth, development, and business cycle accounting Structural macroeconomic applications 增长、发展与经济周期核算 结构宏观经济应用 生产边界与残差生产率 增长与发展分解 投资价格与安装资本 原型楔子与条件实验 测量与机制评估 Python 执行与独立核算检查 延伸阅读 习题 参考文献"><a href="ch19.html"><span class="nav-number">19</span><span>增长、发展与经济周期核算</span></a></li><li data-nav-item data-search="Search, matching, and labor market estimation Structural macroeconomic applications 搜寻、匹配与劳动市场估计 结构宏观经济应用 劳动市场对象、风险率与匹配 价值、议价与稳态进入 比较静态与招聘效率 转移证据与结构识别 动态价值与财政干预 Python执行与闭式基准 延伸阅读 习题 参考文献"><a href="ch20.html"><span class="nav-number">20</span><span>搜寻、匹配与劳动市场估计</span></a></li></ol></details><details class="nav-part" open><summary>异质性与分布动态</summary><ol><li data-nav-item data-search="Incomplete markets and household heterogeneity Heterogeneity and distributional dynamics 不完全市场与家庭异质性 异质性与分布动态 家庭风险、资产与市场机会 最优储蓄、约束与预防性动机 内生网格与经济误差检查 稳态债券与资本市场均衡 家庭证据与结构识别 Python执行与精确储蓄比较 延伸阅读 习题 参考文献"><a href="ch21.html" aria-current="page"><span class="nav-number">21</span><span>不完全市场与家庭异质性</span></a></li><li data-nav-item data-search="Stationary distributions and aggregate transitions Heterogeneity and distributional dynamics 稳态分布与总量转移 异质性与分布动态 人口输运与矩保持 稳态、混合与残差证书 分布统计量与比较静态 已宣布改革与均衡转移路径 原始人群的转移福利 Python执行与分布检查 延伸阅读 习题 参考文献"><a href="ch22.html"><span class="nav-number">22</span><span>稳态分布与总量转移</span></a></li><li data-nav-item data-search="Aggregate risk and the Krusell--Smith method Heterogeneity and distributional dynamics"><a href="ch23.html"><span class="nav-number">23</span><span>总量风险与Krusell–Smith方法</span></a></li><li data-nav-item data-search="Sequence-space methods and HANK Heterogeneity and distributional dynamics 序列空间方法与HANK 异质性与分布动态 逐期家庭反应与消息 分布导数与假消息构造 均衡组合与资本时序 单资产货币经济及财政账户 传导渠道与结构推断 Python执行与局部均衡精度 延伸阅读 习题 参考文献"><a href="ch24.html"><span class="nav-number">24</span><span>序列空间方法与HANK</span></a></li><li data-nav-item data-search="Firm dynamics, misallocation, and environmental policy Heterogeneity and distributional dynamics 企业动态、资源错配与环境政策 异质性与分布动态 给定价格的生产与继续经营决策 进入、占用测度与行业规模 再配置基准与生产率计量 环境收费、技术采用与财政归宿 调度约束与可再生能源进入价值 估计、实现与政策比较 不可逆采用、选择与企业面板信息 延伸阅读 习题 参考文献"><a href="ch25.html"><span class="nav-number">25</span><span>企业动态、资源错配与环境政策</span></a></li></ol></details><details class="nav-part"><summary>敏感性、政策评估与可复现性</summary><ol><li data-nav-item data-search="Derivatives, sensitivity, and surrogate models Sensitivity, policy assessment, and reproducibility 导数、敏感性与代理模型 敏感性、政策评估与可复现性 均衡映射与求导对象 残差、近似与经济精度预算 有限扰动与受控求导 自动导数、不动点与有效约束 近似误差如何进入估计与政策 代理与最终决策精度 均衡曲率与政策决策精度 延伸阅读 习题 参考文献"><a href="ch26.html"><span class="nav-number">26</span><span>导数、敏感性与代理模型</span></a></li><li data-nav-item data-search="Model assessment and policy uncertainty Sensitivity, policy assessment, and reproducibility 模型评估与政策不确定性 敏感性、政策评估与可复现性 哪些观测能评估拟合模型？ 预测分布与诊断比较 政策不变性与报告效应的识别 状态、冲击、参数与模型不确定性 预期损失、遗憾与信息价值 遵循证据的政策评估 明确有界模型模糊性下的政策选择 延伸阅读 习题 参考文献"><a href="ch27.html"><span class="nav-number">27</span><span>模型评估与政策不确定性</span></a></li><li data-nav-item data-search="Reproducible structural macroeconomics Sensitivity, policy assessment, and reproducibility 可复现的结构宏观经济学 敏感性、政策评估与可复现性 结果及其依赖结构 快照、日期与观测定义 移植时序、单位与频率 嵌套计算与可复现随机设计 独立检查与比较容差 重建与扩展研究记录 从投资决策到政策报告的完整解析基准 延伸阅读 习题 参考文献"><a href="ch28.html"><span class="nav-number">28</span><span>可复现的结构宏观经济学</span></a></li></ol></details></nav>
+  <nav class="reference-navigation" aria-label="参考资料"><h2>参考资料</h2><ul><li><a href="../appendices/mathematical-certificates.html">数学误差界及其适用范围</a></li><li><a href="../appendices/computational-record.html">计算实验</a></li><li><a href="../appendices/python-guide.html">使用与修改 Python 配套程序</a></li><li><a href="../appendices/references.html">参考文献</a></li><li><a href="../../../interactive_html/index.html?lang=zh">交互课程</a></li></ul></nav>
+</aside><button class="nav-scrim" data-close-nav aria-label="关闭教材导航" tabindex="-1"></button>
+<div class="reader-layout"><main class="reading-main" id="main"><header class="chapter-heading" id="ch:21"><p class="chapter-identity">第 21 章</p><h1>不完全市场与家庭异质性</h1><nav class="page-resources" aria-label="本页资源"><a href="../../../book/Structural_Estimation_in_Macroeconomics.pdf#page=407" title="在教材 PDF 中打开本节">PDF 第 375 页</a> <a href="../answers/ch21.html">参考答案</a> <a href="../../../notebooks/06_heterogeneity.ipynb" download>Python 笔记本</a> <a href="../../../latex/chapters/ch21/main.tex">LaTeX 源文件</a></nav></header>
+<article class="manuscript"><p>暂时性收入损失冲击着资产负债表截然不同的两个家庭：一个动用流动性储蓄来平滑支出，而另一个则紧贴借款上限，不得不直接削减消费。在仅提供非或有债券的经济中，随着家庭在不利冲击前积累预防性缓冲并在事后动用这些缓冲，这些个体资产头寸主导了总消费的调整方式，并同时刻画出财富分布与总资产供给。</p>
+<div class="learningobjectives">
+<div class="block-title">
+<p><strong>学习目标</strong></p>
+</div>
+<p>构造具有借款限制的未保险家庭递归问题；推导欧拉不等式和内生网格更新；区分Huggett债券清算与Aiyagari资本清算；构造稳态均衡；识别哪些家庭证据约束风险、耐心和流动性。</p>
+</div>
+<h2 id="household-risk-assets-and-market-opportunities"><span class="section-number">21.1</span> 家庭风险、资产与市场机会</h2>
+<p><span class="citation" data-cites="Huggett1993">Huggett (<a href="ch21.html#ref-Huggett1993" role="doc-biblioref">1993</a>)</span>和<span class="citation" data-cites="Aiyagari1994">Aiyagari (<a href="ch21.html#ref-Aiyagari1994" role="doc-biblioref">1994</a>)</span>的不完全市场经济将未保险收入风险与资产价格联系起来：在候选价格下求解家庭储蓄，利用这些选择输运人口，并将所得资产需求与供给比较，由市场出清完成稳态均衡。后文的转移动态、总量风险和名义刚性使分布成为经济逐期状态的一部分，从而改变这一联合计算。</p>
+<p>核心问题是未保险收入风险与借款约束如何共同决定资产需求和均衡价格，以及观测到的财富能否将不耐心与收入风险或信贷可得性分别识别。回答这一识别问题取决于伴随财富分布的其他证据，因为单独的稳态财富直方图会将对总储蓄具有相似含义的多种机制混合在一起。</p>
+<p>单位连续统的无限寿命家庭在进入每一时点<span class="math inline">\(t\)</span>时持有资产<span class="math inline">\(a_t\)</span>（于<span class="math inline">\(t-1\)</span>选择），随后观察到劳动效率<span class="math inline">\(e_t\)</span>。在每效率单位工资恒定时，收入为<span class="math inline">\(we_t\)</span>。效率取有限个正值，遵循行随机转移矩阵<span class="math inline">\(P\)</span>，且<span class="math inline">\(P_{ij}=\Pr(e_{t+1}=e_j\mid e_t=e_i)\)</span>。非或有资产支付总回报<span class="math inline">\(R=1+r\)</span>。家庭选择消费与下一期资产持有量：<span class="equation-wrap"><span class="math-anchor" id="eq:21-budget"></span><span class="math display">\[\begin{equation}
+\tag{21.1}
+c_t+a_{t+1}=Ra_t+we_t+T,\qquad a_{t+1}\geq\underline a,\quad c_t&gt;0.
+\end{equation}\]</span></span><span class="math inline">\(T\)</span>为恒定净转移。资产是以当期支出单位计量的投资品。在债券价格约定<span class="math inline">\(c+qb'=b+y\)</span>下，<span class="math inline">\(b\)</span>表示承诺支付且<span class="math inline">\(q=\frac1R\)</span>；重新缩放资产即可转换该问题。将支付约定与<a href="ch21.html#eq:21-budget" data-reference-type="eqref" data-reference="eq:21-budget" title="Printed PDF page 376">(21.1)</a>混淆，会在欧拉方程和市场出清中引入虚假因子<span class="math inline">\(R\)</span>。</p>
+<p>偏好为预期贴现效用，满足<span class="math inline">\(0&lt;\beta&lt;1\)</span>，效用<span class="math inline">\(u\)</span>递增且严格凹。在<span class="math inline">\(\sigma&gt;0\)</span>下，基准采用常相对风险厌恶（CRRA）效用，包含对数极限。家庭交易预算中规定的非或有债权，承担自身下一次收入实现。借款限制约束可行组合，有别于收入转移与效用曲率。即使预期终身收入较高，家庭在临时低收入状态中仍可能受限，因为只有当前可行组合能够融资消费。</p>
+<p>可行状态要求<span class="math inline">\(Ra+we+T&gt;\underline a\)</span>，从而允许某种正消费。施加的债务限额通常比最差收入历史对应的自然债务限额更紧。数值网格还施加资产上界；除非该上界属于经济设定，否则它是计算截断。资产向上界堆积，说明近似可能改变储蓄问题。</p>
+<p>家庭资产约定同时确定时序与市场清算方程。在<a href="ch21.html#eq:21-budget" data-reference-type="eqref" data-reference="eq:21-budget" title="Printed PDF page 376">(21.1)</a>中，<span class="math inline">\(a_t\)</span>为进入当期的资产数量，支付为<span class="math inline">\(Ra_t\)</span>。家庭将当期资源用于消费与资产<span class="math inline">\(a_{t+1}\)</span>，后者下一期支付。在恒定回报的债券支付约定<span class="math inline">\(b_t=Ra_t\)</span>与<span class="math inline">\(b_{t+1}=Ra_{t+1}\)</span>下，支出为<span class="math inline">\(qb_{t+1}\)</span>，且<span class="math inline">\(q=\frac1R\)</span>。代入恢复同一预算。市场供给也须作相同转换；以承诺支付衡量的存量，不同于前一期投入的数量。</p>
+<p>自然债务限额来自<span class="math inline">\(R&gt;1\)</span>及正最低收入界<span class="math inline">\(y_{\min}\)</span>下的最差收入历史。滚动维持恒定资产<span class="math inline">\(a\)</span>，留下消费<span class="math inline">\((R-1)a+y_{\min}\)</span>。令该消费为零，得到<span class="math inline">\(\underline a^{nat}=-\frac{y_{\min}}{R-1}\)</span>。每种可能历史上的偿付能力排除了更低资产。最差历史上消费严格为正，需要恰当内部定义域或更紧的外加限制。零借款是另一条组合规则，可排除高于自然边界、仍具偿付能力的借款。</p>
+<p>利率域影响这一构造。永久正最低收入的几何现值在<span class="math inline">\(R&gt;1\)</span>下有限；在<span class="math inline">\(R=1\)</span>下，同一和发散，因此无法使用所示有限自然限额。回报更低时，无穷和也不能提供该界。有限寿命或外加债务限制可在这些情形定义可行问题。均衡算法必须在每个候选回报下，先确立可行域，再求家庭问题。</p>
+<p>保持收入不变的标准化有助于比较校准。设<span class="math inline">\(\pi\)</span>满足<span class="math inline">\(P^{\mathsf T}\pi=\pi\)</span>和<span class="math inline">\(\boldsymbol1^{\mathsf T}\pi=1\)</span>。若希望总有效劳动为一，按均值<span class="math inline">\(\sum_j\pi_je_j\)</span>标准化正效率状态。工资于是按标准化效率单位支付，家庭劳动收入为<span class="math inline">\(we_j\)</span>。改变效率标准化且不转换工资，会改变收入和资产需求。因此，生产与家庭模块应共享相同标准化状态和不变收入边际分布。</p>
+<p>收入共担与人口平均是不同假设。本模型中，每个家庭消费自身实现资源，选择自身缓冲储蓄。连续统使总量个体流量在给定转移规律下确定，每个家庭仍承担自身收入风险。完全共担的代表性家庭会对这些收入赋予共同边际效用，求解不同的储蓄问题。个体资产头寸分布之所以是经济状态，正是因为缺少这种保险。</p>
+<p>预算中设定的资产决定了哪些财富记录代表家庭的机会集。无风险流动债权可以直接为下一期支出融资；住房、企业权益和养老金则带有不同的支取与支付规则。宽口径的单资产度量将这些财富视为同一种可交易债权。</p>
+<h2 id="optimal-saving-constraints-and-precautionary-motives"><span class="section-number">21.2</span> 最优储蓄、约束与预防性动机</h2>
+<p>固定价格时，递归问题为<span class="equation-wrap"><span class="math-anchor" id="eq:21-bellman"></span><span class="math display">\[\begin{equation}
+\tag{21.2}
+V(a,e)=\max_{a'\geq\underline a}
+\left\{u(Ra+we+T-a')+\beta\sum_{e'}P(e,e')V(a',e')\right\}.
+\end{equation}\]</span></span>。将资产政策写为<span class="math inline">\(g(a,e)\)</span>，消费写为<span class="math inline">\(c(a,e)\)</span>。在内部状态可微时，包络条件为<span class="math inline">\(V_a=Ru'(c)\)</span>。设<span class="math inline">\(\lambda(a,e)\)</span>是<span class="math inline">\(a'-\underline a\geq0\)</span>的乘子。一阶条件与互补松弛意味着<span class="equation-wrap"><span class="math-anchor" id="eq:21-euler"></span><span class="math-anchor" id="eq:21-complementarity"></span><span class="math display">\[\begin{align}
+u'(c(a,e))&amp;=\beta R\sum_{e'}P(e,e')u'(c(g(a,e),e'))+\lambda(a,e),\tag{21.3}\\
+\lambda&amp;\geq0,\quad g-\underline a\geq0,\quad
+\lambda(g-\underline a)=0.\tag{21.4}
+\end{align}\]</span></span>CRRA边际效用为<span class="math inline">\(c^{-\sigma}\)</span>。限额约束生效时，当期边际效用可高于贴现预期未来消费边际效用，因为家庭希望将资源转向今天。在此施加等式会强迫不可行借款。</p>
+<p>当续接价值可微时，选择受下界约束的下一期资产<span class="math inline">\(a'\)</span>（满足下界<span class="math inline">\(\underline a\)</span>）。将乘子<span class="math inline">\(\lambda\geq0\)</span>附加于<span class="math inline">\(a'-\underline a\)</span>并求导可得<span class="math inline">\(-u'(c)+\beta\E[V_a(a',e')]+\lambda=0\)</span>。在相同的资产时序下，续接包络条件为<span class="math inline">\(V_a(a',e')=Ru'(c')\)</span>。整理得到<a href="ch21.html#eq:21-euler" data-reference-type="eqref" data-reference="eq:21-euler" title="Printed PDF page 378">(21.3)</a>，互补松弛条件给出<a href="ch21.html#eq:21-complementarity" data-reference-type="eqref" data-reference="eq:21-complementarity" title="Printed PDF page 378">(21.4)</a>。下界方向固定了乘子符号以及受约束决策处容许的欧拉不等式方向。</p>
+<p>可用可行扰动检查经济含义。在借款边界，增加<span class="math inline">\(a'\)</span>是可行的，会减少当期消费、增加未来资源。最优性要求该方向导数非正：<span class="math inline">\(-u'(c)+\beta R\E[u'(c')]\leq0\)</span>。因此，当期边际效用至少等于贴现预期未来边际效用。有效下界处欧拉缺口为负，表示家庭增加储蓄可获益，边界选择非最优。缺口为正，表示向今天转移资源的愿望被约束阻挡。</p>
+<p>无限期最优解满足欧拉条件、可行性和恰当的无庞氏或横截限制。常见数值充分结构包括正有界收入、有效债务下限，以及防止资产无限漂移的参数。固定价格下，<span class="math inline">\(\beta R&lt;1\)</span>限制相对于资产回报的耐心。收入支持、债务域和资产尾部条件决定经济问题的可行性与稳态行为。下文有限网格压缩论证确立有限状态与可行动作网格上的迭代收敛；网格和尾部比较评估连续资产问题的近似。</p>
+<p>假设<span class="math inline">\(u''&lt;0\)</span>规定风险厌恶，使储蓄一阶条件的导数为负，并使目标凹。额外假设<span class="math inline">\(u'''&gt;0\)</span>使边际效用凸，提供风险增加下的期望不等式。常相对风险厌恶（CRRA）下，有<span class="math inline">\(u'(c)=c^{-\sigma}\)</span>、<span class="math inline">\(u''(c)=-\sigma c^{-\sigma-1}\)</span>和<span class="math inline">\(u'''(c)=\sigma(\sigma+1)c^{-\sigma-2}&gt;0\)</span>，条件为<span class="math inline">\(\sigma&gt;0\)</span>。这些导数定义于正消费域。</p>
+<p>两期固定价格的审慎性比较采用有限终期收入支持、凸边际效用，以及保均值扩散前后的可行内点选择。设初始资源<span class="math inline">\(x\)</span>、终期收入<span class="math inline">\(Y&gt;0\)</span>、回报<span class="math inline">\(R&gt;0\)</span>、内点资产选择<span class="math inline">\(a\)</span>。一阶条件为<span class="math inline">\(F(a)=-u'(x-a)+\beta R\E[u'(Ra+Y)]=0\)</span>，严格凹性给出<span class="math display">\[F_a=u''(x-a)+\beta R^2\E[u''(Ra+Y)]&lt;0.\]</span>边际效用凸，使保均值收入扩散在每个相关固定<span class="math inline">\(a\)</span>处提高预期终期边际效用。新<span class="math inline">\(F\)</span>在原最优点弱增；它对<span class="math inline">\(a\)</span>严格递减，因此新内点最优解弱增，确立所述比较下储蓄增加。</p>
+<p>风险厌恶比较消费彩票；预防性储蓄研究未来风险如何改变今天储蓄。后者取决于边际效用的凸性，即审慎性。效用凹性规定风险厌恶，三阶导数规定预防性边际。CRRA下有<span class="math inline">\(u'''(c)&gt;0\)</span>。在固定储蓄选择下，相关凸序比较成立时，未来消费风险的保均值增加提高预期未来边际效用。只要选择为内点且其余环境固定，家庭就可减少当期消费、增加资产以恢复欧拉条件。</p>
+<p>一般均衡中，在规定生产技术下，资本增加降低其边际回报并提高工资。家庭在这些新价格和自身借款约束下选择储蓄。总量反应是这些决策的市场出清结果；固定价格预防性比较单独分离该结果的一项投入。</p>
+<p>小额当期转移的边际消费倾向，是相关预期与价格固定时，政策函数对手头现金的导数。它在有效限额附近通常较高，能够跨多期分摊资源的家庭通常较低。该导数不同于改变预期未来收入的永久工资增长效应，也不同于改变未来税收和均衡工资的财政项目。</p>
+<p>流动资产与总财富是不同计量。若以住房抵押借款成本高，住房所有者即使持有较少流动财富，也可强烈响应现金转移。单资产模型把流动资源等同于所交易债权，因此实证矩须使用对应可支用资产概念。分开住房或其他非流动财富，需要增加支配这些资产的可及性与组合机会。</p>
+<p>在有限不变状态空间、有限非空可行动作集上，有界收益使贝尔曼算子在上确界范数下以<span class="math inline">\(\beta\)</span>为模压缩。对任意两个价值向量<span class="math inline">\(V,W\)</span>，固定动作下续接价值之差至多为<span class="math inline">\(\beta\|V-W\|_\infty\)</span>，因为转移概率非负、和为一。最大值之差的绝对值不超过各动作绝对差的最大值，因此<span class="math inline">\(\|TV-TW\|_\infty\leq\beta\|V-W\|_\infty\)</span>。有限维价值空间的完备性随后给出唯一不动点和值迭代收敛。</p>
+<p>连续资产问题需要自身存在性与正则限制。紧可行域上，消费为正且远离零，连续收益与连续可行对应支持定义良好的最大化。经济上的无界资产问题还需要控制尾部行为的条件。有限网格证明确立这些网格上的递推；网格扩展、插值检查和离网格欧拉检验评估其对目标连续经济对象的近似。</p>
+<p>对于贴现为正的严格凹两期问题，设当期转移使<span class="math inline">\(x\)</span>增加。在内点选择处，储蓄一阶条件改变<span class="math inline">\(F_x=-u''(x-a)&gt;0\)</span>；隐式求导给出<span class="math inline">\(a_x=-\frac{F_x}{F_a}&gt;0\)</span>和<span class="math inline">\(c_x=1-a_x\)</span>，其中<span class="math inline">\(a_x\)</span>严格介于零和一之间。在持续生效的下界处，储蓄保持固定，消费一对一地吸收转移。保留这两个区域的衔接即可维持计算政策在经济上蕴含的折点。</p>
+<h2 id="endogenous-grids-and-economic-error-checks"><span class="section-number">21.3</span> 内生网格与经济误差检查</h2>
+<p>直接资产网格搜寻在每个当前状态评价每个可行<span class="math inline">\(a'\)</span>。它提供小型基准，每次均衡迭代的成本随当前与所选资产节点数增长。内生网格法利用逆边际效用避免逐状态求根<span class="citation" data-cites="Carroll2006">(<a href="ch21.html#ref-Carroll2006" role="doc-biblioref">Carroll 2006</a>)</span>。从下一期消费近似和所选未来资产网格<span class="math inline">\(a'_j\)</span>出发，在每个当前收入状态计算<span class="equation-wrap"><span class="math-anchor" id="eq:21-egmcons"></span><span class="math-anchor" id="eq:21-egmassets"></span><span class="math display">\[\begin{align}
+\widetilde c_j(e)&amp;=\left[\beta R\sum_{e'}P(e,e')
+c_{\mathrm{old}}(a'_j,e')^{-\sigma}\right]^{-\frac1\sigma},\tag{21.5}\\
+\widetilde a_j(e)&amp;=\frac{\widetilde c_j(e)+a'_j-we-T}{R}.\tag{21.6}
+\end{align}\]</span></span>这些方程内生生成当前资产网格。将<span class="math inline">\(\widetilde a_j\)</span>到<span class="math inline">\(\widetilde c_j\)</span>的映射插值至目标评价网格。在首个内点以下，施加<span class="math inline">\(a'=\underline a\)</span>并消费<span class="math inline">\(Ra+we+T-\underline a\)</span>。</p>
+<p>在借款阈值处，受约束消费段与内点消费段连续衔接；应采用保持这一连接及政策单调性的插值方法。在上端，扩展定义域或采用有据可依的渐近规则，并在构造分布前检验计算节点之外的意愿储蓄。明确说明端点处理可以将数值定义域与经济资产约束区分开来。</p>
+<p>有用残差区分等式与不等式区域。内点选择比较<span class="math inline">\(u'(c)\)</span>与<span class="math inline">\(\beta R\E u'(c')\)</span>，最好将差异转为消费单位。受限选择检查欧拉不等式符号和精确借款约束。受限最优时，等式缺口是非负乘子；乘子为负表示违反欧拉不等式。应检查节点间点，因为插值误差可在构造政策所用节点处消失。</p>
+<p>内生网格步骤先选未来资产，再反演欧拉条件。给定原续接消费规则，定义<span class="math inline">\(M_j(e)=\beta R\sum_{e'}P(e,e')c_{old}(a'_j,e')^{-\sigma}\)</span>。正消费和行随机收入矩阵意味着<span class="math inline">\(M_j(e)&gt;0\)</span>。CRRA逆边际效用给出<span class="math inline">\(\widetilde c_j=M_j^{-\frac1\sigma}\)</span>。把消费与所选未来资产代入当前预算，解出<span class="math inline">\(\widetilde a_j=\frac{\widetilde c_j+a'_j-we-T}{R}\)</span>。所得配对对应当前状态，在该状态下，这个特定未来选择满足内点欧拉条件。</p>
+<p>插值应按构造保持预算。将消费插值到当前资产网格后，按<span class="math inline">\(g=Ra+we+T-c\)</span>计算储蓄。也可插值储蓄规则，再由同一预算算消费。分别插值两者会制造微小预算差异，并在总资源中累积。若隐含储蓄低于下限，施加受限选择，并将消费重新计算为可用资源减该选择。欧拉不等式随后检查受限分支是否最优。</p>
+<p>简单线性插值程序有效，需要内生坐标单调。非单调可能来自索引错误、非凹性、离散选择或不准确的续接规则。标准平滑单资产问题提供可与直接网格搜寻比较的诊断基准。高阶插值若使消费过冲至零以下，也违反边际效用定义域。单调分段线性插值在借款阈值附近提供可检查近似。</p>
+<p>以消费单位衡量的欧拉残差，通常比边际效用原始差更易解释。内点评价时，由未来政策值算出满足欧拉方程的消费，记为<span class="math inline">\(c^{Euler}\)</span>，并比较<span class="math inline">\(\frac{c^{Euler}-c}{c}\)</span>。受限点分别记录<span class="math inline">\(u'(c)-\beta R\E[u'(c')]\)</span>的符号与资产松弛量。第一项检查等式区域，第二项检查互补性。对全部状态的原始等式残差取最大值，可能将正确受限政策误判为不准确。</p>
+<p>在内生网格节点之间、约束附近以及实验所触及的上尾选择检验资产点，在原始预算和欧拉条件中评估当期与未来政策。细化网格及其上限，再比较应用所报告的平均资产、受约束份额或转移响应。</p>
+<h2 id="stationary-bond-and-capital-market-equilibrium"><span class="section-number">21.4</span> 稳态债券与资本市场均衡</h2>
+<p>在连续时间下，<span class="citation" data-cites="AchdouEtAl2022">Achdou et al. (<a href="ch21.html#ref-AchdouEtAl2022" role="doc-biblioref">2022</a>)</span>将家庭价值方程与财富分布的前向方程耦合起来。</p>
+<p>纯交换Huggett经济中，家庭获得随机禀赋，交易净供给为零的无风险债券。设<span class="math inline">\(\mu\)</span>是<span class="math inline">\((a,e)\)</span>上的概率分布。家庭政策与收入转移诱发分布运动规律<span class="math inline">\(\mathcal T_g\)</span>。稳态均衡包括价格或回报、家庭政策和满足最优性、不变性及债券清算的分布：<span class="equation-wrap"><span class="math-anchor" id="eq:21-huggett"></span><span class="math display">\[\begin{equation}
+\tag{21.7}
+\mu=\mathcal T_g\mu,\qquad
+\int a\,d\mu(a,e)=0.
+\end{equation}\]</span></span>试验回报下预防性资产需求为正，要求均衡中部分家庭持有负资产。零借款限额加零净供给，会迫使所有人持有零资产，这未必是目标经济的均衡。因此，债券供给与债务限制须彼此相容。</p>
+<p>在净资产需求发生符号变化的可行回报区间上，于每个试算回报处求解家庭问题与不变分布问题，更新回报直至总资产需求出清。家庭残差、分布残差和超额需求依次检验这一计算的各个部分。求得的根确立了所给区间上的稳态均衡；更一般的存在性或唯一性结论则需要相应的经济论证。</p>
+<p>生产经济中，企业使用总资本与效率劳动，满足<span class="equation-wrap"><span class="math-anchor" id="eq:21-firm"></span><span class="math display">\[\begin{equation}
+\tag{21.8}
+Y=AK^\alpha L^{1-\alpha},\quad
+r=\alpha A(\frac K L)^{\alpha-1}-\delta,\quad
+w=(1-\alpha)A(\frac K L)^\alpha.
+\end{equation}\]</span></span>在个体风险、无总量风险和连续统家庭下，个体在收入与资产位置间流动可维持稳态横截面规律。连续统汇总假设下，总劳动为<span class="math inline">\(L=\sum_e\pi_e e\)</span>，其中<span class="math inline">\(\pi\)</span>是不变收入分布。资产若为实物资本债权，市场清算要求<span class="equation-wrap"><span class="math-anchor" id="eq:21-aiyagari"></span><span class="math display">\[\begin{equation}
+\tag{21.9}
+K=\int a\,d\mu(a,e).
+\end{equation}\]</span></span>均衡迭代猜测<span class="math inline">\(K\)</span>、获得价格、求解家庭、构造<span class="math inline">\(\mu\)</span>，再比较隐含资产与猜测。阻尼更新的稳定性取决于均衡映射斜率。正阻尼权重可稳定某些振荡映射，用市场残差判断收敛。有效变号括区间可用时，超额资本的括区间求根更合适。</p>
+<p>最简单的无税、无政府债务封闭经济中，汇总家庭预算与企业支付，在稳态得到<span class="math inline">\(C+\delta K=Y\)</span>。资源检查独立于家庭欧拉检查。政府债券扩展中，家庭资产等于资本加政府债务，转移须满足公共预算。引入公共债务后仍将全部家庭财富当作生产资本，会高估资本并改变价格。</p>
+<p>总资本反应是以生产函数、收入过程和储蓄模型为条件的均衡结果。拟合均值概括这些投入下的联合机制。<span class="citation" data-cites="Aiyagari1994">Aiyagari (<a href="ch21.html#ref-Aiyagari1994" role="doc-biblioref">1994</a>)</span>提供经典生产经济构造及其校准下来源报告的数量发现。</p>
+<p>均衡求根嵌套多个对象。先在试验资本存量下计算竞争性企业价格，再在这些价格下求解家庭政策。政策与收入过程产生横截面分布转移矩阵，其不变质量决定隐含总家庭资产。超额资本是隐含资产与试验生产资本之差。标量括区间法可在价格和家庭解均可行的域上求解最终残差。存在变号括区间，是该数值求根策略的条件。</p>
+<p>价格导数解释迭代中的反馈。生产率与有效劳动固定时，<span class="math inline">\(r_K=\alpha(\alpha-1)A K^{\alpha-2}L^{1-\alpha}&lt;0\)</span>和<span class="math inline">\(w_K=\alpha(1-\alpha)A K^{\alpha-1}L^{-\alpha}&gt;0\)</span>。更多生产资本降低净回报、提高工资。收入风险的市场出清反应纳入这些价格变化，它们影响每个家庭的储蓄和不变财富分布。</p>
+<p>汇总家庭预算提供独立均衡恒等式。稳态下，平均下一期资产等于平均当前资产。资产等于生产资本、无转移且有效劳动标准化时，总消费满足<span class="math inline">\(C=rK+wL\)</span>。竞争性要素报酬耗尽产出，给出<span class="math inline">\(rK+wL=Y-\delta K\)</span>，从而得到<span class="math inline">\(C+\delta K=Y\)</span>。该恒等式检验联合时序、回报与分布约定。市场残差小而资源差异大，可能表示资产支付、工资标准化或预算项使用不一致。</p>
+<p>政府债务区分家庭财富与生产资本。家庭同时持有同无风险回报的实物资本和政府债权时，平均资产清算为<span class="math inline">\(A=K+B\)</span>。政府稳态购买<span class="math inline">\(G\)</span>，须以净税融资利息<span class="math inline">\(rB\)</span>和购买，因此家庭预算中的转移为<span class="math inline">\(T=-rB-G\)</span>。预算求和消去债务服务转移，产生<span class="math inline">\(C+\delta K+G=Y\)</span>。引入债务后，在企业生产函数使用<span class="math inline">\(A\)</span>会把金融债权变成生产资本，改变价格与资源。</p>
+<p>教学校准采用两个收入状态、等于二的CRRA系数、耐心参数<span class="math inline">\(0.96\)</span>以及零借款上限。在有界资产网格上用Python求解政策、不变质量与资本出清，并随上限和网格密度变化比较家庭、分布与市场诊断。附录<a href="../appendices/computational-record.html#app:record" data-reference-type="ref" data-reference="app:record" title="Printed PDF page 511">B</a>记录了这些数值选择以及该稳态实验生成的数量结果。</p>
+<h2 id="household-evidence-and-structural-identification"><span class="section-number">21.5</span> 家庭证据与结构识别</h2>
+<p>家庭模型可用多种参数组合匹配平均资产。更高贴现因子提高推迟消费的回报；更持久收入风险可增加希望持有的缓冲储蓄；更紧债务限制同时改变当期受限选择和限额以上的预防行为。这些变化未必产生相同的收入、资产和消费联合分布。估计利用这种联合结构时，信息更充分。</p>
+<p>收入面板追踪不利收入的持续性；以这些历史为条件的消费变化显示家庭如何平滑损失；财富流动性追踪资产的重建，转移实验则衡量对当期资源增加的响应。将这些记录纳入同一预算与信息结构，可通过各自不同的预测区分风险、偏好与流动性。转移边际消费倾向正是这一联合家庭问题产生的导数。</p>
+<p>矩估计在每个试验参数向量下求均衡，将模型隐含矩与数据对应矩比较。隐含收入单位、调查人群和资产概念必须一致。即使总净值为正，扣除无抵押债务后的金融资产也可为负。零借款设定的金融资产支持非负。观测到的负净金融头寸，要求资产概念和债务机会与观测相容。</p>
+<p>福利比较也需要相同保险区分。放松借款的改革改变平滑机会、均衡回报和支持性债务政策所需财政资源。降低收入风险的改革可减少预防性资本并提高预期效用。评估时，应对相关风险和原始家庭状态积分效用。资本与储蓄通过最终配置进入福利计算。</p>
+<p>这些观测引导具体设定决策。对拟合平均财富的单资产模型，使用对应实证流动性定义，评估流动资源与转移支出的关联。该边际出现差异，需要检查资产流动性。耐心异质性改变不同家庭类型的财富积累；流动性机制还需相应组合机会与成本。更丰富组合模型的额外状态若回应观测限制，并可由对应证据约束，就有引入依据。</p>
+<p>结构矩映射明确识别问题。设<span class="math inline">\(m(\theta)\)</span>包含规定观测方案下的平均资产、资产离散度、收入持续性、消费收入共变和转移反应。处理标准化与维持参数后，雅可比<span class="math inline">\(D_\theta m\)</span>具有恰当列秩时，这些矩能区分局部正则参数向量。两列若使所选矩几乎向同一方向移动，就产生有限样本的弱区分。资本根提供每次矩评价背后的均衡，矩雅可比提供识别秩评估。</p>
+<p>收入面板可以提供独立于财富积累的矩。在设定的收入观测模型下，重复观测约束持久状态、暂时冲击与测量误差；消费观测进而描述家庭在给定资产下如何应对这些风险；财富转移记录描述冲击后缓冲的重建；转移实验则提供一项外加的当期资源变化，其归宿与预期状态必须予以说明。</p>
+<p>估计的转移响应同样具有时间跨度。收到转移后第一个月内的支出包含消费时点调整、耐用品购买以及账单或债务偿付。单期非耐用品消费模型预测的是其自身的消费对象，因此在将响应纳入准则之前，观测方程必须将该对象与实证支出指标联系起来。已知转移之后的年度响应可能包含预先储蓄调整，不同于对意外收款的当期冲击导数。</p>
+<p>耐心异质性与收入风险异质性均可改变财富离散度，动态含义不同。持久耐心类型在给定资源下产生持久储蓄倾向；持久收入状态产生未来收入风险、当期资产和消费之间的相关性。在指定类型与收入过程下，家庭重复行为可区分这些含义。财富直方图包含结果质量，遗漏大量条件信息。增加类型提高模型灵活性，也增加识别类型分布所需的观测。</p>
+<p>在固定机会集内，从抽样分布或后验分布抽取<span class="math inline">\(\theta\)</span>衡量的是参数不确定性；改变借款下界、资产定义或可交易资产菜单则会改变机会集本身。在解释消费响应之前，应分别进行并标注这两类比较：跨参数抽样的稳定性与对不同保险安排的敏感性回答的是不同的经济问题。</p>
+<h2 id="python-execution-and-an-exact-saving-comparison"><span class="section-number">21.6</span> Python执行与精确储蓄比较</h2>
+<div class="example">
+<div class="block-title">
+<p><strong>例21.1。</strong></p>
+</div>
+<p><span id="ex:21-worked" data-label="ex:21-worked"></span>考虑两个时点、对数效用、<span class="math inline">\(\beta=R=1\)</span>、初始资源<span class="math inline">\(x=2\)</span>和禁止借款。储蓄<span class="math inline">\(a'\)</span>产生终期消费<span class="math inline">\(a'+y'\)</span>。确定终期收入为<span class="math inline">\(y'=1\)</span>时，欧拉方程<span class="math inline">\(\frac1{2-a'}=\frac1{a'+1}\)</span>给出<span class="math inline">\(a'=\frac12\)</span>。</p>
+<p>现在终期收入为<span class="math inline">\(\frac12\)</span>或<span class="math inline">\(\frac32\)</span>，概率各二分之一，均值仍为一。欧拉方程为<span class="math display">\[\frac1{2-a'}=\frac12\frac1{a'+\frac12}+\frac12\frac1{a'+\frac32}.\]</span>清除分母得到<span class="math inline">\(2(a')^2+a'-\frac54=0\)</span>，可行根为<span class="math inline">\(a'=\frac{\sqrt{11}-1}4&gt;\frac12\)</span>。这一构造比较的回报固定，两种选择均为内点；收入扩散提高最优家庭储蓄。</p>
+</div>
+<p>从两个正收入状态和标准化为单位不变平均效率的设定转移矩阵出发，固定CRRA偏好和借款下界，再用内生网格法求解储蓄。在输运人口质量之前，先用小规模版本与穷尽值迭代进行比较。将验证后的政策代入分布算子并求解Aiyagari资本出清；这一Python流程将未保险风险依次传导至家庭选择、资产与稳态价格。</p>
+<p>分别记录欧拉不等式违背、最大借款违背、分布质量误差、超额资本和稳态资源残差。扩展资产上界，细化网格低端。将平均资产和受限份额变化，与目标政策统计量所需经济精度比较。借款折点附近，非均匀网格可能比所有区间一律减半更有信息。</p>
+<p>估计时，用收入面板区分持续性、暂时收入变化和测量误差；使用同一家庭单位及价格平减下的资产和消费观测。储蓄共同取决于贴现、收入风险、借款限制和效用曲率。转移反应证据约束流动性相关行为，财富分布约束累积储蓄。联合拟合比仅瞄准平均资产更能区分机制。在生成模型与观测设计已知时，模拟恢复评估估计程序的偏差和离散度。家庭观测评估模型的实证含义。</p>
+<figure id="fig:21-policy" data-latex-placement="tbp">
+<img src="../../../results/figures/aiyagari_policy.svg" alt="给定校准下的 Aiyagari 家庭策略。在自我保险和借款约束设定下，计算各劳动收入状态对应的储蓄与消费规则。">
+<figcaption><strong>图21.1。</strong>校准的Aiyagari家庭政策。Aiyagari校准在自我保险与借款约束下，生成不同收入状态的储蓄和消费规则。</figcaption>
+</figure>
+<p>两期精确例子还可核验欧拉残差方向。在确定收入最优点<span class="math inline">\(a'=\frac12\)</span>，风险终期消费为一和二，预期终期边际效用为<span class="math inline">\(\frac34\)</span>。当期消费<span class="math inline">\(\frac32\)</span>的边际效用为<span class="math inline">\(\frac23\)</span>，风险目标对储蓄的导数因此为<span class="math inline">\(-\frac23+\frac34=\frac1{12}&gt;0\)</span>。家庭从原最优点增加储蓄可获益。严格凹性使唯一风险最优点位于其右侧，与已算精确根一致。</p>
+<p>同一例子中，受限当期转移说明另一边际。若初始资源足够少，最优储蓄为零，使约束继续生效的小额转移会全部消费。较大转移可跨越阈值，部分融资储蓄。总反应可沿转移区间积分分段边际倾向，或直接评价两个最优政策。若转移跨越阈值，仍将原局部导数视为常数，会改变预测支出。</p>
+<p>可复现家庭计算保留收入矩阵方向、资产约定、标准化收入状态、借款限额、网格、插值规则和政策容差。可复现均衡还保留价格、分布收敛、市场清算与资源残差。这些设置定义计算对象。学习界面可一次改变一个原始参数，用Python重新求均衡，展示家庭储蓄与价格如何共同变化。所示机制因而来自实际求解的校准。</p>
+<p>将个体风险、资产组合限制、储蓄政策与市场出清一并求解后，稳态经济便具有了资产分布与均衡价格。下一章追踪同一批家庭在宣布改革之后的反应，建立将变化后的储蓄传导至逐期总量与福利的人口输运方法。</p>
+<figure id="fig:round2-21" data-latex-placement="tbp">
+<img src="../../../results/figures/household_stationary_mass.svg" alt="模拟模型结果：本章校准 Aiyagari 经济中的稳态家庭资产质量。图中在每个网格点显示质量；网格间距不等，因此不能将该曲线解释为密度。">
+<figcaption><strong>图 21.2.</strong> 模拟模型结果：本章校准Aiyagari经济中的稳态家庭资产质量。图中展示各网格点上的质量；由于网格间距不等，该曲线不能解释为密度。</figcaption>
+</figure>
+<h2 id="further-reading"><span class="section-number">21.7</span> 延伸阅读</h2>
+<p><span class="citation" data-cites="Huggett1993">Huggett (<a href="ch21.html#ref-Huggett1993" role="doc-biblioref">1993</a>)</span>研究具有未保险个体禀赋的债券市场均衡。<span class="citation" data-cites="Aiyagari1994">Aiyagari (<a href="ch21.html#ref-Aiyagari1994" role="doc-biblioref">1994</a>)</span>引入生产和总资本供给。<span class="citation" data-cites="Carroll2006">Carroll (<a href="ch21.html#ref-Carroll2006" role="doc-biblioref">2006</a>)</span>发展内生网格法。<span class="citation" data-cites="KaplanViolante2014">Kaplan and Violante (<a href="ch21.html#ref-KaplanViolante2014" role="doc-biblioref">2014</a>)</span>的双资产框架解释流动资源与总财富为何需要分别处理。</p>
+<h2 id="exercises:ch21"><span class="section-number">21.8</span> 习题</h2>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题21.1。</strong></p>
+</div>
+<p><span id="ex:21-1" data-label="ex:21-1"></span><span class="sans-serif">[D] 难度2</span> 两期对数效用家庭的初始资源为<span class="math inline">\(x&gt;0\)</span>，确定终期收入为<span class="math inline">\(y&gt;0\)</span>，且<span class="math inline">\(R=1\)</span>、<span class="math inline">\(\beta&gt;0\)</span>和<span class="math inline">\(a'\geq0\)</span>。推导各区域的储蓄政策与相对当期资源的边际消费倾向。</p>
+<p><a href="../answers/ch21.html#answer:21-1" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题21.2。</strong></p>
+</div>
+<p><span id="ex:21-2" data-label="ex:21-2"></span><span class="sans-serif">[D] 难度2</span> 在无限期预算<span class="math inline">\(c_t+a_{t+1}=Ra_t+y_t\)</span>中，假设<span class="math inline">\(R&gt;1\)</span>，每种历史都可能永久产生收入<span class="math inline">\(y_{\min}&gt;0\)</span>。推导自然债务限额，解释边界处保持正消费为何需要谨慎处理。区分该限额与外加零借款限额。</p>
+<p><a href="../answers/ch21.html#answer:21-2" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题21.3。</strong></p>
+</div>
+<p><span id="ex:21-3" data-label="ex:21-3"></span><span class="sans-serif">[D] 难度1</span> CRRA系数为<span class="math inline">\(2\)</span>，<span class="math inline">\(\beta R=0.96\)</span>，下一期消费以相等概率取<span class="math inline">\(1\)</span>和<span class="math inline">\(2\)</span>。计算一次EGM步骤隐含的内点当期消费。设<span class="math inline">\(R=1.04\)</span>、当期劳动收入<span class="math inline">\(0.8\)</span>、转移为零、所选未来资产<span class="math inline">\(0.5\)</span>，计算隐含当前资产坐标。</p>
+<p><a href="../answers/ch21.html#answer:21-3" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题21.4。</strong></p>
+</div>
+<p><span id="ex:21-4" data-label="ex:21-4"></span><span class="sans-serif">[D] 难度2</span> 汇总封闭Aiyagari经济的家庭预算，推导稳态资源恒等式<span class="math inline">\(C+\delta K=Y\)</span>。再引入实际供给固定的单期政府债务<span class="math inline">\(B\)</span>和净转移<span class="math inline">\(T\)</span>。推导资产清算与政府预算方程，并证明总资源恒等式不变。</p>
+<p><a href="../answers/ch21.html#answer:21-4" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题21.5（有限状态贝尔曼证书）。</strong></p>
+</div>
+<p><span id="ex:21-5" data-label="ex:21-5"></span><span class="sans-serif">[D] 难度3</span> 在有限不变状态网格、有限非空可行动作集、有界流量效用、行随机转移及<span class="math inline">\(0&lt;\beta&lt;1\)</span>下，证明贝尔曼上确界范数压缩性质。近似价值的贝尔曼残差为<span class="math inline">\(\epsilon\)</span>时，推导其相对于不动点的误差界。说明哪些家庭离散化误差不在该界内。</p>
+<p><a href="../answers/ch21.html#answer:21-5" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题21.6（扩散下的预防性储蓄）。</strong></p>
+</div>
+<p><span id="ex:21-6" data-label="ex:21-6"></span><span class="sans-serif">[D] 难度3</span> 两期家庭选择内点储蓄<span class="math inline">\(a\)</span>，最大化<span class="math inline">\(u(x-a)+\beta\E u(Ra+Y)\)</span>。假设<span class="math inline">\(u''&lt;0\)</span>、边际效用凸，且终期收入的保均值扩散在所有相关储蓄选择处提高预期终期边际效用。证明储蓄的弱反应。在平滑内点问题下，推导储蓄和消费对当期资源的导数。</p>
+<p><a href="../answers/ch21.html#answer:21-6" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题21.7（受限转移）。</strong></p>
+</div>
+<p><span id="ex:21-7" data-label="ex:21-7"></span><span class="sans-serif">[D] 难度1</span> 两期对数效用家庭满足<span class="math inline">\(\beta=R=1\)</span>，确定终期收入为一，当期资源为<span class="math inline">\(x=0.5\)</span>，禁止借款。求一单位转移前后的消费与储蓄，计算有限转移消费反应，并与原局部边际消费倾向比较。说明导数改变的阈值。</p>
+<p><a href="../answers/ch21.html#answer:21-7" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题21.8（财富、债务与生产资本）。</strong></p>
+</div>
+<p><span id="ex:21-8" data-label="ex:21-8"></span><span class="sans-serif">[D] 难度2</span> 稳态生产经济中，家庭持有平均资产<span class="math inline">\(A=K+B\)</span>，获得共同净转移<span class="math inline">\(T\)</span>。政府具有恒定实际债务<span class="math inline">\(B\)</span>、净利率<span class="math inline">\(r\)</span>和购买<span class="math inline">\(G\)</span>。推导稳态转移要求与总资源恒等式。解释程序将全部<span class="math inline">\(A\)</span>视为企业生产资本会改变什么。</p>
+<p><a href="../answers/ch21.html#answer:21-8" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<p><a href="../answers/ch21.html#answers:ch21">阅读参考答案。</a></p>
+<h2 class="unnumbered" id="bibliography">参考文献</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-AchdouEtAl2022" class="csl-entry" role="listitem">
+Achdou, Yves, Jiequn Han, Jean-Michel Lasry, Pierre-Louis Lions, and Benjamin Moll. 2022. <span>“Income and Wealth Distribution in Macroeconomics: A Continuous-Time Approach.”</span> <em>The Review of Economic Studies</em> 89 (1): 45–86. <a href="https://doi.org/10.1093/restud/rdab002">https://doi.org/10.1093/restud/rdab002</a>.
+</div>
+<div id="ref-Aiyagari1994" class="csl-entry" role="listitem">
+Aiyagari, S. Rao. 1994. <span>“Uninsured Idiosyncratic Risk and Aggregate Saving.”</span> <em>The Quarterly Journal of Economics</em> 109 (3): 659–84. <a href="https://doi.org/10.2307/2118417">https://doi.org/10.2307/2118417</a>.
+</div>
+<div id="ref-Carroll2006" class="csl-entry" role="listitem">
+Carroll, Christopher D. 2006. <span>“The Method of Endogenous Gridpoints for Solving Dynamic Stochastic Optimization Problems.”</span> <em>Economics Letters</em> 91 (3): 312–20.
+</div>
+<div id="ref-Huggett1993" class="csl-entry" role="listitem">
+Huggett, Mark. 1993. <span>“The Risk-Free Rate in Heterogeneous-Agent Incomplete-Insurance Economies.”</span> <em>Journal of Economic Dynamics and Control</em> 17 (5–6): 953–69. <a href="https://doi.org/10.1016/0165-1889(93)90024-M">https://doi.org/10.1016/0165-1889(93)90024-M</a>.
+</div>
+<div id="ref-KaplanViolante2014" class="csl-entry" role="listitem">
+Kaplan, Greg, and Giovanni L. Violante. 2014. <span>“A Model of the Consumption Response to Fiscal Stimulus Payments.”</span> <em>Econometrica</em> 82 (4): 1199–239.
+</div>
+</div>
+</article>
+<nav class="page-turns" aria-label="继续阅读"><a rel="prev" href="ch20.html"><span>上一章</span>搜寻、匹配与劳动市场估计</a><a rel="next" href="ch22.html"><span>下一章</span>稳态分布与总量转移</a></nav><footer class="reader-footer"><a href="../index.html">全部章节</a><a href="ch21.html#main">返回顶部</a><p>支持中英文与离线阅读。</p><div class="creator-credit"><span class="credit-lead">由</span> <strong>Jiacheng Zheng</strong><span class="credit-suffix"> 制作</span> <a href="https://karcen.github.io/zhengjiacheng.github.io/" target="_blank" rel="noopener"><strong>联系我</strong></a></div></footer></main>
+<aside class="on-this-page" aria-label="本页目录"><h2>本页目录</h2><nav><ol><li class="toc-level-2"><a href="ch21.html#household-risk-assets-and-market-opportunities">家庭风险、资产与市场机会</a></li><li class="toc-level-2"><a href="ch21.html#optimal-saving-constraints-and-precautionary-motives">最优储蓄、约束与预防性动机</a></li><li class="toc-level-2"><a href="ch21.html#endogenous-grids-and-economic-error-checks">内生网格与经济误差检查</a></li><li class="toc-level-2"><a href="ch21.html#stationary-bond-and-capital-market-equilibrium">稳态债券与资本市场均衡</a></li><li class="toc-level-2"><a href="ch21.html#household-evidence-and-structural-identification">家庭证据与结构识别</a></li><li class="toc-level-2"><a href="ch21.html#python-execution-and-an-exact-saving-comparison">Python执行与精确储蓄比较</a></li><li class="toc-level-2"><a href="ch21.html#further-reading">延伸阅读</a></li><li class="toc-level-2"><a href="ch21.html#exercises:ch21">习题</a></li><li class="toc-level-2"><a href="ch21.html#bibliography">参考文献</a></li></ol></nav></aside></div><p class="visually-hidden" id="reader-status" role="status" aria-live="polite"></p></body></html>

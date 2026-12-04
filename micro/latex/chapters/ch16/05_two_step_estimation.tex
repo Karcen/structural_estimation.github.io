@@ -1,0 +1,57 @@
+\section{Payoff restrictions and equilibrium selection}
+\label{sec:ch18-two-step-estimation}
+\label{sec:ch18-identification-selection}
+
+An investment policy observed in equilibrium must be at least as valuable as a feasible deviation when rivals continue to follow their observed strategies. \citet{BajariBenkardLevin2007} turn that condition into payoff inequalities, and the second stage evaluates fixed policies at candidate parameters without a new equilibrium solve.
+
+For any fixed strategy profile $\boldsymbol{\sigma}$, firm $i$'s value function solves a Bellman equation with the max removed:
+\begin{equation}
+\begin{aligned}
+ &V_i(\omega_i,\mathbf{s};\boldsymbol{\sigma})\\
+ &=\E_{\boldsymbol{\sigma},\varepsilon_i}\left[
+ \begin{aligned}
+ &\pi_i(a_i,\omega_i,\mathbf{s},\mathbf{a}_{-i};\theta)
+   +\underbrace{\varepsilon_i(a_i)}_{\text{selected private shock}}\\
+ &\quad+\underbrace{\beta V_i(\omega'_i,\mathbf{s}';\boldsymbol{\sigma})}_{\text{fixed-policy continuation}}
+ \end{aligned}\right].
+\end{aligned}
+\label{eq:ch18-bbl-value-fixed-policy}
+\end{equation}
+where the expectation integrates over actions drawn from $\boldsymbol{\sigma}$ and over the resulting transitions. Forward simulation evaluates the same policy by generating trajectories under $\boldsymbol{\sigma}$ and averaging their discounted payoffs; a finite horizon leaves a discounted tail of at most $\frac{\beta^T B_i}{1-\beta}$ when $B_i$ bounds the conditional expectation of the absolute one-period payoff including the selected shock (Exercise~\ref{ex:ch18-middle-steps}). Apply the bound to each compared policy, or add its terminal continuation value.
+
+In equilibrium, $\sigma_i^*$ must be weakly better than any alternative strategy $\tilde{\sigma}_i$ when rivals follow $\boldsymbol{\sigma}_{-i}^*$:
+\begin{equation}
+\underbrace{V_i(\omega_i,\mathbf{s};\sigma_i^*,\boldsymbol{\sigma}_{-i}^*,\theta_0)}_{\text{equilibrium value}}\ge \underbrace{V_i(\omega_i,\mathbf{s};\tilde{\sigma}_i,\boldsymbol{\sigma}_{-i}^*,\theta_0)}_{\text{deviation value}}
+\label{eq:ch18-revealed-preference}
+\end{equation}
+for all states $(\omega_i,\mathbf{s})$ and all alternative strategies $\tilde{\sigma}_i$.
+
+Estimate CCPs $\hat{p}_i(a\mid\omega,\mathbf{s})$ from the data, exactly as in the Aguirregabiria--Mira approach (Section~\ref{sec:ch18-equilibrium-fixed-point}), and treat $\hat{\mathbf{p}}$ as the observed equilibrium strategy within the maintained selection regime. Pooling markets that play different latent equilibria can produce CCP averages that are not an equilibrium. The action simulation must preserve selection on private shocks: draw shocks and apply an estimated threshold rule, or use the appropriate conditional selected-shock expectation. The same first stage estimates the transition laws $\hat{P}_i$ and $\hat{Q}$ nonparametrically.
+
+At a candidate $\theta$, each evaluation state supplies the initial point for $M$ trajectories of length $T$ under the estimated threshold policies and transitions. The simulated value under the observed policy is
+\begin{equation}
+\hat{V}_i(\omega_i,\mathbf{s};\hat{\mathbf{p}},\theta)=\frac{1}{M}\sum_{m=1}^M\sum_{t=0}^{T-1}\beta^t\left[\pi_i(a_{it}^m,\omega_{it}^m,\mathbf{s}_t^m,\mathbf{a}_{-i,t}^m;\theta)+\underbrace{\varepsilon_{it}^m(a_{it}^m)}_{\text{selected private shock}}\right],
+\label{eq:ch18-bbl-simulated-value}
+\end{equation}
+where the superscript $m$ indexes simulation draws. Average these conditional values over the initial population to target its average value.
+
+A finite deviation set $\{\tilde{\sigma}_i^1,\ldots,\tilde{\sigma}_i^K\}$ can include always choosing action $a$, policies from other markets or periods, and local perturbations $\tilde{p}_i(a\mid\omega,\mathbf{s})=(1-\lambda)\hat{p}_i(a\mid\omega,\mathbf{s})+\lambda\cdot\mathbf{1}(a=a')$ for a fixed $a'$ and small $\lambda$. For each alternative, the simulated value uses \eqref{eq:ch18-bbl-simulated-value} with the deviation for $i$ and the observed policies for rivals, and its gain over the observed policy enters the nonnegative violation
+\begin{equation}
+g_{ik}(\omega_i,\mathbf{s};\theta)=\max\left\{0,\,\underbrace{\hat{V}_i(\omega_i,\mathbf{s};\tilde{\sigma}_i^k,\hat{\boldsymbol{\sigma}}_{-i},\theta)}_{\text{deviation value}}-\underbrace{\hat{V}_i(\omega_i,\mathbf{s};\hat{\mathbf{p}},\theta)}_{\text{observed-policy value}}\right\}.
+\label{eq:ch18-bbl-violation}
+\end{equation}
+The population violation is zero at truth for equilibrium policies; estimated policies and simulated values can give positive sample violations even at truth, and when the restrictions identify a set, other parameters satisfy every tested deviation.
+
+Summing squared violations produces the criterion
+\begin{equation}
+\hat{\theta}_{\text{BBL}}=\arg\min_\theta\sum_{i,k}\sum_{(\omega,\mathbf{s})\in\text{data}}\underbrace{g_{ik}(\omega,\mathbf{s};\theta)^2}_{\text{squared deviation violation}}.
+\label{eq:ch18-bbl-objective}
+\end{equation}
+
+The criterion penalizes positive estimated deviation gains, and its zero region collects the payoff parameters satisfying the tested inequalities. Forward simulation evaluates nonlinear payoffs without analytical closed forms. Pooling observations requires a selection regime in which the pooled first-stage profile is the maintained equilibrium.
+
+The simulated values are noisy when $T$ is large and $\beta$ is close to 1, and the power of the test depends on economically relevant alternatives: deviations too similar to the observed policy give small violations, while obviously dominated ones are uninformative. A finite deviation list can leave many parameter values admissible, so slack inequalities produce a set estimate.
+
+Standard errors must account for first-stage sampling variability, simulation noise, and the inequality boundary with possible set identification. The bootstrap of \citet{BajariBenkardLevin2007} resamples market histories and re-estimates both stages; across $B$ replications, the empirical standard deviation of $\hat{\theta}_{\text{BBL}}^{(b)}$ carries both sources of variation. Set identification and binding inequalities require confidence-region methods.
+
+The BBL approach is an early application of moment inequalities\idx{moment inequality} in structural estimation \citep{Pakes2010}: the signed restrictions $V_i(\hat p;\theta)-V_i(\tilde\sigma_i,\hat p_{-i};\theta)\geq0$ define admissible parameters, and \eqref{eq:ch18-bbl-objective} penalizes violations. Moment inequalities are most useful when the researcher is agnostic about which equilibrium is played, when a large state space makes equilibrium computation infeasible, or when sensitivity analysis calls for a set of plausible parameters.

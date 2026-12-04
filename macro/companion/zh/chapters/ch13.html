@@ -1,0 +1,310 @@
+<!doctype html>
+
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="宏观经济学结构估计教材：正文、习题、参考答案与 Python 交互实验。"><title>贝叶斯估计与后验诊断 | 宏观经济学中的结构估计</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="../../assets/vendor/katex/katex.min.js"></script><script defer src="../../assets/locale.js"></script><script defer src="../../assets/reader.js"></script>
+</head><body class="reader-page" data-chapter="13"><a class="skip-link" href="ch13.html#main">跳至正文</a>
+<header class="mobile-bar"><button class="icon-button" data-open-nav aria-controls="reading-sidebar" aria-expanded="false">目录</button><a href="../index.html">宏观经济学</a><a href="../../../interactive_html/index.html?lang=zh">课程</a><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch13.html">English</a></header>
+<aside class="reading-sidebar" id="reading-sidebar" aria-label="教材导航">
+  <div class="sidebar-top"><a class="book-home" href="../index.html">宏观经济学中的 <br><span>结构估计</span></a><button class="nav-close icon-button" type="button" data-close-nav aria-label="关闭教材导航">×</button></div>
+  <div class="sidebar-language"><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch13.html">English</a></div><label class="nav-search-label" for="nav-search">查找章节</label><input class="nav-search" id="nav-search" type="search" placeholder="章名或篇名" autocomplete="off" data-nav-search>
+  <p class="visually-hidden" role="status" data-nav-status></p><nav class="chapter-navigation" aria-label="章节"><details class="nav-part"><summary>问题、测量与均衡</summary><ol><li data-nav-item data-search="Structural questions and policy experiments Questions, measurement, and equilibrium 结构问题与政策实验 问题、测量与均衡 结构研究的对象 一个财政实验的完整推导 为什么均衡观测需要识别限制 从证据到估计后的实验 闭合政策预算与选择证据 数值工作坊：先恢复参数，再进行应用 延伸阅读 习题 参考文献"><a href="ch01.html"><span class="nav-number">01</span><span>结构问题与政策实验</span></a></li><li data-nav-item data-search="Macroeconomic data and measurement Questions, measurement, and equilibrium 宏观数据与测量 问题、测量与均衡 模型的核算边界 存量、流量与时间单位 构造的状态：资本与生产率 观测方程是一种统计模型 趋势、周期与信息日期 数值工作坊：测量审计 延伸阅读 习题 参考文献"><a href="ch02.html"><span class="nav-number">02</span><span>宏观数据与测量</span></a></li><li data-nav-item data-search="Growth and dynamic optimization Questions, measurement, and equilibrium 增长与动态优化 问题、测量与均衡 资源、增长与收敛 最优储蓄与无穷远处的边界 递归选择与精确解 增长、税收与平稳数量的识别内容 连续时间与数值步长 数值工作坊：三项独立求解核对 延伸阅读 习题 参考文献"><a href="ch03.html"><span class="nav-number">03</span><span>增长与动态优化</span></a></li><li data-nav-item data-search="Competitive equilibrium, welfare, and generations Questions, measurement, and equilibrium 竞争均衡、福利与世代 问题、测量与均衡 竞争交易与资源核算 私人状态与递归一致性 效率、社会权重与福利单位 有限寿命、储蓄与代际政策 分配归宿与政策总体 数值工作坊：均衡与世代核算 延伸阅读 习题 参考文献"><a href="ch04.html"><span class="nav-number">04</span><span>竞争均衡、福利与世代</span></a></li><li data-nav-item data-search="Uncertainty and recursive macroeconomics Questions, measurement, and equilibrium 不确定性与递归宏观经济学 问题、测量与均衡 信息、可容许计划与充分状态 概率转移与平稳风险 状态依存选择、资产价格与保险 贝尔曼迭代与数值证书 精确增长、预防性储蓄与可观测风险 数值工作坊：已知答案的期望计算 延伸阅读 习题 参考文献"><a href="ch05.html"><span class="nav-number">05</span><span>不确定性与递归宏观经济学</span></a></li></ol></details><details class="nav-part"><summary>宏观经济模型求解</summary><ol><li data-nav-item data-search="Local solutions and determinacy Solving macroeconomic models 局部解与均衡确定性 宏观经济模型求解 时序、稳态与导数单位 稳定路径与投影条件 广义矩阵束 RBC 政策与归一化脉冲反应 可观测矩与近似阶数 数值工作坊：先求解，再检验近似 延伸阅读 习题 参考文献"><a href="ch06.html"><span class="nav-number">06</span><span>局部解与均衡确定性</span></a></li><li data-nav-item data-search="Global methods and endogenous grids Solving macroeconomic models 全局方法与内生网格 宏观经济模型求解 储蓄问题与数值定义域 近似、政策评价与政策改进 内生节点与借贷约束分支 条件风险与期望精度 决策误差与估计误差 数值工作坊：控制精度的方法比较 延伸阅读 习题 参考文献"><a href="ch07.html"><span class="nav-number">07</span><span>全局方法与内生网格</span></a></li><li data-nav-item data-search="Transition paths and occasionally binding constraints Solving macroeconomic models 转移路径与偶尔绑定约束 宏观经济模型求解 宣布、继承状态与实验 有限边值问题与尾部 打靶法、稀疏系统与延续法 不可逆性与资本边际价值 互补区域、识别与价格 数值工作坊：求解路径与不等式 延伸阅读 习题 参考文献"><a href="ch08.html"><span class="nav-number">08</span><span>转移路径与偶尔绑定约束</span></a></li></ol></details><details class="nav-part" open><summary>识别与统计推断</summary><ol><li data-nav-item data-search="Identification in structural macroeconomics Identification and statistical inference 结构宏观经济学中的识别 识别与统计推断 识别的对象是观测规律 联立决定的财政例子 完整的观测等价 局部导数与弱信息 弱识别与矩反演置信集合 测量、冲击与政策不变性 Python 工作坊：诊断脊线 延伸阅读 习题 参考文献"><a href="ch09.html"><span class="nav-number">09</span><span>结构宏观经济学中的识别</span></a></li><li data-nav-item data-search="Calibration, GMM, and simulated moments Identification and statistical inference 校准、广义矩估计与模拟矩 识别与统计推断 校准是一个经济逆问题 从经济限制到 GMM 模拟矩方法 间接推断与目标选择 Python 实践：受控的矩实验 用最小距离法匹配脉冲响应 RBC与新凯恩斯模型的受控比较 延伸阅读 习题 参考文献"><a href="ch10.html"><span class="nav-number">10</span><span>校准、广义矩估计与模拟矩</span></a></li><li data-nav-item data-search="State-space models and the Kalman likelihood Identification and statistical inference 状态空间模型与卡尔曼似然 识别与统计推断 从均衡动态到测量 预测与高斯条件分布 新息似然 预测及预测不确定性的来源 平滑使用完整样本 Python实践：似然与学习检验 延伸阅读 习题 参考文献"><a href="ch11.html"><span class="nav-number">11</span><span>状态空间模型与卡尔曼似然</span></a></li><li data-nav-item data-search="Maximum likelihood and frequentist uncertainty Identification and statistical inference 最大似然与频率学派不确定性 识别与统计推断 最大化的是哪个概率模型？ 结构模型的求逆需要雅可比 寻找并核对最大值 剖面、边界与自助法推断 嵌套求解与约束估计 Python实践：可复现的恢复研究 延伸阅读 习题 参考文献"><a href="ch12.html"><span class="nav-number">12</span><span>最大似然与频率学派不确定性</span></a></li><li data-nav-item data-search="Bayesian estimation and posterior diagnostics Identification and statistical inference 贝叶斯估计与后验诊断 识别与统计推断 后验及其经济支撑集 先验、单位与变换 从后验比率得到Metropolis–Hastings 预测检验与识别 后验政策分析与模型证据 边际似然的精确先验宽度实验 Python实践：从精确后验到RBC后验 延伸阅读 习题 参考文献"><a href="ch13.html" aria-current="page"><span class="nav-number">13</span><span>贝叶斯估计与后验诊断</span></a></li><li data-nav-item data-search="Nonlinear filtering and particle methods Identification and statistical inference 非线性滤波与粒子方法 识别与统计推断 超出高斯分布的滤波问题 重要性采样与序贯权重 无偏似然与有偏对数似然 非线性详例：随机波动率 固定样本下的粒子对数似然方差测量 粒子参数估计与平滑 Python实践：非线性估计之前的精确基准 延伸阅读 习题 参考文献"><a href="ch14.html"><span class="nav-number">14</span><span>非线性滤波与粒子方法</span></a></li></ol></details><details class="nav-part"><summary>结构宏观经济应用</summary><ol><li data-nav-item data-search="An estimated real business cycle model Structural macroeconomic applications 一个估计的真实经济周期模型 结构宏观经济应用 经济实验及其来源 稳态与增长约定 推导局部解 测量、恢复与识别 Python实践：求解、模拟、估计与评估 恢复与历史预测的数值证据 使用模拟测量的最大似然 独立模拟样本的后验 观测测量与留出预测 延伸阅读 习题 参考文献"><a href="ch15.html"><span class="nav-number">15</span><span>一个估计的真实经济周期模型</span></a></li><li data-nav-item data-search="New Keynesian models and monetary policy Structural macroeconomic applications 新凯恩斯模型与货币政策 结构宏观经济应用 RBC均衡框架的扩展 价格设定与菲利普斯曲线 政策规则与局部均衡确定性 什么识别货币政策参数？ 政策比较、福利与利率下限 Python实践：系数、根与干预 实践：估计简化三方程系统 延伸阅读 习题 参考文献"><a href="ch16.html"><span class="nav-number">16</span><span>新凯恩斯模型与货币政策</span></a></li><li data-nav-item data-search="Fiscal policy and the composition of public spending Structural macroeconomic applications 财政政策与公共支出构成 结构宏观经济应用 财政实验及其核算 偏好与公共服务价值 搜寻、工资支出与匹配剩余 可比乘数与再配置 教学经济中的生产性投资 识别与Python执行 延伸阅读 习题 参考文献"><a href="ch17.html"><span class="nav-number">17</span><span>财政政策与公共支出构成</span></a></li><li data-nav-item data-search="Deterministic policy experiments and Japan Structural macroeconomic applications 确定性政策实验与日本 结构宏观经济应用 历史实验、信息与继承状态 家庭价值、工时与税收日期 匹配流量、职位销毁与议价 作为双边界均衡的转移 定义并解释政策比较 Python执行与转移检验 延伸阅读 习题 参考文献"><a href="ch18.html"><span class="nav-number">18</span><span>确定性政策实验与日本</span></a></li><li data-nav-item data-search="Growth, development, and business cycle accounting Structural macroeconomic applications 增长、发展与经济周期核算 结构宏观经济应用 生产边界与残差生产率 增长与发展分解 投资价格与安装资本 原型楔子与条件实验 测量与机制评估 Python 执行与独立核算检查 延伸阅读 习题 参考文献"><a href="ch19.html"><span class="nav-number">19</span><span>增长、发展与经济周期核算</span></a></li><li data-nav-item data-search="Search, matching, and labor market estimation Structural macroeconomic applications 搜寻、匹配与劳动市场估计 结构宏观经济应用 劳动市场对象、风险率与匹配 价值、议价与稳态进入 比较静态与招聘效率 转移证据与结构识别 动态价值与财政干预 Python执行与闭式基准 延伸阅读 习题 参考文献"><a href="ch20.html"><span class="nav-number">20</span><span>搜寻、匹配与劳动市场估计</span></a></li></ol></details><details class="nav-part"><summary>异质性与分布动态</summary><ol><li data-nav-item data-search="Incomplete markets and household heterogeneity Heterogeneity and distributional dynamics 不完全市场与家庭异质性 异质性与分布动态 家庭风险、资产与市场机会 最优储蓄、约束与预防性动机 内生网格与经济误差检查 稳态债券与资本市场均衡 家庭证据与结构识别 Python执行与精确储蓄比较 延伸阅读 习题 参考文献"><a href="ch21.html"><span class="nav-number">21</span><span>不完全市场与家庭异质性</span></a></li><li data-nav-item data-search="Stationary distributions and aggregate transitions Heterogeneity and distributional dynamics 稳态分布与总量转移 异质性与分布动态 人口输运与矩保持 稳态、混合与残差证书 分布统计量与比较静态 已宣布改革与均衡转移路径 原始人群的转移福利 Python执行与分布检查 延伸阅读 习题 参考文献"><a href="ch22.html"><span class="nav-number">22</span><span>稳态分布与总量转移</span></a></li><li data-nav-item data-search="Aggregate risk and the Krusell--Smith method Heterogeneity and distributional dynamics"><a href="ch23.html"><span class="nav-number">23</span><span>总量风险与Krusell–Smith方法</span></a></li><li data-nav-item data-search="Sequence-space methods and HANK Heterogeneity and distributional dynamics 序列空间方法与HANK 异质性与分布动态 逐期家庭反应与消息 分布导数与假消息构造 均衡组合与资本时序 单资产货币经济及财政账户 传导渠道与结构推断 Python执行与局部均衡精度 延伸阅读 习题 参考文献"><a href="ch24.html"><span class="nav-number">24</span><span>序列空间方法与HANK</span></a></li><li data-nav-item data-search="Firm dynamics, misallocation, and environmental policy Heterogeneity and distributional dynamics 企业动态、资源错配与环境政策 异质性与分布动态 给定价格的生产与继续经营决策 进入、占用测度与行业规模 再配置基准与生产率计量 环境收费、技术采用与财政归宿 调度约束与可再生能源进入价值 估计、实现与政策比较 不可逆采用、选择与企业面板信息 延伸阅读 习题 参考文献"><a href="ch25.html"><span class="nav-number">25</span><span>企业动态、资源错配与环境政策</span></a></li></ol></details><details class="nav-part"><summary>敏感性、政策评估与可复现性</summary><ol><li data-nav-item data-search="Derivatives, sensitivity, and surrogate models Sensitivity, policy assessment, and reproducibility 导数、敏感性与代理模型 敏感性、政策评估与可复现性 均衡映射与求导对象 残差、近似与经济精度预算 有限扰动与受控求导 自动导数、不动点与有效约束 近似误差如何进入估计与政策 代理与最终决策精度 均衡曲率与政策决策精度 延伸阅读 习题 参考文献"><a href="ch26.html"><span class="nav-number">26</span><span>导数、敏感性与代理模型</span></a></li><li data-nav-item data-search="Model assessment and policy uncertainty Sensitivity, policy assessment, and reproducibility 模型评估与政策不确定性 敏感性、政策评估与可复现性 哪些观测能评估拟合模型？ 预测分布与诊断比较 政策不变性与报告效应的识别 状态、冲击、参数与模型不确定性 预期损失、遗憾与信息价值 遵循证据的政策评估 明确有界模型模糊性下的政策选择 延伸阅读 习题 参考文献"><a href="ch27.html"><span class="nav-number">27</span><span>模型评估与政策不确定性</span></a></li><li data-nav-item data-search="Reproducible structural macroeconomics Sensitivity, policy assessment, and reproducibility 可复现的结构宏观经济学 敏感性、政策评估与可复现性 结果及其依赖结构 快照、日期与观测定义 移植时序、单位与频率 嵌套计算与可复现随机设计 独立检查与比较容差 重建与扩展研究记录 从投资决策到政策报告的完整解析基准 延伸阅读 习题 参考文献"><a href="ch28.html"><span class="nav-number">28</span><span>可复现的结构宏观经济学</span></a></li></ol></details></nav>
+  <nav class="reference-navigation" aria-label="参考资料"><h2>参考资料</h2><ul><li><a href="../appendices/mathematical-certificates.html">数学误差界及其适用范围</a></li><li><a href="../appendices/computational-record.html">计算实验</a></li><li><a href="../appendices/python-guide.html">使用与修改 Python 配套程序</a></li><li><a href="../appendices/references.html">参考文献</a></li><li><a href="../../../interactive_html/index.html?lang=zh">交互课程</a></li></ul></nav>
+</aside><button class="nav-scrim" data-close-nav aria-label="关闭教材导航" tabindex="-1"></button>
+<div class="reader-layout"><main class="reading-main" id="main"><header class="chapter-heading" id="ch:13"><p class="chapter-identity">第 13 章</p><h1>贝叶斯估计与后验诊断</h1><nav class="page-resources" aria-label="本页资源"><a href="../../../book/Structural_Estimation_in_Macroeconomics.pdf#page=239" title="在教材 PDF 中打开本节">PDF 第 207 页</a> <a href="../answers/ch13.html">参考答案</a> <a href="../../../notebooks/04_bayesian.ipynb" download>Python 笔记本</a> <a href="../../../latex/chapters/ch13/main.tex">LaTeX 源文件</a></nav></header>
+<article class="manuscript"><p>支出改革会改变家庭的消费与劳动路径，但要为福利收益赋予概率，既需要未知结构参数的概率分布，也需要在每个可容许抽样下重新求解改革。贝叶斯估计提供这一参数分布；将后验抽样沿均衡模型向前传播，便把样本证据转化为了政策结果的分布。</p>
+<p>给定明确的似然与先验，贝叶斯学习将总量历史记录与外部参数信息结合起来。家庭微观研究、符号限制以及较短的宏观历史分别通过设定的不同部分进入模型。在解释后验集中程度之前，应先比较它们各自单独隐含的结果：狭窄的后验可能来自观测似然、先验分布，或二者的联合限制。政策分析随后把这一综合信息带入每一个求得的反事实之中。</p>
+<div class="learningobjectives">
+<div class="block-title">
+<p><strong>学习目标</strong></p>
+</div>
+<ul>
+<li><p>使用一致的参数支撑集与密度变换构造后验。</p></li>
+<li><p>推导共轭后验，解释先验与样本信息的贡献。</p></li>
+<li><p>实现Metropolis–Hastings采样器，评估相关经济量的模拟误差。</p></li>
+<li><p>使用预测检验与先验敏感性，评估宏观后验学到了什么。</p></li>
+</ul>
+</div>
+<h2 id="the-posterior-and-its-economic-support"><span class="section-number">13.1</span> 后验及其经济支撑集</h2>
+<p>在可容许的稳定均衡定义域上，规定一个适当先验以及在其支撑集上可测的似然函数。对观测样本而言，归一化积分<span class="math inline">\(Z=\int p(y\mid\theta)\pi(\theta)\,d\theta\)</span>必须满足<span class="math inline">\(0&lt;Z&lt;\infty\)</span>。将二者乘积归一化后，即定义了后验概率分布。</p>
+<p>令 <span class="math inline">\(\pi(\theta)\)</span> 为可行参数集 <span class="math inline">\(\Theta\)</span> 上的适当先验。贝叶斯法则给出 <span class="equation-wrap"><span class="math-anchor" id="eq:13-posterior"></span><span class="math display">\[\begin{equation}
+\tag{13.1}
+ \pi(\theta\mid y)=
+ \frac{p(y\mid\theta)\pi(\theta)}
+ {\int_\Theta p(y\mid\vartheta)\pi(\vartheta)\,d\vartheta}.
+\end{equation}\]</span></span>。似然必须采用为数据规定的观测模型与初始状态约定。应在整个先验支撑集上规定均衡规律和观测密度。</p>
+<p>经济限制塑造先验支撑集。贴现因子可以限定在零与一之间；冲击标准差必须为正；某个线性解可能只在均衡确定区域内有效。将初始指定密度限制到该区域，所得先验就是截断分布。模型内部的后验比率会约去其归一化常数。边际似然和不同可行区域之间的比较需要保留该常数。</p>
+<p><span class="citation" data-cites="PfeiferDSGE">Pfeifer (<a href="ch13.html#ref-PfeiferDSGE" role="doc-biblioref">n.d.</a>)</span> 中的RBC贝叶斯例子先生成模拟消费增长和政府支出增长，再估计冲击参数。生成样本定义了一项参数恢复实验。</p>
+<div class="example">
+<div class="block-title">
+<p><strong>例 13.1（学习高斯均值）。</strong></p>
+</div>
+<p><span id="example:13-normal" data-label="example:13-normal"></span> 假设 <span class="math inline">\(y_t\mid\mu\sim N(\mu,\sigma^2)\)</span> 相互独立，<span class="math inline">\(\sigma^2&gt;0\)</span> 已知，并且 <span class="math inline">\(\mu\sim N(m_0,\tau_0^2)\)</span>，其中 <span class="math inline">\(\tau_0^2&gt;0\)</span>。</p>
+<p>保留后验核中的完整平方项。略去不依赖未知均值的因子，指数为 <span class="math display">\[-\frac12\left[
+ \frac{(\mu-m_0)^2}{\tau_0^2}
+ +\frac{\sum_t(y_t-\mu)^2}{\sigma^2}\right].\]</span>。展开后，系数 <span class="math inline">\(A=\frac1{\tau_0^2}+\frac{T}{\sigma^2}\)</span> 对应 <span class="math inline">\(\mu^2\)</span>，系数 <span class="math inline">\(B=\frac{m_0}{\tau_0^2}+\frac{T\bar y}{\sigma^2}\)</span> 对应线性项 <span class="math inline">\(-2\mu\)</span>。配方使用 <span class="math inline">\(A\mu^2-2B\mu=A(\mu-\frac BA)^2-\frac{B^2}{A}\)</span>。后验方差为 <span class="math inline">\(A^{-1}\)</span>，均值为 <span class="math inline">\(\frac BA\)</span>，从而得到下面的后验参数。</p>
+<p>因此，后验参数为 <span class="equation-wrap"><span class="math-anchor" id="eq:13-conjugate"></span><span class="math display">\[\begin{equation}
+\tag{13.2}
+ V_T=\left(\tau_0^{-2}+T\sigma^{-2}\right)^{-1},\qquad
+ m_T=V_T\left(\frac{m_0}{\tau_0^2}+
+                        \frac{T\bar y}{\sigma^2}\right),
+\end{equation}\]</span></span> 和 <span class="math inline">\(\mu\mid y\sim N(m_T,V_T)\)</span>。后验均值是先验均值与样本均值的精度加权平均。</p>
+</div>
+<p>该公式提供了精确讨论先验影响的方法。先验精度为 <span class="math inline">\(\frac1{\tau_0^2}\)</span>，样本精度为 <span class="math inline">\(\frac T{\sigma^2}\)</span>。在这个被识别的正则模型中，增加 <span class="math inline">\(T\)</span> 最终使似然占主导。若似然在某个参数方向恒定，增加观测不会创造这种比较：该方向上的后验分布仍依赖先验及其与被识别组合的相互作用。</p>
+<p>后验概率以指定似然和先验为条件。可信区间包含指定的后验概率。频率学派置信程序关注重复样本中的覆盖率。正则大样本近似可以使两类区间的数值端点相近。其概率陈述仍分别遵循各自的条件约定。先验与似然对可信区间宽度的贡献，取决于相对精度或下面的条件脊线计算。</p>
+<p>将后验均值的分子与分母同乘 <span class="math inline">\(\sigma^2\tau_0^2\)</span>，得到 <span class="equation-wrap"><span class="math-anchor" id="eq:13-rev-convex-learning"></span><span class="math display">\[\begin{equation}
+\tag{13.3}
+ m_T=\underbrace{\frac{\sigma^2}{\sigma^2+T\tau_0^2}}_{\text{prior weight}}m_0
+ +\underbrace{\frac{T\tau_0^2}{\sigma^2+T\tau_0^2}}_{\text{sample weight}}\bar y.
+\end{equation}\]</span></span>。两个权重均为正且和为一。先验越精确，其权重越大；样本越大或观测噪声越小，样本权重越大。这一解释有直接经济单位：两项精度贡献都以共同均值单位平方的倒数衡量关于该均值的信息。关于增长均值的先验与关于对数水平的先验，必须先定义相互关系，才能通过该公式结合。</p>
+<p>新观测等于未知均值加上一个新的独立误差。对后验积分得到预测均值 <span class="math inline">\(m_T\)</span> 和方差 <span class="math inline">\(V_T+\sigma^2\)</span>。第一部分是共同均值的不确定性，第二部分是未来观测噪声。均值的可信区间只使用 <span class="math inline">\(V_T\)</span>。新观测的预测区间使用两者之和。均值不确定性缩小时，新的观测噪声仍保有其方差。结构参数不确定性与未来宏观冲击之间也存在同一区别。</p>
+<p>在这一简单模型中，被识别的似然与正则大样本可使先验影响缩小。似然脊线需要另一种论证。设参数坐标包含被识别组合 <span class="math inline">\(a\)</span> 和剩余坐标 <span class="math inline">\(b\)</span>，且 <span class="math inline">\(p(y\mid a,b)=p(y\mid a)\)</span>。贝叶斯法则给出 <span class="equation-wrap"><span class="math-anchor" id="eq:13-rev-prior-on-ridge"></span><span class="math display">\[\begin{equation}
+\tag{13.4}
+ \pi(b\mid a,y)=\pi(b\mid a).
+\end{equation}\]</span></span>。观测更新 <span class="math inline">\(a\)</span> 的分布。<span class="math inline">\(b\)</span> 的边际后验若发生变化，来自在更新后的 <span class="math inline">\(a\)</span> 上对其先验条件分布作平均。这可以产生集中的边际分布，且没有增加关于 <span class="math inline">\(b\)</span>、给定 <span class="math inline">\(a\)</span> 的条件似然信息。因此，两两后验依赖与先验敏感性均与识别解释有关。</p>
+<p>使用外部证据之前，应先说明将其引入模型的经济联系：关于风险厌恶或劳动供给的家庭研究需要加总映射；正值前提限制所允许的持续性符号；当总量似然无法分辨政策乘数时，集中在某乘数区间上的先验便提供关于该区间的信息。后验分布将这些明确陈述的前提与所选观测一并携带。</p>
+<h2 id="priors-units-and-transformations"><span class="section-number">13.2</span> 先验、单位与变换</h2>
+<p>参数先验定义在明确的经济单位上。季度新息尺度与年化增长波动率描述的是不同对象。<span class="math inline">\(\rho\)</span>上的密度会诱导出均值回复速率<span class="math inline">\(1-\rho\)</span>以及冲击半衰期上的另一分布。在接近单位根的高持续性区域，系数的微小变动会引起累积效应的巨大变化。在先验下计算这些效应，可以揭示仅绘制<span class="math inline">\(\rho\)</span>密度时可能掩盖的信息。</p>
+<p>对限制于 <span class="math inline">\((0,1)\)</span> 的持续性，选取均值 <span class="math inline">\(m\)</span> 和方差 <span class="math inline">\(s^2\)</span>，满足 <span class="math inline">\(0&lt;s^2&lt;m(1-m)\)</span>。贝塔先验的形状参数转换来自其均值和方差。令 <span class="math inline">\(k=a+b\)</span>。其均值为 <span class="math inline">\(\frac ak=m\)</span>，方差为 <span class="math inline">\(\frac{m(1-m)}{k+1}\)</span>。由后者解得 <span class="math inline">\(k=\frac{m(1-m)}{s^2}-1\)</span>，进而得到 <span class="math inline">\(a=mk\)</span> 和 <span class="math inline">\(b=(1-m)k\)</span>。形状参数为正要求方差严格位于零与 <span class="math inline">\(m(1-m)\)</span> 之间。若采用更小稳定区域上的截断贝塔先验，应明确列出支撑集。</p>
+<p>贝塔形状参数为 <span class="equation-wrap"><span class="math-anchor" id="eq:13-beta"></span><span class="math display">\[\begin{equation}
+\tag{13.5}
+ a=m\left[\frac{m(1-m)}{s^2}-1\right],\qquad
+ b=(1-m)\left[\frac{m(1-m)}{s^2}-1\right].
+\end{equation}\]</span></span>。该支撑集通过假设排除了负持续性。平稳AR(1)允许 <span class="math inline">\(|\rho|&lt;1\)</span>。因此，贝塔支撑集施加了持续性为正的经济限制。</p>
+<p>方差先验需要特别明确。方差 <span class="math inline">\(q\)</span> 上的逆伽马密度形式为 <span class="math inline">\(\pi(q)\propto q^{-a-1}\exp(-\frac bq)\)</span>。变换到标准差 <span class="math inline">\(s=\sqrt q\)</span> 得到 <span class="math inline">\(\pi_s(s)=2s\pi_q(s^2)\)</span>。不同软件所使用的分布名称，可能将逆伽马族对应到尺度参数的不同幂。在程序之间转换之前，应明确规定预期先验的密度、支撑集及所需矩。</p>
+<p>设无约束采样坐标为 <span class="math inline">\(v\)</span>，且 <span class="math inline">\(q=e^v\)</span>。<span class="math inline">\(v\)</span> 中的后验密度为 <span class="equation-wrap"><span class="math-anchor" id="eq:13-transform"></span><span class="math display">\[\begin{equation}
+\tag{13.6}
+ \pi_v(v\mid y)\propto
+ p(y\mid e^v)\pi_q(e^v)e^v.
+\end{equation}\]</span></span>。最后一个因子是雅可比。遗漏它会在 <span class="math inline">\(q\)</span> 上采样另一个先验。对多个变换参数，应在对数目标中加入变换的对数绝对行列式。光滑一一重参数化将最大似然解映射到新坐标后保留该解。后验密度包含体积单位，因此其众数可以随坐标系变化。</p>
+<p>先验变换可以理解为概率质量守恒。若 <span class="math inline">\(q=e^v\)</span>，宽度为 <span class="math inline">\(dv\)</span> 的小区间在方差单位中对应近似宽度 <span class="math inline">\(e^v\,dv\)</span>。令概率相等得到 <span class="math inline">\(\pi_v(v)\,dv=\pi_q(e^v)e^v\,dv\)</span>。这就是雅可比项的来源。对正尺度 <span class="math inline">\(s=e^u\)</span>，若先验直接指定在 <span class="math inline">\(u\)</span> 上，逆变换为 <span class="math inline">\(\pi_s(s)=\frac{\pi_u(\log s)}{s}\)</span>。仅在转换各自体积因子之后，两种设定才一致。</p>
+<p>多个独立标量变换的雅可比是各导数的乘积。对持续性 <span class="math inline">\(\rho=\frac{e^r}{1+e^r}\)</span>，导数为 <span class="math inline">\(\rho(1-\rho)\)</span>。对尺度 <span class="math inline">\(s=e^u\)</span>，导数为 <span class="math inline">\(s\)</span>。因此，最初在 <span class="math inline">\((\rho,s)\)</span> 上指定的先验，会增加对数项 <span class="math inline">\(\log\rho+\log(1-\rho)+u\)</span>，进入 <span class="math inline">\((r,u)\)</span> 中的目标。若预期先验已经在对数尺度 <span class="math inline">\(u\)</span> 上服从正态分布，则直接在该坐标中计算对数密度，不得再加入一次尺度雅可比。采样坐标与先验原始坐标共同决定所需计算。</p>
+<p>频率与单位变换共同影响先验。设一个对数偏离观测乘以正常数 <span class="math inline">\(c\)</span>。其新息标准差变为 <span class="math inline">\(cs\)</span>，<span class="math inline">\(\log s\)</span> 的正态先验将均值平移 <span class="math inline">\(\log c\)</span>，并保留对数坐标中的离散程度。持续性先验需要另行映射频率：对标量模型，每两期观测一次会使自回归系数变为 <span class="math inline">\(\rho^2\)</span>。因此，对季度与半年度持续性赋予相同贝塔密度，表达了关于基础动态的不同假设。</p>
+<p>有用的先验预测实验先抽取完整可行参数向量，再应用估计所使用的同一均衡与观测映射。所得产出增长波动率、消费与工时联动和累积响应，揭示联合先验依赖的含义。独立先验也会产生高度相关的经济结果，因为求解映射以非线性方式组合参数。约束还会在非矩形区域截断联合分布。独立抽取每个边际并删除无效抽样，产生的是该区域上的条件先验；证据计算必须包含其归一化概率。</p>
+<p>当新息尺度<span class="math inline">\(s\)</span>为正时，随着持续性趋近于一，累积响应<span class="math inline">\(\tau=\frac{s}{1-\rho}\)</span>会急剧增大。该边界附近的适度分散即可使<span class="math inline">\(\tau\)</span>具有很长的右尾。在观察总量数据之前，应先计算决策所用福利、乘数或累积效应的先验分布。在拟议定义域上比较这一分布，能使<span class="math inline">\(\rho\)</span>密度之外的经济限制清晰可见。</p>
+<h2 id="metropolishastings-from-posterior-ratios"><span class="section-number">13.3</span> 从后验比率得到Metropolis–Hastings</h2>
+<p><span class="citation" data-cites="ChibGreenberg1995">Chib and Greenberg (<a href="ch13.html#ref-ChibGreenberg1995" role="doc-biblioref">1995</a>)</span>从细致平衡出发推导了该接受规则，并阐述了其具体实现。</p>
+<p>对当前抽样值 <span class="math inline">\(\theta\)</span>，提议 <span class="math inline">\(\theta^\star\sim q(\cdot\mid\theta)\)</span>。以概率 <span class="equation-wrap"><span class="math-anchor" id="eq:13-mh"></span><span class="math display">\[\begin{equation}
+\tag{13.7}
+ \alpha(\theta,\theta^\star)=
+ \min\left\{1,
+ \frac{p(y\mid\theta^\star)\pi(\theta^\star)
+       q(\theta\mid\theta^\star)}
+      {p(y\mid\theta)\pi(\theta)
+       q(\theta^\star\mid\theta)}\right\}.
+\end{equation}\]</span></span> 接受。对称随机游走提议会约去提议项。拒绝时，保留当前抽样值作为下一个链状态。</p>
+<p>细致平衡可写成接受概率流的恒等式。令 <span class="math inline">\(h\)</span> 为非负、未归一化的后验目标，假设提议具有探索所需支撑集。对不同状态 <span class="math inline">\(\theta\)</span> 和 <span class="math inline">\(\vartheta\)</span>，<span class="math display">\[h(\theta)q(\vartheta\mid\theta)\alpha(\theta,\vartheta)
+ =\min\{h(\theta)q(\vartheta\mid\theta),
+         h(\vartheta)q(\theta\mid\vartheta)\}.\]</span>。右侧对称。拒绝概率在当前状态产生对角点质量，该项同样对称。除以有限的证据归一化常数，再对初始状态积分该平衡恒等式，即证明一次转移下后验保持不变。不可约性与适当常返性提供额外的长期收敛前提。</p>
+<p>在每个结构参数候选值处，重新计算稳态、均衡解以及卡尔曼似然<span class="citation" data-cites="AnSchorfheide2007 HerbstSchorfheide2015">(<a href="ch13.html#ref-AnSchorfheide2007" role="doc-biblioref">An and Schorfheide 2007</a>; <a href="ch13.html#ref-HerbstSchorfheide2015" role="doc-biblioref">Herbst and Schorfheide 2015</a>)</span>。众数附近的协方差可以为高效的局部随机游走步长提供尺度，而分散的可行初值则用于考察该众数之外的弯曲脊线与分离区域。</p>
+<p>预热阶段的提议自适应可以提高效率。简单教学实现可以在记录的预热阶段调整尺度或协方差，随后在保留采样阶段将其固定。持续自适应需要满足保留收敛性的条件；任意持续重调不会自动继承固定Metropolis核的有效性。应将提议设定与预热规则保留在计算记录中。</p>
+<p>对经济量 <span class="math inline">\(f(\theta)\)</span>，后验平均以链均值估计 <span class="math inline">\(\E[f(\theta)\mid y]\)</span>。对平方可积函数的平稳序列，有限链方差公式可以明确写出。若其方差为 <span class="math inline">\(v\)</span>、自相关为 <span class="math inline">\(\rho_f(j)\)</span>，则 <span class="equation-wrap"><span class="math-anchor" id="eq:13-rev-finite-chain"></span><span class="math display">\[\begin{equation}
+\tag{13.8}
+ \Var(\bar f_M)=\frac vM
+ \left[1+2\sum_{j=1}^{M-1}
+ \left(1-\frac jM\right)\rho_f(j)\right].
+\end{equation}\]</span></span>。权重计算间隔为滞后 <span class="math inline">\(j\)</span> 的成对项数。自相关可求和时，得到极限长期方差因子。缓慢探索的脊线可以使后验方差较小的量具有较大依赖因子。所报告均值的模拟精度同时取决于后验方差与这一依赖因子。</p>
+<p>在适当的马尔可夫链中心极限定理下，链均值方差近似为 <span class="equation-wrap"><span class="math-anchor" id="eq:13-mcse"></span><span class="math display">\[\begin{equation}
+\tag{13.9}
+ \Var(\bar f_M\mid y)\approx
+ \frac{\Var_\pi(f)}{M}
+ \left(1+2\sum_{j\geq1}\rho_f(j)\right).
+\end{equation}\]</span></span>。有效样本量为 <span class="math inline">\(M\)</span> 除以括号中的自相关因子。蒙特卡洛标准误近似为后验标准差除以有效样本量的平方根。这些公式量化估计后验均值的蒙特卡洛误差。</p>
+<p>效率取决于 <span class="math inline">\(f\)</span>。采样器可以快速探索冲击方差，同时沿持续性与风险厌恶的脊线缓慢移动。财政乘数或福利差异的有效样本量可以远低于任一单独参数。应评估结论使用的量，包括尾部概率与分位数。给定似然求值次数，抽稀通常会丢弃信息；无法保存每个状态时，它主要是一项存储选择。</p>
+<p>对链已访问的后验区域，多链诊断比较链间与链内表现。分链、秩归一化诊断可识别位置或尺度差异，尾部专用有效样本量则评估均值诊断可能忽略的分布部分 <span class="citation" data-cites="VehtariEtAl2021">(<a href="ch13.html#ref-VehtariEtAl2021" role="doc-biblioref">Vehtari et al. 2021</a>)</span>。轨迹图仍有助于发现停滞和漂移。使用分散起点、替代参数化与独立探索，调查相互分离的区域。</p>
+<p>接受率必须结合参数空间探索来理解：极小步长仅靠几乎相同的相邻抽样维持高接受率，而过大步长则会引发连续不断的拒绝。真正相关的计算标准是每单位计算量下对后验政策量的估计精度，这应当通过函数有效样本量及跨区域混合情况而非单纯的接受率来检验。</p>
+<p>保存输出时，保留链中的拒绝状态、预热边界和参数坐标。仅有已接受提议的表格无法重建后验频率及其自相关。合并多条链时，应使用同一目标和指定保留阶段的抽样。若链之间明显不一致，应报告差异并改善探索，再合并后验汇总。</p>
+<p>只有提议在实际采样坐标中对称时，对称性才会简化比率。<span class="math inline">\(\log s\)</span> 中的正态随机游走在对数尺度空间中对称，在尺度空间中不对称。计算尺度空间目标时遗漏对数坐标雅可比，会改变不变测度。独立提议也具有不能约去的提议密度比。在简化接受表达式之前，将提议与目标明确写在同一坐标系中，是有用的核对。</p>
+<p>保留序列为每次转移记录一个状态，包括拒绝。考虑提议接受概率不同的两个参数区域。删除重复状态会以不同速率记录从这些区域的离开，改变它们的占据频率。常规链均值为每期停留赋权，在其收敛条件下估计后验期望。仅含已接受移动的序列需要另一种加权方案，不能直接替代保留的马尔可夫链。</p>
+<p>接受计算在对数尺度上更稳定。令 <span class="math inline">\(\Delta\)</span> 为提议值减去当前值的对数目标，再加逆向减去正向的对数提议项。抽取 <span class="math inline">\(U\)</span>，使其在 <span class="math inline">\((0,1)\)</span> 上均匀分布，并在 <span class="math inline">\(\log U&lt;\min(0,\Delta)\)</span> 时接受。这一比较避免对较大似然比取指数。不可行参数的目标概率为零，以负无穷对数目标表示。数值求解器失败导致的非有限值应作为该失败记录并诊断；其含义不同于定义零支撑集的经济限制。</p>
+<p>对多条链，位置或尺度不一致表明合并尚早。分链揭示链内漂移，秩变换降低比较对厚边际尾部的敏感性。围绕中心折叠可增加对尺度差异的敏感性 <span class="citation" data-cites="VehtariEtAl2021">(<a href="ch13.html#ref-VehtariEtAl2021" role="doc-biblioref">Vehtari et al. 2021</a>)</span>。这些诊断评估已探索区域和有限运行表现。若某个分离区域未被任何链访问，就需要额外众数搜索、不同起点或替代探索。后验目标仍由似然与先验定义，计算报告应说明目标被探索的充分程度。</p>
+<p>分位数和尾部概率具有各自的模拟精度。对改革提高福利的事件，应在每个保留抽样值处计算指示函数，并估计考虑自相关的蒙特卡洛不确定性。指示函数可能只在沿政策敏感脊线发生罕见转移时改变，因此其探索会慢于混合充分的参数均值。接近可行性边界的后验分位数也可能需要大量尾部有效抽样。经济结论使用的每个量，应根据其自身保留序列与考虑依赖的误差估计报告精度。</p>
+<p>在预热阶段，自适应机制调整提议分布并推动马尔可夫链移向后验高密度区域；其后固定转移核，使采样阶段具备既定的不变分布。由于采样起点即为预热终点，分散初值与有限样本诊断可用于检查残留的瞬态行为，更长的运行则用于消除这些诊断所揭示的瞬态影响。若在采样期持续自适应，则必须为不断变化的转移核本身建立收敛条件。</p>
+<h2 id="predictive-checks-and-identification"><span class="section-number">13.4</span> 预测检验与识别</h2>
+<p>从先验分布抽取<span class="math inline">\(\theta\)</span>，求解经济模型并生成模拟测量。所得先验预测历史展示了在观测样本进入之前先验所隐含的波动率、增长与持续性。相互作用的参数限制即使在各自边际密度看似平缓时，也可能产生巨大的消费波动或预测误差。</p>
+<p>后验预测模拟对 <span class="math inline">\(\pi(\theta\mid y)\)</span> 积分：<span class="equation-wrap"><span class="math-anchor" id="eq:13-predictive"></span><span class="math display">\[\begin{equation}
+\tag{13.10}
+ p(y^{\mathrm{rep}}\mid y)=
+ \int p(y^{\mathrm{rep}}\mid\theta)\pi(\theta\mid y)\,d\theta.
+\end{equation}\]</span></span>。对无条件复制样本，应按指定抽样设计抽取初始状态。对以最终观测为条件的预测，应先从滤波分布抽取末期状态，再传播未来冲击。这是不同预测问题。若预测针对观测记录，两者都应包含测量不确定性。</p>
+<p>比较复制数据与观测数据中有经济意义的特征：消费平滑性、工时波动、联合联动或衰退不对称性。边际产出分布拟合良好时，这些联合关系仍可能存在差异。后验预测检验重复使用估计数据，解释必须适应该重复使用。其差异用于评估拟合模型下选定的可观测特征。</p>
+<p>先验敏感性沿弱似然方向尤其有信息。采用可辩护的其他先验离散程度、位置或参数化重新估计，报告对政策目标的影响。仅比较先验与后验边际密度会掩盖依赖变化。脊线可以旋转联合分布，同时几乎不改变某些边际离散程度。似然剖面、两两关系图以及有经济意义组合的先验到后验变化，能够提供更完整说明。</p>
+<figure id="fig:13-posterior" data-latex-placement="tbp">
+<img src="../../../results/figures/posterior.svg" alt="给定完全可观测的模拟标量 AR(1) 样本，进行贝叶斯推断。左图显示持续性参数的后验分布及生成样本的参数值，右图显示四条链在保留抽样阶段的轨迹。">
+<figcaption><strong>图 13.1。</strong> 从完全观测的模拟标量AR(1)样本进行贝叶斯学习。左图显示持续性后验及其生成值；右图显示四条链的保留阶段轨迹。</figcaption>
+</figure>
+<p>完全观测的高斯AR(1)在均值例子之外提供动态核对。以 <span class="math inline">\(y_0\)</span> 为条件，记 <span class="math inline">\(y_t=\rho y_{t-1}+\varepsilon_t\)</span>，新息方差为 <span class="math inline">\(q\)</span>。给 <span class="math inline">\(q\)</span> 指定形状为 <span class="math inline">\(a_0\)</span>、尺度为 <span class="math inline">\(b_0\)</span> 的逆伽马先验，并令其与 <span class="math inline">\(\rho\)</span> 的先验独立。给定固定 <span class="math inline">\(\rho\)</span>，后验为 <span class="equation-wrap"><span class="math-anchor" id="eq:13-ar-variance"></span><span class="math display">\[\begin{equation}
+\tag{13.11}
+ q\mid\rho,y\sim\operatorname{IG}\left(
+ a_0+\frac T2,\ b_0+\frac12\sum_t(y_t-\rho y_{t-1})^2\right).
+\end{equation}\]</span></span>。更新后形状计入高斯观测数，更新后尺度加上残差平方和的一半。该后验针对新息方差。相应无条件方差为 <span class="math inline">\(\frac{q}{1-\rho^2}\)</span>。</p>
+<p>若 <span class="math inline">\(\rho\)</span> 的先验为均值 <span class="math inline">\(m_0\)</span>、方差 <span class="math inline">\(V_0\)</span> 的高斯分布，给定 <span class="math inline">\(q\)</span> 的条件后验在施加平稳约束之前仍为高斯。其精度与精度加权均值为 <span class="equation-wrap"><span class="math-anchor" id="eq:13-ar-rho"></span><span class="math display">\[\begin{equation}
+\tag{13.12}
+ V_\rho^{-1}=V_0^{-1}+q^{-1}\sum_ty_{t-1}^2,\qquad
+ m_\rho=V_\rho\left(V_0^{-1}m_0+q^{-1}\sum_ty_ty_{t-1}\right).
+\end{equation}\]</span></span>。截断到 <span class="math inline">\(|\rho|&lt;1\)</span> 的先验给出相应截断条件正态分布。基于这些条件分布的吉布斯更新，可以独立核对联合随机游走采样器。比较必须采用相同的条件似然与先验支撑集。</p>
+<p>平稳初始化改变基准。加入 <span class="math inline">\(y_0\)</span> 的密度，会引入含 <span class="math inline">\(1-\rho^2\)</span> 的因子，以及针对 <span class="math inline">\(y_0\)</span> 的二次项。持续性的简单条件正态公式必须计入该因子才能应用。因此，初始状态约定是统计实验与计算记录的一部分。</p>
+<p>长期波动率的后验不确定性可以比 <span class="math inline">\(q\)</span> 的不确定性更不对称。<span class="math inline">\(\rho\)</span> 接近一时，分母 <span class="math inline">\(1-\rho^2\)</span> 变小。两条链的 <span class="math inline">\(q\)</span> 中央后验相近时，仍可能对罕见的大无条件方差赋予不同频率。因此，检查长期方差或累积脉冲响应函数，可以检验逐坐标均值可能忽略的后验部分。在某些先验尾部和似然配置下，该量的后验矩还可能无穷；此时，延长运行不会使其蒙特卡洛均值估计自动获得定义良好的目标。</p>
+<p>条件自回归方差后验来自收集似然与先验乘积中的方差幂次。给定 <span class="math inline">\(S(\rho)=\sum_t(y_t-\rho y_{t-1})^2\)</span>，其核为 <span class="math display">\[q^{-\frac T2}\exp\left[-\frac{S(\rho)}{2q}\right]
+ q^{-a_0-1}\exp\left[-\frac{b_0}{q}\right].\]</span>。合并指数得到逆伽马形状 <span class="math inline">\(a_0+\frac T2\)</span> 与尺度 <span class="math inline">\(b_0+\frac{S(\rho)}2\)</span>。条件持续性后验来自对 <span class="math inline">\(\rho\)</span> 的另一个平方配方。其二次项系数为 <span class="math inline">\(V_0^{-1}+\frac1q\sum_ty_{t-1}^2\)</span>，线性项系数为 <span class="math inline">\(V_0^{-1}m_0+\frac1q\sum_ty_ty_{t-1}\)</span>。在相同似然约定下，这些计算为联合随机游走采样器提供两项独立目标检验。</p>
+<p>平稳初始密度改变两项条件计算。其在稳定参数域上的因子正比于 <span class="math inline">\(\sqrt{1-\rho^2}\,q^{-\frac12}\exp[-\frac{(1-\rho^2)y_0^2}{2q}]\)</span>。给定 <span class="math inline">\(\rho\)</span>，逆伽马方差更新纳入额外的半个观测及其初始二次项。给定 <span class="math inline">\(q\)</span>，因子 <span class="math inline">\(\sqrt{1-\rho^2}\)</span> 使持续性不再具有简单的无约束正态形式。因此，初始分布改变后验代数，精确基准比较的两侧必须使用同一版本。</p>
+<p>后验预测矩区分参数变化与未来抽样变化。设复制统计量的条件均值为 <span class="math inline">\(m(\theta)\)</span>、方差为 <span class="math inline">\(V(\theta)\)</span>。全期望与全方差给出 <span class="math display">\[\E[T^{\mathrm{rep}}\mid y]=\E[m(\theta)\mid y],\qquad
+ \Var(T^{\mathrm{rep}}\mid y)
+ =\E[V(\theta)\mid y]+\Var(m(\theta)\mid y).\]</span>。第一项方差包含固定参数下的冲击与测量噪声。第二项包含该统计量的条件均值在后验中的变化。在后验均值参数处生成一条无噪声响应，计算的是另一对象，同时遗漏非线性平均与随机复制。</p>
+<p>预测实验在每个参数抽样值下，从其条件分布抽取末期潜在状态，再传播新冲击和测量误差。无条件样本复制从抽样设计抽取初始状态。历史冲击分解以观测历史为条件，使用平滑器。这些计算共享参数后验，使用不同的条件状态分布。其信息集决定所得分布回答哪个经济问题。</p>
+<p>后验预测检验通过拟合与比较两次使用数据。其目的在于定位所维持模型难以重现的特征，例如消费与工时的联合波动，或不对称产出变化。它们在给定后验和所选差异统计量下评估模型。留出预测评分考察指定训练程序下的新数据。先验敏感性实验考察外部信息的影响。所指定差异明确了每项比较所评估的模型推论。</p>
+<p>在处理后验抽样之前，应先将冲击定义为单标准差、单实物单位或指定的政策工具变动。随抽样变化的冲击标准差会同时改变冲击规模与传导机制；固定政策工具变动则以不同方式对各次抽样作归一化。应在同一既定定义下求解并比较不同制度。</p>
+<h2 id="posterior-policy-analysis-and-model-evidence"><span class="section-number">13.5</span> 后验政策分析与模型证据</h2>
+<p>拟议政策在部分后验抽样下可能不存在所维持的均衡，而数值例程也可能在某个经济可行的抽样处求解失败。报告结果之前应将这两类情形区分开来。将经济可行性定义为<span class="math inline">\(F\)</span>并计算其后验概率；仅在成功求解的经济抽样上统计的响应分布是以<span class="math inline">\(F\)</span>为条件的。应当修复数值失败或记录未解决的计算，以确保所述条件确实对应经济可行性。</p>
+<p>对指定可行政策域内的后验抽样，在新规则下求解反事实并计算 <span class="math inline">\(\tau(\theta)\)</span>。汇总这些逐抽样结果，将参数不确定性传播到经济实验。</p>
+<p>先在每个抽样内计算非线性福利与乘数比率，再汇总。分子后验均值与分母后验均值之比，通常不同于比率的后验均值。脉冲响应的逐点可信带也不同于完整路径的同时可信带。标签应说明各自描述的对象。所维持模型与先验定义这些后验区间带表示的机制。</p>
+<p>边际似然是 <a href="ch13.html#eq:13-posterior" data-reference-type="eqref" data-reference="eq:13-posterior" title="Printed PDF page 208">(13.1)</a> 的分母，它在先验上平均似然。模型证据比较要求相同观测与概率测度。积分结果依赖拟合较差区域中的先验质量。更宽先验可以改变模型证据，同时几乎不移动识别充分的后验。可靠的边际似然计算需要归一化先验，以及考虑后验尾部表现的方法；后验众数处的高度本身不构成模型证据 <span class="citation" data-cites="Geweke1999 MengWong1996">(<a href="ch13.html#ref-Geweke1999" role="doc-biblioref">Geweke 1999</a>; <a href="ch13.html#ref-MengWong1996" role="doc-biblioref">Meng and Wong 1996</a>)</span>。</p>
+<p>后验模型证据是归一化先验下的平均似然。共轭均值例子提供有用的解析计算。给定 <span class="math inline">\(\mu\)</span>，样本均值方差为 <span class="math inline">\(\frac{\sigma^2}{T}\)</span>；对正态先验积分得到 <span class="math inline">\(\bar y\sim N(m_0,\tau_0^2+\frac{\sigma^2}{T})\)</span>。其余中心化观测对比量的分布不依赖 <span class="math inline">\(\mu\)</span>。在共同坐标约定下，其密度乘以该样本均值的先验预测密度，得到边际似然。扩大先验增加先验预测的离散程度，会降低观测均值附近的密度。在识别充分的大样本中，后验均值可以对同一先验变化不敏感。</p>
+<p>后验众数处的似然值遗漏了对先验体积的积分。两个模型可以有相近的峰值似然，并向这些峰附近区域分配很不相同的先验概率。模型证据同时反映拟合和整个参数域上的归一化先验。截断到稳定均衡的先验，必须在证据比较中包含截断概率。模型内部的Metropolis比率可省略对所有参数值相同的常数，这一计算便利不代表模型概率也能省略该常数。</p>
+<p>路径上的政策不确定性也需要指定概率陈述。各日期的逐点可信区间包含该日期选定的边际后验概率。整条路径同时落入全部区间的概率可以更小。同时可信带可根据指定路径度量下、最大标准化偏离的后验分布构造。其解释依赖所选预测期和尺度。将逐点区间称为完整路径概率陈述，会改变声称的事件。</p>
+<p>非线性福利应在每个抽样内评估。对求解逐抽样福利方程的正消费等价量 <span class="math inline">\(\lambda(\theta)\)</span>，先在相同参数与人口权重下计算两项政策价值，再解出 <span class="math inline">\(\lambda\)</span>。先平均福利水平再作变换通常给出另一对象，因为变换非线性。福利比较还要求共同初始条件，或指定人口再分配。这些经济前提在后验积分之前进入计算，因此所得概率汇总的是指定比较。</p>
+<p>若要刻画跨机制的不确定性，应明确备选模型族、可比的福利单位与总体，以及各模型权重的解释。在每个模型族内求解政策，再按这些权重合成结果，所得分布便纳入了既定的模型变异。单一模型族内的后验仅承载该模型族及其信息所代表的不确定性。</p>
+<h3 id="sec:13-prior-width-workshop"><span class="section-number">13.5.1</span> 边际似然的精确先验宽度实验</h3>
+<p>比较先验宽度之前先固定共轭模型。观测满足 <span class="math inline">\(y_t\mid\mu\stackrel{\mathrm{iid}}\sim N(\mu,1)\)</span>，其中 <span class="math inline">\(t=1,\ldots,T\)</span>；适当参数先验为 <span class="math inline">\(\mu\sim N(0,\tau^2)\)</span>，且 <span class="math inline">\(\tau\in\{.1,1,10\}\)</span>。比较模型 <span class="math inline">\(M_0\)</span> 在相同单位观测方差下固定 <span class="math inline">\(\mu=0\)</span>。所有计算使用同一组 <span class="math inline">\(T=40\)</span> 个模拟观测，生成值为 <span class="math inline">\(\mu_0=.35\)</span>。这些是单位不变的完整数据向量的边际密度。</p>
+<p>对似然与先验的乘积配方。给定 <span class="math inline">\(S=\sum_t(y_t-\bar y)^2\)</span>、后验方差 <span class="math inline">\(s_T^2=(T+\tau^{-2})^{-1}\)</span> 及均值 <span class="math inline">\(m_T=s_T^2T\bar y\)</span>，积分得到 <span class="equation-wrap"><span class="math-anchor" id="eq:13-normal-evidence-width"></span><span class="math display">\[\begin{equation}
+\tag{13.13}
+ \begin{split}
+ \log m_\tau(y)
+ &amp;=-\frac T2\log(2\pi)-\frac12\log(1+T\tau^2)\\
+ &amp;\quad-\frac S2-\frac{T\bar y^2}{2(1+T\tau^2)}.
+ \end{split}
+\end{equation}\]</span></span>。前两项保留似然和先验的归一化常数。为明确积分，合并二次项为 <span class="math inline">\(\sum_t(y_t-\mu)^2+\frac{\mu^2}{\tau^2}
+=S+(T+\tau^{-2})(\mu-m_T)^2+\frac{T\bar y^2}{1+T\tau^2}\)</span>。配方后的高斯平方积分贡献 <span class="math inline">\(\sqrt{\frac{2\pi}{T+\tau^{-2}}}\)</span>。乘以 <span class="math inline">\((2\pi)^{-\frac T2}(2\pi\tau^2)^{-\frac12}\)</span> 得到所述行列式惩罚。贝叶斯因子为 <span class="math inline">\(BF_{10}=\frac{m_\tau(y)}{m_0(y)}\)</span>，其中 <span class="math inline">\(\log m_0(y)=-\frac T2\log(2\pi)-\frac12\sum_ty_t^2\)</span>。直接计算 <span class="math inline">\(T\)</span> 维正态协方差 <span class="math inline">\(I_T+\tau^2\mathbf1\mathbf1'\)</span> 以及数值求积，分别独立核对每个报告的对数证据，误差在 <span class="math inline">\(10^{-8}\)</span> 内。</p>
+<div class="center">
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(\tau\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(m_T\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(s_T\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\log m_\tau(y)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\log BF_{10}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">0.04903</td>
+<td style="text-align: right;">0.08452</td>
+<td style="text-align: right;">-53.60954</td>
+<td style="text-align: right;">0.00003</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">0.16741</td>
+<td style="text-align: right;">0.15617</td>
+<td style="text-align: right;">-54.89179</td>
+<td style="text-align: right;">-1.28223</td>
+</tr>
+<tr>
+<td style="text-align: right;">10.0</td>
+<td style="text-align: right;">0.17156</td>
+<td style="text-align: right;">0.15809</td>
+<td style="text-align: right;">-57.16794</td>
+<td style="text-align: right;">-3.55837</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>模拟样本满足 <span class="math inline">\(\bar y=0.17160\)</span>。将 <span class="math inline">\(\tau\)</span> 从一增至十，后验均值由 <span class="math inline">\(0.16741\)</span> 变为 <span class="math inline">\(0.17156\)</span>，对数边际似然变化 <span class="math inline">\(-2.27615\)</span>。较宽先验下，后验位置相近，先验预测质量分布在宽得多的样本均值范围内。因此，边际似然衡量完整先验预测分布的拟合，包括先验宽度。</p>
+<h2 id="python-workshop-from-an-exact-posterior-to-an-rbc-posterior"><span class="section-number">13.6</span> Python实践：从精确后验到RBC后验</h2>
+<p>从高斯均值示例及其精确后验<a href="ch13.html#eq:13-conjugate" data-reference-type="eqref" data-reference="eq:13-conjugate" title="Printed PDF page 208">(13.2)</a>开始。利用蒙特卡罗标准误比较抽样均值、方差与分位数，随后对参数坐标作变换并纳入相应的雅可比项。两项计算结果一致，既能核验可见的采样直方图，也能核验目标密度本身。</p>
+<p>随后在模拟状态空间模型或RBC系统中估计冲击持续性与尺度。记录全部先验密度、参数变换、预热规则和链起点。运行多条链，同时评估参数及选定脉冲响应函数的有效样本量。将后验预测矩与生成模型比较，并采用另一个可辩护的先验重复。报告应区分后验离散程度、蒙特卡洛误差和重复样本恢复；三者衡量不同不确定性来源。</p>
+<p>实践的第一个基准核对完全具有闭式解的后验。模拟高斯观测，固定已知方差与先验，将链均值与精确精度加权均值比较。将采样方差和选定分位数与正态目标比较。用各自适当的蒙特卡洛误差缩放差异。外观合理的直方图会掩盖雅可比遗漏，因此应在变换坐标中重复计算，再将抽样映射回原始均值尺度。</p>
+<p>动态基准使用完全观测的条件自回归及指定先验。基于两个条件分布的吉布斯采样器与联合随机游走采样器，在匹配的初始化和平稳支撑集下，应以同一后验为目标。其蒙特卡洛波动和依赖可以不同。因此，比较应针对相同后验均值、分位数和响应函数，使用估计精度。若差异超过该精度，应检查目标密度、变换、拒绝状态保存及条件更新公式。</p>
+<p>结构扩展随后以均衡解和卡尔曼积分替代已观测状态的似然。保留固定经济系数、测量噪声、参数支撑集与独立链。对每个候选冲击参数，重建所有依赖它的部分，包括平稳协方差。这一受约束向量的后验结果以其他经济与测量输入为条件。沿弱方向的先验敏感性及逐抽样政策计算，揭示这些输入约束了哪些结论。</p>
+<p>在指定似然与先验下，贝叶斯估计现已给出明确的参数不确定性分布。下一个滤波问题保留这一逻辑：当非线性经济动态或随机波动率使精确高斯积分不可行时，改变观测似然的数值表示。此时，必须将该似然的模拟误差与后验本身表示的不确定性区分开来。</p>
+<p>使用同一组观测数据，重现第<a href="ch13.html#sec:13-prior-width-workshop" data-reference-type="ref" data-reference="sec:13-prior-width-workshop" title="Printed PDF page 220">13.5.1</a>节中的三项先验宽度计算。分别通过解析公式、联合高斯密度和数值积分计算模型证据，待三项检验一致后再比较后验均值与贝叶斯因子。</p>
+<h2 id="further-reading"><span class="section-number">13.7</span> 延伸阅读</h2>
+<p><span class="citation" data-cites="AnSchorfheide2007">An and Schorfheide (<a href="ch13.html#ref-AnSchorfheide2007" role="doc-biblioref">2007</a>)</span> 和 <span class="citation" data-cites="HerbstSchorfheide2015">Herbst and Schorfheide (<a href="ch13.html#ref-HerbstSchorfheide2015" role="doc-biblioref">2015</a>)</span> 发展贝叶斯DSGE估计。<span class="citation" data-cites="Geweke1999">Geweke (<a href="ch13.html#ref-Geweke1999" role="doc-biblioref">1999</a>)</span> 讨论基于模拟的贝叶斯计量经济学。<span class="citation" data-cites="VehtariEtAl2021">Vehtari et al. (<a href="ch13.html#ref-VehtariEtAl2021" role="doc-biblioref">2021</a>)</span> 研究现代多链诊断。<span class="citation" data-cites="MengWong1996">Meng and Wong (<a href="ch13.html#ref-MengWong1996" role="doc-biblioref">1996</a>)</span> 为模型证据所用的桥采样计算提供基础。</p>
+<h2 id="exercises:ch13"><span class="section-number">13.8</span> 习题</h2>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 13.1（共轭学习）。</strong></p>
+</div>
+<p><span id="ex:13-1" data-label="ex:13-1"></span><span class="sans-serif">[D] 难度 2</span> 推导 <a href="ch13.html#eq:13-conjugate" data-reference-type="eqref" data-reference="eq:13-conjugate" title="Printed PDF page 208">(13.2)</a>。将 <span class="math inline">\(m_T\)</span> 表示为 <span class="math inline">\(m_0\)</span> 和 <span class="math inline">\(\bar y\)</span> 的凸组合，并求一个新观测的后验预测分布。</p>
+<p><a href="../answers/ch13.html#answer:13-1" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 13.2（变换后的方差先验）。</strong></p>
+</div>
+<p><span id="ex:13-2" data-label="ex:13-2"></span><span class="sans-serif">[D] 难度 2</span> 设 <span class="math inline">\(q\)</span> 的密度正比于 <span class="math inline">\(q^{-a-1}e^{-\frac bq}\)</span>，支撑集为 <span class="math inline">\((0,\infty)\)</span>。推导其在 <span class="math inline">\(s=\sqrt q\)</span> 和 <span class="math inline">\(v=\log q\)</span> 中的密度。对 <span class="math inline">\(q\)</span>，若采样器使用 <span class="math inline">\(\pi_q(e^v)\)</span> 且遗漏 <span class="math inline">\(v\)</span> 坐标中的雅可比，证明所诱导的先验是什么。</p>
+<p><a href="../answers/ch13.html#answer:13-2" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 13.3（后验脊线）。</strong></p>
+</div>
+<p><span id="ex:13-3" data-label="ex:13-3"></span><span class="sans-serif">[I] 难度 2</span> 假设似然对正参数 <span class="math inline">\((b,\sigma)\)</span> 的依赖仅通过 <span class="math inline">\(b\sigma\)</span>。解释为什么适当先验可以产生适当且集中的边际后验，同时数据并未识别 <span class="math inline">\(b\)</span> 和 <span class="math inline">\(\sigma\)</span>。给出两个识别状态不同的政策响应定义。</p>
+<p><a href="../answers/ch13.html#answer:13-3" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 13.4（蒙特卡洛精度）。</strong></p>
+</div>
+<p><span id="ex:13-4" data-label="ex:13-4"></span><span class="sans-serif">[D] 难度 2</span> 对平稳链及后验方差为 <span class="math inline">\(v\)</span> 的经济函数，假设自相关函数为 <span class="math inline">\(\rho_f(j)=r^j\)</span>，其中 <span class="math inline">\(0&lt;r&lt;1\)</span>。推导 <span class="math inline">\(M\)</span> 个抽样的有效样本量与蒙特卡洛标准误。解释可接受的参数诊断为什么不能确立福利函数具有同样精度。</p>
+<p><a href="../answers/ch13.html#answer:13-4" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 13.5（沿后验脊线的条件化）。</strong></p>
+</div>
+<p><span id="ex:13-5" data-label="ex:13-5"></span><span class="sans-serif">[I] 难度 2</span> 假设 <span class="math inline">\(L(y\mid a,b)=L(y\mid a)\)</span>，且适当联合先验具有条件密度 <span class="math inline">\(\pi(b\mid a)\)</span>。推导 <span class="math inline">\(\pi(b\mid a,y)\)</span> 和 <span class="math inline">\(b\)</span> 的边际后验。解释观察 <span class="math inline">\(y\)</span> 之后，边际分布如何在没有关于 <span class="math inline">\(b\)</span> 的条件似然信息时发生变化。</p>
+<p><a href="../answers/ch13.html#answer:13-5" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 13.6（细致平衡与拒绝状态）。</strong></p>
+</div>
+<p><span id="ex:13-6" data-label="ex:13-6"></span><span class="sans-serif">[D] 难度 2</span> 证明Metropolis–Hastings的接受流细致平衡恒等式，解释对角拒绝质量。对后验概率为 <span class="math inline">\((\frac34,\frac14)\)</span>、提议总在两个状态之间切换的两状态链，计算接受概率，并说明仅保留已接受移动所产生的偏差。</p>
+<p><a href="../answers/ch13.html#answer:13-6" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 13.7（后验预测方差）。</strong></p>
+</div>
+<p><span id="ex:13-7" data-label="ex:13-7"></span><span class="sans-serif">[D] 难度 1</span> 某后验参数的分布为 <span class="math inline">\(\mu\mid y\sim N(m,V)\)</span>。未来观测为 <span class="math inline">\(Y=\mu+\varepsilon\)</span>，其中噪声独立且服从 <span class="math inline">\(N(0,\sigma^2)\)</span>。推导预测分布及 <span class="math inline">\(Y&gt;c\)</span> 的概率。将其与 <span class="math inline">\(\mu&gt;c\)</span> 的概率比较，指出差异来源。</p>
+<p><a href="../answers/ch13.html#answer:13-7" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 13.8（政策可行性与条件报告）。</strong></p>
+</div>
+<p><span id="ex:13-8" data-label="ex:13-8"></span><span class="sans-serif">[I] 难度 2</span> 某项拟议规则在事件 <span class="math inline">\(F\)</span> 上具有均衡，该事件后验概率为 <span class="math inline">\(\frac45\)</span>。给定 <span class="math inline">\(F\)</span>，其福利改善概率为 <span class="math inline">\(\frac34\)</span>。计算可行且改善福利的联合后验概率。解释为什么将 <span class="math inline">\(\frac34\)</span> 报告为无条件成功概率会改变事件，并说明要在期望福利上将该规则与可行基准比较，还需要什么损失设定。</p>
+<p><a href="../answers/ch13.html#answer:13-8" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<p><a href="../answers/ch13.html#answers:ch13">阅读参考答案。</a></p>
+<h2 class="unnumbered" id="bibliography">参考文献</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-AnSchorfheide2007" class="csl-entry" role="listitem">
+An, Sungbae, and Frank Schorfheide. 2007. <span>“<span>Bayesian</span> Analysis of <span>DSGE</span> Models.”</span> <em>Econometric Reviews</em> 26 (2–4): 113–72. <a href="https://doi.org/10.1080/07474930701220071">https://doi.org/10.1080/07474930701220071</a>.
+</div>
+<div id="ref-ChibGreenberg1995" class="csl-entry" role="listitem">
+Chib, Siddhartha, and Edward Greenberg. 1995. <span>“Understanding the Metropolis-Hastings Algorithm.”</span> <em>The American Statistician</em> 49 (4): 327–35. <a href="https://doi.org/10.1080/00031305.1995.10476177">https://doi.org/10.1080/00031305.1995.10476177</a>.
+</div>
+<div id="ref-Geweke1999" class="csl-entry" role="listitem">
+Geweke, John. 1999. <span>“Using Simulation Methods for Bayesian Econometric Models: Inference, Development,and Communication.”</span> <em>Econometric Reviews</em> 18 (1): 1–73. <a href="https://doi.org/10.1080/07474939908800428">https://doi.org/10.1080/07474939908800428</a>.
+</div>
+<div id="ref-HerbstSchorfheide2015" class="csl-entry" role="listitem">
+Herbst, Edward P., and Frank Schorfheide. 2015. <em><span>Bayesian</span> Estimation of <span>DSGE</span> Models</em>. Princeton University Press.
+</div>
+<div id="ref-MengWong1996" class="csl-entry" role="listitem">
+Meng, Xiao-Li, and Wing Hung Wong. 1996. <span>“Simulating Ratios of Normalizing Constants via a Simple Identity: A Theoretical Exploration.”</span> <em>Statistica Sinica</em> 6 (4): 831–60.
+</div>
+<div id="ref-PfeiferDSGE" class="csl-entry" role="listitem">
+Pfeifer, Johannes. n.d. <em><span class="nocase">DSGE_mod</span>: Collection of Dynamic Stochastic General Equilibrium Model Implementations</em>. <a href="https://github.com/JohannesPfeifer/DSGE_mod">https://github.com/JohannesPfeifer/DSGE_mod</a>.
+</div>
+<div id="ref-VehtariEtAl2021" class="csl-entry" role="listitem">
+Vehtari, Aki, Andrew Gelman, Daniel Simpson, Bob Carpenter, and Paul-Christian Bürkner. 2021. <span>“Rank-Normalization, Folding, and Localization: An Improved <span><span class="math inline">\(\widehat{R}\)</span></span> for Assessing Convergence of <span>MCMC</span> (with Discussion).”</span> <em>Bayesian Analysis</em> 16 (2): 667–718. <a href="https://doi.org/10.1214/20-ba1221">https://doi.org/10.1214/20-ba1221</a>.
+</div>
+</div>
+</article>
+<nav class="page-turns" aria-label="继续阅读"><a rel="prev" href="ch12.html"><span>上一章</span>最大似然与频率学派不确定性</a><a rel="next" href="ch14.html"><span>下一章</span>非线性滤波与粒子方法</a></nav><footer class="reader-footer"><a href="../index.html">全部章节</a><a href="ch13.html#main">返回顶部</a><p>支持中英文与离线阅读。</p><div class="creator-credit"><span class="credit-lead">由</span> <strong>Jiacheng Zheng</strong><span class="credit-suffix"> 制作</span> <a href="https://karcen.github.io/zhengjiacheng.github.io/" target="_blank" rel="noopener"><strong>联系我</strong></a></div></footer></main>
+<aside class="on-this-page" aria-label="本页目录"><h2>本页目录</h2><nav><ol><li class="toc-level-2"><a href="ch13.html#the-posterior-and-its-economic-support">后验及其经济支撑集</a></li><li class="toc-level-2"><a href="ch13.html#priors-units-and-transformations">先验、单位与变换</a></li><li class="toc-level-2"><a href="ch13.html#metropolishastings-from-posterior-ratios">从后验比率得到Metropolis–Hastings</a></li><li class="toc-level-2"><a href="ch13.html#predictive-checks-and-identification">预测检验与识别</a></li><li class="toc-level-2"><a href="ch13.html#posterior-policy-analysis-and-model-evidence">后验政策分析与模型证据</a></li><li class="toc-level-3"><a href="ch13.html#sec:13-prior-width-workshop">边际似然的精确先验宽度实验</a></li><li class="toc-level-2"><a href="ch13.html#python-workshop-from-an-exact-posterior-to-an-rbc-posterior">Python实践：从精确后验到RBC后验</a></li><li class="toc-level-2"><a href="ch13.html#further-reading">延伸阅读</a></li><li class="toc-level-2"><a href="ch13.html#exercises:ch13">习题</a></li><li class="toc-level-2"><a href="ch13.html#bibliography">参考文献</a></li></ol></nav></aside></div><p class="visually-hidden" id="reader-status" role="status" aria-live="polite"></p></body></html>

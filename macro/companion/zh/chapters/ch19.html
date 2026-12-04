@@ -1,0 +1,268 @@
+<!doctype html>
+
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="宏观经济学结构估计教材：正文、习题、参考答案与 Python 交互实验。"><title>增长、发展与经济周期核算 | 宏观经济学中的结构估计</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="../../assets/vendor/katex/katex.min.js"></script><script defer src="../../assets/locale.js"></script><script defer src="../../assets/reader.js"></script>
+</head><body class="reader-page" data-chapter="19"><a class="skip-link" href="ch19.html#main">跳至正文</a>
+<header class="mobile-bar"><button class="icon-button" data-open-nav aria-controls="reading-sidebar" aria-expanded="false">目录</button><a href="../index.html">宏观经济学</a><a href="../../../interactive_html/index.html?lang=zh">课程</a><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch19.html">English</a></header>
+<aside class="reading-sidebar" id="reading-sidebar" aria-label="教材导航">
+  <div class="sidebar-top"><a class="book-home" href="../index.html">宏观经济学中的 <br><span>结构估计</span></a><button class="nav-close icon-button" type="button" data-close-nav aria-label="关闭教材导航">×</button></div>
+  <div class="sidebar-language"><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch19.html">English</a></div><label class="nav-search-label" for="nav-search">查找章节</label><input class="nav-search" id="nav-search" type="search" placeholder="章名或篇名" autocomplete="off" data-nav-search>
+  <p class="visually-hidden" role="status" data-nav-status></p><nav class="chapter-navigation" aria-label="章节"><details class="nav-part"><summary>问题、测量与均衡</summary><ol><li data-nav-item data-search="Structural questions and policy experiments Questions, measurement, and equilibrium 结构问题与政策实验 问题、测量与均衡 结构研究的对象 一个财政实验的完整推导 为什么均衡观测需要识别限制 从证据到估计后的实验 闭合政策预算与选择证据 数值工作坊：先恢复参数，再进行应用 延伸阅读 习题 参考文献"><a href="ch01.html"><span class="nav-number">01</span><span>结构问题与政策实验</span></a></li><li data-nav-item data-search="Macroeconomic data and measurement Questions, measurement, and equilibrium 宏观数据与测量 问题、测量与均衡 模型的核算边界 存量、流量与时间单位 构造的状态：资本与生产率 观测方程是一种统计模型 趋势、周期与信息日期 数值工作坊：测量审计 延伸阅读 习题 参考文献"><a href="ch02.html"><span class="nav-number">02</span><span>宏观数据与测量</span></a></li><li data-nav-item data-search="Growth and dynamic optimization Questions, measurement, and equilibrium 增长与动态优化 问题、测量与均衡 资源、增长与收敛 最优储蓄与无穷远处的边界 递归选择与精确解 增长、税收与平稳数量的识别内容 连续时间与数值步长 数值工作坊：三项独立求解核对 延伸阅读 习题 参考文献"><a href="ch03.html"><span class="nav-number">03</span><span>增长与动态优化</span></a></li><li data-nav-item data-search="Competitive equilibrium, welfare, and generations Questions, measurement, and equilibrium 竞争均衡、福利与世代 问题、测量与均衡 竞争交易与资源核算 私人状态与递归一致性 效率、社会权重与福利单位 有限寿命、储蓄与代际政策 分配归宿与政策总体 数值工作坊：均衡与世代核算 延伸阅读 习题 参考文献"><a href="ch04.html"><span class="nav-number">04</span><span>竞争均衡、福利与世代</span></a></li><li data-nav-item data-search="Uncertainty and recursive macroeconomics Questions, measurement, and equilibrium 不确定性与递归宏观经济学 问题、测量与均衡 信息、可容许计划与充分状态 概率转移与平稳风险 状态依存选择、资产价格与保险 贝尔曼迭代与数值证书 精确增长、预防性储蓄与可观测风险 数值工作坊：已知答案的期望计算 延伸阅读 习题 参考文献"><a href="ch05.html"><span class="nav-number">05</span><span>不确定性与递归宏观经济学</span></a></li></ol></details><details class="nav-part"><summary>宏观经济模型求解</summary><ol><li data-nav-item data-search="Local solutions and determinacy Solving macroeconomic models 局部解与均衡确定性 宏观经济模型求解 时序、稳态与导数单位 稳定路径与投影条件 广义矩阵束 RBC 政策与归一化脉冲反应 可观测矩与近似阶数 数值工作坊：先求解，再检验近似 延伸阅读 习题 参考文献"><a href="ch06.html"><span class="nav-number">06</span><span>局部解与均衡确定性</span></a></li><li data-nav-item data-search="Global methods and endogenous grids Solving macroeconomic models 全局方法与内生网格 宏观经济模型求解 储蓄问题与数值定义域 近似、政策评价与政策改进 内生节点与借贷约束分支 条件风险与期望精度 决策误差与估计误差 数值工作坊：控制精度的方法比较 延伸阅读 习题 参考文献"><a href="ch07.html"><span class="nav-number">07</span><span>全局方法与内生网格</span></a></li><li data-nav-item data-search="Transition paths and occasionally binding constraints Solving macroeconomic models 转移路径与偶尔绑定约束 宏观经济模型求解 宣布、继承状态与实验 有限边值问题与尾部 打靶法、稀疏系统与延续法 不可逆性与资本边际价值 互补区域、识别与价格 数值工作坊：求解路径与不等式 延伸阅读 习题 参考文献"><a href="ch08.html"><span class="nav-number">08</span><span>转移路径与偶尔绑定约束</span></a></li></ol></details><details class="nav-part"><summary>识别与统计推断</summary><ol><li data-nav-item data-search="Identification in structural macroeconomics Identification and statistical inference 结构宏观经济学中的识别 识别与统计推断 识别的对象是观测规律 联立决定的财政例子 完整的观测等价 局部导数与弱信息 弱识别与矩反演置信集合 测量、冲击与政策不变性 Python 工作坊：诊断脊线 延伸阅读 习题 参考文献"><a href="ch09.html"><span class="nav-number">09</span><span>结构宏观经济学中的识别</span></a></li><li data-nav-item data-search="Calibration, GMM, and simulated moments Identification and statistical inference 校准、广义矩估计与模拟矩 识别与统计推断 校准是一个经济逆问题 从经济限制到 GMM 模拟矩方法 间接推断与目标选择 Python 实践：受控的矩实验 用最小距离法匹配脉冲响应 RBC与新凯恩斯模型的受控比较 延伸阅读 习题 参考文献"><a href="ch10.html"><span class="nav-number">10</span><span>校准、广义矩估计与模拟矩</span></a></li><li data-nav-item data-search="State-space models and the Kalman likelihood Identification and statistical inference 状态空间模型与卡尔曼似然 识别与统计推断 从均衡动态到测量 预测与高斯条件分布 新息似然 预测及预测不确定性的来源 平滑使用完整样本 Python实践：似然与学习检验 延伸阅读 习题 参考文献"><a href="ch11.html"><span class="nav-number">11</span><span>状态空间模型与卡尔曼似然</span></a></li><li data-nav-item data-search="Maximum likelihood and frequentist uncertainty Identification and statistical inference 最大似然与频率学派不确定性 识别与统计推断 最大化的是哪个概率模型？ 结构模型的求逆需要雅可比 寻找并核对最大值 剖面、边界与自助法推断 嵌套求解与约束估计 Python实践：可复现的恢复研究 延伸阅读 习题 参考文献"><a href="ch12.html"><span class="nav-number">12</span><span>最大似然与频率学派不确定性</span></a></li><li data-nav-item data-search="Bayesian estimation and posterior diagnostics Identification and statistical inference 贝叶斯估计与后验诊断 识别与统计推断 后验及其经济支撑集 先验、单位与变换 从后验比率得到Metropolis–Hastings 预测检验与识别 后验政策分析与模型证据 边际似然的精确先验宽度实验 Python实践：从精确后验到RBC后验 延伸阅读 习题 参考文献"><a href="ch13.html"><span class="nav-number">13</span><span>贝叶斯估计与后验诊断</span></a></li><li data-nav-item data-search="Nonlinear filtering and particle methods Identification and statistical inference 非线性滤波与粒子方法 识别与统计推断 超出高斯分布的滤波问题 重要性采样与序贯权重 无偏似然与有偏对数似然 非线性详例：随机波动率 固定样本下的粒子对数似然方差测量 粒子参数估计与平滑 Python实践：非线性估计之前的精确基准 延伸阅读 习题 参考文献"><a href="ch14.html"><span class="nav-number">14</span><span>非线性滤波与粒子方法</span></a></li></ol></details><details class="nav-part" open><summary>结构宏观经济应用</summary><ol><li data-nav-item data-search="An estimated real business cycle model Structural macroeconomic applications 一个估计的真实经济周期模型 结构宏观经济应用 经济实验及其来源 稳态与增长约定 推导局部解 测量、恢复与识别 Python实践：求解、模拟、估计与评估 恢复与历史预测的数值证据 使用模拟测量的最大似然 独立模拟样本的后验 观测测量与留出预测 延伸阅读 习题 参考文献"><a href="ch15.html"><span class="nav-number">15</span><span>一个估计的真实经济周期模型</span></a></li><li data-nav-item data-search="New Keynesian models and monetary policy Structural macroeconomic applications 新凯恩斯模型与货币政策 结构宏观经济应用 RBC均衡框架的扩展 价格设定与菲利普斯曲线 政策规则与局部均衡确定性 什么识别货币政策参数？ 政策比较、福利与利率下限 Python实践：系数、根与干预 实践：估计简化三方程系统 延伸阅读 习题 参考文献"><a href="ch16.html"><span class="nav-number">16</span><span>新凯恩斯模型与货币政策</span></a></li><li data-nav-item data-search="Fiscal policy and the composition of public spending Structural macroeconomic applications 财政政策与公共支出构成 结构宏观经济应用 财政实验及其核算 偏好与公共服务价值 搜寻、工资支出与匹配剩余 可比乘数与再配置 教学经济中的生产性投资 识别与Python执行 延伸阅读 习题 参考文献"><a href="ch17.html"><span class="nav-number">17</span><span>财政政策与公共支出构成</span></a></li><li data-nav-item data-search="Deterministic policy experiments and Japan Structural macroeconomic applications 确定性政策实验与日本 结构宏观经济应用 历史实验、信息与继承状态 家庭价值、工时与税收日期 匹配流量、职位销毁与议价 作为双边界均衡的转移 定义并解释政策比较 Python执行与转移检验 延伸阅读 习题 参考文献"><a href="ch18.html"><span class="nav-number">18</span><span>确定性政策实验与日本</span></a></li><li data-nav-item data-search="Growth, development, and business cycle accounting Structural macroeconomic applications 增长、发展与经济周期核算 结构宏观经济应用 生产边界与残差生产率 增长与发展分解 投资价格与安装资本 原型楔子与条件实验 测量与机制评估 Python 执行与独立核算检查 延伸阅读 习题 参考文献"><a href="ch19.html" aria-current="page"><span class="nav-number">19</span><span>增长、发展与经济周期核算</span></a></li><li data-nav-item data-search="Search, matching, and labor market estimation Structural macroeconomic applications 搜寻、匹配与劳动市场估计 结构宏观经济应用 劳动市场对象、风险率与匹配 价值、议价与稳态进入 比较静态与招聘效率 转移证据与结构识别 动态价值与财政干预 Python执行与闭式基准 延伸阅读 习题 参考文献"><a href="ch20.html"><span class="nav-number">20</span><span>搜寻、匹配与劳动市场估计</span></a></li></ol></details><details class="nav-part"><summary>异质性与分布动态</summary><ol><li data-nav-item data-search="Incomplete markets and household heterogeneity Heterogeneity and distributional dynamics 不完全市场与家庭异质性 异质性与分布动态 家庭风险、资产与市场机会 最优储蓄、约束与预防性动机 内生网格与经济误差检查 稳态债券与资本市场均衡 家庭证据与结构识别 Python执行与精确储蓄比较 延伸阅读 习题 参考文献"><a href="ch21.html"><span class="nav-number">21</span><span>不完全市场与家庭异质性</span></a></li><li data-nav-item data-search="Stationary distributions and aggregate transitions Heterogeneity and distributional dynamics 稳态分布与总量转移 异质性与分布动态 人口输运与矩保持 稳态、混合与残差证书 分布统计量与比较静态 已宣布改革与均衡转移路径 原始人群的转移福利 Python执行与分布检查 延伸阅读 习题 参考文献"><a href="ch22.html"><span class="nav-number">22</span><span>稳态分布与总量转移</span></a></li><li data-nav-item data-search="Aggregate risk and the Krusell--Smith method Heterogeneity and distributional dynamics"><a href="ch23.html"><span class="nav-number">23</span><span>总量风险与Krusell–Smith方法</span></a></li><li data-nav-item data-search="Sequence-space methods and HANK Heterogeneity and distributional dynamics 序列空间方法与HANK 异质性与分布动态 逐期家庭反应与消息 分布导数与假消息构造 均衡组合与资本时序 单资产货币经济及财政账户 传导渠道与结构推断 Python执行与局部均衡精度 延伸阅读 习题 参考文献"><a href="ch24.html"><span class="nav-number">24</span><span>序列空间方法与HANK</span></a></li><li data-nav-item data-search="Firm dynamics, misallocation, and environmental policy Heterogeneity and distributional dynamics 企业动态、资源错配与环境政策 异质性与分布动态 给定价格的生产与继续经营决策 进入、占用测度与行业规模 再配置基准与生产率计量 环境收费、技术采用与财政归宿 调度约束与可再生能源进入价值 估计、实现与政策比较 不可逆采用、选择与企业面板信息 延伸阅读 习题 参考文献"><a href="ch25.html"><span class="nav-number">25</span><span>企业动态、资源错配与环境政策</span></a></li></ol></details><details class="nav-part"><summary>敏感性、政策评估与可复现性</summary><ol><li data-nav-item data-search="Derivatives, sensitivity, and surrogate models Sensitivity, policy assessment, and reproducibility 导数、敏感性与代理模型 敏感性、政策评估与可复现性 均衡映射与求导对象 残差、近似与经济精度预算 有限扰动与受控求导 自动导数、不动点与有效约束 近似误差如何进入估计与政策 代理与最终决策精度 均衡曲率与政策决策精度 延伸阅读 习题 参考文献"><a href="ch26.html"><span class="nav-number">26</span><span>导数、敏感性与代理模型</span></a></li><li data-nav-item data-search="Model assessment and policy uncertainty Sensitivity, policy assessment, and reproducibility 模型评估与政策不确定性 敏感性、政策评估与可复现性 哪些观测能评估拟合模型？ 预测分布与诊断比较 政策不变性与报告效应的识别 状态、冲击、参数与模型不确定性 预期损失、遗憾与信息价值 遵循证据的政策评估 明确有界模型模糊性下的政策选择 延伸阅读 习题 参考文献"><a href="ch27.html"><span class="nav-number">27</span><span>模型评估与政策不确定性</span></a></li><li data-nav-item data-search="Reproducible structural macroeconomics Sensitivity, policy assessment, and reproducibility 可复现的结构宏观经济学 敏感性、政策评估与可复现性 结果及其依赖结构 快照、日期与观测定义 移植时序、单位与频率 嵌套计算与可复现随机设计 独立检查与比较容差 重建与扩展研究记录 从投资决策到政策报告的完整解析基准 延伸阅读 习题 参考文献"><a href="ch28.html"><span class="nav-number">28</span><span>可复现的结构宏观经济学</span></a></li></ol></details></nav>
+  <nav class="reference-navigation" aria-label="参考资料"><h2>参考资料</h2><ul><li><a href="../appendices/mathematical-certificates.html">数学误差界及其适用范围</a></li><li><a href="../appendices/computational-record.html">计算实验</a></li><li><a href="../appendices/python-guide.html">使用与修改 Python 配套程序</a></li><li><a href="../appendices/references.html">参考文献</a></li><li><a href="../../../interactive_html/index.html?lang=zh">交互课程</a></li></ul></nav>
+</aside><button class="nav-scrim" data-close-nav aria-label="关闭教材导航" tabindex="-1"></button>
+<div class="reader-layout"><main class="reading-main" id="main"><header class="chapter-heading" id="ch:19"><p class="chapter-identity">第 19 章</p><h1>增长、发展与经济周期核算</h1><nav class="page-resources" aria-label="本页资源"><a href="../../../book/Structural_Estimation_in_Macroeconomics.pdf#page=367" title="在教材 PDF 中打开本节">PDF 第 335 页</a> <a href="../answers/ch19.html">参考答案</a> <a href="../../../notebooks/05_observed_gdp.ipynb" download>Python 笔记本</a> <a href="../../../latex/chapters/ch19/main.tex">LaTeX 源文件</a></nav></header>
+<article class="manuscript"><p>当每名劳动者产出上升时，国民账户既可能指向更多实物资本或人力资本，也可能指向测得投入无法解释的残差产出。将各项数量对齐到一致的生产边界之后，增长核算分离出这一余项——它可能吸纳发明、要素再配置、利用率、遗漏投入或平减指数修订——从而由结构理论去区分这些相互竞争的解释。</p>
+<div class="learningobjectives">
+<div class="block-title">
+<p><strong>学习目标</strong></p>
+</div>
+<p>解释核算残差的含义；区分劳动增进型与希克斯中性生产率；推导增长与发展分解；按一致时序恢复原型楔子；设计楔子实验，并保持残差与因果解释的区别。</p>
+</div>
+<h2 id="production-boundaries-and-residual-productivity"><span class="section-number">19.1</span> 生产边界与残差生产率</h2>
+<p>给定生产函数和测得投入，增长核算分解产出<span class="citation" data-cites="Solow1957">(<a href="ch19.html#ref-Solow1957" role="doc-biblioref">Solow 1957</a>)</span>。跨经济体的共同测量体系支持发展核算<span class="citation" data-cites="HallJones1999">(<a href="ch19.html#ref-HallJones1999" role="doc-biblioref">Hall and Jones 1999</a>)</span>。原型经济允许经济周期核算恢复能够复现配置的楔子<span class="citation" data-cites="ChariKehoeMcGrattan2007">(<a href="ch19.html#ref-ChariKehoeMcGrattan2007" role="doc-biblioref">Chari et al. 2007</a>)</span>。下文各例采用校准参数或构造投入执行这些反演，其结果确立每类核算所蕴含的分解。</p>
+<p>增长核算分解同一经济体内部的变化，发展核算在共同测量体系下分解跨经济体的水平差异，经济周期核算则构造使原型经济复现观测配置的过程。三者都在给定假设下反演测得配置。评估改革还需加入一个将制度、技术采用和金融连接到投入与残差过程的模型。</p>
+<p>令生产投入严格为正，一期为一年。资本<span class="math inline">\(K_t\)</span>在年初可用；工时<span class="math inline">\(L_t\)</span>、消费和投资是年内流量。每工时人力资本为<span class="math inline">\(h_t\)</span>，效率工时为<span class="math inline">\(H_t=h_tL_t\)</span>。写作<span class="equation-wrap"><span class="math-anchor" id="eq:19-production"></span><span class="math display">\[\begin{equation}
+\tag{19.1}
+Y_t=K_t^\alpha(A_tH_t)^{1-\alpha},\qquad 0&lt;\alpha&lt;1.
+\end{equation}\]</span></span>其中<span class="math inline">\(A_t\)</span>增进劳动。采用希克斯中性约定时，生产函数写作<span class="math inline">\(Y_t=Z_tK_t^\alpha H_t^{1-\alpha}\)</span>，于是<span class="math inline">\(Z_t=A_t^{1-\alpha}\)</span>。这一区别直接影响增长率：<span class="math inline">\(A\)</span>的增长率等于<span class="math inline">\(Z\)</span>的增长率除以<span class="math inline">\(1-\alpha\)</span>。表头只写“TFP”无法确定所用标准化。</p>
+<p>产出与资本必须使用相容的价格和统计边界。企业部门增加值与全经济资本配对，会直接制造一部分残差。总工时等于就业人数乘以人均工时，后者的变化因此进入劳动投入指标。若目标为人均产出，写出<span class="math inline">\(\frac YN=(\frac YL)(\frac LN)\)</span>，并明确保留劳动投入边际。跨国比较中的购买力换算属于测量模型；存量与流量的价格换算必须保留给定生产单位。</p>
+<p>在柯布—道格拉斯技术下，取对数差分得到精确恒等式：<span class="equation-wrap"><span class="math-anchor" id="eq:19-direct"></span><span class="math display">\[\begin{equation}
+\tag{19.2}
+\Delta\log Y_t=\alpha\Delta\log K_t+
+(1-\alpha)\Delta\log H_t+(1-\alpha)\Delta\log A_t.
+\end{equation}\]</span></span>采用变化成本份额的常见迪维西亚公式属于另一种近似。在竞争性要素定价及给定利润处理下，资本观测收入份额等于产出弹性。加成、税收、自雇收入和遗漏无形资本都会影响这一对应。实证核算必须说明连接所选弹性与观测收入份额的定价和利润限制。</p>
+<p>消费与储蓄决策中的资本积累为<span class="equation-wrap"><span class="math-anchor" id="eq:19-capital"></span><span class="math display">\[\begin{equation}
+\tag{19.3}
+K_{t+1}=(1-\delta)K_t+I_t.
+\end{equation}\]</span></span>永续盘存存量需要初始存量、折旧率和投资序列。初始存量误差以<span class="math inline">\((1-\delta)^t\)</span>为乘数进入第<span class="math inline">\(t\)</span>期存量，这一贡献在短样本中仍可很大。不同资产类别可有不同折旧率和质量调整。在构造生产服务之前将其合并，会改变<span class="math inline">\(K\)</span>及残差的解释。</p>
+<p>生产函数确定了生产率残差的单位。将产出除以资本的<span class="math inline">\(\alpha\)</span>次幂和效率工时的<span class="math inline">\(1-\alpha\)</span>次幂，得到希克斯中性生产率：<span class="equation-wrap"><span class="math-anchor" id="eq:19-rev-inversion"></span><span class="math display">\[\begin{equation}
+\tag{19.4}
+ \underbrace{Z_t}_{\text{Hicks-neutral residual}}
+ =\frac{Y_t}{K_t^\alpha(h_tL_t)^{1-\alpha}},\qquad
+ \underbrace{A_t}_{\text{labor-augmenting residual}}
+ =Z_t^{\frac1{1-\alpha}}.
+\end{equation}\]</span></span>指数标准化可以将任一残差在基年设为一。这种标准化改变水平单位，增长率保持不变。跨国水平比较还要求投入与产出的单位可比。各国分别采用自身基年标准化，会消除发展核算要描述的水平差异。</p>
+<p>测量边界可以逐项核对。对于企业部门增加值，资本存量必须向同一部门提供服务，劳动序列必须统计该部门的工作。若增加值包含住房产出，住宅资本与推算租金的处理必须一致。若政府产出按投入成本估值，总量残差也继承该估值约定。这些例子涉及核算模型对<span class="math inline">\(Y,K,H\)</span>的定义。边界不一致的生产关系会自动把边界差异计入生产率。</p>
+<p>永续盘存公式的精确展开为<span class="equation-wrap"><span class="math-anchor" id="eq:19-rev-inventory"></span><span class="math display">\[\begin{equation}
+\tag{19.5}
+ K_t=(1-\delta)^tK_0+
+ \sum_{j=0}^{t-1}(1-\delta)^{t-1-j}I_j.
+\end{equation}\]</span></span>首项保留初始资本；各期投资在安装日期后贡献存量，并在剩余期间折旧。反复代入积累方程即可得到该公式。当投资和折旧测量正确时，初始资本误差<span class="math inline">\(e_0\)</span>产生<span class="math inline">\(e_t=(1-\delta)^te_0\)</span>。除以真实存量即可衡量其相对重要性，而该重要性也取决于存量增长。这说明同一初始误差在增长经济中的相对作用可迅速消退，在停滞经济的短样本中仍然重要。</p>
+<p>折旧不确定性影响每一期投资的贡献。固定投入，对展开公式求导得<span class="math display">\[\frac{\partial K_t}{\partial\delta}
+ =-t(1-\delta)^{t-1}K_0
+ -\sum_{j=0}^{t-2}(t-1-j)(1-\delta)^{t-2-j}I_j.\]</span>在维持投资非负且初始存量为正的条件下，该导数非正。在产出与劳动固定时，假定更高的折旧率会降低构造存量，并提高恢复的希克斯中性残差。</p>
+<p>收入份额给核算代数增加了经济限制。在竞争性规模报酬不变的柯布—道格拉斯技术下，要素价格满足<span class="math inline">\(r^K K=\alpha Y\)</span>和<span class="math inline">\(wH=(1-\alpha)Y\)</span>，其中<span class="math inline">\(r^K\)</span>是扣除折旧前的资本总租赁价格。若实证回报扣除了折旧，其份额为<span class="math inline">\(\frac{(r^K-\delta)K}{Y}\)</span>，一般不同于<span class="math inline">\(\alpha\)</span>。</p>
+<p>设<span class="math inline">\(P_YY\)</span>记录名义增加值，<span class="math inline">\(P_II\)</span>记录名义投资。两者同用产出价格平减，将支出度量为产出单位；投资用其自身价格平减，则度量为已安装或质量调整后的投资单位。构造资本服务之前须先设定这些对象之间的生产转换关系。下文的投资专有技术将该转换纳入经济内部，从而明确从支出到安装资本的联系。</p>
+<h2 id="growth-and-development-decompositions"><span class="section-number">19.2</span> 增长与发展分解</h2>
+<p>当投入为正时，从<span class="math inline">\(Y=K^\alpha(AhL)^{1-\alpha}\)</span>出发并代入<span class="math inline">\(K=(\frac K Y)Y\)</span>。除以<span class="math inline">\(Y^\alpha\)</span>得到<span class="math inline">\(Y^{1-\alpha}=(\frac K Y)^\alpha(AhL)^{1-\alpha}\)</span>。两侧取<span class="math inline">\(\frac1{1-\alpha}\)</span>次幂并除以<span class="math inline">\(L\)</span>，得到式<a href="ch19.html#eq:19-rearranged" data-reference-type="eqref" data-reference="eq:19-rearranged" title="Printed PDF page 338">(19.6)</a>。正性允许每一步取对数与分数次幂。再取精确对数差分即可得到式<a href="ch19.html#eq:19-growth" data-reference-type="eqref" data-reference="eq:19-growth" title="Printed PDF page 338">(19.7)</a>。这一代数将资本—产出表示与记录的增长分解对齐。</p>
+<p>将<a href="ch19.html#eq:19-production" data-reference-type="eqref" data-reference="eq:19-production" title="Printed PDF page 336">(19.1)</a>除以工时并整理得<span class="equation-wrap"><span class="math-anchor" id="eq:19-rearranged"></span><span class="math display">\[\begin{equation}
+\tag{19.6}
+\frac{Y_t}{L_t}=\left(\frac{K_t}{Y_t}\right)^{\frac{\alpha}{1-\alpha}}h_tA_t.
+\end{equation}\]</span></span>因此，<span class="equation-wrap"><span class="math-anchor" id="eq:19-growth"></span><span class="math display">\[\begin{equation}
+\tag{19.7}
+\Delta\log(\frac{Y_t}{L_t})=\frac{\alpha}{1-\alpha}\Delta\log(\frac{K_t}{Y_t})
++\Delta\log h_t+\Delta\log A_t.
+\end{equation}\]</span></span>当生产率上升且资本产出比保持不变时，资本产出表示将相应资本积累归入<span class="math inline">\(A\)</span>。直接表示将这部分诱发积累归入资本。两个恒等式都成立，不同“贡献”回答不同核算问题；二者均未估计保持其余均衡选择不变的干预。</p>
+<p>对两国<span class="math inline">\(i\)</span>和<span class="math inline">\(j\)</span>，同一方程也对对数水平成立。对横截面，定义<span class="math inline">\(y_i=\log(\frac{Y_i}{L_i})\)</span>及组成项<span class="math inline">\(x_{Ki}\)</span>、<span class="math inline">\(x_{hi}\)</span>和<span class="math inline">\(x_{Ai}\)</span>，其定义来自<a href="ch19.html#eq:19-rearranged" data-reference-type="eqref" data-reference="eq:19-rearranged" title="Printed PDF page 338">(19.6)</a>。协方差分解给出<span class="equation-wrap"><span class="math-anchor" id="eq:19-covariance"></span><span class="math display">\[\begin{equation}
+\tag{19.8}
+1=\sum_{q\in\{K,h,A\}}\frac{\Cov(x_{qi},y_i)}{\Var(y_i)}.
+\end{equation}\]</span></span>这种加总约定分配观测协方差。组成项可以有负贡献，组成项方差之和包含协方差项。生产率的因果贡献还取决于明确干预和投入共同响应的模型或设计。</p>
+<p>常见人力资本指标为<span class="math inline">\(h_i=\exp(\phi s_i)\)</span>，其中受教育程度为<span class="math inline">\(s_i\)</span>，工资回报参数为<span class="math inline">\(\phi\)</span>。将同一工资回报用于不同经济体，要求教育质量、选择过程和劳动力市场价格具有可比性。经验、健康和职业配置也会发挥作用。改进<span class="math inline">\(h\)</span>的测量可在产出观测完全不变时缩小生产率残差。这确定了测量的贡献。评估教育补贴还需要对技能、教育选择和测得工资回报的响应建模。</p>
+<p>上述代数说明了生产率贡献报告中的一种常见差异。在直接形式下，每工时产出增长等于<span class="math inline">\(\alpha\Delta\log(\frac K L)+(1-\alpha)\Delta\log h+\Delta\log Z\)</span>。若技术改善且资本积累使<span class="math inline">\(\frac K Y\)</span>保持不变，直接形式会把部分产出增长归入资本深化。资本产出形式将其归入劳动增进型生产率和人力资本。两个形式复现同一总增长，其分配由所选核算表示决定。因果实验须明确资本及其余投入如何响应干预。</p>
+<p>加权跨国分解需要明确抽样单位。令权重<span class="math inline">\(w_i\geq0\)</span>之和为一，定义加权均值<span class="math inline">\(\bar x=\sum_iw_ix_i\)</span>和<span class="math inline">\(\Cov_w(x,y)=\sum_iw_i(x_i-\bar x)(y_i-\bar y)\)</span>。对于精确恒等式<span class="math inline">\(y_i=x_{Ki}+x_{hi}+x_{Ai}\)</span>及条件<span class="math inline">\(\Var_w(y)&gt;0\)</span>，协方差的线性性给出<span class="equation-wrap"><span class="math-anchor" id="eq:19-rev-weighted-shares"></span><span class="math display">\[\begin{equation}
+\tag{19.9}
+ \sum_{q\in\{K,h,A\}}\frac{\Cov_w(x_q,y)}{\Var_w(y)}=1.
+\end{equation}\]</span></span>。各国等权描述国家之间的离散程度，人口权重描述这些国家观测所代表的人群之间的离散程度。若某个人口大国发生显著变化，两种指标会因比较人群不同而作出不同响应。该恒等式对任一固定权重体系均成立。</p>
+<div class="proposition">
+<div class="block-title">
+<p><strong>命题 19.1（协方差与方差分配）。</strong></p>
+</div>
+<p><span id="prop:19-rev-covariance" data-label="prop:19-rev-covariance"></span>设<span class="math inline">\(y=x_1+x_2+x_3\)</span>为平方可积随机变量，且<span class="math inline">\(\Var(y)&gt;0\)</span>。各协方差贡献之和等于一。当三个两两协方差之和为零时，且仅在此时，三个方差贡献之和等于一。</p>
+</div>
+<div class="proof">
+<div class="block-title">
+<p><em>证明。</em> <strong>证明</strong></p>
+</div>
+<p>由第一自变量的线性性，<span class="math inline">\(\sum_j\Cov(x_j,y)=\Cov(\sum_jx_j,y)=\Cov(y,y)=\Var(y)\)</span>。除以正分母得到第一项结论。展开<span class="math inline">\(\Var(x_1+x_2+x_3)\)</span>得<span class="math inline">\(\sum_j\Var(x_j)+2\sum_{j&lt;k}\Cov(x_j,x_k)\)</span>。将此等式除以<span class="math inline">\(\Var(y)\)</span>。方差比之和等于一，当且仅当协方差合计项为零，第二项结论得证。◻</p>
+</div>
+<p>协方差贡献的符号取决于组成项与产出的共同变动。组成项自身方差为正，并不要求该协方差为正。若某组成项在高产出观测中通常较低，它与产出负相关，并抵消其他组成项的部分贡献。负贡献记录了这种共同变动。评估政策需要一个结构机制，说明政策如何改变各投入及其协方差。观测共同模式为该机制提供拟合目标。</p>
+<p>当人力资本由<span class="math inline">\(h=\exp(\phi s)\)</span>定义时，其对数贡献<span class="math inline">\(\phi s\)</span>对<span class="math inline">\(\phi\)</span>呈线性。固定产出、资本和受教育年限，改变<span class="math inline">\(\phi\)</span>并重新计算残差。在劳动增进型表示中，残差按人力资本项变化的相反数移动，从而保持产出恒等式。因此，校准的<span class="math inline">\(\phi\)</span>提供了一项测量输入。教育的因果效应在此核算之外还需针对受教育选择、选择机制与回报的研究设计。</p>
+<h2 id="investment-prices-and-installed-capital"><span class="section-number">19.3</span> 投资价格与安装资本</h2>
+<p>设一单位消费支出可购买<span class="math inline">\(q_t\)</span>单位新增资本。投资相对价格为<span class="math inline">\(p^I_t=\frac1{q_t}\)</span>，积累方程变为<span class="equation-wrap"><span class="math-anchor" id="eq:19-istc"></span><span class="math display">\[\begin{equation}
+\tag{19.10}
+K_{t+1}=(1-\delta)K_t+q_tI_t,\qquad C_t+I_t=Y_t.
+\end{equation}\]</span></span>支出份额<span class="math inline">\(\frac IY\)</span>与新安装资本数量相对产出的比率由此不同。投资价格下降会提高给定支出能够安装的资本数量。在连续时间平衡增长版本中，劳动增进型增长率为<span class="math inline">\(g_A\)</span>，投资效率增长率为<span class="math inline">\(g_q\)</span>，人力资本不变，以消费单位衡量的人均产出增长率为<span class="equation-wrap"><span class="math-anchor" id="eq:19-bgpgrowth"></span><span class="math display">\[\begin{equation}
+\tag{19.11}
+g_y=g_A+\frac{\alpha}{1-\alpha}g_q.
+\end{equation}\]</span></span>。推导时先用平衡积累得到<span class="math inline">\(g_k=g_q+g_y\)</span>，再代入<span class="math inline">\(g_y=\alpha g_k+(1-\alpha)g_A\)</span>。相应资本产出数量比的增长率为<span class="math inline">\(g_q\)</span>，价值比<span class="math inline">\(\frac{p^IK}Y\)</span>保持不变。这些结果以消费作为所选计价物。</p>
+<p>对于投资价格不同的国家，名义投资份额购买的安装数量不同。使用相关价格转换支出，并在资本积累和欧拉方程中采用同一变换。两部门扩展将支出追踪至资本服务，其数量归因取决于测得资产价格与设定的转换技术。</p>
+<p>投资价格扩展也改变家庭的跨期权衡。令<span class="math inline">\(q_t&gt;0\)</span>将一单位消费品转换为<span class="math inline">\(q_t\)</span>单位安装资本，效用对消费递增且凹。消去投资支出得<span class="math display">\[C_t+\frac{K_{t+1}-(1-\delta)K_t}{q_t}=Y_t.\]</span>商品约束乘子为边际效用<span class="math inline">\(u'(C_t)\)</span>。选择<span class="math inline">\(K_{t+1}\)</span>在当期花费<span class="math inline">\(\frac{u'(C_t)}{q_t}\)</span>效用单位，下期获得产出边际产品<span class="math inline">\(F_{K,t+1}\)</span>，并保留价值为<span class="math inline">\(\frac{1-\delta}{q_{t+1}}\)</span>消费品的未折旧资产。因此，内点欧拉方程为<span class="equation-wrap"><span class="math-anchor" id="eq:19-rev-investment-price-euler"></span><span class="math display">\[\begin{equation}
+\tag{19.12}
+ \frac{u'(C_t)}{q_t}
+ =\beta\E_t\left[u'(C_{t+1})
+ \left(F_{K,t+1}+\frac{1-\delta}{q_{t+1}}\right)\right].
+\end{equation}\]</span></span>新资本价格同时出现在购买日与转售日。该方程与积累方程使用相同经济单位，并区分投资效率与中性生产率。</p>
+<p>在连续时间平衡增长计算中，储蓄份额恒定、劳动固定，产出与投资效率增长率为正常数，安装资本单位的投资增长率为<span class="math inline">\(g_q+g_y\)</span>。资本增长率恒定要求<span class="math inline">\(g_k=g_q+g_y\)</span>。柯布—道格拉斯生产给出<span class="math inline">\(g_y=\alpha g_k+(1-\alpha)g_A\)</span>。代入第一项限制，将<span class="math inline">\(\alpha g_y\)</span>移至左侧并除以<span class="math inline">\(1-\alpha\)</span>，得到式<a href="ch19.html#eq:19-bgpgrowth" data-reference-type="eqref" data-reference="eq:19-bgpgrowth" title="Printed PDF page 340">(19.11)</a>。相应<span class="math inline">\(\frac{p^IK}{Y}\)</span>的增长率为<span class="math inline">\(-g_q+g_k-g_y=0\)</span>，其数量对应物<span class="math inline">\(\frac K Y\)</span>以<span class="math inline">\(g_q\)</span>增长。</p>
+<p>投资支出记录度量的是用于积累的商品，而在既定变换下，相对价格衡量的才是这些商品实际购买到的新增资本。随后将产出与资本服务序列结合便可决定实测生产率，从而解释了为何支出份额相同的两个经济体会以截然不同的速率安装实物资本。</p>
+<h2 id="prototype-wedges-and-conditional-experiments"><span class="section-number">19.4</span> 原型楔子与条件实验</h2>
+<p>考虑具有无限寿命、效用为<span class="equation-wrap"><span class="math-anchor" id="eq:19-preferences"></span><span class="math display">\[\begin{equation}
+\tag{19.13}
+\E_0\sum_{t=0}^{\infty}\beta^t
+\left[\log C_t-\chi\frac{L_t^{1+\varphi}}{1+\varphi}\right].
+\end{equation}\]</span></span>的家庭。在楔子分析中去掉趋势增长，采用希克斯中性<span class="math inline">\(Z_t\)</span>。定义劳动楔子<span class="math inline">\(1-\tau_t^L\)</span>和投资支出楔子<span class="math inline">\(1+\tau_t^I\)</span>，定义式为<span class="equation-wrap"><span class="math-anchor" id="eq:19-wedgeprod"></span><span class="math-anchor" id="eq:19-laborwedge"></span><span class="math-anchor" id="eq:19-eulerwedge"></span><span class="math-anchor" id="eq:19-resources"></span><span class="math display">\[\begin{align}
+Y_t&amp;=Z_tK_t^\alpha L_t^{1-\alpha},\tag{19.14}\\
+\chi L_t^\varphi C_t&amp;=(1-\tau_t^L)(1-\alpha)\frac{Y_t}{L_t},\tag{19.15}\\
+\frac{1+\tau_t^I}{C_t}&amp;=\beta\E_t\left[
+\frac{\alpha\frac{Y_{t+1}}{K_{t+1}}+(1-\delta)(1+\tau_{t+1}^I)}{C_{t+1}}\right],\tag{19.16}\\
+C_t+I_t+G_t&amp;=Y_t.\tag{19.17}
+\end{align}\]</span></span>原型楔子是边际条件的扭曲，收入通过总额返还处理。投资楔子是随时间变化的购买价格扭曲，其延续价值因此出现在未折旧资本上。其他论文也可将投资楔子定义为收益扭曲。比较估计时，必须把定义方程转换为共同的购买价格或收益约定。</p>
+<p>给定测得配置和固定偏好参数，利用式<a href="ch19.html#eq:19-wedgeprod" data-reference-type="eqref" data-reference="eq:19-wedgeprod" title="Printed PDF page 342">(19.14)</a>和<a href="ch19.html#eq:19-laborwedge" data-reference-type="eqref" data-reference="eq:19-laborwedge" title="Printed PDF page 342">(19.15)</a>恢复<span class="math inline">\(Z_t\)</span>和<span class="math inline">\(\tau_t^L\)</span>。利用积累方程和初始资本重构投资。为恢复欧拉楔子，需设定家庭的条件期望或完全预见续接路径及其终端限制。实现的下一期值还包含其预测误差；信息前提决定了储蓄决策能够预见哪一部分。</p>
+<p>若原型的非消费、非投资用途包含政府购买、净出口与测量差异，<span class="math inline">\(G=Y-C-I\)</span>记录这些用途的合计残差。数据边界决定哪些用途进入该对象，以及它在资源方程中的解释。</p>
+<p>在测得配置为正、偏好与技术参数给定时，反演当期劳动条件。将式<a href="ch19.html#eq:19-laborwedge" data-reference-type="eqref" data-reference="eq:19-laborwedge" title="Printed PDF page 342">(19.15)</a>乘以<span class="math inline">\(L_t\)</span>并除以<span class="math inline">\((1-\alpha)Y_t\)</span>，得到<span class="equation-wrap"><span class="math-anchor" id="eq:19-rev-labor-inverse"></span><span class="math display">\[\begin{equation}
+\tag{19.18}
+ \underbrace{1-\tau_t^L}_{\text{prototype labor wedge}}
+ =\frac{\chi C_tL_t^{1+\varphi}}{(1-\alpha)Y_t}.
+\end{equation}\]</span></span>恢复值高于一代表该原型中的补贴等价激励。楔子记录了所给边际条件的差距。</p>
+<p>私人消费欧拉楔子是另一逆问题。在完全预见下定义<span class="math inline">\(p_t=1+\tau_t^I\)</span>和<span class="math inline">\(m_t=\frac1{C_t}\)</span>，楔子方程为<span class="math inline">\(m_tp_t=\beta m_{t+1}[F_{K,t+1}+(1-\delta)p_{t+1}]\)</span>。给定终端<span class="math inline">\(p_H\)</span>，向后代入该递推即可确定更早楔子价格：<span class="math display">\[p_t=\beta\frac{m_{t+1}}{m_t}F_{K,t+1}
+ +\beta(1-\delta)\frac{m_{t+1}}{m_t}p_{t+1}.\]</span>不同终端限制可产生不同的早期价格楔子。在不确定性下，边际效用与支付之积的期望替代实现乘积。楔子与状态的统计过程须在信息和参数确定后才能提供该期望。</p>
+<p>原型还揭示了标准化问题。若劳动使用单位<span class="math inline">\(\widetilde L=bL\)</span>，其中<span class="math inline">\(b&gt;0\)</span>，保持负效用不变要求<span class="math inline">\(\widetilde\chi=\chi b^{-(1+\varphi)}\)</span>。把这些转换对象代入<a href="ch19.html#eq:19-rev-labor-inverse" data-reference-type="eqref" data-reference="eq:19-rev-labor-inverse" title="Printed PDF page 342">(19.18)</a>右侧，其值保持不变。改变劳动单位并固定<span class="math inline">\(\chi\)</span>，会改变偏好以及构造楔子。参数未作相应转换时，单位转换就会表现为经济扭曲。</p>
+<p>直接核算拟合在反演方程两侧使用同一配置，因而确立了配置与构造楔子的代数一致性。模型评估需要新增限制，例如独立测得的税收、加成、融资约束，或必须同时产生该楔子和其他观测的可预测过程。这一区别决定何种残差提供何种信息：原型配置残差检查反演，辅助实证差异检查所提机制。</p>
+<p><span class="citation" data-cites="ChariKehoeMcGrattan2007">Chari et al. (<a href="ch19.html#ref-ChariKehoeMcGrattan2007" role="doc-biblioref">2007</a>)</span>说明许多细节不同的经济均可用带楔子的原型表示。该表示的非唯一性构成其用途：不同深层摩擦可产生相近测得楔子。较大的劳动楔子把注意力引向改变边际替代率与劳动边际产品关系的机制。候选机制包括税收变化、工资决定安排、市场势力和家庭加总。能够区分这些机制新增预测的观测，识别相应解释。</p>
+<p>楔子实验固定初始资本和其他楔子的参考路径，再把一个测得楔子过程输入原型。家庭重新优化，消费、劳动和投资共同响应。该实验是均衡核算反事实。模型明确政策如何改变全部楔子、预期和融资后，它才成为政策反事实。例如，信贷改革除影响欧拉条件，还可通过配置影响生产率，通过就业影响劳动。</p>
+<p>非线性同样阻止各单独贡献机械相加。存在两个楔子时，联合响应可以不同于各单独响应之和。当随机楔子相关时，对一个楔子的预测可能传递关于其他楔子的信息。改变结构创新的实验不同于替换某一条实现楔子路径的实验。</p>
+<p>若参数参与构造用于估计的楔子，识别论证必须包含其在逆映射中的作用。改变<span class="math inline">\(\chi\)</span>会移动测得劳动楔子的水平，改变<span class="math inline">\(\varphi\)</span>会改变其周期性。分析必须用独立证据固定这些参数，或将其不确定性传递至分解。反演在代数上复现配置；所提摩擦的独立含义提供模型评估。</p>
+<p>税收与定价摩擦给出简单的观测等价例子。设劳动所得税<span class="math inline">\(t_t\)</span>降低家庭工作回报，劳动力市场定价因子<span class="math inline">\(m_t&gt;0\)</span>使家庭工资等于技术边际产品的<span class="math inline">\(m_t\)</span>倍。家庭一阶条件为<span class="math inline">\(MRS_t=(1-t_t)m_tMPL_t\)</span>，原型恢复<span class="math inline">\(1-\tau_t^L=(1-t_t)m_t\)</span>。对于任一容许的<span class="math inline">\(t_t\)</span>，<span class="math inline">\(m_t=\frac{1-\tau_t^L}{1-t_t}\)</span>都能产生同一楔子。该表示下，配置本身识别乘积。独立的税收和工资决定测量能够分离其因子。</p>
+<p>在给定乘法工资约定下，这个例子识别税收与工资因子的乘积。包含就业风险、异质边际效用或不可分偏好的模型，可产生另一种总消费、工时与工资关系。其劳动楔子也表示这些加总效应。将恢复楔子解释为实际工资税，就同时施加了原型偏好结构以及其他机制均不存在的限制。</p>
+<p>在固定楔子过程规律、初始条件和家庭信息下，路径实验替换其中一个楔子，同时将其余楔子保持在基准路径。求解原型经济随即衡量该边际限制的数量作用。实际政策则通过其自身的制度映射同时作用于所有楔子与公共预算。一旦设定该映射，核算实验便能指引寻找解释这些变化的机制。</p>
+<h2 id="measurement-and-mechanism-assessment"><span class="section-number">19.5</span> 测量与机制评估</h2>
+<p>残差以已知核算符号继承测量误差。在直接希克斯中性表示中，将测得对数水平写为真实水平加误差<span class="math inline">\(\epsilon_Y,\epsilon_K,\epsilon_H\)</span>。测得生产率误差为<span class="equation-wrap"><span class="math-anchor" id="eq:19-measurementerror"></span><span class="math display">\[\begin{equation}
+\tag{19.19}
+\epsilon_Z=\epsilon_Y-\alpha\epsilon_K-(1-\alpha)\epsilon_H.
+\end{equation}\]</span></span>产出向上修订会一比一提高残差，资本向上修订会按资本弹性降低残差。增长率包含这些误差的差分。真实技术增长不相关时，暂时性产出测量误差能够使残差增长呈负序列相关。若缺少观测方程，直接从该残差估计技术冲击过程，就把数据的统计性质归给了经济。</p>
+<p>当资本服务为<span class="math inline">\(u_tK_t\)</span>、产出为<span class="math inline">\(Y_t=Z_t(u_tK_t)^\alpha H_t^{1-\alpha}\)</span>时，忽略利用率的核算会恢复<span class="math inline">\(\log\widehat Z_t=\log Z_t+\alpha\log u_t\)</span>。因此，服务强度下降可能进入测得的生产率残差。为运营工时、能源使用或直接资本服务记录设定生产与误差映射，再比较其含义；这些额外测量能够将利用率与归于生产率的余项区分开来。</p>
+<p>发展核算中，共同测量误差也会诱发协方差贡献。设较贫穷经济体对非正规生产和资本的漏记程度不同，测得残差与收入的协方差就部分反映记录覆盖范围。国家权重界定比较人群。国家等权描述政治单位之间的差异，人口权重描述人群之间的差异。解释方差分解前，须先选定国家或人口加权。</p>
+<p>对残差的解释必须给出新增限制。技术采用模型预测投资价格、采用支出、生产率以及可能的企业进入之间的关系。错配模型预测企业投入使用与边际产品的关系。教育质量模型除预测总产出，还预测工资和技能模式。用新增观测比较这些预测，分析就从核算差异走向机制。区分机制依靠它们对这些观测的新增预测，同时对残差拟合采用同一标准。</p>
+<p>同一原则适用于楔子。若在出现意外消息的时期用完全预见欧拉方程推断投资楔子，恢复楔子就可吸收意外消息。若条件期望来自状态空间过程，信息集和过程参数都会影响恢复楔子。对这些假设的敏感性具有经济含义，因为楔子相对于家庭感知的权衡定义。</p>
+<p>报告时应明确区分核算恒等式与残差解释，并在结果旁说明最影响判断的竞争性测量解释。若改变人力资本质量或利用率测量使生产率贡献明显变化，结果就界定了现有数据能够区分的范围。这种敏感性指出了量化技术或制度解释所需的新增测量。</p>
+<p>误差过程本身能够制造表面的周期动态。设测得对数产出包含独立、均值为零的测量误差<span class="math inline">\(\epsilon_t\)</span>，方差为<span class="math inline">\(\sigma_\epsilon^2\)</span>，其余投入均无测量误差。生产率增长误差为<span class="math inline">\(\Delta\epsilon_t=\epsilon_t-\epsilon_{t-1}\)</span>，其方差为<span class="math inline">\(2\sigma_\epsilon^2\)</span>，一阶滞后协方差为<span class="math inline">\(-\sigma_\epsilon^2\)</span>，因为相邻差分中的<span class="math inline">\(\epsilon_{t-1}\)</span>符号相反。独立假设下，更高阶滞后协方差为零。缺少测量模型时，从该增长率估计生产率动态就可把负序列依赖归给技术。</p>
+<p>不确定性来源应按照已知符号通过逆映射传递。若测得对数投入误差向量的协方差矩阵为<span class="math inline">\(\Sigma_\epsilon\)</span>，且<span class="math inline">\(b=(1,-\alpha,-(1-\alpha))^{\mathsf T}\)</span>，希克斯中性残差误差的方差为<span class="math inline">\(b^{\mathsf T}\Sigma_\epsilon b\)</span>。产出与投入误差的正相关可放大或抵消各项。假设测量误差独立是一项新增限制，可以对照各序列是否由共同记录构造来检查。</p>
+<p>选择一项具体的测量替代方案：折旧、工时处理或人力资本回报。重构资本与每项投入贡献，再在完整核算恒等式下重新计算残差。将各分量一并报告可显示经济归因如何变化。若残差依然很大，则定位了对此类重构稳健的差异；解释其成因需要一个能够检验其进一步预测的机制。</p>
+<h2 id="python-execution-and-independent-accounting-checks"><span class="section-number">19.6</span> Python 执行与独立核算检查</h2>
+<div class="example">
+<div class="block-title">
+<p><strong>例 19.2。</strong></p>
+</div>
+<p><span id="ex:19-worked" data-label="ex:19-worked"></span>构造一个经济，其<span class="math inline">\(\alpha=\frac13\)</span>，每工时产出的年度对数增长率为<span class="math inline">\(0.03\)</span>，每工时资本增长率为<span class="math inline">\(0.06\)</span>，每工时人力资本增长率为<span class="math inline">\(0.005\)</span>。由直接分解可得希克斯中性生产率增长率为<span class="math display">\[g_Z=0.03-\frac13(0.06)-\frac23(0.005)=\frac1{150}.\]</span>，因此劳动增进型生产率以<span class="math inline">\(g_A=\frac{g_Z}{\frac23}=0.01\)</span>增长。由于<span class="math inline">\(g_{\frac KY}=0.06-0.03=0.03\)</span>，重排后的分解给出<span class="math inline">\(0.03=0.015+0.005+0.01\)</span>。于是直接资本贡献为<span class="math inline">\(0.02\)</span>，而重排后的资本贡献为<span class="math inline">\(0.015\)</span>：在未改动任何一笔观测数据的情况下，重排恒等式把诱发出来的资本深化归入了生产率。</p>
+<p>劳动楔子计算采用构造水平<span class="math inline">\(C=0.7\)</span>、<span class="math inline">\(Y=1\)</span>、<span class="math inline">\(L=0.5\)</span>、<span class="math inline">\(\chi=1\)</span>和<span class="math inline">\(\varphi=1\)</span>。式<a href="ch19.html#eq:19-laborwedge" data-reference-type="eqref" data-reference="eq:19-laborwedge" title="Printed PDF page 342">(19.15)</a>给出<span class="math inline">\(1-\tau^L=0.2625\)</span>。这一残差以工时单位和<span class="math inline">\(\chi\)</span>为条件，其值表示这些投入下的原型边际条件差距。</p>
+</div>
+<p>数值练习从组成项已知的构造序列开始。将<span class="math inline">\(Y,K,L,h\)</span>的年度水平和弹性存入表格，计算两种生产率约定，检查两种分解都复现产出增长。恒等式失效首先说明测量或实施错误，尚未构成经济结果。Python 计算只需要数组运算：</p>
+<pre><code>log_y = np.log(Y / L)
+log_ky = np.log(K / Y)
+log_h = np.log(h)
+log_A = log_y - alpha / (1 - alpha) * log_ky - log_h
+contributions = np.column_stack([
+    alpha / (1 - alpha) * np.diff(log_ky),
+    np.diff(log_h), np.diff(log_A)])
+error = np.diff(log_y) - contributions.sum(axis=1)</code></pre>
+<p>对观测数据核算，先记录数据版本、部门覆盖、价格基期、工时定义和观测投入序列。GDP 序列给出产出增长，投入序列补齐核算分解。观测 GDP 与模拟投入的组合构成混合示例。配套材料按这些证据类型标明观测数据计算与校准计算。</p>
+<p>在实验练习中，扰动折旧和初始资本，重建<span class="math inline">\(K\)</span>并重新计算生产率。改变受教育回报，沿恒等式追踪新的归因。进行楔子比较时，固定预期模型并保留其估计的冲击协方差，然后比较路径替换与创新实验；两者的续接与信息限制使相同的初始变动具有不同的反事实含义。</p>
+<figure id="fig:19-accounting" data-latex-placement="tbp">
+<img src="../../../results/figures/growth_accounting.svg" alt="给定校准下的增长核算示例。各项增长贡献根据配套代码给定的生产关系与生产率口径计算。">
+<figcaption><strong>图 19.1。</strong>校准的增长核算示例。各项贡献是配套材料所给生产与生产率约定的核算含义。</figcaption>
+</figure>
+<p>Python 实现可为每个原始观测保留一行，为每项变换保留一列。由初始存量向前构造资本，计算有效劳动，恢复两种生产率，再用所得投入重构产出。在同一代数设定下，将重构值与原始观测产出比较至机器精度。随后独立检查增长分解与资本产出分解。两条计算路径的用途在于：积累中的索引错误与残差中的符号错误可能部分抵消。</p>
+<p>楔子分析须先建立观测层，再拟合随机过程。说明初始资本来源、时间加总以及消费和劳动概念。恢复当期楔子，再使用实际赋予家庭的信息估计预测规律。将过程创新与楔子水平、路径分别保存。预测创新以该信息和过程为条件，实现楔子变动可以包含可预测部分。这一区别直接进入结构脉冲响应。</p>
+<p>部门配置例子说明，技术集合不变时测得总生产率也能变化。考虑两个部门，劳动<span class="math inline">\(L_1,L_2&gt;0\)</span>固定，技术为<span class="math inline">\(Y_j=A_jK_j^\alpha L_j^{1-\alpha}\)</span>，具有共同<span class="math inline">\(0&lt;\alpha&lt;1\)</span>。总资本<span class="math inline">\(K\)</span>在部门间分配，满足<span class="math inline">\(K_1+K_2=K\)</span>。最大化总产出的规划者选择资本边际产品相等的内点配置，条件为<span class="math inline">\(\alpha A_1(\frac{K_1}{L_1})^{\alpha-1}=\alpha A_2(\frac{K_2}{L_2})^{\alpha-1}\)</span>，于是<span class="math inline">\(\frac{\frac{K_1}{L_1}}{\frac{K_2}{L_2}}=(\frac{A_1}{A_2})^{\frac1{1-\alpha}}\)</span>。生产性资本流向技术参数较高的部门，直到其递减边际产品等于另一部门。</p>
+<p>若融资楔子使部门 1 使用的资本低于该条件所要求的水平，将少量资本转向该部门会使总产出变化等于两个边际产品之差。部门 1 的边际产品较高时，这一一阶收益为正。重新配置没有改变任何<span class="math inline">\(A_j\)</span>。仅以总资本和总劳动为条件的总量生产残差，会把产出增益记录为测得总生产率上升。该观测把注意力指向配置；区分该机制与基础技术变化需要企业或部门投入数据。</p>
+<p>部门配置例子假设资本弹性相同、部门劳动固定。允许劳动重新配置就会增加第二个边际产品条件。允许部门产出价格变化，则福利目标必须依据需求与价格体系评价各产出。收入边际产品随之包含价格与加成变化。简单练习在明确共同产出计价物下，分离了实物边际产品不等所包含的信息。实证错配估计在解释收入边际产品离散程度之前，需要加入价格与需求限制。</p>
+<p>投入质量扩展同样提供信息。设实物资本<span class="math inline">\(K\)</span>提供有效服务<span class="math inline">\(\xi K\)</span>，其中<span class="math inline">\(\xi&gt;0\)</span>为测得质量指数。产出为<span class="math inline">\(Z(\xi K)^\alpha H^{1-\alpha}\)</span>。遗漏质量就恢复<span class="math inline">\(\widehat Z=Z\xi^\alpha\)</span>。中性生产率固定时，质量改善会提高测得残差。若投资价格指数已包含该质量调整，再加入<span class="math inline">\(\xi\)</span>会重复计入同一改善。数据说明应明确质量是嵌入实际投资、存量指标，还是单独服务乘数。</p>
+<p>劳动构成也适用同一核算规则。令不同技能类型提供工时<span class="math inline">\(L_j\)</span>，效率权重为<span class="math inline">\(h_j\)</span>，有效工时为<span class="math inline">\(H=\sum_jh_jL_j\)</span>。固定各类型效率，令高效率劳动者在衰退中的工时占比提高，构成变化就会提高平均<span class="math inline">\(\frac H L\)</span>。仅统计总工时的劳动序列把该构成变化计入生产率。在给定加总下，类型工时与稳定效率权重能够恢复这一变化。若采用工资权重，工资变化还需要工资与效率之间的联系。</p>
+<p>用核算残差构造结构估计准则时，应保留它们对共同投入的依赖。设观测矩向量含产出增长、资本增长和由这两个序列计算的残差。在弹性与约定固定时，第三项是精确线性组合。这一精确依赖会使估计矩协方差奇异。应使用独立矩集合构造准则。加入对角常数只会改变原有信息集内的权重。</p>
+<p>参数不确定性也进入每个构造矩。若资本弹性<span class="math inline">\(\alpha\)</span>从另一样本估计，希克斯中性对数生产率对它的导数为<span class="math inline">\(-\log K+\log H\)</span>。生产率增长的导数为同一表达式的对数差分。将<span class="math inline">\(\alpha\)</span>的不确定性传递至分解，需要观测资本劳动比及弹性估计与核算数据的协方差信息。把估计弹性视为固定值，就把所报不确定性限定为条件计算。</p>
+<p>劳动楔子有类似的偏好敏感性。由<a href="ch19.html#eq:19-rev-labor-inverse" data-reference-type="eqref" data-reference="eq:19-rev-labor-inverse" title="Printed PDF page 342">(19.18)</a>，<span class="math inline">\(\log(1-\tau^L)=\log\chi+\log C+(1+\varphi)\log L-\log(1-\alpha)-\log Y\)</span>。对<span class="math inline">\(\log\chi\)</span>的导数为一，对<span class="math inline">\(\varphi\)</span>的导数在所选劳动单位下为<span class="math inline">\(\log L\)</span>。如前推导，改变劳动单位标准化也会改变<span class="math inline">\(\chi\)</span>。这些公式确定哪些参数假设改变恢复楔子的水平或周期性。独立测得的劳动边际权衡，比由同一配置构造的楔子序列更能直接约束这些参数。</p>
+<p>预测比较为随机楔子设定提供新增限制。在训练样本上估计过程，对留出样本中的配置或独立测得楔子形成预测分布。在相同单位和初始信息约定下，按同一组可观测量评价各候选过程。训练样本反演固定了观测配置，留出预测评分评估过程限制。留出比较检验的新增随机限制，正是当期核算恒等式未确定的内容。</p>
+<p>政策应用最终需要建立从干预到测得基本面的联系。投资补贴会改变安装数量、投资价格、融资楔子与生产配置；教育改革会改变受教育年限、技能质量、劳动参与和税收融资。核算模型在共同边界下记录由此产生的投入与残差，结构模型则设定这些对象如何对政策工具作出联合响应并预测额外结果。</p>
+<p>数值分析的投入表列明各项投入的来源日期、平减指数、人口边界、时序约定和变换。另一张表用这些投入与维持参数的方程表示各个恢复对象。改变假设后重新计算表格，结果便有明确解释。改变初始资本衡量存量敏感性；改变工资回报参数衡量人力资本敏感性；改变家庭信息集衡量楔子预期敏感性。按存量、人力资本和信息假设报告这些敏感性，使每种不确定性来源都有明确含义。</p>
+<p>读者还可检查精确极限情形。产出、资本和效率工时都恒定时，直接生产率增长残差为零。两个测量体系的水平残差可以不同；单位转换因子恒定时，增长结论保持不变。任一因子随时间变化，就会贡献于测得增长。在将数值流程变化解释为经济表现变化之前，这一检验能够发现未被注意的重定基期、频率转换或覆盖变化。</p>
+<p>核算实现可利用精确零值诊断期间对齐。把恒定投资流<span class="math inline">\(I=\delta K_0\)</span>输入恒定折旧积累规律，各期资本存量都应保持为<span class="math inline">\(K_0\)</span>。劳动与生产率也恒定时，产出序列应保持不变。若程序在生产前计入投资，并将所得存量标记为期初资本，就改变了投资脉冲的时序。脉冲检查能够发现稳态存量比较未能确定的差异。投资脉冲应先影响下一生产日期可用的存量。</p>
+<p>年度折旧转换为季度折旧提供另一检查。年度存续比例为<span class="math inline">\(1-\delta_a\)</span>时，恒定季度存续比例必须满足<span class="math inline">\((1-\delta_q)^4=1-\delta_a\)</span>，故<span class="math inline">\(\delta_q=1-(1-\delta_a)^{\frac14}\)</span>。年度折旧率除以四属于近似。精确转换使全年存续规律保持一致。投资流量需要单独的期间加总，年度与季度资本存量观测也需要相容日期。</p>
+<p>将核算残差交给结构估计程序时，这些检查尤其有用。估计程序会将一期错位、折旧约定改变或遗漏的人力资本投入解释为冲击。测量误差留在数据中时，灵活的冲击过程可以吸收其动态，从而改善统计拟合。用精确恒等式确立观测流程，有助于解释推断出的过程：其剩余变动来自维持的残差定义，并带有已说明的投入不确定性。</p>
+<p>可复现的最终表格保留两种生产率约定和两种增长分解。在报告贡献前，列明资本弹性、初始存量、折旧、人力资本设定和时间单位。表格合计值能够直接由这些记录重算。经济解释据此描述特定核算表示下观测增长的分配，这正是证据所支持的结论。</p>
+<p>测得贡献与恢复的楔子刻画了有待解释的配置形态。下一章赋予企业招聘决策、赋予劳动者搜寻过程，并由议价与就业流动加以连接。所得机制除就业外还预测空缺、工资和持续期；这些额外记录使劳动解释能够在其旨在解释的楔子之外接受评估。</p>
+<h2 id="further-reading"><span class="section-number">19.7</span> 延伸阅读</h2>
+<p><span class="citation" data-cites="Solow1957">Solow (<a href="ch19.html#ref-Solow1957" role="doc-biblioref">1957</a>)</span>确立了生产率核算方法。<span class="citation" data-cites="HallJones1999">Hall and Jones (<a href="ch19.html#ref-HallJones1999" role="doc-biblioref">1999</a>)</span>开展发展核算应用，以投入和生产率组织对国际产出差异的分析。<span class="citation" data-cites="ChariKehoeMcGrattan2007">Chari et al. (<a href="ch19.html#ref-ChariKehoeMcGrattan2007" role="doc-biblioref">2007</a>)</span>给出经济周期核算的等价性论证与反事实逻辑。</p>
+<h2 id="exercises:ch19"><span class="section-number">19.8</span> 习题</h2>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 19.1。</strong></p>
+</div>
+<p><span id="ex:19-1" data-label="ex:19-1"></span><span class="sans-serif">[D] 难度1</span> 设<span class="math inline">\(\alpha=0.4\)</span>、<span class="math inline">\(\Delta\log(\frac YL)=0.025\)</span>、<span class="math inline">\(\Delta\log(\frac KL)=0.04\)</span>和<span class="math inline">\(\Delta\log h=0.005\)</span>。计算希克斯中性与劳动增进型生产率增长率。用资本产出比分解重现增长率。</p>
+<p><a href="../answers/ch19.html#answer:19-1" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 19.2。</strong></p>
+</div>
+<p><span id="ex:19-2" data-label="ex:19-2"></span><span class="sans-serif">[D] 难度2</span> 对满足<span class="math inline">\(y=x_K+x_h+x_A\)</span>的截面，证明<a href="ch19.html#eq:19-covariance" data-reference-type="eqref" data-reference="eq:19-covariance" title="Printed PDF page 338">(19.8)</a>。若三项分量方差之和为<span class="math inline">\(0.7\Var(y)\)</span>，求三个两两协方差之和相对于<span class="math inline">\(\Var(y)\)</span>的比例。解释方差份额之和为何不等于一。</p>
+<p><a href="../answers/ch19.html#answer:19-2" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 19.3。</strong></p>
+</div>
+<p><span id="ex:19-3" data-label="ex:19-3"></span><span class="sans-serif">[D] 难度2</span> 在原型模型中，设<span class="math inline">\(Y=2\)</span>、<span class="math inline">\(C=1.2\)</span>、<span class="math inline">\(L=0.6\)</span>、<span class="math inline">\(\alpha=\frac13\)</span>、<span class="math inline">\(\chi=2\)</span>和<span class="math inline">\(\varphi=1\)</span>。恢复劳动楔子。再将劳动单位度量加倍为<span class="math inline">\(\widetilde L=2L\)</span>。求保持偏好不变的转换后负效用系数，并证明恢复的楔子不变。</p>
+<p><a href="../answers/ch19.html#answer:19-3" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 19.4。</strong></p>
+</div>
+<p><span id="ex:19-4" data-label="ex:19-4"></span><span class="sans-serif">[I] 难度2</span> 假设确定性双楔子实验产生福利统计量<span class="math inline">\(Q(a,b)=a+b+2ab\)</span>，以<span class="math inline">\(Q(0,0)\)</span>为参照。计算<span class="math inline">\(a=0.1,b=0.2\)</span>下的分别变化和联合变化。取两种可能加入顺序的平均，将交互项均分。解释这两种分配为何都不能识别政策机制。</p>
+<p><a href="../answers/ch19.html#answer:19-4" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 19.5（折旧与初始资本）。</strong></p>
+</div>
+<p><span id="ex:19-5" data-label="ex:19-5"></span><span class="sans-serif">[D] 难度2</span> 对永续盘存资本规律，推导<a href="ch19.html#eq:19-rev-inventory" data-reference-type="eqref" data-reference="eq:19-rev-inventory" title="Printed PDF page 337">(19.5)</a>，并在<span class="math inline">\(K_0\)</span>与投资固定时求其对折旧率的导数。若两个重建结果仅有初始存量误差<span class="math inline">\(e_0\)</span>，求由此产生的<span class="math inline">\(K_t\)</span>误差和对数希克斯中性生产率的一阶误差。说明固定的投入。</p>
+<p><a href="../answers/ch19.html#answer:19-5" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 19.6（生产率增长的测量误差）。</strong></p>
+</div>
+<p><span id="ex:19-6" data-label="ex:19-6"></span><span class="sans-serif">[I] 难度2</span> 假设对数产出带有方差为<span class="math inline">\(v&gt;0\)</span>的独立测量误差，资本与劳动测量准确。推导该误差在测得的生产率增长率中诱发的方差、一阶滞后协方差和一阶滞后相关系数。解释这一图样为何无法单独识别序列相关的技术过程。</p>
+<p><a href="../answers/ch19.html#answer:19-6" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 19.7（资本购买价格）。</strong></p>
+</div>
+<p><span id="ex:19-7" data-label="ex:19-7"></span><span class="sans-serif">[D] 难度3</span> 具有可微凹效用的家庭面临<span class="math inline">\(C_t+I_t=F(K_t)\)</span>和<span class="math inline">\(K_{t+1}=(1-\delta)K_t+q_tI_t\)</span>，其中<span class="math inline">\(q_t&gt;0\)</span>已知。推导<span class="math inline">\(q_t\)</span>变化时的内点欧拉方程。在连续时间平衡增长、劳动固定和柯布—道格拉斯生产条件下，用劳动增进型增长和投资效率增长表示产出增长。区分按数量和价值计算的资本产出比。</p>
+<p><a href="../answers/ch19.html#answer:19-7" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 19.8（同一楔子的两种解释）。</strong></p>
+</div>
+<p><span id="ex:19-8" data-label="ex:19-8"></span><span class="sans-serif">[I] 难度2</span> 假设劳动所得税<span class="math inline">\(t\)</span>与工资因子<span class="math inline">\(m\)</span>意味着<span class="math inline">\(MRS=(1-t)mMPL\)</span>。给定恢复出的正原型楔子<span class="math inline">\(w=1-\tau^L\)</span>，刻画全部<span class="math inline">\((t,m)\)</span>组合：它们须满足<span class="math inline">\(0\leq t&lt;1\)</span>与<span class="math inline">\(m&gt;0\)</span>，并复现该楔子。若独立记录确定了<span class="math inline">\(t\)</span>，恢复<span class="math inline">\(m\)</span>。说明哪些额外证据可用于判断工资因子来自加成、议价效应还是总量汇总项。</p>
+<p><a href="../answers/ch19.html#answer:19-8" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<p><a href="../answers/ch19.html#answers:ch19">阅读参考答案。</a></p>
+<h2 class="unnumbered" id="bibliography">参考文献</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-ChariKehoeMcGrattan2007" class="csl-entry" role="listitem">
+Chari, V. V., Patrick J. Kehoe, and Ellen R. McGrattan. 2007. <span>“Business Cycle Accounting.”</span> <em>Econometrica</em> 75 (3): 781–836. <a href="https://doi.org/10.1111/j.1468-0262.2007.00768.x">https://doi.org/10.1111/j.1468-0262.2007.00768.x</a>.
+</div>
+<div id="ref-HallJones1999" class="csl-entry" role="listitem">
+Hall, Robert E., and Charles I. Jones. 1999. <span>“Why Do Some Countries Produce so Much More Output Per Worker Than Others?”</span> <em>The Quarterly Journal of Economics</em> 114 (1): 83–116. <a href="https://doi.org/10.1162/003355399555954">https://doi.org/10.1162/003355399555954</a>.
+</div>
+<div id="ref-Solow1957" class="csl-entry" role="listitem">
+Solow, Robert M. 1957. <span>“Technical Change and the Aggregate Production Function.”</span> <em>The Review of Economics and Statistics</em> 39 (3): 312–20. <a href="https://doi.org/10.2307/1926047">https://doi.org/10.2307/1926047</a>.
+</div>
+</div>
+</article>
+<nav class="page-turns" aria-label="继续阅读"><a rel="prev" href="ch18.html"><span>上一章</span>确定性政策实验与日本</a><a rel="next" href="ch20.html"><span>下一章</span>搜寻、匹配与劳动市场估计</a></nav><footer class="reader-footer"><a href="../index.html">全部章节</a><a href="ch19.html#main">返回顶部</a><p>支持中英文与离线阅读。</p><div class="creator-credit"><span class="credit-lead">由</span> <strong>Jiacheng Zheng</strong><span class="credit-suffix"> 制作</span> <a href="https://karcen.github.io/zhengjiacheng.github.io/" target="_blank" rel="noopener"><strong>联系我</strong></a></div></footer></main>
+<aside class="on-this-page" aria-label="本页目录"><h2>本页目录</h2><nav><ol><li class="toc-level-2"><a href="ch19.html#production-boundaries-and-residual-productivity">生产边界与残差生产率</a></li><li class="toc-level-2"><a href="ch19.html#growth-and-development-decompositions">增长与发展分解</a></li><li class="toc-level-2"><a href="ch19.html#investment-prices-and-installed-capital">投资价格与安装资本</a></li><li class="toc-level-2"><a href="ch19.html#prototype-wedges-and-conditional-experiments">原型楔子与条件实验</a></li><li class="toc-level-2"><a href="ch19.html#measurement-and-mechanism-assessment">测量与机制评估</a></li><li class="toc-level-2"><a href="ch19.html#python-execution-and-independent-accounting-checks">Python 执行与独立核算检查</a></li><li class="toc-level-2"><a href="ch19.html#further-reading">延伸阅读</a></li><li class="toc-level-2"><a href="ch19.html#exercises:ch19">习题</a></li><li class="toc-level-2"><a href="ch19.html#bibliography">参考文献</a></li></ol></nav></aside></div><p class="visually-hidden" id="reader-status" role="status" aria-live="polite"></p></body></html>

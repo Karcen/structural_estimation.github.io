@@ -1,0 +1,33 @@
+{
+  "discount": 0.92,
+  "exercise": "11.17",
+  "scenarios": [
+    {
+      "bellman_residual": 0.0,
+      "mean_state": 0.7909692341103478,
+      "multiplier": 0.8,
+      "replacement_rate": 0.4427883770353559,
+      "stationary_residual": 2.7755575615628914e-17
+    },
+    {
+      "bellman_residual": 0.0,
+      "mean_state": 0.8113217747997186,
+      "multiplier": 1.0,
+      "replacement_rate": 0.3908106935286126,
+      "stationary_residual": 1.1102230246251565e-16
+    },
+    {
+      "bellman_residual": 0.0,
+      "mean_state": 0.8321384072898335,
+      "multiplier": 1.2,
+      "replacement_rate": 0.3408915606276997,
+      "stationary_residual": 0.0
+    }
+  ],
+  "seed": 20262122,
+  "transition_probability": 0.65,
+  "truth": [
+    1.3,
+    0.8
+  ]
+}

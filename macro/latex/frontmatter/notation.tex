@@ -1,0 +1,29 @@
+\chapter*{Notation and timing}
+\addcontentsline{toc}{chapter}{Notation and timing}
+\begin{longtable}{p{.20\textwidth}p{.73\textwidth}}
+\toprule Symbol & Default meaning\\\midrule
+$t$ & Date; a quarter in the RBC and NK numerical laboratories unless stated otherwise.\\
+$k_t,a_t$ & Capital or household assets available at the beginning of date $t$.\\
+$c_t,\ell_t$ & Date-$t$ consumption and hours chosen after current shocks are observed.\\
+$z_t,\varepsilon_t$ & Persistent exogenous state and its new innovation.\\
+$\mu_t$ & Cross-sectional distribution before date-$t$ saving choices.\\
+$P_{ij}$ & Row probability of next idiosyncratic state $j$ conditional on state $i$.\\
+$\theta$ & Structural and statistical parameters, with fixed quantities stated separately.\\
+$\hat x_t$ & Log deviation from a declared steady state; an estimate only when the context explicitly uses an estimator.\\
+$A,B,Z,H$ & State transition, shock loading, measurement loading, and observation-noise covariance in the computational package.\\
+$Q$ & State innovation covariance, usually $BB^\top$.\\
+$\E_t$ & Expectation conditional on the agent's date-$t$ information.\\
+$r_t$ & Net real return in household saving models. An NK nominal interest rate is defined locally.\\
+$\beta,\delta,\sigma$ & Discount factor, depreciation rate, and relative risk aversion.\\
+$J$ & A derivative matrix in sequence-space chapters; a job value in the labor chapter, defined at first use.\\
+$\omega_c^{J},\bar\kappa^{J},\chi_m^{J},\chi_\ell^{J}$ & Japan model: private-consumption weight, mean job-operating cost, matching efficiency, and leisure weight.\\
+\bottomrule
+\end{longtable}
+In the RBC economy, production at $t$ uses the inherited stock $k_t$.
+Investment during date $t$ delivers $k_{t+1}$ for the next production period.
+This sequence fixes the capital timing used throughout the Python
+implementation. Gross and net returns keep their stated payoff definitions;
+job-finding hazards and discrete transition probabilities carry their own time
+units. These conventions align each calculation with the decision and payment
+dates of its model.
+\cleardoublepage

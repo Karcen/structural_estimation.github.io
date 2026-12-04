@@ -1,0 +1,24 @@
+\section{Participation, continuous controls, and information}
+\label{sec:ch16-motivation}
+\label{sec:ch16-model-timing}
+
+An observed workday records both labor-force participation and hours worked: those hours are chosen within the work alternative, and their optimized value helps determine whether work is chosen at all. Technology investment with capacity adjustment and durable purchases with continuous utilization share this structure, in which an interior continuous control determines the value of a discrete action.
+
+Consider a household member who can either remain out of the labor market ($d_t = 0$) or participate ($d_t = 1$). If she participates, she chooses hours $h_t \geq 0$. Her assets evolve as $a_{t+1} = (1+r)(a_t + w_t h_t - \frac{p_t h_t^2}{2} - e_t)$, where $w_t$ is the wage, $\frac{p_t h_t^2}{2}$ is a convex time cost of working, and $e_t$ is consumption expenditure. She receives flow utility $u(e_t, h_t, d_t; \theta)$ and discounts the future at rate $\beta$.
+
+Asset holdings determine the marginal value of another hour of work, and past participation has helped determine those assets. Current participation in turn depends on the entire future path of hours choices it makes available.
+
+Because hours worked are observed only for labor-force participants, regressing observed hours on wages and demographics recovers parameters from a nonrandomly selected sample. Workers differ from non-workers in ways that correlate with their hours choices: individuals with higher wages or lower non-market productivity are both more likely to participate and, once employed, more likely to supply many hours. Whenever the omitted selection component remains correlated with wages after conditioning on the stated controls, OLS fails to recover the structural preference elasticity, and the sign of the bias depends on that conditional covariance.
+
+Whereas \citet{Tobin1958} models a censored latent continuous outcome in which a single linear index governs both the positive level and the censoring boundary, a dynamic discrete-continuous\idx{dynamic discrete-continuous choice} (DDCC) model can specify distinct fixed participation costs and hours preferences while linking both decisions through the budget constraint and continuation values. Consequently, its counterfactual predictions depend both on those intertemporal optimizing restrictions and on the observation law connecting hours to the selected sample, so their empirical content must be assessed alongside the maintained functional form.
+
+In the dynamic model, the participation decision at time $t$ is governed by a comparison of the continuation value of working against the continuation value of not working. Let $V(d, x_t; \theta)$ denote the expected discounted value of choosing discrete action $d$ given state $x_t$ and then behaving optimally thereafter. The agent participates if and only if:
+\begin{equation}
+  \underbrace{V(1, x_t; \theta) + \varepsilon_t(1)}_{\text{optimized work value}} \geq \underbrace{V(0, x_t; \theta) + \varepsilon_t(0)}_{\text{optimized nonwork value}},
+  \label{eq:ch16-participation}
+\end{equation}
+where $\varepsilon_t(d)$ is a private idiosyncratic shock to the value of action $d$.
+
+The value $V(1, x_t; \theta)$ itself depends on the optimal hours policy $h^*(x_t, 1; \theta)$ and on the distribution of future states induced by that policy. To compute $V(1, \cdot)$, one must solve for the optimal continuous choice at every future state. The participation probability and the hours policy are therefore jointly determined by the same model parameters.
+
+The recursion must therefore optimize the continuous controls before comparing participation values. Sections~\ref{sec:ch16-conditional-continuous} and~\ref{sec:ch16-eem-algorithm} turn that ordering into an EGM construction and a within-action envelope check.

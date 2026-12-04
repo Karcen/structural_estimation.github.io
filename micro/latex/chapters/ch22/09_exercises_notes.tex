@@ -1,0 +1,141 @@
+\FloatBarrier
+\section{Exercises}\label{exercises:ch22}
+\label{sec:ch25-exercises-notes}
+
+The BLP and bus-replacement exercises ask for the same comparison: recover a solved endogenous object, differentiate it implicitly, and check that derivative against an independently perturbed solve. Record the cost and residuals as well as agreement, since a fast derivative of an inaccurate solution is not the desired score.
+
+\begin{exercise}[IFT gradient for the BLP contraction]\label{ex:ch22:01}
+Consider a simple random-coefficients logit model with $J = 5$ products and a single
+random coefficient $\sigma$ on price. The market share of product $j$ is
+\begin{equation}
+    s_j(\delta, \sigma) = \int \frac{\exp(\delta_j - \sigma \nu p_j)}
+        {1 + \sum_{k=1}^J \exp(\delta_k - \sigma \nu p_k)} \phi(\nu) \, d\nu,
+\end{equation}
+approximated by a $R = 500$ point Gauss--Hermite quadrature. The BLP contraction
+finds $\delta^*(\sigma)$ such that $s(\delta^*(\sigma), \sigma) = \hat{s}$. For the numerical check, construct artificial observed shares from $\delta^0=(0.2,-0.1,0.1,0.05,-0.2)$ and $\sigma^0=0.5$ at the stated prices, using the same 500-node quadrature in every solve.
+
+(a) Write out the system $F(\delta, \sigma) = s(\delta, \sigma) - \hat{s} = 0$
+and identify $\frac{\partial F}{\partial \delta}$ and $\frac{\partial F}{\partial \sigma}$
+analytically.
+
+(b) Apply the IFT formula~\eqref{eq:ift-derivative} to derive $\frac{d\delta^*}{d\sigma}$.
+Verify that your formula has the correct units.
+
+(c) Implement the contraction, the IFT gradient, and a central-difference
+numerical gradient in Python or Julia. Confirm that the analytic and numerical
+gradients agree to at least $10^{-5}$ relative error at a test point
+$\sigma = 0.5$, $p = (1, 2, 1.5, 1.8, 0.9)$.
+
+(d) Benchmark the cost: how many inner contractions does each gradient computation
+require?
+\end{exercise}
+
+\begin{exercise}[Differentiating value iteration with JAX]\label{ex:ch22:02}
+Consider a two-state binary action dynamic programming problem with state
+$x \in \{0, 1\}$, action $a \in \{0, 1\}$, discount $\beta = 0.9$, and
+flow payoffs $u(x, a; \theta) = \theta_1 x + \theta_2 a$. Use transition matrices $P_0=\bigl(\begin{smallmatrix}0.8&0.2\\0.1&0.9\end{smallmatrix}\bigr)$ and $P_1=\bigl(\begin{smallmatrix}0.4&0.6\\0.6&0.4\end{smallmatrix}\bigr)$, with rows indexed by the current state, and test at $(\theta_1,\theta_2)=(0.5,0.2)$. The Bellman operator
+is $T_\theta V(x) = \max_a \{u(x, a; \theta) + \beta \sum_{x'} p(x' \mid x, a) V(x')\}$.
+
+{\raggedright
+(a) Implement value iteration in JAX using a fixed-length differentiable loop, or \codepath{jax.lax.while_loop} with a custom implicit derivative, until
+convergence to tolerance $10^{-10}$.
+\par}
+
+(b) Explain why reverse-mode differentiation through a dynamically terminated \codepath{while_loop} is not directly supported, and use a fixed-length unroll or custom implicit rule to differentiate the value function
+$V^*(\theta_1, \theta_2)$ with respect to $(\theta_1, \theta_2)$.
+
+(c) Verify the Jacobian against the IFT formula. What is the spectral radius
+of the Bellman operator Jacobian $\frac{\partial T}{\partial V}$ at the solution,
+and what does it imply for the convergence of the Neumann series?
+
+{\raggedright
+(d) Replace \codepath{jax.lax.while_loop} with a fixed-point solve using
+\codepath{jax.lax.custom_root} that implements the DEQ backward pass.
+Compare memory usage between the two approaches for a 100-state problem.
+\par}
+\end{exercise}
+
+\begin{exercise}[Gradient validation for the Rust bus-engine likelihood]\label{ex:ch22:03}
+The log-likelihood of \citet{Rust1987} for the bus-engine replacement problem is
+\begin{equation}
+    \ell(\theta) = \sum_{t=1}^T \log P(a_t \mid x_t; \theta)
+                 + \sum_{t=1}^T \log p(x_{t+1} \mid x_t, a_t; \theta_3),
+\end{equation}
+where $P(a_t \mid x_t; \theta)$ is the conditional choice probability implied by
+the value function, and $\theta_3$ is the transition parameter.
+
+(a) Implement the NFXP likelihood for a 90-state discretization using the
+logit value function (log-sum-exp Bellman operator).
+
+(b) Compute the analytic score $\frac{\partial \ell}{\partial \theta}$ using the
+IFT as described in Section~\ref{sec:ch25-implicit-function}.
+
+(c) Validate the analytic score against a central-difference approximation
+at the parameter values reported by \citet{Rust1987} (using a fully specified sample, transition law, cost scaling, and parameter vector consistent with Chapter~\ref{ch:rust-full}). Report the relative error for each component.
+
+(d) Apply the eigenvalue check of Section~\ref{sec:ch25-validation} at the
+maximum likelihood estimate. Is the Hessian negative semi-definite?
+\end{exercise}
+
+\begin{exercise}[L-BFGS versus Nelder--Mead on a BLP-like objective]\label{ex:ch22:04}
+Construct a synthetic BLP-like objective: generate true parameters
+$\theta^* = (0.5, 1.2, -0.8)$ (three nonlinear parameters), simulate market
+shares from a 20-product logit model at those parameters, and form the
+GMM criterion $Q(\theta) = m(\theta)' W m(\theta)$ with a 10-moment vector.
+
+(a) Minimize $Q$ using Nelder--Mead (\codepath{scipy.optimize.minimize} with
+the Nelder--Mead method) from 10 random starting points. Record
+function evaluations, final objective value, and distance from $\theta^*$.
+
+(b) Minimize $Q$ using L-BFGS-B with analytic or automatic gradients from
+the same 10 starting points. Record gradient evaluations and their measured model-solve cost, final objective value, and distance from $\theta^*$.
+
+(c) Compare the two methods on total number of model solves, convergence
+rate, and accuracy. Repeat at several dimensions and assess whether any measured tenfold advantage persists. No universal dimension threshold follows from the method names.
+\end{exercise}
+
+\begin{exercise}[Conditioning of an implicit derivative]\label{ex:ch22:05}
+Let \(F(x,\theta)=ax-\theta=0\), with known \(a>0\).
+Derive \(\frac{dx^*}{d\theta}\) and bound the primal error from a residual tolerance \(\eta\).
+Explain what happens as \(a\) approaches zero and at \(a=0\).
+\end{exercise}
+
+\begin{exercise}[Truncating the derivative series]\label{ex:ch22:06}
+For a fixed row-stochastic policy matrix \(P\), suppose \(d=\beta Pd+b\), with \(\beta\in(0,1)\).
+Derive the \(K\)-term Neumann approximation and a sup-norm bound on its error.
+Give a sufficient \(K\) for derivative error at most \(\epsilon\).
+\end{exercise}
+
+\begin{exercise}[A policy kink]\label{ex:ch22:07}
+For \(V(\theta)=\max\{0,\theta\}\), find the derivatives on either side of zero and both directional derivatives at zero.
+Compare a centered finite difference at zero with a branch derivative returned by AD.
+State which derivative would be valid for a local policy calculation.
+\end{exercise}
+
+\begin{exercise}[Differentiating a normalized stationary distribution]\label{ex:ch22:08}
+Let \(P(\theta)\) be a differentiable irreducible finite-state transition matrix.
+Write the linear system for the derivative of its normalized invariant column vector \(\mu(\theta)\).
+Explain why the raw matrix \(I-P^\top\) cannot be inverted and how normalization gives a unique derivative.
+\end{exercise}
+
+\chapteranswers{22}
+
+\section{Notes and further reading}\label{sec:ch25-reading}
+
+\citet{Rust1987} supplies a nested fixed-point estimator and analytic score. \citet{SuJudd2012} expose the Bellman equation as a constraint in MPEC and report an order-of-magnitude reduction in bus-model function evaluations. The comparison concerns that implementation and feasible solutions; it does not make an inner residual unnecessary or establish the same saving for every model.
+
+The Deep Equilibrium Model framework is introduced by \citet{BaiKolterKoltun2019}, who
+apply the IFT backward pass to implicit layers in neural networks. The connection
+to structural estimation is explicit in \citet{BlondelEtAl2022}, who provide
+a unified treatment of differentiable programming for optimization, fixed points,
+and ODE solutions. \citet{ChenEtAl2018} show that the continuous-time limit of
+a residual network is an ordinary differential equation and that its adjoint
+(the backward pass) can be computed via a continuous adjoint equation, giving an
+$O(1)$ memory gradient for arbitrarily deep networks.
+
+The complex-step derivative method is described in \citet{MartinsSturdzaAlonso2003}.
+The L-BFGS algorithm is due to \citet{Nocedal1980}; the box-constrained
+variant L-BFGS-B is from \citet{ByrdLuNocedalZhu1995}. Hamiltonian Monte Carlo is
+developed in \citet{Neal2011}; the NUTS extension is from \citet{HoffmanGelman2014}.
+For a survey of differentiable programming with an emphasis on physics and scientific
+computing, see \citet{BlondelEtAl2022}.

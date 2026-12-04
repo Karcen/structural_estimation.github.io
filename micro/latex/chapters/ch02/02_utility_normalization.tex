@@ -1,0 +1,56 @@
+\section{From random utility to a choice probability}
+\label{sec:ch02-utility-normalization}
+\label{sec:ch02-choice-probabilities}
+
+
+The model assigns utility
+\begin{equation}
+  U_{ij}=\underbrace{V_{ij}}_{\text{systematic utility}}+\underbrace{\varepsilon_{ij}}_{\text{choice shock}},
+  \qquad
+  V_{ij}=X_{ij}^{\top}\beta,
+  \label{eq:ch02-random-utility}
+\end{equation}
+and person \(i\) chooses
+\begin{equation}
+  Y_i
+  \in
+  \argmax_{j\in\{0,1,2\}}
+  \{V_{ij}+\varepsilon_{ij}\}.
+  \label{eq:ch02-choice-rule}
+\end{equation}
+Whereas the decision maker observes the realized shock vector \(\varepsilon_i\) before acting, the researcher observes only covariates \(X_i\) and the chosen alternative \(Y_i\); a sufficiently favorable realization of \(\varepsilon_{ij}\) can therefore make an alternative with low systematic utility optimal.
+
+Discrete choices reveal utility rankings, with a common utility origin left free. For any person-specific constant \(c_i\),
+\[
+  \argmax_j\{U_{ij}+c_i\}
+  =
+  \argmax_j U_{ij}.
+\]
+The specification therefore omits a separate constant for alternative 0. The constants for alternatives 1 and 2 are interpreted relative to alternative 0.
+
+\begin{proposition}[Location invariance]
+\label{prop:ch02-location-invariance}
+Adding the same finite number to every alternative's systematic utility leaves every MNL probability unchanged.
+\end{proposition}
+
+\begin{proof}
+For a common \(c_i\),
+\[
+  \frac{\exp(V_{ij}+c_i)}{\sum_k\exp(V_{ik}+c_i)}
+  =
+  \frac{\exp(c_i)\exp(V_{ij})}
+         {\exp(c_i)\sum_k\exp(V_{ik})}
+  =
+  \frac{\exp(V_{ij})}{\sum_k\exp(V_{ik})}.
+\]
+\end{proof}
+
+Choice data also leave a common positive utility scale undetermined. Write
+\[
+  U_{ij}=X_{ij}^{\top}b+\sigma e_{ij}.
+\]
+The choice probabilities depend on \(\frac{b}{\sigma}\) when the standardized distribution of \(e_{ij}\) is fixed. Standard MNL fixes the scale of the Type I extreme value shock and estimates coefficients in that normalized utility scale. The estimated coefficients are measured relative to that fixed shock scale.
+
+In the simulation design, the price coefficient\idx{price coefficient} in \cref{eq:ch02-beta-true} carries a direct causal interpretation because prices are drawn independently of the utility shocks. In empirical product or transit markets, however, observed prices typically respond to unmeasured quality and demand shocks, so recovering a structural price response requires an explicit identifying restriction such as the instrumental-variables strategy developed in Chapter~\ref{ch:blp-demand}.
+
+With the reference constant and shock scale fixed, the remaining task is to estimate utility differences. In the simulated design, variation in match quality and exogenous price supplies information about the slopes.

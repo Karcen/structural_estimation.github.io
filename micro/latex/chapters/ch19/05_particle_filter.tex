@@ -1,0 +1,34 @@
+\section{Nonlinear filtering and structural applications}
+\label{sec:ch23-particle-filter}
+\label{sec:ch23-applications}
+\label{sec:ch23-established}
+
+In a stochastic-volatility model, a large return can signal high latent variance even when the variance transition is linear. The observation density is not Gaussian as a function of the log-variance state, so a mean and covariance no longer describe the full filtering distribution. Particles approximate that distribution while retaining the model's transition and observation densities.
+
+The simplest particle filter\idx{particle filter} is the bootstrap filter of \citet{GordonSalmondSmith1993}. At each time $t$, the filtering distribution is represented by $N$ equally-weighted particles $\{\alpha_t^{(i)}\}_{i=1}^N$ drawn approximately from $p(\alpha_t \mid y_1,\ldots,y_t;\theta)$.
+
+To move from $t-1$ to $t$, draw $\tilde{\alpha}_t^{(i)} \sim p(\alpha_t \mid \alpha_{t-1}^{(i)};\theta)$ for each $i = 1,\ldots,N$.
+At each propagated particle, compute the importance weights
+        \begin{equation}
+            w_t^{(i)} = \underbrace{p(y_t \mid \tilde{\alpha}_t^{(i)};\theta)}_{\text{observation fit}},
+            \label{eq:pf-weight}
+        \end{equation}
+        and normalize: $\bar{w}_t^{(i)} = \frac{w_t^{(i)}}{\sum_{j=1}^N w_t^{(j)}}$.
+Then draw $N$ new particles $\{\alpha_t^{(i)}\}_{i=1}^N$ by sampling with replacement from $\{\tilde{\alpha}_t^{(i)}\}$ with probabilities $\{\bar{w}_t^{(i)}\}$.
+The particle filter estimate of the state is $\hat{\alpha}_{t|t} = N^{-1}\sum_{i=1}^N \alpha_t^{(i)}$. The approximation improves as $N \to \infty$; values from $N = 100$ to $N = 1000$ are starting choices to assess through repeated-filter variability and effective particle counts.
+
+The particle filter also produces an unbiased likelihood estimate:
+\begin{equation}
+    \hat{L}(\theta; Y_T) = \prod_{t=1}^T \underbrace{\left(\frac{1}{N} \sum_{i=1}^N w_t^{(i)}\right)}_{\text{predictive-density estimate}}.
+    \label{eq:pf-likelihood}
+\end{equation}
+The quantity in parentheses is the average particle weight at time $t$, which approximates the predictive density $p(y_t \mid y_1,\ldots,y_{t-1};\theta)$. The estimate \eqref{eq:pf-likelihood} is unbiased for any $N \geq 1$ \citep{DelMoral2004}, a property used by particle MCMC.
+
+Particle MCMC \citep{AndrieuDoucetHolenstein2010} embeds the particle filter inside an MCMC loop to perform Bayesian inference over $\theta$. The particle marginal Metropolis--Hastings (PMMH) algorithm uses the particle filter likelihood \eqref{eq:pf-likelihood} as a nonnegative unbiased likelihood estimator. With a symmetric random-walk proposal, a positive retained current estimate, the correct initial particle law and unbiased resampling, the acceptance step is:
+\begin{equation}
+    \alpha = \min\left\{1,\, \underbrace{\frac{\hat{L}(\theta^*; Y_T)\, p(\theta^*)}{\hat{L}(\theta^{(s)}; Y_T)\, p(\theta^{(s)})}}_{\text{retained-likelihood target ratio}}\right\}.
+    \label{eq:pmmh-accept}
+\end{equation}
+The PMMH state includes the current parameter and its retained particle likelihood estimate. Generate a new particle estimate only for a proposal and keep the old estimate after rejection; refreshing the denominator at the same current parameter would produce a different algorithm. The extended target weights the particle randomness by the prior and estimated likelihood. Integrating over that randomness replaces the estimate by the exact likelihood, by unbiasedness. The displayed Metropolis ratio preserves this extended target, whose parameter marginal is $p(\theta \mid Y_T)$. Each proposal propagates and weights $N$ particles over the sample.
+
+The variance of systematic resampling depends on particle ordering and the target statistic. It provides an inexpensive alternative to multinomial resampling. Antithetic sampling and stratified resampling offer further variance reduction for smooth observation densities. For stochastic volatility models, the auxiliary particle filter \citep{PittShephard1999} pre-weights particles using a preliminary estimate of $y_t$, improving efficiency when the observation is highly informative about the state.

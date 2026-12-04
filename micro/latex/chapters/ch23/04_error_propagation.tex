@@ -1,0 +1,111 @@
+Suppose the surrogate overpredicts the top wealth share at a candidate discount factor. The criterion may compensate by moving a parameter, with the size of that movement determined by curvature and the direction of the error. Value accuracy and derivative accuracy enter this calculation separately. The bounds below state the conditions needed to translate approximation error into a parameter or posterior comparison.
+
+
+The surrogate SMM estimator minimizes
+\begin{equation}
+    \tilde{Q}(\theta)
+        = \bigl(\hat{m} - g_\phi(\theta)\bigr)' W \bigl(\hat{m} - g_\phi(\theta)\bigr)
+        = \bigl(\hat{m} - f(\theta) - \varepsilon(\theta)\bigr)'
+          W \bigl(\hat{m} - f(\theta) - \varepsilon(\theta)\bigr).
+\end{equation}
+The surrogate problem is SMM estimation with a perturbed moment function
+$\tilde{f}(\theta) = f(\theta) + \varepsilon(\theta)$. For the local calculation, take an interior exact minimizer $\theta^*$ with positive-definite Hessian, a nearby surrogate minimizer, and a small smooth perturbation whose Hessian change is small. Expanding $0=\nabla\widetilde Q(\widetilde\theta)$ gives $\nabla\widetilde Q(\theta^*)+\nabla^2\widetilde Q(\theta^*)(\widetilde\theta-\theta^*)$ plus higher-order terms. Replace the surrogate Hessian by the exact Hessian at this order, move the surrogate score to the right, and multiply by the inverse Hessian. The resulting local approximation is
+\begin{equation}
+    \tilde{\theta} - \theta^*
+        \approx -\underbrace{\left(\frac{\partial^2 Q}{\partial\theta\,\partial\theta'}\right)^{-1}}_{\text{criterion sensitivity}}
+                  \underbrace{\frac{\partial \tilde{Q}}{\partial\theta}\bigg|_{\theta^*}}_{\text{surrogate score error}}.
+    \label{eq:surrogate-bias}
+\end{equation}
+To see the separate roles of value and derivative error, write $r=\hat m-f(\theta)$, $J=\frac{\partial f}{\partial\theta}$ and $E=\frac{\partial\varepsilon}{\partial\theta}$. With $m$ moments and $d$ parameters, $r,\varepsilon\in\mathbb R^m$ and $J,E\in\mathbb R^{m\times d}$. For fixed symmetric $W$, differentiation gives
+\[
+\begin{aligned}
+ \nabla\widetilde Q&=-2(J+E)^\top W(r-\varepsilon),\\
+ \nabla Q&=-2J^\top Wr,\\
+ \nabla\widetilde Q-\nabla Q
+ &=-2E^\top Wr+2(J+E)^\top W\varepsilon.
+\end{aligned}
+\]
+At an interior exact minimizer $\theta^*$, $\nabla Q(\theta^*)=0$, so the perturbation to the gradient is
+\begin{equation}
+    \frac{\partial \tilde{Q}}{\partial\theta}\bigg|_{\theta^*}
+        = -2 \left(\frac{\partial \varepsilon}{\partial\theta}\right)' W
+              \bigl(\hat{m} - f(\theta^*)\bigr)
+          + 2 \left(\frac{\partial f}{\partial\theta}
+              + \frac{\partial \varepsilon}{\partial\theta}\right)' W \varepsilon(\theta^*).
+\end{equation}
+Two sources of bias emerge: the approximation error at the optimum $\varepsilon(\theta^*)$,
+and the mismatch between the Jacobian of $g_\phi$ and the Jacobian of $f$.
+
+
+Suppose $\sup_\theta|\tilde Q(\theta)-Q(\theta)|\le\delta$ and the exact criterion has quadratic growth $Q(\theta)-Q(\theta^*)\ge c\|\theta-\theta^*\|^2$. For global minimizers,
+\begin{equation}
+ \|\tilde\theta-\theta^*\|\le\underbrace{\sqrt{\frac{2\delta}{c}}}_{\text{error-curvature bound}}.
+ \label{eq:bias-bound}
+\end{equation}
+\begin{proof}
+Global optimality of $\widetilde\theta$ for $\widetilde Q$ and the two-sided error bound imply
+\begin{align*}
+ Q(\widetilde\theta)
+ &\le\widetilde Q(\widetilde\theta)+\delta
+ \le\widetilde Q(\theta^*)+\delta
+ \le Q(\theta^*)+2\delta.
+\end{align*}
+Quadratic growth therefore gives $c\|\widetilde\theta-\theta^*\|^2\le2\delta$. Since $c>0$, division and a square root give \eqref{eq:bias-bound}. A local optimizer found numerically need not satisfy the global-optimality step.
+\end{proof}
+With bounded moments and weighting matrix, a uniform moment error $\epsilon$ generally gives $\delta=O(\epsilon)$, hence an $O(\sqrt\epsilon)$ guarantee. An $O(\epsilon)$ local displacement follows from a suitably controlled gradient perturbation and a nonsingular Hessian; the first-order formula above makes the derivative-error requirement explicit. The criterion is minimized and locally convex, not concave.
+
+
+In a Bayesian framework, the surrogate posterior is
+\begin{equation}
+    \tilde{p}(\theta \mid y) \propto \underbrace{\exp\bigl(\tilde{\ell}(\theta)\bigr)}_{\text{surrogate likelihood}} \underbrace{\pi(\theta)}_{\text{prior density}},
+\end{equation}
+where $\tilde{\ell}(\theta)$ is the surrogate log-likelihood. Write
+$\varepsilon(\theta) = g_\phi(\theta) - f(\theta)$ for the surrogate error and
+$r(\theta) = y - f(\theta)$ for the residual of the exact model. For a Gaussian
+likelihood with variance $\sigma^2$ the two log-likelihoods differ by exactly
+\begin{equation}
+    \tilde{\ell}(\theta) - \ell(\theta)
+        = \underbrace{\frac{2\langle r(\theta), \varepsilon(\theta)\rangle - \|\varepsilon(\theta)\|^2}{2\sigma^2}}_{\text{Gaussian log-density error}},
+    \label{eq:loglik-difference}
+\end{equation}
+so that
+\begin{equation}
+    \bigl|\tilde{\ell}(\theta) - \ell(\theta)\bigr|
+        \leq \underbrace{\frac{2\|y - f(\theta)\|\,\|\varepsilon(\theta)\| + \|\varepsilon(\theta)\|^2}{2\sigma^2}}_{\text{residual-scaled error bound}}.
+    \label{eq:loglik-bound}
+\end{equation}
+The common Gaussian normalizer cancels because both approximations use the same $\sigma^2$. Expanding their squared residuals makes the signs explicit:
+\[
+ 2\sigma^2(\widetilde\ell-\ell)
+ =\|r\|^2-\|r-\varepsilon\|^2
+ =\underbrace{2r^\top\varepsilon}_{\text{residual-error interaction}}
+ -\underbrace{\|\varepsilon\|^2}_{\text{squared approximation error}}.
+\]
+The discrepancy contains both a residual cross term and a squared-error term. At an exactly zero residual, the effect is second order. A small nonzero residual still contributes a first-order cross term;
+where the residual is large, the cross term
+$O(\|y - f\|\,\|\varepsilon\|)$ leads. 
+
+Suppose both posteriors use the same prior and $B=\sup_\theta|\widetilde\ell(\theta)-\ell(\theta)|<\infty$ on its support, with finite positive normalizing constants $Z$ and $\widetilde Z$. Pointwise bounds on their unnormalized densities imply $e^{-B}Z\le\widetilde Z\le e^BZ$. Hence
+\[
+ \log\!\left(\frac{\widetilde p(\theta\mid y)}{p(\theta\mid y)}\right)
+ =\widetilde\ell(\theta)-\ell(\theta)+\log\!\left(\frac{Z}{\widetilde Z}\right)
+ \le2B.
+\]
+Integrating this inequality under $\widetilde p$ gives $\mathrm{KL}(\tilde{p}\,\|\,p) \leq 2 \sup_\theta |\tilde{\ell}(\theta) - \ell(\theta)|$. Together with \eqref{eq:loglik-bound}, this converts the uniform residual-scaled approximation error into a posterior-divergence bound.
+
+
+Even if the surrogate values $g_\phi(\theta)$ are accurate, inaccurate Jacobians
+$\frac{\partial g_\phi}{\partial\theta}$ can bias the estimated gradient of the criterion
+and lead L-BFGS or other gradient-based optimizers to the wrong minimum.
+Gradient accuracy is therefore a separate requirement from value accuracy.
+In practice, surrogate Jacobians are often less accurate than surrogate values.
+Fitting the Jacobian requires the training data to contain information
+about the local slope of $f$, which in turn requires training points to be dense
+enough for the surrogate to interpolate accurately in all directions.
+
+To validate surrogate Jacobians, compare $\frac{\partial g_\phi}{\partial\theta}$
+with the finite-difference gradient of $f$ at held-out test points
+(Section~\ref{sec:ch26-validation}).
+
+
+For inference, moment accuracy must be assessed with covariance weighting, near-null identified directions, derivative error and the region covered. A small unweighted moment error relative to marginal standard errors is a screening diagnostic. Local value comparisons leave omitted optima and tail distortion unresolved. Inspect exact-model criterion values and derivatives at candidates, alternative modes and posterior draws.

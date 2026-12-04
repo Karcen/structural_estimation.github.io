@@ -1,0 +1,286 @@
+\chapter{Sequence-space methods and HANK}\label{ch:24}\chaptercode{24}
+
+\lettrine[lines=2]{A}{n} interest-rate cut reaches households through current saving incentives, future returns, earnings, and asset values. A borrower and an asset holder carry different positions into that change. Their spending alters employment and income, feeding back into the next household decision. A HANK economy follows these balance-sheet responses together with nominal price adjustment and policy rules. Its transmission mechanism includes the population moving through those positions.
+
+\begin{learningobjectives}
+Differentiate household aggregates with respect to dated price and income sequences; construct a sequence-space equilibrium Jacobian; explain anticipation and distribution propagation; close a one-asset heterogeneous-agent New Keynesian model; and distinguish a household-block illustration from an estimated HANK application.
+\end{learningobjectives}
+
+\section{Dated household responses and news}
+
+
+For a local perturbation around a specified equilibrium, sequence-space methods differentiate maps between dated paths. Household wages, returns, and transfers generate consumption and asset demand; firm production and prices generate wages and profits. Policy and market clearing connect the maps into a joint system. The implementation in \citet{AuclertEtAl2021} computes these derivatives efficiently, whereas the economic blocks and their closure determine which policy experiment that system solves.
+
+The theoretical development extends the course's incomplete-market and DSGE foundations to a one-asset HANK framework with pricing, monetary, fiscal, and labor blocks. The repository's calibrated numerical illustration differentiates the household saving and distribution block of an Aiyagari economy and closes its linear capital market.
+
+
+Fix an initial distribution $d_0$ and an aggregate steady state. Let $X=(X_0,X_1,\ldots)$ collect paths of returns, wages, profits, and transfers known after a date-zero announcement. Household optimality and forward distribution propagation define aggregate consumption $C=\mathcal C(X;d_0)$ and assets $A=\mathcal A(X;d_0)$. The derivative
+\begin{equation}\label{eq:24-jacobian}
+J^{C,X}_{ts}=\frac{\partial C_t}{\partial X_s}
+\end{equation}
+measures consumption at date $t$ following a small change in the date-$s$ input, holding other input sequences and the initial distribution fixed.
+
+A column is a news experiment. When $s>0$, households know at date zero that the input will change at date $s$ and can adjust before it occurs. The household Jacobian can therefore contain anticipatory entries above the diagonal. For an innovation first revealed at date $s$, choices before revelation follow the earlier information set. The announcement date determines which derivative experiment is represented.
+
+The local calculation retains idiosyncratic uncertainty and borrowing constraints in the household solution. What is small is the aggregate perturbation. Smooth local responses require care where constraint status changes or discrete choices switch. A discretized policy can also have artificial kinks at grid points. Finite differences, automatic differentiation, and analytic derivatives must be checked against the same economically meaningful perturbation before their differences are assigned to household behavior.
+
+
+A dated derivative includes its information experiment. Fix a horizon $H$ and interpret every candidate path as announced at date zero, with a declared continuation after $H$. A perturbation to $X_s$ for $s>0$ is then known before implementation. The upper part of a household Jacobian records anticipatory saving and consumption. If the same numerical change first becomes known at date $s$, the household before that date follows its previous information-conditioned plan. Assemble a surprise response from innovations revealed at their actual dates, using the information-conditioned plan at each revelation.
+
+The derivative also fixes an input unit. If $X_s$ is a wage level, $J_{ts}$ has units of aggregate consumption per wage unit. A log-wage derivative is $\frac{\partial C_t}{\partial\log X_s}=\bar X_sJ_{ts}$. A log-consumption derivative additionally divides by $\bar C_t$. Changing coordinates therefore rescales rows and columns. A figure of percentage consumption changes per one-percent wage change should state that normalization, since the same raw matrix can otherwise appear to imply different response magnitudes.
+
+At fixed prices, the household block incorporates both optimal choices and population propagation. A date-zero wage increase first changes current income and optimal saving. That saving changes the next asset distribution, which affects consumption and future choices at unchanged prices. A future announced wage increase can reduce saving before its implementation. These direct decision and distribution effects are all partial-equilibrium responses because the input paths are held fixed. Their general-equilibrium counterparts additionally require the market and policy equations that determine those paths.
+
+A simple finite-horizon derivative can be computed by perturbing one input date at a time. For each column, solve optimal policies backward using the perturbed path and common terminal continuation, then propagate the same initial distribution forward. Divide aggregate output differences by the input change and retain the entire column. This procedure is expensive for a long horizon and gives an inspectable benchmark for more efficient constructions. Its local accuracy is assessed by perturbation size and horizon checks, with care at genuine economic kinks.
+
+Choose the initial household population before evaluating its stationary Jacobian. A changed initial distribution contributes another derivative even at unchanged price paths. For a sample beginning after a major disturbance, specify that information through a nonstationary starting population, observed assets, or a filtered representation. The resulting derivative then includes the initial-state treatment used by the statistical experiment.
+
+
+\section{Distribution derivatives and the fake-news construction}
+Use a row-stochastic household transition $Q_t$ and column distribution $d_t$, so $d_{t+1}=Q_t^{\mathsf T}d_t$. Linearizing around $(\overline Q,\overline d,\overline c)$ gives
+\begin{align}
+\delta d_{t+1}&=\overline Q^{\mathsf T}\delta d_t+
+(\delta Q_t)^{\mathsf T}\overline d,\label{eq:24-distlinear}\\
+\delta C_t&=\overline d^{\mathsf T}\delta c_t+
+\overline c^{\mathsf T}\delta d_t,\qquad \delta d_0=0.\label{eq:24-aggregate}
+\end{align}
+The first consumption term is the policy response at fixed weights. The second reflects the changed distribution inherited from previous saving decisions. Because $Q_t$ has unit row sums, $\delta Q_t$ has zero row sums and $\delta d_t$ has zero total mass. Enforcing this normalization prevents an artificial population change from appearing as a consumption response.
+
+For the direct calculation, perturb one input date, solve household policies backward, and transport the population forward. Store the resulting output path as a Jacobian column. Over $T$ dates, the procedure repeats $T$ transition calculations per input. Separating backward policy news from steady-state forward transport reuses their common operations. The direct columns supply a transparent benchmark for that faster construction.
+
+To see the separation, let $H_s$ be the aggregate consumption-policy response at date zero to news about $X_s$, holding $d_0=\overline d$ fixed. Let $B_s$ be the corresponding change in the next distribution. In a time-invariant steady state with future-input news handled consistently, define an auxiliary matrix
+\begin{equation}\label{eq:24-fakenews}
+F_{0s}=H_s,\qquad
+F_{ts}=\overline c^{\mathsf T}(\overline Q^{\mathsf T})^{t-1}B_s
+\quad(t\geq1).
+\end{equation}
+Then the full response is reconstructed by
+\begin{equation}\label{eq:24-recursion}
+J_{ts}=F_{ts}+J_{t-1,s-1},
+\end{equation}
+with the second term zero when an index is negative. The new term captures the date-zero decision's distributional legacy; the shifted term captures the same news experiment starting one date later. This is the logic behind the fake-news construction. Input definitions, endogenous-state timing, and terminal approximations have to agree for the recursion to apply.
+
+
+The linearized distribution recursion can be solved by repeated substitution. For an input perturbation and zero initial distribution change,
+\begin{equation}\label{eq:24-rev-dist-sum}
+ \delta d_t=\sum_{j=0}^{t-1}(\overline Q^{\mathsf T})^{t-1-j}
+ (\delta Q_j)^{\mathsf T}\overline d.
+\end{equation}
+At $t=1$ it equals the first policy-induced distribution change. Multiplying the date-$t$ expression by $\overline Q^{\mathsf T}$ and adding the next forcing term yields the expression for $t+1$, proving it by induction. The linear aggregate then combines the current policy change with consumption evaluated on each inherited distribution perturbation. This formula displays the entire chain from dated saving choices to future aggregate consumption.
+
+Total derivative mass remains zero at every date. The initial mass derivative is zero, and each $(\delta Q_j)^{\mathsf T}\overline d$ has zero mass because transition rows sum to one for both nearby economies. Multiplication by $\overline Q^{\mathsf T}$ preserves total mass. Induction therefore gives $\boldsymbol1^{\mathsf T}\delta d_t=0$. A fake-news or direct-column implementation can use this property as an exact benchmark. With unchanged individual behavior, a nonzero total population derivative creates an artificial aggregate response by changing the number of households.
+
+The fake-news recursion is a sum of shifted contributions. From \eqref{eq:24-recursion}, substitution gives
+\begin{equation}\label{eq:24-rev-diagonal-sum}
+ J_{ts}=\sum_{k=0}^{\min(t,s)}F_{t-k,s-k}.
+\end{equation}
+For $t=0$ or $s=0$, only the unshifted term remains. For positive indices, subtracting the expression with both indices reduced by one leaves exactly $F_{ts}$, which verifies the recursion and its zero-boundary convention. The construction depends on time invariance around the stationary household block and a consistent definition of the news responses $H_s$ and $B_s$.
+
+An expectation-vector implementation avoids propagating one distribution perturbation through every date separately. Define $E_t=\overline Q^{t-1}\overline c$ for $t\geq1$. Then $F_{ts}=E_t^{\mathsf T}B_s$. The expectation vectors propagate the future consumption loading backward through the transition in the dual representation, and the $B_s$ columns record the first distribution response to each news horizon. Their inner products yield the same scalar contribution as forward propagation. The two representations use transposes in different places because one moves mass and the other moves functions of states.
+
+The dual representation has a direct economic interpretation: the vector $E_t$ gives expected consumption at horizon $t-1$ conditional on each starting household state under stationary behavior. A saving perturbation shifts which states households enter next, and its contribution to future consumption is the inner product of that distribution shift with $E_t$. Slow distributional modes appear through slowly decaying components of $E_t$, so plotting only the immediate policy response can conceal a persistent distributional contribution to aggregate demand.
+
+To compare direct finite differences with fake news, align state order, price timing, terminal continuation, and perturbation definitions. The companion computes direct columns for its small one-asset laboratory, and the construction here provides the efficient alternative. Under those common premises, compare every corresponding column. Agreement establishes that both algorithms evaluate the same conditional household derivative.
+
+
+\section{Equilibrium composition and capital timing}
+Let $U$ denote unknown aggregate sequences and $Z$ exogenous shock sequences. Compose household, firm, policy, and market-clearing blocks into
+\begin{equation}\label{eq:24-equilibrium}
+\mathcal F(U,Z;d_0)=0.
+\end{equation}
+After handling predetermined initial conditions and redundant equations, require a square nonsingular equilibrium Jacobian. At a steady state, local equilibrium satisfies
+\begin{equation}\label{eq:24-ge}
+F_U\delta U+F_Z\delta Z=0,\qquad
+\delta U=-F_U^{-1}F_Z\delta Z,
+\end{equation}
+so solving the linear system computes the equilibrium response: a household derivative with respect to an imposed wage sequence supplies one block inside $F_U$, while solving \eqref{eq:24-ge} determines how the equilibrium wage itself adjusts.
+
+In an Aiyagari production economy, use the capital path as the unknown sequence. Firm derivatives turn current capital and productivity into wages and returns; household derivatives turn those prices into desired next assets. Capital available at $t$ comes from choices at $t-1$, and wages earned at $t$ can finance $t+1$ assets. Imposing asset clearing with those dates joins the blocks into the intended accumulation sequence.
+
+The finite-horizon matrix evaluates equilibrium under its imposed terminal condition. Infinite-horizon determinacy depends on the model's expectation and stability restrictions. Extend the horizon, inspect singular values, and identify the variable directions associated with small values. Strong feedback, an indeterminate closure, and a redundant equation have different economic implications, assessed through those equations and boundaries.
+
+
+Capital timing can be written as a shift matrix. For a horizon of $H$ price dates, let the unknown vector be $k=(\delta K_1,\ldots,\delta K_H)^{\mathsf T}$ and let initial capital perturbation be zero. Current production uses $(\delta K_0,\ldots,\delta K_{H-1})^{\mathsf T}=Lk$, where $L$ has ones on the first subdiagonal and zeros elsewhere. Household asset Jacobians have rows for desired $K_1,\ldots,K_H$ and columns for price dates $0,\ldots,H-1$. These definitions determine each matrix dimension and prevent an implicit off-by-one market condition.
+
+At the steady state with productivity normalized to one and effective labor one, firm price derivatives are $r_K=\alpha(\alpha-1)\bar K^{\alpha-2}$ and $w_K=\alpha(1-\alpha)\bar K^{\alpha-1}$. For a log productivity path $z$, direct price effects are $(\bar r+\delta)z$ and $\bar wz$. Household desired next capital is $J^r\delta r+J^w\delta w$. Substituting firm prices and imposing capital clearing gives
+\begin{equation}\label{eq:24-rev-capital-closure}
+ \underbrace{[I-(r_KJ^r+w_KJ^w)L]}_{\text{equilibrium capital Jacobian}}k
+ =\underbrace{J^r(\bar r+\delta)z+J^w\bar wz}_{
+ \text{direct productivity input}}.
+\end{equation}
+The operator $L$ acts on the unknown future stock before it affects current prices. The first capital response displayed in a complete dated path is the predetermined zero at $K_0$.
+
+The Python companion implements the linear closure~\eqref{eq:24-rev-capital-closure}. Its $J^r$ and $J^w$ rows correspond to $K_1,\ldots,K_H$, and the complete capital path includes the separate predetermined $K_0$ response. Labeling the first Jacobian row as $K_0$ would attribute a jump to a predetermined stock. News changes current consumption and next capital around the fixed stock inherited at the announcement.
+
+A block-elimination argument generalizes this closure. Suppose linear household and aggregate equations can be written $H_h\delta h+H_u\delta U+H_z\delta Z=0$ and $G_h\delta h+G_u\delta U+G_z\delta Z=0$, with the conditional household matrix $H_h$ invertible. Solve the first equation for $\delta h$ and substitute into the second. The resulting aggregate Jacobian is $G_u-G_hH_h^{-1}H_u$. Household sequence responses embody this elimination in a reusable block. The smaller aggregate system determines the equilibrium when its Jacobian satisfies the stated invertibility condition.
+
+For a finite system with specified initial and terminal restrictions, a nonsingular Jacobian gives a unique local vector. Examine its conditioning and the variable direction associated with a small singular value. Check redundant equations and compare longer horizons to locate strong feedback or a poor system specification. The linear residual assesses this finite solve. Infinite-horizon determinacy follows from the separately stated expectation and stability conditions.
+
+
+\section{A one-asset monetary economy and its fiscal accounts}
+In the following closed economy, the household asset is a nominal government bond and physical capital is absent. Take positive gross inflation and nominal payoffs. Households face idiosyncratic efficiency $e$. If $a_t$ is the real amount invested in that bond at the preceding date, its realized gross real return is
+\begin{equation}\label{eq:24-realreturn}
+R_t=\frac{1+i_{t-1}}{\Pi_t},
+\end{equation}
+where $\Pi_t$ is gross inflation. The nominal interest rate inherited at date zero is predetermined, so a surprise inflation change revalues outstanding nominal claims. The household budget is
+\begin{equation}\label{eq:24-hhbudget}
+c_t+a_{t+1}=R_ta_t+(1-\tau_t)w_te_tN_t+D_t(e_t)+T_t(e_t),
+\quad a_{t+1}\geq\underline a.
+\end{equation}
+where $N_t$ is a common hours index, $D_t$ is distributed profit, and $T_t$ is a transfer, with mean efficiency normalized to one. The earnings transition, profit-sharing rule, tax schedule, and transfer targeting are primitives governing how aggregate income reaches different households.
+
+One tractable labor closure uses a labor institution choosing common hours to maximize average household utility at a given real wage. With per-household disutility $\chi\frac{N^{1+\varphi}}{1+\varphi}$ and common proportional labor tax, its supply condition is
+\begin{equation}\label{eq:24-labor}
+\chi N_t^\varphi=(1-\tau_t)w_t\int e\,u'(c_t(a,e))\,d\mu_t.
+\end{equation}
+This condition implements the common-hours institution. Individual hours choice, unemployment risk, and wage bargaining define alternative labor institutions with their own conditions. The distribution enters through marginal-utility-weighted earnings, so replacing the integral by marginal utility at mean consumption changes the labor block.
+
+Monopolistically competitive producers face nominal price adjustment. Around zero steady inflation, a familiar local supply block is
+\begin{equation}\label{eq:24-nkpc}
+\widehat\pi_t=\beta_p\E_t\widehat\pi_{t+1}+\kappa_p\widehat{mc}_t,
+\qquad \widehat{mc}_t=\widehat w_t-\widehat A_t,
+\end{equation}
+for linear production $Y_t=A_tN_t$ and a specified common producer pricing kernel. Its steady discount factor is $\beta_p=\frac1{\overline R}$ in a deterministic aggregate steady state; the household preference parameter $\beta$ enters its separate saving problem. Profits equal revenues less wage and price-adjustment costs and are distributed according to $D_t(e)$. The exact nonlinear pricing equation and resource costs depend on whether rigidity comes from Rotemberg costs or Calvo opportunities; each specification supplies its own nonlinear resource and welfare accounting.
+
+In the monetary block, the nominal-rate rule uses a defined activity measure and information set. Steady-state output deviations and efficient-output gaps produce different feedback. The rule and expected inflation jointly determine real returns. An imposed real-rate path gives a household price experiment. Solving inflation and nominal rates together completes the nominal monetary-policy experiment.
+
+
+The realized real return separates inherited-asset revaluation from the future substitution incentive. Log differentiation of $R_t=\frac{1+i_{t-1}}{\Pi_t}$ gives
+\begin{equation}\label{eq:24-rev-return-linear}
+ d\log R_t=\frac{di_{t-1}}{1+\bar i}-d\log\Pi_t.
+\end{equation}
+At date zero, the nominal rate $i_{-1}$ is inherited, so surprise inflation changes the real payoff on existing bonds. A change in the current policy rate $i_0$ enters next period's contractual nominal payoff and affects the expected real return relevant for saving. Its exact effect also depends on next inflation. Both dated channels enter a nominal-policy experiment, with their respective household exposures.
+
+For the common-hours institution, take the wage, tax rule, and welfare weights as given at the margin. If common hours increase by $dN$, household earnings rise by $(1-\tau)we\,dN$. The marginal average utility benefit is $(1-\tau)w\int e u'(c)d\mu$. Common marginal work disutility is $\chi N^\varphi$. Equating them gives \eqref{eq:24-labor}. The institution takes the wage and tax rule as given at the margin and uses the specified welfare weights in this derivation. A different bargaining or individual-hours mechanism replaces that condition and can change the household-income feedback.
+
+Assign incidence rules to firm profits and public transfers before calculating household income. If total profits are distributed equally, every household receives the same goods amount. If they are paid in proportion to equity holdings or efficiency states, the aggregate can be identical and consumption responses can differ. A transfer rule targeted to low-liquid-wealth households similarly changes the distribution of current income. The household block's input must therefore include either type-specific paths or a fixed incidence vector mapping an aggregate total into individual receipts.
+
+The local price-setting block supplies an additional maintained restriction. A common producer discounting rule and a specified nominal rigidity determine the Phillips-curve slope and expectation term. The household preference discount factor and aggregate producer discount factor describe these two objects separately. A calibration linking them imposes that equality explicitly. A full monetary model also states the nonlinear resource costs of price adjustment or the allocation consequences of dispersed prices if welfare is evaluated beyond first order.
+
+
+
+Let $B_t$ be outstanding real bond holdings entering the period in the same convention as household assets. With purchases $G_t$, aggregate transfers $\mathcal T_t$, and labor-tax revenue, the public budget is
+\begin{equation}\label{eq:24-govbudget}
+B_{t+1}=R_tB_t+G_t+\mathcal T_t-\tau_tw_tN_t.
+\end{equation}
+Asset clearing requires $\int a_t\,d\mu_t=B_t$ at each date. Goods clearing is $C_t+G_t$ plus any price-adjustment resource cost equal to $Y_t$. Together with household optimality, the distribution law, labor supply, production, pricing, and the monetary rule, these restrictions define the one-asset HANK equilibrium.
+
+A debt-stabilizing fiscal rule can adjust transfers or taxes in response to debt. Different adjustment instruments hit different households and therefore produce different consumption responses. At fixed transfers, taxes, debt, and purchases, a change in debt-service costs leaves a government-budget discrepancy. One variable must adjust according to a specified policy rule. This is why fiscal behavior is part of monetary transmission in incomplete-market economies.
+
+Public bonds supply a safe asset for household self-insurance, and the government budget finances their interest and eventual adjustment. With heterogeneous liquidity and tax exposures, the incidence of those future taxes affects household behavior. Asset payoffs and tax liabilities therefore enter the household and fiscal blocks with their stated state-specific recipients and payers.
+
+
+Goods clearing follows from the same household, public, and firm accounts. Aggregate household assets clear as $A_t=B_t$. Summing their budgets gives $C_t+B_{t+1}=R_tB_t+(1-\tau_t)w_tN_t+D_t+\mathcal T_t$. The government budget is $B_{t+1}=R_tB_t+G_t+\mathcal T_t-\tau_tw_tN_t$. Substitute the second into the first and cancel inherited debt service, transfers, and tax terms. The result is $C_t+G_t=w_tN_t+D_t$. With firm profits $D_t=Y_t-w_tN_t-\mathcal A_t$, where $\mathcal A_t$ is the price-adjustment resource cost, goods clearing is $C_t+G_t+\mathcal A_t=Y_t$.
+
+This derivation reveals a redundant market-clearing condition whenever all remaining accounts are properly imposed. A square numerical system therefore omits one redundant equation and reconstructs goods clearing afterward as an independent accounting check, because supplying both an implied identity and all of its independent antecedents can make the Jacobian singular.
+
+Fiscal adjustment determines which household budgets absorb a monetary disturbance. Holding next debt, purchases, and labor revenue fixed, a surprise drop in real debt service leaves room for a larger transfer; holding transfers fixed, it lowers next debt instead; and under a tax rule it changes tax receipts. Each closure maps the exact same inherited-asset revaluation into a different path of dated household income, altering consumption through the incidence vectors and household Jacobians.
+
+With one bond convention shared by household budgets, asset clearing, and fiscal policy, $B_t$ denotes the amount invested previously, debt service is $R_tB_t$, and next issue is $B_{t+1}$. A face-value nominal claim uses its corresponding price terms. Translating both sides of the public-private account preserves the resource identity and any revaluation effect.
+
+
+\section{Transmission channels and structural inference}
+For estimation with a finite-dimensional distribution representation, \citet{Winberry2018} supplies a perturbation-based implementation that links cross-sectional behavior to aggregate likelihoods.
+
+
+
+With a differentiable household map, fixed incidence rules, and common initial mass, compute every input response under the same equilibrium. Applying the chain rule to returns, wages, profits, and transfers gives \eqref{eq:24-decomposition}, exact at first order. A changed incidence rule adds an input derivative; a finite reform brings higher-order interactions. The stated local model, shock normalization, and decomposition therefore determine the channel shares.
+
+A local consumption decomposition can write
+\begin{equation}\label{eq:24-decomposition}
+\delta C=J^{C,R}\delta R+J^{C,W}\delta W+
+J^{C,D}\delta D+J^{C,T}\delta T,
+\end{equation}
+where each input includes a fully specified incidence rule across households. The return term holds labor income, profits, and transfers fixed; the remaining terms describe income channels. The household-block derivatives are evaluated at the equilibrium input responses.
+
+An interest-rate change combines substitution and income effects. Borrowers and savers have different exposures, and a nominal-rate change can also redistribute through surprise inflation on inherited nominal positions. Households near a borrowing limit can have a large income response and a small response to a return perturbation on a nearly zero inherited asset position. Their future risk of being constrained also affects unconstrained behavior today. Aggregate consumption depends on these state-specific exposures weighted by household policy responses.
+
+\citet{KaplanMollViolante2018} study monetary transmission in a richer two-asset environment separating liquid from illiquid wealth and allowing different returns and adjustment frictions, finding large indirect income-mediated effects under their specification and shock experiment. A one-asset model offers a tractable sequence-space benchmark with a single portfolio margin, whereas matching liquid and illiquid holdings jointly requires the second asset and its transaction rules, enlarging the state space and altering which empirical moments identify liquidity costs.
+
+This formulation raises concrete identification challenges. Consumption dynamics can shift either because transfer incidence moves toward high-MPC households or because the income process itself becomes more persistent, just as inflation can move differently because demand shifts or because price stickiness changes. Aggregate time-series moments alone rarely separate those channels, so micro evidence on liquidity and spending responses disciplines the household block while price and wage series discipline supply; a joint criterion makes explicit how each source contributes information and sampling uncertainty.
+
+Finite Jacobian horizons also truncate the moving-average tail. Because slow distributional modes shape low-frequency covariances well past the near-term horizon, inspecting only early impulse responses leaves that tail error hidden, and estimation can let persistent exogenous shocks absorb the omitted endogenous propagation. Extending the truncation horizon while holding the data and initial-state treatment fixed separates genuine shock persistence from numerical truncation.
+
+Initial conditions carry a parallel restriction. Impulse responses around a stationary distribution set the initial distribution shift to zero, whereas historical samples drawn after a crisis or major reform begin away from stationarity, so treating the initial state as stationary is itself a statistical assumption that filtering or explicit conditioning can change.
+
+A source-reported HANK estimate specifies its measurement, shocks, and portfolios. The teaching calibration supplies its own household derivatives. In the household block, wage and return Jacobians assign asset responses to the dates of the corresponding price changes.
+
+Inherited exposure gives a simple income component. At fixed future opportunities, a small current return change alters household cash on hand by $a\,dR$. If its current-resource marginal propensity is $m(a,e)$, the immediate consumption contribution is $\int m(a,e)a\,d\mu\,dR$. The exposure depends on the joint distribution of assets and household spending sensitivity. A low-asset borrower and a wealthy saver can have very different marginal propensities, so the covariance between assets and spending sensitivity matters. Intertemporal substitution and expected future constraint risk add further terms in the full return Jacobian.
+
+A likelihood combines the local sequence solution with a law for structural innovations, measurement errors, and the initial state. For mean-zero independent structural innovations with covariance $\Sigma_\varepsilon$ and square-summable responses, write $y_t=\sum_{h\geq0}\Psi_h\varepsilon_{t-h}+\eta_t$, with independent measurement noise covariance $R$. Its contemporaneous covariance is $\Gamma_0=\sum_h\Psi_h\Sigma_\varepsilon\Psi_h^{\mathsf T}+R$ and its lag-$k$ covariance for $k>0$ is $\Gamma_k=\sum_h\Psi_{h+k}\Sigma_\varepsilon\Psi_h^{\mathsf T}$. The response matrices depend on household and equilibrium Jacobians. Multiplying the moving averages and retaining innovation pairs with the same date gives these covariance predictions, with innovation covariances determining their scale. With Gaussian innovations and measurement noise, the same representation supplies a Gaussian observation likelihood.
+
+To assign economic names to shocks, specify restrictions that distinguish their response matrices beyond covariance-preserving rotations. Household derivatives describe propagation under those named primitives. Liquid portfolios and transfer responses discipline household sensitivity; inflation, wage, and policy records discipline nominal and fiscal decisions. Combine those observations with their measurement errors and sampling covariance.
+
+
+
+
+\section{Python execution and local equilibrium accuracy}
+\begin{example}\label{ex:24-worked}
+Consider a constructed two-date linear demand system $\delta Y=M\delta Y+d$, where
+\[
+M=\begin{pmatrix}0.4&0.1\\0.2&0.3\end{pmatrix},\qquad
+d=\begin{pmatrix}1\\0\end{pmatrix}.
+\]
+Here $M$ summarizes induced spending from disposable-income responses under an existing closure, while $d$ is an autonomous spending shift at fixed income. Solving gives
+\[
+(I-M)^{-1}=\frac1{0.4}
+\begin{pmatrix}0.7&0.1\\0.2&0.6\end{pmatrix},\qquad
+\delta Y=\begin{pmatrix}1.75\\0.5\end{pmatrix}.
+\]
+Because the upper-right entry of $M$ is positive, households anticipate next-period income, yielding induced responses $(0.75,0.5)^{\mathsf T}$ in this constructed system. Giving those numbers a fiscal interpretation requires specifying the underlying government budget and household income incidence generating $M$ and $d$.
+\end{example}
+
+
+
+
+Begin the Python workshop from the stationary one-asset Aiyagari population. Perturb a dated wage or return, solve household choices backward, and move the population forward to record an asset-response column. Check its sign and timing in a short example. Label next assets $A_{t+1}$ separately from inherited assets $A_t$ before composing the household and firm derivatives and imposing capital clearing. The dated axes preserve the resource sequence through the matrix calculation.
+
+Compare positive and negative perturbations, reduce the step size, and lengthen the horizon. Recompute a small nonlinear transition and verify that its discrepancy from the linear prediction shrinks as the shock shrinks. This assesses the local solution over a stated neighborhood. To construct a full HANK workshop one would additionally implement the pricing, monetary, fiscal, labor, and bond-market blocks above and validate their resource accounting.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{../results/figures/ssj.pdf}
+\caption{Sequence-space derivatives in a calibrated one-asset Aiyagari illustration. The panels show household saving responses to wage changes at dates zero and ten and a capital response under linear general-equilibrium closure. These calibrated Aiyagari computations demonstrate a household saving block and a linear capital-market closure.}\label{fig:24-ssj}
+\end{figure}
+
+
+A linear-solve accuracy check can be translated into an economic-response bound. If the exact equilibrium matrix is $F$ and an approximate response $\widehat U$ has residual $r=F\widehat U+F_ZZ$, then $\widehat U-U=F^{-1}r$ when $F$ is nonsingular. Hence $\|\widehat U-U\|\leq\|F^{-1}\|\,\|r\|$. This bound concerns solving the stated finite linear system. Errors in household Jacobians, terminal truncation, or the economic specification alter $F$ itself and require separate comparisons.
+
+The direct-column Python laboratory can be checked with its aggregate budget. A change in a dated wage or return produces a consumption sequence and next-asset sequence. Their first-order changes should satisfy the linearized aggregate household budget, using the correct inherited asset and current labor exposures. After capital closure, recompute firm-price derivatives and market residuals with the shifted stock dates.
+
+With household decisions, population transport, and aggregate feedback connected under a common closure, sequence space supplies the local equilibrium response. Chapter~\ref{ch:25} follows a different population: productive firms. Entry, exit, investment, and policy move businesses through their states. A transition law, aggregation, and market clearing again connect individual decisions to the economy being estimated.
+
+
+\input{chapters/ch24/teaching_figure.tex}
+
+\section{Further reading}
+\citet{AuclertEtAl2021} develop household Jacobians and their composition into equilibrium. \citet{BoppartKrusellMitman2018} explain local responses through small announced aggregate experiments. \citet{KaplanMollViolante2018} study monetary transmission with liquid and illiquid household assets. Together they supply the supplementary computational and economic foundations beyond the course's DSGE and incomplete-market introduction.
+
+\section{Exercises}\label{exercises:ch24}
+\begin{exercise}\label{ex:24-1}\exercisetag{D}{2}
+A two-period log-utility household has resources $x$ today, certain income $y$ tomorrow, gross return one, discount factor $\beta$, and an interior saving choice. Derive the $2\times2$ Jacobian of consumption with respect to announced transfers $(T_0,T_1)$. Explain its upper-right entry.
+\end{exercise}
+\begin{exercise}\label{ex:24-2}\exercisetag{D}{1}
+Given an auxiliary matrix $F=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$, reconstruct $J$ using \eqref{eq:24-recursion}. Explain which element of $J$ includes a shifted earlier response and why $F$ alone is generally not the household Jacobian.
+\end{exercise}
+\begin{exercise}\label{ex:24-3}\exercisetag{D}{2}
+For the worked example, replace $d$ by $(0,1)^{\mathsf T}$ and solve for output. Derive the sensitivity of equilibrium output to a scalar that multiplies $M$. State the local invertibility restriction.
+\end{exercise}
+\begin{exercise}\label{ex:24-4}\exercisetag{I}{2}
+At date zero, nominal interest $i_{-1}$ and inherited bond amount $B_0$ are fixed. Linearize the government budget with respect to a surprise change in inflation, holding current purchases, tax revenue, and next bond supply fixed. Find the required transfer change, and explain why a household return derivative with transfers fixed is not this complete policy experiment.
+\end{exercise}
+
+\begin{exercise}[The capital shift matrix]\label{ex:24-5}\exercisetag{D}{2}
+For three price dates, write the matrix $L$ mapping unknown $(\delta K_1,\delta K_2,\delta K_3)$ into current stocks $(\delta K_0,\delta K_1,\delta K_2)$ with predetermined $\delta K_0=0$. Derive \eqref{eq:24-rev-capital-closure} from household asset and firm-price derivatives. Explain the incorrect experiment obtained by replacing $L$ by the identity.
+\end{exercise}
+\begin{exercise}[A diagonal sum and a mass derivative]\label{ex:24-6}\exercisetag{D}{3}
+Starting from the fake-news recursion, derive \eqref{eq:24-rev-diagonal-sum}. Prove that distribution derivatives have zero total mass under row-stochastic transitions and fixed initial distribution. Explain how these two identities can check a household-Jacobian implementation.
+\end{exercise}
+\begin{exercise}[Nominal debt and goods clearing]\label{ex:24-7}\exercisetag{D}{3}
+Aggregate household assets equal government debt. Starting from the household and public budgets stated in the text, derive goods clearing with firm profits net of adjustment resources. For a surprise inflation increase with inherited nominal rate and bonds fixed, identify the real-return change and the transfer change when purchases, tax revenue, and next debt stay fixed. State the role of transfer incidence for consumption.
+\end{exercise}
+\begin{exercise}[A response tail in the covariance]\label{ex:24-8}\exercisetag{D}{2}
+For a scalar observable with independent innovations of variance $v>0$, suppose its response satisfies $|\psi_h|\leq C\rho^h$ with $0<\rho<1$. Bound the contribution to contemporaneous variance omitted by truncating after horizon $H$. Explain how a visually small late response affects inference about a persistent shock or assessment of a small policy effect.
+\end{exercise}
+
+\chapteranswers{24}

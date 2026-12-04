@@ -1,0 +1,21 @@
+\section{Policy transitions, fiscal closure, and welfare}
+\label{sec:ha-counterfactuals}
+\label{sec:ha-policy-counterfactuals}
+\label{sec:ha-what-established}
+
+A transfer, tax or insurance reform changes household resources and somebody else's budget. Ranking such reforms starts from a market-clearing baseline and accounts for government finance, creditor claims and the transition from the same initial population.
+
+For a wealth-tax schedule $\tau_a(a)$ with a lump-sum rebate $T$, the household budget is $c+a'=(1+r)a+we-\tau_a(a)+T$. Households, the distribution, market clearing and the fiscal equation $T=\int\tau_a(a)\,d\mu$ are solved together, with the annual schedule converted to the model period and an asset grid that reaches the taxed tail.
+
+For unemployment insurance, the unemployment state is distinct from merely low productivity; benefits, eligibility, contributions and the balanced fiscal equation are all specified. With inelastic labor supply, a labor tax changes saving and capital without an hours margin. Job-search effects require an endogenous search choice.
+
+A one-time transfer changes household resources, and government financing and creditor losses must be recorded with it; it creates no physical capital by itself. Debt cancellation requires a debt variable and debt holders: a model with $a\ge0$ has no debt to forgive, while with a debt balance $d\ge0$ a cancellation amount can be $\min(\Delta,d)$, coupled to the creditor and fiscal budget. The transition from the common initial distribution gives the aggregate response.
+
+Let $V^0(a,e)$ be baseline expected discounted CRRA utility and $V^1(a,e)$ the policy value, both evaluated from the same state. For $u(c)=\frac{c^{1-\gamma}}{1-\gamma}$ with $\gamma\ne1$, a constant consumption scaling $1+\lambda(a,e)$ along the baseline allocation satisfies
+\[
+ (1+\lambda(a,e))^{1-\gamma}V^0(a,e)=V^1(a,e),\qquad
+ \lambda(a,e)=\left[\frac{V^1(a,e)}{V^0(a,e)}\right]^{\frac{1}{1-\gamma}}-1.
+\]
+Scaling every baseline consumption by $1+\lambda$ multiplies each period's utility and its discounted expectation by $(1+\lambda)^{1-\gamma}$. At $\gamma=1$, the additive identity $\log[(1+\lambda)c_t]=\log c_t+\log(1+\lambda)$ instead gives $\lambda=\exp\{(1-\beta)[V^1-V^0]\}-1$. Additional utility terms require solving the indifference equation directly, since a discounted utility difference is not itself a consumption percentage.
+
+Aggregate utility comparisons use explicit welfare\idx{welfare} weights and a common initial population. A population mean of individual consumption equivalents is a descriptive summary, not generally the consumption equivalent of aggregate welfare. Positive mean welfare with some losing households is not a Pareto improvement, and it does not establish a Kaldor-Hicks compensation test. Permanent policies also require transition welfare; comparing new stationary distributions answers a different population-composition question.

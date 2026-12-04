@@ -1,0 +1,128 @@
+An auction file should retain the auction identifier beside each bid. Flattening the bids immediately discards the sampling unit needed for later resampling. Before estimation, group sales by payment rule, bidder count, and the covariates used to define comparable objects. Count the auctions as well as the bids in each group. A group with many bids from very few sales offers less independent information than its row count suggests.
+
+The first diagnostic compares the bid supports. A reserve or minimum acceptable bid can create a mass at a boundary. Different timber volumes can create scale variation even when bidders have the same preferences. Missing losing bids change the empirical distribution directly. The GPV formula in \cref{eq:ch08-gpv-inversion} uses the distribution of individual equilibrium bids; applying it to a file of winning bids alone would replace \(G_n\) with a different distribution.
+
+Within a fixed bidder-count and covariate group, the empirical CDF and Gaussian kernel density are
+\begin{align}
+ \widehat G_n(b)&=\underbrace{\frac{1}{N_n}\sum_{\ell,i:n_\ell=n}\ind\{B_{i\ell}\leq b\}}_{\text{sample bid CDF}},
+ \label{eq:ch08-empirical-cdf}\\
+ \widehat g_n(b)&=\underbrace{\frac{1}{N_nh_n}\sum_{\ell,i:n_\ell=n}
+ K\left(\frac{b-B_{i\ell}}{h_n}\right)}_{\text{smoothed bid density}},
+ \label{eq:ch08-kernel-density}
+\end{align}
+where \(N_n\) is the number of bids in that group and \(h_n\) is the bandwidth. Here \(K\) is the standard normal density used as the kernel, \(h_n>0\) sets the width of smoothing in bid units, and the sum includes every bid from the selected bidder-count group. The scale \((N_nh_n)^{-1}\) gives the estimated density inverse-bid units, while the CDF is unitless; their ratio therefore has the same units as a bid in the value inversion.
+
+A Gaussian kernel puts positive mass beyond a finite bid support. Its convenience does not remove boundary bias. The estimation record should distinguish a model-based support adjustment from the purely numerical choice to discard observations near the sample extremes.
+
+Treat the CDF and density as perturbed population objects, \(G+\Delta G\) and \(g+\Delta g\). At a fixed bid \(b\), only the ratio changes. Where \(g(b)>0\) and its perturbation is small enough to keep the denominator positive,
+\[
+ \frac{G+\Delta G}{g+\Delta g}-\frac{G}{g}
+ =\frac{g\Delta G-G\Delta g}{g(g+\Delta g)}
+ \approx\frac{\Delta G}{g}-\frac{G\Delta g}{g^2}.
+\]
+All functions in this line are evaluated at \(b\). Multiplication by \((n-1)^{-1}\) gives the pseudo-value error, since the observed bid itself is unchanged.
+
+A first-order expansion of the inversion gives
+\begin{equation}
+ \Delta v(b)\approx
+ \underbrace{\frac{\Delta G(b)}{(n-1)g(b)}}_{\text{CDF-error contribution}}
+ -\underbrace{\frac{G(b)}{(n-1)g(b)^2}\Delta g(b)}_{\text{density-error contribution}}.
+ \label{eq:ch08-inversion-sensitivity}
+\end{equation}
+The density error is amplified by \(g(b)^{-2}\). A narrow bandwidth can therefore make pseudo-values unstable in thin regions even if the bid density looks detailed. A wide bandwidth reduces variation by smoothing the density, including features that may matter for the value tail. The relevant comparison is the resulting target, including how many observations survive the declared trimming rule.
+
+The uniform laboratory supplies a check that can be repeated with sampling noise. Generate independent auctions with four bidders, retain the complete bid vectors, and hide the simulator's values during estimation. Compute pseudo-values with several bandwidths. Only after the estimation step should the saved values be used to measure recovery error. This order reproduces the information available in an application while leaving a known answer for assessing the code.
+
+In an observed application, private values remain unavailable for that final comparison. Useful checks include sensitivity to support treatment, stability across comparable auction groups, implications across bidder counts, and estimated pseudo-values that lie above their corresponding bids. A recovered value below the bid contradicts positive equilibrium profit in the stated interior risk-neutral model and deserves investigation before any reserve calculation.
+
+A pseudo-value is an estimated transformation of the observed action. Its empirical spread combines actual value heterogeneity with first-stage estimation error, whose size varies along the bid support. Treating the pseudo-values as directly observed values in the second step suppresses that distinction. Recomputing the first stage during resampling preserves the statistical relationship between estimated bidding incentives and the final value-distribution target.
+
+Suppose the target is the fraction of values below a proposed reserve \(r\). An estimator based on recovered pseudo-values is
+\begin{equation}
+ \widehat F_V(r)=\underbrace{\frac{1}{N_{\mathrm{kept}}}
+ \sum_{(i,\ell)\in\mathcal I_{\mathrm{kept}}}
+ \ind\{\widehat V_{i\ell}\leq r\}}_{\text{retained pseudo-value fraction}}.
+ \label{eq:ch08-recovered-value-cdf}
+\end{equation}
+The empirical distribution in \cref{eq:ch08-recovered-value-cdf} describes the retained group. If trimming removes values that would determine the reserve target, extrapolating it to the full population requires another argument.
+
+Each bootstrap replication draws auction identifiers with replacement and retains all their bids and covariates. It then recomputes the CDF, density, trimming decision, pseudo-values, and target. Holding a bandwidth rule fixed means applying that rule again to the bootstrap sample; it need not mean keeping the numerical bandwidth fixed. Failed density or equilibrium calculations should be counted and diagnosed. Silently dropping those replications can make an interval look more stable than the estimator.
+
+When the reserve is chosen by maximizing estimated revenue, report the revenue curve and uncertainty at several nearby reserves. The maximizer is a nonlinear statistic and can move substantially across replications when the curve is flat. A narrow interval for revenue at one reserve is compatible with considerable uncertainty about which reserve is best.
+
+\section{Reserve bidding, revenue, and total surplus}
+\label{sec:ch08-reserve-derivation}
+
+
+The uniform IPV benchmark lets us separate equilibrium adjustment from estimation. For \(v\geq r\), the equilibrium bid with a reserve is
+\begin{equation}
+ b_r(v)=\underbrace{\frac{n-1}{n}v}_{\text{zero-reserve bid}}+\underbrace{\frac{r^n}{nv^{n-1}}}_{\text{reserve adjustment}}.
+ \label{eq:ch08-reserve-bid}
+\end{equation}
+Types below \(r\) do not buy, and \(b_r(r)=r\). To derive the formula, a type \(v\) can imitate type \(w\geq r\), earning \((v-b_r(w))w^{n-1}\) because every opponent then has value below \(w\). Differentiation with respect to \(w\) at the equilibrium choice \(w=v>r\) gives
+\[
+ -b_r'(v)v^{n-1}+(v-b_r(v))(n-1)v^{n-2}=0.
+\]
+Divide by \(v^{n-2}>0\) and rearrange:
+\[
+ v b_r'(v)+(n-1)b_r(v)=(n-1)v,
+ \qquad
+ \frac{d}{dv}\{v^{n-1}b_r(v)\}=(n-1)v^{n-1}.
+\]
+Integrating from the participation threshold \(r\), using \(b_r(r)=r\), yields
+\[
+ v^{n-1}b_r(v)-r^n
+ =\frac{n-1}{n}(v^n-r^n),
+ \qquad
+ b_r(v)=\frac{n-1}{n}v+\frac{r^n}{nv^{n-1}}.
+\]
+For \(r=0\), this expression applies to \(v>0\), with the zero type handled by continuity. It also supplies a best response: differentiating the imitation payoff at any \(w>r\) and substituting the differential equation gives \((n-1)w^{n-2}(v-w)\). The payoff increases up to \(w=v\) and decreases thereafter. Types \(v<r\) cannot earn positive profit by meeting the reserve. Bids above the highest equilibrium bid pay more for the same certain win. Thus the strategy is optimal on the full feasible bid range.
+
+The reserve changes every participating type's bid through the second term. It cannot be evaluated by deleting low bids from the zero-reserve data while leaving the others unchanged.
+
+The highest value has density \(nv^{n-1}\). With the seller's value of keeping the object normalized to zero, expected payment is
+\begin{align}
+ \mathcal R_n(r)
+ &=\int_r^1 b_r(v)nv^{n-1}\,dv\notag\\
+ &=\underbrace{\frac{n-1}{n+1}(1-r^{n+1})}_{\text{baseline-bid component}}+\underbrace{r^n(1-r)}_{\text{reserve-bid component}}.
+ \label{eq:ch08-uniform-revenue}
+\end{align}
+Substitution of the bidding rule shows each integration term:
+\[
+ \begin{aligned}
+ b_r(v)nv^{n-1}&=(n-1)v^n+r^n,\\
+ \int_r^1\{(n-1)v^n+r^n\}\,dv
+ &=\frac{n-1}{n+1}(1-r^{n+1})+r^n(1-r).
+ \end{aligned}
+\]
+The first component integrates the zero-reserve part of the winning bid over participating highest values. The second integrates the reserve adjustment over the same range. Differentiating the result gives
+\[
+ -(n-1)r^n+nr^{n-1}(1-r)-r^n
+ =nr^{n-1}(1-2r).
+\]
+
+Hence
+\begin{equation}
+ \mathcal R_n'(r)=nr^{n-1}(1-2r).
+ \label{eq:ch08-revenue-derivative}
+\end{equation}
+For \(n\geq2\), the optimum in this particular model is \(r=\frac{1}{2}\). The derivative changes sign there. The zero seller value, uniform private values, risk neutrality, and fixed number of potential bidders are all part of that result.
+
+With no entry costs or other external effects, expected buyer value allocated is
+\begin{equation}
+ \mathcal W_n(r)=\int_r^1 v\,nv^{n-1}\,dv
+ =\underbrace{\frac{n}{n+1}(1-r^{n+1})}_{\text{expected allocated value}}.
+ \label{eq:ch08-uniform-welfare}
+\end{equation}
+Revenue rises initially as the reserve increases, while \(\mathcal W_n(r)\) falls for positive \(r\). Payment is a transfer between buyer and seller and drops out of this total-surplus calculation. If leaving timber unharvested has a social value, or preparing a bid consumes resources, the welfare expression needs those terms before it can support a policy conclusion.
+
+For four bidders, the zero-reserve expected payment is \(\frac{3}{5}\). At the optimal reserve it becomes \(\frac{49}{80}\), while the probability of no sale becomes \(\frac{1}{16}\). These exact quantities give the simulation test a population target. The small revenue gain alongside a positive no-sale probability also explains why a reserve recommendation should show revenue, sale probability, and welfare together.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{../results/ch08/auction_reserve_tradeoff.pdf}
+\caption{\textbf{Method schematic.} Expected seller revenue and total allocated value in the four-bidder uniform IPV model, with zero seller value and no entry costs. The vertical line marks the revenue-maximizing reserve, \(r=\frac{1}{2}\). Payments are transfers in the displayed welfare calculation. Values and payments use normalized model units.}
+\label{fig:ch08-reserve-tradeoff}
+\end{figure}
+
+An empirical reserve study would replace the uniform value distribution with an estimated distribution, resolve equilibrium bidding under each rule, and repeat those steps when constructing uncertainty intervals. The uniform-value algebra provides a benchmark against which that estimated reserve calculation can be checked.

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="Structural Estimation in Macroeconomics: Identification, Computation, and Policy Analysis. Full English text, solved exercises, and Python computational resources." ><title>Computational experiments | Structural Estimation in Macroeconomics</title>
+<link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script><script defer src="../assets/locale.js"></script><script defer src="../assets/reader.js"></script>
+</head><body class="reader-page" data-chapter=""><a class="skip-link" href="#main">Skip to the text</a>
+<header class="mobile-bar"><button class="icon-button" data-open-nav aria-controls="reading-sidebar" aria-expanded="false">Contents</button><a href="../index.html">Macroeconomics</a><a href="../../interactive_html/index.html">Course</a><a class="language-switch" data-language-to="zh" lang="zh-Hans" hreflang="zh-Hans" href="../zh/appendices/computational-record.html">中文</a></header>
+<aside class="reading-sidebar" id="reading-sidebar" aria-label="Book navigation">
+  <div class="sidebar-top"><a class="book-home" href="../index.html">Structural estimation <br><span>in macroeconomics</span></a><button class="nav-close icon-button" type="button" data-close-nav aria-label="Close book navigation">×</button></div>
+  <div class="sidebar-language"><a class="language-switch" data-language-to="zh" lang="zh-Hans" hreflang="zh-Hans" href="../zh/appendices/computational-record.html">中文</a></div><label class="nav-search-label" for="nav-search">Find a chapter</label><input class="nav-search" id="nav-search" type="search" placeholder="Title or part" autocomplete="off" data-nav-search>
+  <p class="visually-hidden" role="status" data-nav-status></p><nav class="chapter-navigation" aria-label="Chapters"><details class="nav-part" open><summary>Questions, measurement, and equilibrium</summary><ol><li data-nav-item data-search="Structural questions and policy experiments Questions, measurement, and equilibrium"><a href="../chapters/ch01.html"><span class="nav-number">01</span><span>Structural questions and policy experiments</span></a></li><li data-nav-item data-search="Macroeconomic data and measurement Questions, measurement, and equilibrium"><a href="../chapters/ch02.html"><span class="nav-number">02</span><span>Macroeconomic data and measurement</span></a></li><li data-nav-item data-search="Growth and dynamic optimization Questions, measurement, and equilibrium"><a href="../chapters/ch03.html"><span class="nav-number">03</span><span>Growth and dynamic optimization</span></a></li><li data-nav-item data-search="Competitive equilibrium, welfare, and generations Questions, measurement, and equilibrium"><a href="../chapters/ch04.html"><span class="nav-number">04</span><span>Competitive equilibrium, welfare, and generations</span></a></li><li data-nav-item data-search="Uncertainty and recursive macroeconomics Questions, measurement, and equilibrium"><a href="../chapters/ch05.html"><span class="nav-number">05</span><span>Uncertainty and recursive macroeconomics</span></a></li></ol></details><details class="nav-part"><summary>Solving macroeconomic models</summary><ol><li data-nav-item data-search="Local solutions and determinacy Solving macroeconomic models"><a href="../chapters/ch06.html"><span class="nav-number">06</span><span>Local solutions and determinacy</span></a></li><li data-nav-item data-search="Global methods and endogenous grids Solving macroeconomic models"><a href="../chapters/ch07.html"><span class="nav-number">07</span><span>Global methods and endogenous grids</span></a></li><li data-nav-item data-search="Transition paths and occasionally binding constraints Solving macroeconomic models"><a href="../chapters/ch08.html"><span class="nav-number">08</span><span>Transition paths and occasionally binding constraints</span></a></li></ol></details><details class="nav-part"><summary>Identification and statistical inference</summary><ol><li data-nav-item data-search="Identification in structural macroeconomics Identification and statistical inference"><a href="../chapters/ch09.html"><span class="nav-number">09</span><span>Identification in structural macroeconomics</span></a></li><li data-nav-item data-search="Calibration, GMM, and simulated moments Identification and statistical inference"><a href="../chapters/ch10.html"><span class="nav-number">10</span><span>Calibration, GMM, and simulated moments</span></a></li><li data-nav-item data-search="State-space models and the Kalman likelihood Identification and statistical inference"><a href="../chapters/ch11.html"><span class="nav-number">11</span><span>State-space models and the Kalman likelihood</span></a></li><li data-nav-item data-search="Maximum likelihood and frequentist uncertainty Identification and statistical inference"><a href="../chapters/ch12.html"><span class="nav-number">12</span><span>Maximum likelihood and frequentist uncertainty</span></a></li><li data-nav-item data-search="Bayesian estimation and posterior diagnostics Identification and statistical inference"><a href="../chapters/ch13.html"><span class="nav-number">13</span><span>Bayesian estimation and posterior diagnostics</span></a></li><li data-nav-item data-search="Nonlinear filtering and particle methods Identification and statistical inference"><a href="../chapters/ch14.html"><span class="nav-number">14</span><span>Nonlinear filtering and particle methods</span></a></li></ol></details><details class="nav-part"><summary>Structural macroeconomic applications</summary><ol><li data-nav-item data-search="An estimated real business cycle model Structural macroeconomic applications"><a href="../chapters/ch15.html"><span class="nav-number">15</span><span>An estimated real business cycle model</span></a></li><li data-nav-item data-search="New Keynesian models and monetary policy Structural macroeconomic applications"><a href="../chapters/ch16.html"><span class="nav-number">16</span><span>New Keynesian models and monetary policy</span></a></li><li data-nav-item data-search="Fiscal policy and the composition of public spending Structural macroeconomic applications"><a href="../chapters/ch17.html"><span class="nav-number">17</span><span>Fiscal policy and the composition of public spending</span></a></li><li data-nav-item data-search="Deterministic policy experiments and Japan Structural macroeconomic applications"><a href="../chapters/ch18.html"><span class="nav-number">18</span><span>Deterministic policy experiments and Japan</span></a></li><li data-nav-item data-search="Growth, development, and business cycle accounting Structural macroeconomic applications"><a href="../chapters/ch19.html"><span class="nav-number">19</span><span>Growth, development, and business cycle accounting</span></a></li><li data-nav-item data-search="Search, matching, and labor market estimation Structural macroeconomic applications"><a href="../chapters/ch20.html"><span class="nav-number">20</span><span>Search, matching, and labor market estimation</span></a></li></ol></details><details class="nav-part"><summary>Heterogeneity and distributional dynamics</summary><ol><li data-nav-item data-search="Incomplete markets and household heterogeneity Heterogeneity and distributional dynamics"><a href="../chapters/ch21.html"><span class="nav-number">21</span><span>Incomplete markets and household heterogeneity</span></a></li><li data-nav-item data-search="Stationary distributions and aggregate transitions Heterogeneity and distributional dynamics"><a href="../chapters/ch22.html"><span class="nav-number">22</span><span>Stationary distributions and aggregate transitions</span></a></li><li data-nav-item data-search="Aggregate risk and the Krusell--Smith method Heterogeneity and distributional dynamics"><a href="../chapters/ch23.html"><span class="nav-number">23</span><span>Aggregate risk and the Krusell–Smith method</span></a></li><li data-nav-item data-search="Sequence-space methods and HANK Heterogeneity and distributional dynamics"><a href="../chapters/ch24.html"><span class="nav-number">24</span><span>Sequence-space methods and HANK</span></a></li><li data-nav-item data-search="Firm dynamics, misallocation, and environmental policy Heterogeneity and distributional dynamics"><a href="../chapters/ch25.html"><span class="nav-number">25</span><span>Firm dynamics, misallocation, and environmental policy</span></a></li></ol></details><details class="nav-part"><summary>Sensitivity, policy assessment, and reproducibility</summary><ol><li data-nav-item data-search="Derivatives, sensitivity, and surrogate models Sensitivity, policy assessment, and reproducibility"><a href="../chapters/ch26.html"><span class="nav-number">26</span><span>Derivatives, sensitivity, and surrogate models</span></a></li><li data-nav-item data-search="Model assessment and policy uncertainty Sensitivity, policy assessment, and reproducibility"><a href="../chapters/ch27.html"><span class="nav-number">27</span><span>Model assessment and policy uncertainty</span></a></li><li data-nav-item data-search="Reproducible structural macroeconomics Sensitivity, policy assessment, and reproducibility"><a href="../chapters/ch28.html"><span class="nav-number">28</span><span>Reproducible structural macroeconomics</span></a></li></ol></details></nav>
+  <nav class="reference-navigation" aria-label="Reference material"><h2>Reference desk</h2><ul><li><a href="mathematical-certificates.html">Mathematical certificates and their scope</a></li><li><a href="computational-record.html">Computational experiments</a></li><li><a href="python-guide.html">Using and modifying the Python companion</a></li><li><a href="references.html">References</a></li><li><a href="../../interactive_html/index.html">Interactive course</a></li></ul></nav>
+</aside><button class="nav-scrim" data-close-nav aria-label="Close book navigation" tabindex="-1"></button>
+<div class="reader-layout"><main class="reading-main" id="main"><header class="chapter-heading" id="app:record"><p class="chapter-identity">Reference desk</p><h1>Computational experiments</h1><nav class="page-resources" aria-label="Page resources"><a href="../../book/Structural_Estimation_in_Macroeconomics.pdf#page=543" title="Open this material in the printed book">PDF p. 511</a> <a href="../../latex/appendices/computational_record.tex">LaTeX source</a></nav></header>
+<article class="manuscript"><h2 id="what-each-numerical-experiment-establishes"><span class="section-number">B.1</span> What each numerical experiment establishes</h2>
+<p>The laboratories in this appendix report computations from the maintained Python package. Analytical benchmarks check known solutions; calibrated illustrations explain mechanisms; simulated recovery evaluates an estimator under its generating model; and the GDP experiment uses observed data. These evidence types connect each reported result to its data-generating design and the economic question it answers.</p>
+<h2 id="likelihood-and-equilibrium-validation"><span class="section-number">B.2</span> Likelihood and equilibrium validation</h2>
+<p>The package checks the likelihood against direct Gaussian densities and the equilibrium policies against independently solved and analytical benchmarks. Table entries report the acceptance thresholds used by the executed tests.</p>
+<div class="center">
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Validation test</th>
+<th style="text-align: left;">Acceptance tolerance</th>
+<th style="text-align: left;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Full-depreciation RBC</td>
+<td style="text-align: left;">Policy <span class="math inline">\(10^{-9}\)</span>; hours <span class="math inline">\(10^{-12}\)</span></td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">Independent policy solvers</td>
+<td style="text-align: left;">Rel. <span class="math inline">\(2\times10^{-10}\)</span>; abs. <span class="math inline">\(2\times10^{-11}\)</span></td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">Direct Gaussian likelihood</td>
+<td style="text-align: left;">Abs. <span class="math inline">\(10^{-11}\)</span></td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">Six-coordinate likelihood</td>
+<td style="text-align: left;">Rel. <span class="math inline">\(10^{-11}\)</span>; abs. <span class="math inline">\(10^{-8}\)</span></td>
+<td style="text-align: left;">PASS</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<h2 id="bayesian-and-simulation-validation"><span class="section-number">B.3</span> Bayesian and simulation validation</h2>
+<p>Prior support, chain-separation diagnostics, and a particle-likelihood benchmark test distinct parts of the posterior computation. Recovery and prior-predictive results appear in Section <a href="../chapters/ch15.html#sec:15-repeated-recovery" data-reference-type="ref" data-reference="sec:15-repeated-recovery" title="Printed PDF page 269">15.6.3</a>.</p>
+<div class="center">
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Validation test</th>
+<th style="text-align: left;">Acceptance tolerance</th>
+<th style="text-align: left;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Prior support and finite target</td>
+<td style="text-align: left;">All draws satisfy support</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">Chain separation diagnostic</td>
+<td style="text-align: left;">IID <span class="math inline">\(\widehat R&lt;1.01\)</span>; shifted <span class="math inline">\(&gt;1.3\)</span></td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">Particle likelihood mean</td>
+<td style="text-align: left;">Mean likelihood ratio error <span class="math inline">\(&lt;0.04\)</span></td>
+<td style="text-align: left;">PASS</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<h2 id="observed-gdp-and-an-out-of-sample-comparison"><span class="section-number">B.4</span> Observed GDP and an out-of-sample comparison</h2>
+<p>The revised historical BEA/FRED snapshot contains 93 GDP levels from 1984Q4 through 2007Q4. It was downloaded on October 2, 2026. The series is real GDP at a seasonally adjusted annual rate. Quarterly log differences produce 92 observations in unannualized log-growth units for the likelihood.</p>
+<p>The first 68 growth observations estimate the training mean and two RBC shock parameters. The last 24 are held out. The measurement equation observes <span class="math inline">\(\log Y_t-\log Y_{t-1}\)</span> by augmenting the state with its lag. All other structural coefficients, government-shock parameters, and observation noise are fixed. The noise standard deviation is <span class="math inline">\(.002\)</span>. The training mean is used throughout estimation and forecast evaluation. Both models forecast the same held-out observations in the same log-growth units.</p>
+<div class="center">
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Forecast</th>
+<th style="text-align: right;">RMSE (log growth)</th>
+<th style="text-align: right;">Held-out log score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Restricted RBC</td>
+<td style="text-align: right;">0.003708</td>
+<td style="text-align: right;">97.945</td>
+</tr>
+<tr>
+<td style="text-align: left;">AR(1)</td>
+<td style="text-align: right;">0.003595</td>
+<td style="text-align: right;">98.504</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>For this GDP-only fit, the paired-loss tests in Section <a href="../chapters/ch15.html#sec:15-forecast-inference" data-reference-type="ref" data-reference="sec:15-forecast-inference" title="Printed PDF page 273">15.6.3</a> do not reject equal accuracy for squared loss or negative log score. Its observed ranking is descriptive. The aggregate three-series specification and the extended window are reported in Table <a href="../chapters/ch15.html#tab:15-multiseries" data-reference-type="ref" data-reference="tab:15-multiseries" title="Printed PDF page 265">15.5</a>; their paired forecast inference appears in Table <a href="../chapters/ch15.html#tab:referee-primary-forecast" data-reference-type="ref" data-reference="tab:referee-primary-forecast" title="Printed PDF page 274">15.10</a>. The baseline multiseries squared-loss comparison supports the AR forecast. The extended squared-loss interval spans zero. The density-score comparisons favor AR in both multiseries holdouts. The population and consumption-flow revision is reported in Table <a href="../chapters/ch15.html#tab:15-measurement-audit" data-reference-type="ref" data-reference="tab:15-measurement-audit" title="Printed PDF page 268">15.6</a>. Its GDP-per-person forecast comparison in Table <a href="../chapters/ch15.html#tab:15-measurement-forecast" data-reference-type="ref" data-reference="tab:15-measurement-forecast" title="Printed PDF page 268">15.7</a> compares wider bounds and separate structural relaxations. The labor wedge reduces the baseline forecast gap; its paired tests leave equal squared-loss accuracy unrejected in both windows. All frictionless measurement designs select interior capital shares under the wider support.</p>
+<h2 id="incomplete-markets-and-distributional-computation"><span class="section-number">B.5</span> Incomplete markets and distributional computation</h2>
+<p>The Aiyagari illustration has <span class="math inline">\(\beta=.96\)</span>, relative risk aversion two, income states <span class="math inline">\(.5\)</span> and <span class="math inline">\(1.5\)</span>, symmetric switching probability <span class="math inline">\(.1\)</span>, and a zero borrowing limit. The firm has capital share <span class="math inline">\(.36\)</span> and depreciation <span class="math inline">\(.08\)</span>. Household assets use 220 curved grid points from zero to 70. Prices clear the stationary capital market with aggregate effective labor normalized to one. The relative Euler error is checked away from the borrowing boundary; a complementarity inequality applies at that boundary. The stationary distribution residual, top-grid mass, household policy change, and capital-market discrepancy answer separate approximation questions. Grid refinement is checked against a 380-point calculation in the numerical tests. The table reports the stationary equilibrium and the diagnostics for the 220-point baseline.</p>
+<div class="center">
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Quantity</th>
+<th style="text-align: right;">Computed value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Aggregate capital</td>
+<td style="text-align: right;">6.943479</td>
+</tr>
+<tr>
+<td style="text-align: left;">Net return</td>
+<td style="text-align: right;">0.024158</td>
+</tr>
+<tr>
+<td style="text-align: left;">Asset Gini</td>
+<td style="text-align: right;">0.413368</td>
+</tr>
+<tr>
+<td style="text-align: left;">Capital market residual</td>
+<td style="text-align: right;">2.59e-10</td>
+</tr>
+<tr>
+<td style="text-align: left;">Invariant distribution residual</td>
+<td style="text-align: right;">9.71e-13</td>
+</tr>
+<tr>
+<td style="text-align: left;">Maximum interior relative Euler error</td>
+<td style="text-align: right;">1.20e-04</td>
+</tr>
+<tr>
+<td style="text-align: left;">Top asset point mass</td>
+<td style="text-align: right;">0.00e+00</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>The transition illustration in Chapter 22 imposes a temporary return increase while holding wages fixed. Its asset path measures desired saving at the imposed price sequence. The sequence-space laboratory differentiates the household saving/distribution block and then closes a linear capital-market system with firm price derivatives. Chapter 24 develops the nominal, labor, and fiscal blocks that complete a monetary HANK model.</p>
+<h2 id="aggregate-risk-and-policy-laboratories"><span class="section-number">B.6</span> Aggregate risk and policy laboratories</h2>
+<p>The coarse Krusell–Smith example uses two aggregate productivity states, two independent earnings states, seven aggregate capital points, and 90 individual asset points. A common 900-period aggregate shock sequence is used across forecasting-rule iterations, with 200 burn-in periods for regressions. Cross-sectional distributions propagate deterministically conditional on that aggregate sequence. The coefficient iteration and realized prediction errors are distinct diagnostics.</p>
+<div class="center">
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Diagnostic</th>
+<th style="text-align: right;">Computed value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Forecasting-rule iterations</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td style="text-align: left;">Maximum coefficient change</td>
+<td style="text-align: right;">1.819e-04</td>
+</tr>
+<tr>
+<td style="text-align: left;">Coefficient tolerance</td>
+<td style="text-align: right;">3.000e-04</td>
+</tr>
+<tr>
+<td style="text-align: left;">Used-law error, post burn-in</td>
+<td style="text-align: right;">5.450e-05</td>
+</tr>
+<tr>
+<td style="text-align: left;">Used-law error, all dates</td>
+<td style="text-align: right;">8.599e-05</td>
+</tr>
+<tr>
+<td style="text-align: left;">Refitted OLS residual, post burn-in</td>
+<td style="text-align: right;">3.020e-05</td>
+</tr>
+<tr>
+<td style="text-align: left;">Terminal mass error</td>
+<td style="text-align: right;">4.707e-14</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>The coefficient change meets the specified convergence tolerance. The used-law errors measure forecasts under the rule used by households, and the refitted residuals measure the separate regression fitted after simulation.</p>
+<p>The fiscal composition laboratory evaluates utility over its finite solution horizon with a zero terminal utility contribution. It fixes total government purchases and raises the share used for productive public investment from <span class="math inline">\(.2\)</span> to <span class="math inline">\(.4\)</span>. A public capital elasticity of <span class="math inline">\(.08\)</span> and public depreciation of <span class="math inline">\(.06\)</span> govern its independent deterministic mechanism. Its productive-public-capital mechanism is separate from the CES private/public-consumption mechanism in Chapter <a href="../chapters/ch17.html#ch:17" data-reference-type="ref" data-reference="ch:17" title="Printed PDF page 295">17</a>. The Japan laboratory computes productivity and employment-flow responses under its stated calibration. Chapter <a href="../chapters/ch18.html#ch:18" data-reference-type="ref" data-reference="ch:18" title="Printed PDF page 315">18</a> uses the published Japan calibration as its numerical benchmark.</p>
+<h2 id="reading-the-validation-record"><span class="section-number">B.7</span> Reading the validation record</h2>
+<p>The release tag is <code>sem-referee-round2-20261114</code>.</p>
+<p>The numerical tests compare the RBC solution with the full-depreciation analytical benchmark, the Kalman likelihood with a direct joint Gaussian density, and probability transport with independent mass and first-moment identities. They also check household constraints, market clearing, grid refinement, firm entry, and chain diagnostics on deliberately separated chains.</p>
+<p>The implementation and validation procedures are documented in <a href="../../docs/REPRODUCE.md" title="Project file"><code>docs/REPRODUCE.md</code></a>.</p>
+</article>
+<nav class="page-turns" aria-label="Continue reading"></nav><footer class="reader-footer"><a href="../index.html">All chapters</a><a href="#main">Back to top</a><p>Read in English or Chinese. Available offline.</p><div class="creator-credit"><span class="credit-lead">Created by</span> <strong>Jiacheng Zheng</strong><span class="credit-suffix"></span> <a href="https://karcen.github.io/zhengjiacheng.github.io/" target="_blank" rel="noopener"><strong>Contact me</strong></a></div></footer></main>
+<aside class="on-this-page" aria-label="On this page"><h2>On this page</h2><nav><ol><li class="toc-level-2"><a href="#what-each-numerical-experiment-establishes">What each numerical experiment establishes</a></li><li class="toc-level-2"><a href="#likelihood-and-equilibrium-validation">Likelihood and equilibrium validation</a></li><li class="toc-level-2"><a href="#bayesian-and-simulation-validation">Bayesian and simulation validation</a></li><li class="toc-level-2"><a href="#observed-gdp-and-an-out-of-sample-comparison">Observed GDP and an out-of-sample comparison</a></li><li class="toc-level-2"><a href="#incomplete-markets-and-distributional-computation">Incomplete markets and distributional computation</a></li><li class="toc-level-2"><a href="#aggregate-risk-and-policy-laboratories">Aggregate risk and policy laboratories</a></li><li class="toc-level-2"><a href="#reading-the-validation-record">Reading the validation record</a></li></ol></nav></aside></div><p class="visually-hidden" id="reader-status" role="status" aria-live="polite"></p></body></html>

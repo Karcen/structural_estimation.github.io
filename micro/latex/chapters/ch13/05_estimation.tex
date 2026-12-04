@@ -1,0 +1,48 @@
+\section{Learning from participation and selected continuous outcomes}
+\label{sec:ch16-estimation}
+\label{sec:ch16-identification}
+
+The observed data consist of sequences $(x_t, d_t, c_t)_{t=1}^T$ for a panel of agents $i = 1, \ldots, N$. For agents with $d_t = 0$, the continuous choice $c_t$ is either unobserved or constrained to zero (non-participation). The likelihood factorizes into a discrete component and a conditional continuous component.
+
+For agent $i$ at period $t$:
+\begin{equation}
+  \mathcal{L}_{it}(\theta) =
+  \begin{cases}
+    \underbrace{p(d_{it} \mid x_{it}; \theta)}_{\text{discrete probability}} \cdot \underbrace{f(c_{it} \mid d_{it}, x_{it}; \theta)}_{\text{conditional continuous density}} & \text{if } d_{it} \in \mathcal{D}_{\text{cont}}, \\
+    p(d_{it} \mid x_{it}; \theta) & \text{if } d_{it} \notin \mathcal{D}_{\text{cont}},
+  \end{cases}
+  \label{eq:ch16-lik-factor}
+\end{equation}
+where $\mathcal{D}_{\text{cont}} \subseteq \mathcal{D}$ is the set of discrete actions for which continuous choice data are observed (e.g., $\mathcal{D}_{\text{cont}} = \{1\}$ in the binary participation model).
+
+The discrete choice probability $p(d \mid x; \theta)$ is given by the logit formula~(\ref{eq:ch16-ccp}) evaluated at the $W(d, x; \theta)$ values from the solved model. The conditional continuous density $f(c \mid d, x; \theta)$ is derived from the policy function $c^*(d, x; \theta)$ and the distribution of any continuous shocks in the model. If the continuous choice is deterministic given $(d, x)$, the conditional law is a point mass at $c^*(d,x;\theta)$, not a regular density with respect to Lebesgue measure. Exact observations then constrain the policy. In practice, measurement error in $c$ or continuous unobservables in the continuous first-order condition are added to make the likelihood nondegenerate.
+
+With transition parameters estimated separately or calibrated, the conditional choice-and-continuous-outcome estimator solves:
+\begin{equation}
+  \hat\theta_{\text{cond}} = \arg\max_\theta \sum_{i=1}^N \sum_{t=1}^{T_i} \underbrace{\log \mathcal{L}_{it}(\theta)}_{\text{observed-outcome contribution}},
+  \label{eq:ch16-fiml}
+\end{equation}
+subject to the constraint that $c^*(d, x; \theta)$ and $V^*(x; \theta)$ are the solutions to the dynamic programming problem. For each candidate $\theta$, solve the finite-horizon model by backward induction, or the stationary model with a residual-checked iterative solver, before evaluating the likelihood. The nested fixed-point structure follows the Rust NFXP estimator (Chapter~\ref{ch:rust-bus-gold}). Its inner problem now solves the continuous and discrete choices jointly.
+
+Gradient-based optimization of this conditional objective requires derivatives of the likelihood with respect to $\theta$. These derivatives pass through the policy function $c^*(d, x; \theta)$ and the value function $V^*(x; \theta)$, both of which depend on $\theta$ through the Bellman equation\idx{bellman equation}. On a smooth solution branch with a nonsingular residual Jacobian, implicit differentiation supplies analytical gradients. Finite differences provide a direct implementation and validation route, with cost and accuracy determined by parameter dimension, step size and inner-solver tolerance.
+
+A two-step construction follows the CCP approach of Chapter~\ref{ch:ccp-policy-iteration}. Observed discrete actions and states supply estimates of $p(d \mid x)$ through supported state bins, sieves, or kernel regression. Given these first-stage probabilities $\hat p(d \mid x)$, the observed continuous choice conditional on $d_{it} = d$ supplies the additional first-order restriction:
+\begin{equation}
+  \underbrace{u_c(d,c_{it},x_{it};\theta)}_{\text{current marginal payoff}}+\beta E\!\left[V^*_{x'}(x_{i,t+1})\frac{\partial x_{i,t+1}}{\partial c_{it}}\mid x_{it},d,c_{it}\right]=0.
+  \label{eq:ch16-euler-moment}
+\end{equation}
+This pathwise derivative requires a differentiable transition representation with an exogenous innovation law; when the action changes the shock distribution, differentiate that distribution as well. At constraints, impose the corresponding Euler inequalities and complementary slackness.
+
+Hotz--Miller inversion alone recovers differences between discrete-action values, not the marginal continuation value needed in this Euler equation. A valid two-step construction must additionally recover continuous policies and the transition law and exploit model-specific policy-evaluation or finite-dependence restrictions. Additive discrete taste shocks do not create continuous outcome variation conditional on $(d,x)$; a nondegenerate hours likelihood needs a stated measurement-error or continuous-heterogeneity model.
+
+The expansion in \cref{eq:ch12-two-step-expansion} gives the variance expression for a $k$-dimensional second-stage estimating equation $g_i$, a nonsingular parameter derivative $A$, and first-stage influence $\varphi_{1i}$:
+\begin{equation}
+ \operatorname{Avar}(\sqrt n(\hat\theta-\theta_0))
+ =A^{-1}\operatorname{Var}(\underbrace{g_i+C\varphi_{1i}}_{\text{combined stage influence}})A^{-\top},
+ \label{eq:ch16-2step-avar}
+\end{equation}
+where $A$ is the parameter derivative and $C$ the nuisance derivative of the population estimating equation. For overidentified GMM, use its $k$-dimensional first-order conditions here; the raw moment derivative is generally rectangular. It includes same-sample covariance and is not generally the FIML variance plus a positive first-stage term. A cluster bootstrap must reestimate every stage.
+
+A full path likelihood adds the observed state-transition contributions to the choice and continuous-outcome terms. Transition parameters then enter both those contributions and continuation values. Under transition-payoff separability, supported state histories can instead estimate an exogenous process, such as AR(1) log wages or Markov productivity, in a preliminary step; its uncertainty must pass into the payoff estimates. Profiling transition parameters requires maximizing the full criterion over them at each payoff candidate. A misspecified transition law can distort continuation values and shift the population target of the payoff estimator.
+
+A practical likelihood implementation solves the household problem at each candidate, evaluates the observation likelihood, and updates the parameters. For stationary iteration, select the residual tolerance using discounting, likelihood sensitivity and the accuracy needed by the outer optimizer; no fixed value such as $10^{-8}$ is adequate for every specification. Finite-horizon backward induction instead requires quadrature, interpolation and envelope checks at each age. Measure warm-start solve costs at matched final residual and objective accuracy.

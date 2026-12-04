@@ -1,0 +1,66 @@
+\section{Chapter 06: Local solutions and determinacy}\label{answers:ch06}
+\begin{referenceanswer}{06.1}
+The resource identity is an additive relation in levels. Its first-order approximation is $\bar c\widehat c_t+\bar k\widehat k_{t+1}=\bar y\widehat y_t+(1-\delta)\bar k\widehat k_t$. Dividing by positive steady capital gives equation~\eqref{eq:06-ll-resource}. The additive identity retains the steady-state coefficient of each term. The installed stock on the right is current capital, and the purchased stock on the left becomes productive next period.
+
+For labor, log differentiation of $\frac{\psi}{1-n}=wc^{-\sigma}$ gives $\frac{\bar n}{1-\bar n}\widehat n=\widehat w-\sigma\widehat c$. Competitive wages imply $\widehat w=z+\alpha\widehat k-\alpha\widehat n$. Rearrangement yields equation~\eqref{eq:06-ll-labor}. The leisure coefficient comes from differentiating $-\log(1-n)$ with respect to log hours, which requires the chain factor $\bar n$.
+
+The gross saving return is $R=r+1-\delta$, and its first-order level change is the change in rental return. Its log deviation is $\frac{\bar r}{\bar R}\widehat r=\beta\bar r\widehat r$ because the stationary Euler equation gives $\beta\bar R=1$. Linearizing the product of next marginal utility and next return, taking conditional expectations, and subtracting the stationary equation yields equation~\eqref{eq:06-ll-euler}. Next production uses $k_{t+1}$, the capital chosen at $t$, so the next marginal product uses that same stock. Shifting it to $k_t$ would alter both the derivative equations and the timing of propagation.
+\end{referenceanswer}
+\begin{referenceanswer}{06.2}
+For $R>1$ and $q>0$, the characteristic polynomial is $p(\lambda)=\lambda^2-(R+1+q)\lambda+R$. Its values satisfy $p(0)=R>0$ and $p(1)=-q<0$. Continuity gives a root between zero and one. Since the leading coefficient is positive and the polynomial tends to positive infinity, another root exceeds one. A quadratic has exactly two roots counting multiplicity, so these intervals contain the two distinct real roots.
+
+Let the stable root be $\lambda_s$. The resource row of its eigenvector equation is $\lambda_s\widetilde k=R\widetilde k-\widetilde c$, so the stable policy slope is $\widetilde c=(R-\lambda_s)\widetilde k$. Inherited capital selects a point on this line through the consumption jump. A deviation from that line has a nonzero coefficient in the unstable eigendirection and is amplified by $\lambda_u^t$ with $\lambda_u>1$.
+
+The unstable explosion describes the local linear system. A nonlinear path may leave the neighborhood where that system is accurate before its numerical values become arbitrarily large. The calculation establishes why arbitrary initial consumption fails the nearby convergent-equilibrium boundary condition. For numerical evaluation, the stable root can be written as $\frac{2R}{R+1+q+\sqrt{(R+1+q)^2-4R}}$, obtained by rationalizing the smaller quadratic root. This avoids subtracting close positive numbers and supplies an independent arithmetic check of a matrix-based solution.
+\end{referenceanswer}
+\begin{referenceanswer}{06.3}
+The stable subspace is the span of $(0,1)'$. Its projection onto the predetermined state is zero, so the state projection matrix is singular. Every initial point on a bounded path must be a multiple of that vector. Therefore $x_0\ne0$ is incompatible with any bounded initial vector in the stated linear system. The inherited state cannot be represented in the stable subspace.
+
+When $x_0=0$, every initial jump $j_0$ gives a point $(0,j_0)'$ in the stable subspace and hence a bounded path, assuming its stable root has magnitude below one. The boundedness condition alone leaves an entire continuum of jumps. Thus one stable and one unstable root supplies the right dimensions and fails to connect the stable direction to the actual initial-state coordinate. Generic existence and uniqueness require an invertible projection as well.
+
+This example also distinguishes a small projection from a zero projection. A nearly horizontal or vertical stable basis can make the recovered policy numerically sensitive, depending on which coordinate is inherited. Rescaling coordinates changes numerical conditioning and should be assessed with economic units retained. It does not turn an exactly zero state projection into an invertible one. The rank condition is an economic initial-condition requirement; conditioning describes the sensitivity of its numerical use near that condition's failure.
+\end{referenceanswer}
+\begin{referenceanswer}{06.4}
+With zero pre-shock state, a unit innovation in column $j$ gives $s_0=Qe_j$. With later innovations set to zero, repeated transition gives $s_h=P^hQe_j$ and $d_h=HP^hQe_j$. The impact is $HQe_j$. In a scalar-shock notation the column selector can be omitted, giving the formulas in the question.
+
+If the technology transition is $z' =\rho z+\sigma_z\epsilon'$, a unit normalized innovation raises log productivity by $\sigma_z$. A change of $0.01$ in log productivity therefore multiplies the unit-normalized responses by $\frac{0.01}{\sigma_z}$ when $\sigma_z>0$. The scale of every variable must then be reported: one hundred times a log deviation is a first-order percentage deviation. A flow multiplier uses the baseline expenditure shares.
+
+For a deterministic derivative test, set future innovations to zero, evaluate the original nonlinear equations along a small state or impulse deviation, and halve that deviation. A correctly computed first-order rule leaves smooth leading residuals of quadratic order, giving approximately a fourfold reduction before arithmetic errors dominate. For an integrated stochastic Euler residual, scale both state deviations and conditional innovation standard deviations toward zero. Halving only the impulse with fixed future variance leaves omitted variance corrections that can persist at the deterministic point. The check must also verify that predetermined capital has zero impact loading, because current production cannot use capital selected after the shock.
+\end{referenceanswer}
+\begin{referenceanswer}{06.5}
+Define $D=\alpha+\frac{\bar n}{1-\bar n}>0$. Labor supply gives $\widehat n=\frac{\alpha\widehat k+z-\sigma\widehat c}{D}$. Substitute it into production and then resources. Collecting the capital, technology, and consumption terms yields
+\[
+ \widehat k'=a_k\widehat k+a_zz-b\widehat c,
+\]
+where the three coefficients are those displayed in the text. In particular, $b=\frac{\bar c}{\bar k}+\frac{\bar y}{\bar k}\frac{(1-\alpha)\sigma}{D}$. The first term is consumption's direct resource use. The second is the output loss from the induced reduction in hours. Both margins are present because labor is endogenous.
+
+Conjecture $\widehat c=p_k\widehat k+p_zz$. Capital coefficients are then $g_k=a_k-bp_k$ and $g_z=a_z-bp_z$. Rental coefficients are $r_k=\alpha-1+\frac{(1-\alpha)(\alpha-\sigma p_k)}{D}$ and $r_z=1+\frac{(1-\alpha)(1-\sigma p_z)}{D}$. Next conditional consumption and rental forecasts use capital $g_k\widehat k+g_zz$ and productivity $\rho z$. Matching coefficients in the Euler equation gives $\sigma p_k(g_k-1)=\beta\bar r r_kg_k$ and $\sigma[p_kg_z+p_z(\rho-1)]=\beta\bar r(r_kg_z+r_z\rho)$.
+
+An algebraic solver can find several roots of these coefficient equations. The economic nearby convergent branch requires $|g_k|<1$ and the exogenous assumption $|\rho|<1$, together with the original timing and rank requirements. Substituting the recovered coefficients into every linearized equation verifies the implementation. Branch selection uses stability and timing; derivative verification checks the linearization used to obtain the coefficient equations.
+\end{referenceanswer}
+\begin{referenceanswer}{06.6}
+Let $s_{t+1}=Ps_t+Q\epsilon_{t+1}$ with independent innovations of identity covariance and every eigenvalue of $P$ inside the unit circle. A stationary covariance satisfies $\Sigma=P\Sigma P'+QQ'$. Iterating this equation $H$ times gives
+\[
+ \Sigma=\sum_{j=0}^{H-1}P^jQQ'(P')^j+P^H\Sigma(P')^H.
+\]
+Stable powers converge to zero, so the last term vanishes and the sum converges to the infinite-series solution. This also proves uniqueness: the difference of two stationary solutions equals $P^H$ times itself times $(P')^H$ for every $H$, and therefore equals zero in the limit.
+
+With observables $d_t=Hs_t+v_t$ and measurement noise independent over time and of the state process, contemporaneous covariance is $H\Sigma H'+\Var(v_t)$. For positive lag $h$, future innovations are independent of $s_t$, so $\Cov(d_{t+h},d_t)=HP^h\Sigma H'$. Serially correlated or state-correlated measurement noise adds corresponding terms and changes these formulas.
+
+For orthogonal $U$, replacing $Q$ by $QU$ preserves $QQ'$. Standard Gaussian innovations are rotationally invariant, so the entire Gaussian observable law is unchanged under this replacement. Individual impulse-response columns become $HP^hQU$ and generally differ. Thus covariance fit can be compatible with different labeled shock directions unless economic restrictions fix the loading orientation. The rotation argument concerns normalized Gaussian innovations; non-Gaussian restrictions can supply additional information about independent components and require a separate analysis.
+\end{referenceanswer}
+\begin{referenceanswer}{06.7}
+Substitute the deterministic mode $y_t=v\lambda^t$ with nonzero vector $v$ into the system. Cancelling the common time factor gives $\lambda Av=Bv$, or $(\lambda A-B)v=0$. For a regular pencil this is the generalized eigenvalue equation. Singular leading $A$ can coexist with regular dynamic and static restrictions, so an explicit inverse of $A$ is not generally available.
+
+Under the given generalized Schur convention, set $y=Z\widetilde y$ and premultiply by $Q^*$. The transformed system is $S\widetilde y_{t+1}=T\widetilde y_t$. A diagonal scalar block has transition ratio $\frac{T_{ii}}{S_{ii}}$ when its denominator is nonzero. Larger real blocks or complex conjugate roots require the corresponding block eigenvalue treatment. For a zero denominator, classify the generalized root using the pencil and its regularity conditions.
+
+Reversing the pair to decompose $(B,A)$ reverses the ratio associated with the same dynamic mode. Its reciprocal can move a root from inside the unit circle to outside, so a sorting predicate written for one convention cannot be copied unchanged into the other. Deriving the transformed scalar equation identifies the right stability criterion. After selecting an invariant subspace and recovering the policy, substitute it into the original linearized equilibrium restrictions. That residual tests whether the decomposition was used with the correct convention, beyond the numerical accuracy of the decomposition itself.
+\end{referenceanswer}
+\begin{referenceanswer}{06.8}
+With both scales small, the stated expansion has leading terms $ah^2+b\eta^2$. Halving only $h$ gives $\frac{1}{4}ah^2+b\eta^2$ plus its remainder. Unless the variance term is negligible, the residual need not fall by four and can approach a nonzero order-$\eta^2$ value as $h$ approaches zero. Halving both scales gives $\frac{1}{4}(ah^2+b\eta^2)$ plus a correspondingly smaller remainder, so the leading residual scales quadratically in the joint perturbation.
+
+A deterministic validation can set $\eta=0$ and test state derivatives. A stochastic expected-Euler validation that retains future risk must account for the omitted risk correction. Reporting which experiment was run prevents a correct first-order derivative from being rejected for an unscaled second-order variance term. Close to machine precision, integration error and nonlinear-solver error can also mask the asymptotic rate, so the test should use a range where the leading truncation terms are detectable.
+
+For welfare comparisons driven by risk, the variance term can be part of the object of interest. A first-order policy with nonlinear utility includes some second-order curvature effects and can omit policy-constant and stochastic-mean effects of the same order. Tightening its linear solution tolerance changes numerical arithmetic and leaves those missing terms absent. A consistent higher-order expansion or a verified nonlinear solution is needed for the intended risk comparison. The choice follows from the policy estimand and approximation regime, with the stated expansion serving as a diagnostic for that choice.
+\end{referenceanswer}
+\answerexerciseslink{06}

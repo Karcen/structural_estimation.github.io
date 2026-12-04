@@ -1,0 +1,394 @@
+\chapter{First-price auctions and private information}
+\label{ch:auctions}
+\chaptercode{08}
+
+\section{Equilibrium bidding and latent values}
+\label{sec:ch08-opening}
+\label{sec:ch08-bid-as-choice}
+\label{sec:ch08-bidding-foc}
+\label{sec:ch08-uniform-benchmark}
+\label{sec:ch08-simulated-lab}
+
+
+\lettrine{B}{etween} 1982 and 1990, the United States Forest Service sold timber-harvesting contracts by first-price sealed-bid auction\idx{first-price auction} in two regions studied by \citet{HaileHongShum2003}.
+In each sale, logging and mill firms submitted sealed bids for the right to harvest timber on federal land, with the highest bidder winning the contract and paying its own bid. While the administrative auction file recorded every submitted bid, the number of participating bidders, the Forest Service appraisal, acreage, and other tract attributes, it never directly recorded each firm's private valuation of the harvest contract.
+
+The institution had two payment rules.
+In a lump-sum sale, a bidder offered a total payment for the tract and bore the risk that realized timber volume differed from the Forest Service estimate.
+In a scaled sale, firms bid unit prices and payment used the volume measured at harvest.
+The Forest Service conducted a pre-sale cruise of each tract, and firms could have private information about volume, costs, inventories, or downstream sales.
+Those details affect whether a private-values model is a defensible description of the auction.
+
+Suppose two timber sales both contain a bid of 75, but one auction attracts two bidders whereas the other attracts six. Because a bidder facing five rivals shades her bid less aggressively than a bidder facing only one rival, identical dollar bids submitted under different bidder counts reflect different underlying private values. The number written on the bid sheet is an equilibrium action in an incomplete-information game rather than a direct reading of willingness to pay.
+
+The Guerre-Perrigne-Vuong (GPV) inversion\idx{gpv inversion} recovers a private value from the bid distribution under a specific model of first-price bidding \citep{GuerrePerrigneVuong2000}.
+Related pseudo-value methods have been applied to the Forest Service records. A separate four-bidder laboratory uses artificial independent private values\idx{independent private values} (IPV) drawn from a uniform distribution, so equilibrium bids and recovered values can be compared with a known answer.\footnote{The institutional account comes from \citet{HaileHongShum2003}, who analyze lump-sum and scaled Forest Service auctions and build their tests from bid-based pseudo-values. The figure and calculations use the canonical auction implementation's four-bidder uniform IPV model and are labeled \textbf{Simulated data}.}
+
+Recovering the missing values begins with the bidders, their information, and the payment rule that produced each recorded bid. Index auctions by \(\ell=1,\ldots,L\).
+Auction \(\ell\) has \(n_\ell\) participating bidders, where \(n_\ell\) denotes the observed bidder count\idx{bidder count}.
+Bidder \(i\)'s private value is \(V_{i\ell}\), and the submitted bid is \(B_{i\ell}\).
+The researcher observes bids and bidder counts, along with auction covariates \(X_\ell\) when those records exist.
+
+\begin{assumption}[Symmetric risk-neutral IPV baseline]
+\label{ass:ch08-ipv}
+There are \(n\geq2\) bidders. Conditional on auction covariates and bidder count, values are independent and identically distributed with strictly increasing cumulative distribution function \(F\) and positive density \(f\) on an interval.
+Bidders are risk neutral, know their own values, know \(F\), and use the same strictly increasing pure bidding strategy \(b=s_n(v)\).
+The auction awards one object to the highest bidder at that bidder's bid.
+There is no binding reserve price\idx{reserve price} in the baseline.
+\end{assumption}
+
+The IPV assumption carries two restrictions.
+A bidder learns her own value before bidding, and another bidder's signal does not change that value.
+Independence says the values are independent conditional on the variables used to define a comparable auction.
+Symmetry says the same conditional value distribution\idx{value distribution} and strategy apply to all bidders in that group.
+
+The equilibrium concept is a symmetric, strictly increasing Bayes-Nash equilibrium\idx{bayes-nash equilibrium} of the incomplete-information first-price auction in \cref{ass:ch08-ipv}.
+Monotonicity links the rank of bids to the rank of values.
+It also lets the researcher use a bid distribution to learn about the value distribution.
+
+Conditioning defines the auction to which that distribution applies. A tract's public attributes can affect all bidders' values, while the payment rule changes which risks remain with the winner. Pooling records across those differences can make apparent bidder heterogeneity a consequence of auction composition. The private-values restriction is credible only relative to the information held fixed: the same observed bid can embody a different belief about timber volume or a different harvest-cost calculation when that information changes.
+
+Under these conditions, a unilateral bid change trades the payment conditional on winning against the probability of winning. Fix an auction with \(n\) bidders.
+Let \(G_n\) and \(g_n\) denote the equilibrium cumulative distribution function and density of an opponent's bid.
+A bidder with value \(v\) who submits \(b\) wins when all \(n-1\) opponents bid below \(b\).
+Expected profit is
+\begin{equation}
+  \Pi(b;v,n)
+  =\underbrace{(v-b)}_{\text{profit if won}}\underbrace{G_n(b)^{n-1}}_{\text{winning probability}}.
+  \label{eq:ch08-expected-profit}
+\end{equation}
+The first factor is profit conditional on winning.
+The second is the winning probability under conditional independence and symmetry.
+
+At an interior optimum, differentiation with respect to \(b\) gives
+\begin{equation}
+  -\underbrace{G_n(b)^{n-1}}_{\text{marginal payment cost}}
+  +\underbrace{(v-b)(n-1)G_n(b)^{n-2}g_n(b)}_{\text{marginal winning benefit}}
+  =0.
+  \label{eq:ch08-bid-foc}
+\end{equation}
+Divide by \(G_n(b)^{n-2}g_n(b)\) at points where both terms are positive.
+
+The result, followed by division by \(n-1>0\), is
+\[
+ -\frac{G_n(b)}{g_n(b)}+(v-b)(n-1)=0,
+ \qquad
+ v-b=\frac{G_n(b)}{(n-1)g_n(b)}.
+\]
+The conditions concern interior bids: a zero density or a boundary optimum would invalidate this particular first-order inversion.
+The bidder's value then satisfies
+\begin{equation}
+  v
+  =b+\underbrace{\frac{G_n(b)}{(n-1)g_n(b)}}_{\text{equilibrium bid shading}}.
+  \label{eq:ch08-gpv-inversion}
+\end{equation}
+
+The first term is the observed payment if the bidder wins.
+The fraction is the equilibrium markup of value over bid.
+The marginal winning probability is \((n-1)G_n(b)^{n-2}g_n(b)\). At a given CDF level, a greater density raises this margin and lowers the value-to-bid markup. Across different bid positions, both the CDF and density change, so the ratio in the inversion determines the shading.
+The bidder count enters the inversion directly.
+Pooling two-bidder and six-bidder auctions without conditioning on \(n\) changes the recovered object.
+
+The first-order condition balances the payment saved by lowering a bid against the lost chance of winning. A value is recovered because the bid distribution makes that second margin observable under the maintained game. The ratio of the CDF to the density measures how winning probability responds locally, conditional on the number of opponents. Recovering that ratio accurately is therefore a substantive part of estimating the value distribution. The bid alone carries neither margin: interpreting it as willingness to pay would omit the strategic adjustment that the auction rule creates.
+
+\begin{proposition}[Value recovery under the baseline model]
+\label{prop:ch08-value-recovery}
+Under \cref{ass:ch08-ipv}, suppose the symmetric equilibrium strategy is differentiable and strictly increasing.
+At every interior bid \(b\) with \(G_n(b)>0\) and \(g_n(b)>0\), the inverse equilibrium strategy is
+\[
+  s_n^{-1}(b)
+  =b+\frac{G_n(b)}{(n-1)g_n(b)}.
+\]
+\end{proposition}
+
+\begin{proof}
+Strict monotonicity makes a bid \(b\) equivalent to the value cutoff \(s_n^{-1}(b)\).
+The bid first-order condition in \cref{eq:ch08-bid-foc} holds at the equilibrium bid.
+Solving it for \(v\) gives \cref{eq:ch08-gpv-inversion}.
+\end{proof}
+
+The proposition identifies the value attached to an observed bid from the equilibrium bid distribution and the bidder count under the symmetric risk-neutral IPV assumptions in \cref{ass:ch08-ipv}.
+The inversion is not valid when the observed bids come from a different information structure or objective.
+
+A uniform-value example supplies both a bidding rule and a bid distribution, so the inverse can be checked against a known value. Let values be independent uniform draws on \([0,1]\).
+For a symmetric equilibrium with no binding reserve, the strategy is
+\begin{equation}
+  s_n(v)=\frac{n-1}{n}v.
+  \label{eq:ch08-uniform-bid}
+\end{equation}
+The formula can be derived from the same inversion. Monotonicity and uniform values imply \(G_n(s_n(v))=v\) for \(v\in(0,1)\). Differentiation gives \(g_n(s_n(v))s_n'(v)=1\). Substitution into \cref{eq:ch08-gpv-inversion} yields
+\[
+ \begin{aligned}
+ v&=s_n(v)+\frac{v s_n'(v)}{n-1},\\
+ \frac{d}{dv}\{v^{n-1}s_n(v)\}&=(n-1)v^{n-1},\\
+ v^{n-1}s_n(v)&=\int_0^v(n-1)t^{n-1}\,dt
+                  =\frac{n-1}{n}v^n.
+ \end{aligned}
+\]
+The lower boundary uses the zero value type's zero bid, with a finite continuous strategy there. Division by \(v^{n-1}>0\) gives \cref{eq:ch08-uniform-bid}; the zero type follows by continuity.
+
+The bid is below the value for every \(v>0\).
+As \(n\) grows, competition raises the bid toward the value.
+
+The strategy maps values into a uniform bid distribution on
+\([0,\frac{n-1}{n}]\).
+For an interior bid,
+\begin{equation}
+  G_n(b)=\frac{n}{n-1}b,
+  \qquad
+  g_n(b)=\frac{n}{n-1}.
+  \label{eq:ch08-uniform-bid-distribution}
+\end{equation}
+Substituting \cref{eq:ch08-uniform-bid-distribution} into \cref{eq:ch08-gpv-inversion} gives
+\[
+  b+\frac{b}{n-1}
+  =\frac{n}{n-1}b
+  =v.
+\]
+This identity is useful for testing code because every object is known.
+It says nothing about whether timber values are uniform or private.
+
+The benchmark also separates variation in values from variation in competition. With the value distribution held fixed, changing the bidder count changes the strategy and hence the entire bid distribution. Higher bids can then arise without higher underlying values. An empirical comparison across bidder counts must establish which value distribution is being held comparable before attributing differences in bids to competitive pressure. The same requirement governs a policy that attracts additional bidders.
+
+The four-bidder laboratory evaluates this identity directly before introducing estimated densities. The numerical inversion evaluates 120 values from \(0.01\) to \(1\) in the four-bidder uniform model.
+Equation \eqref{eq:ch08-uniform-bid} sets each equilibrium bid to \(0.75v\).
+The code then passes that bid through the analytic \(G_4\) and \(g_4\) in \cref{eq:ch08-uniform-bid-distribution}.
+The inversion returns the original value at every plotted point up to floating-point error.
+
+At \(v=0.40\), for example, the equilibrium bid is \(0.30\).
+The bid distribution has \(G_4(0.30)=0.40\) and \(g_4(0.30)=\frac{4}{3}\).
+The recovered value is
+\begin{equation}
+  0.30+\frac{0.40}{3(\frac{4}{3})}
+  =0.30+0.10
+  =0.40.
+  \label{eq:ch08-worked-number}
+\end{equation}
+The gap of 0.10 in this normalized example is bid shading\idx{bid shading}.
+There is no currency attached to the unit interval.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{../results/shared/auction_inversion.pdf}
+\caption{\textbf{Simulated data.} Equilibrium bidding and exact Guerre-Perrigne-Vuong inversion in a four-bidder uniform IPV teaching model. Values run from \(0.01\) to \(1\), bids satisfy \(b=0.75v\), and the analytic bid cumulative distribution function and density recover each value. The axes use normalized units.}
+\label{fig:ch08-auction-inversion}
+\end{figure}
+
+The figure is an algebra and implementation check.
+The observed object in an application would be the bid, not the private value on the horizontal axis.
+The value line is available here because the simulator created it.
+
+\section{Estimating a value distribution from auction records}
+\label{sec:ch08-estimation}
+\label{sec:ch08-inference}
+\label{sec:ch08-estimation-workshop}
+
+
+In a sample, the researcher does not know the bid distribution.
+For auctions with bidder count \(n\), an empirical cumulative distribution function estimates \(G_n\).
+A kernel density estimator estimates \(g_n\).
+At each observed bid \(B_{i\ell}\), the first-step pseudo-value\idx{pseudo-value} is
+\begin{equation}
+  \widehat V_{i\ell}
+  :=\underbrace{B_{i\ell}}_{\text{observed bid}}
+   +\underbrace{\frac{\widehat G_n(B_{i\ell})}
+   {(n-1)\widehat g_n(B_{i\ell})}}_{\text{estimated shading}}.
+  \label{eq:ch08-pseudo-value}
+\end{equation}
+The second step can estimate the distribution or density of these pseudo-values \citep{GuerrePerrigneVuong2000}.
+
+The density denominator makes the recovered values sensitive to bandwidth and support treatment. The workshop in \cref{sec:ch08-estimation-workshop} derives that sensitivity and sets out a bid-file and resampling protocol. With covariates, the researcher must also choose between estimating conditional distributions directly and homogenizing bids before pooling comparable auctions. Both approaches need overlap in bidder counts and covariates.
+
+The local test suite includes a kernel exercise with 2,500 simulated four-bidder auctions and seed 1101 under a uniform data-generating process (DGP).
+It evaluates only an interior range, uses a declared bandwidth, and requires mean absolute pseudo-value error below \(0.035\) with Pearson correlation above \(0.995\).
+Those thresholds measure implementation recovery under the artificial uniform-value DGP.\footnote{The canonical auction test suite retains the bandwidth, interior range, recovery thresholds, and seed.}
+
+Because the first-step distributions are estimated from auction records, the uncertainty calculation must retain the sampling structure of those records. Under the literal symmetric IPV baseline, bids are independent conditional on the auction covariates and bidder count because each is a deterministic function of an independent private value. Unobserved tract quality, common signals, or a broader sampling model can create dependence within an auction. An auction-level bootstrap preserves the complete bid vector and its covariates and remains appropriate when the independent sampled units are auctions. The resampling design should follow those assumptions explicitly.
+
+The auction count and bidder-count distribution determine how much independent information each group contains. Carrying that sampling structure through estimation means retaining complete bid vectors and repeating every estimated step when bootstrapping the final target.
+
+\input{chapters/ch08/estimation_workshop.tex}
+
+\section{Applying recovered values to a new auction rule}
+\label{sec:ch08-failure}
+\label{sec:ch08-entry}
+\label{sec:ch08-reserve}
+\label{sec:ch08-return}
+\label{sec:ch08-established}
+
+
+Equation \eqref{eq:ch08-gpv-inversion} rests on the payoff and winning probability in \cref{eq:ch08-expected-profit}.
+Several changes alter that first-order condition.
+
+With linear utility, a bidder maximizes expected profit. With concave utility, a bidder maximizes expected utility of profit. The first-order condition depends on the utility level and marginal utility of profit. Applying the risk-neutral inversion to these bids can attribute risk compensation to a different value distribution.
+
+Under common values, winning conveys information about the object's value.
+The event that every opponent submitted a lower bid changes the bidder's conditional expectation of value.
+The term \(v-b\) in \cref{eq:ch08-expected-profit} is no longer the right payoff object.
+\citet{HaileHongShum2003} use variation in bidder counts and pseudo-value distributions to test private-values implications in Forest Service auctions.
+Their scaled-sale results generally do not reject private values, while their lump-sum results provide mixed evidence against that model.
+
+Unobserved auction heterogeneity can make bids within an auction dependent even when bidder-specific values are conditionally independent.
+Bidder asymmetry changes both the winning probability and the inversion.
+Collusion replaces the competitive Bayes-Nash model.
+The identification results in \citet{AtheyHaile2002} spell out which auction records can distinguish several private- and common-values environments.
+
+A bandwidth adjustment cannot resolve these disagreements about the game. It changes the estimate of the bid density within a chosen probability model. Risk preferences, common information, and asymmetry change the equation that converts that density into a value. A sensitivity report should therefore distinguish smoothing choices from changes in the maintained payoff or information structure. The former concerns accuracy of the first-stage statistical object; the latter changes the economic interpretation of every recovered pseudo-value.
+
+The payoff and information restrictions also have to describe who reaches the bidding stage. The baseline treats the observed count \(n\) as fixed before values are drawn.
+In many auctions, firms decide whether to prepare a bid after learning something about their value or bidding cost.
+The set of submitted bids is then selected.
+
+The number of potential bidders must also be distinguished from the number of actual bidders, because a reserve price can deter low-value firms from entering. When participation depends on private information, the distribution of submitted bids differs from the population value distribution, so entry must either be modeled explicitly or conditioned on information that makes participation exogenous to the private-value innovation. In timber sales, for example, preparing a tract bid can require inspecting timber, assessing harvest costs, and checking mill capacity; an empirical study must decide which covariates belong in values and which shift entry separately, a participation stage absent from the local uniform code.
+
+The distinction between potential and actual bidders carries into a reserve experiment. With a fixed set of potential bidders and values drawn before the participation cutoff, the model can recompute which types submit bids and what the surviving types pay. If firms decide whether to acquire information or incur preparation costs, the reserve also changes that earlier decision. The submitted-bid distribution then reflects both the value distribution and selection into the auction. A counterfactual that treats the observed bidder count as unchanged answers a conditional auction question, while an entry policy needs a model for the firms absent from the bid file.
+
+A reserve intervention makes the distinction between potential bidders and selected submitted bids consequential for both payments and no-sale outcomes. Suppose a seller changes the reserve price from \(r\) to \(r'\).
+A counterfactual under the IPV model must recompute bidding or participation under the new rule.
+The seller's unconditional revenue is
+\begin{equation}
+  \mathcal R(r)
+  :=\E\left[
+    \underbrace{\ind\{V_{(n)}\geq r\}}_{\text{sale event}}
+    \times \text{winner payment under }r
+  \right],
+  \label{eq:ch08-unconditional-revenue}
+\end{equation}
+where \(V_{(n)}\) is the highest value.
+Reporting the winning bid only among sold objects drops the no-sale event.
+
+For independent uniform values, the probability of sale is
+\begin{equation}
+  \Prb(V_{(n)}\geq r)=1-\underbrace{r^n}_{\text{no-sale probability}}.
+  \label{eq:ch08-uniform-sale-probability}
+\end{equation}
+A higher reserve raises payment in some sold auctions and increases the chance of no sale.
+The revenue curve can therefore be flat near its maximum even when the point estimate of the maximizing reserve is sharp.
+
+The test suite simulates 120,000 four-bidder auctions under seed 777; at \(r=0.45\), it checks simulated sale frequency against \(1-0.45^4\), verifies that sold-auction payments meet or exceed the reserve, and finds higher mean unconditional revenue than under a zero reserve—a counterfactual inside the uniform IPV DGP rather than a reserve recommendation for the Forest Service. Welfare analysis likewise extends beyond seller revenue: allocative efficiency compares the winner with the highest-value bidder, while entry costs, unsold timber, harvest timing, and conservation value require separate terms, so revenue and welfare should be reported in separate rows.
+
+Check whether estimation choices materially change the outcomes used to choose a reserve. The sale probability uses the value CDF at the reserve. Expected payment uses both the participating tail and the new bidding rule. An estimated median can be stable while either of those policy objects is sensitive to thin support or trimming. Showing the full revenue curve, the no-sale probability, and the allocated value makes the source of a recommendation visible. A flat curve can support several similar revenue outcomes even when the estimated reserve itself moves substantially.
+
+
+A Forest Service reserve recommendation must return to the terms of the sale. Lump-sum and scaled payments allocate volume risk differently; tract cruises supply public information; preparation costs can select the firms that bid. Those details determine whether the recovered distribution describes private values for a fixed bidder population or a more complicated selected information game. The uniform laboratory supplies an exact benchmark for inversion and equilibrium adjustment, while the observed sale requires evidence for the assumptions that give those operations an economic meaning.
+
+\section{Exercises}\label{exercises:ch08}
+\label{sec:ch08-exercises}
+
+
+\subsection*{Interpretation}
+
+
+  \begin{exercise}\label{ex:ch08:01}
+ Explain why a bid of 75 need not imply the same value in auctions with two and six bidders.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch08:02}
+ Name the assumptions that turn \(G_n(b)^{n-1}\) into the winning probability in \cref{eq:ch08-expected-profit}.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch08:03}
+ Compare a lump-sum timber sale with a scaled sale. Which information-structure concern changes, and which concerns remain?
+
+\end{exercise}
+\begin{exercise}\label{ex:ch08:04}
+ Explain why a precise bid density estimate around the modal bid need not make tail pseudo-values precise.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch08:05}
+ Distinguish potential bidders, actual bidders, and bids above a reserve. Which count belongs in the baseline inversion?
+
+\end{exercise}
+
+
+\subsection*{Derivations}
+
+
+  \begin{exercise}\label{ex:ch08:06}
+ Differentiate \cref{eq:ch08-expected-profit} and derive \cref{eq:ch08-gpv-inversion}. State every division that requires an interior-support condition.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch08:07}
+ Verify that \cref{eq:ch08-uniform-bid} is a symmetric equilibrium when values are uniform on \([0,1]\).
+
+\end{exercise}
+\begin{exercise}\label{ex:ch08:08}
+ Derive \cref{eq:ch08-uniform-bid-distribution} from the monotone bidding strategy.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch08:09}
+ Reproduce the numerical calculation in \cref{eq:ch08-worked-number} for \(v=0.20\) and \(v=0.80\).
+
+\end{exercise}
+\begin{exercise}\label{ex:ch08:10}
+ Derive \cref{eq:ch08-uniform-sale-probability}.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch08:11}
+ Replace risk neutrality with differentiable utility \(u(v-b)\). Derive the modified first-order condition and identify the term absent from the GPV inversion.
+
+\end{exercise}
+
+
+\subsection*{Computation and reproducibility}
+
+
+  \begin{exercise}\label{ex:ch08:12}
+ Run the auction test suite. For each test, state whether it checks an exact identity, a finite-sample approximation, or a simulated counterfactual. 
+
+\end{exercise}
+\begin{exercise}\label{ex:ch08:13}
+ Reproduce \cref{fig:ch08-auction-inversion}. Verify a maximum absolute recovery discrepancy below \(10^{-12}\) using the analytic bid CDF and density.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch08:14}
+ Simulate 2,500 auctions using seed 1101. Plot pseudo-value error against bid rank and explain why the test evaluates an interior range.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch08:15}
+ Repeat the kernel exercise over a declared bandwidth grid. Report mean absolute error, tail error, and the fraction of observations trimmed for each bandwidth.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch08:16}
+ Resample bids independently and then resample whole auctions. Compare the two uncertainty estimates for one quantile of the pseudo-value distribution.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch08:17}
+ Reproduce the reserve simulation with seed 777. Report sale probability, revenue conditional on sale, and unconditional revenue in separate columns.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch08:18}
+ Add an entry cost and let bidders enter after seeing their value. Show through simulation how applying the baseline inversion to submitted bids changes the recovered distribution.
+
+\end{exercise}
+
+
+\subsection*{Model assessment}
+
+
+  \begin{exercise}\label{ex:ch08:19}
+ Draft an evidence table for a timber application. Include the source for the auction rule, observed bidder counts, reserve enforcement, bidder identities, and tract covariates. Leave unsupported cells blank.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch08:20}
+ Design one empirical implication that could distinguish private values from common values using bidder-count variation. State why the comparison would fail if bidder counts were endogenous.
+
+\end{exercise}
+
+
+\chapteranswers{08}
+
+\section{Notes and further reading}
+\label{sec:ch08-reading}
+
+
+\citet{GuerrePerrigneVuong2000} turn the first-price equilibrium condition into a two-step nonparametric estimator. Its attraction is the recovery of a latent value distribution from observable bids without fixing a parametric value family. The payoff and information assumptions remain essential: flexibility in the density estimate does not provide flexibility about the game that generated it.
+
+The payment rule changes the recovery problem. In a second-price sealed-bid auction, the highest bidder wins and pays the highest opposing bid, denoted by \(h\). For a bidder with known private value \(v\), winning gives \(v-h\): it is desirable when \(h<v\) and undesirable when \(h>v\). Bidding \(b=v\) implements that decision for every opposing bid, and indifference at equality makes truthful bidding weakly dominant \citep{Vickrey1961}. In an ideal continuous-price English auction with the same private-value environment and no reserve, bidders exit at their values; the highest-value bidder wins at the second-highest value. A descending-price Dutch auction instead makes the first accepted price the payment, preserving the first-price bidder's payment--winning-probability trade-off. Thus the first-price GPV shading correction is not applied to truthful second-price bids or English exit values.
+
+With correlated private values, the first-price winning probability must be conditioned on the bidder's own information. With common or interdependent values, English-auction exits can additionally reveal information about the winner's payoff. The simple private-value comparison then needs the information and equilibrium restrictions appropriate to that format \citep{AtheyHaile2002}.
+
+\citet{AtheyHaile2002} examine what different auction records identify across private- and common-values models. Their identification question precedes the bandwidth question because the content of the bid file determines which latent objects can be recovered. \citet{HaileHongShum2003} bring bid-based pseudo-values and bidder-count variation to U.S. Forest Service timber auctions. The contrast between scaled and lump-sum payment rules connects the information model to the risk borne by a winning bidder.
+
+
+The local repository supplies a uniform IPV implementation, the estimation workshop, and a closed-form reserve benchmark. The original timber bid files are not included. 

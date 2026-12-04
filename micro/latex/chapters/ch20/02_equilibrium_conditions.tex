@@ -1,0 +1,89 @@
+A household decides when to consume, a firm decides when to reset its price, and the central bank reacts to inflation and activity. The model below derives their conditions with explicit timing; the empirical checkpoint later uses a declared reduced three-equation version.
+\begin{equation}
+\E_t\bigl[f(y_{t+1},y_t,y_{t-1},\varepsilon_t;\theta)\bigr]=0,
+\label{eq:dsge-nonlinear-system}
+\end{equation}
+where $y_t$ includes controls, endogenous states and prices, and $\varepsilon_t$ are structural shocks.
+
+\begin{definition}[Structural shocks]
+\label{def:dsge-shock}
+Structural shocks are innovations in model primitives that are given economic meaning and a stochastic process, such as technology, preference, markup, or policy shocks. If every equation freely adds a highly persistent residual, the model may fit well but weakens the cross-equation structural restrictions.
+\end{definition}
+
+A representative household maximizes
+\begin{equation}
+\E_0\sum_{t=0}^\infty\beta^t\left[\underbrace{\frac{c_t^{1-\gamma}}{1-\gamma}}_{\text{consumption utility}}-\underbrace{\chi\frac{n_t^{1+\varphi}}{1+\varphi}}_{\text{labor disutility}}\right],
+\label{eq:dsge-household-utility}
+\end{equation}
+where $c_t$ is consumption, $n_t$ labor supply, $\beta$ the discount factor, $\gamma$ relative risk aversion (inverse intertemporal elasticity), $\varphi$ the inverse Frisch elasticity, and $\chi$ scales disutility of work. The budget constraint equates consumption and bond purchases $\frac{B_{t+1}}{P_t}$ with labor income $w_t n_t$, bond payoff $\frac{(1+i_{t-1})B_t}{P_t}$ and dividends $d_t$. First-order conditions give $c_t^{-\gamma}=\lambda_t$, $\chi n_t^\varphi=\lambda_t w_t$ and $\lambda_t=\beta(1+i_t)\E_t[\frac{\lambda_{t+1}}{1+\pi_{t+1}}]$, where $\lambda_t$ is the marginal utility of consumption and $\pi_t \equiv \frac{P_t - P_{t-1}}{P_{t-1}}$ is the inflation rate. Combining the first and third gives the consumption Euler equation:
+\begin{equation}
+\underbrace{c_t^{-\gamma}}_{\text{current marginal utility}} = \underbrace{\beta(1+i_t)\E_t\left[\frac{c_{t+1}^{-\gamma}}{1+\pi_{t+1}}\right]}_{\text{discounted marginal payoff from saving}}.
+\label{eq:dsge-euler}
+\end{equation}
+
+Combining the first two gives the labor supply condition:
+\begin{equation}
+\chi n_t^\varphi = c_t^{-\gamma} w_t.
+\label{eq:dsge-labor-supply}
+\end{equation}
+
+A continuum of monopolistically competitive firms indexed by $j\in[0,1]$ produce differentiated goods with
+\begin{equation}
+y_t(j) = \underbrace{A_t}_{\text{technology}} \underbrace{n_t(j)}_{\text{labor input}},
+\label{eq:dsge-production}
+\end{equation}
+where aggregate technology follows
+\begin{equation}
+\log A_t = \underbrace{\rho_a \log A_{t-1}}_{\text{persistent technology}} + \underbrace{\varepsilon_t^a}_{\text{technology innovation}}, \quad \varepsilon_t^a \sim \mathcal{N}(0,\sigma_a^2).
+\label{eq:dsge-technology-process}
+\end{equation}
+
+Firms set prices subject to \citet{Calvo1983} rigidity\idx{calvo pricing}: each period, a fraction $1-\xi_p$ of firms can re-optimize their price, and a fraction $\xi_p$ keep their price unchanged. A firm that can adjust in period $t$ chooses $P_t^*(j)$ to maximize expected discounted real profits
+\begin{equation}
+\E_t\sum_{k=0}^\infty \underbrace{(\beta\xi_p)^k \Lambda_{t,t+k}}_{\text{discount and survival}}\left[\underbrace{\frac{P_t^*(j)}{P_{t+k}}y_{t+k}(j)}_{\text{real revenue}} - \underbrace{w_{t+k}n_{t+k}(j)}_{\text{wage bill}}\right],
+\label{eq:dsge-firm-objective}
+\end{equation}
+where $\Lambda_{t,t+k}=(\frac{c_{t+k}}{c_t})^{-\gamma}$ is the marginal-utility ratio, with discounting already included in $(\beta\xi_p)^k$, and demand is $y_{t+k}(j) = (\frac{P_t^*(j)}{P_{t+k}})^{-\epsilon}Y_{t+k}$ with labor demand $n_{t+k}(j) = \frac{y_{t+k}(j)}{A_{t+k}}$.
+
+Differentiating the date-$t+k$ profit term with respect to $P_t^*(j)$, accounting for its effect on demand, gives the first-order condition
+\begin{equation}
+\E_t\sum_{k=0}^\infty (\beta\xi_p)^k \Lambda_{t,t+k} y_{t+k}(j) \left[\underbrace{\frac{P_t^*(j)}{P_{t+k}}}_{\text{relative reset price}} - \underbrace{\frac{\epsilon}{\epsilon-1}\frac{w_{t+k}}{A_{t+k}}}_{\text{desired markup price}}\right] = 0.
+\label{eq:dsge-firm-foc}
+\end{equation}
+Exercise~\ref{ex:ch20:24} works through that derivative and the pricing log-linearization.
+
+Because all re-optimizing firms face the same problem, they choose the same price: $P_t^*(j) = P_t^*$. The aggregate price level evolves as
+\begin{equation}
+P_t = \left[\underbrace{(1-\xi_p)(P_t^*)^{1-\epsilon}}_{\text{reset-price component}} + \underbrace{\xi_p P_{t-1}^{1-\epsilon}}_{\text{unchanged-price component}}\right]^{\frac{1}{1-\epsilon}}.
+\label{eq:dsge-price-aggregation}
+\end{equation}
+
+To obtain the first-order pricing equation, maintain $0<\xi_p<1$, $0<\beta<1$, $\epsilon>1$ and a symmetric zero-inflation steady state. Write $p_t=\log P_t$, $p_t^*=\log P_t^*$ and $q_t=p_t^*-p_t$. Log-linearized price aggregation gives $p_t=(1-\xi_p)p_t^*+\xi_p p_{t-1}$; with $\pi_t$ equal to the log price change to first order, rearranging yields $\xi_p\pi_t=(1-\xi_p)q_t$. The steady-state bracket in \eqref{eq:dsge-firm-foc} is zero, so first-order changes in the outside weights drop out, and substituting $q_t=\frac{\xi_p}{1-\xi_p}\pi_t$ and its next-period counterpart into the linearized recursion gives the New Keynesian Phillips Curve\idx{new keynesian phillips curve} (NKPC)
+\begin{equation}
+\pi_t = \underbrace{\beta\E_t[\pi_{t+1}]}_{\text{expected future inflation}} + \underbrace{\kappa \widehat{mc}_t}_{\text{current marginal-cost pressure}},
+\label{eq:dsge-nkpc}
+\end{equation}
+where $\widehat{mc}_t$ is the log-deviation of real marginal cost from steady state, and $\kappa \equiv \frac{(1-\xi_p)(1-\beta\xi_p)}{\xi_p}$ is the slope coefficient. Real marginal cost is $mc_t = \frac{w_t}{A_t}$, which from \eqref{eq:dsge-labor-supply} depends on consumption and labor. Exercise~\ref{ex:ch22:05} derives the slope from the linearized pricing condition and builds the pricing recursion in detail; Exercise~\ref{ex:ch20:24} carries the steady state and the linearized system through to its state-space form.
+
+The central bank follows a Taylor rule\idx{taylor rule}:
+\begin{equation}
+i_t = \underbrace{\rho_i i_{t-1}}_{\text{rate inertia}} + \underbrace{(1-\rho_i)\left[\bar{i} + \phi_\pi(\pi_t - \bar{\pi}) + \phi_y \widehat{y}_t\right]}_{\text{systematic policy response}} + \varepsilon_t^m,
+\label{eq:dsge-taylor-rule}
+\end{equation}
+where $\widehat y_t\equiv\log(\frac{y_t}{\bar y})$ is output relative to its steady state, $\rho_i$ captures interest rate smoothing, and $\varepsilon_t^m \sim \mathcal{N}(0,\sigma_m^2)$ is a monetary policy shock.
+
+In the basic linear rule without output feedback or inertia, the Taylor principle\idx{taylor principle} is $\widetilde\phi_\pi>1$ in gross-rate log coordinates, or $\phi_\pi>1+\bar i$ in the net-rate units above; Section~\ref{sec:dsge-linearization} derives that rescaling. The familiar shorthand $\phi_\pi>1$ presumes normalized rate deviations or a negligible steady-state rate. With output feedback or inertia, check determinacy against the complete rational-expectations system.
+
+Goods market clearing equates output with household consumption, $y_t=c_t$, and labor market clearing aggregates firms' labor demand, $n_t=\int_0^1 n_t(j)\,dj$. Aggregating production across firms and using Calvo pricing gives $y_t=A_t n_t\cdot s_t^{\mathrm{disp}}$, where $s_t^{\mathrm{disp}} \equiv [\int_0^1 (\frac{P_t(j)}{P_t})^{-\epsilon}\,dj]^{-1}$ captures price dispersion (equal to 1 in zero-inflation steady state).
+
+An equilibrium consists of allocations $\{c_t,n_t,y_t\}$, prices $\{w_t,\pi_t,i_t\}$ and technology $\{A_t\}$ satisfying household optimality in \eqref{eq:dsge-euler} and \eqref{eq:dsge-labor-supply}, firm pricing in \eqref{eq:dsge-nkpc}, the policy rule \eqref{eq:dsge-taylor-rule}, the technology process \eqref{eq:dsge-technology-process} and goods, labor and aggregate production clearing.
+
+The structural parameter vector is
+\begin{equation}
+\boldsymbol\vartheta=(\beta,\gamma,\varphi,\chi,\xi_p,\epsilon,\rho_i,\phi_\pi,\phi_y,\rho_a,\sigma_a,\sigma_m).
+\label{eq:dsge-parameters}
+\end{equation}
+
+The discount factor can be calibrated from the steady-state interest rate through $\beta = \frac{1}{1+\bar{r}}$. The preference parameters connect the aggregate equations to microeconomic evidence, with $\gamma \in [1, 5]$ and $\varphi \in [0.5, 4]$ suggested by the consumption and labor studies summarized here.
+
+The Calvo parameter $\xi_p$ governs price stickiness: $\xi_p=0$ gives flexible prices, $\xi_p=0.75$ an average adjustment interval of 4 quarters, and survey evidence suggests $\xi_p \in [0.5, 0.85]$. The Taylor coefficients $\phi_\pi, \phi_y$ govern the policy response, which \citet{ClaridaGaliGertler2000} compare across policy regimes; an illustrative prior can center $\phi_\pi$ at 1.5 with alternatives up to 2.5. Technology persistence satisfies $\rho_a \in [0.9, 0.99]$, and $\sigma_a, \sigma_m$ are the shock standard deviations.

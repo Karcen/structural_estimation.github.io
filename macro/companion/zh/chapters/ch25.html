@@ -1,0 +1,269 @@
+<!doctype html>
+
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="宏观经济学结构估计教材：正文、习题、参考答案与 Python 交互实验。"><title>企业动态、资源错配与环境政策 | 宏观经济学中的结构估计</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="../../assets/vendor/katex/katex.min.js"></script><script defer src="../../assets/locale.js"></script><script defer src="../../assets/reader.js"></script>
+</head><body class="reader-page" data-chapter="25"><a class="skip-link" href="ch25.html#main">跳至正文</a>
+<header class="mobile-bar"><button class="icon-button" data-open-nav aria-controls="reading-sidebar" aria-expanded="false">目录</button><a href="../index.html">宏观经济学</a><a href="../../../interactive_html/index.html?lang=zh">课程</a><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch25.html">English</a></header>
+<aside class="reading-sidebar" id="reading-sidebar" aria-label="教材导航">
+  <div class="sidebar-top"><a class="book-home" href="../index.html">宏观经济学中的 <br><span>结构估计</span></a><button class="nav-close icon-button" type="button" data-close-nav aria-label="关闭教材导航">×</button></div>
+  <div class="sidebar-language"><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch25.html">English</a></div><label class="nav-search-label" for="nav-search">查找章节</label><input class="nav-search" id="nav-search" type="search" placeholder="章名或篇名" autocomplete="off" data-nav-search>
+  <p class="visually-hidden" role="status" data-nav-status></p><nav class="chapter-navigation" aria-label="章节"><details class="nav-part"><summary>问题、测量与均衡</summary><ol><li data-nav-item data-search="Structural questions and policy experiments Questions, measurement, and equilibrium 结构问题与政策实验 问题、测量与均衡 结构研究的对象 一个财政实验的完整推导 为什么均衡观测需要识别限制 从证据到估计后的实验 闭合政策预算与选择证据 数值工作坊：先恢复参数，再进行应用 延伸阅读 习题 参考文献"><a href="ch01.html"><span class="nav-number">01</span><span>结构问题与政策实验</span></a></li><li data-nav-item data-search="Macroeconomic data and measurement Questions, measurement, and equilibrium 宏观数据与测量 问题、测量与均衡 模型的核算边界 存量、流量与时间单位 构造的状态：资本与生产率 观测方程是一种统计模型 趋势、周期与信息日期 数值工作坊：测量审计 延伸阅读 习题 参考文献"><a href="ch02.html"><span class="nav-number">02</span><span>宏观数据与测量</span></a></li><li data-nav-item data-search="Growth and dynamic optimization Questions, measurement, and equilibrium 增长与动态优化 问题、测量与均衡 资源、增长与收敛 最优储蓄与无穷远处的边界 递归选择与精确解 增长、税收与平稳数量的识别内容 连续时间与数值步长 数值工作坊：三项独立求解核对 延伸阅读 习题 参考文献"><a href="ch03.html"><span class="nav-number">03</span><span>增长与动态优化</span></a></li><li data-nav-item data-search="Competitive equilibrium, welfare, and generations Questions, measurement, and equilibrium 竞争均衡、福利与世代 问题、测量与均衡 竞争交易与资源核算 私人状态与递归一致性 效率、社会权重与福利单位 有限寿命、储蓄与代际政策 分配归宿与政策总体 数值工作坊：均衡与世代核算 延伸阅读 习题 参考文献"><a href="ch04.html"><span class="nav-number">04</span><span>竞争均衡、福利与世代</span></a></li><li data-nav-item data-search="Uncertainty and recursive macroeconomics Questions, measurement, and equilibrium 不确定性与递归宏观经济学 问题、测量与均衡 信息、可容许计划与充分状态 概率转移与平稳风险 状态依存选择、资产价格与保险 贝尔曼迭代与数值证书 精确增长、预防性储蓄与可观测风险 数值工作坊：已知答案的期望计算 延伸阅读 习题 参考文献"><a href="ch05.html"><span class="nav-number">05</span><span>不确定性与递归宏观经济学</span></a></li></ol></details><details class="nav-part"><summary>宏观经济模型求解</summary><ol><li data-nav-item data-search="Local solutions and determinacy Solving macroeconomic models 局部解与均衡确定性 宏观经济模型求解 时序、稳态与导数单位 稳定路径与投影条件 广义矩阵束 RBC 政策与归一化脉冲反应 可观测矩与近似阶数 数值工作坊：先求解，再检验近似 延伸阅读 习题 参考文献"><a href="ch06.html"><span class="nav-number">06</span><span>局部解与均衡确定性</span></a></li><li data-nav-item data-search="Global methods and endogenous grids Solving macroeconomic models 全局方法与内生网格 宏观经济模型求解 储蓄问题与数值定义域 近似、政策评价与政策改进 内生节点与借贷约束分支 条件风险与期望精度 决策误差与估计误差 数值工作坊：控制精度的方法比较 延伸阅读 习题 参考文献"><a href="ch07.html"><span class="nav-number">07</span><span>全局方法与内生网格</span></a></li><li data-nav-item data-search="Transition paths and occasionally binding constraints Solving macroeconomic models 转移路径与偶尔绑定约束 宏观经济模型求解 宣布、继承状态与实验 有限边值问题与尾部 打靶法、稀疏系统与延续法 不可逆性与资本边际价值 互补区域、识别与价格 数值工作坊：求解路径与不等式 延伸阅读 习题 参考文献"><a href="ch08.html"><span class="nav-number">08</span><span>转移路径与偶尔绑定约束</span></a></li></ol></details><details class="nav-part"><summary>识别与统计推断</summary><ol><li data-nav-item data-search="Identification in structural macroeconomics Identification and statistical inference 结构宏观经济学中的识别 识别与统计推断 识别的对象是观测规律 联立决定的财政例子 完整的观测等价 局部导数与弱信息 弱识别与矩反演置信集合 测量、冲击与政策不变性 Python 工作坊：诊断脊线 延伸阅读 习题 参考文献"><a href="ch09.html"><span class="nav-number">09</span><span>结构宏观经济学中的识别</span></a></li><li data-nav-item data-search="Calibration, GMM, and simulated moments Identification and statistical inference 校准、广义矩估计与模拟矩 识别与统计推断 校准是一个经济逆问题 从经济限制到 GMM 模拟矩方法 间接推断与目标选择 Python 实践：受控的矩实验 用最小距离法匹配脉冲响应 RBC与新凯恩斯模型的受控比较 延伸阅读 习题 参考文献"><a href="ch10.html"><span class="nav-number">10</span><span>校准、广义矩估计与模拟矩</span></a></li><li data-nav-item data-search="State-space models and the Kalman likelihood Identification and statistical inference 状态空间模型与卡尔曼似然 识别与统计推断 从均衡动态到测量 预测与高斯条件分布 新息似然 预测及预测不确定性的来源 平滑使用完整样本 Python实践：似然与学习检验 延伸阅读 习题 参考文献"><a href="ch11.html"><span class="nav-number">11</span><span>状态空间模型与卡尔曼似然</span></a></li><li data-nav-item data-search="Maximum likelihood and frequentist uncertainty Identification and statistical inference 最大似然与频率学派不确定性 识别与统计推断 最大化的是哪个概率模型？ 结构模型的求逆需要雅可比 寻找并核对最大值 剖面、边界与自助法推断 嵌套求解与约束估计 Python实践：可复现的恢复研究 延伸阅读 习题 参考文献"><a href="ch12.html"><span class="nav-number">12</span><span>最大似然与频率学派不确定性</span></a></li><li data-nav-item data-search="Bayesian estimation and posterior diagnostics Identification and statistical inference 贝叶斯估计与后验诊断 识别与统计推断 后验及其经济支撑集 先验、单位与变换 从后验比率得到Metropolis–Hastings 预测检验与识别 后验政策分析与模型证据 边际似然的精确先验宽度实验 Python实践：从精确后验到RBC后验 延伸阅读 习题 参考文献"><a href="ch13.html"><span class="nav-number">13</span><span>贝叶斯估计与后验诊断</span></a></li><li data-nav-item data-search="Nonlinear filtering and particle methods Identification and statistical inference 非线性滤波与粒子方法 识别与统计推断 超出高斯分布的滤波问题 重要性采样与序贯权重 无偏似然与有偏对数似然 非线性详例：随机波动率 固定样本下的粒子对数似然方差测量 粒子参数估计与平滑 Python实践：非线性估计之前的精确基准 延伸阅读 习题 参考文献"><a href="ch14.html"><span class="nav-number">14</span><span>非线性滤波与粒子方法</span></a></li></ol></details><details class="nav-part"><summary>结构宏观经济应用</summary><ol><li data-nav-item data-search="An estimated real business cycle model Structural macroeconomic applications 一个估计的真实经济周期模型 结构宏观经济应用 经济实验及其来源 稳态与增长约定 推导局部解 测量、恢复与识别 Python实践：求解、模拟、估计与评估 恢复与历史预测的数值证据 使用模拟测量的最大似然 独立模拟样本的后验 观测测量与留出预测 延伸阅读 习题 参考文献"><a href="ch15.html"><span class="nav-number">15</span><span>一个估计的真实经济周期模型</span></a></li><li data-nav-item data-search="New Keynesian models and monetary policy Structural macroeconomic applications 新凯恩斯模型与货币政策 结构宏观经济应用 RBC均衡框架的扩展 价格设定与菲利普斯曲线 政策规则与局部均衡确定性 什么识别货币政策参数？ 政策比较、福利与利率下限 Python实践：系数、根与干预 实践：估计简化三方程系统 延伸阅读 习题 参考文献"><a href="ch16.html"><span class="nav-number">16</span><span>新凯恩斯模型与货币政策</span></a></li><li data-nav-item data-search="Fiscal policy and the composition of public spending Structural macroeconomic applications 财政政策与公共支出构成 结构宏观经济应用 财政实验及其核算 偏好与公共服务价值 搜寻、工资支出与匹配剩余 可比乘数与再配置 教学经济中的生产性投资 识别与Python执行 延伸阅读 习题 参考文献"><a href="ch17.html"><span class="nav-number">17</span><span>财政政策与公共支出构成</span></a></li><li data-nav-item data-search="Deterministic policy experiments and Japan Structural macroeconomic applications 确定性政策实验与日本 结构宏观经济应用 历史实验、信息与继承状态 家庭价值、工时与税收日期 匹配流量、职位销毁与议价 作为双边界均衡的转移 定义并解释政策比较 Python执行与转移检验 延伸阅读 习题 参考文献"><a href="ch18.html"><span class="nav-number">18</span><span>确定性政策实验与日本</span></a></li><li data-nav-item data-search="Growth, development, and business cycle accounting Structural macroeconomic applications 增长、发展与经济周期核算 结构宏观经济应用 生产边界与残差生产率 增长与发展分解 投资价格与安装资本 原型楔子与条件实验 测量与机制评估 Python 执行与独立核算检查 延伸阅读 习题 参考文献"><a href="ch19.html"><span class="nav-number">19</span><span>增长、发展与经济周期核算</span></a></li><li data-nav-item data-search="Search, matching, and labor market estimation Structural macroeconomic applications 搜寻、匹配与劳动市场估计 结构宏观经济应用 劳动市场对象、风险率与匹配 价值、议价与稳态进入 比较静态与招聘效率 转移证据与结构识别 动态价值与财政干预 Python执行与闭式基准 延伸阅读 习题 参考文献"><a href="ch20.html"><span class="nav-number">20</span><span>搜寻、匹配与劳动市场估计</span></a></li></ol></details><details class="nav-part" open><summary>异质性与分布动态</summary><ol><li data-nav-item data-search="Incomplete markets and household heterogeneity Heterogeneity and distributional dynamics 不完全市场与家庭异质性 异质性与分布动态 家庭风险、资产与市场机会 最优储蓄、约束与预防性动机 内生网格与经济误差检查 稳态债券与资本市场均衡 家庭证据与结构识别 Python执行与精确储蓄比较 延伸阅读 习题 参考文献"><a href="ch21.html"><span class="nav-number">21</span><span>不完全市场与家庭异质性</span></a></li><li data-nav-item data-search="Stationary distributions and aggregate transitions Heterogeneity and distributional dynamics 稳态分布与总量转移 异质性与分布动态 人口输运与矩保持 稳态、混合与残差证书 分布统计量与比较静态 已宣布改革与均衡转移路径 原始人群的转移福利 Python执行与分布检查 延伸阅读 习题 参考文献"><a href="ch22.html"><span class="nav-number">22</span><span>稳态分布与总量转移</span></a></li><li data-nav-item data-search="Aggregate risk and the Krusell--Smith method Heterogeneity and distributional dynamics"><a href="ch23.html"><span class="nav-number">23</span><span>总量风险与Krusell–Smith方法</span></a></li><li data-nav-item data-search="Sequence-space methods and HANK Heterogeneity and distributional dynamics 序列空间方法与HANK 异质性与分布动态 逐期家庭反应与消息 分布导数与假消息构造 均衡组合与资本时序 单资产货币经济及财政账户 传导渠道与结构推断 Python执行与局部均衡精度 延伸阅读 习题 参考文献"><a href="ch24.html"><span class="nav-number">24</span><span>序列空间方法与HANK</span></a></li><li data-nav-item data-search="Firm dynamics, misallocation, and environmental policy Heterogeneity and distributional dynamics 企业动态、资源错配与环境政策 异质性与分布动态 给定价格的生产与继续经营决策 进入、占用测度与行业规模 再配置基准与生产率计量 环境收费、技术采用与财政归宿 调度约束与可再生能源进入价值 估计、实现与政策比较 不可逆采用、选择与企业面板信息 延伸阅读 习题 参考文献"><a href="ch25.html" aria-current="page"><span class="nav-number">25</span><span>企业动态、资源错配与环境政策</span></a></li></ol></details><details class="nav-part"><summary>敏感性、政策评估与可复现性</summary><ol><li data-nav-item data-search="Derivatives, sensitivity, and surrogate models Sensitivity, policy assessment, and reproducibility 导数、敏感性与代理模型 敏感性、政策评估与可复现性 均衡映射与求导对象 残差、近似与经济精度预算 有限扰动与受控求导 自动导数、不动点与有效约束 近似误差如何进入估计与政策 代理与最终决策精度 均衡曲率与政策决策精度 延伸阅读 习题 参考文献"><a href="ch26.html"><span class="nav-number">26</span><span>导数、敏感性与代理模型</span></a></li><li data-nav-item data-search="Model assessment and policy uncertainty Sensitivity, policy assessment, and reproducibility 模型评估与政策不确定性 敏感性、政策评估与可复现性 哪些观测能评估拟合模型？ 预测分布与诊断比较 政策不变性与报告效应的识别 状态、冲击、参数与模型不确定性 预期损失、遗憾与信息价值 遵循证据的政策评估 明确有界模型模糊性下的政策选择 延伸阅读 习题 参考文献"><a href="ch27.html"><span class="nav-number">27</span><span>模型评估与政策不确定性</span></a></li><li data-nav-item data-search="Reproducible structural macroeconomics Sensitivity, policy assessment, and reproducibility 可复现的结构宏观经济学 敏感性、政策评估与可复现性 结果及其依赖结构 快照、日期与观测定义 移植时序、单位与频率 嵌套计算与可复现随机设计 独立检查与比较容差 重建与扩展研究记录 从投资决策到政策报告的完整解析基准 延伸阅读 习题 参考文献"><a href="ch28.html"><span class="nav-number">28</span><span>可复现的结构宏观经济学</span></a></li></ol></details></nav>
+  <nav class="reference-navigation" aria-label="参考资料"><h2>参考资料</h2><ul><li><a href="../appendices/mathematical-certificates.html">数学误差界及其适用范围</a></li><li><a href="../appendices/computational-record.html">计算实验</a></li><li><a href="../appendices/python-guide.html">使用与修改 Python 配套程序</a></li><li><a href="../appendices/references.html">参考文献</a></li><li><a href="../../../interactive_html/index.html?lang=zh">交互课程</a></li></ul></nav>
+</aside><button class="nav-scrim" data-close-nav aria-label="关闭教材导航" tabindex="-1"></button>
+<div class="reader-layout"><main class="reading-main" id="main"><header class="chapter-heading" id="ch:25"><p class="chapter-identity">第 25 章</p><h1>企业动态、资源错配与环境政策</h1><nav class="page-resources" aria-label="本页资源"><a href="../../../book/Structural_Estimation_in_Macroeconomics.pdf#page=471" title="在教材 PDF 中打开本节">PDF 第 439 页</a> <a href="../answers/ch25.html">参考答案</a> <a href="../../../notebooks/09_policy.ipynb" download>Python 笔记本</a> <a href="../../../latex/chapters/ch25/main.tex">LaTeX 源文件</a></nav></header>
+<article class="manuscript"><p>工厂在观察到自身生产率与市场价格后选择产量，而所有者则在每期开始前决定是否继续经营，潜在进入者则权衡开办价值与进入成本。由于环境政策同时作用于这三个边际，解释总产出或排放的变化需要一个在时间上严格区分经营、选择与进入决策的框架。</p>
+<p>在工资与产品价格稳态下，面临报酬递减、异质性生产率和固定经营成本的竞争性工厂决定是否生产以及生产多少，而这些条件利润先于市场出清固定行业规模决定了进入价值。环境收费在该序列中加入了减排与技术采用边际，而电力应用则以受网络约束的调度替代静态经营，并将其节点收入带入前瞻性的装机进入决策。</p>
+<div class="learningobjectives">
+<div class="block-title">
+<p><strong>学习目标</strong></p>
+</div>
+<p>按明确时序推导经营、退出和进入；构造未标准化稳态企业测度；求条件再配置基准；区分技术生产率与收入计量；推导环境收费下经营和投资反应；连接调度、进入、资源核算及政策比较所需证据。</p>
+</div>
+<h2 id="production-and-continuation-decisions-at-given-prices"><span class="section-number">25.1</span> 给定价格的生产与继续经营决策</h2>
+<p>设<span class="math inline">\(z&gt;0\)</span>为期初生产率。经营工厂生产<span class="math inline">\(zn^\alpha\)</span>，使用劳动<span class="math inline">\(n\geq0\)</span>，其中<span class="math inline">\(0&lt;\alpha&lt;1\)</span>。产品价格<span class="math inline">\(p\)</span>和工资<span class="math inline">\(w\)</span>严格为正；经营成本<span class="math inline">\(f&gt;0\)</span>仅在经营时支付。生产率遵循马尔可夫转移核<span class="math inline">\(P(z,dz')\)</span>。退出发生在生产前，支付为零。所有者以<span class="math inline">\(0&lt;\beta&lt;1\)</span>贴现未来利润。初始基准没有独立销毁冲击，存续工厂以概率一到达下一决策日。</p>
+<p>经营工厂的静态投入问题为<span class="equation-wrap"><span class="math-anchor" id="eq:25-profit"></span><span class="math display">\[\begin{equation}
+\tag{25.1}
+ \pi(z;p,w)=\max_{n\geq0}\{pzn^\alpha-wn-f\}.
+\end{equation}\]</span></span>内点解对劳动求可变利润导数。一阶导数为<span class="math inline">\(p\alpha zn^{\alpha-1}-w\)</span>，二阶导数为<span class="math inline">\(p\alpha(\alpha-1)zn^{\alpha-2}&lt;0\)</span>。边际产出在零附近任意大，劳动增加时趋零。严格凹性与这些边界性质给出唯一正劳动选择。解一阶条件得<span class="equation-wrap"><span class="math-anchor" id="eq:25-labor"></span><span class="math display">\[\begin{equation}
+\tag{25.2}
+ n(z)=\left(\frac{\alpha pz}{w}\right)^{\frac{1}{1-\alpha}},
+ \qquad
+ \pi(z)=(1-\alpha)pz
+ \left(\frac{\alpha pz}{w}\right)^{\frac{\alpha}{1-\alpha}}-f.
+\end{equation}\]</span></span>将一阶条件乘以<span class="math inline">\(n\)</span>，工资账单等于销售额的<span class="math inline">\(\alpha\)</span>倍，得到利润表达式。剩余销售份额是覆盖固定成本的剩余。生产率改变可变规模和经营剩余；固定成本改变是否经营，不进入条件劳动一阶条件。</p>
+<p>期初所有者比较经营与退出，比较前价值满足<span class="equation-wrap"><span class="math-anchor" id="eq:25-value"></span><span class="math display">\[\begin{equation}
+\tag{25.3}
+ V(z)=\max\left\{0,
+ \underbrace{\pi(z)}_{\text{current profit}}
+ +\underbrace{\beta\int V(z')P(z,dz')}_{\text{continuation value}}
+ \right\}.
+\end{equation}\]</span></span>未来价值包含下一日期退出选择，因此非负。当前利润为正，便确立正经营价值。当前利润为负的工厂，若预期未来机会足以覆盖损失，也可继续。论证使用今天经营来保留生产机会的能力。允许无成本暂停的其他模型，会增加暂停选择及非经营工厂的独立转移规律。</p>
+<p>有限生产率网格上，利润有限，<span class="math inline">\(P\)</span>是非负且每行和为一的矩阵。<a href="ch25.html#eq:25-value" data-reference-type="eqref" data-reference="eq:25-value" title="Printed PDF page 440">(25.3)</a>中贝尔曼算子在最大范数下压缩。两个最大值之差由对应选项最大差约束；退出选项相同，经营选项相差<span class="math inline">\(\beta P(V-W)\)</span>。各行平均绝对值至多<span class="math inline">\(\|V-W\|_\infty\)</span>，因此算子以<span class="math inline">\(\beta\)</span>压缩。有限向量空间完备，故有唯一不动点。第<a href="ch05.html#ch:05" data-reference-type="ref" data-reference="ch:05" title="Printed PDF page 63">5</a>章提供完整压缩论证，附录<a href="../appendices/mathematical-certificates.html#app:certificates" data-reference-type="ref" data-reference="app:certificates" title="Printed PDF page 505">A</a>给出评估数值解的残差证书。</p>
+<p>截点描述需要增加转移规律限制。假设利润随<span class="math inline">\(z\)</span>递增，<span class="math inline">\(P\)</span>将递增函数映射为递增函数。从零开始值迭代，每次预期续接价值均递增，与零取最大保持此性质。极限递增，经营剩余<span class="math inline">\(\pi+\beta PV\)</span>递增，活跃集因此是生产率上集。这些前提说明单一截点存在的原因。技术特定成本或非单调转移下，活跃集可含多个分离区域，程序须为每个状态保留指示变量。</p>
+<p>设<span class="math inline">\(s_i\in\{0,1\}\)</span>标记网格状态<span class="math inline">\(i\)</span>是否经营。恰好无差异时，经营或退出规则决定<span class="math inline">\(s_i\)</span>。选择不影响该状态价值，状态质量为正时可影响活跃企业测度。数值程序也需要实用比较容差。容差跨数个数量级时截点若改变，就需提高无差异附近价值计算精度。价值精度与活跃集精度通过经营剩余距零的距离联系。</p>
+<p>独立销毁概率<span class="math inline">\(\delta_f\in[0,1)\)</span>使续接项变为<span class="math inline">\(\beta(1-\delta_f)PV\)</span>，销毁发生于当期生产后。当前条件劳动需求不变，再次生产的贴现机会减少。配套项目采用这一时序并包含正销毁率。将销毁概率置于当期利润之外，避免误删只在生产后销毁企业的当期生产。有效压缩模变为<span class="math inline">\(\beta(1-\delta_f)\)</span>。</p>
+<p>固定价格比较静态解释直接。较高经营成本减少经营剩余，可关闭边际工厂；更高工资减少条件劳动需求和当前利润；高生产率状态更持久，提高维持未来生产机会的价值。转移变化效应需要完整条件分布：平均生产率提高，也可能伴随退出边界附近下行风险增加。贝尔曼方程中的期望决定相关比较。</p>
+<p>固定价格和预期条件时，工厂选择经营与续接。为得到总量反应，加入进入以及决定工资和行业规模的劳动市场条件。由此形成的均衡可改变工厂视为给定的价格。</p>
+<h2 id="entry-occupation-measures-and-the-scale-of-the-industry"><span class="section-number">25.2</span> 进入、占用测度与行业规模</h2>
+<p>潜在进入者先按最终品单位支付<span class="math inline">\(c_e&gt;0\)</span>，再从概率向量<span class="math inline">\(\nu\)</span>抽生产率。抽取在首次经营期开始，随后可立即退出或生产。进入的预期总价值为<span class="math inline">\(\nu^{\mathsf T}V\)</span>。进入质量严格为正时，潜在进入者竞争意味着<span class="equation-wrap"><span class="math-anchor" id="eq:25-entry"></span><span class="math display">\[\begin{equation}
+\tag{25.4}
+ \underbrace{\int V(z)\nu(dz)}_{\text{expected entrant value}}
+ =\underbrace{c_e}_{\text{entry resource cost}}.
+\end{equation}\]</span></span>自由进入涉及抽取前预期。成功进入者实现价值可高于进入成本；不成功抽取和后续销毁均进入事前比较。只用存续进入者利润估计进入成本，会选择实现历史有利的企业。</p>
+<p>完整进入条件也涵盖零进入。以<span class="math inline">\(M\geq0\)</span>表示进入质量，条件为<span class="equation-wrap"><span class="math-anchor" id="eq:25-rev-entry-kkt"></span><span class="math display">\[\begin{equation}
+\tag{25.5}
+ M\geq0,\qquad c_e-\nu^{\mathsf T}V\geq0,
+ \qquad M(c_e-\nu^{\mathsf T}V)=0.
+\end{equation}\]</span></span>第二个不等式排除可被无穷小进入者利用的盈利机会。乘积条件仅在机会净值为零时允许正进入。既有企业已付沉没进入成本，因此可在无新进入时继续经营。相关续接比较是可避免经营成本，已纳入<a href="ch25.html#eq:25-value" data-reference-type="eqref" data-reference="eq:25-value" title="Printed PDF page 440">(25.3)</a>。</p>
+<p>定义<span class="math inline">\(\mu_t\)</span>为当期进入者抽取生产率后、经营决策前的企业测度，总质量内生。活跃企业测度为<span class="math inline">\(s(z)\mu_t(dz)\)</span>，因此立即退出的新进入者纳入<span class="math inline">\(\mu_t\)</span>，不计当前产出。初始无销毁模型中，下一日期测度满足<span class="equation-wrap"><span class="math-anchor" id="eq:25-distribution"></span><span class="math display">\[\begin{equation}
+\tag{25.6}
+ \mu_{t+1}(B)=\int s(z)P(z,B)\mu_t(dz)+M_{t+1}\nu(B).
+\end{equation}\]</span></span>定义确定进入退出计数的含义。注册进入者、生产率抽取与报告正生产的工厂，是三种不同计量。面板覆盖约定属于企业数量观测方程。</p>
+<p>有限网格上，设<span class="math inline">\(S_{ij}=s_iP_{ij}\)</span>，行索引为起始状态。有独立销毁时替换为<span class="math inline">\(S_{ij}=(1-\delta_f)s_iP_{ij}\)</span>。将<span class="math inline">\(\mu\)</span>和<span class="math inline">\(\nu\)</span>视为列向量，稳态给出<span class="math inline">\(\mu=S^{\mathsf T}\mu+M\nu\)</span>。<span class="math inline">\(S\)</span>谱半径小于一时，解为<span class="equation-wrap"><span class="math-anchor" id="eq:25-measure"></span><span class="math display">\[\begin{equation}
+\tag{25.7}
+ \mu=M(I-S^{\mathsf T})^{-1}\nu
+ =M\sum_{j=0}^{\infty}(S^{\mathsf T})^j\nu.
+\end{equation}\]</span></span>含<span class="math inline">\(j=0\)</span>的项是当期进入队列，含<span class="math inline">\(j=1\)</span>的项是其一期后存续分布。对所有年龄求和，得到持续进入流产生的占用测度。有限矩阵谱半径低于一，使其幂趋零、几何级数收敛，因此逆存在。</p>
+<div class="proposition">
+<div class="block-title">
+<p><strong>命题25.1（占用与进入退出平衡）。</strong></p>
+</div>
+<p><span id="prop:25-rev-occupation" data-label="prop:25-rev-occupation"></span>假设<span class="math inline">\(S\)</span>有限、非负、次随机，谱半径小于一。给定<span class="math inline">\(M\geq0\)</span>和概率向量<span class="math inline">\(\nu\)</span>，<a href="ch25.html#eq:25-measure" data-reference-type="eqref" data-reference="eq:25-measure" title="Printed PDF page 443">(25.7)</a>为唯一非负稳态测度。若<span class="math inline">\(\mathbf 1\)</span>为全一向量，退出流为<span class="math inline">\(\mathbf 1^{\mathsf T}(I-S^{\mathsf T})\mu=M\)</span>。</p>
+</div>
+<div class="proof">
+<div class="block-title">
+<p><em>证明。</em> <strong>证明</strong></p>
+</div>
+<p><span class="math inline">\(S^{\mathsf T}\)</span>每次幂的元素非负，收敛级数因此定义非负测度。级数乘以<span class="math inline">\(I-S^{\mathsf T}\)</span>使相邻项相消，留下<span class="math inline">\(M\nu\)</span>，故满足稳态。若存在两个稳态测度，其差<span class="math inline">\(d\)</span>满足<span class="math inline">\((I-S^{\mathsf T})d=0\)</span>，可逆性意味着<span class="math inline">\(d=0\)</span>。最后，稳态方程左乘<span class="math inline">\(\mathbf1^{\mathsf T}\)</span>。进入者概率和为一，得到所示流量恒等式。◻</p>
+</div>
+<p><span class="math inline">\(M=1\)</span>的占用测度独立于行业规模，决定构成与预期寿命。确定规模须规定出清市场。部门模型中，工资可由其他经济部门给定，产品价格清算需求；自由进入决定价格，产品需求决定<span class="math inline">\(M\)</span>。配套项目仅劳动的宏观嵌入中，产品是计价物，总劳动供给为一，自由进入决定<span class="math inline">\(w\)</span>。若单位进入流的劳动需求严格为正，劳动清算给出<span class="equation-wrap"><span class="math-anchor" id="eq:25-rev-entry-scale"></span><span class="math display">\[\begin{equation}
+\tag{25.8}
+ M=\frac{1}{\sum_i s_i n_i\widehat\mu_i},
+ \qquad \widehat\mu=(I-S^{\mathsf T})^{-1}\nu.
+\end{equation}\]</span></span>分母为单位进入流劳动需求，单位是每进入者的劳动期。其倒数使每期<span class="math inline">\(M\)</span>进入者与每期一单位劳动资源相容。</p>
+<p>成本以最终品支付时，该嵌入的总资源满足<span class="equation-wrap"><span class="math-anchor" id="eq:25-resource"></span><span class="math display">\[\begin{equation}
+\tag{25.9}
+ C=\underbrace{\sum_i s_i z_i n_i^\alpha\mu_i}_{\text{gross production}}
+ -\underbrace{f\sum_i s_i\mu_i}_{\text{operating resources}}
+ -\underbrace{c_eM}_{\text{entry resources}}.
+\end{equation}\]</span></span>固定成本由活跃企业支付，包括新活跃进入者；进入成本由所有生产率抽取支付，包括失败者。监管支付若返还家庭，是转移并进入家庭预算；若费用融资真实筛选或建设，则使用资源。分类取决于支付的经济用途，并决定福利账户。</p>
+<p>固定活跃集，存续、转移、进入和进入者构成可微时，对稳态方程求导得到比较静态：<span class="equation-wrap"><span class="math-anchor" id="eq:25-rev-mass-derivative"></span><span class="math display">\[\begin{equation}
+\tag{25.10}
+ (I-S^{\mathsf T})\,d\mu
+ =(dS^{\mathsf T})\mu+\nu\,dM+M\,d\nu.
+\end{equation}\]</span></span>三种来源为在位企业存续与转移、进入流、进入者构成。碳政策当前利润效应移动经营边界时，改变<span class="math inline">\(S\)</span>。离散边界处映射分段平滑；活跃集不变的导数描述一个区域，有限改革可跨区域，需要重求经营决策。</p>
+<p>退出罕见时，进入者生产许多期并产生较大占用测度，较小的进入流即可维持给定的劳动资源。存续概率误差通过这种持续性累积。估计进入成本前，应先检查<a href="ch25.html#eq:25-measure" data-reference-type="eqref" data-reference="eq:25-measure" title="Printed PDF page 443">(25.7)</a>中的逆矩阵及其引起总量敏感性。占用计算确立观测存续过程如何达到行业规模。</p>
+<h2 id="reallocation-benchmarks-and-the-measurement-of-productivity"><span class="section-number">25.3</span> 再配置基准与生产率计量</h2>
+<p>条件配置问题明确生产率收益的含义。固定有限工厂总体，设各工厂拥有技术<span class="math inline">\(z_i n_i^\alpha\)</span>，分配共同劳动资源<span class="math inline">\(L&gt;0\)</span>。规划者最大化总生产。这一初步比较中没有排放、经营选择或投资成本。拉格朗日函数为<span class="math inline">\(\sum_i z_i n_i^\alpha+\lambda(L-\sum_i n_i)\)</span>，内点最优满足<span class="math display">\[\alpha z_i n_i^{\alpha-1}=\lambda
+ \quad\Longrightarrow\quad
+ n_i=\left(\frac{\alpha z_i}{\lambda}\right)^{\frac{1}{1-\alpha}}.\]</span>将各表达式加总并施加劳动清算，各劳动需求除以该总和即可消去共同乘子。代入生产函数得到<span class="equation-wrap"><span class="math-anchor" id="eq:25-efficientallocation"></span><span class="math display">\[\begin{equation}
+\tag{25.11}
+ n_i^*=\frac{z_i^{\frac{1}{1-\alpha}}}
+ {\sum_j z_j^{\frac{1}{1-\alpha}}}L,
+ \qquad
+ Y^*=\left(\sum_j z_j^{\frac{1}{1-\alpha}}\right)^{1-\alpha}L^\alpha.
+\end{equation}\]</span></span>严格凹性确立唯一最大化配置，给出以技术、劳动资源与固定总体为条件的水平比较。进入与技术采用还需加入额外选择，才能构成长期福利比较。</p>
+<p>在固定<span class="math inline">\(L\)</span>的仅含劳动比较中，设工厂<span class="math inline">\(i\)</span>保留销售额的<span class="math inline">\(1-\tau_i&gt;0\)</span>。其劳动条件变为<span class="math inline">\((1-\tau_i)p\alpha z_i n_i^{\alpha-1}=w\)</span>，劳动清算按正比于<span class="math inline">\([(1-\tau_i)z_i]^{\frac{1}{1-\alpha}}\)</span>分配份额。若无相互抵消的既有扭曲，不等楔子使份额偏离总产出最优；共同楔子保持相对份额。在改变后的份额处评价生产并与<span class="math inline">\(Y^*\)</span>比较，即可衡量这一损失。</p>
+<p><span class="citation" data-cites="HsiehKlenow2009">Hsieh and Klenow (<a href="ch25.html#ref-HsiehKlenow2009" role="doc-biblioref">2009</a>)</span>框架在明确生产与需求假设下，将收入边际产出离散度连接到条件配置收益。测得收入边际产出包含产出售价。产品质量不同或需求不同时，相同实物边际产出未必对应相同测得收入边际产出。仅有销售和投入、没有企业价格的数据，其残差混合生产与估值。识别论证必须规定残差代表哪个分量。</p>
+<p>投入内生性是第二个问题。工厂招聘前观察生产率，研究者仅有嘈杂生产率代理时，劳动与回归误差相关。相同生产率又影响工厂是否留在样本，形成生存选择。<span class="citation" data-cites="OlleyPakes1996">Olley and Pakes (<a href="ch25.html#ref-OlleyPakes1996" role="doc-biblioref">1996</a>)</span>在明确时序和可逆假设下，用基于投资的框架处理生产率与选择。投资、经营和退出的观测模式，决定该法能否提供配置计算所需生产率对象。</p>
+<p>简单测量分解明确需求问题。实际生产为<span class="math inline">\(q_i=z_i n_i^\alpha\)</span>，研究者观察收入<span class="math inline">\(r_i=p_iq_i\)</span>。销售对数扣除<span class="math inline">\(\alpha\log n_i\)</span>后的残差为<span class="math inline">\(\log p_i+\log z_i\)</span>。将该和视为技术生产率，就对价格施加限制。碳政策可通过产品需求改变<span class="math inline">\(p_i\)</span>，通过采用改变<span class="math inline">\(z_i\)</span>。因此，相同销售残差变化可来自不同机制，福利含义不同。</p>
+<p>选择数据提供有用额外限制。进入计数约束生产率抽取前价值；按生产率和年龄的退出率约束续接边际；给定经营的就业与销售约束可变规模。单一总工厂数混合这些边际。模型可用过多进入与过多退出得到正确总数。独立流量和条件规模观测可区分这些解释。</p>
+<div class="example">
+<div class="block-title">
+<p><strong>例25.2。</strong></p>
+</div>
+<p><span id="ex:25-worked" data-label="ex:25-worked"></span>设<span class="math inline">\(\alpha=\frac12\)</span>、<span class="math inline">\(z_1=1\)</span>、<span class="math inline">\(z_2=2\)</span>和<span class="math inline">\(L=5\)</span>。方程<a href="ch25.html#eq:25-efficientallocation" data-reference-type="eqref" data-reference="eq:25-efficientallocation" title="Printed PDF page 444">(25.11)</a>按生产率平方比例分配劳动，得到<span class="math inline">\(n_1=1\)</span>和<span class="math inline">\(n_2=4\)</span>。总产出为<span class="math inline">\(1\sqrt1+2\sqrt4=5\)</span>。相同就业产生<span class="math inline">\(3\sqrt{\frac52}\)</span>，数量较小，因为高生产率工厂获得劳动过少。</p>
+<p>假设首个工厂清洁，第二个每单位产出排放<span class="math inline">\(\xi\)</span>。碳费<span class="math inline">\(\tau_E\)</span>使第二工厂有效收入生产率变为<span class="math inline">\(2(1-\tau_E\xi)\)</span>，条件是<span class="math inline">\(0\leq\tau_E\xi&lt;1\)</span>。劳动份额现取决于有效生产率平方，收费使劳动向清洁工厂移动。收费若等于恒定边际环境损害，固定人群假设下，该配置最大化扣损害后的产出。总产出与环境福利比较评价不同的明确目标。</p>
+</div>
+<p>进行政策比较时，先规定技术、排放强度、收费归宿与收入用途。求解配置并以共同单位评价产出、排放与真实资源。生产结论来自实物产出变化；福利结论则需进一步应用规定的排放价值与实施资源。因此，目标函数决定如何对求得的配置排序。</p>
+<h2 id="environmental-charges-adoption-and-fiscal-incidence"><span class="section-number">25.4</span> 环境收费、技术采用与财政归宿</h2>
+<p>将工厂状态扩为<span class="math inline">\((z,k,h)\)</span>，其中<span class="math inline">\(k\)</span>为已安装资本，<span class="math inline">\(h\)</span>记录技术。选择当前生产时，已安装资本继承自过去。基准排放为<span class="math inline">\(E(z,n,k,h)\)</span>，当前减排为<span class="math inline">\(b\)</span>。假设<span class="math inline">\(0\leq b\leq E\)</span>，减排成本<span class="math inline">\(\Psi(b)\)</span>可微且凸，剩余排放支付费率<span class="math inline">\(\tau_E\geq0\)</span>。产出与投入价格固定，经营问题变为<span class="equation-wrap"><span class="math-anchor" id="eq:25-carbon"></span><span class="math display">\[\begin{equation}
+\tag{25.12}
+ \pi=\max_{n,b}\{pF(z,n,k,h)-wn-\Psi(b)
+ -\tau_E[E(z,n,k,h)-b]-f\}.
+\end{equation}\]</span></span>内点减排满足<span class="math inline">\(\Psi'(b)=\tau_E\)</span>。相关减排约束松弛时，劳动条件为<span class="math inline">\(pF_n=w+\tau_E E_n\)</span>。这些条件识别经营边际：额外减排一单位节省排放支付，额外劳动一单位支付排放成本。</p>
+<p>减排受实物排放约束时，在两个边界比较收费与边际减排成本。在<span class="math inline">\(\Psi'(0)&gt;\tau_E\)</span>下选择零减排；在<span class="math inline">\(\Psi'(E)&lt;\tau_E\)</span>下选择完全减排。对二次成本<span class="math inline">\(\Psi(b)=\frac{\gamma}{2}b^2\)</span>和固定基准排放，解为<span class="math inline">\(b=\min\{E,\frac{\tau_E}{\gamma}\}\)</span>。若无约束选择超过<span class="math inline">\(E\)</span>，上界选择<span class="math inline">\(b=E\)</span>。这些条件在政策反应中保持可行的排放账户。</p>
+<p>技术采用是独立跨期决策。假设支付<span class="math inline">\(K_h\)</span>使工厂下一日期转为清洁技术。设<span class="math inline">\(V^D\)</span>和<span class="math inline">\(V^C\)</span>分别为当前经营前的污染与清洁技术价值。若采用在当期生产后选择，转换机会与工厂一同存续，则该时点的采用比较为<span class="math display">\[\underbrace{\beta(1-\delta_f)\E[V^C(z',k')]}_{\text{clean continuation value}}
+ -K_h
+ \ \geq\
+ \underbrace{\beta(1-\delta_f)\E[V^D(z',k')]}_{\text{dirty continuation value}}.\]</span>大括号下标标明两技术的未来价值。只有规定时序且当前经营决策相同，当期利润才相消。若转换停止当前生产或改变当前减排，比较须计入这些当期后果。</p>
+<p>已宣布未来碳费，在改变当前经营收费前就改变采用激励。预期未来利润通过每个未来日期进入采用价值。临时补贴与永久收费可产生相同即时净投资支付，续接价值不同。投资日期、技术历史和投资时可得政策信息，有助于识别预期渠道。仅当前排放对该区分提供有限信息。</p>
+<p>有限状态采用模型可通过把技术加入状态、把采用加入选择集求解。转移矩阵随后依赖选择。给定已安装资本和技术，可先解静态劳动与减排，再评价离散选项。规定时序下，该嵌套减少重复静态计算。采用若改变当前约束，离散比较须使用每种可行联合组合。依赖分别无约束最优的捷径，可能排除容量或排放限额附近经济上相关的组合。</p>
+<p>收入循环使用决定总量归宿。排放支付若融资家庭转移，家庭预算计入该转移；若降低工资税，雇用劳动成本改变；若融资生产补贴，经营收入改变。工资和家庭需求内生时，这些财政选择改变工厂盈利与进入。因此，政策定义包含收费及预算闭合。针对某闭合的命题，适用于该闭合生成的家庭激励和资源账户。</p>
+<p>福利账户区分资源使用与转移。减排使用商品或劳动，减少其他用途可用资源；返还的排放支付在工厂与家庭间转移购买力；福利目标按环境损害函数计入环境损害。测得GDP记录自身生产边界。代表性家庭与恒定边际损害<span class="math inline">\(d_E\)</span>下，在模型效用设定内，稳态流量福利可按消费单位写为净消费减<span class="math inline">\(d_E\)</span>乘排放。动态比较贴现完整转移，并按实际支付日期计入采用成本。</p>
+<p>经营、采用与进入相互作用时，先固定分解顺序及保持冻结的边际，再计算各分量。一种序列在原总体下改变经营，随后放开采用与进入；另一种更早放开进入。两者的中间收益可以不同。在共同均衡选择下比较完全求解的基准与改革，给出总效应；所声明的冻结边际定义每个条件分量。</p>
+<h2 id="dispatch-constraints-and-the-value-of-renewable-entry"><span class="section-number">25.5</span> 调度约束与可再生能源进入价值</h2>
+<p>既有发电设施的经营问题由小时需求、生产成本和输电限额定义。竞争性调度与凸成本下，系统运营者在实物平衡与容量约束下最小化总生产成本。无损耗双区域模型中，设<span class="math inline">\(x\)</span>为区域一至区域二的流量，<span class="math inline">\(F\geq0\)</span>为线路容量。问题为<span class="equation-wrap"><span class="math-anchor" id="eq:25-dispatch"></span><span class="math display">\[\begin{equation}
+\tag{25.13}
+ \begin{aligned}
+ \min_{q_1,q_2,x}\;&amp;C_1(q_1)+C_2(q_2)\\
+ \text{subject to}\;&amp;q_1-x=D_1,\quad q_2+x=D_2,\\
+ &amp;-F\leq x\leq F,\quad q_1,q_2\geq0.
+ \end{aligned}
+\end{equation}\]</span></span>单个发电机的容量可作为额外不等式加入。初步研究固定这些容量，在相同需求与成本基本条件下定义条件经营比较。</p>
+<p>设<span class="math inline">\(\lambda_1\)</span>与<span class="math inline">\(\lambda_2\)</span>分别乘<span class="math inline">\(D_1-q_1+x=0\)</span>和<span class="math inline">\(D_2-q_2-x=0\)</span>，<span class="math inline">\(\eta_+,\eta_-\geq0\)</span>分别乘<span class="math inline">\(x-F\leq0\)</span>与<span class="math inline">\(-x-F\leq0\)</span>。正的无约束发电下，驻点条件给出<span class="math inline">\(C_1'(q_1)=\lambda_1\)</span>和<span class="math inline">\(C_2'(q_2)=\lambda_2\)</span>。对流量求导得到<span class="math inline">\(\lambda_1-\lambda_2+\eta_+-\eta_-=0\)</span>。线路约束松弛时，两容量乘子为零，节点价格相同。出口约束生效、<span class="math inline">\(x=F\)</span>且反向约束松弛时，价格差为<span class="math inline">\(\lambda_2-\lambda_1=\eta_+\geq0\)</span>。</p>
+<p>最小经营成本对<span class="math inline">\(F\)</span>的包络导数为<span class="math inline">\(-\eta_+-\eta_-\)</span>，价值函数可微处非正。不需要可微性的直接集合论证也给出相同弱比较：提高<span class="math inline">\(F\)</span>保留此前全部可行调度，因此新最小成本不可能更高。结论针对容量和需求固定时的生产成本；建设资源在下一阶段投资评价中进入。</p>
+<p>线性成本<span class="math inline">\(C_1(q)=10q\)</span>、<span class="math inline">\(C_2(q)=30q\)</span>、<span class="math inline">\(D_1=1\)</span>和<span class="math inline">\(D_2=2\)</span>下，无限发电能力使区域一为廉价来源。在<span class="math inline">\(0\leq F\leq2\)</span>下，最优流量为<span class="math inline">\(x=F\)</span>，发电为<span class="math inline">\((1+F,2-F)\)</span>，成本为<span class="math inline">\(70-20F\)</span>。超过<span class="math inline">\(F=2\)</span>后，区域一可供应全部需求，经营成本维持三十。因此，受约束区间内边际收益为二十，之后为零。该分段价值函数解释为何某一容量处的导数不能评价跨越无拥挤边界的大扩张。</p>
+<p>可再生能源投资需要按发电时间与地点计算预期收入。设<span class="math inline">\(a_h\)</span>为小时<span class="math inline">\(h\)</span>每单位容量产出，<span class="math inline">\(\lambda_h\)</span>为当地价格，<span class="math inline">\(c_h\)</span>为可变经营成本。一单位建设成本为<span class="math inline">\(K_R\)</span>、寿命为明确期间序列时，进入价值为<span class="math inline">\((\lambda_h-c_h)a_h\)</span>的预期贴现和，并调整弃电与存续。自由进入比较该价值与<span class="math inline">\(K_R\)</span>。单独年度均价遗漏价格与可再生能源可用率之间的协方差。</p>
+<p>输电可减少弃电，将可再生能源产出送向更高价值需求。新增进入随后改变小时发电与价格。按旧价格解进入条件会忽略反馈。竞争性内点进入均衡中，容量扩张至预期边际收入覆盖建设成本；零进入角点使用相应不等式。受限场址、并网队列或融资限额引入额外稀缺价值，须以相关制度规则解释。</p>
+<p><span class="citation" data-cites="GonzalesItoReguant2023">Gonzales et al. (<a href="ch25.html#ref-GonzalesItoReguant2023" role="doc-biblioref">2023</a>)</span>利用智利市场整合的观测和成本恢复，连接调度与可再生能源进入。双区域例子采用明确的线性成本、需求和固定发电容量。解调度问题，得到精确构造的容量影子价值，为实现提供解析检查。</p>
+<p>在小时频率上，当低成本输送受限时，线路拥挤预测节点价差；给定天气与日照，可再生能源可用率预测发电量；预期收入变化后，进入预测计划与已安装容量。使用共同的燃料、需求与水文控制比较这些记录，其条件模式分别评估经营与投资模块。年度支出结合全部三种机制的价格和数量变动。</p>
+<h2 id="estimation-implementation-and-the-policy-comparison"><span class="section-number">25.6</span> 估计、实现与政策比较</h2>
+<p>对生产者面板，规定经营如何成为观测记录：覆盖概率、生产率代理、销售与劳动误差以及退出指标。企业消失可能代表关闭、报告阈值或连接失败，每种事件进入不同的似然贡献。估计前对齐覆盖范围与政策暴露，为贝尔曼决策赋予观测规律，尤其当暴露随工厂规模变化时。</p>
+<p>支配不同边际的参数需要相应变化。固定经营成本与持续性影响价值边界附近退出；进入成本和进入者生产率影响新工厂数量与构成；可变生产弹性影响给定经营的劳动与产出；工资、产品需求和行业规模通过均衡交互。仅从总产出序列联合估计，可留下许多互补偿组合。更丰富面板提供条件投入需求、队列存续和进入规模矩，其敏感性不同。</p>
+<p>在稳态最小距离设计中，使用与数据定义相同的潜在和活跃测度构造模型矩。以上期期末活跃企业定义的退出率，其分母不同于全部生产率抽取中的立即退出。就业加权生产率采用劳动权重，企业计数分布采用单位权重。矩向量应明确保留这些权重。</p>
+<p>Python配套项目通过四个嵌套对象求校准有限状态例子。试验工资下，求工厂价值、条件劳动需求和经营；调整工资至预期进入者价值等于进入成本；构造在位企业次随机矩阵，解单位进入占用测度；缩放进入，使总劳动为一。自由进入、劳动市场和贝尔曼残差分别对应这些运算。参数与诊断见附录<a href="../appendices/computational-record.html#app:record" data-reference-type="ref" data-reference="app:record" title="Printed PDF page 511">B</a>。</p>
+<p>维持实现的校准基准含四十一个生产率点、贴现因子<span class="math inline">\(0.95\)</span>、销毁概率<span class="math inline">\(0.08\)</span>、经营成本<span class="math inline">\(0.35\)</span>、进入成本一及劳动弹性<span class="math inline">\(0.65\)</span>。这些投入下，嵌套解给出有限状态均衡的工资、进入质量和生产率构成。图展示该校准选择计算。</p>
+<p>验证从独立于数值迭代推导的后果开始。条件劳动需求处，工资账单须为销售的<span class="math inline">\(\alpha\)</span>倍；贝尔曼解须满足经营退出不等式；稳态测度须在在位企业转移加进入后复现自身；流失在位质量须等于进入质量。劳动清算与商品资源恒等式使用未标准化测度。标准化直方图仅用于构成，不能替代总量方程中的测度。</p>
+<p>经营边界附近的网格细化尤其富有信息。当许多工厂接近无差异时，其他区域的细网格仍可能使退出率不准。在解析该区域的细化网格下比较活跃集与进入者占用测度。更紧的价值容差处理固定网格下的迭代误差，更丰富的生产率网格处理状态近似，不同的转移过程处理建模限制。</p>
+<p>在环境扩展中，按相同日期和单位保存生产、排放、减排资源、采用资源、进入资源、转移和福利，解释收益前先重建资源账户。在电力扩展中，保存调度、平衡残差、线路乘子、可再生能源可用率、进入价值和容量。固定容量与进入调整比较使用相同外生基本条件，在模型内部将内生投资的效应分离出来。</p>
+<figure id="fig:25-firms" data-latex-placement="tbp">
+<img src="../../../results/figures/firm_distribution.svg" alt="给定校准下的企业选择示例。模型以有限状态的生产率概率和经营决策刻画进入、退出；图中的企业构成根据给定校准与稳态占用测度计算。">
+<figcaption><strong>图25.1。</strong>校准企业选择示例。生产率概率与经营决策描述有限状态进入退出基准。所绘构成由规定校准和稳态占用测度生成。</figcaption>
+</figure>
+<p>在工资和支出固定下，工厂与占用问题回答条件行业问题。为评价宏观经济效应，闭合家庭收入、劳动供给、储蓄与公共预算，再求解内生价格。相同的工厂时序、进入价值与观测定义进入这一更大系统，其额外资源与收入反应补全总量政策比较。</p>
+<h2 id="sec:25-short-core"><span class="section-number">25.7</span> 不可逆采用、选择与企业面板信息</h2>
+<p><span id="t7:section7:25:start" data-label="t7:section7:25:start"></span></p>
+<p>考虑选择是否安装更清洁机器的工厂。生产率位于<span class="math inline">\(i\in\{1,\ldots,m\}\)</span>并遵循<span class="math inline">\(P\)</span>。已安装技术状态为<span class="math inline">\(d=1\)</span>，原技术状态为<span class="math inline">\(d=0\)</span>。在稳态已知价格和政策下，安装不可逆，两种技术在每个生产率状态均可行。在这一解析扩展中保持工厂持续经营，并设生产后以概率<span class="math inline">\(\delta_f\in(0,1)\)</span>发生独立销毁。所有者贴现因子为<span class="math inline">\(\beta\in(0,1)\)</span>时，有效续接因子为<span class="math inline">\(b=\beta(1-\delta_f)&lt;1\)</span>。这些前提将采用及未来行业构成与内生退出分离。</p>
+<p>设优化后的经营利润为<span class="math inline">\(\pi_i^0\)</span>和<span class="math inline">\(\pi_i^1\)</span>，满足<span class="math inline">\(\pi_i^1\geq\pi_i^0\)</span>。污染工厂在选择前观察当前安装成本<span class="math inline">\(\kappa\geq0\)</span>；给定<span class="math inline">\(i\)</span>，其分布为<span class="math inline">\(H_i\)</span>，独立于未来生产率、销毁及其他日期。研究者观察技术与采用，但不观察<span class="math inline">\(\kappa\)</span>。安装立即支付并改变当前生产，因此当前价值差决定采用阈值。建设延迟应归入单独的待安装状态。</p>
+<p>以<span class="math inline">\(V_i^1\)</span>表示已安装工厂价值，<span class="math inline">\(V_i^0\)</span>表示污染工厂抽当前成本前价值。令<span class="math inline">\(A_i^d=\pi_i^d+b(PV^d)_i\)</span>，贝尔曼方程为<span class="equation-wrap"><span class="math-anchor" id="eq:25-adoption-clean"></span><span class="math-anchor" id="eq:25-adoption-dirty"></span><span class="math display">\[\begin{align}
+ V_i^1&amp;=\underbrace{\pi_i^1}_{\text{installed operating profit}}
+          +\underbrace{b(PV^1)_i}_{\text{surviving continuation}},\tag{25.14}\\
+ V_i^0&amp;=\int\max\{A_i^0,A_i^1-\kappa\}\,dH_i(\kappa).
+ \tag{25.15}
+\end{align}\]</span></span>两价值向量组成有限联合贝尔曼系统。对两对候选向量，取最大再取期望，使价值变化至多为最大坐标差的<span class="math inline">\(b\)</span>倍。联合算子因此压缩，唯一解决定规定稳态环境中的采用规则。污染选项可用时，最大化收益介于该有限收益与两种无成本经营收益最大值之间。即使安装成本分布非负无界，这些界仍使贝尔曼算子有限。</p>
+<p>定义已安装优势<span class="math inline">\(G_i=V_i^1-V_i^0\)</span>与支付实现安装成本前收益<span class="math inline">\(D_i=A_i^1-A_i^0\)</span>。已安装状态提供相同未来生产机会，无需支付安装成本，因此弱支配污染状态。可从相同向量开始两个值迭代验证排序：利用<span class="math inline">\(\pi^1\geq\pi^0\)</span>和<span class="math inline">\(\kappa\geq0\)</span>，此后每次已安装迭代均至少同样大。极限满足<span class="math inline">\(G_i\geq0\)</span>，因此<span class="equation-wrap"><span class="math-anchor" id="eq:25-adoption-threshold"></span><span class="math display">\[\begin{equation}
+\tag{25.16}
+ D_i=\underbrace{\pi_i^1-\pi_i^0}_{\text{current profit gain}}
+       +\underbrace{b(PG)_i}_{\text{future installed advantage}}
+       \geq0,
+ \qquad a_i(\kappa)=\mathbf1\{\kappa\leq D_i\}.
+\end{equation}\]</span></span>污染工厂中的采用概率为<span class="math inline">\(p_i=H_i(D_i)\)</span>。<span class="math inline">\(H_i\)</span>具有原子时，指示函数中的取等约定属于模型。连续成本分布消除这一概率质量问题。</p>
+<p>除横截面技术份额外，面板还提供转移信息。给定污染工厂观测状态<span class="math inline">\(i_t\)</span>及其在决策日存在，采用似然为伯努利：<span class="equation-wrap"><span class="math-anchor" id="eq:25-adoption-panel"></span><span class="math display">\[\begin{equation}
+\tag{25.17}
+ \ell_{\mathrm{adopt}}(\theta)
+ =\sum_{(j,t):d_{jt}=0}
+ \left\{a_{jt}\log p_{i_{jt}}(\theta)
+ +(1-a_{jt})\log[1-p_{i_{jt}}(\theta)]\right\}.
+\end{equation}\]</span></span>风险集包含当前决策前存在的污染工厂。已安装工厂已完成不可逆转移，通过存续与生产率观测贡献信息。若观察销毁和下一生产率，条件贡献分别为销毁<span class="math inline">\(\delta_f\)</span>、存续<span class="math inline">\((1-\delta_f)P_{ii'}\)</span>并进入状态<span class="math inline">\(i'\)</span>。同一时序下可加总对数。给定初始状态形成条件面板似然；估计初始稳态分布另增似然分量。</p>
+<p>补充材料<a href="../appendices/supplementary-derivations.html#supp:25-details" data-reference-type="ref" data-reference="supp:25-details" title="Printed PDF page 659">E.1</a>推导只含收益的不动点、单状态解、稳态技术份额、内生退出选择与支出似然。<span id="t7:section7:25:end" data-label="t7:section7:25:end"></span></p>
+<h2 id="further-reading"><span class="section-number">25.8</span> 延伸阅读</h2>
+<p><span class="citation" data-cites="Hopenhayn1992">Hopenhayn (<a href="ch25.html#ref-Hopenhayn1992" role="doc-biblioref">1992</a>)</span>发展竞争性进入退出框架。<span class="citation" data-cites="OlleyPakes1996">Olley and Pakes (<a href="ch25.html#ref-OlleyPakes1996" role="doc-biblioref">1996</a>)</span>连接生产、投资与生存选择。<span class="citation" data-cites="HsiehKlenow2009">Hsieh and Klenow (<a href="ch25.html#ref-HsiehKlenow2009" role="doc-biblioref">2009</a>)</span>基于企业离散度发展条件配置基准。<span class="citation" data-cites="GonzalesItoReguant2023">Gonzales et al. (<a href="ch25.html#ref-GonzalesItoReguant2023" role="doc-biblioref">2023</a>)</span>在实证市场整合研究中结合调度与可再生能源进入。各文献为特定实证或均衡对象提供假设；本数值实验保留上述有限校准基准。</p>
+<h2 id="exercises:ch25"><span class="section-number">25.9</span> 习题</h2>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题25.1。</strong></p>
+</div>
+<p><span id="ex:25-1" data-label="ex:25-1"></span><span class="sans-serif">[D] 难度2</span> 从<a href="ch25.html#eq:25-profit" data-reference-type="eqref" data-reference="eq:25-profit" title="Printed PDF page 440">(25.1)</a>推导静态劳动需求和经营利润。解释当前正利润为何确立经营，以及续接价值为正时，工厂为何可在当前负利润下经营。说明恰好无差异时的选择规则。</p>
+<p><a href="../answers/ch25.html#answer:25-1" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题25.2。</strong></p>
+</div>
+<p><span id="ex:25-2" data-label="ex:25-2"></span><span class="sans-serif">[D] 难度2</span> 双状态在位企业转移为<span class="math inline">\(P=\left(\begin{smallmatrix}0.5&amp;0.5\\0.2&amp;0.8\end{smallmatrix}\right)\)</span>，状态一立即退出，状态二经营。进入者以概率<span class="math inline">\(\frac12\)</span>抽到每种状态。进入质量<span class="math inline">\(M=1\)</span>时，求稳态潜在企业测度，核验进入退出平衡。</p>
+<p><a href="../answers/ch25.html#answer:25-2" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题25.3。</strong></p>
+</div>
+<p><span id="ex:25-3" data-label="ex:25-3"></span><span class="sans-serif">[D] 难度2</span> 两工厂满足<span class="math inline">\(\alpha=\frac12\)</span>，生产率为一和二，劳动为五。推导有效产出价格为一与<span class="math inline">\(1-\tau_E\xi\)</span>时的劳动配置。求使就业相同的<span class="math inline">\(\tau_E\xi\)</span>。解释总产出目标与环境目标。</p>
+<p><a href="../answers/ch25.html#answer:25-3" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题25.4。</strong></p>
+</div>
+<p><span id="ex:25-4" data-label="ex:25-4"></span><span class="sans-serif">[D] 难度2</span> 在<a href="ch25.html#eq:25-dispatch" data-reference-type="eqref" data-reference="eq:25-dispatch" title="Printed PDF page 448">(25.13)</a>中，设<span class="math inline">\(C_1(q)=10q\)</span>、<span class="math inline">\(C_2(q)=30q\)</span>，需求为一和二，发电容量无限。推导<span class="math inline">\(F\in[0,2]\)</span>内经营成本，扩展至<span class="math inline">\(F&gt;2\)</span>，计算容量收益。说明发电进入反应时还需哪些对象。</p>
+<p><a href="../answers/ch25.html#answer:25-4" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题25.5。</strong></p>
+</div>
+<p><span id="ex:25-5" data-label="ex:25-5"></span><span class="sans-serif">[D] 难度3</span> 有两个潜在生产率状态。状态一退出，状态二经营且劳动需求为三；经营工厂以概率<span class="math inline">\(0.9\)</span>独立存续。给定存续，以概率<span class="math inline">\(0.2\)</span>转到状态一。进入者等概率抽各状态。推导单位进入占用测度、使劳动供给一出清的进入质量，以及总退出中立即拒绝、后续内生退出与独立销毁的分量。</p>
+<p><a href="../answers/ch25.html#answer:25-5" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题25.6。</strong></p>
+</div>
+<p><span id="ex:25-6" data-label="ex:25-6"></span><span class="sans-serif">[D] 难度2</span> 固定活跃集，设<span class="math inline">\((I-S^{\mathsf T})\mu=M\nu\)</span>，<span class="math inline">\(M\)</span>与<span class="math inline">\(\nu\)</span>固定。参数改变<span class="math inline">\(S\)</span>，推导<span class="math inline">\(\mu_\theta\)</span>。单状态行业存续概率为<span class="math inline">\(s\in(0,1)\)</span>时，推导质量对<span class="math inline">\(s\)</span>的导数，解释<span class="math inline">\(s\)</span>趋近一时的放大。</p>
+<p><a href="../answers/ch25.html#answer:25-6" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题25.7。</strong></p>
+</div>
+<p><span id="ex:25-7" data-label="ex:25-7"></span><span class="sans-serif">[D] 难度2</span> 工厂具有外生固定基准排放<span class="math inline">\(E=4\)</span>、减排成本<span class="math inline">\(\Psi(b)=b^2\)</span>及约束<span class="math inline">\(0\leq b\leq4\)</span>。推导<span class="math inline">\(\tau_E\geq0\)</span>下最优减排、剩余排放、税款与私人合规总支出。税收收入返还、边际环境损害等于<span class="math inline">\(\tau_E\)</span>时，推导最大化相应社会目标的减排选择。</p>
+<p><a href="../answers/ch25.html#answer:25-7" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题25.8。</strong></p>
+</div>
+<p><span id="ex:25-8" data-label="ex:25-8"></span><span class="sans-serif">[D] 难度2</span> 一单位可再生能源铭牌容量，在价格十时可用率一，在价格三十时可用率零。每个未来日期，两状态等概率。建设在零时点支付，第一期开始生产，经营成本为零，寿命无限，贴现因子<span class="math inline">\(0&lt;\beta&lt;1\)</span>。推导总进入价值，与按平均价格评价平均发电比较，并解释差异来源。</p>
+<p><a href="../answers/ch25.html#answer:25-8" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<p><a href="../answers/ch25.html#answers:ch25">阅读参考答案。</a></p>
+<h2 class="unnumbered" id="bibliography">参考文献</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-GonzalesItoReguant2023" class="csl-entry" role="listitem">
+Gonzales, Luis E., Koichiro Ito, and Mar Reguant. 2023. <span>“The Investment Effects of Market Integration: Evidence from Renewable Energy Expansion in <span>Chile</span>.”</span> <em>Econometrica</em> 91 (5): 1659–93. <a href="https://doi.org/10.3982/ecta20769">https://doi.org/10.3982/ecta20769</a>.
+</div>
+<div id="ref-Hopenhayn1992" class="csl-entry" role="listitem">
+Hopenhayn, Hugo A. 1992. <span>“Entry, Exit, and Firm Dynamics in Long Run Equilibrium.”</span> <em>Econometrica</em> 60 (5): 1127–50. <a href="https://doi.org/10.2307/2951541">https://doi.org/10.2307/2951541</a>.
+</div>
+<div id="ref-HsiehKlenow2009" class="csl-entry" role="listitem">
+Hsieh, Chang-Tai, and Peter J. Klenow. 2009. <span>“Misallocation and Manufacturing <span>TFP</span> in <span>China</span> and <span>India</span>.”</span> <em>Quarterly Journal of Economics</em> 124 (4): 1403–48. <a href="https://doi.org/10.1162/qjec.2009.124.4.1403">https://doi.org/10.1162/qjec.2009.124.4.1403</a>.
+</div>
+<div id="ref-OlleyPakes1996" class="csl-entry" role="listitem">
+Olley, G. Steven, and Ariel Pakes. 1996. <span>“The Dynamics of Productivity in the Telecommunications Equipment Industry.”</span> <em>Econometrica</em> 64 (6): 1263–97. <a href="https://doi.org/10.2307/2171831">https://doi.org/10.2307/2171831</a>.
+</div>
+</div>
+</article>
+<nav class="page-turns" aria-label="继续阅读"><a rel="prev" href="ch24.html"><span>上一章</span>序列空间方法与HANK</a><a rel="next" href="ch26.html"><span>下一章</span>导数、敏感性与代理模型</a></nav><footer class="reader-footer"><a href="../index.html">全部章节</a><a href="ch25.html#main">返回顶部</a><p>支持中英文与离线阅读。</p><div class="creator-credit"><span class="credit-lead">由</span> <strong>Jiacheng Zheng</strong><span class="credit-suffix"> 制作</span> <a href="https://karcen.github.io/zhengjiacheng.github.io/" target="_blank" rel="noopener"><strong>联系我</strong></a></div></footer></main>
+<aside class="on-this-page" aria-label="本页目录"><h2>本页目录</h2><nav><ol><li class="toc-level-2"><a href="ch25.html#production-and-continuation-decisions-at-given-prices">给定价格的生产与继续经营决策</a></li><li class="toc-level-2"><a href="ch25.html#entry-occupation-measures-and-the-scale-of-the-industry">进入、占用测度与行业规模</a></li><li class="toc-level-2"><a href="ch25.html#reallocation-benchmarks-and-the-measurement-of-productivity">再配置基准与生产率计量</a></li><li class="toc-level-2"><a href="ch25.html#environmental-charges-adoption-and-fiscal-incidence">环境收费、技术采用与财政归宿</a></li><li class="toc-level-2"><a href="ch25.html#dispatch-constraints-and-the-value-of-renewable-entry">调度约束与可再生能源进入价值</a></li><li class="toc-level-2"><a href="ch25.html#estimation-implementation-and-the-policy-comparison">估计、实现与政策比较</a></li><li class="toc-level-2"><a href="ch25.html#sec:25-short-core">不可逆采用、选择与企业面板信息</a></li><li class="toc-level-2"><a href="ch25.html#further-reading">延伸阅读</a></li><li class="toc-level-2"><a href="ch25.html#exercises:ch25">习题</a></li><li class="toc-level-2"><a href="ch25.html#bibliography">参考文献</a></li></ol></nav></aside></div><p class="visually-hidden" id="reader-status" role="status" aria-live="polite"></p></body></html>

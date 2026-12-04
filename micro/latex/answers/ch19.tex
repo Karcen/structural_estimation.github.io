@@ -1,0 +1,186 @@
+\Needspace{10\baselineskip}
+\section{Chapter 19: State-space models and Bayesian structural inference}\label{answers:ch19}
+
+\begin{referenceanswer}{19.1}[Information sets and innovation diagnostics]
+(a) The predicted mean $a_{t|t-1}$ conditions on $y_1,\ldots,y_{t-1}$ and is the forecast
+before the current reading. The filtered mean $a_{t|t}$ adds $y_t$. For fixed parameters and
+the declared initialization, the standardized innovation $e_t=C_t^{-1}v_t$ is also available
+when $y_t$ arrives: $v_t=y_t-Za_{t|t-1}$ and its covariance $F_t=C_tC_t^\top$ use no later
+observations. The smoothed mean $a_{t|T}$ conditions on $y_1,\ldots,y_T$ and generally uses
+observations after date $t$.
+
+(b) At the true parameters, with the declared initialization and nonsingular $F_t$, the
+standardized innovations are independent $\mathcal N(0,I_p)$. The diagnostics therefore check
+serial uncorrelatedness (Ljung--Box) and Gaussian shape (Jarque--Bera), component by component.
+
+(c) The innovations are computed at estimated parameters, so even a correctly specified model
+produces finite-sample departures from the iid standard-normal reference law. Estimation error,
+several tested components, and diffuse or approximate initialization all move the reference
+distribution. Before changing the economic model, check the observation and transition
+specification, the initialization and data transformation, and the finite-sample calibration of
+the test.
+
+(d) Statistic \eqref{eq:ch23-variance-diagnostic} compares the sum of squared innovations in the
+last $h$ observations with the sum in an earlier window of the same length, after omitting $b$
+initial observations. With independent standard Gaussian innovations at known parameters the ratio
+is $F_{h,h}$, centered near one; a realized value can be far from one when $h$ is small, and
+estimation or diffuse initialization requires a corresponding calibration.
+\par\smallskip\noindent
+\hyperref[ex:ch19:01]{Return to Exercise~19.1 (page~\pageref*{ex:ch19:01}).}
+\end{referenceanswer}
+
+\begin{referenceanswer}{19.2}[Units and identification in the stochastic-volatility model]
+(a) Write $y_t'=c\,y_t$ and correspondingly $h_t'=h_t+2\log c$. Substituting in
+\eqref{eq:sv-state} gives
+\[
+ h_t'=\mu+2\log c+\phi\bigl(h_{t-1}'-\mu-2\log c\bigr)+\sigma_\varepsilon\varepsilon_t,
+\]
+which is the same law with $\mu'=\mu+2\log c$ and unchanged $\phi$ and $\sigma_\varepsilon$.
+
+(b) Taking variances of the stationary AR(1) in \eqref{eq:sv-state} gives
+$\operatorname{Var}(h_t)=\frac{\sigma_\varepsilon^2}{1-\phi^2}$. Since
+$y_t^2=\exp(h_t)\eta_t^2$ with $\E[\eta_t^2]=1$,
+\[
+ \E[y_t^2]=\E[e^{h_t}]=\exp\!\left(\mu+\frac{\sigma_\varepsilon^2}{2(1-\phi^2)}\right),
+\]
+so the second moment depends on $\mu$ as well as on the two variance parameters.
+
+(c) Only the level of the log-variance enters \eqref{eq:sv-obs}, and a change of return units is
+absorbed by $\mu$. The parameter $\mu$ is therefore identified relative to the declared units and
+scale of the returns. The researcher must record whether returns are decimal or percent, how they
+are constructed, and any scaling or annualization applied before estimation.
+
+(d) Squaring and taking logs gives $\log y_t^2=h_t+\log\eta_t^2$, and $\log\eta_t^2$ follows a
+log-chi-squared law rather than a Gaussian one. The observation density is therefore not linear
+Gaussian in the state, the Kalman filter is exact only conditionally on the mixture indicators of
+the Kim--Shephard--Chib approximation, and an exact likelihood for the stated model requires
+simulation-based evaluation such as the particle filter.
+\par\smallskip\noindent
+\hyperref[ex:ch19:02]{Return to Exercise~19.2 (page~\pageref*{ex:ch19:02}).}
+\end{referenceanswer}
+
+\begin{referenceanswer}{19.3}[A scalar signal with measurement noise]
+(a) Here $Z=R=1$, $T=\phi$, $H=\sigma_\eta^2$, and $Q=\sigma_\varepsilon^2$. The observation loads the scalar state with coefficient one and its transition coefficient is $\phi$.
+
+(b) Draw $\alpha_1\sim N(0,\frac{1}{1-0.8^2})$ and then generate the transition and observation innovations from a random generator initialized with seed 20260905. The stationary prior variance is $\frac{25}{9}$. Use this prior directly for the first observation, before applying a transition for the second. At each date set
+\[
+ F_t=P_{t|t-1}+0.25,\quad K_t=\frac{P_{t|t-1}}{F_t},\quad
+ a_{t|t}=a_{t|t-1}+K_t(y_t-a_{t|t-1}),
+\]
+then $P_{t|t}=(1-K_t)P_{t|t-1}$ and $(a_{t+1|t},P_{t+1|t})=(0.8a_{t|t},0.64P_{t|t}+1)$. The first gain is $\frac{100}{109}$ and first posterior variance $\frac{25}{109}$.
+
+(c) Compare the three paths and compute their squared errors relative to the simulated state. The conditional mean reduces expected squared error; an individual noisy sample need not have every filtered point closer to the truth or a smaller total variation. (d) As $H\to0$, $K_t\to1$ whenever predicted variance is positive, so the filtered state approaches $y_t$. As $H\to\infty$, $K_t\to0$, so it approaches its predicted mean. With a zero-mean stationary initialization and fixed finite sample, the entire filtered path approaches zero in the latter limit. Repeat with $\sigma_\eta=0.01$ and 100, stating whether the same latent path and standardized observation-noise draws are reused.
+\end{referenceanswer}
+
+\begin{referenceanswer}{19.4}[Backward smoothing and innovations]
+(a) Store the filtered quantities from Exercise~\ref{ex:ch23:03}. For $t=T-1,\ldots,1$, the scalar RTS gain and recursion are
+\[
+ J_t=\frac{P_{t|t}\phi}{P_{t+1|t}},\quad
+ a_{t|T}=a_{t|t}+J_t(a_{t+1|T}-a_{t+1|t}),
+\]
+\[
+ P_{t|T}=P_{t|t}+J_t^2(P_{t+1|T}-P_{t+1|t}),
+\]
+initialized by the final filtered mean and variance. Compare its means with the information-vector smoother in the chapter.
+
+(b)--(c) Additional observations reduce conditional covariance: $P_{t|t}-P_{t|T}\ge0$, with equality at $t=T$. At dates 1, 50 and 100, the filtered variances are respectively $0.229358$, $0.204744$ and $0.204744$; the smoothed variances are $0.204744$, $0.184901$ and $0.204744$. Smoothing reduces variance by $0.024614$, $0.019843$ and zero. With known constant system matrices these values depend on the design and parameters rather than the realized observations. Compare actual squared errors separately from these conditional variance reductions.
+
+(d) For $t\ge2$, $\widehat\varepsilon_t=a_{t|T}-\phi a_{t-1|T}$. The first disturbance requires the declared pre-sample state law; treating $\alpha_1$ as the initialized state avoids silently creating an observed $\alpha_0$. For any declared independent zero-mean $T$-innovation sequence, set $S_\varepsilon=\sum_t\varepsilon_t$. Iterated expectation gives $\E[\E(S_\varepsilon\mid Y)]=0$, and total variance gives
+\[
+ \operatorname{Var}[\E(S_\varepsilon\mid Y)]
+ =T\sigma_\varepsilon^2-\E[\operatorname{Var}(S_\varepsilon\mid Y)]\le T\sigma_\varepsilon^2.
+\]
+A realized smoothed sum can be nonzero. Check the expectation by repeated simulation; it is not an identity imposed on one fitted history.
+\end{referenceanswer}
+
+\begin{referenceanswer}{19.5}[Particle-filter likelihood against the Kalman benchmark]
+(a) The exact Kalman log-likelihood for the simulated series is $-149.4779$.
+
+(b) The bootstrap-filter estimates are
+\[
+\begin{array}{c c c c c}
+N & \overline{\log\hat L} & \mathrm{sd}(\log\hat L) & \overline{\frac{\hat L}{L}}\ (\text{MC se}) & \overline{\text{ESS}}\\\hline
+100 & -151.3724 & 2.0576 & 0.7552\ (0.1885) & 43.3\\
+1000 & -149.5267 & 0.4993 & 1.0789\ (0.0573) & 432.3
+\end{array}
+\]
+with 100 particle seeds $20261101$--$20261200$.
+
+(c) $\log$ of the mean $\hat L$ equals $-149.7587$ at $N=100$ and $-149.4020$ at $N=1000$, within
+Monte Carlo error of the exact $-149.4779$; the corresponding mean-likelihood ratios are
+consistent with one. The mean of $\log\hat L$ is $1.8945$ below the exact value at $N=100$ and
+$0.0488$ below at $N=1000$. The first comparison estimates the likelihood itself, which is unbiased;
+the second averages a concave transform, so Jensen's inequality pushes it down, and the gap shrinks
+as the particle-filter variance falls with $N$.
+
+(d) In this linear Gaussian model the Kalman filter integrates the latent state analytically, so its
+likelihood is exact. In the stochastic-volatility model of Exercise~\ref{ex:ch23:06} the observation
+error is log-chi-squared, no finite-dimensional Gaussian filter is exact, and the particle filter's
+noisy likelihood is the exact-model target rather than a check against a Kalman oracle.
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Simulated data).} The scalar model uses data seed
+$20260905$ and particle seeds $20261101$--$20261200$. The fallback script and its retained
+output are listed in the \hyperref[repo:ch19]{Chapter~19 repository entry}, which remains
+canonical.
+\par\endgroup
+\par\smallskip\noindent
+\hyperref[ex:ch19:05]{Return to Exercise~19.5 (page~\pageref*{ex:ch19:05}).}
+\end{referenceanswer}
+
+\begin{referenceanswer}{19.6}[Stochastic-volatility particles and parameter inference]
+(a) Initialize $h_1\sim N(-0.5,\frac{0.2^2}{1-0.95^2})$, whose stationary variance is approximately 0.410256. Generate 500 returns by the stated transition and $y_t=\exp(\frac{h_t}{2})\eta_t$ using seed 20260905. The log-variance units refer to those simulated returns.
+
+(b) Draw the first particles from that same initial law; for later dates propagate $h_t^{(i)}=-0.5+0.95(h_{t-1}^{(i)}+0.5)+0.2\varepsilon_t^{(i)}$. The log weight is
+\[
+ \log w_t^{(i)}=-\frac{1}{2}\{\log(2\pi)+h_t^{(i)}+y_t^2\exp(-h_t^{(i)})\}.
+\]
+Normalize by log-sum-exp, record the pre-resampling weighted mean and effective particle count, and then resample. A post-resampling unweighted mean estimates the same filtering mean with extra resampling noise.
+
+(c) Accumulate $\sum_t[\operatorname{logsumexp}(\log w_t)-\log N]$. Repeat with five independent particle seeds at $N=100$ and compare with a much larger-particle calculation, also repeated to assess its uncertainty. The product likelihood is unbiased under correct initialization and resampling, while $\E\log\widehat L\le\log L$ by Jensen's inequality. Report the spread of log estimates and the log of an average likelihood as distinct quantities; a Gaussian-mixture approximation supplies another comparison, not exact truth.
+
+(d) Declare proper priors and support. For example, a normal prior for $\mu$, a prior on $|\phi|<1$ and a proper positive-scale prior complete an illustrative target. With the question's natural-coordinate proposal covariance, reject $|\phi|\ge1$ and $\sigma_\varepsilon\le0$, or transform and include the density Jacobian. Retain the current particle likelihood after rejection. Run the stated 5,000-iteration PMMH and assess dispersed chains, ESS and Monte Carlo error before computing means and 5th/95th percentiles. Whether those intervals contain the simulated truth is a realized outcome; repeated samples assess coverage. Neither posterior summaries nor an exact benchmark likelihood for this 500-return exercise are printed as retained results.
+\end{referenceanswer}
+
+\begin{referenceanswer}{19.7}[The output-gap observation model]
+(a) Archive the chosen GDP and deflator vintage. Use log GDP levels, and compute inflation in the units declared for $\lambda$ and $\sigma_\pi$. If inflation is measured relative to a fixed reference rate, include that offset in the observation equation and record how it was chosen. A growth observation requires a changed state and measurement law.
+
+(b) With $\alpha_t=(\tau_t,g_t,c_t,c_{t-1})^\top$, the next-period state and current-observation matrices are
+\[
+ T=\begin{pmatrix}1&1&0&0\\0&1&0&0\\0&0&\phi_1&\phi_2\\0&0&1&0\end{pmatrix},\quad
+ R=\begin{pmatrix}0&0\\1&0\\0&1\\0&0\end{pmatrix},\quad
+ Z=\begin{pmatrix}1&0&1&0\\0&0&\lambda&0\end{pmatrix},
+\]
+with $Q=\operatorname{diag}(\sigma_g^2,\sigma_c^2)$ and $H=\operatorname{diag}(\sigma_y^2,\sigma_\pi^2)$. The level and growth states have diffuse initial components; initialize the cycle with its stationary covariance when the AR(2) roots are stable. The parameter vector has the seven components stated in the question. Table~\ref{tab:ch23-gap-state-map} records this state-observation map.
+
+(c) Optimize an exact diffuse likelihood with positive variance coordinates and an AR(2)-stationary parameterization. Use several starts, scaled scores and Hessian step checks. A small variance on the boundary or a nearly singular information matrix needs an appropriate boundary or weak-identification analysis before quoting inverse-Hessian standard errors.
+
+(d) Smooth using the same fitted model, convert log gaps to percentage units and align CBO's output and potential-output vintages before comparing. Report differences in population, trend restrictions and date-specific information. The 1982, 2001 and 2008--09 signs are results to compute, rather than constraints on the smoother. The supplied chapter contains this model and implementation exercise; its retained FRED estimates belong to the different conditional NK specification in Chapter~\ref{ch:dsge}.
+\end{referenceanswer}
+
+\begin{referenceanswer}{19.8}[Real-time audit of the output-gap estimates]
+(a) Each evaluation date needs the data vintage available at that date, with access date and
+series identifiers; the transformation record covers the log-level construction of output, the
+inflation measure and its frequency alignment, and any annualization or reference-rate offset.
+
+(b) Hold parameters at a value estimated only on information available at each date when the
+target is the real-time gap; re-estimating on the full sample and then filtering historical dates
+uses future information. State which convention is used, and report both if the target is a
+revision decomposition.
+
+(c) Report the filtered gap at each vintage together with the final smoothed gap for the same
+series, and separate three sources of revision: data revisions, parameter re-estimation, and later
+observations entering the smoother. A revised gap is an information-set change, not evidence that
+the structural model changed.
+
+(d) The replicator needs the vintage files with hashes, the transformation code, the parameter
+files and estimation records for each vintage, the filter outputs and diagnostics (standardized
+innovations, variance ratios), software versions, and the seeds of any simulation. Re-running with
+those records should reproduce the real-time path, and a change in any of them should be traceable
+to the revision it causes.
+\par\smallskip\noindent
+\hyperref[ex:ch19:08]{Return to Exercise~19.8 (page~\pageref*{ex:ch19:08}).}
+\end{referenceanswer}
+
+\answerexerciseslink{19}

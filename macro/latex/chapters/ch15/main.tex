@@ -1,0 +1,339 @@
+\chapter{RBC estimation and specification tests}\label{ch:15}\chaptercode{15}
+
+\lettrine[lines=2]{A}{} household begins the quarter with installed capital, observes productivity and public purchases, and chooses consumption, hours, and next quarter's capital, while firms hire its labor, rent its capital, and divide output across consumption, investment, and government use. The econometrician tracks these linked decisions into aggregate series and asks which shock parameters their comovement reveals.
+
+The equilibrium analysis of cyclical comovement builds on \citet{KydlandPrescott1982}. Once the two-shock RBC economy and its measurement law are specified, every candidate parameter vector yields household policies, a latent state transition, and an implied distribution for observed series. This chapter traces that pipeline from equilibrium conditions to Python execution, using simulated records to verify parameter recovery and historical records to conduct empirical estimation and forecast tests under explicit measurement assumptions.
+
+\begin{learningobjectives}
+\begin{itemize}
+\item Derive the RBC equilibrium and its interior steady state with explicit capital timing.
+\item Construct linear policy coefficients from labor, resource, and Euler restrictions.
+\item Distinguish simulated parameter recovery, externally calibrated inputs, and an observed-data illustration.
+\item Interpret estimated shock processes and impulse responses conditional on the model's measurement and information assumptions.
+\end{itemize}
+\end{learningobjectives}
+
+\section{The economic experiment and its provenance}
+
+The source calibration targets US moments. Its Bayesian experiment generates artificial observations and estimates the economy that produced them, using consumption growth and government-spending growth as measurements. Johannes Pfeifer's original implementation is distributed with a GPL notice \citep{PfeiferDSGE}.
+
+The Python companion independently implements the equilibrium equations. Its default teaching baseline is stationary, retains endogenous hours and log leisure, and uses two AR(1) disturbances. The simulated recovery exercise uses measured log deviations of output, consumption, hours, and government spending with explicit positive measurement noise. The four-series log-deviation experiment uses a different measurement system from the source's two growth series. A separate observed GDP-growth fit is a restricted empirical illustration whose data source, sample, and forecast design must be reported with its results.
+
+Keeping these objects separate clarifies what success means. A calibrated impulse response describes a mechanism at chosen inputs. Recovery from simulated data checks whether an estimation procedure can learn selected parameters when its model generates the sample. A fit to observed data evaluates a maintained economic and measurement specification against historical observations.
+
+At the beginning of date $t$, predetermined capital $k_t$ is available. Households observe productivity $z_t$ and government spending state $g_t$, then choose consumption $c_t$, hours $l_t$, and next-period capital $k_{t+1}$. In the stationary baseline, preferences are
+\begin{equation}\label{eq:15-preferences}
+ \E_0\sum_{t\geq0}\beta^t
+ \left[\frac{c_t^{1-\sigma}-1}{1-\sigma}
+       +\psi\log(1-l_t)+v(G_t)\right],
+\end{equation}
+with the log limit for $\sigma=1$. Public spending is taken as exogenous by the household and its utility contribution is additive. The budget and capital laws combine into
+\begin{equation}\label{eq:15-budget}
+ c_t+k_{t+1}=w_tl_t+(r_t+1-\delta)k_t-T_t.
+\end{equation}
+The government balances its budget with lump-sum taxes $T_t=G_t$. There is no borrowing constraint that binds at the interior equilibrium under study.
+
+Competitive firms produce $y_t=e^{z_t}k_t^\alpha l_t^{1-\alpha}$ and pay marginal products,
+\begin{equation}\label{eq:15-prices}
+ w_t=(1-\alpha)\frac{y_t}{l_t},\qquad
+ r_t=\alpha\frac{y_t}{k_t}.
+\end{equation}
+The rental rate $r_t$ is a per-period capital payment. The Euler equation uses the one-period gross capital payoff $r_{t+1}+1-\delta$.
+
+The equilibrium conditions are local first-order restrictions at an interior solution. A transversality condition and the relevant concavity and feasibility assumptions connect them to an optimal infinite-horizon allocation. The exact full-depreciation example provides a direct verification in a special case. The maintained local teaching model studies perturbations around a feasible deterministic steady state and checks the corresponding stable solution. Large reforms near time-endowment or consumption boundaries require a new nonlinear analysis of the economic domain.
+
+The household conditions can be derived from a dated marginal-utility multiplier. Let $\lambda_t$ be the multiplier on its goods budget after the current shocks are observed. At an interior consumption choice, differentiation gives $\lambda_t=c_t^{-\sigma}$. At an interior hours choice, differentiation of $\psi\log(1-l_t)$ gives $-\frac{\psi}{1-l_t}$, and differentiation of labor income gives $\lambda_tw_t$. Their sum is zero, so $\frac{\psi c_t^\sigma}{1-l_t}=w_t$. The restriction $0<l_t<1$ makes leisure and its marginal utility well defined.
+
+A marginal unit of installed capital chosen at $t$ costs one current good and pays $r_{t+1}+1-\delta$ next period. Differentiate with respect to $k_{t+1}$ before taking the conditional expectation. The Euler condition is $\lambda_t=\beta\E_t[\lambda_{t+1}(r_{t+1}+1-\delta)]$. The information set contains the current productivity and spending states and the known transition laws. The household does not know the next standardized innovations. This timing explains why the future rental return appears inside the expectation and the installed capital choice is current information.
+
+The firm chooses its current inputs taking factor prices and productivity as given. Its profit is $e^{z_t}k_t^\alpha l_t^{1-\alpha}-r_tk_t-w_tl_t$. Differentiation gives the marginal-product prices. Multiplying those prices by their inputs gives $r_tk_t=\alpha y_t$ and $w_tl_t=(1-\alpha)y_t$. Their sum equals output under constant returns to scale. Substituting these payments and the balanced lump-sum tax into the household budget yields the resource constraint. The equilibrium therefore links optimal choices and goods accounting through the same production identity.
+
+The household first-order conditions and aggregate resource constraint are
+\begin{align}
+ c_t^{-\sigma}&=\beta\E_t[c_{t+1}^{-\sigma}
+                       (r_{t+1}+1-\delta)],\label{eq:15-euler}\\
+ \frac{\psi c_t^\sigma}{1-l_t}&=w_t,\label{eq:15-labor}\\
+ c_t+k_{t+1}-(1-\delta)k_t+G_t&=y_t.\label{eq:15-resource}
+\end{align}
+A transversality condition excludes paths that satisfy local conditions by accumulating unused wealth indefinitely. The exogenous laws are
+\begin{equation}\label{eq:15-shocks}
+ z_t=\rho_z z_{t-1}+s_z\varepsilon_{zt},\qquad
+ g_t=\rho_g g_{t-1}+s_g\varepsilon_{gt},\qquad
+ G_t=\bar G e^{g_t},
+\end{equation}
+with independent standard normal innovations in the baseline. Correlated disturbances would require an additional covariance specification and would change shock attribution.
+
+Because the household takes $G_t$ as given, the additive term $v(G_t)$ drops out of private first-order conditions. Any parameter scaling only $v(G_t)$ therefore enters welfare calculations while remaining unidentified from private allocations—a direct example of why fitting an allocation law need not identify every input to a welfare ranking.
+
+Lump-sum taxation is likewise a substantive premise: households respond to the pure wealth effect of financing public purchases, without any marginal labor-income wedge in the intratemporal condition. Financing the same expenditure path with distortionary taxes introduces an additional marginal wedge, so fiscal multipliers from this baseline remain conditional on both lump-sum finance and the stated shock persistence governing the present-value resource drain.
+
+For instance, letting $v(G)=\omega\log G$ enter utility additively with exogenous $G_t$ leaves every private marginal condition and allocation rule invariant to $\omega$. Although private quantities carry zero likelihood information about $\omega$, a spending--welfare comparison still values public goods and must import that preference input from external evidence or an explicit social objective.
+
+\section{Steady state and the growth convention}
+
+Normalize steady-state productivity to one. For target hours $\bar l$ and government share $s_G$, the stationary steady state satisfies
+\begin{align}
+ \bar r&=\beta^{-1}-1+\delta,\qquad
+ \frac{\bar k}{\bar l}=\left(\frac\alpha{\bar r}\right)^{\frac{1}{1-\alpha}},
+ \label{eq:15-steady-capital}\\
+ \bar y&=\bar k^\alpha\bar l^{1-\alpha},\quad
+ \bar G=s_G\bar y,\quad \bar i=\delta\bar k,\quad
+ \bar c=(1-s_G)\bar y-\delta\bar k,\label{eq:15-steady-flows}\\
+ \psi&=(1-\alpha)\frac{\bar y}{\bar l}
+                \frac{1-\bar l}{\bar c^\sigma}.\label{eq:15-steady-psi}
+\end{align}
+Positive consumption is a necessary feasibility check. Targeting hours through $\psi$ is a calibration restriction, so reproducing $\bar l$ is an accounting success. Hours fluctuations and their comovement with consumption remain model implications.
+
+For the log-consumption growth convention, the course uses $\Gamma k_{t+1}=(1-\delta)k_t+i_t$ with $\Gamma=(1+n)(1+x)$ and the Euler factor $\frac\beta\Gamma$. The companion implements those transformed units. With nonlog utility, population weighting and consumption normalization have to be derived together before defining the Euler equation. The stationary default fixes the reference allocation for the curvature cases developed here.
+
+Timing differs in appearance across software. The original end-of-period variable named capital enters current production with a lag; here $k_t$ names the same economically predetermined stock directly. Relabeling is harmless when all equations change consistently. Production uses the capital installed before the current decisions; capital selected through the accumulation equation becomes available next period.
+
+The capital-hours ratio follows by inverting a positive marginal product. The steady Euler equation gives $\bar r=\frac1\beta-1+\delta>0$ for the stated domain. Since $\bar r=\alpha(\frac{\bar k}{\bar l})^{\alpha-1}$, raising $\frac{\alpha}{\bar r}$ to $\frac1{1-\alpha}$ gives the ratio. Output per hour is then $(\frac{\bar k}{\bar l})^\alpha$, and output, capital, and consumption levels scale with the target hours. This order lets the steady state be computed analytically before a dynamic root solver is called.
+
+Divide resources by output and use $\frac{\bar k}{\bar y}=\frac{\alpha}{\bar r}$. The consumption share is
+\begin{equation}\label{eq:15-rev-consumption-share}
+ \frac{\bar c}{\bar y}
+ =\underbrace{1-s_G}_{\text{output available privately}}
+ -\underbrace{\frac{\delta\alpha}{\bar r}}_{\text{replacement investment share}}.
+\end{equation}
+Positive consumption therefore requires $s_G<1-\frac{\delta\alpha}{\bar r}$. This condition is more restrictive than $s_G<1$ whenever replacement investment is positive. It can be checked using only calibrated inputs. A parameter candidate failing it has no positive steady consumption for this interior baseline and should be excluded before its logarithmic policy system is constructed.
+
+The hours target and leisure weight define a calibration relationship. Changing consumption curvature at a fixed hours target changes the implied $\psi$. These alternative parameter pairs reproduce the same steady hours and need not reproduce its dynamic response. A counterfactual with fixed household preferences holds $\psi$ fixed and solves for the new steady hours after a permanent fiscal change. Retargeting the old hours through a new $\psi$ changes the preference specification and answers a different comparative exercise. This distinction matters when a convenient parameter object stores a target as a calibration input.
+
+For a small stochastic spending innovation around the reference steady state, all structural preference parameters remain fixed. The labor condition then allows current hours to respond through the wage and consumption movements. Government-purchases persistence affects the size of the anticipated wealth change and can alter that response. The baseline hours target selects the leisure weight once, and the response calculation holds that common preference specification fixed across dates.
+
+Before comparing implementations, map capital and investment to the same economic dates and growth-normalized units. The stationary baseline has no deterministic growth in its reference allocation. The source specification uses growth-adjusted accumulation and its corresponding Euler factor. Translating both definitions into common units makes their steady returns and policy coefficients comparable.
+
+\section{Deriving the local solution}
+
+For the local labor condition, take a differential of the nonlinear condition in log coordinates. A positive $X_t$ has first-order deviation $\widehat X_t=\frac{X_t-\bar X}{\bar X}$. Logging $\frac{\psi c_t^\sigma}{1-l_t}=w_t$ yields $\sigma\widehat c_t+\frac{\bar l}{1-\bar l}\widehat l_t=\widehat w_t$, and the wage equation supplies $\widehat w_t=z_t+\alpha\widehat k_t-\alpha\widehat l_t$. Collect the hours terms to obtain $D_l\widehat l_t=z_t+\alpha\widehat k_t-\sigma\widehat c_t$, with positive coefficient $D_l$. This calculation carries the leisure and wage responses into the same local restriction.
+
+Use hats for log deviations from the deterministic steady state. Linearizing production and the labor condition yields
+\begin{equation}\label{eq:15-linear-labor}
+ \widehat y_t=z_t+\alpha\widehat k_t+(1-\alpha)\widehat l_t,
+ \qquad
+ \widehat l_t=\frac{z_t+\alpha\widehat k_t-\sigma\widehat c_t}{D_l},
+ \quad D_l=\alpha+\frac{\bar l}{1-\bar l}.
+\end{equation}
+Differentiating the stated marginal disutility of hours gives the coefficient $\frac{\bar l}{1-\bar l}$, connecting the hours target to the local aggregate response.
+
+Resource linearization uses level shares because the original equation adds goods quantities. Differentiating each positive steady-state quantity gives $\bar c\widehat c_t+\bar k\widehat k_{t+1}-(1-\delta)\bar k\widehat k_t+\bar Gg_t=\bar y\widehat y_t$. The public-spending deviation is $g_t$ because $G_t=\bar G e^{g_t}$. Dividing by $\bar k$ produces the first transition row. Omitting the level multipliers would treat equal percentage movements in consumption and capital as equal goods quantities and change the accumulation law.
+
+For the stationary baseline, linearized resources give
+\begin{equation}\label{eq:15-linear-resource}
+ \bar k\widehat k_{t+1}=(1-\delta)\bar k\widehat k_t
+ +\bar y\widehat y_t-\bar c\widehat c_t-\bar Gg_t.
+\end{equation}
+The Euler approximation has a different normalization. At the steady state, $1=\beta(\bar r+1-\delta)$. The first-order marginal-utility changes give $-\sigma\widehat c_t=\E_t[-\sigma\widehat c_{t+1}+\beta\bar r\widehat r_{t+1}]$. Rearranging yields $\sigma\E_t(\widehat c_{t+1}-\widehat c_t)=\beta\bar r\E_t\widehat r_{t+1}$. Here $\widehat r$ is the log deviation of the rental payment, and its coefficient is its contribution to the gross payoff. The undepreciated-capital component is constant and has zero first-order change.
+
+The linearized Euler equation is
+\begin{equation}\label{eq:15-linear-euler}
+ \sigma\E_t(\widehat c_{t+1}-\widehat c_t)
+ =\chi\E_t\left[z_{t+1}+(\alpha-1)\widehat k_{t+1}
+                      +(1-\alpha)\widehat l_{t+1}\right],
+ \quad \chi=\frac{\beta\alpha\bar y}{\bar k}.
+\end{equation}
+The future rental-rate log deviation is multiplied by its share in the gross capital return. Replacing $\chi$ by one exaggerates the influence of rental-rate movements on consumption growth.
+
+Let $x_t=(\widehat k_t,z_t,g_t)'$ and conjecture $\widehat c_t=f x_t$ for a row vector $f$. Equation~\eqref{eq:15-linear-labor} gives an hours coefficient row $h(f)$, production gives $j(f)$, and resources give the first row of a transition matrix $A(f)$. Its other rows are $(0,\rho_z,0)$ and $(0,0,\rho_g)$. All coefficient rows can be constructed explicitly from a conjectured consumption row $f$. Write $e_k=(1,0,0)$, $e_z=(0,1,0)$, and $e_g=(0,0,1)$. Define
+\begin{align}
+ h(f)&=\frac{\alpha e_k+e_z-\sigma f}{D_l},\label{eq:15-rev-hours-row}\\
+ j(f)&=\alpha e_k+e_z+(1-\alpha)h(f),\nonumber\\
+ a_k(f)&=(1-\delta)e_k+\frac{\bar y}{\bar k}j(f)
+       -\frac{\bar c}{\bar k}f-\frac{\bar G}{\bar k}e_g.\nonumber
+\end{align}
+The transition matrix stacks $a_k(f)$, $\rho_ze_z$, and $\rho_ge_g$. Each is a row with three columns. The rental row is $(\alpha-1)e_k+e_z+(1-\alpha)h(f)$. Substitution into the expected Euler equation gives three scalar restrictions on the three entries of $f$. Products between $f$ and the transition give a nonlinear coefficient problem whose solution defines a linear state law.
+
+Substituting these objects into \eqref{eq:15-linear-euler} creates three coefficient restrictions:
+\begin{equation}\label{eq:15-coefficient-euler}
+ \sigma[fA(f)-f]
+ -\chi\left[(\alpha-1,1,0)+(1-\alpha)h(f)\right]A(f)=0.
+\end{equation}
+Solve these equations and select a solution with the required stability and equilibrium properties. Check the coefficient Euler residual, transition roots, and alternative admissible solutions separately. The residual evaluates the coefficient restriction and the root calculation evaluates stability of the selected equilibrium.
+
+The transition is $x_{t+1}=Ax_t+B\varepsilon_{t+1}$, with shock loadings only in its exogenous-state rows. Capital is chosen at $t$ and is therefore known conditional on the full economic state at that date. A contemporaneous productivity innovation changes hours and output immediately; installed capital responds through later investment.
+
+The shock loading matrix has first row zero, second row $(s_z,0)$, and third row $(0,s_g)$. A newly arriving shock changes current productivity or purchases and current controls, and installed capital responds through decisions for the following date. Past shocks reach capital through the transition row and can give it positive stationary covariance. This interpretation provides an independent timing check on simulation and impulse-response arrays.
+
+The full-depreciation, log-utility benchmark below uses $G=0$ and has no log government-purchases measurement, so a four-series measurement row for $\log G$ is undefined there. A validation run should remove the fiscal measurement and its nonexistent shock parameter before using the exact case. The companion compares allocation identities on this boundary and evaluates the four-series likelihood on the positive-purchases interior domain.
+
+\begin{example}[Full depreciation and log utility]\label{example:15-exact}
+Set $G=0$, $\delta=1$, and $\sigma=1$, and use exogenous Markov productivity. To derive the saving share, conjecture a value function whose capital coefficient is $b\log k$. The Bellman equation gives $b=\alpha(1+\beta b)$, hence $b=\frac{\alpha}{1-\alpha\beta}$. Allocating output between $c$ and $k'$ then gives saving share $\frac{\beta b}{1+\beta b}=\alpha\beta$. The labor first-order condition delivers the stated constant hours.
+
+The resulting interior allocation is
+\begin{equation}\label{eq:15-exact}
+ k_{t+1}=\alpha\beta y_t,\qquad
+ c_t=(1-\alpha\beta)y_t,\qquad
+ l_t=\frac{1-\alpha}{1-\alpha+\psi(1-\alpha\beta)}.
+\end{equation}
+\end{example}
+
+Capital creates a propagation channel here: log next-period capital depends on $\alpha\log k_t$ and current productivity. For these preferences and full depreciation, the labor condition fixes hours: the proportional income and consumption movements cancel from its two sides. The example provides an exact nonlinear check for a solution routine and shows why general statements about hours amplification must specify the depreciation and preference structure.
+
+For this allocation, $\frac{y_{t+1}}{c_{t+1}}=\frac{1}{1-\alpha\beta}$ holds at every future state. Substitute it into the Euler condition; the ratio cancels inside the conditional expectation. In the labor condition, wage and consumption scale with output in the same proportion, fixing hours. These direct substitutions verify the intertemporal and intratemporal decisions behind the exact policy.
+
+\section{Measurement, recovery, and identification}
+
+The default simulated observation equation stacks log deviations of output, consumption, hours, and public spending:
+\begin{equation}\label{eq:15-measurement}
+ y_t^{\mathrm{obs}}=Z(\theta)x_t+\nu_t,\qquad
+ Z=\begin{pmatrix}j(f)\\f\\h(f)\\0\ \ 0\ \ 1\end{pmatrix},
+ \qquad \nu_t\sim N(0,R),\quad R>0.
+\end{equation}
+Here $R>0$ means positive definite. Its magnitude is an explicit assumption in the recovery exercise. The Kalman likelihood integrates over the latent state using a stationary initial covariance. Each proposed $(\rho_z,\rho_g,s_z,s_g)$ requires a new equilibrium solution and a new stationary covariance.
+
+With preference and production parameters fixed and the measurement equation specified, observed purchases locate the fiscal process. Joint consumption, hours, and output responses then carry information separating the two disturbances. Check the rank and profile of that restricted observation law. The economic loadings and numerical diagnostics together establish the separation used in estimation.
+
+Historical expenditure categories also need a bridge to the model. Household durable purchases can resemble investment services. Recorded government consumption can contain labor compensation and other inputs to public production. The simple RBC resource equation uses one private consumption good and one exogenous absorption term. Reclassifying observed series without changing their definitions can break the accounting correspondence. A small observed-data exercise should state its chosen bridge and reserve broader national-account reconciliation for a model with the required categories.
+
+The original first-difference observation system can be constructed by augmenting the state with lagged levels. Differencing reduces low-frequency information and induces a different spectral pattern in both signal and measurement error. It is not equivalent to feeding growth data into a measurement matrix designed for log deviations. An observation definition must change together with its state-space representation.
+
+For a one-standard-deviation shock of type $j$, the linear response of observations at horizon $h$ is $ZA^hB e_j$, where $e_j$ is the corresponding unit vector. The shock scale is already in $B$. Multiplying by another estimated standard deviation would scale it twice. For a one-percent technology innovation, replace that column normalization explicitly. Output log responses can be read as approximate percent deviations after multiplying by one hundred.
+
+A productivity improvement expands productive opportunities and shifts the return to work and saving, whereas higher government purchases absorb private resources and raise labor supply via a negative wealth effect under lump-sum finance, with exact magnitudes governed by shock persistence, labor preferences, and capital adjustment. \citet{KingRebelo1999} analyze consumption, investment, and technology-shock propagation in the RBC framework.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{../results/figures/rbc_irf.pdf}
+\caption{Calibrated RBC impulse-response illustration from the independent Python solution. Responses follow the stated shock normalization and capital timing. They use the calibrated equilibrium and declared two-shock law.}\label{fig:15-irf}
+\end{figure}
+
+For stable $A$, the stationary state covariance solves $P=APA'+BB'$. It also has the series representation $P=\sum_{j\geq0}A^jBB'(A^j)'$. Under independent measurement errors, the observation covariance is $ZPZ'+R$ and its lag-$h$ covariance for $h\geq1$ is $ZA^hPZ'$. These formulas produce persistence, relative volatility, and cross-correlation targets without Monte Carlo simulation. Comparing them with long simulated samples provides an independent check on shock scaling and timing.
+
+Even though the contemporaneous row of $B$ for capital is zero, capital acquires positive stationary variance by accumulating past technology and spending shocks through the transition matrix. Setting capital's stationary variance to zero simply because its impact loading vanishes discards that propagated history, just as mixing steady-state capital with stationary exogenous shocks produces an inconsistent initial joint distribution; stationary recovery experiments must therefore draw the full state vector from its joint invariant covariance.
+
+With independent structural disturbances, decompose $BB'=\sum_jb_jb_j'$, where $b_j$ is a loading column. Solve $P_j=AP_jA'+b_jb_j'$ separately for each disturbance. Then $P=\sum_jP_j$ and $ZP_jZ'$ gives its contribution to unconditional observation variance. Measurement noise contributes $R$ separately. This accounting makes it possible to see whether a fitted series is explained by the economic shocks or mostly by the imposed measurement discrepancy.
+
+For a forecast beginning from a known full state, the horizon-$H$ contribution of shock $j$ is $\sum_{h=0}^{H-1}ZA^hb_jb_j'(A^h)'Z'$. A real-time forecast from imperfectly observed data additionally contains uncertainty about the current state. Calling every component of that forecast uncertainty a future structural shock share would mix state learning with new innovations. The horizon and information set should accompany any variance decomposition.
+
+If shocks are correlated, off-diagonal covariance terms prevent a unique additive allocation to named disturbances without a further convention. An orthogonalization produces additive components conditional on a declared ordering or rotation. The course baseline's independence assumption determines the additive attribution to its named shocks.
+
+The deterministic steady state used for linearization is not generally the mean of the stochastic nonlinear economy. Under nondegenerate zero-mean Gaussian log variation, exponentiation gives an expected level above the deterministic reference. A first-order solution intentionally discards the curvature terms that generate risk corrections to saving, welfare, and mean allocations. Use the first-order likelihood for local dynamics. Questions driven by risk corrections require a solution retaining those curvature terms.
+
+This matters when comparing calibrated shares with empirical averages. A ratio of steady-state investment to output, an average of realized investment-output ratios, and the ratio of average investment to average output are distinct objects. In a small-fluctuation teaching economy their difference follows the omitted nonlinear terms, whose size depends on the variance and curvature. The measurement and calibration convention should state which one supplies the target. Applying an HP filter to both observed and simulated levels introduces another object and should be incorporated into the comparison explicitly.
+
+The same limits govern policy counterfactuals. Small innovations in spending can be evaluated with the linearized law, whereas a large permanent rise in the government share shifts the reference steady state, alters every policy coefficient, and can approach feasibility limits where consumption turns negative or hours hit the time endowment—requiring re-solving the stationary allocation and, where necessary, a nonlinear transition path rather than scaling up a local impulse response.
+
+The estimated shock processes determine an observation distribution through both propagation and measurement. Productivity has a direct output loading and an indirect labor and saving effect. Purchases enter absorption and the fiscal measurement row. With the other structural parameters fixed, their distinct loadings and persistence patterns can distinguish the four selected shock parameters. Allowing unknown consumption curvature, a flexible preference disturbance, or unrestricted correlated observation errors enlarges the parameter space and can create weak or equivalent directions. The four-parameter likelihood uses the stated fixed curvature, shock structure, and measurement covariance.
+
+A one-standard-deviation impulse response uses the column of $B$ containing the shock scale. If the researcher wants a fixed one-percent technology movement, replace $s_ze_z$ by $0.01e_z$ at impact. If a fiscal multiplier is expressed in goods units, divide the output-level change by the purchases-level change using their separate steady-state scales. The ratio of log responses equals an elasticity and requires conversion by $\frac{\bar y}{\bar G}$. At horizons where purchases are close to zero, accurate response paths can give an unstable horizon-specific ratio. A cumulative multiplier needs its horizon and discount convention stated explicitly.
+
+The unconditional variance decomposition follows linearity of the Lyapunov equation. If structural innovations are independent, each covariance $P_j$ generated by one loading column satisfies its own equation, and summing those equations gives the equation for $P$. Uniqueness under stability gives $P=\sum_jP_j$. The contribution to an observed scalar with loading row $z_y$ is $z_yP_jz_y'$. Its denominator for an observed variance share includes the measurement-noise variance if the target is the recorded series. A latent-output share uses a different denominator. The distinction determines whether the fitted model attributes most recorded fluctuation to economic shocks or observation discrepancy.
+
+Forecast variance decomposition has an additional information condition. From a known state, future shock contributions accumulate their squared impulse loadings. From a filtered state, uncertainty about current capital and productivity contributes $ZA^HP_{t|t}(A^H)'Z'$ at horizon $H$. This inherited component is not a future innovation. A real-time policy exercise should retain it when the target is a forecast interval. A historical decomposition uses smoothed states and innovations and is conditional on later observations. Its interpretation belongs to a different information experiment.
+
+A first-order solution centers log deviations at a deterministic steady state. If a scalar log deviation is Gaussian with variance $v$, exponentiating it gives an expected level multiplied by $e^{\frac v2}$. This elementary calculation explains one source of difference between a deterministic reference level and a stochastic mean. A local first-order solution omits the risk correction that shifts the true nonlinear saving rule and steady distribution. Small-shock impulse responses can remain informative for local dynamics, and welfare or precautionary-saving conclusions driven by those omitted terms require a higher-order or global calculation.
+
+For a permanent reform, specify its magnitude, announcement date, and feasible consumption and hours domain before selecting a solution method. Hold primitive preferences fixed, solve the new stationary allocation, and recompute the policy coefficients and transition. A local method describes an interior change near its reference; a reform reaching consumption or time-endowment boundaries requires the corresponding nonlinear solution.
+
+\section{Python workshop: solve, simulate, estimate, assess}
+
+Start the workshop at the stationary allocation and check its nonlinear marginal conditions and resource account. Solve the local coefficient system and independently evaluate its resource and Euler residuals, together with the transition spectral radius. In the full-depreciation case, compare the policy with the analytical solution. Agreement establishes the equilibrium calculation before it enters the likelihood.
+
+Generate a stationary simulation with a recorded parameter vector, measurement covariance, and observation definition. Estimate the four shock parameters from several starts, retaining all final criteria and convergence statuses. Compare the estimate with the generating value in the context of finite-sample variation. Use repeated independent samples with reported Monte Carlo uncertainty to assess bias and interval coverage.
+
+For posterior or likelihood-based impulse-response bands, resolve the equilibrium at every parameter draw and preserve the shock units. Use untargeted moments and standardized innovations to check whether measurement error is concealing model discrepancies. A separate observed GDP-growth illustration should retain its documented data vintage and held-out forecast sample. Its one-series likelihood estimates the selected shock parameters conditional on fixed economic and measurement inputs.
+
+The workshop can use analytical moments to separate simulation and estimation errors. Compute the stationary covariance from the solved transition and the observation covariance from its loadings. A long simulated sample should approach those moments subject to Monte Carlo variation. The likelihood of a short sample can be compared with a direct multivariate Gaussian density built from the same covariance blocks. These checks validate the solved linear observation law independently of whether an optimizer recovers the generating shock parameters in one sample.
+
+Parameter recovery is inherently a repeated-sample property whenever claims concern bias or coverage. A single simulated dataset checks one draw from the solution, simulation, and estimation pipeline, whereas ordinary sampling noise can leave an estimate away from the true parameter even when the estimator is unbiased. Assessing coverage therefore requires simulating many independent samples, applying the identical optimizer and interval rule to each, and retaining failed runs in the denominator of the computational record.
+
+For the observed GDP application, the training transformation is part of the fitted model: estimate mean growth strictly on the training sample and hold that mean fixed when scoring held-out dates, assimilating each newly observed test quarter only for filtering the next forecast rather than recentering the sample. A benchmark autoregression must match the same information calendar and target definition. Revised historical vintages support retrospective holdout evaluation, whereas genuine real-time forecasting would require contemporaneous release vintages.
+
+Each experiment below uses its stated sample, prior, and observation system: a single maximum-likelihood run and a separate posterior simulation show the estimation chain on known generated records, independent repetitions assess bias and coverage, and the historical exercises fit the GDP-only and multiseries measurements and score held-out forecasts.
+
+\section{Numerical evidence from recovery and historical forecasting}\label{sec:15-numerical}
+
+Under known simulated inputs, repeated estimation measures recovery, posterior behavior, and interval coverage. Under the historical measurement systems, fitting and held-out prediction evaluate the recorded economy. Follow the calculations in that order so the evidence for each conclusion remains visible. Appendix~\ref{app:record} records their computational and data provenance.
+
+\subsection{Maximum likelihood with simulated measurements}\label{sec:15-mle}
+
+The recovery sample contains 240 simulated quarters. Output, consumption, hours, and government spending are observed as log deviations with independent Gaussian measurement noise of known standard deviation 0.0015 in each equation. With preferences, production parameters, and measurement variance fixed, the likelihood estimates $(\rho_z,\rho_g,s_z,s_g)$. Table~\ref{tab:15-mle} compares the estimates with the generating parameters.
+
+\begin{table}[tbp]
+\caption{Shock-parameter recovery from 240 simulated RBC observations. Measurement noise and the remaining economic parameters are fixed at their generating values.}\label{tab:15-mle}
+\input{../results/tables/rbc_mle.tex}
+\end{table}
+
+All three optimization starts reach the maximized log likelihood of approximately 3895.270. The persistence estimates are close to their generating values. The technology innovation scale is higher and the spending innovation scale is lower. Agreement across starts checks numerical maximization for this sample. The estimated vector and its differences from the generating values describe this 240-quarter sample under known measurement variance and four observed series.
+
+\subsection{A posterior from a separate simulated sample}\label{sec:15-bayes}
+
+The Bayesian experiment independently generates 120 quarters using the same four measurements and known measurement-noise scale. The persistence priors are independent $\operatorname{Beta}(8,2)$ distributions conditioned on $0<\rho_i<0.995$, for $i\in\{z,g\}$. Independently, the log-scale priors are $N(\log 0.007,0.5^2)$ for $\log s_z$ and $N(\log 0.01,0.5^2)$ for $\log s_g$, each conditioned on $-10\leq\log s_i\leq-2$. The normal locations specify the distributions before truncation. The prior and Kalman likelihood are evaluated in the actual sampling coordinates.
+
+\begin{table}[tbp]
+\caption{Central 95-percent posterior intervals from the independent 120-quarter RBC simulation. The generating vector is $(0.85,0.70,0.007,0.010)$ in the displayed parameter order.}\label{tab:15-bayes}
+\input{../results/tables/rbc_bayes.tex}
+\end{table}
+
+Four chains each retain 4,000 draws after 1,500 warmup iterations. Their maximum rank-normalized split $\widehat R$ is 1.00736 and minimum bulk effective sample size is approximately 1,031. Figure~\ref{fig:15-posterior} displays persistence densities and the four technology-persistence traces. The diagnostics quantify exploration by the four chains for this simulated sample.
+
+In particular, the central interval for $s_z$, approximately $[0.00712,0.00911]$, misses its generating value of 0.007. This full RBC likelihood also differs from Chapter~\ref{ch:13}'s simpler example, where a simulated scalar shock process is fully observed.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{../results/figures/rbc_posterior.pdf}
+\caption{Full RBC posterior from 120 independently simulated quarters. The panels show posterior persistence densities and four retained chains for technology persistence. These are simulated-data estimates under declared priors and fixed measurement noise.}\label{fig:15-posterior}
+\end{figure}
+
+\subsection{Observed measurements and held-out forecasts}\label{sec:15-observed}
+
+The historical exercise uses 93 BEA/FRED real GDP levels from 1984Q4 through 2007Q4. The original snapshot was retrieved on October 2, 2026. Its observations are revised historical data; real-time forecasting requires the separate vintages available at the decision dates. Quarterly log differences produce 92 observations without annualization. The first 68 estimate the mean growth rate and $(\rho_z,s_z)$; the final 24 are held out.
+
+The observation equation augments the state with its lag to measure output growth. Measurement-noise standard deviation is fixed at 0.002, and all remaining economic and government-shock parameters are fixed. The conditional estimates are $\widehat\rho_z=0.96770$ and $\widehat s_z=0.00369$. During evaluation, parameters and the training mean remain fixed. Each one-step forecast uses observations available before its forecast date.
+
+\begin{table}[tbp]
+\caption{One-step forecasts over the 24 held-out GDP-growth observations. RMSE is in quarterly log-growth units; log scores sum predictive log densities over the same held-out observations.}\label{tab:15-observed}
+\input{../results/tables/observed_gdp.tex}
+\end{table}
+
+\begin{table}[tbp]
+\centering\small
+\caption{Observed data: GDP-only estimates and held-out RMSE at alternative measurement-noise scales. All other model restrictions and forecast dates are common.}\label{tab:15-gdp-noise}
+\input{../results/round2_gdp_noise_sensitivity}
+\end{table}
+\input{../results/round2_disputed_estimates_note}
+
+For the GDP-only specification, compare the models on the same held-out losses. The paired tests yield $p=0.522$ for squared loss and $p=0.329$ for negative log score, and the block intervals span zero. Table~\ref{tab:15-observed} records lower realized RMSE and higher realized log score for AR(1); the tests do not reject equal predictive accuracy. Figure~\ref{fig:15-observed} displays the corresponding growth forecasts. The multiseries experiment below uses its expanded observation system.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{../results/figures/observed_gdp.pdf}
+\caption{Restricted RBC forecasts for observed BEA/FRED GDP growth. The final 24 growth observations are held out for one-step predictive evaluation. The retrospective comparison uses the revised-data snapshot retrieved on October 2, 2026.}\label{fig:15-observed}
+\end{figure}
+
+\input{chapters/ch15/observed_multiseries.tex}
+\input{chapters/ch15/repeated_recovery.tex}
+
+\section{Further reading}
+
+\citet{PfeiferDSGE} documents the original calibration and simulated Bayesian implementation. \citet{KingRebelo1999} develop RBC mechanisms and quantitative comparisons. \citet{AnSchorfheide2007} and \citet{HerbstSchorfheide2015} explain likelihood-based and Bayesian estimation of solved equilibrium models.
+
+\section{Exercises}\label{exercises:ch15}
+\begin{exercise}[Steady-state calibration]\label{ex:15-1}\exercisetag{D}{2}
+Derive \eqref{eq:15-steady-capital}--\eqref{eq:15-steady-psi}. Find the upper bound on $s_G$ required for positive steady-state consumption, conditional on $\beta,\delta,\alpha$. Explain why matching hours does not identify $\sigma$ separately from $\psi$.
+\end{exercise}
+\begin{exercise}[Labor and Euler linearization]\label{ex:15-2}\exercisetag{D}{2}
+Derive \eqref{eq:15-linear-labor} and \eqref{eq:15-linear-euler}. Explain why the rental-rate deviation in the Euler equation is multiplied by $\chi$, and why $k_{t+1}$ appears in next-period production.
+\end{exercise}
+\begin{exercise}[Exact full depreciation]\label{ex:15-3}\exercisetag{D}{3}
+Verify the policy in \eqref{eq:15-exact} directly using resources, the labor condition, and the Euler equation. Derive the log-capital transition and identify its two sources of persistence when productivity is AR(1).
+\end{exercise}
+\begin{exercise}[First-difference measurements]\label{ex:15-4}\exercisetag{D}{2}
+Suppose a solved model has $x_{t+1}=Ax_t+B\varepsilon_{t+1}$ and a log-level observable $v_t=Hx_t$. Construct an augmented state-space model for observed growth $\Delta v_t$, including a possible mean growth $\mu$. If log-level measurement errors are independent over time, what dependence appears in their first differences?
+\end{exercise}
+
+\begin{exercise}[A fixed-preference fiscal comparison]\label{ex:15-5}\exercisetag{D}{2}
+At a stationary allocation let $\chi_c=1-s_G-\frac{\delta\alpha}{\bar r}>0$ and $Q=\frac{\bar k}{\bar l}$, with $\bar r$ fixed by the Euler condition. Hold $\psi$ and other preferences fixed as $s_G$ changes. Derive the implicit equation for steady hours and its derivative with respect to $s_G$. Explain the difference from retargeting hours through a new leisure weight.
+\end{exercise}
+\begin{exercise}[Coefficient construction]\label{ex:15-6}\exercisetag{D}{3}
+Derive the rows $h(f)$, $j(f)$, and $a_k(f)$ in \eqref{eq:15-rev-hours-row}. Write the shock-loading matrix with standardized innovations and derive the three-row coefficient Euler restriction. Identify which objects must be rebuilt when a persistence parameter changes.
+\end{exercise}
+\begin{exercise}[Variance shares and information]\label{ex:15-7}\exercisetag{D}{2}
+For stable $A$ and independent shock columns $b_j$, prove that the stationary covariance is the sum of the separate Lyapunov solutions $P_j$. For a scalar observed output with measurement variance $r_y$, define structural variance shares for the latent and recorded quantities. Explain why a filtered-state forecast has an additional component.
+\end{exercise}
+\begin{exercise}[Shock normalization and multiplier units]\label{ex:15-8}\exercisetag{D}{2}
+Let a linear fiscal impulse give output log response $a_h$ and purchases log response $g_h$ at horizon $h$, with positive reference levels $\bar y,\bar G$. Derive the goods-unit multiplier and a finite-horizon cumulative multiplier with declared discount weights. Show which shock rescalings cancel and explain why a near-zero purchases denominator can destabilize the ratio.
+\end{exercise}
+
+\chapteranswers{15}

@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Three estimators on the retained MNL record. Simulated data.}
+\label{tab:ch04-estimator-comparison}
+\begin{tabular}{lrrrrr}
+\toprule
+Estimator & ASC1 & ASC2 & Match & Price & Policy share \\
+\midrule
+MLE & 0.5702 & -0.2955 & 0.9111 & -1.0633 & 0.4173 \\
+SE & 0.0380 & 0.0704 & 0.0124 & 0.0841 & \\
+GMM & 0.5899 & -0.2918 & 0.9104 & -1.0544 & 0.4214 \\
+SE & 0.0423 & 0.0766 & 0.0132 & 0.0891 & \\
+SMM & 0.6213 & -0.2096 & 0.9030 & -1.1482 & 0.4174 \\
+SE & 0.0865 & 0.1521 & 0.0320 & 0.1830 & \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.96\linewidth}\footnotesize
+All fits use the same retained person records. GMM uses eight conditional residual moments; SMM also uses an independent global covariate draw. The policy column raises alternative 1 prices by 10\%. Standard errors are pointwise coefficient errors in the declared model. Optimizer and numerical status are reported in the generated diagnostic text.
+\end{minipage}
+\end{table}

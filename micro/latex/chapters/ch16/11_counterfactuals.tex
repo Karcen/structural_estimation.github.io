@@ -1,0 +1,24 @@
+A changed entry cost alters one firm's incentive to operate and the competition anticipated by its rivals, so the counterfactual has to recompute the strategy profile as well as the state path. Ownership, subsidies, and technology change different parts of that joint problem.
+
+\textit{Method schematic.} A structural airline merger calculation would combine the observation layer in Section~\ref{sec:ch18-real-data-application} with demand, costs, ownership, and a dynamic payoff model. The post-merger industry definition specifies which firms combine, whether capacity adds or experience resets, and which cost synergies change $\theta$. The resulting payoff functions and state space determine the new equilibrium CCPs $\mathbf{p}^{\text{merger}}$ through the best-response equations; map any starting profile into the new structure, explore alternative starts, and verify residuals and the maintained selection rule.
+
+Starting from the empirical state distribution, simulate $M$ paths under $\mathbf{p}^{\text{merger}}$ and $\mathbf{p}^{\text{pre}}$, and compare active firms per market, total profits, entry and exit rates, and the long-run distribution of $\mathbf{s}$. A full bootstrap re-estimates $\hat{\theta}$, re-solves the selected equilibria, and repeats the simulation to propagate estimation uncertainty into the merger effects.
+
+Suppose a regulator imposes a per-period operating subsidy $s>0$ to encourage competition in concentrated markets. Modify the flow profit to:
+\begin{equation}
+\pi_i^{\text{subsidy}}(a_i,\omega_i,\mathbf{s})=\pi_i(a_i,\omega_i,\mathbf{s};\hat{\theta})+\underbrace{s\cdot a_i\cdot\mathbf{1}\{n<3\}}_{\text{eligible subsidy}},
+\label{eq:ch18-subsidy}
+\end{equation}
+where $n$ is a specified pre-decision competitor count and eligibility is limited to $n<3$. This formula subsidizes every active period; a payment only on new entry would also multiply by $1-\mathrm{incumbent}_i$. The re-solved equilibrium changes entry in concentrated markets and the long-run market structure, and adding demand permits a welfare comparison of consumer surplus, producer surplus, and the subsidy budget. An announced payment can change entry before implementation, and a payment limited to new entry can encourage waiting, so timing and eligibility determine that incentive; incumbents can respond with stronger investment or earlier exit according to the game's strategic complementarity or substitutability.
+
+Consider a technological shock that reduces the sunk cost of entry, for example online booking platforms lowering customer acquisition costs for airlines. Model this as a decrease in $\theta_{\text{entry}}$ from $\hat{\theta}_{\text{entry}}$ to $\theta_{\text{entry}}-\Delta$: the economy begins in the stationary equilibrium under $\hat{\theta}$, all firms observe the cost reduction at $t=t_0$, and simulation under the new $\mathbf{p}^{\text{new}}$ carries the old stationary distribution toward the new one. The transition path shows whether entry peaks and then stabilizes, how many quarters adjustment takes, whether an initial entry wave leads to excessive competition followed by exit and consolidation, and which markets experience the largest increase in competition.
+
+Dynamic games complicate welfare analysis because equilibrium outcomes may be inefficient relative to the social optimum. The regulator chooses a mechanism (taxes, subsidies, quotas) that maximizes social surplus:
+\begin{equation}
+W=\E\sum_t\beta^t\left[\underbrace{\sum_i\pi_i(a_{it},\omega_{it},\mathbf{s}_t)}_{\text{firm profits}}+\underbrace{CS_t}_{\text{consumer surplus}}-\underbrace{\text{net public subsidy cost}_t}_{\text{public cost}}\right].
+\label{eq:ch18-welfare}
+\end{equation}
+
+If subsidy receipts are included in firm profits, subtract the matching public expenditure once, and add any specified financing distortion separately. At a given action profile the transfer cancels in the resource account; it still changes welfare through the reoptimized strategies and state distribution. The displayed monetary objective excludes private preference shocks, and a utility-welfare interpretation would include them and state what the planner observes.
+
+Computing $W$ requires a demand system that values the firms and capacities in $\mathbf{s}_t$. Each candidate policy has its own selected equilibrium, and simulation under that profile carries the changed strategies and future state distribution into the discounted welfare comparison. Parameter uncertainty carries through the policy experiment: bootstrap the estimation, run the counterfactual at each draw, and report the outcome distribution. When the model admits multiple equilibria, report counterfactuals under different selection rules, such as high-investment and low-investment equilibria, to bound the range of plausible outcomes.

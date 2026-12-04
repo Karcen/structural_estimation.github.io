@@ -1,0 +1,63 @@
+\section{Bayesian estimation and identification}
+\label{sec:dsge-bayesian}
+\label{sec:dsge-identification}
+
+Bayesian estimation combines the resulting likelihood with a declared prior for a parameter that changes the solved monetary dynamics. Random-walk Metropolis--Hastings repeatedly solves and filters proposed parameter values, retaining the current value after a rejection; Section~\ref{sec:dsge-real} supplies a conditional Gaussian likelihood to extend with a prior.
+
+Bayes' theorem states:
+\begin{equation}
+p(\theta \mid Y_T) = \frac{p(Y_T \mid \theta) p(\theta)}{p(Y_T)},
+\label{eq:bayes-theorem}
+\end{equation}
+where $p(\theta)$ is the prior, $p(Y_T \mid \theta)$ the likelihood computed by the Kalman filter, $p(Y_T) = \int p(Y_T \mid \theta) p(\theta) \, d\theta$ the marginal likelihood (evidence), and $p(\theta \mid Y_T)$ the posterior. Posterior ratios cancel the normalizing constant $p(Y_T)$.
+
+The prior should reflect information from sources independent of $Y_T$. Microeconomic studies supply intertemporal elasticity from consumption Euler equations, Frisch elasticity from labor-supply regressions and price-adjustment frequency from surveys, while the steady-state interest rate pins down $\beta$ and the labor share the markup.
+
+The following specifications illustrate how external information and parameter support enter the prior:
+\[
+ \begin{gathered}
+ \beta=\frac{1}{1+\bar r}\ \text{(fixed)},\quad
+ \gamma,\varphi\sim\text{Gamma}(4,0.5),\\
+ \xi_p\sim\text{Beta}(5,1.5),\quad
+ \rho_i\sim\text{Beta}(5,1.67),
+ \end{gathered}
+\]
+\[
+ \begin{gathered}
+ \phi_\pi\sim\mathcal{N}(1.5,0.25)_{[1,\infty)},\quad
+ \phi_y\sim\mathcal{N}(0.125,0.05)_{[0,\infty)},\\
+ \rho_a\sim\text{Beta}(20,2),\quad
+ \sigma_j\sim\text{IG}(2,0.1).
+ \end{gathered}
+\]
+At $\bar{r}=1\%$ quarterly, $\beta=0.9901$, and it is often fixed, not estimated. The gamma priors center $\gamma$ and $\varphi$ at 2, inside the microeconomic ranges $\gamma\in[1,5]$ and $\varphi\in[0.5,4]$. A constant quarterly Calvo hazard implies mean duration $\frac{1}{1-\xi_p}$; because an observed heterogeneous median measures a different object from that mean, the prior is illustrative, with $\E[\xi_p]\approx 0.77$. The truncated normal priors put mass on policy responses around 1.5--2.5, and the complete root and rank check enforces determinacy at each proposal.
+
+The Metropolis--Hastings algorithm generates a Markov chain $\{\theta^{(i)}\}_{i=1}^N$ whose stationary distribution is the posterior; the random-walk variant proposes $\theta^* \sim \mathcal{N}(\theta^{(i-1)}, \Sigma)$ from a starting value $\theta^{(0)}$, proposal covariance $\Sigma$, $N$ draws and burn-in $N_{\text{burn}}$. A proposal outside prior support, such as $\phi_\pi^*<1$, has acceptance probability $\alpha=0$ and retains the current state. For a proposal inside support, compute the steady state, log-linearize and solve for $(T^*, R^*, Z^*)$; if the model is indeterminate and fails Blanchard--Kahn, set $\alpha=0$ and retain the current state. For a determinate proposal, run the Kalman filter to get $\log p(Y_T \mid \theta^*)$, and note that the log posterior $\log p(Y_T \mid \theta^*) + \log p(\theta^*) - \log p(Y_T)$ differs across proposals only in its first two terms. Compute
+\begin{equation}
+\begin{aligned}
+\alpha&=\min\left\{1,\frac{p(\theta^*\mid Y_T)}{p(\theta^{(i-1)}\mid Y_T)}\right\}\\
+ &=\min\left\{1,\exp\left[\log p(\theta^*\mid Y_T)-\log p(\theta^{(i-1)}\mid Y_T)\right]\right\}.
+\end{aligned}
+\label{eq:rwmh-acceptance-prob}
+\end{equation}
+Draw $u \sim \text{Uniform}(0,1)$; accept and set $\theta^{(i)} = \theta^*$ when $u < \alpha$, and otherwise retain $\theta^{(i)} = \theta^{(i-1)}$. After all iterations, discard the first $N_{\text{burn}}$ draws; the remainder are approximately from $p(\theta \mid Y_T)$.
+
+The proposal covariance $\Sigma$ controls the step size: too small and the chain moves slowly, too large and proposals are rejected. A pilot chain of 10,000 draws from $\Sigma=cI$ with a small scale such as $c=0.001$ gives a covariance $\widehat\Sigma$ using all retained iterations, including repeated states after rejection. The next run can start from $\frac{2.38^2}{d}\widehat\Sigma$, where $d$ is the parameter dimension. The approximately 0.234 acceptance rule is an asymptotic heuristic for particular regular high-dimensional random-walk targets, not a universal optimum. Parameters vary over different magnitudes ($\beta \approx 0.99$, $\sigma_a \approx 0.01$), so reparameterize to similar scales or use a diagonal $\Sigma$.
+
+Correlated posterior draws require checks on stationarity, mixing and Monte Carlo precision. Plot each $\theta_j^{(i)}$ against iteration $i$, compute autocorrelations, and report the inefficiency factor $\text{IF} = 1 + 2\sum_{k=1}^\infty \rho_k$, where $\rho_k$ is the lag-$k$ autocorrelation; $\text{IF} = 10$ means ten draws carry the information of one independent draw. Run several dispersed chains and compute the potential scale reduction factor $\widehat{R} = \sqrt{\frac{\widehat{\text{Var}}(\theta \mid Y_T)}{W}}$, with pooled variance across chains and within-chain variance $W$; values near one are necessary, not sufficient. Rank-normalized split $\widehat{R}$ values above 1.01 warrant investigation under \citet{VehtariEtAl2021}, and chain length follows from Monte Carlo errors for the reported functionals, including tail quantiles.
+
+Retained draws yield posterior means, standard deviations and quantiles; the $90\%$ credible interval is $[\theta_j^{(0.05)}, \theta_j^{(0.95)}]$, where $\theta_j^{(q)}$ is the $q$-th quantile of the posterior sample. Maximum likelihood finds the mode of $p(\theta \mid Y_T)$ assuming a flat prior:
+\begin{equation}
+\widehat{\theta}_{\text{ML}} = \arg\max_\theta \log p(Y_T \mid \theta),
+\label{eq:dsge-ml}
+\end{equation}
+and its asymptotic standard errors come from the inverse observed information, $[-\frac{\partial^2 \log p(Y_T \mid \theta)}{\partial\theta\partial\theta^\top}]^{-1}$ evaluated at $\widehat{\theta}_{\text{ML}}$.
+
+When the likelihood is flat along weakly identified directions, prior information prevents parameters from drifting to implausible values. Credible intervals provide finite-sample probability statements under the declared model and prior; their repeated-sampling coverage need not be nominal. Report prior sensitivity alongside likelihood and numerical checks, and declare whether the prior uses independent evidence or an explicit empirical-Bayes or hierarchical procedure, since reusing the same data changes the intended inference.
+
+The marginal likelihood is
+\begin{equation}
+p(Y_T) = \underbrace{\int p(Y_T \mid \theta) p(\theta) \, d\theta}_{\text{prior-averaged likelihood}},
+\label{eq:marginal-likelihood}
+\end{equation}
+which measures how well the model predicts the data. Random-walk draws do not directly integrate it; the modified harmonic mean \citep{Geweke1999}, bridge sampling \citep{MengWong1996} and the Laplace approximation $p(Y_T) \approx p(Y_T \mid \widehat{\theta}) p(\widehat{\theta}) (2\pi)^{\frac{d}{2}} |\widehat{\Sigma}|^{\frac{1}{2}}$ are alternatives, each requiring a proper target and adequate overlap.

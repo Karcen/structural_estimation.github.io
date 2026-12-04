@@ -1,0 +1,270 @@
+\Needspace{10\baselineskip}
+\section{Chapter 16: Dynamic games and Markov perfect equilibrium}\label{answers:ch16}
+
+\begin{referenceanswer}{16.1}[Contraction and fixed points]
+Write $F(p)=\Lambda(\alpha+\gamma_{\mathrm{coord}} p)$. Since $\Lambda'(z)=\Lambda(z)[1-\Lambda(z)]\le\frac{1}{4}$, $\sup_p|F'(p)|\le\frac{|\gamma_{\mathrm{coord}}|}{4}$. Thus $|\gamma_{\mathrm{coord}}|<4$ makes $F$ a contraction of $[0,1]$. At $(-3,6)$ the three roots are approximately $0.0707202$, $0.5$, and $0.929280$. The derivative is about 0.394 at each outer root and 1.5 at the middle root, making the outer roots locally stable under direct iteration and the middle root unstable. This is already a static game with $\beta=0$: discounting removes continuation payoffs, while the contemporaneous coordination effect remains.
+\end{referenceanswer}
+
+\begin{referenceanswer}{16.2}[Hotz--Miller inversion]
+For known EV1 scale $\sigma$, binary logit implies
+\[
+ v_i(1,x)-v_i(0,x)=\sigma\log\frac{p_i(1\mid x)}{p_i(0\mid x)}.
+\]
+Average the transition kernel over the rival's CCP to obtain $P_{i,a}^{p_{-i}}$. For a fixed profile define
+\[
+ V_i^p=(I-\beta P^p)^{-1}\left[
+ \bar\pi_i^p+\sigma\left\{-\sum_a p_i(a)\log p_i(a)\right\}\right].
+\]
+The restriction is
+\[
+ \Delta\pi_i(x;\theta,p_{-i})+
+ \beta[(P_{i,1}^{p_{-i}}-P_{i,0}^{p_{-i}})V_i^p](x)
+ =\sigma\log\frac{p_i(1\mid x)}{p_i(0\mid x)}.
+\]
+Rival actions enter both the expected flow payoff, where relevant, and the conditional transition. CCPs recover the full choice-value difference. Separating flow profits from continuation values additionally uses the payoff specification, discounting, and transitions. Setting $\sigma=1$ gives the equation in the general derivation.
+\end{referenceanswer}
+
+\begin{referenceanswer}{16.3}[Coordination equilibria]
+When the rival chooses zero, investing yields $\theta_0$; when the rival chooses one, it yields $\theta_0+\theta_c$. Therefore $(0,0)$ is a Nash equilibrium if $\theta_0\le0$, and $(1,1)$ is one if $\theta_0+\theta_c\ge0$. Both are strict precisely when $-\theta_c<\theta_0<0$. At the endpoints indifference gives weak equilibria. With $\theta_c>0$, the asymmetric profiles require simultaneously $\theta_0\ge0$ and $\theta_0+\theta_c\le0$, so they cannot be equilibria. In the strict coordination interval the symmetric mixed equilibrium has investment probability $-\frac{\theta_0}{\theta_c}$.
+
+With static EV1 shocks of scale $\sigma$, the symmetric map is $p=\Lambda\!\left(\frac{\theta_0+\theta_cp}{\sigma}\right)$; $\theta_c<4\sigma$ is sufficient for contraction. A dynamic game also includes derivatives of continuation values and rival-controlled transitions. Bound the full map, rather than only this static component.
+\end{referenceanswer}
+
+\begin{referenceanswer}{16.4}[Identifying sunk entry costs]
+The entry cost multiplies $a_{irt}(1-\mathrm{incumbent}_{irt})$. Observing service and population alone does not reveal which active decisions pay that cost. Record pre-decision incumbent status, candidate entrants, and experience, or specify and identify their initial conditions. Use excluded variation that shifts the entry margin differently from operating profitability and persistent route demand, such as a justified entry-cost shifter. Model simultaneous rivals' actions through their policies. After normalizing the baseline payoff and shock scale, the derivative of the supported restrictions with respect to entry cost, competition, and persistent heterogeneity must have full column rank. Potential-entrant counts help only under exclusions that establish what they shift and sufficiently rich variation to separate these effects.
+\end{referenceanswer}
+
+\begin{referenceanswer}{16.5}[Investment externalities]
+A simple example has a unit investment cost $c$ and a perpetual stream of own benefit $b_i$ plus a spillover $b_j$ to the other firm. If investment affects payoffs starting next period, the firm invests when $\frac{\beta b_i}{1-\beta}\ge c$; a planner maximizing the two firms' surplus invests when $\frac{\beta(b_i+b_j)}{1-\beta}\ge c$. A positive unpriced spillover can make the private rule underinvest. A business-stealing effect can reverse the direction when private gains partly transfer surplus from rivals. MPE is efficient for this specified objective when each firm's marginal payoff includes the entire marginal social benefit and cost, feasible decisions can be decentralized, and information and equilibrium selection align with the planner's problem. Matching one observed investment rate is insufficient to establish those conditions.
+\end{referenceanswer}
+
+\begin{referenceanswer}{16.6}[Policy iteration]
+Use the four joint-action kernels that apply investment first and independent Bernoulli losses second. Given a rival profile, alternate exact own-policy evaluation with the logit improvement, then update the symmetric rival profile. Check the returned Bellman residual and $\|p-\mathrm{BR}(p)\|_\infty$. For $(2,0.5,8)$, $\delta=0.5$, $\sigma=10$, and $\beta=0.95$, the canonical best-response calculation from 0.5 has successive policy changes
+\[
+\begin{aligned}
+&0.23106,\quad 0.0028646,\quad 6.487\times10^{-5},\quad 3.277\times10^{-6},\\
+&1.453\times10^{-7},\quad 5.475\times10^{-9},\quad 1.784\times10^{-10},\quad 6.931\times10^{-12}.
+\end{aligned}
+\]
+It stops after eight updates at tolerance $10^{-10}$, with returned residual $2.98\times10^{-13}$. Plot these changes on a log vertical axis. Algorithm~\ref{alg:ch18-policy-iteration} makes one improvement from a fixed profile instead of fully optimizing against rivals at each outer step; its intermediate iterates and count can differ. Its accepted fixed point must satisfy the same equilibrium equations.
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Deterministic model calculation).} The standalone 25-state game compares exact inner best responses with one fixed-profile improvement from uniform CCPs. Iteration counts are \((8, 8)\), with endpoint difference \(1.14664\times10^{-12}\). Both returned Bellman/policy residuals and iteration-change SVGs are recorded. Investment precedes independent losses, and shocks have scale 10. Seed \(20262811\). The fallback script and its retained output are listed in the \hyperref[repo:ch16]{Chapter~16 repository entry}, alongside the canonical calculation.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{16.7}[First-stage bias and variance]
+Cell frequencies use $\frac{s(x)}{n(x)}$. A quadratic logit uses the index $b_0+b_1\omega_i+b_2\omega_j+b_3\omega_i^2+b_4\omega_j^2+b_5\omega_i\omega_j$. A Gaussian kernel estimate on the grid is $\hat p_h(x)=\frac{\sum_yK_h(x-y)s(y)}{\sum_yK_h(x-y)n(y)}$. Hold out entire markets when selecting $h$ by log loss, retaining every firm's history within its fold.
+
+\textit{Simulated data.} The reference calculation generates 200 panels of 1,000 markets and 50 periods, seeds 20262101 through 20262300, and equally weights the 25 population CCPs in its error criterion. Five market folds select among $h\in\{0.1,0.25,0.5,0.75,1\}$. The resulting mean squared errors are $6.5864\times10^{-5}$ for cells, $6.3246\times10^{-5}$ for the quadratic logit, and $6.5724\times10^{-5}$ for the kernel. The quadratic logit has squared bias $4.8206\times10^{-5}$ and variance $1.5040\times10^{-5}$; the cell estimator has squared bias $2.6003\times10^{-7}$ and variance $6.5604\times10^{-5}$. The kernel selects 0.25 in all 200 panels and stays close to the cell fit. Thus the quadratic logit wins narrowly on this criterion through lower variance despite approximation bias. Its optimizer reports success for 173 draws; every returned mean-score norm is below $8.12\times10^{-9}$. The full records expose both diagnostics.
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Simulated data).} Fifty separate panels of 200 markets and 30 periods give MSEs \((0.000589541, 0.000185532, 0.000588148)\). Whole-market five-fold cross-validation chooses the kernel bandwidth. Squared bias, variance, all fitted CCPs and optimizer diagnostics are retained; quadratic logit wins on this stated equal-state criterion. Seed \(20262812\). The fallback script and its retained output are listed in the \hyperref[repo:ch16]{Chapter~16 repository entry}, alongside the canonical calculation.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{16.8}[Actual pseudo-likelihood iteration]
+Start at the add-one-half cell CCPs. For each candidate $\theta$, evaluate the \emph{fixed} profile and form $\Psi(p;\theta)$ by one logit improvement. Maximize $\sum_x\{s(x)\log\Psi(1\mid x)+[n(x)-s(x)]\log\Psi(0\mid x)\}$, then update $p$ to the fitted improvement. With fixed transitions and linear profits, the improvement index is affine in $\theta$; analytic logit scores can be used in the parameter step. Stop on both parameter change and the returned policy residual.
+
+For the seeded 100,000-observation panel, the reference pseudo-likelihood first step gives
+\[
+ (1.97875,0.47657,7.97415).
+\]
+Five updates give
+\[
+ (1.97813,0.47624,7.97160),
+\]
+with parameter change $7.37\times10^{-9}$ and policy residual $3.09\times10^{-10}$. The last mean negative-log-likelihood score norm is $7.42\times10^{-9}$. These are results for the explicitly implemented NPL exercise. The main simulation table instead uses three log-odds minimum-distance updates and gives $(1.97681,0.47692,7.96387)$. Their objectives and off-equilibrium evaluations differ.
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Simulated data).} On a separate 500-market, 50-period panel, the fixed-profile pseudo-likelihood first step is \((1.96524, 0.54904, 7.63531)\), and 5 NPL updates give \((1.9672, 0.548196, 7.63999)\). Parameter and CCP paths, criteria, raw optimizer messages and returned residuals are saved. The parameter search evaluates a fixed profile throughout. Seed \(20262813\). The fallback script and its retained output are listed in the \hyperref[repo:ch16]{Chapter~16 repository entry}, alongside the canonical calculation.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{16.9}[Five deviations and a finite horizon]
+Use the pure rules invest below the cap, never invest, invest at own capacity at most one, invest at own capacity at most two, and invest when own capacity is below the rival's. Evaluate each against the same rival profile. For a pure rule under the capacity application's location-zero shocks, the expected shock is $\sigma\gamma_E$; the observed threshold rule adds its entropy reward.
+
+With population equilibrium policies, the largest infinite-horizon gains over states for these five deviations are approximately
+\[
+ (-94.56,-99.69,-143.92,-120.41,-127.60)
+\]
+at truth. Every positive-part violation is therefore zero. At $(2,0.5,40)$ the never-invest rule yields the largest gain, 220.53, while the other four remain unprofitable. Stronger deviations can be constructed by perturbing the observed threshold policy, rather than relying exclusively on pure rules.
+
+The reference forward calculation uses 500 paths from each state, horizon 50, seed 20263101, common transition uniforms, and expected action/selected-shock rewards at each visited state. Its estimated largest never-invest gain is 207.65 at the high-cost candidate; the exact 50-period target is 205.89. At truth all five simulated gains remain negative. The finite-horizon target is
+$V^p-\beta^{50}(P^p)^{50}V^p$.
+Either add this terminal value correction or report the truncation explicitly; a general bound is $\frac{\beta^{50}\|r^p\|_\infty}{1-\beta}$. Distinguish this tail from Monte Carlo variation.
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Simulated data).} The standalone five-policy, 25-state calculation has zero exact positive-part objective at truth. At investment cost 40, never invest gives maximum exact gain \(220.534\), versus terminal-corrected common-draw estimate \(222.6\). Each initial state uses 500 paths of length 50. Paired Monte Carlo standard errors, exact finite-horizon targets and separate tail bounds are recorded, with the location-zero EV entropy reward. Seed \(20262814\). The fallback script and its retained output are listed in the \hyperref[repo:ch16]{Chapter~16 repository entry}, alongside the canonical calculation.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{16.10}[Multiple starts]
+The three canonical starts, 0.1, 0.5, and 0.9 in every state, each take eight best-response updates at tolerance $10^{-10}$. Their returned residuals are approximately $7.17\times10^{-13}$, $2.98\times10^{-13}$, and $2.43\times10^{-13}$. Their maximum distance from the 0.5 reference is below $4.6\times10^{-13}$. They locate one common branch. Distinct accepted roots would require a selection rule for estimation and counterfactuals; establishing global uniqueness requires a condition over the whole policy space.
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Deterministic model calculation).} The standalone low, uniform and high starts take \((8, 8, 8)\) updates, with maximum distance \(4.57856\times10^{-13}\). Returned best-response and policy-evaluation residuals are recorded; the three starts locate one branch rather than prove global uniqueness. Seed \(20262815\). The fallback script and its retained output are listed in the \hyperref[repo:ch16]{Chapter~16 repository entry}, alongside the canonical calculation.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{16.11}[Market bootstrap]
+Draw 1,000 market IDs with replacement for each replication and retain both firms and all 50 periods each time an ID is drawn. Re-estimate first-stage frequencies and all three minimum-distance updates on each resampled panel. With 200 draws and bootstrap seed 20260102, the standard deviations are $(0.0249295,0.0482122,0.169906)$. The empirical 2.5th and 97.5th percentiles are
+\[
+ \theta_0:[1.93184,2.03056],\qquad
+ \theta_1:[0.38445,0.56305],\qquad
+ \theta_2:[7.63329,8.30452].
+\]
+{\raggedright
+They are computed from the bootstrap draws retained in the \hyperref[repo:ch16]{Chapter~16 repository entry}. A corresponding analytic variance would need the first-stage contribution and within-market dependence. The independent-market DGP supports the resampling unit; interval coverage itself requires an interval experiment.
+\par}
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Simulated data).} A separate 200-market, 30-period panel with both firms gives bootstrap standard errors \((0.0791265, 0.140013, 0.529063)\) from 200 whole-market resamples. Each draw repeats the smoothed first stage and all three count-weighted Hotz--Miller updates; percentile endpoints and market IDs are saved. A full first-stage/within-market analytic variance is unavailable here, and no second-stage-only covariance or coverage certificate is substituted. Seed \(20262816\). The fallback script and its retained output are listed in the \hyperref[repo:ch16]{Chapter~16 repository entry}, alongside the canonical calculation.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{16.12}[An airline merger design]
+Define baseline operating profit as revenue minus variable and fixed operating costs, and reduce the specified merged entity's operating-cost component to 0.9 of its baseline value. If $\pi=R-C$, the change is $0.1C$, whereas a 10\% increase in profit is $0.1(R-C)$; the two coincide only under a special revenue--cost relation. Specify the reporting-certificate-to-owner crosswalk, inherited route states and experience, joint feasible actions, capacity constraints, money units, and an equilibrium-selection rule. The T-100 pipeline supplies dated service and traffic aggregates, lagged service states, and a fixed risk frame. Ownership, revenues or fares, cost components, demand, and economically feasible entrants require additional sources. Solve the baseline and merged owner problems on a common initial population, then compare predicted service, profits, and a stated welfare measure. This is a design answer rather than an assigned airline effect.
+\end{referenceanswer}
+
+\begin{referenceanswer}{16.13}[A state-dependent subsidy]
+Add $0.5a_i\mathbf1\{\omega_i\le1\}$ to the investment payoff, keeping the known shock scale and loss process fixed. Solve both profiles and propagate the same uniform initial law with their transition matrices. Under the specified subsidy the maximum CCP change is 0.01425. The invariant mean capacity falls from 2.15925 to 2.12398 and investment from 0.498981 to 0.496706. Eligibility at low stocks changes continuation incentives: subsidized low-capacity opportunities make the policy response more complex than an across-the-board reduction in investment cost. The actual re-solved profile establishes the direction here.
+
+For the exercise's $\alpha=1$ monetary surplus, exclude private preference shocks and subtract subsidy expenditure from profits that include subsidy receipts. Lump-sum transfers then cancel in the resource account. Discounted monetary surplus from the uniform initial population falls from 71.5731 to 69.8047. A distortionary financing cost would be an additional specified deduction. These are conditional monetary-surplus calculations; interpreting preference shocks as social utility would change the welfare objective.
+\end{referenceanswer}
+
+\begin{referenceanswer}{16.14}[Lower investment cost]
+At $\theta_2=6$, the best-response residual is $2.58\times10^{-13}$ and the maximum CCP change is 0.05929. The invariant mean capacity rises from 2.15925 to 2.41033 and investment from 0.498981 to 0.536601. Starting from the same initial population, propagate $\mu_{t+1}=\mu_tP^p$ and report $\frac{\mu_t'(\omega_i+\omega_j)}{2}$ and $\mu_t'p$ for each profile. The reference output retains the first 51 points of both paths.
+
+At the cap the keep and invest kernels coincide, giving
+\[
+ p(1\mid4,4)=\Lambda\!\left(\frac{-\theta_2-4\theta_1}{10}\right).
+\]
+It rises from $\Lambda(-1)=0.268941$ to $\Lambda(-0.8)=0.310026$. A unit of capacity can subsequently depreciate, so $(4,4)$ is recurrent but not absorbing. The model allows capacity gains and losses, while both firms remain active. Exit-driven overshooting would require an exit action and its associated state transition.
+\end{referenceanswer}
+
+\begin{referenceanswer}{16.15}[Recorded transitions and dynamic identification]
+At thresholds 1, 15, and 30, respectively, the entry counts and exposures are $(84,3004)$, $(17,3124)$, and $(31,3222)$; exits and exposures are $(75,1946)$, $(16,1826)$, and $(47,1728)$. Thus entry rates are about 2.80\%, 0.54\%, and 0.96\%, and exit rates about 3.85\%, 0.88\%, and 2.72\%. Presence rows include the first month, while transitions use eleven observed lags.
+
+On the 1,350 held-out rows, regularized logit has log loss 0.1638 and Brier score 0.0379, versus 0.1939 and 0.0393 for smoothed persistence; both attain accuracy 0.9600. The lagged-own index coefficient, 6.403, summarizes conditional persistence in this descriptive specification. A static--dynamic payoff comparison requires the same supported economic actions, profit units, entrant set, initial conditions, excluded payoff variation, and a dynamic transition/selection model. Those restrictions separate a sunk cost from persistent demand and anticipated future profits.
+\end{referenceanswer}
+
+\begin{referenceanswer}{16.16}[A monetary planner benchmark]
+For the equilibrium profile, form the expected deterministic resource reward
+\[
+ r^p(x)=\omega_1+\omega_2+
+ \sum_i\{[1-p_i(x)]\pi_i(0,x)+p_i(x)\pi_i(1,x)\}.
+\]
+Then $W^p=(I-\beta P^p)^{-1}r^p$. For the planner, use the four joint actions and solve
+\[
+ W^*(x)=\max_{a_1,a_2}\left\{
+ \omega_1+\omega_2+\pi_1(a_1,x)+\pi_2(a_2,x)
+ +\beta P^{a_1,a_2}(x,\cdot)W^*\right\}.
+\]
+With $\alpha=1$ and independent uniform initial capacities, the reference values are 71.5731 for equilibrium monetary surplus and 173.2685 for the planner, a difference of 101.6953. The planner's Bellman residual is below $9.4\times10^{-12}$. Its policy invests for each firm below the capacity cap.
+
+The difference is specific to this monetary objective. Firms choose with private EV1 preference shocks, whereas this planner maximizes the displayed resource account. It therefore combines strategic and preference-driven departures from that account; it is not an isolated measure of a competition externality. If the shocks represent social utility or real resource costs, include them consistently, specify what the planner observes, and re-solve that planner's problem.
+\end{referenceanswer}
+
+\begin{referenceanswer}{16.17}[Information disclosure]
+(a) Disclosure changes each firm's information set while leaving the action set and payoff primitives unchanged. The counterfactual CCP conditions on the exact rival state $\omega_{-i}$ instead of its conditional distribution; the value functions are re-solved at the new policies, so the equilibrium and the state path must both be recomputed. (b) Private action shocks still give each firm a payoff component unobserved by rivals, so the game remains one of incomplete information: disclosure moves information about states, not about shocks. (c) The noisy-information baseline of this exercise is estimated with rivals' states treated as unobserved or noisy, using the signals and belief process the extension specifies. Data on what firms observe, or on the disclosure rule itself, discipline that information structure. The prediction is conditional on the estimated payoff model and on the maintained information structure, so it inherits their error. (d) Keep strategic complementarity and fix an equilibrium-selection rule. On an increasing equilibrium branch, a disclosed state that raises the expected return to investment raises investment; a state that lowers that return lowers it. For example, in the symmetric coordination equation $p=\Lambda(\alpha+\gamma p)$ with $\gamma>0$, a branch with $1-\gamma p(1-p)>0$ satisfies
+\[
+ \frac{\partial p}{\partial\alpha}
+ =\frac{p(1-p)}{1-\gamma p(1-p)}>0.
+\]
+Good or bad news about the investment-return index $\alpha$ therefore gives the two conditional signs without changing the strategic-complementarity assumption. These state-conditional comparisons do not determine the ex-ante average effect of disclosure: the signal distribution, beliefs, and equilibrium-selection rule must also be specified.
+
+\hyperref[ex:ch18-information]{Return to Exercise~18.17 (page~\pageref*{ex:ch18-information}).}
+\end{referenceanswer}
+
+\begin{referenceanswer}{16.18}[Permanent exit]
+Extend the public state to $x=(b_1,b_2,\omega_1,\omega_2)$, where $b_i$ records whether firm $i$ is active. An inactive firm has no investment action and remains inactive; its unused capacity is assigned a convention such as zero. For an active firm the choice values are those for keep and invest, plus an exit value equal to the specified scrap payoff with no future operating payoff. Integrate a shock over all three active actions using the maintained scale. After each action profile, update the active set and apply capacity transitions only to surviving firms. Iterate the joint policies and values and check residuals in every active-set subgame. Exit can truncate future investment returns or provide an option valuable at low capacity; its net investment effect depends on scrap value and rival responses. A numerical effect needs a scrap parameter and an action-shock specification.
+\end{referenceanswer}
+
+\begin{referenceanswer}{16.19}[Continuous investment]
+Let $g(\omega,a,d)=\max\{\min(\omega+a,\bar\omega)-d,0\}$. At an interior smooth solution below the cap, the first-order condition is
+\[
+ \theta_2a_i=\beta \E\left[
+ V_{i,\omega_i}(g(\omega_i,a_i,d_i),\omega'_{-i})
+ \frac{\partial g(\omega_i,a_i,d_i)}{\partial a_i}\right].
+\]
+Away from kinks, the derivative is one where the next stock lies strictly between its bounds and zero in clipped regions. At $a=0$ the objective derivative must be nonpositive; at $a=\bar a$ it must be nonnegative for an upper-bound optimum. Use one-sided inequalities at the stock kinks. The additive term $-\theta_1\omega_{-i}$ has zero current-action derivative, while the continuation can still depend on rivals' states.
+
+A numerical scheme discretizes the public state, interpolates values, optimizes each continuous action against fixed rival policies, integrates losses, and updates the profile. Binary EV1 shocks do not automatically define a continuous-action shock process: specify the revised uncertainty before comparing the continuous and discrete games.
+\end{referenceanswer}
+
+\begin{referenceanswer}{16.20}[Noisy rival states]
+Maintain a belief $b_t(w)$ over the rival's capacity, conditional on the firm's information history. A Gaussian signal $y_t$ updates a prior by
+\[
+ b_t(w)=\frac{\phi[\frac{y_t-w}{\sigma_\eta}]b_t^-(w)}
+                 {\sum_v\phi[\frac{y_t-v}{\sigma_\eta}]b_t^-(v)}.
+\]
+Predict $b_{t+1}^-$ through rival policy and capacity transitions, incorporating any observed rival action. When signals or capacity information are private, track the beliefs about rivals' information needed to forecast their choices; a public-signal specification can instead produce a common public belief state. Discretize the relevant belief space, solve each firm's Bellman problem using those beliefs, update strategies, and iterate together with Bayesian consistency. The investment effect depends on how signals change expected competition and continuation values; averaging a known-state CCP table is generally insufficient because firms optimize using the posterior state.
+\end{referenceanswer}
+
+\begin{referenceanswer}{16.21}[Mean-field equilibrium]
+Let $P(w'\mid w,a,\mu)$ be the maintained binary-state transition and $p(a\mid w,\mu)$ a representative firm's policy. In the large-population approximation an individual firm takes the aggregate law as given. Its Bellman equation uses $\mu'=G(\mu,p)$, where
+\[
+ G(\mu,p)=(1-\mu)\sum_a p(a\mid0,\mu)P(1\mid0,a,\mu)
+       +\mu\sum_a p(a\mid1,\mu)P(1\mid1,a,\mu).
+\]
+A mean-field equilibrium requires that the best-response policy reproduce this aggregate law. A stationary version additionally solves $\mu^*=G(\mu^*,p)$. On a grid of $M$ aggregate fractions there are $2M$ representative states, compared with $2^{100}$ labeled binary-state vectors. For anonymous finite firms, an exact count-state representation is another option, while the mean-field approximation omits finite-population aggregate fluctuations. Its accuracy depends on the payoff interaction and limiting assumptions.
+\end{referenceanswer}
+
+\begin{referenceanswer}{16.22}[Investment and network links]
+The displayed payoff specifies investment complementarity but leaves the feasible investment levels, investment cost, link timing, consent, capacity of partners, and network transition open. These choices determine the equilibrium. For a simple directed-link interpretation with bounded binary investment, free links, and $\theta_1>0$, a firm choosing $a_i=1$ prefers a highest-investment partner. Several firms can then choose the same partner; this creates a star or ties among top investors, rather than requiring assortative pairs. If $\theta_0>0$ and investment is costless, every firm invests and partner choice is indifferent.
+
+Assortative matching can arise with bilateral consent and one-to-one matching when pair surplus is supermodular in the two investments and feasible transfers or a matching stability rule support the allocation. Negative complementarities can favor different pairing. Complete a dynamic version by specifying how links persist and affect future investment returns, then solve investment and linking jointly. These alternative completions provide the conditions requested; the incomplete payoff alone selects no unique network.
+\end{referenceanswer}
+
+\begin{referenceanswer}{16.23}[Middle steps]
+\textit{(a) Profile-evaluation inverse.} Write the scalar recursion as $(I-\beta P^p)V^p=r^p$, with $r^p(x)=\bar\pi_i(x;p,\theta)-\sum_{a_i}p_i(a_i\mid x)\log p_i(a_i\mid x)$. For $\beta\in(0,1)$ the spectral radius of $\beta P^p$ is at most $\beta$, so $I-\beta P^p$ is invertible and $V^p=(I-\beta P^p)^{-1}r^p$, which is \eqref{eq:ch18-V-given-p}. On a grid of $S$ states the solve is an $S\times S$ linear system.
+
+\textit{(b) Discounted tail.} Condition on $(\omega_{iT},\mathbf{s}_T)$ and apply the triangle inequality term by term:
+\[
+\left|\E\sum_{t=T}^{\infty}\beta^t\{\pi_{it}+\varepsilon_{it}(a_{it})\}\right|
+\le\sum_{t=T}^{\infty}\beta^t\,\E|\pi_{it}+\varepsilon_{it}(a_{it})|
+\le\sum_{t=T}^{\infty}\beta^tB_i=\frac{\beta^T B_i}{1-\beta}.
+\]
+Apply the bound to each compared policy, or add its terminal continuation value. Common draws reduce simulation variation in the difference but do not remove this truncation term.
+
+\textit{(c) Ridge-logit derivatives.} Let $z=z_{irt}$ and $a=a_{irt}$. The objective is
+\[
+Q(b)=\sum_{\mathrm{training}}\left[\log\{1+\exp(z'b)\}-az'b\right]
++\frac{1}{2}\sum_{j\ne\mathrm{intercept}}b_j^2 .
+\]
+Using $\frac{\mathrm d\log(1+e^v)}{\mathrm dv}=\operatorname{logistic}(v)=\tilde p$,
+\[
+\nabla_bQ(b)=\sum_{\mathrm{training}}z(\tilde p-a)+Db,
+\qquad
+\nabla_b^2Q(b)=\sum_{\mathrm{training}}\tilde p(1-\tilde p)zz'+D,
+\]
+where $D$ is diagonal with zero in the intercept position and one in every penalized coefficient position. The gradient is a column of length equal to the coefficient vector; the Hessian is a square matrix of that size and is positive semidefinite.
+
+\textit{(d) Averaged rivals.} Conditional on $x$, private shocks are independent across firms, so the rivals' action probabilities multiply: $q_{-i}(a_{-i}\mid x;p)=\prod_{j\ne i}p_j(a_j\mid x)$. Summing $q_{-i}$ against the primitive profit and the joint kernel gives
+\[
+\begin{aligned}
+ \pi_i(a_i,x,p_{-i};\theta)
+ &=\sum_{a_{-i}}q_{-i}(a_{-i}\mid x;p)\pi_i(a_i,x,a_{-i};\theta),\\
+ P_i^{a_i,p_{-i}}(x,x')
+ &=\sum_{a_{-i}}q_{-i}(a_{-i}\mid x;p)P(x'\mid x,a_i,a_{-i}).
+\end{aligned}
+\]
+Averaging once more over $i$'s own policy gives $\bar\pi_i$ and $P^p$ in the chapter.
+
+\textit{(e) Subsidy transfer.} Let $S_t$ be total public subsidy receipts, $\pi_i^{\mathrm{base}}$ profit before those receipts, and public expenditure equal to $S_t$ under lump-sum financing. Then
+\[
+\sum_i\pi_i^{\mathrm{subsidy}}+CS_t-S_t
+=\left(\sum_i\pi_i^{\mathrm{base}}+S_t\right)+CS_t-S_t
+=\sum_i\pi_i^{\mathrm{base}}+CS_t.
+\]
+The transfer cancels at a given action profile. It still changes welfare through the reoptimized strategies and state distribution; a financing distortion enters separately when specified.
+\end{referenceanswer}
+
+\answerexerciseslink{16}

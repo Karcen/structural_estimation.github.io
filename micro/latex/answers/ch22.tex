@@ -1,0 +1,105 @@
+\Needspace{10\baselineskip}
+\section{Chapter 22: Differentiable structural estimation}
+\label{answers:ch22}
+
+\begin{referenceanswer}{22.1}
+Write the quadrature probabilities as \(\pi_{jr}\), with normalized weights \(w_r\) and normal nodes \(\nu_r\). Then
+\[
+\begin{aligned}
+A_{jk}&=\frac{\partial s_j}{\partial\delta_k}
+=\sum_r w_r\pi_{jr}(\mathbf1\{j=k\}-\pi_{kr}),\\
+B_j&=\frac{\partial s_j}{\partial\sigma}
+=\sum_r w_r\pi_{jr}\nu_r\left(-p_j+\sum_k\pi_{kr}p_k\right).
+\end{aligned}
+\]
+Implicit differentiation gives \(\frac{d\delta^*}{d\sigma}=-A^{-1}B\). Its units are mean utility per unit of the price-coefficient standard deviation; the prices in \(B\) provide that conversion. At the artificial test point, the shares are approximately
+\[
+(0.1911133,0.1521689,0.1742595,0.1711238,0.1287825),
+\]
+with a positive outside share. The derivative is approximately
+\[
+(0.5633230,0.3008469,0.5362866,0.4201737,0.5439068).
+\]
+Use stable softmax probabilities and the probabilists' Hermite rule, dividing its weights by \(\sqrt{2\pi}\). Re-solving at \(\sigma\pm10^{-5}\), with share residuals below \(10^{-12}\), gives a largest discrepancy below \(10^{-9}\) under the scaling \(\max(1,|d_j|)\). The retained check is \codepath{scripts/check_reference_answers.py}. The implicit route uses one primal inversion and a five-dimensional linear solve; centered differences use two additional inversions for this single nonlinear parameter. Measure quadrature, linear algebra, and contraction costs separately.
+\end{referenceanswer}
+
+\begin{referenceanswer}{22.2}
+At the specified test point action 1 is optimal in both states. Direct policy evaluation gives
+\[
+V=(I-0.9P_1)^{-1}(0.2,0.7)^\top
+\approx(4.2881356,4.7118644)^\top.
+\]
+The action-1 advantages are approximately \(0.3525424\) and \(0.0093220\), so the policy is locally unchanged. Its Jacobian is
+\[
+D_\theta V=(I-0.9P_1)^{-1}
+\begin{pmatrix}0&1\\1&1\end{pmatrix}
+\approx
+\begin{pmatrix}4.5762712&10\\5.4237288&10\end{pmatrix}.
+\]
+The Bellman Jacobian is \(0.9P_1\), with spectral radius \(0.9\); its Neumann series converges. Check a fixed-length unroll against this linear solve, increasing the iteration count until both value and derivative residuals meet the declared tolerances. Dynamically terminated loops have a data-dependent reverse computation, so use a supported custom implicit rule or fixed-length implementation. For the 100-state comparison, declare the transition construction, device, precision, and retained iterates. Unrolling stores or recomputes the trajectory; an implicit backward pass stores the solution and solves the sensitivity system. Measure their memory on that declared implementation.
+\end{referenceanswer}
+
+\begin{referenceanswer}{22.3}
+With centered unit-scale logit shocks, solve
+\[
+V=\log\sum_a\exp\{u_a+\beta P_aV\},\qquad
+P^\pi=\sum_a\operatorname{diag}(\pi_a)P_a.
+\]
+For parameter \(k\), the sensitivity solves
+\[
+(I-\beta P^\pi)V_k
+=\sum_a\operatorname{diag}(\pi_a)
+\left(u_{a,k}+\beta P_{a,k}V+\beta_kP_aV\right).
+\]
+The choice-specific sensitivity includes the continuation-value derivative:
+\[
+v_{a,k}=u_{a,k}+\beta_kP_aV+\beta P_{a,k}V+\beta P_aV_k,
+\qquad
+\partial_k\log\pi_a=v_{a,k}-\sum_b\pi_bv_{b,k}.
+\]
+Sum these choice scores over observations and add the transition log-density derivative. Hold the sample, state construction, cost scaling, transition convention, and quadrature fixed across the analytic and perturbed evaluations. Use the Chapter~\ref{ch:rust-full} checkpoint consistent with those choices, rather than importing an unmatched published coefficient. Report componentwise step-size sweeps and inner residuals. At an interior smooth local maximum the log-likelihood Hessian is negative semidefinite; at an active parameter bound use the feasible tangent directions and KKT conditions. A numerical discrepancy or positive eigenvalue requires the corresponding diagnostic, not a presumed coefficient correction.
+\end{referenceanswer}
+
+\begin{referenceanswer}{22.4}
+Fix a declared simulated design, nonlinear utility basis, instruments, weighting matrix, and common integration draws. Generate the observed shares from \(\theta^*\), invert them at every candidate, and form the same ten moments for both optimizers. Check the nonlinear moment Jacobian's rank; ten moments alone do not guarantee identification of three coefficients. Pair the ten starts, count every model solve including gradient perturbations, and compare accepted objective values and parameter distances. Repeating at other dimensions changes a declared design, which must be recorded with its own accuracy checks. The exercise defines a benchmark construction, so its iteration counts and any speed ratio are measured outcomes of that implementation. Analytical gradients reduce repeated perturbation solves; that fact alone supplies no fixed ratio of total runtimes.
+\end{referenceanswer}
+
+\begin{referenceanswer}{22.5}
+The solution is \(x^*=\frac{\theta}{a}\), with derivative \(\frac{1}{a}\). If \(|a\widehat x-\theta|\le\eta\), then \(|\widehat x-x^*|\le\frac{\eta}{a}\). As \(a\downarrow0\), both sensitivity and the residual-to-error amplification grow. At \(a=0\), nonzero \(\theta\) admits no solution, while \(\theta=0\) admits every \(x\); the implicit-function regularity condition fails.
+\end{referenceanswer}
+
+\begin{referenceanswer}{22.6}
+Since \(\|P\|_\infty=1\),
+\[
+d_K=\sum_{j=0}^{K-1}\beta^jP^jb,\qquad
+\|d-d_K\|_\infty\le\frac{\beta^K}{1-\beta}\|b\|_\infty.
+\]
+For nonzero \(b\), choose a nonnegative integer \(K\) satisfying
+\(\beta^K\le\frac{\epsilon(1-\beta)}{\|b\|_\infty}\), or
+\[
+K\ge
+\max\left\{0,\left\lceil
+\frac{\log\{\frac{\epsilon(1-\beta)}{\|b\|_\infty}\}}{\log\beta}
+\right\rceil\right\}.
+\]
+The zero right side gives the zero derivative immediately.
+\end{referenceanswer}
+
+\begin{referenceanswer}{22.7}
+The ordinary derivative is 0 for \(\theta<0\) and 1 for \(\theta>0\). At zero, the one-sided slopes are 0 and 1. With directional derivative defined by \(t\downarrow0\), \(DV(0;h)=\max(0,h)\). A centered finite difference at zero returns \(\frac{1}{2}\), although the ordinary derivative does not exist. An AD branch convention can return 0 or 1 according to the selected rule. A policy change crossing the kink uses the actual change in \(V\), or its appropriate directional derivative, with the direction specified.
+\end{referenceanswer}
+
+\begin{referenceanswer}{22.8}
+Differentiate \(P^\top\mu=\mu\) and \(\mathbf1^\top\mu=1\):
+\[
+(I-P^\top)\mu_k=P_k^\top\mu,\qquad
+\mathbf1^\top\mu_k=0.
+\]
+The matrix \(I-P^\top\) is singular because \(P^\top\mu=\mu\). For an irreducible finite chain, the invariant distribution is unique and
+\[
+\mu_k=(I-P^\top+\mu\mathbf1^\top)^{-1}P_k^\top\mu.
+\]
+Row-stochasticity implies \(P_k\mathbf1=0\), so the right side sums to zero; the added rank-one term imposes the derivative normalization. Check both the balance-equation residual and the zero-sum condition.
+\end{referenceanswer}
+
+\answerexerciseslink{22}

@@ -1,0 +1,335 @@
+\chapter{Uncertainty and recursive macroeconomics}\label{ch:05}\chaptercode{05}
+
+\lettrine[lines=2]{A}{} household installs capital before it learns next period's productivity. Its saving decision has to value the consumption that capital will provide in each possible state, including states in which resources are scarce. The distribution of future opportunities therefore enters today's choice. If the household has news absent from the data file, the researcher observes a decision made with more information. Estimation has to reconstruct that information as well as the production shock.
+
+The household enters the decision with inherited capital and current information. A transition law assigns probabilities to the opportunities it will face, and a policy function records its choice at each state. Following these objects through the stochastic growth economy explains saving, risk prices, and insurance. The recursive formulation of \citet{StokeyLucasPrescott1989} gives this sequence a precise state representation. Its information restrictions determine what observations can identify and what numerical expectations integrate.
+
+\begin{learningobjectives}
+The reader should be able to compute stationary Markov probabilities and autoregressive moments; distinguish histories from sufficient states; derive a stochastic Euler equation and discount factor; prove a bounded Bellman operator is a contraction; solve a stochastic growth benchmark; and explain which aspects of risk are visible in aggregate data.
+\end{learningobjectives}
+
+\section{Information, admissible plans, and sufficient states}
+
+
+At the moment decisions at $t$ are made, let $\mathcal F_t$ contain the information then available. The forecast $\E_tX$ is the conditional expectation $\E[X\mid\mathcal F_t]$. A new shock $\varepsilon_{t+1}$ is an innovation relative to that information when $\E_t\varepsilon_{t+1}=0$. A household with earlier news can predict a variable that later surprises the researcher. The information set establishes whose surprise the model measures.
+
+For a realized history $h_t=(z_0,\ldots,z_t)$ through $t$, the household chooses using what has happened and what has been announced. A contingent plan assigns a decision to every such history before future outcomes arrive. Installed capital $k_t$ is $\mathcal F_{t-1}$-measurable when chosen yesterday, keeping today's investment choice common across tomorrow's unobserved branches, while hours chosen after the current productivity release are $\mathcal F_t$-measurable.
+
+With a sufficient state $s_t$, two histories carrying the same $s_t$ give the household the same distribution of future opportunities. The growth benchmark uses $(k_t,z_t)$ when productivity is Markov and capital is the only endogenous stock. Habits bring past consumption into the state, news brings information about future productivity, and hidden regimes bring beliefs. Preserving those variables preserves the forecasts behind the choice. Omitting one can turn a predictable response into an apparent innovation.
+
+
+A probability model begins with outcomes and events before assigning a conditional forecast. Let $(\Omega,\mathcal F,\Pr)$ describe possible histories, measurable events, and their probabilities. An information set is a sub-$\sigma$-algebra $\mathcal F_t\subseteq\mathcal F$. The sequence is a filtration when information accumulates, $\mathcal F_t\subseteq\mathcal F_{t+1}$. An admissible date-$t$ choice is measurable with respect to $\mathcal F_t$, so two histories indistinguishable to the household at that date require the same choice. This formal statement is the nonanticipation restriction in the growth problem. It prevents a numerical optimizer from using future realizations simply because the entire simulated shock array is stored in memory.
+
+Conditional expectation is characterized by matching averages over known events. For an integrable random variable $X$, $\E[X\mid\mathcal F_t]$ is an $\mathcal F_t$-measurable object whose integral over every event in $\mathcal F_t$ equals the integral of $X$ over that event. This definition yields the forecast orthogonality condition
+\[
+ \E\{Z_t[X-\E(X\mid\mathcal F_t)]\}=0
+\]
+for appropriately integrable $\mathcal F_t$-measurable instruments $Z_t$. The conditional-expectation definition supplies this population orthogonality condition for linear or nonlinear forecasts. It tests predictability using the model's information set.
+
+The law of iterated expectations follows when information sets are nested. If $\mathcal F_t\subseteq\mathcal F_{t+1}$ and $X$ is integrable, then $\E[\E(X\mid\mathcal F_{t+1})\mid\mathcal F_t]=\E(X\mid\mathcal F_t)$. A household evaluating a continuation value today therefore integrates tomorrow's conditional value over the possible information tomorrow brings. In a finite tree this is a repeated sum: first average over branches after each date-one node, then average those node values using date-zero branch probabilities. Multiplying conditional transition probabilities gives the same probability weight as evaluating the terminal histories directly. This equivalence underlies recursive expected utility.
+
+A news variable can be a state even before productivity changes. Suppose $z_{t+1}=\rho z_t+n_t+\epsilon_{t+1}$, where $n_t$ is observed at $t$ and $\epsilon_{t+1}$ has mean zero conditional on household information. The current pair $(z_t,n_t)$ changes the conditional mean of next productivity. A state containing only $z_t$ treats $n_t+\epsilon_{t+1}$ as the next residual. That residual is predictable by household news. An econometrician who does not observe $n_t$ needs a latent-news model or a different information claim. The information assumption determines household choices and the empirical innovation definition.
+
+Beliefs can similarly become a sufficient state under hidden regimes. For two fixed hidden regimes with signals conditionally independent over time given the regime $h$, let $p_t=\Pr(h=1\mid y_0,\ldots,y_t)$. Under this signal structure, Bayes' rule maps $(p_t,y_{t+1})$ into $p_{t+1}$. The household's predictive distribution can then depend on the past through $p_t$ and the physical state. A recursive solution must preserve this belief update. A model that conditions choices on the true hidden regime gives the household more information than the signals provide.
+
+For exactly observed variables entering a true Euler error, let recorded information satisfy $\mathcal G_t\subseteq\mathcal F_t$. If that error has conditional mean zero given household information $\mathcal F_t$, iterated expectations imply mean zero given $\mathcal G_t$. This implication allows instruments drawn from a smaller information set. With measurement error in consumption or returns, construct the observed residual through the observation mapping in Chapter~\ref{ch:02}. That mapping and the information restriction jointly determine its estimable moment.
+
+\section{Probability transitions and stationary risk}
+
+
+For a finite Markov chain with states $z_1,\ldots,z_J$, define $P_{ij}=\Pr(z_{t+1}=z_j\mid z_t=z_i)$. Rows sum to one. If $\mu_t$ is a row vector of probabilities, then
+\begin{equation}
+ \mu_{t+1}=\mu_tP,\qquad \mu^*=\mu^*P.\label{eq:05-markov}
+\end{equation}
+A finite irreducible chain has a unique invariant probability. Aperiodicity additionally ensures that the distribution converges to it from every initial distribution. These are separate statements: an alternating two-state chain has a unique invariant distribution. Its date-specific probability vector alternates from a point-mass initial condition.
+
+\begin{example}[Employment transitions]
+Order the states as employed and unemployed, and let
+\[
+ P=\begin{pmatrix}1-s&s\\f&1-f\end{pmatrix},\qquad 0<s,f<1.
+\]
+Stationarity balances flows, $(1-u^*)s=u^*f$, giving $u^*=\frac{s}{s+f}$. Deviations obey $u_{t+1}-u^*=(1-s-f)(u_t-u^*)$. With illustrative probabilities $s=0.04$, $f=0.36$, stationary unemployment is exactly $0.1$ and the convergence coefficient is $0.6$. The expected duration of an unemployment spell, counting the current unemployed period, is $\frac{1}{f}$. Matching the unemployment level alone identifies a ratio of transition rates; spell or flow observations separate them.
+\end{example}
+
+For a continuous state use the autoregression
+\begin{equation}
+ z_{t+1}-\mu=\rho(z_t-\mu)+\sigma\varepsilon_{t+1},\qquad |\rho|<1,\label{eq:05-ar1}
+\end{equation}
+with independent unit-variance innovations and stationary initialization or the infinite-past construction. Its stationary moments are
+\[
+ \Var(z_t)=\frac{\sigma^2}{1-\rho^2},\qquad
+ \Cov(z_t,z_{t+h})=\rho^h\Var(z_t).
+\]
+The variance follows by equating the variance of both sides and using independence. The covariance follows by iterating the recursion and eliminating future innovations orthogonal to $z_t$. A fixed initial value produces the transitional moments derived below.
+
+An unconditional variance combines the size of surprises with the time they take to decay. Conditional forecasts and autocovariances separate these two features of the process. When an identified process lies near $\rho=1$, a finite history contains few effectively independent movements. Its long swings then supply less precise information about persistence than their number of recorded dates suggests.
+
+
+For a finite chain, a transition matrix transports probabilities and conditional expectations in opposite directions. With column values $v_j$, the expected next value conditional on current state $i$ is $(Pv)_i=\sum_jP_{ij}v_j$. A row probability vector transports forward as $\mu'=\mu P$. Equivalently, a column distribution transports as $\mu'=P'\mu$. Both conventions are valid when applied consistently. The identity $\mu(Pv)=(\mu P)v$ states that averaging conditional expected values equals averaging next-state values using the transported distribution. It supplies a small exact check of array orientation in Python.
+
+A row-stochastic matrix preserves constants because $P\boldsymbol1=\boldsymbol1$. It preserves nonnegative values and satisfies $\|Pv\|_\infty\leq\|v\|_\infty$. Indeed, $|(Pv)_i|\leq\sum_jP_{ij}|v_j|\leq\|v\|_\infty\sum_jP_{ij}$. This nonexpansiveness is the expectation step used in the Bellman contraction. It requires nonnegative weights that sum to one. A quadrature or interpolation rule with negative weights can preserve some polynomial moments and fail this particular sup-norm argument, so its numerical stability requires a different justification.
+
+Invariant probability solves a linear system with one redundant equation. The equations $(P'-I)\mu=0$ determine an eigenvector with eigenvalue one, and $\boldsymbol1'\mu=1$ supplies normalization. For an irreducible finite chain the normalized nonnegative solution is unique. To compute it, replace one redundant stationarity equation by the normalization or solve an appropriate constrained linear system. Check both stationarity and normalization afterward. Stationarity, nonnegativity, and unit mass jointly determine the probability vector's interpretation. Normalize the numerical eigenvector with the appropriate sign and verify all three restrictions.
+
+The distinction between uniqueness and convergence appears in a deterministic alternating chain. For $P=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$, stationarity requires equal weights, giving $\mu^*=(\frac{1}{2},\frac{1}{2})$. Starting from $(1,0)$ produces $(0,1)$ next period and returns to $(1,0)$ thereafter. The distribution does not converge. Its time-average occupancy converges to equal weights in this example. A stationary moment and a date-specific forecast consequently need different convergence arguments. Introducing a strictly positive probability of remaining in either state removes this period-two alternation under irreducibility.
+
+Spell durations use a conditional survival calculation. If a household leaves unemployment with probability $f\in(0,1)$ in each period and the probability is constant while unemployed, the probability a spell lasts at least $j$ periods is $(1-f)^{j-1}$ for $j\geq1$. For a positive integer-valued duration $D$, $\E D=\sum_{j=1}^{\infty}\Pr(D\geq j)$. The geometric sum gives $\E D=\frac{1}{f}$. Duration dependence, heterogeneity in $f$, or sampling only ongoing spells changes that distribution. A measured average spell from a survey therefore requires its sampling and censoring convention before it can be equated with this formula.
+
+The autoregression's stationary construction can be written as an infinite sum. Center the process and assume independent unit-variance innovations with finite second moments. For $|\rho|<1$,
+\[
+ z_t-\mu=\sigma\sum_{j=0}^{\infty}\rho^j\varepsilon_{t-j}.
+\]
+The coefficient squares sum to $\frac{1}{1-\rho^2}$, so the series converges in mean square. Independence makes cross terms vanish and gives the stationary variance. Starting from a fixed $z_0$ yields conditional mean $\mu+\rho^t(z_0-\mu)$ and variance $\sigma^2\sum_{j=0}^{t-1}\rho^{2j}$. Their limits agree with stationarity, and the finite-date expressions reveal the remaining initialization effect.
+
+For log productivity, the mean of productivity in levels needs an additional calculation. If $z$ is Gaussian with mean $\mu$ and variance $S$, then $\E e^z=e^{\mu+\frac{1}{2}S}$. Completing the square in the Gaussian density proves the identity. Setting $\mu=0$ centers log productivity and leaves mean level productivity above one when $S>0$. To normalize the mean level to one, set $\mu=-\frac{1}{2}S$. The chosen convention changes average output and the interpretation of a steady-state reference. It must be recorded separately from the innovation variance and persistence.
+
+For a finite approximation to income risk, begin with the probability distribution entering the household's marginal decision. Check its nodes, transitions, invariant mass, and tail probabilities against the target process. Then evaluate the nonlinear marginal utilities at those states. A rare low-income realization can carry substantial weight near a borrowing limit. Comparing a finer chain or quadrature rule at those choices measures the expectation error where it affects saving.
+
+\section{Contingent choices, asset prices, and insurance}
+
+
+For fixed labor, known date-$t$ states $k_t,z_t$, nonnegative capital, positive admissible consumption, increasing concave utility, and integrability permitting the expectations below, a representative household or planner has expected utility $\E_0\sum_{t\geq0}\beta^tu(c_t)$ and production $y_t=\exp(z_t)k_t^\alpha$, with $0<\alpha<1$. Labor is fixed. Feasibility is
+\begin{equation}
+ c_t+k_{t+1}=\exp(z_t)k_t^\alpha+(1-\delta)k_t.\label{eq:05-resource}
+\end{equation}
+Next capital is chosen before next productivity $z_{t+1}$ is realized.
+
+Raising $k_{t+1}$ costs $u'(c_t)$ today. At each successor state it yields $R_{t+1}=\alpha\exp(z_{t+1})k_{t+1}^{\alpha-1}+1-\delta$, valued at that state's marginal utility. The interior condition is
+\begin{equation}
+ u'(c_t)=\beta\E_t[u'(c_{t+1})R_{t+1}].\label{eq:05-euler}
+\end{equation}
+It is the expectation of a product. Decomposing it gives
+\[
+ \E_t[u'(c_{t+1})R_{t+1}]
+ =\E_tu'(c_{t+1})\E_tR_{t+1}
+ +\Cov_t(u'(c_{t+1}),R_{t+1}).
+\]
+Capital that pays especially well in high-consumption states provides less insurance than its average return suggests. At a fixed expected return, the covariance changes the expected marginal value of saving.
+
+Under CRRA utility, the same $\sigma$ governs relative risk aversion and inverse intertemporal substitution. Evidence on either margin disciplines their common parameter through this functional-form restriction. A preference model separating those margins requires its corresponding parameters and evidence.
+
+
+
+For positive current marginal utility and an asset freely adjustable at an interior choice, define $m_{t+1}=\beta\frac{u'(c_{t+1})}{u'(c_t)}$. With the required finite moments, a gross return $R^j_{t+1}$ satisfies
+\begin{equation}
+ 1=\E_t[m_{t+1}R^j_{t+1}].\label{eq:05-pricing}
+\end{equation}
+For a risk-free asset, $R^f_t=\frac{1}{\E_tm_{t+1}}$. Subtraction yields
+\begin{equation}
+ \E_tR^j_{t+1}-R^f_t
+ =-\frac{\Cov_t(m_{t+1},R^j_{t+1})}{\E_tm_{t+1}}.\label{eq:05-premium}
+\end{equation}
+An asset that pays in bad consumption states has a high covariance with marginal utility and can carry a low expected return.
+
+With finitely many successor states, an Arrow claim paying one good only in state $j$ has price $q_{ij}=P_{ij}m_{ij}$ in a representative-household complete-market equilibrium. Probabilities and prices are different: a rare bad state can have a relatively high price because consumption there is valuable. Traded assets span all successor payoffs if their state-by-asset payoff matrix has full row rank. Completeness uses independent payoff patterns through the matrix rank.
+
+Under complete markets and the stated common-CRRA aggregation conditions, households can trade claims that insure idiosyncratic endowment risk. Their marginal-utility ratio remains constant across dates and states, producing constant consumption shares financed by wealth. When total resources fall, the claims divide that smaller total among households. Aggregate consumption risk remains in every feasible allocation.
+
+With an incomplete asset set, a household can solve, for example,
+\[
+ V(a,z)=\max_{a'\geq\underline a}
+ \{u(Ra+y(z)-a')+\beta\E[V(a',z')\mid z]\}.
+\]
+With a fixed gross asset return and a borrowing limit, its optimality condition is
+\begin{equation}
+ u'(c)-\beta R\E_tu'(c')=\mu,\quad
+ \mu\geq0,\quad a'-\underline a\geq0,\quad
+ \mu(a'-\underline a)=0.\label{eq:05-constraint}
+\end{equation}
+At the borrowing limit, a positive gap is the optimal multiplier on unavailable current borrowing. The multiplier values consumption shifted toward the present by relaxing the borrowing restriction. Aggregate consumption then need not obey the representative-household pricing condition obtained by inserting aggregate consumption into marginal utility.
+
+
+The stochastic Euler condition follows from an admissible perturbation of a contingent plan. Increasing date-$t$ saving by a small amount measurable at date $t$ costs one unit of current consumption and yields the realized gross return $R_{t+1}$ at every successor history, weighted by that history's marginal utility. Under the stated interiority and integrability conditions, differentiation passes inside the conditional expectation to give expected utility derivative $-u'(c_t)+\beta\E_t[u'(c_{t+1})R_{t+1}]$, which equals zero at equation~\eqref{eq:05-euler}. Choosing a separate perturbation after observing each successor state would violate nonanticipation and yield a different condition.
+
+Dividing by positive current marginal utility gives the stochastic discount factor. Its units convert a future good into current goods using both time preference and state-specific scarcity. The asset-pricing relation can be annotated as
+\begin{equation}\label{eq:05-rev-sdf-annotation}
+ 1=\E_t\left[
+ \underbrace{\beta\frac{u'(c_{t+1})}{u'(c_t)}}_
+ {\text{state valuation in current goods}}
+ \underbrace{R^j_{t+1}}_{\text{asset payoff per unit invested}}\right].
+\end{equation}
+The expectation sums probabilities times these products. A high expected payoff is insufficient to price an asset because its payoffs can be concentrated in states with low marginal value. The covariance decomposition specifies the missing information precisely.
+
+For a finite successor set, the payoff matrix determines market completeness. Let $A$ be a $J\times N$ matrix whose entry $A_{jn}$ is the payoff of asset $n$ in successor state $j$. A portfolio $b\in\R^N$ generates payoff $Ab$. All contingent payoff vectors can be attained exactly when the column span of $A$ is $\R^J$, equivalently when its row rank is $J$. With a positive state-price vector $q$, asset prices satisfy $p=A'q$. If the payoff rank is deficient, several state-price vectors can support the same asset prices, and households cannot implement arbitrary state transfers using the available assets. The missing span is an economic constraint on insurance.
+
+A two-state example makes the rank condition visible. A bond paying $(1,1)'$ and another asset paying $(a,b)'$ span both states if $a\ne b$, since the determinant of the payoff matrix is $b-a$. If $a=b$, the second asset duplicates a scaled bond and adds no insurance dimension. When the states have probabilities $\pi_1,\pi_2>0$, the representative household's prices are $q_j=\pi_j\beta\frac{u'(c_j)}{u'(c_0)}$. A price is probability times marginal valuation, with both components required. The state-price sum is the risk-free bond price because adding the two Arrow payoffs gives a sure unit.
+
+Complete-market risk sharing follows from a common state price and different wealth multipliers. If household $i$ has multiplier $\lambda_i$, optimality at a history with probability $\pi(h_t)$ gives $\beta^t\pi(h_t)u_i'(c_i(h_t))=\lambda_i p(h_t)$. Taking the ratio for two households cancels the common date, probability, and state price. With common CRRA curvature $\sigma$, $\left(\frac{c_i(h_t)}{c_j(h_t)}\right)^{-\sigma}=\frac{\lambda_i}{\lambda_j}$, so their consumption ratio is constant. Endowment shocks can change individual resources without changing that ratio because traded contingent claims redistribute resources across histories. Aggregate resources remain constrained by feasibility.
+
+A borrowing constraint alters the marginal asset relation. In the bond problem with $a'\geq\underline a$ and increasing concave utility, the multiplier $\mu\geq0$ enters $u'(c)=\beta R\E_tu'(c')+\mu$. Complementary slackness forces $\mu=0$ at any strictly interior choice, whereas at the lower bound $\mu>0$ measures the marginal value of relaxing the borrowing limit. That positive Euler gap identifies a binding constraint rather than white noise; imposing the equality restriction alone at constrained states treats an economic boundary wedge as residual error and misstates the maintained moment condition.
+
+Aggregate insurance conditions need the individual restrictions. If many households face different marginal utilities or positive multipliers, summing their Euler equations does not replace average marginal utility by marginal utility of aggregate consumption. For log utility, convexity of the reciprocal already makes these objects differ whenever consumption is dispersed. A representative stochastic discount factor can be valid under complete sharing and appropriate aggregation conditions; it needs those premises. A dataset containing household consumption and assets can help distinguish an aggregate shock mechanism from heterogeneous constraint effects that fit the same aggregate consumption series.
+
+\section{Bellman iteration and numerical certificates}
+
+
+For Markov productivity the growth problem is
+\begin{equation}
+ V(k,z)=\max_{k'\in\Gamma(k,z)}
+ \{u(\exp(z)k^\alpha+(1-\delta)k-k')
+ +\beta\E[V(k',z')\mid z]\}.\label{eq:05-bellman}
+\end{equation}
+The contraction proposition below uses a finite invariant state grid and a finite,
+nonempty feasible action set at each state. Rewards are finite, transition
+probabilities are nonnegative and sum to one, and $0\leq\beta<1$. Feasible actions
+and transition probabilities are independent of the candidate value.
+Expectations are then finite sums and every displayed maximum is attained.
+These conditions describe a useful numerical approximation; log and CRRA
+utility near zero require extra care in the unrestricted model.
+
+\begin{proposition}[A finite-state Bellman contraction]\label{prop:05-contraction}
+Under these conditions, $\norm{TV-TW}_\infty\leq\beta\norm{V-W}_\infty$. Consequently $T$ has a unique bounded fixed point, and value iteration converges to it.
+\end{proposition}
+\begin{proof}
+The finite-state contraction proof can be written action by action. For state $i$ and feasible action $a$, define $Q_V(i,a)=r(i,a)+\beta\sum_jP_{ij}(a)V_j$. Because transitions are stochastic,
+\[
+ |Q_V(i,a)-Q_W(i,a)|
+ \leq\beta\sum_jP_{ij}(a)|V_j-W_j|
+ \leq\beta\|V-W\|_\infty.
+\]
+Let $a_V$ attain the maximum defining $(TV)_i$. Then $(TV)_i-(TW)_i\leq Q_V(i,a_V)-Q_W(i,a_V)\leq\beta\|V-W\|_\infty$. Reversing the roles of $V$ and $W$ gives the negative bound. Taking the maximum over states proves the displayed contraction. Attainment, finite rewards, a fixed feasible-action correspondence, and stochastic weights are the precise conditions used in the proof.
+
+The contraction theorem can itself be proved constructively in this finite-dimensional setting. Let $V^{n+1}=TV^n$. Repeated contraction gives $\|V^{n+1}-V^n\|_\infty\leq\beta^n\|V^1-V^0\|_\infty$. For $m>n$, the triangle inequality and a geometric sum imply
+\[
+ \|V^m-V^n\|_\infty
+ \leq\frac{\beta^n}{1-\beta}\|V^1-V^0\|_\infty.
+\]
+The iterates are Cauchy and converge because $\R^J$ is complete. Continuity of $T$ under the contraction bound implies $TV^*=V^*$. If two fixed points existed, their distance would be no greater than $\beta$ times itself, forcing it to zero. This establishes existence, uniqueness, and convergence for the specified numerical choice problem.
+\end{proof}
+
+In a continuous-state extension, choose a complete function space on which
+expectations and suprema are well defined and which the operator leaves
+invariant. Writing a maximum additionally requires attainment. Compactness of
+the state domain alone does not supply these properties.
+The proposition establishes the conditional decision problem's unique value. A flat maximand can assign close values to distant actions; policy accuracy therefore uses curvature or direct action checks. General equilibrium adds the price and market-clearing map described below.
+
+If a candidate $\widetilde V$ has Bellman residual $\norm{T\widetilde V-\widetilde V}_\infty\leq\epsilon$, contraction implies
+\[
+ \norm{\widetilde V-V^*}_\infty\leq\frac{\epsilon}{1-\beta}.
+\]
+The amplification factor grows as patience rises. For the same operator and domain, the inequality controls iteration error. The finite-to-continuous operator comparison measures interpolation and domain errors separately.
+
+
+
+
+The residual bound follows from the same inequality with a candidate value. Add and subtract $T\widetilde V$, apply contraction to its distance from $TV^*$, and move the resulting $\beta\|\widetilde V-V^*\|$ to the left. The denominator $1-\beta$ is the amplification of a continuing discounted error. High patience makes a small per-period discrepancy matter more for values. Appendix~\ref{app:certificates} gives exact certificates with contraction as an explicit hypothesis for the relevant operator.
+
+A value residual can also bound the loss from acting greedily with an approximate value. Let $g$ maximize $r+\beta P\widetilde V$, and let $V_g$ be its exact policy value. Suppose $\|\widetilde V-V^*\|_\infty\leq\delta_V$. The action-value error is at most $\beta\delta_V$ for every action. Comparing the approximate maximizing action with an optimal action gives $0\leq V^*-T_gV^*\leq2\beta\delta_V$ componentwise. Since $V_g=T_gV_g$ and $P_g$ is stochastic, iteration of this one-step loss yields
+\begin{equation}\label{eq:05-rev-policy-loss}
+ \|V^*-V_g\|_\infty
+ \leq\frac{2\beta\delta_V}{1-\beta}.
+\end{equation}
+The result concerns policy value loss. It permits two actions far apart in physical units to have nearly equal values when the maximand is flat. A consumption-policy distance needs additional curvature or direct numerical comparison.
+
+At fixed prices, the household theorem supplies a value and a saving policy. General equilibrium then uses production, asset supply, and population transport to determine the aggregate saving and price map. Solving its market-clearing restrictions establishes the equilibrium. That map can have several fixed points or none on the proposed domain, even when the conditional household problem has a unique solution. The household result enters as one step of the equilibrium argument.
+
+The finite operator gives households a specified grid, interpolation rule, and truncated income process. Solving it to a tiny residual establishes accuracy for that choice problem. Extending the asset domain changes the available states; refining the grid changes the representation of choices; improving integration changes the expectation. Comparing each change with the analytic benchmark in the next section identifies its contribution to approximation error.
+
+\section{Exact growth, precautionary saving, and observable risk}
+
+
+Under log utility, full depreciation, $0<\alpha,\beta<1$, and a productivity law admitting the continuation expectation, insert $V(k,z)=B\log k+D(z)$ into the Bellman objective. Its saving derivative is $-\frac{1}{e^zk^\alpha-k'}+\frac{\beta B}{k'}$, because $D(z')$ does not depend on the chosen stock. The unique maximizing fraction is $\frac{\beta B}{1+\beta B}$. Matching the log-capital coefficient gives $B=\alpha+\alpha\beta B$. Solving that equality and substituting into the saving fraction gives
+\begin{equation}
+ B=\frac{\alpha}{1-\alpha\beta},\qquad
+ k'=\alpha\beta\exp(z)k^\alpha.\label{eq:05-exact}
+\end{equation}
+The remaining function satisfies
+\[
+ D(z)=\log(1-\alpha\beta)+\beta B\log(\alpha\beta)
+ +(1+\beta B)z+\beta\E[D(z')\mid z].
+\]
+Under the stated log-utility, Cobb--Douglas, full-depreciation model, the saving share is constant. The conditional expectation in $D$ transmits productivity risk to welfare. The log-capital process also depends on the productivity transition law.
+
+Let $x_t=\log k_t$. Then $x_{t+1}=\log(\alpha\beta)+\alpha x_t+z_t$. Combining this equation with productivity gives a small exact system for means, covariances, and simulation checks. It detects whether current or next productivity was inserted into accumulation. Today's saving uses observed current productivity. Tomorrow's production uses its next realization.
+
+For a two-period income-risk comparison, hold $R>0$ fixed, retain positive consumption over the support of the compared mean-preserving spreads, and assume concave utility with convex marginal utility and an interior optimum. The budgets are $c_0=w-a$ and $c_1=Ra+y+\epsilon$. The saving derivative is $-u'(w-a)+\beta R\E u'(Ra+y+\epsilon)$. With $u'''>0$, a mean-preserving spread weakly raises expected future marginal utility at each feasible saving choice. The saving derivative consequently shifts upward. Strict concavity makes that derivative decrease with saving, so its new zero is weakly to the right of the old zero when both are interior. A binding upper or lower asset constraint projects the adjustment onto the feasible interval. This establishes the precautionary-saving effect for the specified income-risk experiment. Return risk, equilibrium price adjustment, or nonconvex choices enter different marginal conditions.
+
+
+
+Given the model's information restriction, fitted innovations should have no systematic dependence on yesterday's capital or other known variables. Examine that implication after recovering the shocks. If predictability remains, compare the specific paths implied by a richer shock process, an added state, a measurement error, or a timing correction. Those comparisons turn a forecast discrepancy into evidence about where the economic account needs revision.
+
+The exact benchmark illustrates why risk parameters and preference parameters can have different sources of information. The saving share restricts $\alpha\beta$. Innovation variance does not enter that policy fraction. Productivity autocovariances discipline persistence and innovation scale. At the fixed saving share, output and capital fluctuations transmit the risk process to the consumption distribution. Average saving supplies the product restriction, and productivity autocovariances supply the shock-process information.
+
+For interior choices with correctly observed marginal utilities and returns, choose an integrable instrument $Z_t$ known at $t$ and require the moment product to be integrable. Define the Euler error $e_{t+1}=u'(c_t)-\beta u'(c_{t+1})R_{t+1}$. The interior condition gives $\E_t e_{t+1}=0$, and iterated expectations give $\E[Z_te_{t+1}]=0$. A future variable generally cannot be substituted for $Z_t$: it can respond to the very innovation in the Euler error. At borrowing constraints the appropriate inequality replaces the equality. With measurement error, derive the observed-consumption moment from the observation assumptions in Chapter~\ref{ch:02}.
+
+
+
+The exogenous productivity law and the saving policy jointly move $(k,z)$ through time. Their invariant probability, when it exists, records how often capital and productivity occur together. Passing that joint distribution through the consumption policy gives the consumption distribution. Checking productivity variance alone leaves the endogenous saving response unexamined.
+
+For a specified initial state, an impulse response follows that economy after a shock. For a specified initial distribution, a nonlinear response averages the corresponding state-specific changes. The averages weight low-wealth or low-capital states in which constraints can bind. Selecting only low-output dates creates another conditioning population.
+
+Forecast uncertainty can be decomposed over horizons. For the scalar productivity process, iterating the transition gives $z_{t+h}-\E_tz_{t+h}=\sigma\sum_{j=0}^{h-1}\rho^j\varepsilon_{t+h-j}$. Its variance is $\sigma^2\sum_{j=0}^{h-1}\rho^{2j}$, approaching the stationary variance as the horizon grows. Innovation variance governs very short forecasts. Persistence determines how that uncertainty accumulates across horizons. A forecast band for output additionally passes these innovations through the endogenous capital policy and any contemporaneous labor response.
+
+Choose a forecast target before transforming a latent state: an expected level, growth rate, median, or quantile. For exponential output with a Gaussian log state, integrating the nonlinear observation map produces expected level output and its variance correction. Exponentiating expected log output produces the lognormal median. Applying the corresponding operation gives a forecast in the units and loss criterion of the stated target.
+
+The same issue arises with simulated moments. After drawing a finite history, a burn-in period reduces initialization effects at a rate governed by persistence and the endogenous law. Inspect several initial states and compare implied moment paths. When a finite transition matrix is available, its invariant probability provides an alternative benchmark that avoids Monte Carlo noise. Observed-data assessment compares the resulting model implications with the observed series.
+
+
+For $0<\alpha<1$ and a stationary centered autoregression with $|\rho|<1$, exact stationary moments of log capital can be derived from a two-variable system. Let $\widetilde x_t=x_t-\E x_t$ and centered $z_t$ have variance $S_z$. Then $\widetilde x_{t+1}=\alpha\widetilde x_t+z_t$ and $z_{t+1}=\rho z_t+\sigma\epsilon_{t+1}$. Stationary covariance $C=\Cov(\widetilde x_t,z_t)$ satisfies
+\[
+ C=\alpha\rho C+\rho S_z,
+ \qquad C=\frac{\rho S_z}{1-\alpha\rho}.
+\]
+The variance of log capital satisfies $S_x=\alpha^2S_x+S_z+2\alpha C$, giving $S_x=\frac{S_z+2\alpha C}{1-\alpha^2}$. Since $|\alpha\rho|<1$, both denominators are positive. The same-time covariance uses lagged productivity through predetermined capital, so it is a sensitive test of timing.
+
+Under jointly Gaussian stationary logs, level moments require their covariances. Log output is $z_t+\alpha x_t$, with variance $S_z+\alpha^2S_x+2\alpha C$. Its mean includes $\alpha\E x_t$. Expected level output is the exponential of that log mean plus half its variance. Replacing both log states by their means omits the variance term. An analyst comparing average output under different risk processes must therefore propagate the joint state distribution through the production map. A deterministic mean-state evaluation addresses a different quantity even in this analytically solvable economy.
+
+
+
+A second-order expansion gives a local measure of that income-risk effect. Let future consumption at fixed saving be $\bar c+\epsilon$, with mean-zero small noise and finite variance. With consumption support inside the utility domain, sufficient differentiability, and a controlled remainder, $\E u'(\bar c+\epsilon)\simeq u'(\bar c)+\frac{1}{2}u^{(3)}(\bar c)\Var(\epsilon)$. For CRRA utility, $u^{(3)}(c)=\sigma(\sigma+1)c^{-\sigma-2}>0$. The increase is larger at lower consumption under this local formula. An unrestricted Gaussian income shock can violate positive consumption near a borrowing limit, so its tail treatment is part of the economic specification.
+
+The distribution of initial states enters nonlinear impulse responses. Let $g_h(s,\epsilon)$ be the date-$h$ outcome from initial state $s$ and a controlled shock. A state-specific response is $g_h(s,\epsilon)-g_h(s,0)$. A distribution-average response integrates that difference over a stated $\mu_0$. If the response is nonlinear in wealth or capital, evaluating it at the mean state need not equal that average. A counterfactual that changes $\mu_0$ asks a further composition question.
+
+\section{Numerical workshop: expectations with known answers}
+
+
+Begin the Python workshop with the employment chain. Solve its invariant-probability equations and iterate an initial distribution toward stationarity. Compare the results after checking nonnegativity and row sums. Simulated trajectories then provide a sampling comparison: their long-run frequencies fluctuate around the invariant probabilities.
+
+Carry the same comparison into the exact growth benchmark. Check the simulated resource account and compare the numerical saving rule with equation~\eqref{eq:05-exact}. Then compute expectations with a finite chain or Gaussian quadrature and compare the implied moments with the exact log-linear system. Vary integration nodes separately from capital grid points.
+
+For general utility, evaluate the solved policy off the grid with an integration rule more accurate than the one used during solution. At constrained states, check the sign and complementary slackness restrictions in equation~\eqref{eq:05-constraint}. Keep the initial-state treatment, transition probabilities, innovation scale, and timing explicit. These premises define the experiment whose Euler residuals the workshop measures.
+
+
+To examine nonanticipation in code, compute the current choice and then alter an unannounced future shock. With the original information held fixed, the current policy evaluation remains unchanged. Altering an announced news signal changes information and can change that choice. Comparing these two perturbations tests the arguments passed to the policy function, separately from the future path generated after the shock arrives.
+
+Probability and value calculations can also be cross-checked by the adjoint identity. Draw an arbitrary finite probability vector and a finite next-state value vector, compute $\mu(Pv)$, and compare it with $(\mu P)v$. Equality holds up to arithmetic error when both routines implement the same transition convention. Then verify the stochastic growth moments from the analytic formulas above, using a stationary initial covariance or a documented burn-in. Test the same-time capital-productivity covariance and lag relationships as well as unconditional variance to verify the chosen timing.
+
+With information and timing aligned, the investigation can follow risk from a forecast to a choice and then to a recorded outcome. Information sets define admissible forecast errors, transitions assign conditional probabilities, and optimal policies translate those probabilities into decisions. The observation system completes the path to data. The following chapters compute the equilibrium policies that join these steps.
+
+\input{chapters/ch05/teaching_figure.tex}
+
+\section{Further reading}
+
+
+\citet{StokeyLucasPrescott1989} develop recursive choice under uncertainty. \citet{Tauchen1986} presents finite-state approximations to autoregressive processes. \citet{HansenSingleton1982} link conditional Euler restrictions to estimation. \citet{Deaton1991} studies saving under liquidity constraints.
+
+
+\section{Exercises}
+\label{exercises:ch05}
+\begin{exercise}[Flows and identification]\label{ex:05-1}\exercisetag{I}{2}
+For the employment chain derive stationary unemployment, the transition coefficient, and expected unemployment duration. If only stationary unemployment is observed, characterize the possible pairs $(s,f)$. What extra observation separates them?
+\end{exercise}
+\begin{exercise}[The price of risk]\label{ex:05-2}\exercisetag{D}{2}
+Derive equation~\eqref{eq:05-premium}. In a two-state economy with equal probabilities and log utility, let current consumption equal one, future consumption be $(0.8,1.2)$, and $\beta=0.96$. Calculate Arrow prices and the risk-free gross return.
+\end{exercise}
+\begin{exercise}[Exact stochastic growth]\label{ex:05-3}\exercisetag{D}{2}
+Verify equation~\eqref{eq:05-exact}. For centered stationary productivity with variance $S_z$ and persistence $\rho$, derive $\Cov(\log k_t,z_t)$ and $\Var(\log k_t)$.
+\end{exercise}
+\begin{exercise}[Residual bounds]\label{ex:05-4}\exercisetag{D}{2}
+Prove the Bellman-residual bound. For $\beta=0.98$ and residual tolerance $10^{-5}$, compute the value-error bound. Explain why it does not alone certify a consumption policy or the original unbounded-state model.
+\end{exercise}
+
+\begin{exercise}[Information and news]\label{ex:05-5}\exercisetag{I}{2}
+Suppose $z_{t+1}=\rho z_t+n_t+\epsilon_{t+1}$, with $n_t$ observed by households at $t$ and mean-zero $\epsilon_{t+1}$ conditional on their information. Derive the household forecast and the error from forecasting with $\rho z_t$ alone. State a sufficient recursive state. Use iterated expectations to explain which observed instruments preserve a true Euler moment.
+\end{exercise}
+\begin{exercise}[Payoff spanning]\label{ex:05-6}\exercisetag{I}{2}
+A two-state economy trades a bond with payoff $(1,1)'$ and an asset with payoff $(a,b)'$. Determine when the markets span all state payoffs. Solve for the portfolio replicating $(x_1,x_2)'$. Explain the resulting uniqueness of Arrow prices given both asset prices when spanning holds.
+\end{exercise}
+\begin{exercise}[The value of a greedy policy]\label{ex:05-7}\exercisetag{D}{3}
+For the finite Bellman problem assume $\|\widetilde V-V^*\|_\infty\leq\delta_V$ and let $g$ be greedy for $\widetilde V$. Derive the bound $\|V^*-V_g\|_\infty\leq\frac{2\beta\delta_V}{1-\beta}$. Explain why it bounds welfare loss without bounding the distance between chosen actions.
+\end{exercise}
+\begin{exercise}[Lognormal measurement]\label{ex:05-8}\exercisetag{D}{2}
+Let $z$ be Gaussian with mean $\mu$ and variance $S>0$. Derive $\E e^z$ by completing the square. Find the mean required for mean level productivity to equal one. For exact stochastic growth, derive the variance of log output from the joint capital-productivity covariance and identify the additional term needed for its expected level.
+\end{exercise}
+
+\chapteranswers{05}

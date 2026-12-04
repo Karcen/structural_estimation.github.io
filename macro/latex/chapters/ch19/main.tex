@@ -1,0 +1,334 @@
+\chapter{Growth, development, and business cycle accounting}\label{ch:19}\chaptercode{19}
+
+\lettrine[lines=2]{W}{hen} output per worker rises, the national accounts can point toward physical capital, human capital, or residual output unexplained by measured inputs. Once quantities are aligned inside a consistent production boundary, growth accounting isolates that remainder—which can absorb invention, factor reallocation, utilization, omitted inputs, or deflator revisions—leaving structural theory to separate those competing explanations.
+
+\begin{learningobjectives}
+Explain what an accounting residual measures; distinguish labor-augmenting from Hicks-neutral productivity; derive growth and development decompositions; recover prototype wedges with consistent timing; and design a wedge experiment without assigning a causal interpretation to a residual.
+\end{learningobjectives}
+
+\section{Production boundaries and residual productivity}
+
+
+With a production function and measured inputs, growth accounting decomposes output \citep{Solow1957}. A common measurement system across economies supports development accounting \citep{HallJones1999}. A prototype economy permits business cycle accounting to recover wedges reproducing allocations \citep{ChariKehoeMcGrattan2007}. The examples below carry out these inversions using calibrated parameters or constructed inputs. Their results establish the decomposition implied by each account.
+
+Growth accounting decomposes a change within an economy, development accounting decomposes level differences across economies under a common measurement system, and business cycle accounting constructs processes that make a prototype economy reproduce an observed allocation. Each inverts measured allocations under stated assumptions. Evaluating a reform adds a model linking institutions, adoption, and finance to the inputs and residual processes.
+
+
+Use strictly positive productive inputs and let a period be a year. Capital $K_t$ is available at the beginning of the year; hours $L_t$, consumption, and investment are flows during the year. Human capital per hour is $h_t$, so efficiency hours are $H_t=h_tL_t$. Write
+\begin{equation}\label{eq:19-production}
+Y_t=K_t^\alpha(A_tH_t)^{1-\alpha},\qquad 0<\alpha<1.
+\end{equation}
+Here $A_t$ augments labor. Under the Hicks-neutral convention, write the production function as $Y_t=Z_tK_t^\alpha H_t^{1-\alpha}$, then $Z_t=A_t^{1-\alpha}$. The difference matters: the growth rate of $A$ is the growth rate of $Z$ divided by $1-\alpha$. A table headed simply ``TFP'' leaves this normalization unresolved.
+
+Output and capital must use compatible prices and boundaries. Business-sector value added paired with economy-wide capital creates a residual partly by construction. Hours equal employment times hours per worker, so changes in the latter enter the labor-input measure. If the target is output per person, write $\frac YN=(\frac YL)(\frac LN)$ and keep the labor-input margin visible. For country comparisons, purchasing-power conversion is part of the measurement model; the stock and flow price conversions must preserve the stated production units.
+
+With Cobb--Douglas technology, taking log differences gives an exact identity:
+\begin{equation}\label{eq:19-direct}
+\Delta\log Y_t=\alpha\Delta\log K_t+
+(1-\alpha)\Delta\log H_t+(1-\alpha)\Delta\log A_t.
+\end{equation}
+The familiar Divisia formula with changing cost shares is a different approximation. Capital's observed revenue share equals its output elasticity under competitive factor pricing and the specified treatment of profits. Markups, taxes, self-employment income, and omitted intangible capital complicate that correspondence. An empirical accounting exercise specifies the pricing and profit restrictions that connect its selected elasticity to the observed income share.
+
+For consumption and saving decisions, capital accumulation is
+\begin{equation}\label{eq:19-capital}
+K_{t+1}=(1-\delta)K_t+I_t.
+\end{equation}
+A perpetual-inventory stock requires an initial stock, depreciation, and an investment series. An initial-stock error contributes $(1-\delta)^t$ times that error to the date-$t$ stock. Its contribution can remain material over a short sample. Different asset classes can have different depreciation and quality adjustments. Combining them before constructing productive services changes the interpretation of $K$ and therefore of the residual.
+
+
+The production function fixes the units of its productivity residual. Dividing output by capital to power $\alpha$ and efficiency hours to power $1-\alpha$ gives Hicks-neutral productivity,
+\begin{equation}\label{eq:19-rev-inversion}
+ \underbrace{Z_t}_{\text{Hicks-neutral residual}}
+ =\frac{Y_t}{K_t^\alpha(h_tL_t)^{1-\alpha}},\qquad
+ \underbrace{A_t}_{\text{labor-augmenting residual}}
+ =Z_t^{\frac1{1-\alpha}}.
+\end{equation}
+An index normalization can set either residual to one in a base year. The normalization changes its level units and leaves its growth rates unchanged. A comparison of levels across countries additionally requires comparable input and output units. A separate country-specific base-year normalization would remove precisely the level differences that development accounting seeks to describe.
+
+A measurement boundary can be checked term by term. For business-sector value added, the capital stock must supply services to that same sector and the labor series must count work in it. If housing output is included in value added, the treatment of residential capital and imputed rents must agree. If government output is valued using input costs, an aggregate residual inherits that valuation convention. These examples concern the accounting model's definition of $Y,K,H$. A production relation involving mismatched boundaries assigns their discrepancy to productivity automatically.
+
+The perpetual-inventory formula has an exact expanded form,
+\begin{equation}\label{eq:19-rev-inventory}
+ K_t=(1-\delta)^tK_0+
+ \sum_{j=0}^{t-1}(1-\delta)^{t-1-j}I_j.
+\end{equation}
+The first term carries initial capital; each investment flow contributes after its installation date and depreciates for the remaining periods. The formula follows by substituting the accumulation law repeatedly. An error $e_0$ in initial capital yields $e_t=(1-\delta)^te_0$ when investment and depreciation are otherwise measured correctly. Dividing by the true stock gives its relative importance, which also depends on stock growth. This distinction explains why an initial error can fade rapidly in relative terms in a growing economy and remain important in a stagnating short sample.
+
+Depreciation uncertainty affects every dated investment contribution. Differentiating the expanded formula at fixed inputs gives
+\[
+ \frac{\partial K_t}{\partial\delta}
+ =-t(1-\delta)^{t-1}K_0
+ -\sum_{j=0}^{t-2}(t-1-j)(1-\delta)^{t-2-j}I_j.
+\]
+Under the maintained nonnegative investment and positive initial stock, the derivative is nonpositive. A larger depreciation assumption reduces the constructed stock and raises the recovered Hicks-neutral residual at fixed output and labor.
+
+Revenue shares add an economic restriction to the accounting algebra. Under a competitive constant-returns Cobb--Douglas technology, factor prices satisfy $r^K K=\alpha Y$ and $wH=(1-\alpha)Y$, with $r^K$ a gross capital rental price before depreciation. If an empirical return subtracts depreciation, its share is $\frac{(r^K-\delta)K}{Y}$ and is generally different from $\alpha$.
+
+Let $P_YY$ record nominal value added and $P_II$ nominal investment. Deflating both by the output price measures expenditure in output units. Deflating investment by its own price measures installed or quality-adjusted investment units. Specify the production conversion between these objects before constructing capital services. The investment-specific technology below puts that conversion inside the economy, making the link from expenditure to installed capital explicit.
+
+
+\section{Growth and development decompositions}
+
+
+For positive inputs, start from $Y=K^\alpha(AhL)^{1-\alpha}$ and substitute $K=(\frac K Y)Y$. Divide by $Y^\alpha$ to obtain $Y^{1-\alpha}=(\frac K Y)^\alpha(AhL)^{1-\alpha}$. Raising both sides to $\frac1{1-\alpha}$ and dividing by $L$ gives equation~\eqref{eq:19-rearranged}. Positivity permits the logarithms and fractional powers at each step. Taking exact log differences then gives equation~\eqref{eq:19-growth}. This algebra aligns the capital--output representation with the recorded growth decomposition.
+
+Dividing \eqref{eq:19-production} by hours and rearranging yields
+\begin{equation}\label{eq:19-rearranged}
+\frac{Y_t}{L_t}=\left(\frac{K_t}{Y_t}\right)^{\frac{\alpha}{1-\alpha}}h_tA_t.
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:19-growth}
+\Delta\log(\frac{Y_t}{L_t})=\frac{\alpha}{1-\alpha}\Delta\log(\frac{K_t}{Y_t})
++\Delta\log h_t+\Delta\log A_t.
+\end{equation}
+The capital-output representation allocates to $A$ the capital accumulation associated with maintaining a constant capital-output ratio as productivity rises. The direct representation allocates that induced accumulation to capital. Both identities are correct. Their different ``contributions'' answer different accounting questions; neither estimates an intervention holding all other equilibrium choices fixed.
+
+For two countries $i$ and $j$, the same equation holds in log levels. For a cross section, define $y_i=\log(\frac{Y_i}{L_i})$ and components $x_{Ki}$, $x_{hi}$, and $x_{Ai}$ from \eqref{eq:19-rearranged}. A covariance decomposition gives
+\begin{equation}\label{eq:19-covariance}
+1=\sum_{q\in\{K,h,A\}}\frac{\Cov(x_{qi},y_i)}{\Var(y_i)}.
+\end{equation}
+This adding-up convention allocates observed covariance. Components can contribute negatively, and covariance terms enter the sum of component variances. A causal productivity contribution additionally depends on the model or design specifying the intervention and joint input responses.
+
+A common human-capital measure is $h_i=\exp(\phi s_i)$, with schooling $s_i$ and a wage-return parameter $\phi$. Transferring a wage return across economies assumes comparability of schooling quality, selection, and labor-market prices. Experience, health, and occupational allocation can also matter. Improving $h$ can shrink the productivity residual without changing any output observation. This calculation identifies a measurement contribution. Evaluating an education subsidy requires a model for its effect on skills, schooling choices, and the measured wage return.
+
+This algebra explains a familiar difference in reported productivity contributions. In the direct form, output per hour growth equals $\alpha\Delta\log(\frac K L)+(1-\alpha)\Delta\log h+\Delta\log Z$. If technology improves and capital accumulates enough to keep $\frac K Y$ constant, the direct form assigns part of the resulting output growth to capital deepening. The capital-output form assigns it to labor-augmenting productivity together with human capital. The two forms reproduce the same total. Their allocation follows the chosen accounting representation. A causal experiment specifies how capital and the other inputs respond to the intervention.
+
+A weighted cross-country decomposition needs a precise sampling unit. Let weights $w_i\geq0$ sum to one, define weighted means $\bar x=\sum_iw_ix_i$, and define $\Cov_w(x,y)=\sum_iw_i(x_i-\bar x)(y_i-\bar y)$. For an exact identity $y_i=x_{Ki}+x_{hi}+x_{Ai}$ with $\Var_w(y)>0$, linearity of the covariance gives
+\begin{equation}\label{eq:19-rev-weighted-shares}
+ \sum_{q\in\{K,h,A\}}\frac{\Cov_w(x_q,y)}{\Var_w(y)}=1.
+\end{equation}
+Equal country weights describe dispersion across countries. Population weights describe dispersion across the people represented by those country observations. If one large economy changes substantially, the two measures respond differently because their comparison populations differ. The identity holds for either fixed weight system.
+
+\begin{proposition}[Covariance and variance allocations]\label{prop:19-rev-covariance}
+Let $y=x_1+x_2+x_3$ be square-integrable random variables with $\Var(y)>0$. The covariance contributions sum to one. The sum of the three variance contributions equals one precisely when the sum of their three pairwise covariances is zero.
+\end{proposition}
+\begin{proof}
+By linearity in the first argument, $\sum_j\Cov(x_j,y)=\Cov(\sum_jx_j,y)=\Cov(y,y)=\Var(y)$. Divide by the positive denominator to obtain the first result. Expanding $\Var(x_1+x_2+x_3)$ gives $\sum_j\Var(x_j)+2\sum_{j<k}\Cov(x_j,x_k)$. Divide this equality by $\Var(y)$. The sum of the variance ratios equals one if and only if the summed covariance term is zero, which establishes the second result.
+\end{proof}
+
+A covariance contribution has the sign of the component's joint variation with output. Its own positive variance places no positive-sign restriction on that covariance. A component that tends to be low in high-output observations has negative covariance with output and offsets some other component's contribution. The negative contribution records this joint variation. To assess a policy, a structural mechanism specifies how it changes each input and their covariances. The observed joint pattern then supplies a target for that mechanism.
+
+With human capital defined by $h=\exp(\phi s)$, its log contribution $\phi s$ is linear in $\phi$. Fix output, capital, and schooling, then change $\phi$ and recompute the residual. In the labor-augmenting representation, it moves by the negative of the changed human-capital term, preserving the output identity. The calibrated $\phi$ therefore supplies a measurement input. A causal education effect requires a design for schooling choices, selection, and returns in addition to this account.
+
+
+\section{Investment prices and installed capital}
+Suppose one unit of consumption expenditure purchases $q_t$ units of new capital. The relative investment price is $p^I_t=\frac1{q_t}$, and accumulation becomes
+\begin{equation}\label{eq:19-istc}
+K_{t+1}=(1-\delta)K_t+q_tI_t,\qquad C_t+I_t=Y_t.
+\end{equation}
+The expenditure share $\frac IY$ and the quantity ratio of newly installed capital to output are now different. A fall in investment prices raises the amount of capital installed for a given expenditure. In a continuous-time balanced-growth version with labor-augmenting growth $g_A$, investment-efficiency growth $g_q$, and constant human capital, per-worker output measured in consumption units grows at
+\begin{equation}\label{eq:19-bgpgrowth}
+g_y=g_A+\frac{\alpha}{1-\alpha}g_q.
+\end{equation}
+To derive this expression, use balanced accumulation to obtain $g_k=g_q+g_y$, then substitute into $g_y=\alpha g_k+(1-\alpha)g_A$. The resulting quantity capital-output ratio grows at $g_q$; the value ratio $\frac{p^IK}Y$ is constant. These statements depend on the chosen consumption numeraire.
+
+For countries with different investment prices, nominal investment shares purchase different installed quantities. Convert the expenditure using the relevant prices, then use that same transformation in capital accumulation and the Euler equation. The two-sector extension follows the spending into capital services. Its quantitative attribution rests on the measured asset prices and the specified transformation technology.
+
+
+The investment-price extension also changes the household's intertemporal tradeoff. Let $q_t>0$ transform one consumption good into $q_t$ units of installed capital and let utility be increasing and concave in consumption. Eliminating investment expenditure gives
+\[
+ C_t+\frac{K_{t+1}-(1-\delta)K_t}{q_t}=Y_t.
+\]
+The multiplier on goods is marginal utility $u'(C_t)$. Choosing $K_{t+1}$ costs $\frac{u'(C_t)}{q_t}$ in utility units today. Next period it earns output marginal product $F_{K,t+1}$ and retains an undepreciated asset worth $\frac{1-\delta}{q_{t+1}}$ consumption goods. Thus the interior Euler equation is
+\begin{equation}\label{eq:19-rev-investment-price-euler}
+ \frac{u'(C_t)}{q_t}
+ =\beta\E_t\left[u'(C_{t+1})
+ \left(F_{K,t+1}+\frac{1-\delta}{q_{t+1}}\right)\right].
+\end{equation}
+The price of new capital appears at the purchase date and the resale date. This equation states the same economic units as the accumulation law and distinguishes investment efficiency from neutral productivity.
+
+For a continuous-time balanced growth calculation with constant saving share, fixed labor, and constant positive output and investment-efficiency growth rates, investment in installed-capital units grows at $g_q+g_y$. A constant growth rate of capital then requires $g_k=g_q+g_y$. Cobb--Douglas production gives $g_y=\alpha g_k+(1-\alpha)g_A$. Substitute the first restriction, move $\alpha g_y$ to the left, and divide by $1-\alpha$ to obtain equation~\eqref{eq:19-bgpgrowth}. The resulting $\frac{p^IK}{Y}$ has growth rate $-g_q+g_k-g_y=0$. Its quantity counterpart $\frac K Y$ grows at $g_q$.
+
+An investment expenditure record measures goods devoted to accumulation, whereas under a stated transformation the relative price measures the new capital those goods actually purchase. Combining output and capital-service series then determines measured productivity, explaining how two economies spending identical shares of output can still install physical capital at very different rates.
+
+
+\section{Prototype wedges and conditional experiments}
+Consider an infinitely lived household with utility
+\begin{equation}\label{eq:19-preferences}
+\E_0\sum_{t=0}^{\infty}\beta^t
+\left[\log C_t-\chi\frac{L_t^{1+\varphi}}{1+\varphi}\right].
+\end{equation}
+For the wedge exercise, suppress trend growth and use Hicks-neutral $Z_t$. Define a labor wedge $1-\tau_t^L$ and an investment expenditure wedge $1+\tau_t^I$ through
+\begin{align}
+Y_t&=Z_tK_t^\alpha L_t^{1-\alpha},\label{eq:19-wedgeprod}\\
+\chi L_t^\varphi C_t&=(1-\tau_t^L)(1-\alpha)\frac{Y_t}{L_t},\label{eq:19-laborwedge}\\
+\frac{1+\tau_t^I}{C_t}&=\beta\E_t\left[
+\frac{\alpha\frac{Y_{t+1}}{K_{t+1}}+(1-\delta)(1+\tau_{t+1}^I)}{C_{t+1}}\right],\label{eq:19-eulerwedge}\\
+C_t+I_t+G_t&=Y_t.\label{eq:19-resources}
+\end{align}
+The prototype wedges are marginal-condition distortions with lump-sum rebates. The investment wedge is a time-varying purchase-price distortion, so its continuation value appears on undepreciated capital. Another paper may define its investment wedge as a return distortion. Comparing estimates requires translating their defining equations into a common purchase-price or return convention.
+
+With measured allocations and fixed preference parameters, use equations \eqref{eq:19-wedgeprod} and \eqref{eq:19-laborwedge} to recover $Z_t$ and $\tau_t^L$. Reconstruct investment using accumulation and initial capital. To recover the Euler wedge, specify the household's conditional expectation or a perfect-foresight continuation together with its terminal restriction. A realized next-period value also contains its forecast error. The information premise establishes which component saving decisions could anticipate.
+
+For a prototype whose nonconsumption, noninvestment uses include purchases, net exports, and measurement discrepancies, $G=Y-C-I$ records their combined residual. The data boundary determines which uses enter that object and its interpretation in the resource equation.
+
+
+With positive measured allocations and maintained preference and technology parameters, invert the contemporaneous labor condition. Multiply equation~\eqref{eq:19-laborwedge} by $L_t$ and divide by $(1-\alpha)Y_t$ to obtain
+\begin{equation}\label{eq:19-rev-labor-inverse}
+ \underbrace{1-\tau_t^L}_{\text{prototype labor wedge}}
+ =\frac{\chi C_tL_t^{1+\varphi}}{(1-\alpha)Y_t}.
+\end{equation}
+A recovered value above one represents a subsidy-equivalent incentive in this prototype. The wedge records the gap in the specified marginal condition.
+
+The private consumption Euler wedge is a different inverse problem. Under perfect foresight, define $p_t=1+\tau_t^I$ and $m_t=\frac1{C_t}$. The wedge equation is $m_tp_t=\beta m_{t+1}[F_{K,t+1}+(1-\delta)p_{t+1}]$. Given a terminal $p_H$, this recursion determines earlier wedge prices by backward substitution:
+\[
+ p_t=\beta\frac{m_{t+1}}{m_t}F_{K,t+1}
+ +\beta(1-\delta)\frac{m_{t+1}}{m_t}p_{t+1}.
+\]
+Different terminal restrictions can produce different earlier price wedges. Under uncertainty, the expectation of marginal utility times the payoff replaces the realized product. A statistical process for wedges and states supplies that expectation only after its information and parameters have been specified.
+
+The prototype also makes a normalization issue visible. If labor is measured in units $\widetilde L=bL$ with $b>0$, preserving disutility requires $\widetilde\chi=\chi b^{-(1+\varphi)}$. Substituting these transformed objects into the right side of \eqref{eq:19-rev-labor-inverse} leaves it unchanged. Changing labor units with $\chi$ fixed changes preferences and therefore changes the constructed wedge. A unit conversion can consequently masquerade as an economic distortion when the parameters are left untranslated.
+
+A direct accounting fit uses the allocation on both sides of the inverted equation. It therefore establishes algebraic consistency with the constructed wedge. Model assessment needs additional restrictions, such as an independently measured tax, markup, financing constraint, or forecastable process that must produce the same wedge and other observations. The distinction determines which residual is informative: the prototype allocation residual checks inversion, and an auxiliary empirical discrepancy checks the proposed mechanism.
+
+
+
+\citet{ChariKehoeMcGrattan2007} show how many detailed economies can be represented by a prototype with wedges. The usefulness of the representation follows from its lack of uniqueness: different underlying frictions can generate similar measured wedges. A large labor wedge directs attention toward mechanisms that move the relation between the marginal rate of substitution and the marginal product of labor. Candidate mechanisms include tax changes, wage-setting arrangements, market power, and household aggregation. Observations distinguishing their additional predictions identify the corresponding explanation.
+
+A wedge experiment fixes initial capital and the reference paths of the remaining wedges, then feeds one measured wedge process into the prototype. Households reoptimize, so consumption, labor, and investment respond jointly. The experiment is an equilibrium accounting counterfactual. It becomes a policy counterfactual only after a model specifies how the policy changes all wedges, expectations, and financing. A credit reform, for example, may affect productivity through allocation and labor through employment as well as the Euler condition.
+
+Nonlinearity also prevents separate contributions from adding mechanically. With two wedges, the combined response can differ from the sum of individual responses. Under correlated stochastic wedges, a forecast of one wedge may convey information about others. An experiment that changes a structural innovation differs from an experiment that replaces one realized wedge path.
+
+When parameters enter the construction of the wedges used for estimation, their role in the inverse map must enter the identification argument. Changing $\chi$ shifts the level of the measured labor wedge, and changing $\varphi$ alters its cyclicality. The exercise must either fix these parameters from independent evidence or carry their uncertainty through the decomposition. Inversion reproduces the allocation algebraically. Independent implications of the proposed friction provide the model assessment.
+
+
+A tax and a pricing friction give a simple observational-equivalence example. Suppose a labor-income tax $t_t$ reduces the household reward to work, and a labor-market pricing factor $m_t>0$ makes the household wage equal to $m_t$ times the technological marginal product. The household first-order condition is $MRS_t=(1-t_t)m_tMPL_t$. The prototype recovers $1-\tau_t^L=(1-t_t)m_t$. For any admissible $t_t$ the same wedge can be produced by $m_t=\frac{1-\tau_t^L}{1-t_t}$. The allocation alone identifies the product in this representation. Independent tax and wage-setting measurements can separate its factors.
+
+Under the stated multiplicative wage convention, the example identifies the tax and wage-factor product. A model with employment risk, heterogeneous marginal utilities, or nonseparable preferences can produce a different relation between aggregate consumption, hours, and wages. Its labor wedge is then a representation of those aggregation effects as well. Reading a recovered wedge as a literal payroll tax imposes both the prototype preference structure and the absence of the other mechanisms.
+
+For fixed wedge-process laws, initial conditions, and household information, a path experiment replaces one wedge while keeping the others at their reference paths. Solving the prototype then measures the quantitative role of that marginal restriction. An actual policy reaches all the wedges and the public budget through its own institutional mapping. Once that mapping is specified, the accounting experiment guides the search for a mechanism explaining those changes.
+
+
+\section{Measurement and mechanism assessment}
+The residual inherits measurement errors with known accounting signs. In the direct Hicks-neutral representation, write measured log levels as true levels plus errors $\epsilon_Y,\epsilon_K,\epsilon_H$. The measured productivity error is
+\begin{equation}\label{eq:19-measurementerror}
+\epsilon_Z=\epsilon_Y-\alpha\epsilon_K-(1-\alpha)\epsilon_H.
+\end{equation}
+An upward output revision raises the residual one-for-one; an upward capital revision reduces it in proportion to the capital elasticity. In growth rates, differences of these errors enter. With uncorrelated true technology growth, transitory output measurement error can create negative serial correlation in residual growth. Estimating a technology shock process from that residual without a measurement equation assigns a statistical property of the data to the economy.
+
+With capital services $u_tK_t$ and output $Y_t=Z_t(u_tK_t)^\alpha H_t^{1-\alpha}$, an account omitting utilization recovers $\log\widehat Z_t=\log Z_t+\alpha\log u_t$. A fall in service intensity can therefore enter the measured productivity residual. Specify production and error mappings for operating hours, energy use, or direct capital-service records, then compare their implications. These additional measurements distinguish utilization from the remainder attributed to productivity.
+
+For development accounting, common measurement errors can also induce covariance contributions. Suppose poorer economies underrecord informal production and capital to different degrees. The measured residual-income covariance then partly reflects recording coverage. Country weighting defines the comparison population. Equal country weights describe differences across political units; population weights describe differences across people. Choose the country or population weighting before interpreting the variance decomposition.
+
+An explanation of the residual makes additional restrictions. A technology-adoption model predicts relationships among investment prices, adoption expenditure, productivity, and perhaps firm entry. A misallocation model predicts relationships among firm input use and marginal products. An education-quality model predicts wage and skill patterns as well as aggregate output. Comparing these predictions with additional observations moves the analysis from an accounting discrepancy toward a mechanism. Discrimination uses the mechanisms' additional predictions for those observations, with the residual fit held to the same criterion.
+
+The same principle applies to wedges. Suppose an investment wedge is inferred using a perfect-foresight Euler equation during a period with unexpected news. The inferred wedge can absorb the news surprise. When conditional expectations are estimated from a state-space process, the information set and the process parameters affect the recovered wedge. Sensitivity to these assumptions is economically meaningful because the wedge is defined relative to the household's perceived tradeoff.
+
+A practical reporting decision follows. Keep the accounting identity separate from the interpretation of the residual, and state the most consequential competing measurement explanation beside the finding. If a productivity contribution changes substantially when human capital quality or utilization is measured differently, the result narrows what the available data can distinguish. This sensitivity identifies the additional measurement needed to quantify a technological or institutional explanation.
+
+
+The error process itself can create apparent cyclical dynamics. Suppose measured log output contains independent mean-zero measurement error $\epsilon_t$ with variance $\sigma_\epsilon^2$, and all other inputs are measured without error. The productivity-growth error is $\Delta\epsilon_t=\epsilon_t-\epsilon_{t-1}$. Its variance is $2\sigma_\epsilon^2$ and its lag-one covariance is $-\sigma_\epsilon^2$ because the adjacent difference contains $\epsilon_{t-1}$ with opposite signs. Covariances at larger lags are zero under the independence assumption. Estimating productivity dynamics from this measured growth without a measurement model can therefore assign negative serial dependence to technology.
+
+A source of uncertainty should be propagated through the inverse using its known signs. If the vector of measured log-input errors has covariance matrix $\Sigma_\epsilon$ and $b=(1,-\alpha,-(1-\alpha))^{\mathsf T}$, the Hicks-neutral residual error has variance $b^{\mathsf T}\Sigma_\epsilon b$. Positive correlations among output and input errors can amplify or offset individual terms. Assuming independent measurement errors is an additional restriction and can be checked against how the series were constructed from common records.
+
+Choose a named measurement alternative: depreciation, hours treatment, or the human-capital return. Reconstruct capital and every input contribution, then recompute the residual under the full accounting identity. Reporting the components together shows how the economic attribution changes. A residual that remains large locates a discrepancy robust to those reconstructions. Explaining its cause requires a mechanism whose further predictions can be examined.
+
+
+\section{Python execution and independent accounting checks}
+\begin{example}\label{ex:19-worked}
+Construct an economy with $\alpha=\frac13$, annual log growth of output per hour $0.03$, capital per hour $0.06$, and human capital per hour $0.005$. From the direct decomposition, Hicks-neutral productivity growth is
+\[
+g_Z=0.03-\frac13(0.06)-\frac23(0.005)=\frac1{150}.
+\]
+Labor-augmenting productivity therefore grows at $g_A=\frac{g_Z}{\frac23}=0.01$. Because $g_{\frac KY}=0.06-0.03=0.03$, the rearranged decomposition gives $0.03=0.015+0.005+0.01$. Thus the direct capital contribution is $0.02$ whereas the rearranged capital contribution is $0.015$: without changing a single observation, the rearranged identity allocates induced capital deepening to productivity.
+
+For a labor-wedge calculation, take constructed levels $C=0.7$, $Y=1$, $L=0.5$, $\chi=1$, and $\varphi=1$. Equation \eqref{eq:19-laborwedge} implies $1-\tau^L=0.2625$. This is a residual conditional on the units of hours and $\chi$. Its value is the prototype marginal-condition gap at those inputs.
+\end{example}
+
+
+The workshop begins with a constructed series whose components are known. Store annual levels of $Y,K,L,h$ and the elasticity in a table, calculate both productivity conventions, and verify that both decompositions reconstruct output growth. A failure of the identity is a measurement or implementation error before it is an economic result. The Python calculation requires only array operations:
+\begin{lstlisting}
+log_y = np.log(Y / L)
+log_ky = np.log(K / Y)
+log_h = np.log(h)
+log_A = log_y - alpha / (1 - alpha) * log_ky - log_h
+contributions = np.column_stack([
+    alpha / (1 - alpha) * np.diff(log_ky),
+    np.diff(log_h), np.diff(log_A)])
+error = np.diff(log_y) - contributions.sum(axis=1)
+\end{lstlisting}
+For observed-data accounting, first record the vintage, sector coverage, price base, hours definition, and observed input series. A GDP series gives output growth; the input series complete the accounting decomposition. Combining observed GDP with simulated inputs defines a hybrid illustration. The companion labels the observed-data and calibrated calculations by these evidence types.
+
+In the workshop, perturb depreciation and initial capital, rebuild $K$, and recompute productivity. Change the schooling return and follow the new attribution through the identity. For wedge comparisons, fix an expectation model and preserve its estimated shock covariance. Then compare a path replacement with an innovation experiment. Their continuation and information restrictions give the same initial movement different counterfactual meanings.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{../results/figures/growth_accounting.pdf}
+\caption{A calibrated growth-accounting illustration. Contributions are the accounting implications of the companion's stated production and productivity conventions.}\label{fig:19-accounting}
+\end{figure}
+
+
+The Python implementation can retain a row for each original observation and a column for each transformation. Construct capital forward from its initial stock, calculate effective labor, recover both productivity conventions, and reconstruct output from the resulting inputs. Compare the reconstruction with the original observed output to machine precision for the same algebraic specification. Then verify the growth and capital-output decompositions independently. The two paths of calculation are useful because an indexing error in accumulation and a sign error in the residual can otherwise partially offset.
+
+For a wedge exercise, build the observation layer before fitting the stochastic process. State the initial capital source, the time aggregation, and the consumption and labor concepts. Recover the contemporaneous wedges, then estimate any forecasting law with the information actually assigned to the household. Save the process innovations separately from the wedge levels and paths. A forecast innovation is conditional on that information and process; a realized wedge movement can include a predictable component. The distinction carries directly into a structural impulse response.
+
+
+
+A sectoral allocation example shows how measured aggregate productivity can change with an unchanged set of technologies. Consider two sectors with fixed labor $L_1,L_2>0$, technologies $Y_j=A_jK_j^\alpha L_j^{1-\alpha}$, and common $0<\alpha<1$. Total capital $K$ is allocated across sectors, with $K_1+K_2=K$. A planner maximizing total output chooses an interior allocation whose capital marginal products are equal. The condition is $\alpha A_1(\frac{K_1}{L_1})^{\alpha-1}=\alpha A_2(\frac{K_2}{L_2})^{\alpha-1}$. Consequently $\frac{\frac{K_1}{L_1}}{\frac{K_2}{L_2}}=(\frac{A_1}{A_2})^{\frac1{1-\alpha}}$. Productive capital moves toward the sector with the higher technology parameter until its diminishing marginal product equals the other's.
+
+If a financing wedge makes sector 1 use less capital than this condition implies, shifting a small unit of capital toward it changes total output by the difference between the two marginal products. This first-order gain is positive when sector 1 has the higher marginal product. Neither $A_j$ changes in the reallocation. An aggregate production residual that conditions only on total capital and total labor records the output gain as higher measured aggregate productivity. The observation directs attention toward allocation, and firm or sectoral input data are needed to distinguish that mechanism from a change in the underlying technologies.
+
+The sectoral allocation example holds capital elasticities common and sectoral labor fixed. Allowing labor to reallocate introduces a second marginal-product condition. Allowing sectoral output prices to change means the welfare objective values the outputs using their demand and price system. A revenue marginal product then includes price and markup variation. The simple exercise is useful because it isolates the information contained in unequal physical marginal products under an explicit common-output numeraire. An empirical misallocation estimate needs the added price and demand restrictions before interpreting a revenue-product dispersion.
+
+An input-quality extension is similarly informative. Suppose physical capital units $K$ deliver effective services $\xi K$, where $\xi>0$ captures a measured quality index. Then output is $Z(\xi K)^\alpha H^{1-\alpha}$. Omitting quality recovers $\widehat Z=Z\xi^\alpha$. At fixed neutral productivity, a quality improvement raises this measured residual. If the investment price index already includes this quality adjustment, adding $\xi$ again can count the same improvement twice. The data documentation should specify whether quality is embedded in real investment, in the stock measure, or in a separate service multiplier.
+
+The same bookkeeping applies to labor composition. Let different skill types supply hours $L_j$ with efficiency weights $h_j$. Effective hours are $H=\sum_jh_jL_j$. Hold every type's efficiency fixed and let high-efficiency workers supply a larger fraction of total hours during a downturn. The composition change raises average $\frac H L$. A labor series counting only total hours absorbs that composition shift into productivity. Type-specific hours and stable efficiency weights can recover it under the stated aggregation. Changes in wages require an additional link from wages to efficiency if wage weights are used.
+
+A structural estimation criterion built from accounting residuals should retain their common-input dependence. Suppose the observed moment vector contains output growth, capital growth, and the residual computed from those same series. The third component is an exact linear combination under fixed elasticities and conventions. The exact dependence can make the estimated moment covariance singular. Form the criterion from an independent set of moments. Adding a diagonal constant changes weighting within the original information set.
+
+Parameter uncertainty also enters each constructed moment. If the capital elasticity $\alpha$ is estimated from another sample, the derivative of Hicks-neutral log productivity with respect to it is $-\log K+\log H$. The derivative of productivity growth is the same expression in log differences. Carrying uncertainty in $\alpha$ through the decomposition therefore requires information about the observed capital-labor ratio and the covariance of the elasticity estimate with the accounting data. Treating an estimated elasticity as fixed narrows the reported uncertainty to the conditional calculation.
+
+The labor wedge has a comparable preference sensitivity. From \eqref{eq:19-rev-labor-inverse}, $\log(1-\tau^L)=\log\chi+\log C+(1+\varphi)\log L-\log(1-\alpha)-\log Y$. The derivative with respect to $\log\chi$ is one, and the derivative with respect to $\varphi$ is $\log L$ in the chosen labor units. Changing the labor-unit normalization also changes $\chi$ as derived above. These formulas identify which parameter assumptions alter the level or cyclicality of the recovered wedge. An independently measured marginal labor tradeoff can discipline them more directly than the wedge series constructed from the same allocation.
+
+A forecast comparison supplies an additional restriction on a stochastic wedge specification. Estimate the process on a training sample and form predictive distributions for the allocations or independently measured wedges in a held-out sample. Score the same observables under each candidate process with the same units and initial-information convention. The training inversion fixes the observed allocation; held-out predictive scores assess the process restrictions. The held-out comparison evaluates the added stochastic restrictions, which are precisely what the contemporaneous accounting identities leave open.
+
+A policy application finally needs a link from an intervention to the measured primitives. An investment subsidy can change installed quantities, investment prices, financing wedges, and productive allocation. An education reform can change schooling, skill quality, work participation, and tax financing. The accounting model records the resulting inputs and residual under a common boundary. A structural model specifies how these objects respond jointly to the instrument and predicts additional outcomes.
+
+For numerical work, an input table gives each input's source date, deflator, population boundary, timing convention, and transformation. A second table gives each recovered object as an equation of those inputs and maintained parameters. Recomputing the table after an alternative assumption then has a clear interpretation. A change in initial capital is a stock sensitivity; a change in the wage-return parameter is a human-capital sensitivity; a change in the household information set is a wedge-expectation sensitivity. Report these sensitivities by their stock, human-capital, and information assumptions so that each source of uncertainty has a defined interpretation.
+
+The reader can also inspect an exact limiting case. If output, capital, and efficiency hours all remain constant, the direct productivity-growth residual is zero. The level residual can differ across two measurement systems, and the growth conclusion remains unchanged when their unit conversion factors are constant. If one factor changes over time, it contributes to measured growth. This test helps identify an unnoticed rebasing, frequency conversion, or coverage change in a numerical pipeline before it is interpreted as a change in economic performance.
+
+
+
+An accounting implementation can exploit exact zeros to diagnose period alignment. Feed a constant investment stream $I=\delta K_0$ into a constant-depreciation accumulation law. The capital stock should remain $K_0$ at every date. If labor and productivity are also constant, the production series should remain constant. A program that inserts investment before production and labels the resulting stock as beginning-of-period capital changes the investment-impulse timing. The impulse check detects a discrepancy that a stationary stock comparison leaves unresolved. The impulse should first affect the stock available for the next production date.
+
+The conversion from annual to quarterly depreciation offers another check. If the annual survival fraction is $1-\delta_a$, a constant quarterly survival fraction must satisfy $(1-\delta_q)^4=1-\delta_a$. Thus $\delta_q=1-(1-\delta_a)^{\frac14}$. Dividing the annual depreciation rate by four is an approximation. Using the exact conversion keeps the same survival law over a year. Investment flows need their own period aggregation, and annual and quarterly capital-stock observations need compatible dating.
+
+These checks become especially useful when an accounting residual is passed to a structural estimator. The estimator can interpret a period shift, an altered depreciation convention, or an omitted human-capital input as a shock. When measurement error remains in the data, a flexible shock process can improve statistical fit by absorbing its dynamics. Establishing the observation pipeline with exact identities makes the inferred process easier to interpret: its remaining movements arise from the maintained residual definition, with its stated input uncertainty.
+
+A reproducible final table retains both productivity conventions and the two growth decompositions. It states the capital elasticity, initial stock, depreciation, human-capital specification, and time unit before the resulting contributions. The table's totals can be recomputed directly from those records. Its economic interpretation then describes the observed allocation of growth under a particular accounting representation, which is the conclusion the evidence supports.
+
+The measured contributions and recovered wedges specify allocation patterns that need an explanation. The next chapter gives firms a recruiting decision and workers a search process, joined by bargaining and employment flows. The resulting mechanism predicts vacancies, wages, and durations as well as employment. Those additional records let the labor explanation be assessed beyond the wedge it aims to explain.
+
+
+\section{Further reading}
+\citet{Solow1957} establishes the productivity-accounting approach. \citet{HallJones1999} develop a development-accounting application in which inputs and productivity help organize international output differences. \citet{ChariKehoeMcGrattan2007} give the equivalence arguments and counterfactual logic of business cycle accounting.
+
+\section{Exercises}\label{exercises:ch19}
+\begin{exercise}\label{ex:19-1}\exercisetag{D}{1}
+Let $\alpha=0.4$, $\Delta\log(\frac YL)=0.025$, $\Delta\log(\frac KL)=0.04$, and $\Delta\log h=0.005$. Compute Hicks-neutral and labor-augmenting productivity growth. Reproduce growth using the capital-output decomposition.
+\end{exercise}
+\begin{exercise}\label{ex:19-2}\exercisetag{D}{2}
+For a cross section satisfying $y=x_K+x_h+x_A$, prove \eqref{eq:19-covariance}. If the three component variances sum to $0.7\Var(y)$, find the sum of their three pairwise covariances relative to $\Var(y)$. Explain why variance shares do not add to one.
+\end{exercise}
+\begin{exercise}\label{ex:19-3}\exercisetag{D}{2}
+In the prototype, take $Y=2$, $C=1.2$, $L=0.6$, $\alpha=\frac13$, $\chi=2$, and $\varphi=1$. Recover the labor wedge. Then double the labor-unit measure to $\widetilde L=2L$. Determine the transformed disutility coefficient that preserves preferences and show that the recovered wedge is unchanged.
+\end{exercise}
+\begin{exercise}\label{ex:19-4}\exercisetag{I}{2}
+Suppose a deterministic two-wedge experiment produces $Q(a,b)=a+b+2ab$ for a welfare statistic relative to $Q(0,0)$. Calculate the separate and joint changes for $a=0.1,b=0.2$. Allocate the interaction equally using the average of the two possible insertion orders. Explain why neither allocation identifies a policy mechanism.
+\end{exercise}
+
+\begin{exercise}[Depreciation and initial capital]\label{ex:19-5}\exercisetag{D}{2}
+For the perpetual-inventory capital law, derive \eqref{eq:19-rev-inventory} and its derivative with respect to depreciation at fixed $K_0$ and investment. If two reconstructions differ only by initial-stock error $e_0$, obtain the resulting error in $K_t$ and the first-order error in log Hicks-neutral productivity. State the inputs held fixed.
+\end{exercise}
+\begin{exercise}[Measurement error in productivity growth]\label{ex:19-6}\exercisetag{I}{2}
+Suppose log output is measured with independent error of variance $v>0$, and capital and labor are measured exactly. Derive the variance, lag-one covariance, and lag-one correlation of the induced error in measured productivity growth. Explain why this pattern cannot by itself identify serially correlated technology.
+\end{exercise}
+\begin{exercise}[The capital purchase price]\label{ex:19-7}\exercisetag{D}{3}
+A household with differentiable concave utility faces $C_t+I_t=F(K_t)$ and $K_{t+1}=(1-\delta)K_t+q_tI_t$, where $q_t>0$ is known. Derive the interior Euler equation with changing $q_t$. Under continuous-time balanced growth and Cobb--Douglas production with fixed labor, derive output growth in terms of labor-augmenting and investment-efficiency growth. Distinguish quantity and value capital-output ratios.
+\end{exercise}
+\begin{exercise}[A wedge with two explanations]\label{ex:19-8}\exercisetag{I}{2}
+Suppose a labor-income tax $t$ and a wage factor $m$ imply $MRS=(1-t)mMPL$. Given a positive recovered prototype wedge $w=1-\tau^L$, characterize all pairs $(t,m)$ with $0\leq t<1$ and $m>0$ that reproduce it. If independent records fix $t$, recover $m$. Explain which additional evidence can assess whether the wage factor is a markup, bargaining effect, or aggregation term.
+\end{exercise}
+
+\chapteranswers{19}

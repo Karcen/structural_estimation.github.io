@@ -1,0 +1,113 @@
+{
+  "adaptation": "Enumerate multiplicity on a nonnegative competition grid with fixed profit indices and common shocks.",
+  "markets": 80000,
+  "kappa": [
+    0.0,
+    0.0
+  ],
+  "rows": [
+    {
+      "delta": 0.0,
+      "simulated": 0.0,
+      "analytic": 0.0,
+      "discrepancy": 0.0,
+      "derivative": 0.0,
+      "MCSE": 0.0,
+      "common_draw_increment": 0.0,
+      "increment_MCSE": 0.0
+    },
+    {
+      "delta": 0.2,
+      "simulated": 0.00605,
+      "analytic": 0.006282101540371031,
+      "discrepancy": -0.0002321015403710311,
+      "derivative": 0.0619878606055574,
+      "MCSE": 0.0002741668629685214,
+      "common_draw_increment": 0.00605,
+      "increment_MCSE": 0.0002741685765274796
+    },
+    {
+      "delta": 0.4,
+      "simulated": 0.0229,
+      "analytic": 0.024155917765186375,
+      "discrepancy": -0.0012559177651863748,
+      "derivative": 0.1144743731780419,
+      "MCSE": 0.0005288618675987143,
+      "common_draw_increment": 0.01685,
+      "increment_MCSE": 0.0004550588502951738
+    },
+    {
+      "delta": 0.6000000000000001,
+      "simulated": 0.049975,
+      "analytic": 0.05096165484556216,
+      "discrepancy": -0.0009866548455621585,
+      "derivative": 0.1504488303835872,
+      "MCSE": 0.0007703692245848739,
+      "common_draw_increment": 0.027075,
+      "increment_MCSE": 0.0005738278667577572
+    },
+    {
+      "delta": 0.8,
+      "simulated": 0.0819125,
+      "analytic": 0.08302731132553322,
+      "discrepancy": -0.0011148113255332187,
+      "derivative": 0.16694611400842874,
+      "MCSE": 0.0009695542941459621,
+      "common_draw_increment": 0.0319375,
+      "increment_MCSE": 0.0006216699543093796
+    },
+    {
+      "delta": 1.0,
+      "simulated": 0.1154,
+      "analytic": 0.11651623566859805,
+      "discrepancy": -0.0011162356685980451,
+      "derivative": 0.1651908710340167,
+      "MCSE": 0.001129617413109412,
+      "common_draw_increment": 0.0334875,
+      "increment_MCSE": 0.0006360669375633654
+    },
+    {
+      "delta": 1.2000000000000002,
+      "simulated": 0.146625,
+      "analytic": 0.14817135878322446,
+      "discrepancy": -0.0015463587832244552,
+      "derivative": 0.1494962043660673,
+      "MCSE": 0.0012506303879194285,
+      "common_draw_increment": 0.031225,
+      "increment_MCSE": 0.0006149225307378037
+    },
+    {
+      "delta": 1.4000000000000001,
+      "simulated": 0.175625,
+      "analytic": 0.17576497877682837,
+      "discrepancy": -0.00013997877682836446,
+      "derivative": 0.12554448579518082,
+      "MCSE": 0.001345273482302948,
+      "common_draw_increment": 0.029,
+      "increment_MCSE": 0.0005932890525694441
+    },
+    {
+      "delta": 1.6,
+      "simulated": 0.1976125,
+      "analytic": 0.19820367067121525,
+      "discrepancy": -0.000591170671215252,
+      "derivative": 0.09876406832913968,
+      "MCSE": 0.0014078432079059353,
+      "common_draw_increment": 0.0219875,
+      "increment_MCSE": 0.000518463097140639
+    }
+  ],
+  "monotonicity_violations": 0,
+  "limitation": "Monotonicity holds with kappa fixed; moving the profit indices would change the comparison.",
+  "evidence": "Simulated data",
+  "exercise": "9.16",
+  "seed": 20261921,
+  "canonical": "Retained repository task and outputs are separate.",
+  "source_sha256": "35da1add4679ee7b8eb0469b084900cca6c87da12388028280c0a2b94b9c205a",
+  "runtime_seconds": 0.20743304200004786,
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.18.1"
+  }
+}

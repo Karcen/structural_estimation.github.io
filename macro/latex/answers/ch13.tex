@@ -1,0 +1,88 @@
+\section{Chapter 13: Bayesian estimation and posterior diagnostics}\label{answers:ch13}
+\begin{referenceanswer}{13.1}
+For the independent Gaussian measurements with known positive variance and a proper positive-variance Gaussian prior, ignore terms independent of $\mu$. The log posterior is $-\frac12[\frac{(\mu-m_0)^2}{\tau_0^2}+\frac{\sum_t(y_t-\mu)^2}{\sigma^2}]$. Collecting quadratic and linear terms gives precision $V_T^{-1}=\tau_0^{-2}+T\sigma^{-2}$ and mean $m_T$ as stated. Let $w=\frac{T\tau_0^2}{\sigma^2+T\tau_0^2}$. Then $m_T=(1-w)m_0+w\bar y$ with $0<w<1$. A new observation is $y_{T+1}=\mu+\varepsilon_{T+1}$, with independent error variance $\sigma^2$. Integrating over the posterior gives $N(m_T,V_T+\sigma^2)$.
+
+The square completion can be checked term by term. The likelihood contributes $\frac{T}{\sigma^2}$ to the quadratic precision and $\frac{T\bar y}{\sigma^2}$ to the linear precision-weighted sum. The prior contributes $\frac1{\tau_0^2}$ and $\frac{m_0}{\tau_0^2}$. Dividing the combined linear sum by the combined precision gives the posterior mean. The terms left after completing the square are independent of the unknown mean and enter only the normalizing constant.
+
+The sample weight rises with sample size and prior variance and falls with observation variance. If the prior variance tends to zero at a fixed sample, its weight approaches one and the posterior fixes the mean at the prior location. If sample size grows with a fixed proper prior and known positive observation variance, the sample weight approaches one and posterior variance tends to zero. These limits use an identified mean model. A likelihood constant in a parameter direction gives no corresponding data-precision growth in that direction.
+
+For the predictive distribution, the sum of independent Gaussian posterior mean uncertainty and new Gaussian observation noise is Gaussian. Its variance remains larger than the posterior variance of the mean. A probability about the next observed outcome must use that predictive variance. A probability about a reform's expected effect uses the specified parameter functional and its posterior distribution.
+
+\end{referenceanswer}
+\begin{referenceanswer}{13.2}
+For the proper inverse-gamma variance prior, take $a,b>0$ and use the positive scale and real log-scale domains. Since $\frac{dq}{ds}=2s$, $\pi_s(s)\propto2s^{-2a-1}\exp(-\frac{b}{s^2})$ for $s>0$. Since $\frac{dq}{dv}=e^v$, $\pi_v(v)\propto\exp[-av-be^{-v}]$ for $v\in\R$. Omitting the Jacobian samples a density in $v$ proportional to $\pi_q(e^v)$. Transforming this density back gives a density in $q$ proportional to $\frac{\pi_q(q)}{q}$, hence $q^{-a-2}\exp(-\frac bq)$. This gives an inverse-gamma family with shape $a+1$ and the same scale $b$. The original variance prior has shape $a$.
+
+The transformed densities preserve probability in corresponding intervals. A small standard-deviation interval of width $ds$ has variance width approximately $2s\,ds$, giving the first Jacobian. A small log-variance interval of width $dv$ has variance width approximately $e^v\,dv$, giving the second. The positive derivatives mean that no absolute-value sign changes the expressions on these domains.
+
+The intended prior density in log variance is proportional to $\exp[-av-be^{-v}]$. It vanishes rapidly toward negative infinity because of the exponential-inverse-scale term and toward positive infinity at a rate controlled by $a$. Omitting the Jacobian changes the positive-tail decay by a further factor $e^{-v}$ and therefore makes the variance prior favor smaller scales more strongly. The additional tail factor defines a different prior probability assignment.
+
+A prior already specified as normal in the log coordinate should be evaluated directly there. Adding the inverse transformation factor again would create another unintended distribution. The correct target follows the original measure in which the prior was defined and the actual coordinate used by the sampler. Recording both removes ambiguity caused by distribution names such as variance prior and scale prior.
+
+\end{referenceanswer}
+\begin{referenceanswer}{13.3}
+For positive loading and scale in the stated Gaussian latent autoregression, fix any $c>0$. The pair $(\frac bc,c\sigma)$ preserves $b\sigma$ and therefore the likelihood. A prior can select and concentrate mass along this equivalence by restricting plausible loadings or scales. The posterior then reflects that external restriction; repeated observations still do not distinguish the equivalent pairs. For a latent AR(1) with persistence $\rho$, the response to one innovation standard deviation is $b\sigma\rho^h$, identified if $(b\sigma,\rho)$ is identified. The response to a one-unit latent innovation is $b\rho^h$, which varies along the ridge and is not identified from these data.
+
+Use the coordinates $a=\log b+\log\sigma$ and $d=\log b-\log\sigma$. The likelihood varies only with $a$. Conditional on an identified $a$, the posterior distribution of $d$ equals its prior conditional distribution. Learning $a$ can change the marginal distribution of $d$ when the prior relates them, and that change remains traceable to the prior conditional structure. The factorization locates the conditional information about the two factors in the prior.
+
+An economic interpretation should state which prior evidence fixes the latent scale. A known physical measurement loading can provide such information through a likelihood restriction. An external distribution for the loading can supply it through the prior. A narrow arbitrary prior can also supply a concentrated answer, whose policy interpretation remains conditional on that restriction. The scale ridge is exact, so additional observations of the same series cannot change this conditional information boundary.
+
+For policy comparison, compute the response under the same shock definition at every draw. A one-standard-deviation response incorporates the innovation scale and is invariant to the latent coordinate rescaling. A one-unit latent response requires the scale to have economic units. Under a common fitted observation law, different shock-unit definitions can produce different reported response magnitudes.
+
+\end{referenceanswer}
+\begin{referenceanswer}{13.4}
+For a stationary chain with finite functional variance $v$ and geometric autocorrelation satisfying $|r|<1$, the autocorrelation factor is $1+2\sum_{j\geq1}r^j=1+\frac{2r}{1-r}=\frac{1+r}{1-r}$. Therefore $M_{\mathrm{eff}}=\frac{M(1-r)}{1+r}$ and $\mathrm{MCSE}(\bar f)\approx\sqrt{\frac{v(1+r)}{M(1-r)}}$. A nonlinear welfare functional can vary primarily along a slowly explored parameter combination, under an apparently stable sequence of individual coordinate means. Its posterior variance and autocorrelation function therefore require direct evaluation. Monte Carlo precision is specific to the functional and differs from its posterior uncertainty.
+
+For a finite stationary chain, the exact variance formula uses the factor $1+2\sum_{j=1}^{M-1}(1-\frac jM)r^j$. The infinite geometric factor used above is its large-chain limit when the correlation sum is finite. Its approximation can be poor when the retained chain is short relative to the dependence length. Initial transient behavior adds another problem because the stationary covariance formula then describes a different chain distribution.
+
+For a nonlinear policy functional, compute its value at each retained draw and examine that sequence directly. Its autocorrelation can differ from the coordinate autocorrelations because it emphasizes a particular joint direction or a rare event. An indicator for welfare improvement is bounded and has its own dependence-aware simulation error. A long-run response mean can have heavy tails near a persistence boundary and requires the moment conditions behind a central limit theorem.
+
+Posterior spread describes uncertainty about the economic quantity under the declared model and prior. The Monte Carlo standard error describes uncertainty in the estimated posterior summary due to a finite numerical run. Increasing retained effective draws reduces the latter and leaves the former distribution unchanged. Choose reported precision using the dependence-aware simulation error of that summary.
+
+\end{referenceanswer}
+
+\begin{referenceanswer}{13.5}
+Bayes' rule gives a joint posterior proportional to $L(y\mid a)\pi(b\mid a)\pi(a)$. Conditional on a fixed $a$, the likelihood and marginal prior factor are constants in $b$. Since $\pi(b\mid a)$ integrates to one, normalizing over $b$ gives $\pi(b\mid a,y)=\pi(b\mid a)$. The data therefore supply no additional conditional restriction on $b$ once $a$ is fixed.
+
+Integrating over $a$ gives
+\[
+ \pi(b\mid y)=\int\pi(b\mid a)\pi(a\mid y)\,da,
+ \qquad
+ \pi(a\mid y)\propto L(y\mid a)\pi(a).
+\]
+The observed data change the weighting distribution over $a$. If the prior relates $b$ to $a$, that reweighting changes the marginal distribution of $b$. For example, a prior conditional mean increasing in $a$ makes the marginal posterior mean of $b$ move upward when the posterior of $a$ shifts upward, subject to the existence of the means. If the prior makes them independent, $\pi(b\mid a)=\pi(b)$ and its marginal posterior is unchanged exactly.
+
+This calculation locates the source of apparent learning. A concentrated marginal can result from a strongly concentrated prior conditional distribution averaged over an accurately learned combination. Its concentration can be useful external information when the prior has a defensible economic basis. It still differs from identification of $b$ through the observation law. A prior-sensitivity experiment changes that conditional structure and reports the resulting change in the policy quantity that depends on $b$.
+\end{referenceanswer}
+\begin{referenceanswer}{13.6}
+For a nonnegative target $h$ with finite positive normalizing constant and the stated Metropolis proposal, multiplying the proposal density by the acceptance probability gives accepted flow $\min\{h(\theta)q(\vartheta\mid\theta),h(\vartheta)q(\theta\mid\vartheta)\}$. Interchanging the states leaves this expression unchanged. Rejections put probability on the diagonal state pair, where reversal is the same event. Normalization and integration therefore establish invariant target probability for the complete transition, including repeated states.
+
+In the two-state example, a switch proposal is symmetric. Acceptance from state one to state two is $\frac{\frac14}{\frac34}=\frac13$, and acceptance in the reverse direction is one. The transition matrix is
+\[
+ P=\begin{pmatrix}\frac23&\frac13\\1&0\end{pmatrix}.
+\]
+The probabilities $(\frac34,\frac14)$ are stationary because the flow in each accepted direction is $\frac14$. State one has repeated rejections, accounting for its larger occupancy probability.
+
+Every accepted move switches the state. The accepted-move-only record therefore alternates between the two states, with limiting proportions one half each. It fails to preserve the target occupancy because it removes the waiting time spent in state one. Keeping every transition restores the correct relative frequency. This example supplies a complete finite-state check of the rejection rule without any limiting density approximation. It also explains why an acceptance-rate table cannot replace retained chain draws for posterior means: accepted proposal frequencies and residence-weighted state frequencies are different objects.
+\end{referenceanswer}
+\begin{referenceanswer}{13.7}
+Conditional on the parameter draw, the future observation is normal with mean $\mu$ and variance $\sigma^2$. The posterior parameter and future noise are independent Gaussian variables under the stated construction. Their sum is therefore $Y\mid y\sim N(m,V+\sigma^2)$. Equivalently, total expectation gives mean $m$, and total variance gives the sum of average conditional observation variance and posterior mean variance.
+
+Writing $\Phi$ for the standard normal distribution function,
+\[
+ \Pr(Y>c\mid y)=1-\Phi\left(\frac{c-m}{\sqrt{V+\sigma^2}}\right).
+\]
+For positive $V$, the parameter probability is $\Pr(\mu>c\mid y)=1-\Phi(\frac{c-m}{\sqrt V})$. The two events have different random objects: a future recorded outcome includes a new innovation, and the unknown common mean does not. At a threshold equal to the common center, symmetry gives probability one half for both. At other thresholds, the extra variance moves the predictive probability toward one half relative to the parameter probability.
+
+As the posterior variance tends to zero, the parameter distribution concentrates at its learned value, and a future observation remains noisy with variance $\sigma^2$. Thus precise parameter learning does not imply precise prediction of a new macroeconomic outcome. A policy analysis should state whether its probability concerns an expected response under a model or a realized response after future shocks. The calculation illustrates why those probabilities require different integrations.
+\end{referenceanswer}
+\begin{referenceanswer}{13.8}
+Define $F$ as economic feasibility under the maintained reform equilibrium and define improvement within $F$. The joint event is feasibility and improvement under this comparison. The multiplication rule gives $\Pr(F\cap\{\Delta W>0\}\mid y)=\Pr(F\mid y)\Pr(\Delta W>0\mid F,y)=\frac45\frac34=\frac35$. Reporting $\frac34$ describes the probability conditional on feasibility. The remaining posterior probability lies outside the feasible reform domain.
+
+The conditional probability describes improvement within $F$, and the joint probability weights that event by its feasibility probability. An expected-welfare ranking uses the magnitudes of gains and losses in common welfare units.
+
+Expected-welfare comparison needs a defined outcome outside $F$. One can specify a fallback feasible rule, an implementation failure loss, or a restriction of the policy domain that changes the decision problem. With a defined loss outside feasibility, the expectation decomposes into a feasible-region average weighted by its probability and an outside-region average weighted by the remaining probability. The magnitudes and population welfare units of both terms must be common to the baseline comparison.
+
+A numerical failure differs from economic nonexistence. If the model admits the reform equilibrium and a solver fails, its draw should be repaired or retained as an unresolved computation. Treating it as an infeasible economic state would change the decision problem through a computational artifact. The analysis must identify which event the feasibility probability actually records.
+\end{referenceanswer}
+
+\answerexerciseslink{13}

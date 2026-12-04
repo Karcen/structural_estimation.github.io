@@ -1,0 +1,24 @@
+\chapter{Heterogeneous-agent models and distributional dynamics}
+\label{chap:heterogeneous}
+\chaptercode{21}
+
+\lettrine{C}{onsider} a cash transfer reaching households with different liquid assets and income risks. A family with savings can postpone spending; another with little cash may spend more of the transfer, depending on credit access, expected income and available goods. The question is which differences matter for the aggregate response, and how their individual decisions feed back through wages, returns and government finance.
+
+The dynamic choices in Chapter~\ref{ch:rust-full} now belong to a population. Saving policies induce a distribution, and the population's collective decisions can determine prices. The chapter builds two concrete objects: an executable household-and-distribution calculation at fixed prices $r=0.02$ and $w=1$, and a weighted description of 2019 Survey of Consumer Finances (SCF) wealth that averages five implicates in 2022 dollars. Survey net worth includes housing and business equity; the model holds a single liquid asset. Comparing the two requires an explicit measurement bridge.
+
+The transfer's initial response follows from household choices at the common starting distribution. Its general-equilibrium response adds price adjustment, government finance and, in a nominal model, a monetary rule; sequence-space derivatives carry policy and distribution changes through that closure. Estimation adds an observation law, either the linear Gaussian likelihood of Section~\ref{sec:dsge-kalman} or a filter for nonlinear dynamics.
+
+\input{chapters/ch21/01_why_heterogeneity_matters.tex}
+\input{chapters/ch21/02_aiyagari_steady_state.tex}
+\input{chapters/ch21/03_distribution_iteration.tex}
+\input{chapters/ch21/04_equilibrium_computation.tex}
+\input{chapters/ch21/05_krusell_smith.tex}
+\input{chapters/ch21/06_sequence_space_jacobian.tex}
+\input{chapters/ch21/07_hank_models.tex}
+\input{chapters/ch21/08_simulated_example.tex}
+\input{chapters/ch21/09_real_data_scf.tex}
+\input{chapters/ch21/10_counterfactuals.tex}
+\input{chapters/ch21/11_policy_counterfactuals.tex}
+\input{chapters/ch21/12_what_investigation_established.tex}
+\input{chapters/ch21/13_exercises.tex}
+\input{chapters/ch21/14_notes_further_reading.tex}

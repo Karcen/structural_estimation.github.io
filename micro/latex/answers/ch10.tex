@@ -1,0 +1,308 @@
+\Needspace{10\baselineskip}
+\section{Chapter 10: Dynamic programming and recursive discrete choice}
+\label{answers:ch10}
+
+\begin{referenceanswer}{10.1}[Keeping an old engine]
+A myopic manager can keep the engine because today's maintenance cost is below today's replacement cost. A forward-looking manager can also keep it when replacement brings little improvement in the expected future operating path, or when the bus will soon leave service. Recorded maintenance spending helps assess the current-cost account; subsequent mileage, breakdowns, replacements, and retirement dates help assess the continuation account. Comparing buses at the same mileage but with different remaining service lives is useful when those differences are observed and their relation to maintenance preferences is specified.
+\end{referenceanswer}
+
+\begin{referenceanswer}{10.2}[Markov observations and a sufficient state]
+A Markov law for recorded mileage concerns the distribution of the next mileage observation conditional on the recorded history. Payoff sufficiency also requires mileage to contain the information needed to predict current payoffs and relevant future opportunities. Two buses at the same mileage can have different persistent engine condition, repair histories, or remaining service lives. Even if their mileage increments have the same Markov distribution, those differences can change their maintenance costs and replacement decisions. A mileage-only recursion then averages over economically different states.
+\end{referenceanswer}
+
+\begin{referenceanswer}{10.3}[A continuation advantage]
+At state 29 the current replacement advantage is
+\[
+u_1(29)-u_0(29)=-4-(-0.08\cdot29)=-1.68.
+\]
+Keeping leaves the bus at the upper mileage cap, whereas replacement returns it to state 0. The discounted continuation advantage is approximately \(3.2683\), so
+\[
+v_1(29)-v_0(29)=-1.68+3.2683=1.5883.
+\]
+The corresponding replacement probability is \(\frac{1}{1+e^{-1.5883}}\approx0.8304\). Paying the current replacement cost buys a sufficiently better future maintenance path to reverse the current-payoff ranking.
+\end{referenceanswer}
+
+\begin{referenceanswer}{10.4}[Scale and reset]
+Setting the extreme-value shock scale to one fixes the units of the utility index. Multiplying all utilities and the shock scale by the same positive number preserves choices. The reset rule specifies a physical state transition: replacement leads to mileage state 0 in this teaching model. Altering that rule changes continuation opportunities and can change choices even with the utility scale held fixed. A reset is therefore a maintained transition restriction, while the scale convention resolves an observational equivalence in utility units.
+\end{referenceanswer}
+
+\begin{referenceanswer}{10.5}[Interpreting a residual]
+For a \(\beta\)-contraction, a residual \(r=\|\mathcal T\widehat V-\widehat V\|_\infty\) implies
+\[
+\|\widehat V-V^\star\|_\infty\le\frac{r}{1-\beta}.
+\]
+At \(r=10^{-9}\), the bound is \(2\times10^{-8}\) when \(\beta=0.95\), and \(10^{-5}\) when \(\beta=0.9999\). Highly persistent discounting amplifies the same equation error. These are worst-case bounds on value error in the normalized utility units; probability error can be smaller because a common shift of action values cancels in the softmax.
+\end{referenceanswer}
+
+\begin{referenceanswer}{10.6}[From lifetime utility to Bellman]
+Split the discounted lifetime objective into its current payoff and the payoff from the next decision onward. Conditional independence lets the latter depend on the next observed state through the integrated value \(V(x')\). Thus, before observing the current shocks, the deterministic part of action \(d\)'s value is
+\[
+v_d(x)=u_d(x)+\beta\sum_{x'}P_d(x,x')V(x').
+\]
+After observing shocks, the agent chooses an action attaining \(\max_d\{v_d(x)+\varepsilon_d\}\). Independent Type-I extreme-value shocks with unit scale and the centered location convention give
+\[
+V(x)=\E\max_d\{v_d(x)+\varepsilon_d\}
+=\log\sum_d e^{v_d(x)}.
+\]
+Conditioning on the event that action \(d\) attains the maximum gives \(p_d(x)=\frac{e^{v_d(x)}}{\sum_a e^{v_a(x)}}\). Bounded flow payoffs and \(\beta<1\) make the infinite-horizon objective finite and support the recursion. Uncentered standard extreme-value shocks would add $\gamma_E$ to the integrated Bellman equation.
+\end{referenceanswer}
+
+\begin{referenceanswer}{10.7}[Contraction with many actions]
+Let \(L(a)=\log\sum_d e^{a_d}\) and \(h=\|a-b\|_\infty\). Componentwise, \(b-h\mathbf1\le a\le b+h\mathbf1\). Monotonicity and translation equivariance of \(L\) imply
+\[
+L(b)-h\le L(a)\le L(b)+h,
+\qquad |L(a)-L(b)|\le h.
+\]
+For any finite number of actions, row-stochastic transitions satisfy
+\[
+\max_d\|\beta P_d(V-W)\|_\infty
+\le\beta\|V-W\|_\infty.
+\]
+Apply the log-sum-exp inequality separately at every state to obtain \(\|\mathcal T V-\mathcal T W\|_\infty\le\beta\|V-W\|_\infty\). The finite-dimensional value space is complete, so the contraction mapping theorem gives a unique fixed point and convergence from every finite initial vector.
+\end{referenceanswer}
+
+\begin{referenceanswer}{10.8}[Residual-to-error bound]
+Use \(\mathcal T V^\star=V^\star\) and the triangle inequality:
+\[
+\|\widehat V-V^\star\|_\infty
+\le\|\widehat V-\mathcal T\widehat V\|_\infty
+  +\|\mathcal T\widehat V-\mathcal T V^\star\|_\infty
+\le r+\beta\|\widehat V-V^\star\|_\infty.
+\]
+Rearranging gives \(\frac{r}{1-\beta}\). For \(r=10^{-9}\) and \(\beta=0.95,0.99,0.9999\), respectively, the bounds are
+\[
+2\times10^{-8},\qquad10^{-7},\qquad10^{-5}.
+\]
+Evaluate the residual at the returned vector with the original Bellman operator. A stopping rule based on the last update should also record that final residual.
+\end{referenceanswer}
+
+\begin{referenceanswer}{10.9}[Fixed-policy evaluation]
+Implement an interior policy through the shock-based rule
+\[
+ d=\argmax_a\{\log p_a(x)+\varepsilon_a\}.
+\] With centered unit-scale extreme-value shocks, \(\E[\varepsilon_d\mid d,x]=-\log p_d(x)\). Hence its expected current return and transition are
+\[
+r^p=\sum_d p_d u_d-\sum_d p_d\log p_d,
+\qquad P^p=\sum_d\operatorname{diag}(p_d)P_d.
+\]
+The value of following that rule satisfies \(V^p=r^p+\beta P^pV^p\), so
+\[
+V^p=(I-\beta P^p)^{-1}r^p
+=\sum_{s=0}^{\infty}\beta^s(P^p)^s r^p.
+\]
+The \(s\)th term is the discounted expected flow return \(s\) periods ahead under the policy. Row stochasticity gives \(\|\beta P^p\|_\infty=\beta<1\), ensuring convergence. The entropy term records selection on the observed action shocks; a rule that randomizes actions independently of those shocks has a different expected shock payoff.
+\end{referenceanswer}
+
+\begin{referenceanswer}{10.10}[What log-odds identify]
+Taking the ratio of the two softmax probabilities gives
+\[
+\log\frac{p_1(x)}{p_0(x)}
+=v_1(x)-v_0(x)
+=u_1(x)-u_0(x)+\beta(P_1-P_0)(x,\cdot)V.
+\]
+At a given state the probabilities identify the relative total values. They leave their common level unidentified: \((v_0(x)+h(x),v_1(x)+h(x))\) produces the same probabilities for every scalar \(h(x)\). Whether such shifts correspond to another admissible payoff model depends on the Bellman equation and the maintained payoff restrictions. At known primitives the recursion fixes its own value level under the stated shock-location convention.
+\end{referenceanswer}
+
+\begin{referenceanswer}{10.11}[Stationary replacement]
+If \(X_t\sim\mu\) and \(\mu^\top P^p=\mu^\top\), then \(X_{t+1}\sim\mu\). Conditional replacement probability is \(p_1(X_t)\), so the stationary expectation of the replacement indicator is
+\[
+\E_\mu[\mathbf1\{D_t=1\}]
+=\sum_x\mu(x)p_1(x)=\mu^\top p_1.
+\]
+For an irreducible finite-state chain, its ergodic law gives this limiting time fraction; aperiodicity also ensures convergence of the state distribution from arbitrary starts. In the teaching model, positive replacement probabilities allow a return to state 0, positive keep probabilities allow upward moves, and state 0 has a replacement self-loop. These features make the chain irreducible and aperiodic.
+\end{referenceanswer}
+
+\begin{referenceanswer}{10.12}[Tests and their economic objects]
+{\raggedright
+Run \texttt{python -m pytest -q} with \codepath{tests/python/test_ch13_recursive_choice.py}. The five tests check the following objects:
+\par}
+\begin{itemize}
+\item \texttt{test\_transition\_validation}: nonnegative, row-stochastic action transitions; a row with missing mass must be rejected.
+\item \texttt{test\_one\_state\_closed\_form}: the solution \(V=\frac{\log(e^0+e^1)}{1-\beta}\) and its Bellman residual.
+\item \texttt{test\_ccps\_add\_up\_and\_match\_one\_state\_softmax}: probability normalization and the cancellation of common continuation value.
+\item \texttt{test\_bellman\_residual\_and\_policy\_transition}: the returned fixed point and row stochasticity after mixing action transitions with CCPs.
+\item \texttt{test\_tightening\_stabilizes\_policy\_and\_value}: stability of values and policies as numerical tolerance tightens.
+\end{itemize}
+The tests use known artificial primitives and finite-state numerical identities.
+
+\input{../results/exercises/exercise_10_12}
+\end{referenceanswer}
+
+\begin{referenceanswer}{10.13}[Replacement figure]
+{\raggedright
+The compatibility entry point listed in the \hyperref[repo:ch10]{Chapter~10 repository entry} computes the core CSV data and invokes the registered TikZ renderer. The numerical source uses the recursive-choice module listed in the same repository entry, with 30 states, \(\beta=0.95\), \(u_0(x)=-0.08x\), \(u_1(x)=-4\), deterministic keep increments capped at 29, and reset to 0. Read the retained replacement calculation listed in the same repository entry and verify
+\par}
+\[
+\begin{array}{c|rrr}
+x&u_1-u_0&v_1-v_0&p_1\\\hline
+0&-4.0000&-3.5992&0.0266\\
+29&-1.6800&1.5883&0.8304
+\end{array}
+\]
+With an update tolerance of \(10^{-12}\), the canonical value solver takes 525 updates and has final Bellman residual approximately \(9.13\times10^{-13}\). Retain the artificial specification and its \textbf{Simulated data} label with the plotted values.
+
+\input{../results/exercises/exercise_10_13}
+\end{referenceanswer}
+
+\begin{referenceanswer}{10.14}[Three initial values]
+Use \(V^{(0)}=0\), \(50\mathbf1\), and \(-50\mathbf1\). At every iterate record \(\|\mathcal T V^{(k)}-V^{(k)}\|_\infty\), then plot the three positive residual paths on a logarithmic vertical scale. Since
+\[
+\|\mathcal T^kV^{(0)}-\mathcal T^kW^{(0)}\|_\infty
+\le\beta^k\|V^{(0)}-W^{(0)}\|_\infty,
+\]
+the starts approach the same fixed point. Using the canonical update tolerance \(10^{-12}\) gives 525, 561, and 554 updates, respectively, with final residuals below \(10^{-12}\). The largest pairwise value discrepancy is below \(3.8\times10^{-11}\), consistent with the sum of their residual-based error bounds. Record both the stopping rule and the final residual; the iteration counts describe this declared implementation.
+
+\input{../results/exercises/exercise_10_14}
+\end{referenceanswer}
+
+\begin{referenceanswer}{10.15}[Slower mileage accumulation]
+Replace each keep row by \(P_0(x,x)=0.2\) and \(P_0(x,\min(x+1,29))\mathrel{+}=0.8\). At the cap the masses add to one. Hold replacement transitions, costs, discounting, and shock normalization fixed, then solve again. The replacement probabilities at states \(0,14,15,29\) are approximately
+\[
+(0.025261,\ 0.502859,\ 0.537002,\ 0.838522).
+\]
+The maximal change across the 30 states is about \(0.01677\). The effect varies by state: replacement becomes slightly less likely at state 0, but more likely at the three reported higher states. Slower accumulation changes both the path after keeping and the value of a newly replaced engine. At high mileage it prolongs exposure to expensive maintenance, while the reset engine also enjoys low costs for longer. Their net continuation difference determines the policy change, so a uniform directional claim would miss the low-state result.
+
+\input{../results/exercises/exercise_10_15}
+\end{referenceanswer}
+
+\begin{referenceanswer}{10.16}[Moving the cap]
+Build a 40-state model, retain \(u_0(x)=-0.08x\), \(u_1=-4\), \(\beta=0.95\), and reset to 0, and let keep lead to \(\min(x+1,39)\). The largest replacement-probability change on states 0 through 29 occurs at 29, from approximately \(0.830376\) to \(0.832746\). At state 20 the difference is only about \(3.94\times10^{-9}\), and at state 0 it is at floating-point precision. The old cap removed all further maintenance-cost increases after state 29. Raising it makes keeping near that boundary less attractive. Far below the cap, reaching the changed states requires a long sequence of keeps, so their discounted influence is very small in this model.
+
+\input{../results/exercises/exercise_10_16}
+\end{referenceanswer}
+
+\begin{referenceanswer}{10.17}[Re-solving a cost experiment]
+For each \(RC\in\{3.2,4,4.8\}\), replace \(u_1\) by \(-RC\), solve the Bellman equation, and construct \(P^p\). Solve the stationary equations together with \(\mathbf1^\top\mu=1\), then check nonnegativity, total mass, and \(\|\mu^\top P^p-\mu^\top\|_\infty\). The artificial benchmark is
+\[
+\begin{array}{r|rrr}
+RC&p_1(0)&\mu^\top p_1&\mu^\top x\\\hline
+3.2&0.053447&0.158609&3.467604\\
+4.0&0.026618&0.130339&4.114819\\
+4.8&0.012995&0.111300&4.716919
+\end{array}
+\]
+Direct linear solves give stationary residuals below \(2.5\times10^{-16}\) for these rows, with Bellman residuals below \(10^{-12}\). Preserve the \textbf{Simulated data} label, the primitive specification, and both residual columns in the reproduction. The changing rate uses each scenario's new optimal policy and its new invariant distribution.
+
+\input{../results/exercises/exercise_10_17}
+\end{referenceanswer}
+
+
+\begin{referenceanswer}{10.18}
+If \(\widehat p\to_p p\in[\epsilon,1-\epsilon]\), the continuous mapping theorem gives
+\[
+\log\frac{\widehat p}{1-\widehat p}\to_p
+\log\frac{p}{1-p}.
+\]
+The sampling design must deliver a consistent conditional frequency, for example through independent histories or a suitable ergodic law. A raw zero frequency has log-odds \(-\infty\), so its finite-sample inversion is undefined. Smoothing produces a finite estimator but introduces an explicit first-stage rule whose effect must be assessed.
+\end{referenceanswer}
+
+\begin{referenceanswer}{10.19}
+For the same correctly specified regular experiment, efficient MLE has covariance \(I^{-1}\). Any regular estimator with influence function \(\psi\) satisfies
+\[
+\operatorname{Var}(\psi)-I^{-1}\succeq0.
+\]
+Writing \(\psi=I^{-1}s+r\), with \(\E[rs^\top]=0\), makes the difference \(\E[rr^\top]\). Equality requires the CCP estimator's influence function to equal the efficient score representation, including its first-stage estimation effects. The statement concerns asymptotic covariance under those regularity conditions; finite-sample biases and variances depend on the actual estimator and sample.
+\end{referenceanswer}
+
+\begin{referenceanswer}{10.20}[Estimation interfaces and fixed objects]
+NFXP substitutes an inner solve at each candidate parameter: the criterion is the choice likelihood in \eqref{eq:ch13-nfxp-objective} evaluated at \(V^*(\theta)\), the unique fixed point of \eqref{eq:ch13-nfxp-inner}. MPEC keeps the value vector as an optimization variable and imposes \(V=T_\theta V\) as a constraint in \eqref{eq:ch13-mpec}. Its criterion is the same choice likelihood on the same parameter space; by \cref{prop:ch11-nfxp-mpec-equivalence} the global parameter maximizers agree when the Bellman solution is unique. Numerical agreement still requires matched transition estimates, shock convention, parameter bounds, objective scaling, and documented residuals for both equilibria.
+
+The CCP construction is different in kind. It inserts first-stage estimates \(\widehat p\) and \(\widehat P\) into policy evaluation and forms candidate optimal-response probabilities, then maximizes a pseudo-likelihood or fits the moments in \eqref{eq:ch13-ccp-moments}. The first-stage objects are estimated rather than solved from the structural model. A standard error for this estimator therefore has to include the influence of \(\widehat p\) and \(\widehat P\): the two-step expansion carries a first-stage influence term, and whole-history resampling re-estimates both stages. A likelihood-based standard error from NFXP or MPEC is computed from the outer score and Hessian, although inner-solve accuracy and estimated transition parameters still enter the calculation.
+
+None of this comparison identifies the discount factor. It concerns how a criterion is organized, not which parameter values produced the observed law. The payoff-and-discount equivalence in \eqref{eq:ch13-discount-equivalence} is available to every interface, so identification comes only from the maintained payoff, transition, and support restrictions.
+\par\smallskip\noindent
+\hyperref[ex:ch10:20]{Return to Exercise~10.20 (page~\pageref*{ex:ch10:20}).}
+\end{referenceanswer}
+
+\begin{referenceanswer}{10.21}
+At state 3 the continuation term is common across actions, so
+\[
+\theta_0=\log\frac{p_1(3)}{p_0(3)}
+\]
+under unit-scale extreme-value shocks. At the other supported states recover the relative current utilities using the known transitions, discount factor, and reference-utility convention. For \(u_0=0\), compute \(V=(I-\beta P_0)^{-1}[-\log p_0]\) and \(u_1=\log p_1+V-\beta P_1V\). The equation at state 2 then gives \(\theta_1=u_1(2)-\theta_0\). The needed states and transition destinations must be observed with interior CCPs, and the payoff-feature columns must be linearly independent on the supported restrictions. If reference utilities are unrestricted, additional normalizations and identifying restrictions are required.
+\end{referenceanswer}
+
+\begin{referenceanswer}{10.22}
+For each candidate \(b\in\{0.95,0.80\}\), set
+\[
+V_b=(I-bP_0)^{-1}[-\log p_0],\qquad
+u_{a,b}=\log p_a+V_b-bP_aV_b.
+\]
+Then \(v_{a,b}=\log p_a+V_b\), whose logsum is \(V_b\) and whose probabilities are \(p_a\). A known current-payoff exclusion across two states, or a low-dimensional linear payoff family unable to contain one constructed utility vector, can reject that candidate when the corresponding restrictions have sufficient rank. Annual rates are \(0.95^{-1}-1=5.2632\%\) and \(0.8^{-1}-1=25\%\). If these are monthly factors, annual rates are \(0.95^{-12}-1\) and \(0.8^{-12}-1\), approximately \(85.06\%\) and \(1355.19\%\).
+\end{referenceanswer}
+
+\begin{referenceanswer}{10.23}
+Substituting \(\widetilde V=V-h\) gives
+\[
+\widetilde u_a+\beta P_a\widetilde V
+=u_a+\beta P_aV-h=v_a-h.
+\]
+The common state-specific shift cancels in every probability, and logsum shifts by \(-h\). For a counterexample to naive subtraction, let action 0 at state \(A\) keep the agent there and action 1 move to an absorbing state \(B\). Give both actions flow payoff 0 at \(A\) and 1 at \(B\). The higher continuation at \(B\) makes moving attractive. Subtracting the reference payoff from both actions at every state removes \(B\)'s future payoff advantage, changing the choice at \(A\). The valid transformation adjusts both flow and continuation values.
+\end{referenceanswer}
+
+\begin{referenceanswer}{10.24}[One-time and recurring compensation]
+Let \(\alpha>0\) be the known marginal utility of money and \(\Delta V(x)=V^{cf}(x)-V^{0}(x)\). A one-time transfer at the comparison date solves
+\[
+V^{cf}(x)-\alpha\,\mathrm{CV}(x)=V^{0}(x),
+\qquad
+\mathrm{CV}(x)=\frac{\Delta V(x)}{\alpha}.
+\]
+A constant amount \(m\) paid in every period reduces utility by \(\alpha m\) each period, so its date-zero cost is \(\sum_{s\ge0}\beta^s\alpha m=\frac{\alpha m}{1-\beta}\). Equating this cost to \(\Delta V(x)\),
+\[
+m(x)=\frac{(1-\beta)\Delta V(x)}{\alpha}.
+\]
+The recurring amount equals \((1-\beta)\) times the one-time amount. If the transfer is paid only in periods \(0,\dots,T-1\), its cost is \(\frac{\alpha m(1-\beta^T)}{1-\beta}\), so
+\[
+m_T(x)=\frac{(1-\beta)\Delta V(x)}{\alpha(1-\beta^T)}.
+\]
+All three formulas use the same invariance conditions: the transfer enters utility linearly with a constant \(\alpha\), changes neither constraints nor transitions, and the policy change is evaluated at the stated initial state. The one-time amount compensates for the full discounted horizon; the recurring amount spreads that compensation across periods. With income effects, endogenous saving, or a transfer that changes the feasible set, the payment has to be evaluated inside the decision problem, and the formulas no longer apply.
+\par\smallskip\noindent
+\hyperref[ex:ch10:24]{Return to Exercise~10.24 (page~\pageref*{ex:ch10:24}).}
+\end{referenceanswer}
+
+\begin{referenceanswer}{10.25}[A three-state renewal model]
+(a) With reference payoff zero under keep and \(u(1,x)=-RC+c\,x\), the value vector solves \(V(x)=\log\sum_a\exp\{v(a,x)\}\). At \((RC,c)=(1.5,1.0)\) the value vector is \((11.4543,12.0556,12.5181)\) and the renewal probabilities are \((0.18243,0.27179,0.46522)\).
+
+(b) The seed is 20262118. The simulated panel has 400 units over 25 decision periods, 10{,}000 decisions, and 3{,}305 renewals. With the transition law estimated from the recorded transitions and held fixed, maximum likelihood gives
+\[
+\widehat{RC}=1.5032\ (0.0447),\qquad \widehat c=0.9508\ (0.0430),
+\]
+with log likelihood \(-6084.82\) and Bellman residual \(1.1\times10^{-14}\). The standard errors are local and condition on the first-stage transition estimates, so they understate total uncertainty; the generating values are within two standard errors in each coordinate.
+
+(c) For \(\beta'=0.95\) the construction in \eqref{eq:ch13-discount-equivalence} returns the renewal payoff \((-1.5,-0.5,0.5)\); it reproduces the three renewal probabilities to \(1.6\times10^{-15}\), and the largest deviation from an affine payoff is \(1.4\times10^{-15}\). For \(\beta'=0.90\) the constructed payoff is \((-1.5,-0.5474,0.4408)\). It reproduces the same probabilities to \(8.3\times10^{-16}\), but the affine fit is \((-1.5059+0.9704\,x)\) with maximum deviation \(0.0119\). Thus an unrestricted payoff vector cannot separate the two discount factors, while a two-parameter affine payoff family has enough restrictions to reject \(\beta'=0.90\) in this population calculation. Whether the \(0.0119\) deviation is detectable in data depends on the sampling uncertainty of the estimated utilities.
+
+(d) Lowering \(RC\) to 1.1 raises the value vector by \((2.8253,2.9149,2.9912)\). The stationary distribution under baseline optimal behavior is
+\[
+ (0.16589,0.41345,0.42066),
+\]
+so the population-average value change is \(2.9322\). With \(\alpha=1\) this is the one-time compensation; the recurring amount is \((1-\beta)\) times it, \(0.14661\). All values are in the model's utility units. The implementation, inputs, and retained output are listed in the \hyperref[repo:ch10]{Chapter~10 repository entry}.
+\par\smallskip\noindent
+\hyperref[ex:ch10:25]{Return to Exercise~10.25 (page~\pageref*{ex:ch10:25}).}
+\end{referenceanswer}
+
+\begin{referenceanswer}{10.26}
+Use a joint state \(x=(x_1,x_2,m)\), where \(m\) records common workshop capacity or congestion and \(x_2\) includes the rival's engine-age distribution. Given rival policy \(p_2\),
+\[
+V_1(x,\varepsilon_1)=
+\max_{a_1}\left\{
+ \begin{aligned}
+ &u_1(a_1,x;\theta)+\varepsilon_{1a_1}\\
+ &\quad+\beta\sum_{a_2}p_2(a_2\mid x)
+ \sum_{x'}P(x'\mid x,a_1,a_2)\bar V_1(x')
+ \end{aligned}
+\right\}.
+\]
+Estimate or specify the joint transitions, workshop cost interaction, both firms' information sets, shock independence, and equilibrium selection. Variation in rival demand or workshop capacity excluded from own direct maintenance preferences can help identify the interaction when relevance and exclusion hold. Solve both policies jointly for a counterfactual in which either firm's incentives change.
+\end{referenceanswer}
+
+\begin{referenceanswer}{10.27}[Design for state sufficiency and invariance]
+(a) Route assignment is extra recorded history that the manager observes. Estimate the transition law conditional on mileage with and without route, and test whether route predicts the next state after conditioning on current mileage and action. Evidence against mileage sufficiency is a route effect on next-state probabilities, or route-specific CCPs at the same mileage. The observation rule must keep the decision date fixed relative to the recorded state: a route known after the decision cannot explain the current action. A diagnostic that finds no route effect supports the maintained state; it does not rule out unobserved states.
+
+(b) Separate discounting from payoffs by using an exclusion that shifts continuation incentives while leaving current payoffs unchanged, or by exploiting a known finite horizon or a known reset distribution. The identifying variation has to move a state's future value without moving its current utility; a route assignment that changes future opportunities is one candidate. The design fails if the candidate also changes current costs, if the discount factor is not constant across the comparison, or if the payoff family is flexible enough to absorb the change.
+
+(c) Value a replacement subsidy with the welfare calculation in \cref{eq:ch13-dynamic-welfare}: re-solve the Bellman equation under the subsidized replacement cost, form \(V^{cf}(x)-V^{0}(x)\), and convert to money with the identified marginal utility of money. The calculation maintains the transition law, the payoff technology, the shock convention, and a constant linear transfer effect. Aggregate welfare additionally needs an initial-state distribution and the government's budget, and the invariance of the maintained primitives over the policy class has to be stated.
+\par\smallskip\noindent
+\hyperref[ex:ch10:27]{Return to Exercise~10.27 (page~\pageref*{ex:ch10:27}).}
+\end{referenceanswer}
+
+\answerexerciseslink{10}

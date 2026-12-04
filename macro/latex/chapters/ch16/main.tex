@@ -1,0 +1,312 @@
+\chapter{New Keynesian models and monetary policy}\label{ch:16}\chaptercode{16}
+
+\lettrine[lines=2]{A}{} firm receives orders at a price it may have to keep for several periods. After a nominal-rate change, households revise expenditure, the firm's demand changes, and its production costs move relative to that fixed price. A resetting firm also looks ahead to costs during the price spell. The New Keynesian economy follows monetary policy through this sequence of spending and pricing decisions.
+
+With staggered price adjustment, the expected real return on nominal saving changes the timing of household demand while some posted prices remain fixed. Estimating the resulting production response requires compatible inflation and rate units, a policy rule, and an information structure for future policy. The joint responses distinguish a monetary disturbance from a fall in the natural real rate. An observed low nominal rate by itself leaves those sources combined.
+
+\citet{RotembergWoodford1997} estimate an optimizing monetary model by matching identified impulse responses and evaluate alternative policy rules.
+
+\begin{learningobjectives}
+\begin{itemize}
+\item Derive the dynamic demand equation and the inflation equation of a basic New Keynesian model.
+\item State the timing and assumptions behind the Taylor-principle determinacy condition.
+\item Solve a monetary disturbance analytically and separate its response from an endogenous policy-rate movement.
+\item Construct an estimation and policy experiment that respects latent natural output, measurement units, and equilibrium selection.
+\end{itemize}
+\end{learningobjectives}
+
+\section{An extension of the RBC equilibrium framework}
+
+Begin with intertemporal household choice and firms selling differentiated goods under monopolistic competition. Staggered adjustment restricts the dates on which each firm can reset its price \citep{Calvo1983,ClarRich1999,Woodford2003}. This adds a nominal instrument and price decisions to the flexible-price RBC framework. Solving those decisions produces relative-price dispersion and a possible gap between the aggregate allocation and its efficient benchmark.
+
+For a transparent baseline, assume a closed economy, no capital, a representative household, flexible wages, and complete asset markets. Consumption equals aggregate output. The household has CRRA consumption utility with curvature $\sigma>0$ and separable labor disutility with inverse Frisch elasticity $\varphi>0$. Differentiated intermediate producers face constant demand elasticity and use a common labor market with linear production. Work around a zero-inflation steady state and abstract from the effective lower bound initially.
+
+Define $y_t^n$ as the log output the economy would produce under flexible prices given the specified shocks and wedges, and define the output gap as $x_t=y_t-y_t^n$. Because flexible-price output moves with productivity and preference shocks, this model-consistent natural level is latent and generally differs from a deterministic or statistical trend.
+
+Let $i_t$ be the deviation of the one-period log nominal interest rate and $\pi_{t+1}$ log inflation. Here $I_t$ and $\Pi_{t+1}$ are level nominal interest and gross inflation.
+
+The nominal bond return is chosen before next period's inflation is known. A current unit of currency sacrificed for the bond returns $1+I_t$ next period and purchases $\frac{1+I_t}{P_{t+1}}$ goods then. The household discounts that payoff using future marginal utility. Divide by current marginal utility in current currency to obtain the nominal Euler equation. The relevant expected real rate is the nominal return net of expected inflation in the first-order approximation. Actual realized inflation can differ from that expectation and produces an ex post return innovation.
+
+The household's nominal-bond Euler condition is
+\begin{equation}\label{eq:16-euler}
+ 1=\beta\E_t\left[
+ \frac{u_c(c_{t+1})}{u_c(c_t)}
+ \frac{1+I_t}{\Pi_{t+1}}\right].
+\end{equation}
+Under constant relative risk aversion with no preference shift, first-order log differentiation around zero inflation and the reference gross rate gives
+\[
+ \sigma\E_t(c_{t+1}-c_t)=i_t-\E_t\pi_{t+1},
+\]
+where lower-case consumption here denotes its log deviation and $i_t$ is the log gross nominal-rate deviation. In the no-capital economy consumption equals output. The flexible-price counterpart satisfies the same intertemporal restriction at natural output. Subtract its equation from the sticky-price equation, define $x_t=y_t-y_t^n$, and define the demand relation below using natural real-rate deviation $r_t^n$. Constant shifts and steady nominal rates are removed consistently before this subtraction.
+
+The output-gap equation obtained from the two consumption paths is
+\begin{equation}\label{eq:16-is}
+ x_t=\E_tx_{t+1}
+ -\frac1\sigma(i_t-\E_t\pi_{t+1}-r_t^n).
+\end{equation}
+The natural real rate $r_t^n$ is the real return consistent with the flexible-price consumption path, including preference-shifter effects if present.
+
+Equation~\eqref{eq:16-is} makes every policy comparison conditional on expected inflation and the natural real rate. Cutting the nominal rate need not close a negative output gap if expected inflation drops by more or if the natural rate falls sharply; conversely, a rate hike can reflect a systematic response to rising demand rather than an exogenous tightening. Raw correlations between nominal rates and output therefore confound policy rules with underlying shocks.
+
+For a finite horizon $H$, retain the terminal gap when iterating:
+\begin{equation}\label{eq:16-rev-finite-is}
+ x_t=\E_tx_{t+H}
+ -\frac1\sigma\E_t\sum_{j=0}^{H-1}
+ (i_{t+j}-\pi_{t+j+1}-r_{t+j}^n).
+\end{equation}
+The infinite-sum form requires convergence of the expected sum and a condition making the terminal gap expectation vanish. An announced future rate movement matters through the expected real-rate path and the induced inflation and natural-rate responses. Under rational expectations, available financial trade, and the specified regime, the real-rate path determines the effect.
+
+Forward iteration illustrates the role of expectations. Under a terminal condition that removes a distant gap term,
+\begin{equation}\label{eq:16-forward-is}
+ x_t=-\frac1\sigma\E_t\sum_{j\geq0}
+ [i_{t+j}-\pi_{t+j+1}-r_{t+j}^n].
+\end{equation}
+An announced future policy change can affect current activity through the expected path of real rates. The quantitative strength of this channel depends on the model's consumption smoothing and information assumptions. Treating an anticipated intervention as a surprise changes the experiment.
+
+These assumptions give a three-equation economy: intertemporal demand, price setting, and the monetary-policy rule.
+
+The natural real rate depends on the flexible-price allocation. With the preceding constant-preference specification, it equals $\sigma\E_t(y_{t+1}^n-y_t^n)$ in deviation units. A positive expected natural-output growth raises the return consistent with household smoothing along that flexible-price path. Preference shifters change the expression through their effect on marginal utility. A statistical estimate of a latent natural rate therefore relies on an economic law for natural output and preferences, together with a measurement model for recorded output and inflation.
+
+Under the specified systematic rule, a monetary disturbance is its exogenous deviation. Inflationary costs or a higher natural rate can also induce the rule to raise the observed rate. Use the three-equation system's joint restrictions to separate those movements. External events or instruments contribute further information when their timing and exclusion premises identify the rule innovation. The causal monetary response follows that identified intervention.
+
+\section{Price setting and the Phillips curve}
+
+Let a fraction $1-\vartheta$ reset prices each period, independently of history, with $0<\vartheta<1$. Other firms keep their posted nominal price. Under demand elasticity $\epsilon>1$, firm $i$ faces $Y_t(i)=(\frac{P_t(i)}{P_t})^{-\epsilon}Y_t$. A resetting firm therefore chooses a price for a possible sequence of future sales. Discounting each profit contribution by the household's discount factor and the survival probability $\vartheta^j$ makes expected future costs enter today's reset price. Rising anticipated costs can support a higher current markup.
+
+For a reset price $P^*$, write future demand as $(P^*)^{-\epsilon}P_{t+j}^{\epsilon}Y_{t+j}$. Differentiating the corresponding nominal profit with respect to $P^*$ gives a term proportional to $(1-\epsilon)P^*+\epsilon P_{t+j}MC_{t+j}$. Weighting and summing these derivatives yields an optimal price equal to the constant desired markup $\frac{\epsilon}{\epsilon-1}$ times a discounted average of future nominal marginal costs. The averaging weights include demand and discounting because more valuable sales receive more weight in the profit objective.
+
+At a zero-inflation deterministic steady state, the first-order changes in those weighting terms cancel from the ratio defining the optimal price. The log reset price can then be written as a geometrically weighted expectation of future real marginal costs and aggregate price-level changes. Separating its current term from the remaining sum yields the recursion for $q_t=p_t^*-p_t$. This derivation uses the constant reset probability, common demand elasticity, and the stated steady-state normalization. Nonzero trend inflation changes the weights and introduces additional state relationships.
+
+Under constant demand elasticity, the exact price-index relation is
+\begin{equation}\label{eq:16-price-index}
+ P_t^{1-\epsilon}=
+ \vartheta P_{t-1}^{1-\epsilon}
+ +(1-\vartheta)(P_t^\star)^{1-\epsilon},\qquad \epsilon>1.
+\end{equation}
+At first order around zero inflation, $q_t\equiv p_t^\star-p_t=\frac{\vartheta\pi_t}{1-\vartheta}$. A resetting firm considers the possibility that its new price remains in place for several periods. Linearizing its discounted optimal-price condition yields
+\begin{equation}\label{eq:16-reset}
+ q_t=(1-\beta\vartheta)\widehat{mc}_t
+      +\beta\vartheta\E_t(q_{t+1}+\pi_{t+1}),
+\end{equation}
+where real marginal cost is expressed relative to its steady-state markup target. The price index supplies a second relationship. At first order its exact aggregation equation gives $p_t=\vartheta p_{t-1}+(1-\vartheta)p_t^*$. Subtract $p_t$ from the reset price and use $\pi_t=p_t-p_{t-1}$ to get
+\[
+ q_t=p_t^*-p_t=\frac{\vartheta}{1-\vartheta}\pi_t.
+\]
+Substitute this expression and its next-period counterpart into the reset recursion. The future-inflation coefficient is $\beta\vartheta+\beta(1-\vartheta)=\beta$, and the current marginal-cost coefficient is $\frac{(1-\vartheta)(1-\beta\vartheta)}{\vartheta}$. These steps give the forward-looking Phillips curve in marginal-cost units.
+
+Combining this equation with the price-index relation gives
+\begin{equation}\label{eq:16-phillips-mc}
+ \pi_t=\beta\E_t\pi_{t+1}
+       +\lambda\widehat{mc}_t,
+ \qquad \lambda=\frac{(1-\vartheta)(1-\beta\vartheta)}{\vartheta}.
+\end{equation}
+
+The output-gap mapping requires an additional production and labor-supply argument. With common labor markets and linear production, real marginal cost moves with the real wage relative to productivity. Household labor supply gives log real wage equal to $\sigma c_t+\varphi n_t$ plus any stated preference wedge. In the no-capital resource allocation, output and consumption move together and employment tracks output net of productivity. Subtracting the flexible-price allocation leaves $(\sigma+\varphi)x_t$. The Calvo component and this labor-consumption slope multiply to give $\kappa$.
+
+For the common-factor-market, linear-technology baseline, marginal-cost deviations from the flexible-price allocation equal $(\sigma+\varphi)x_t$. Allowing a cost-push wedge $u_t$ gives
+\begin{equation}\label{eq:16-phillips}
+ \pi_t=\beta\E_t\pi_{t+1}+\kappa x_t+u_t,
+ \qquad \kappa=\lambda(\sigma+\varphi)>0.
+\end{equation}
+Firm-specific inputs, capital, wage stickiness, indexation, or a nonzero trend inflation rate change this mapping. The price-adjustment probability cannot be recovered from a fitted Phillips slope without maintaining the remaining structural assumptions. The same estimated $\kappa$ can be compatible with different combinations of price duration and marginal-cost elasticity.
+
+A fitted Phillips slope $\kappa$ therefore identifies a composite parameter under these premises. Fixing utility curvature and labor-supply elasticity maps $\kappa$ into a reset probability, whereas fixing the reset probability maps it into a marginal-cost elasticity; allowing both to vary lets different combinations generate nearly identical inflation--gap dynamics. Wage stickiness, firm-specific inputs, and price indexation alter this mapping further, so identifying structural pricing parameters requires additional observables or external duration evidence.
+
+For welfare analysis, first specify the treatment of the steady-state monopoly markup and the efficient reference allocation. An uncorrected markup can separate natural from efficient output; a maintained subsidy can align them under the corresponding assumptions. Derive a quadratic welfare loss using that reference. The discretionary problem below specifies the policymaker's quadratic objective directly, giving its weights a stated decision interpretation.
+
+\section{A policy rule and local determinacy}
+For likelihood-based comparison across equilibrium regions, \citet{LubikSchorfheide2004} admit both determinate and indeterminate solutions and estimate the propagation of fundamental and sunspot shocks.
+
+
+Close the baseline with a contemporaneous rule
+\begin{equation}\label{eq:16-rule}
+ i_t=\phi_\pi\pi_t+\phi_xx_t+v_t,
+ \qquad \phi_\pi,\phi_x\geq0,
+\end{equation}
+where $v_t$ is an exogenous policy disturbance. There is no interest-rate inertia in this version. Both $x_t$ and $\pi_t$ can jump after news. Given stationary exogenous shocks, a unique bounded rational-expectations solution requires the appropriate two unstable roots in the forward-expectation system.
+
+Remove shocks and solve the Phillips curve for $\E_t\pi_{t+1}=\frac{\pi_t-\kappa x_t}{\beta}$. Insert that expectation and the policy rule into demand, then solve for $\E_tx_{t+1}$. The current-gap coefficient is $1+\frac{\phi_x}{\sigma}+\frac{\kappa}{\sigma\beta}$ and the inflation coefficient is $\frac{\phi_\pi-\frac1\beta}{\sigma}$. Stacking the two expected-future equations forms the forward matrix. Both current endogenous variables are jumps in this compact baseline, which determines the relevant root count.
+
+Ignoring shock terms for the root calculation, write $\E_t(x_{t+1},\pi_{t+1})'=M(x_t,\pi_t)'$, where
+\begin{equation}\label{eq:16-forward-matrix}
+ M=\begin{pmatrix}
+ 1+\frac{\phi_x}{\sigma}+\frac{\kappa}{\sigma\beta}&
+ \frac{\phi_\pi-\frac1\beta}{\sigma}\\
+ -\frac\kappa\beta&\frac1\beta
+ \end{pmatrix}.
+\end{equation}
+Its determinant exceeds one for the stated nonnegative coefficients. The characteristic polynomial evaluated at one is
+\begin{equation}\label{eq:16-polynomial-one}
+ 1-\operatorname{tr}M+\det M
+ =\frac{\kappa(\phi_\pi-1)+(1-\beta)\phi_x}{\sigma\beta}.
+\end{equation}
+For a real two-by-two matrix $M$, having both roots outside the unit circle is equivalent to stability of $M^{-1}$ when it exists. The second-order unit-circle conditions applied to that inverse reduce to $\det M>1$, $1-\operatorname{tr}M+\det M>0$, and $1+\operatorname{tr}M+\det M>0$. In the stated nonnegative-rule domain, $\det M=\frac{1+\frac{\phi_x}{\sigma}}{\beta}+\frac{\kappa\phi_\pi}{\sigma\beta}>1$, and the trace and determinant make the third inequality positive. The remaining inequality is exactly the generalized Taylor condition.
+
+The corresponding unit-circle conditions give the familiar criterion
+\begin{equation}\label{eq:16-taylor}
+ \phi_\pi+\frac{1-\beta}{\kappa}\phi_x>1.
+\end{equation}
+Criterion~\eqref{eq:16-taylor} applies under the specified timing, nonnegative coefficients, and absence of additional endogenous states \citep{Woodford2003}. With $\phi_x=0$, an inflation increase must induce a more than one-for-one nominal-rate response. Other rule timings, interest-rate smoothing, fiscal regimes, and binding constraints require their own determinacy calculation.
+
+On the stated determinate parameter domain, the condition selects a locally unique bounded equilibrium. Estimation restricted to this domain excludes indeterminate equilibria. Welfare evaluation uses the objective and disturbance distribution specified in the policy problem.
+
+\begin{example}[Persistent policy disturbance]\label{example:16-monetary}
+Set $r_t^n=u_t=0$ and let $v_t=\rho v_{t-1}+s_v\varepsilon_t$, with $0\leq\rho<1$. Conjecture $x_t=a v_t$ and $\pi_t=b v_t$. The Phillips curve gives $b=\frac{\kappa a}{1-\beta\rho}$, and the demand equation gives
+\begin{equation}\label{eq:16-shock-solution}
+ D=\sigma(1-\rho)+\phi_x+
+       \frac{\kappa(\phi_\pi-\rho)}{1-\beta\rho},\qquad
+ a=-\frac1D,\qquad
+ b=-\frac{\kappa}{(1-\beta\rho)D}.
+\end{equation}
+The denominator of the persistent monetary-shock solution can also be shown positive under these premises. Multiply it by $1-\beta\rho>0$ and define
+\[
+ F(\rho)=\sigma(1-\rho)(1-\beta\rho)
+ +\phi_x(1-\beta\rho)+\kappa(\phi_\pi-\rho).
+\]
+Its derivative is $-\sigma(1+\beta-2\beta\rho)-\beta\phi_x-\kappa<0$ for $0\leq\rho\leq1$. The determinacy condition gives $F(1)=(1-\beta)\phi_x+\kappa(\phi_\pi-1)>0$. Since $F$ decreases, $F(\rho)>F(1)>0$ for $\rho<1$. Division by the positive factor proves $D>0$ and establishes the negative gap and inflation coefficients for a positive policy disturbance.
+
+Under the determinate baseline $D>0$, so a positive policy disturbance lowers the output gap and inflation. The policy rate response is $(1+\phi_xa+\phi_\pi b)v_t$, combining the disturbance with endogenous feedback.
+\end{example}
+
+For an iid policy disturbance, $D=\sigma+\phi_x+\kappa\phi_\pi$. Inflation and the output gap return to zero after the current date in this deliberately simple model. Persistence in larger estimated models can arise from persistent shocks, interest-rate inertia, habits, capital adjustment, or other state variables. Observing persistence does not identify which channel generated it.
+
+The example also supplies a controlled counterfactual. Changing $\phi_\pi$ changes $a$ and $b$ because agents anticipate the new feedback rule. Reusing the old coefficients and merely changing the policy-rate path would hold private expectations fixed at a rule they no longer face. The distinction is the monetary-policy version of the Lucas critique \citep{Lucas1976}.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{../results/figures/nk_irf.pdf}
+\caption{Calibrated New Keynesian monetary-policy illustration. Responses are generated by the stated teaching model and shock normalization. }\label{fig:16-nk}
+\end{figure}
+
+The observed nominal-rate response can have a different sign from the exogenous rule disturbance in a persistent case. Substitute the solved coefficients into the rule and simplify:
+\begin{equation}\label{eq:16-rev-rate-response}
+ \frac{i_t}{v_t}
+ =\frac{\sigma(1-\rho)(1-\beta\rho)-\kappa\rho}
+ {(1-\beta\rho)D}.
+\end{equation}
+At zero persistence its numerator is $\sigma>0$, whereas as persistence approaches one it turns negative toward $-\kappa<0$. Because a persistent tightening lowers inflation and activity, the anticipated endogenous policy-rate cut can outweigh the direct exogenous increase in the rule, leaving the equilibrium nominal rate lower even as the real-rate path tightens relative to the natural rate. Interpreting a monetary shock therefore requires inspecting the complete equilibrium path rather than the nominal rate's sign alone.
+
+A policy rule defines a regime, whereas a disturbance is a realization within that regime. Changing $\phi_\pi$ or $\phi_x$ alters expected systematic feedback and therefore changes $a$ and $b$, while feeding a new disturbance path at fixed coefficients evaluates a temporary surprise under the existing anticipated rule. Evaluating a permanent change in feedback coefficients always requires re-solving the equilibrium mapping and re-checking determinacy.
+
+Interest-rate inertia carries a past policy rate into the current decision; habits carry past consumption; capital carries earlier investment. Include these states and their equations before testing determinacy. Their enlarged state and jump vectors determine the new root problem.
+
+\section{What identifies monetary-policy parameters?}
+
+Given natural-rate, cost-push, and monetary shock laws, solve output, inflation, and the policy rate jointly. Their contemporaneous movements combine systematic feedback with disturbances. A structural likelihood uses that joint law; external instruments and event evidence identify additional innovation variation under stated information and exclusion assumptions. Those restrictions establish the monetary experiment that a policy-rate regression alone leaves unresolved.
+
+The slope of the Phillips curve can be weakly informed when inflation varies little or when the gap is poorly measured. The natural rate and natural output are latent and can absorb variation attributed elsewhere to shocks or policy. Allowing persistent cost-push shocks can mimic some inflation dynamics otherwise explained by price stickiness. The posterior precision of a Calvo parameter therefore depends on its prior, the marginal-cost mapping, and the disturbance specification as well as the time series.
+
+Measurement equations must connect model units to the data. Quarterly log inflation and a quarterly log nominal rate can be multiplied by four hundred to express annualized percentage rates. A published year-over-year inflation rate uses four quarterly changes and needs a corresponding measurement equation. Output growth is a change in both the gap and natural output, so it cannot be treated as the gap itself. A policy-rate lower bound also changes the likelihood when a linear rule would prescribe infeasible rates.
+
+Larger New Keynesian models introduce capital, wage setting, habits, and investment frictions. \citet{SmetsWouters2007}, for example, estimates a model with real and nominal frictions using several US series; \citet{ChristianoEichenbaumEvans2005} study nominal rigidities and monetary-shock dynamics. These are source-reported research applications. The compact model here supplies a three-equation teaching calibration for mechanisms and identification.
+
+A three-series observation system must define both the latent natural allocation and the recorded quantities. Model output growth equals the change in natural output plus the change in the output gap. An output-gap estimate from a statistical filter is a constructed series with its own uncertainty and need not equal this model's flexible-price gap. If it is used as an additional measurement, its observation equation should explain the mapping and any common data inputs. Treating a generated gap as exact can impose an external identifying restriction much stronger than the raw national-account data.
+
+Inflation measurement also changes the state representation. Quarterly log inflation is $\pi_t=\log P_t-\log P_{t-1}$. Year-over-year log inflation is $\pi_t+\pi_{t-1}+\pi_{t-2}+\pi_{t-3}$. Its likelihood needs those lags or an equivalent state augmentation. Multiplying quarterly inflation by four gives an annualized quarterly rate and is a different statistic from the four-quarter sum. A common factor of one hundred converts log units to approximate percentage units. Noise variances transform by the square of that conversion factor.
+
+Policy-rate measurements require the corresponding maturity and compounding convention. The model's one-period nominal bond Euler equation refers to a rate fixed for that period. A reported annualized policy rate can be mapped into the quarterly log gross rate under a stated convention. A longer-maturity yield additionally depends on expected future short rates and any term premium. Including it as if it were the model's current short rate assigns the wrong observation loading. The measurement choice affects the apparent persistence and identification of monetary disturbances.
+
+Price rigidity and cost-push persistence can generate overlapping inflation patterns. A higher probability of retaining the price reduces endogenous inflation sensitivity to marginal cost in this baseline, and a more persistent cost disturbance sustains inflation through a different channel. Observing inflation alone often leaves those contributions weakly separated. Real-wage or labor-share measurements can discipline marginal cost if their production and wage assumptions are credible. External price-adjustment evidence can supply information about duration. Expectations measurements can add a forward-looking restriction under an explicit survey-error model.
+
+A likelihood with all these measurements imposes a joint law for their disturbances. Correlated measurement errors can absorb some of their common variation. A preference shock can change demand and natural-rate interpretation. A markup disturbance can move inflation and activity in directions similar to other wedges. The identifying argument should state which combinations of measurements and restrictions distinguish the selected parameters. Numerical profiles and moment derivatives locate weak directions within that maintained domain, and prior sensitivity reveals how external assumptions discipline them.
+
+The historical research applications cited in this chapter estimate richer systems with several nominal and real mechanisms. Their estimated policy responses are source-reported findings under their samples and specifications. The companion's three-equation calibration explains the derivation, root conditions, and normalization transparently. Its plotted responses are teaching calculations generated in Python.
+
+Section~\ref{sec:10-irf-matching} uses the solved monetary responses in a controlled two-parameter matching experiment. It fixes shock normalization, cross-horizon covariance, and sampling uncertainty before estimation.
+
+\section{Policy comparisons, welfare, and the lower bound}
+
+Fix the structural shocks, agents' information, and fiscal support before comparing policies. For a regime change, solve the new coefficients and verify determinacy. For an announced temporary intervention, preserve its announcement date and expected duration. Follow expectations as well as the realized instrument path. Two identical rate paths can then represent different experiments when households learned about them at different dates.
+
+Price dispersion and inefficient output gaps both enter the welfare problem. A quadratic loss in inflation and the gap can approximate household welfare under additional assumptions, including the treatment of steady-state monopoly distortions. Its weights should be derived from the relevant model or labeled as a policymaker's objective. Choosing arbitrary weights and calling the resulting rule welfare optimal changes the economic question.
+
+At an effective lower bound, a rule such as $i_t=\max\{\underline i,i_t^{\mathrm{rule}}\}$ is nonlinear. A large negative natural-rate shock can leave the real rate too high even at the lower bound, particularly when inflation expectations fall. The duration of the binding episode and policy promises after exit affect current outcomes. Piecewise or global methods from Chapter~\ref{ch:08} are then needed; a linear impulse response cannot describe all state-dependent effects by rescaling a small shock.
+
+For this discretionary optimization, assume the authority can implement its selected gap through the rate instrument and the lower bound is slack. Suppose the policymaker can select the current output gap after observing $u_t$, takes expected future inflation as given, and minimizes $\tfrac12(\pi_t^2+\omega_xx_t^2)$ with $\omega_x>0$. The Phillips constraint is $\pi_t=\beta\E_t\pi_{t+1}+\kappa x_t+u_t$. Differentiating the constrained current loss with respect to $x_t$ gives
+\begin{equation}\label{eq:16-discretion}
+ \kappa\pi_t+\omega_xx_t=0.
+\end{equation}
+The discretionary policy condition follows by substituting the Phillips constraint into the chosen current loss. Let $a_t=\beta\E_t\pi_{t+1}+u_t$, treated as given by the period policymaker. The objective is $\frac12[(a_t+\kappa x_t)^2+\omega_xx_t^2]$. Its derivative is $\kappa(a_t+\kappa x_t)+\omega_xx_t$, and its second derivative is $\kappa^2+\omega_x>0$. The unique current optimum therefore satisfies $\kappa\pi_t+\omega_xx_t=0$. For the iid disturbance benchmark with zero expected future inflation, substitution gives the stated inflation and gap responses.
+
+Thus a positive cost-push shock confronts the discretionary policymaker with a direct trade-off: stabilizing inflation requires tolerating a negative output gap, with the exact split governed by the objective weight $\omega_x$.
+
+Under an iid cost-push shock and zero expected future inflation, this discretionary optimum yields
+\begin{equation}\label{eq:16-discretion-solution}
+ \pi_t=\frac{\omega_x}{\omega_x+\kappa^2}u_t,\qquad
+ x_t=-\frac{\kappa}{\omega_x+\kappa^2}u_t.
+\end{equation}
+Placing greater weight on output-gap stability allows more inflation and a smaller contraction. When natural-rate shocks are the sole disturbance ($u_t=0$), tracking the natural real rate stabilizes both inflation and the output gap simultaneously; a cost-push shock breaks that divine coincidence.
+
+Commitment changes the optimization because credible promises about future output gaps shift current inflation expectations. However, a policymaker who reoptimizes period by period has an incentive to renege on an earlier promise once expectations are set, so evaluating a commitment plan with a discretionary decision rule alters the equilibrium. Any optimal-policy comparison must therefore specify the loss function, the decision-date information set, and whether future promises bind later policymakers.
+
+In the baseline forward-looking Phillips curve, inflation persistence can inherit serial correlation from the output gap, expected future shocks, or the policy regime, so fitted inflation persistence alone does not prove mechanical price indexation. While adding backward-looking indexation changes propagation and can improve short-run statistical fit, persistent markup shocks generate similar reduced-form dynamics, creating an identification trade-off between structural propagation and shock persistence.
+
+Wage stickiness introduces another nominal distortion and another inflation measure. A policy that stabilizes goods-price inflation may still leave wage dispersion and inefficient labor movements. Habit formation or capital adjustment introduces real state variables that can spread a policy response over time. These extensions change both the economic loss and the number of predetermined variables relevant for determinacy. Their additional decisions and state variables belong in the equilibrium solution \citep{ErcegHendersonLevin2000}.
+
+Forecast performance compares their predictive implications. Identification of internal mechanisms requires variation that distinguishes their economic restrictions. Models with similar inflation forecasts can imply different responses to a change in the policy rule. Useful additional evidence can include wage inflation, labor shares or marginal-cost proxies, expectation measurements, and externally identified policy innovations. Each has its own measurement error and exclusion restrictions. Adding them is valuable when their implications differ across the competing mechanisms, as the moment-derivative reasoning in Chapter~\ref{ch:09} suggests.
+
+If the instrument cannot implement the chosen gap, the feasible set must include that restriction. Commitment also alters the available promises over future paths, making the solution history dependent because current expectations respond to actions pledged for later dates; reusing the discretionary first-order condition in a commitment calculation strips out that intertemporal margin.
+
+For a finite deterministic commitment problem, specify the full disturbance sequence and terminal inflation before choosing the allocation path. Fix a sequence of cost disturbances for dates zero through $T$, a terminal inflation $\pi_{T+1}=0$, and choose all gaps and inflation rates to minimize $\frac12\sum_{t=0}^T\beta^t(\pi_t^2+\omega_xx_t^2)$ subject to $\pi_t-\beta\pi_{t+1}-\kappa x_t-u_t=0$. Attach multiplier $\beta^t\lambda_t$ to each constraint. The gap first-order condition is $\omega_xx_t-\kappa\lambda_t=0$. The inflation condition is $\pi_t+\lambda_t-\lambda_{t-1}=0$, taking $\lambda_{-1}=0$ at the initial commitment date.
+
+Eliminating multipliers gives the history-dependent target
+\begin{equation}\label{eq:16-rev-commitment-target}
+ \kappa\pi_t+\omega_x(x_t-x_{t-1})=0,
+ \qquad x_{-1}=0
+\end{equation}
+for this initialized finite-horizon problem. At the initial date it resembles the discretionary target. At later dates the previous promised gap enters because the authority chose a plan that influenced earlier inflation. The quadratic objective is strictly convex and the constraints are linear, so a feasible stationary solution to its first-order system is the unique optimum. The resulting target implements the optimum of this finite deterministic plan.
+
+A binding lower rate changes feasibility and expectations together. The rule $i_t=\max\{\underline i,i_t^{\mathrm{rule}}\}$ selects regimes based on the endogenous solution. Guessing a binding-date set requires verifying both the equilibrium equations and the inequalities selecting that set. The date at which households learn about the intervention changes current expectations. A perfect-foresight policy path and an unexpected future shock define different information experiments that can share the same realized nominal-rate series. The methods in Chapter~\ref{ch:08} provide the corresponding transition framework.
+
+Under common shocks, a stated objective, and compatible welfare units, first verify local uniqueness of each bounded equilibrium. Then evaluate its complete allocation path or distribution under that objective. Determinacy establishes which equilibrium is being ranked; the loss or welfare functional supplies the ranking. Inflation feedback, cost-push risk, and objective weights jointly determine the stabilization comparison.
+
+\section{Python workshop: coefficients, roots, and interventions}
+
+In the workshop, substitute the iid and persistent monetary-shock coefficients into all three equilibrium equations. Build the forward matrix over a grid of policy coefficients and compare its roots with \eqref{eq:16-taylor} at points separated from equality. Record their distances from the unit circle.
+
+Generate a simulated sample from a stated shock process and measurement system. Estimate a limited set of parameters only after examining moment derivatives or likelihood profiles. Compare a policy disturbance with a natural-rate disturbance that also changes the observed interest rate. Their different output-inflation responses illustrate why the observed policy-rate movement is not itself an identified shock.
+
+Finally compare two determinate policy rules using the same standardized structural innovations and recomputed equilibrium laws. Keep surprise interventions separate from anticipated interventions. If exploring the lower bound, solve the nonlinear regime sequence and check both the equilibrium equations and the inequalities selecting each regime. Label the workshop responses by their calibrated or simulated evidence type.
+
+The workshop can begin with substitution checks requiring no numerical estimation. Compute the analytic coefficients for an iid policy disturbance and verify the demand equation, Phillips curve, and rule at the same shock value. Repeat for persistent shocks using their conditional expectations. Compare the direct observed-rate coefficient with the simplified expression above. These algebraic identities check signs, discount factors, and shock units before an optimizer or posterior is introduced.
+
+A root-grid experiment should retain the distance of each eigenvalue from the unit circle and the parameter domain used. A binary determinacy label can be numerically fragile near a root at one. Test interior positive-margin points against the analytic condition, and treat equality as a boundary requiring its own analysis. Extending the rule to negative coefficients invalidates the reduction that discarded two unit-circle conditions. The general root calculation remains the relevant check for that different domain.
+
+For a policy comparison, use the same standardized disturbance histories and recompute each rule's equilibrium coefficients. Record the announcement date, shock normalization, measurement units, and objective. Compare the complete inflation, gap, and nominal-rate paths under common conditions. If the exercise examines a persistent rule disturbance, interpret nominal-rate responses through endogenous feedback. If it examines a change in systematic coefficients, interpret it as a new regime with reoptimized private expectations.
+
+For an empirical extension, specify the measured variables and inspect derivative directions before releasing a limited parameter vector. Compare prior and likelihood information about price duration and marginal cost, then assess the joint inflation, wage, and gap implications under that measurement law. The observed workshop below applies these checks and preserves its workshop status when the historical fit fails the stated convergence criteria. Fiscal applications next add resource choices and financing to this policy framework.
+
+\input{chapters/ch16/observed_workshop.tex}
+
+\section{Further reading}
+
+\citet{Calvo1983} develops staggered price adjustment, and \citet{ClarRich1999} and \citet{Woodford2003} develop monetary-policy analysis with forward-looking demand and pricing. \citet{ChristianoEichenbaumEvans2005} and \citet{SmetsWouters2007} show how richer nominal and real mechanisms enter quantitative models. \citet{AnSchorfheide2007} discuss their estimation framework.
+
+\section{Exercises}\label{exercises:ch16}
+\begin{exercise}[From reset prices to inflation]\label{ex:16-1}\exercisetag{D}{2}
+Combine \eqref{eq:16-reset} with $q_t=\frac{\vartheta\pi_t}{1-\vartheta}$ to derive \eqref{eq:16-phillips-mc}. Explain which additional restrictions convert marginal cost into an output-gap Phillips curve.
+\end{exercise}
+\begin{exercise}[A monetary disturbance]\label{ex:16-2}\exercisetag{D}{2}
+Derive \eqref{eq:16-shock-solution}. For an iid disturbance, find the contemporaneous responses of the gap, inflation, and nominal rate per unit of $v_t$. Explain why the nominal-rate response differs from one.
+\end{exercise}
+\begin{exercise}[Determinacy and rule timing]\label{ex:16-3}\exercisetag{D}{3}
+Derive the determinant and trace of \eqref{eq:16-forward-matrix} and verify \eqref{eq:16-polynomial-one}. Under the chapter's nonnegative rule coefficients, explain how the unit-circle conditions yield \eqref{eq:16-taylor}. Why must the calculation change if interest-rate inertia is introduced?
+\end{exercise}
+\begin{exercise}[Natural-rate news]\label{ex:16-4}\exercisetag{I}{2}
+Set $u_t=v_t=0$ and let $r_t^n=\rho r_{t-1}^n+s_r\varepsilon_t$. Derive coefficients $x_t=a_r r_t^n$ and $\pi_t=b_r r_t^n$. Compare their signs with the monetary-shock example and explain why observing a rising policy rate does not distinguish these two disturbances.
+\end{exercise}
+
+\begin{exercise}[A Phillips slope and price duration]\label{ex:16-5}\exercisetag{I}{2}
+For $\kappa=\frac{(1-\vartheta)(1-\beta\vartheta)}{\vartheta}(\sigma+\varphi)$ on $0<\vartheta<1$, show that the Calvo component decreases strictly with $\vartheta$. State which quantity is identified by a fitted $\kappa$ when curvature and labor-supply slope are unrestricted. Explain the role of outside duration evidence.
+\end{exercise}
+\begin{exercise}[An observed rate after a persistent disturbance]\label{ex:16-6}\exercisetag{D}{2}
+Derive \eqref{eq:16-rev-rate-response} from the analytic coefficients. Under the stated determinate domain, prove that its numerator is positive at zero persistence and negative as persistence approaches one. Explain how a positive exogenous rule disturbance can coexist with a falling observed nominal rate.
+\end{exercise}
+\begin{exercise}[A commitment target]\label{ex:16-7}\exercisetag{D}{3}
+Derive the multiplier conditions for the finite deterministic commitment problem in the text, including its initial multiplier condition. Eliminate multipliers to obtain \eqref{eq:16-rev-commitment-target}. Compare it with the discretionary target and identify the source of its history dependence.
+\end{exercise}
+\begin{exercise}[Inflation observations]\label{ex:16-8}\exercisetag{D}{2}
+Write the measurement equation for year-over-year log inflation in terms of quarterly inflation and its three lags. Compare it with annualized quarterly inflation. If quarterly inflation is observed with independent error variance $r$, derive the variance and lag-one covariance of the summed four-quarter error and explain the implication for an independent-error likelihood.
+\end{exercise}
+
+\chapteranswers{16}

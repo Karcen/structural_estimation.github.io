@@ -1,0 +1,64 @@
+\Needspace{10\baselineskip}
+\section{Chapter 23: Machine learning surrogates for structural estimation}
+\label{answers:ch23}
+
+\begin{referenceanswer}{23.1}
+Fix the Chapter~\ref{ch:rust-full} cost scaling, transition law, shock scale, discount factor, and definitions of replacement-cycle moments. Generate all 500 design targets with the reference solver and retain its residuals. Standardize inputs and outputs using training statistics; split an independent 100-point test set before fitting the stated network. Compute each moment's error and the aggregate RRMSE with a declared denominator. At the artificial target \(f(11.7,0.094)\), the exact criterion is zero. A surrogate minimizer is assessed by evaluating \(f\) there and comparing both criteria and the weighted moment Jacobian. Report the actual estimate and local error from the retained training seed. The 1\% criterion is a diagnostic to be checked, not an algebraic property of the architecture. Related replacement-cycle moments can be nearly redundant, so inspect rank and weak directions when interpreting parameter recovery.
+\end{referenceanswer}
+
+\begin{referenceanswer}{23.2}
+Close the New Keynesian model by fixing the remaining preference and policy coefficients, shock persistence and variances, measurement equations, and a prior on the stated rectangle. Solve the rational-expectations system and exclude indeterminate or explosive designs using a declared rule. Compute second moments from the stable state covariance Lyapunov equation. The artificial target equals the exact moments at \((0.15,1.5)\). For the summary Gaussian likelihood use
+\[
+\log L(\theta)=-\frac{1}{2(0.01)}
+\|\widehat m-g(\theta)\|^2+\text{constant},
+\]
+when the stated variance means \(0.01I\). Retain the initial design, training seed, chain diagnostics, and 100 selected candidates; evaluate each with the reference model and retrain. Compare the two surrogate posteriors with an exact-model chain under the same prior and likelihood. Report interval changes and exact log-likelihood discrepancies over posterior draws. A stable interval across two rounds can coexist with a missed mode, so add domain exploration and compare the exact target. Numerical intervals depend on the closed specification chosen in the exercise.
+\end{referenceanswer}
+
+\begin{referenceanswer}{23.3}
+Use the same prior, simulated sample, and declared discrepancy scale for the comparison. For 50,000 ABC proposals, sort the simulated-summary discrepancies and select a tolerance corresponding to approximately 500 accepted proposals, handling ties explicitly. ABC targets
+\[
+\pi_\epsilon(\theta\mid\widehat m)\propto
+\pi(\theta)\int K_\epsilon(m-\widehat m)p(m\mid\theta)\,dm.
+\]
+The network from Exercise~\ref{ex:ch23:01} predicts moments, so surrogate MCMC additionally specifies a Gaussian summary likelihood and its covariance; it does not directly estimate a likelihood density. Compute means and empirical 5th and 95th percentiles after the declared chain warm-up, with effective sample sizes. Different targets and tolerance or covariance choices can produce different widths in either direction. With replacement frequency alone, inspect the scalar moment's level curves in the two-parameter space: one scalar moment generally leaves a parameter direction unresolved unless another restriction identifies it. Compare posterior sensitivity along that direction.
+\end{referenceanswer}
+
+\begin{referenceanswer}{23.4}
+For each grid state, maximize
+\[
+u((1.02)a+\exp(z)-a')
++0.96\sum_{z'}P(z'\mid z)V(a',z')
+\]
+over feasible \(a'\in[0,50]\) with positive consumption. Initialize a bounded value vector and iterate to a declared Bellman residual; the residual-to-value bound is the residual divided by \(1-0.96\). Use the same transitions and maximization rule in the neural Bellman loss. Evaluate 200 independently drawn test states with a declared interpolation of the grid reference, checking both value error and greedy-policy feasibility. Compare the 50- and 200-point reference grids with shared test states and seeds, recording runtime, Bellman residuals, and policy errors. Grid refinement changes the reference approximation, while network size and training determine the neural error; the resulting RRMSE and timing are measurements of those choices. No deterministic monotonic ordering follows from grid density alone.
+\end{referenceanswer}
+
+\begin{referenceanswer}{23.5}
+Optimality of \(\widetilde\theta\) and the uniform bound give
+\[
+Q(\widetilde\theta)
+\le\widetilde Q(\widetilde\theta)+\delta
+\le\widetilde Q(\theta^*)+\delta
+\le Q(\theta^*)+2\delta.
+\]
+Quadratic growth therefore implies
+\(\|\widetilde\theta-\theta^*\|\le\sqrt{\frac{2\delta}{c}}\).
+With local strong convexity and a controlled gradient perturbation, the first-order equations can instead yield a parameter bound proportional to derivative error. A uniform value bound alone gives the square-root rate above.
+\end{referenceanswer}
+
+\begin{referenceanswer}{23.6}
+The exact criterion is \(\theta_1^2+10^{-6}\theta_2^2\), minimized at \((0,0)\). The surrogate criterion is \(\theta_1^2+10^{-6}(\theta_2+1)^2\), minimized at \((0,-1)\). The moment error has norm \(10^{-3}\), yet the parameter error has norm 1. The second Jacobian singular value is \(10^{-3}\), which amplifies that moment discrepancy by its reciprocal.
+\end{referenceanswer}
+
+\begin{referenceanswer}{23.7}
+For \(S=\sum_iY_i\), the likelihood factors as
+\(\theta^S(1-\theta)^{N-S}\), so \(S\) is sufficient by factorization. The posterior is
+\(\operatorname{Beta}(a+S,b+N-S)\).
+ABC accepting exactly the observed count reproduces this posterior with exact simulation and a count-based equality kernel. A positive tolerance that admits other counts mixes their likelihood contributions and generally changes the posterior. Summary sufficiency and tolerance approximation are distinct questions.
+\end{referenceanswer}
+
+\begin{referenceanswer}{23.8}
+The setup cost is \(500(2)+1000+100(2)=2200\) seconds. The surrogate pipeline costs \(2200+0.01K\), versus \(2K\) for repeated exact solves. Strict improvement requires \(K>\frac{2200}{1.99}\), so the smallest integer is \(1106\). For posterior sampling also compare effective samples, mixing, failures, compilation, parallelization, and exact-target validation at matched statistical accuracy.
+\end{referenceanswer}
+
+\answerexerciseslink{23}

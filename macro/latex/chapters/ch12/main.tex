@@ -1,0 +1,317 @@
+\chapter{Maximum likelihood and frequentist uncertainty}\label{ch:12}\chaptercode{12}
+
+\lettrine[lines=2]{W}{hen} a researcher proposes a new value for productivity persistence, the equilibrium solution shifts, measurement loadings adjust, initial-state uncertainty moves, and the filter assigns a revised density to the recorded output history. Maximum likelihood scores these complete probability calculations jointly, tying parameter search directly to the observed time series.
+
+The economic solution, observation system, initial law, and numerical evaluation together determine the density of a recorded history. Given those components, maximization finds the best-fitting member of the parameterized family. Repeated samples from a specified data generator reveal the uncertainty of the complete procedure.
+
+\begin{learningobjectives}
+\begin{itemize}
+\item Derive conditional and marginal likelihoods with the required density transformations.
+\item Separate economic feasibility, numerical maximization, and statistical identification.
+\item Construct curvature, sandwich, profile, and bootstrap measures of uncertainty under their relevant assumptions.
+\item Evaluate a fitted model with innovations and predictive performance beyond its optimization criterion.
+\end{itemize}
+\end{learningobjectives}
+
+\section{What probability model is being maximized?}
+
+For the history $y_{1:T}$ under a specified observation experiment, maximum likelihood selects $\widehat\theta\in\argmax_{\Theta}\ell_T(\theta)$ with $\ell_T=\log p_\theta(y_{1:T})$. A random latent initial state is integrated out under its initial law. A conditional likelihood takes an observed initial value or explicitly imposed state as given. Keep that choice fixed when comparing simulation runs or interpreting a historical estimate, since it determines the early predictive densities.
+
+In a structural model the map from $\theta$ to the density often passes through a steady state and an equilibrium solution. Let $s(\theta)$ denote the solved policy coefficients. Then the evaluated criterion is $\ell_T(\theta,s(\theta))$. Differentiation must include the dependence of $s$ on $\theta$. Perturbing parameters with solved coefficients held fixed omits the equilibrium response and generally produces an incorrect score.
+
+The admissible set is economic. Positive variances, feasible steady-state consumption, and a unique stable equilibrium may all be required. An optimizer should receive a clear failure status when a candidate violates those requirements. For indeterminate candidates, specify an equilibrium-selection law in the parameter space before evaluating a likelihood.
+
+Numerical tolerances also enter the calculation. A small steady-state residual can become a large likelihood error over a long sample, especially when measurement noise is small. Evaluate the criterion at tighter solution tolerances near the candidate optimum and compare the change with the likelihood differences used for inference. Precision should be sufficient for the statistical question, measured in criterion units and parameter sensitivity.
+
+\begin{example}[Likelihood with a known initial observation]\label{example:12-ar1}
+Let $y_t=\rho y_{t-1}+\varepsilon_t$, $\varepsilon_t\sim N(0,q)$ independently, and condition on $y_0$. The log likelihood is
+\begin{equation}\label{eq:12-ar1-likelihood}
+ \ell(\rho,q)=-\frac T2\log(2\pi q)
+ -\frac{1}{2q}\sum_{t=1}^T(y_t-\rho y_{t-1})^2.
+\end{equation}
+For $q>0$, differentiate the conditional autoregressive criterion. Define $e_t=y_t-\rho y_{t-1}$ and $S(\rho)=\sum_te_t^2$. Its two score components are
+\begin{equation}\label{eq:12-rev-ar-score}
+ s_\rho=\underbrace{\frac1q\sum_ty_{t-1}e_t}_{\text{persistence score}},
+ \qquad
+ s_q=\underbrace{-\frac{T}{2q}+\frac{S(\rho)}{2q^2}}_{\text{variance score}}.
+\end{equation}
+At an interior maximum the first sets the lagged regressor-residual cross-product to zero and the second matches the innovation variance to the average squared residual. The persistence equation has a unique solution if $\sum_ty_{t-1}^2>0$. If every regressor is zero, this conditional sample supplies no curvature in $\rho$. Positive residual sum of squares is needed for a finite positive variance maximizer.
+
+The variance profile is obtained before optimizing persistence. At every candidate $\rho$ with $S(\rho)>0$, the optimizing variance is $q(\rho)=\frac{S(\rho)}{T}$. Substitution yields
+\[
+ \ell_p(\rho)=-\frac{T}{2}
+ \left[\log(2\pi)+1+\log\frac{S(\rho)}{T}\right].
+\]
+The logarithm is increasing, so maximizing this profile is equivalent to minimizing $S(\rho)$. A compact bound $|\rho|\leq\bar\rho<1$ gives an attained constrained solution. An open stationarity region can have a finite supremum approached at its boundary without an attained maximizer. A numerical endpoint inside the open region then represents a constraint convention that should be visible in the report.
+
+For the interior solution, require positive residual sum of squares and a positive lagged regressor sum of squares.
+\begin{equation}\label{eq:12-ar1-mle}
+ \widehat\rho=\frac{\sum_ty_ty_{t-1}}{\sum_ty_{t-1}^2},\qquad
+ \widehat q=\frac1T\sum_t(y_t-\widehat\rho y_{t-1})^2.
+\end{equation}
+The variance denominator is $T$ because this is the likelihood maximizer. Replacing it by a degrees-of-freedom correction creates a different estimator.
+\end{example}
+
+If $y_0$ is drawn from the stationary distribution, the marginal likelihood includes $-\frac12[\log\frac{2\pi q}{1-\rho^2}+\frac{y_0^2(1-\rho^2)}{q}]$ for $|\rho|<1$. This term depends on both parameters, so the exact stationary maximizer generally differs from \eqref{eq:12-ar1-mle}. The difference can be consequential with a short sample or persistence near one.
+
+The analytic example supplies a check for a numerical optimizer and a state-space implementation. A program that disagrees with the conditional closed form should first be checked for intercepts, sample indexing, variance definitions, and initial conditions. Align likelihood conventions before comparing the numerical and analytical results.
+
+A complete likelihood distinguishes a random initial state from an initial observation. In a latent-state model, conditioning on an observed initial output release leaves a conditional distribution over capital and productivity. That uncertainty must be integrated under the conditional initial distribution. In the fully observed autoregressive example, conditioning on $y_0$ fixes the entire initial scalar state. Applying the conditional closed-form estimator to a noisy measurement model would replace an integration problem with an unjustified known-state assumption. The analytic benchmark is useful precisely because its information convention is explicit.
+
+The score also reveals the effect of a stationary initial density. Its log contribution is
+\[
+ -\frac12\log\left(\frac{2\pi q}{1-\rho^2}\right)
+ -\frac{y_0^2(1-\rho^2)}{2q}.
+\]
+Differentiation with respect to $\rho$ adds $-\frac{\rho}{1-\rho^2}+\frac{\rho y_0^2}{q}$ to the conditional persistence score. Differentiation with respect to $q$ adds $-\frac1{2q}+\frac{y_0^2(1-\rho^2)}{2q^2}$. These terms show explicitly why a stationary initial observation changes the finite-sample optimum. In a short highly persistent sample, its information can be material.
+
+For an interior stable parameter and sufficient mixing, the effect of a fixed number of initial-density terms becomes small relative to the long-sample criterion. A local-to-unit-root sequence or an initial condition whose scale grows with sample length defines a different asymptotic experiment.
+
+When a macroeconomic likelihood selects only part of the available record, its marginal density describes those selected observations. The reduced information can leave a disturbance scale to absorb variation from several sources. In the GDP application, Chapter~\ref{ch:15} specifies the observed series, fixed coefficients, and measurement law before interpreting shock estimates. Those choices determine the probability experiment the likelihood fits.
+
+\section{Inverting a structural model requires a Jacobian}
+
+The static fiscal model in Chapter~\ref{ch:09} has an invertible map from $(y,G)$, with $y>G>0$, to productivity $A$ and a preference shifter $\eta$:
+\begin{equation}\label{eq:12-fiscal-inverse}
+ A=y^{1-a}(y-G)^a,\qquad
+ \eta=\frac{G}{\gamma(y-G)},\qquad a=\frac1{1+\psi}.
+\end{equation}
+If shocks have independent densities $f_A$ and $f_\eta$, the density of observations is
+\begin{equation}\label{eq:12-fiscal-density}
+ p(y,G\mid\psi,\gamma)
+ =f_A(A)f_\eta(\eta)
+ \left|\det\frac{\partial(A,\eta)}{\partial(y,G)}\right|.
+\end{equation}
+Multiplying the shock densities alone assigns a density on shock coordinates rather than on the data coordinates of output and spending; the local change in volume between those two coordinate systems supplies the Jacobian determinant.
+
+Write the two-by-two determinant to derive the density transformation. With $c=y-G$ and $a=\frac1{1+\psi}$, differentiate $\log A=(1-a)\log y+a\log c$. This gives $A_y=A(\frac{1-a}{y}+\frac{a}{c})$ and $A_G=-\frac{aA}{c}$. Differentiating $\eta=\frac{G}{\gamma c}$ gives $\eta_y=-\frac{G}{\gamma c^2}$ and $\eta_G=\frac{y}{\gamma c^2}$. Consequently,
+\begin{align*}
+ A_y\eta_G-A_G\eta_y
+ &=\frac{A}{\gamma c^2}
+ \left[(1-a)+\frac{ay}{c}-\frac{aG}{c}\right]\\
+ &=\frac{A}{\gamma c^2}\big[(1-a)+a\big]
+ =\frac{A}{\gamma c^2}.
+\end{align*}
+The determinant is positive on $y>G>0$ and $\gamma>0$. Its absolute value therefore equals this expression. The cancellation uses $y-G=c$ and depends on retaining both inverse-map derivatives.
+
+To compute it, let $c=y-G$. The derivatives are $A_y=A[\frac{1-a}{y}+\frac ac]$, $A_G=-\frac{aA}{c}$, $\eta_y=-\frac{G}{\gamma c^2}$, and $\eta_G=\frac{y}{\gamma c^2}$. Therefore
+\begin{equation}\label{eq:12-fiscal-jacobian}
+ \left|\det\frac{\partial(A,\eta)}{\partial(y,G)}\right|
+ =\frac{A}{\gamma(y-G)^2}.
+\end{equation}
+This factor depends on the parameters through $A$ and $\gamma$. Omitting it generally changes the estimate. If the primitive disturbances are $\log A$ and $\log\eta$, the additional factors $\frac1A$ and $\frac1\eta$ reduce the determinant to $\frac{1}{G(y-G)}$. The correct formula depends on which primitive random variables the specified densities describe.
+
+For a one-to-one, parameter-independent data transformation, the Jacobian contributes a known data factor and leaves the likelihood maximizer unchanged. A parameter-dependent normalization or noninvertible filter changes that argument. Specify the transformation, its support, and its retained information before constructing the density.
+
+If primitive shocks are logarithms, the chain rule for Jacobians gives
+\[
+ \left|\det\frac{\partial(\log A,\log\eta)}{\partial(y,G)}\right|
+ =\frac{1}{A\eta}\frac{A}{\gamma c^2}
+ =\frac{1}{Gc}.
+\]
+In log-shock coordinates, the parameter-independent determinant multiplies density arguments $\log A$ and $\log\eta$ that depend on the structural parameters. The likelihood therefore retains that dependence. A useful implementation computes the same observation density using level-shock densities with their transformed normalizing factors and using log-shock densities directly. Their agreement checks a complete change of measure.
+
+A parameter reparameterization and an observation transformation enter the likelihood differently. If $\theta=h(v)$ is a one-to-one parameter map, the likelihood as a function of $v$ is simply $p(y\mid h(v))$. No parameter Jacobian is added to a maximum-likelihood objective because the observations have not changed coordinates. For an observation map $z=f(y)$ with inverse $y=f^{-1}(z)$, the density in $z$ includes $|\det Df^{-1}(z)|$. If that factor is parameter independent, it shifts every candidate log likelihood by the same data constant and preserves the maximizer.
+
+Model comparison needs the same observation measure. A log likelihood for log output and a log likelihood for output levels represent the same probability model in different data-volume units and differ by the logging Jacobian. Comparing their raw maxima as if they were densities on the same coordinates creates a meaningless score difference. Converting both to a common measure restores the valid comparison. A noninvertible data filter creates a different observation experiment whose likelihood cannot be obtained by a one-to-one determinant alone.
+
+The exact fiscal inverse is defined on $y>G>0$. Under that observation model, records outside the domain have zero probability. Accounting noise can extend the support through an explicitly different measurement equation. Specify that extension before estimation. The full recorded sample then enters the density under the chosen measurement assumptions and parameter interpretation.
+
+\section{Finding and checking a maximum}
+
+For interior positive variance and stable scalar persistence, the coordinates $q=\exp v$ and $\rho=\tanh r$ impose those restrictions directly. A triangular factor with positive diagonal supplies a multivariate covariance parameterization. At each proposal, the economic solution establishes equilibrium existence and uniqueness on that support. Observable-law comparisons then establish which parameters the data can identify.
+
+A practical maximization uses several dispersed starting values and records the final criterion, gradient, and termination reason for each. Similar criterion values with different parameters suggest a ridge; lower repeated optima can indicate multiple peaks. A success flag records the optimizer's stopping rule; dispersed starts and criterion comparisons assess alternative maxima. Inspect profiles for economically influential parameters and verify the likelihood at nearby feasible points.
+
+Derivative checks should compare independent calculations. Analytic or automatic derivatives can be compared with finite differences at several interior points, including near the final estimate. Central differences have truncation error at large steps and cancellation error at very small steps. At determinacy boundaries, across steady-state branches, or under nonsmooth penalties, a software-generated derivative can lack the differentiability premise of the score calculation. Such features should be handled explicitly in the parameter domain and inference method.
+
+For a transformed coordinate $v$, the Hessian at a stationary point transforms by the Jacobian of $\theta(v)$. Away from a stationary point, extra terms involving the score appear. Consequently, transforming a reported Hessian as though the gradient were zero is unreliable when maximization has not converged. Always evaluate curvature at the verified candidate maximum in the coordinates used for uncertainty reporting \citep{NocedalWright2006}.
+
+Let $s_t(\theta)=\frac{\partial\log p_\theta(y_t\mid y_{1:t-1})}{\partial\theta}$. Under correct specification, interior identification, differentiability, and suitable time-series regularity,
+\begin{equation}\label{eq:12-asymptotic}
+ \sqrt T(\widehat\theta-\theta_0)\Rightarrow
+ N(0,\mathcal I^{-1}),
+\end{equation}
+where $\mathcal I$ is information per observation. The score is a martingale difference under the model, and the expected negative Hessian equals the score covariance under the information identity. The observed negative Hessian $-\frac{\partial^2\ell_T(\widehat\theta)}{\partial\theta\partial\theta'}$ therefore estimates total information. Its inverse already estimates the covariance of $\widehat\theta$; it should not be divided by $T$ again.
+
+For a policy quantity $\tau(\theta)$, the delta method gives
+\begin{equation}\label{eq:12-delta}
+ \Var(\widehat\tau)\approx
+ \nabla\tau(\widehat\theta)'
+ \widehat{\Var}(\widehat\theta)
+ \nabla\tau(\widehat\theta).
+\end{equation}
+This approximation follows the local slope of the counterfactual. Strong curvature, ratios with small denominators, and policy regime switches can make it inadequate. Recomputing the economic experiment over parameter draws or bootstrap estimates can expose those nonlinearities.
+
+For a misspecified Gaussian quasi-likelihood satisfying the extremum-estimation regularity conditions, the estimator converges to its pseudo-true parameter \citep{White1982}. Write $H=-\plim T^{-1}\partial^2\ell_T$ and let $J$ be the long-run covariance of the score. The scaled-error covariance is then $H^{-1}JH^{-1}$, with sample covariance divided by $T$. The sandwich estimates dispersion around this pseudo-true target within the maintained structural family.
+
+The full structural score includes equilibrium derivatives. Suppose $F(s,\theta)=0$ defines a differentiable equilibrium coefficient vector and $F_s$ is nonsingular at the candidate parameter. Implicit differentiation gives $s_\theta=-F_s^{-1}F_\theta$. For an evaluated log likelihood $L(\theta,s)$, the total derivative is
+\begin{equation}\label{eq:12-rev-total-score}
+ \frac{d\ell}{d\theta'}
+ =\underbrace{L_\theta}_{\text{direct density effect}}
+ -\underbrace{L_sF_s^{-1}F_\theta}_{\text{equilibrium response}}.
+\end{equation}
+A finite-difference score that resolves the equilibrium at every perturbed parameter includes both terms. A derivative calculation holding coefficients fixed includes only the first. An accurate likelihood level can coexist with materially inaccurate standard errors or optimizer directions when this derivative pathway is omitted.
+
+For a smooth one-to-one parameter transformation $\theta=h(v)$ with Jacobian $J$, the score is $s_v=J's_\theta$. The Hessian is
+\[
+ H_v=J'H_\theta J+
+ \sum_j s_{\theta,j}\frac{\partial^2 h_j}{\partial v\partial v'}.
+\]
+At a verified interior stationary point the score terms vanish. Away from that point they remain, explaining why an unconverged Hessian cannot be transformed using only $J'H_\theta J$. The transformed coordinate also changes the gradient's numerical units, so a common absolute gradient tolerance can mean different precision for persistence and log innovation scales.
+
+The information identity follows from differentiating an integrated density under conditions allowing differentiation and integration to interchange. A conditional density integrates to one for every past history. Its first derivative therefore gives a conditional mean-zero score. A second derivative gives the conditional expectation of the Hessian plus the score outer product equal to zero. Scores at different dates are uncorrelated under correct specification because the later score has conditional mean zero given the earlier history. The total information is then the sum of their conditional variances in expectation. These steps locate the support, smoothness, and integrability assumptions needed for the usual curvature formula.
+
+For the fully observed stationary Gaussian autoregression, one-period score components are $\frac{y_{t-1}\varepsilon_t}{q}$ and $\frac{\varepsilon_t^2-q}{2q^2}$. Independence and Gaussian moments give
+\begin{equation}\label{eq:12-rev-ar-information}
+ \mathcal I(\rho,q)=
+ \begin{pmatrix}
+ \frac{1}{1-\rho^2}&0\\
+ 0&\frac{1}{2q^2}
+ \end{pmatrix}.
+\end{equation}
+The cross term vanishes because the innovation has zero third centered moment and is independent of the lagged state. This is information per observation under the maintained stable interior model. Multiplying by $T$ approximates total information, and inverting that total gives the covariance scale of the estimator.
+
+A numerical approximation to the likelihood can be translated into a bound on the maximized criterion. Suppose $|\widetilde\ell(\theta)-\ell(\theta)|\leq\epsilon$ uniformly over a declared feasible set, and $\widetilde\theta$ maximizes the approximate criterion. If $\widehat\theta$ maximizes the exact criterion, then
+\[
+ \ell(\widehat\theta)-\ell(\widetilde\theta)
+ \leq[\ell(\widehat\theta)-\widetilde\ell(\widehat\theta)]
+ +[\widetilde\ell(\widetilde\theta)-\ell(\widetilde\theta)]
+ \leq2\epsilon.
+\]
+The middle maximization inequality supplies the omitted nonpositive term. If the negative log likelihood is strongly convex with curvature at least $m>0$ on the relevant region, its loss bounds squared parameter distance by $\frac{m}{2}\|\widetilde\theta-\widehat\theta\|^2$. The parameter error is then at most $2\sqrt{\frac{\epsilon}{m}}$. A flat ridge has small $m$ and can amplify a small criterion error into a large coordinate change.
+
+Given the local curvature and regularity conditions behind the bound, reducing the numerical discrepancy $\epsilon$ tightens the parameter bound. A bounded policy gradient converts it into policy units. Recompute the fitted likelihood and policy under tighter equilibrium and covariance tolerances, then compare their movement with the reported sampling or decision scale. A genuinely equivalent parameter direction remains unresolved because its population criterion supplies no curvature.
+
+\section{Profiles, boundaries, and bootstrap inference}
+
+For a scalar parameter $a$, the profile likelihood reoptimizes all nuisance parameters at each proposed value. Under regular conditions, a likelihood-ratio confidence set satisfies
+\begin{equation}\label{eq:12-profile}
+ 2[\ell_T(\widehat\theta)-\ell_p(a)]\leq\chi^2_{1,1-\alpha}.
+\end{equation}
+The set can be asymmetric or disconnected. Its shape often communicates uncertainty better than a symmetric standard error when persistence and shock variance offset one another. A likelihood slice with nuisance parameters fixed at their estimates is not a profile and can understate that uncertainty.
+
+A regular interior likelihood-ratio approximation requires identified nuisance parameters under the null. Consider the stationary latent process $z_t=\rho z_{t-1}+s\varepsilon_t$. Under $s=0$ its state is identically zero, leaving $\rho$ absent from the observation law. The alternative adds a boundary variance and a persistence that the null cannot identify. This parameterization therefore falls outside the ordinary interior chi-square theorem. Zero variances, unit roots, and determinacy boundaries need their corresponding inference argument before restrictions are counted.
+
+A bootstrap for such a null needs a reference experiment justified for the nonregular statistic. Merely simulating at the unrestricted estimate imposes a positive shock scale and creates a different null distribution. A maintained-null simulation can retain the boundary law, and its optimization over nuisance persistence under the alternative must match the statistic used on observed data. Select a bootstrap theory and design appropriate to this nonregular experiment. The stable interior bootstrap exercise uses the null model and optimization design specified in its statement.
+
+For a parametric bootstrap, specify the null observation law, statistic, and complete estimation procedure. Boundary problems require a design that reproduces their constrained null experiment.
+
+A parametric bootstrap for a maintained interior model simulates complete datasets at the fitted parameter, applies the same observation transformation and initial-state convention, and reestimates each dataset with the original constraints. It should record failed optimizations as well as successful replications. Dropping hard samples without explanation can bias the reported distribution. A residual or block bootstrap answers a different question and requires assumptions about dependence and the validity of resampled disturbances.
+
+Let $p_0$ be the true observation law and $p_\theta$ the maintained family. Use the usual extremum regularity conditions and a unique population optimum for the convergence claim. For an independent-observation illustration, maximizing the expected log likelihood is equivalent to minimizing
+\begin{equation}\label{eq:12-kl}
+ \E_0\left[\log\frac{p_0(y)}{p_\theta(y)}\right].
+\end{equation}
+The term involving $p_0$ does not depend on $\theta$. Under these premises, a misspecified maximum-likelihood estimator converges to the model distribution closest in this expected log-score sense. In a time series, the corresponding target uses conditional predictive densities and the dependence structure. Its parameter is a property of the maintained approximation to the data law.
+
+An economic parameter at that target need not equal the underlying economy's preference or technology parameter. Suppose the maintained model allows only technology disturbances and the data-generating economy also has changing utilization. The estimated technology innovation can absorb utilization variation because that is the only channel available to explain the observations. A sandwich covariance describes dispersion around the pseudo-true estimate. Structural interpretation additionally requires the economic identifying restrictions.
+
+This perspective helps interpret model comparison. The maximized likelihood measures in-sample fit within the allowed family. Adding shocks, error processes, or parameters expands that family and can increase this fit mechanically. Information criteria apply explicit penalties under stated approximation arguments. Predictive evaluation measures the probability that the fitted density assigns to observations reserved from estimation. Policy-invariance assessment uses the intervention and primitive-stability premises specified for the counterfactual. The evaluation criterion should match the intended use of the model.
+
+A profile likelihood has a local curvature that can be obtained from the joint quadratic expansion. Partition the parameter into a scalar $a$ and nuisance vector $\lambda$. Let the negative Hessian at the maximum be $H=\left(\begin{smallmatrix}H_{aa}&H_{a\lambda}\\H_{\lambda a}&H_{\lambda\lambda}\end{smallmatrix}\right)$, with a positive-definite nuisance block. For fixed $\Delta a$, nuisance maximization gives $\Delta\lambda^\star=-H_{\lambda\lambda}^{-1}H_{\lambda a}\Delta a$. Substitution leaves curvature
+\[
+ H_{a\cdot\lambda}=H_{aa}-H_{a\lambda}H_{\lambda\lambda}^{-1}H_{\lambda a}.
+\]
+The profile therefore reflects nuisance compensation. The likelihood slice uses $H_{aa}$ and generally supplies a narrower quadratic interval. A large difference between these curvatures indicates an economically relevant confounding direction that deserves interpretation.
+
+A confidence set based on a regular likelihood ratio is invariant to smooth one-to-one parameter transformations. The set is defined by likelihood differences at the same fitted observation laws, so mapping its points changes only their coordinates. A symmetric Wald interval uses a linear approximation in the reported coordinate and can have different endpoints after nonlinear transformation. For persistence near one or a positive innovation scale near zero, a profile or transformed interval can communicate support and asymmetry more directly than a symmetric interval in levels.
+
+A parametric bootstrap is an additional sampling experiment. For a maintained interior model, retain the fitted parameter, initialization convention, missingness pattern, measurement transformation, sample length, and estimator settings. Generate each complete synthetic sample under that law and apply the same estimation procedure. The statistic can be a parameter estimate, a standardized estimator, a likelihood ratio under a specified null, or a nonlinear policy functional. Each choice has its own reference distribution. A histogram of raw estimates cannot automatically be used as a likelihood-ratio critical value.
+
+The number of bootstrap replications controls a separate Monte Carlo uncertainty. If $B$ independent replications estimate a rejection or coverage probability $p$, the binomial standard error is $\sqrt{\frac{p(1-p)}{B}}$. A reported coverage close to a nominal level therefore needs its simulation uncertainty. If some replications fail to produce a reliable estimate, their number and failure mechanism must be retained. Recomputing them with the original model and more robust numerical settings can improve reliability. Deleting them changes the sample of statistical experiments being summarized.
+
+Under misspecification, the probability limit can be described as an expected predictive log-score optimum. For a simple scalar illustration, suppose the maintained family is $N(\mu,q)$ and the true observations have finite mean $m$ and variance $v>0$. Their expected Gaussian negative log likelihood, up to a constant, is
+\[
+ \frac12\log q+\frac{v+(m-\mu)^2}{2q}.
+\]
+Minimization first gives $\mu=m$ and then $q=v$. For a non-Gaussian law with the stated finite moments, this target matches its first two moments. The information identity for the Gaussian model can fail because the score variance involves the true fourth moment. A sandwich covariance addresses that sampling discrepancy under its regularity conditions.
+
+Within a restricted structural family, means and covariances share cross-equation restrictions. The pseudo-true parameter balances their departures from the data, and unmodeled measurement variation can enter the available disturbance channel. Numerical precision describes that fitted member under the chosen score. To interpret its policy effect, specify the mechanism and invariance conditions before solving the intervention.
+
+\section{Nested solution and constrained estimation}
+
+In nested estimation, each parameter proposal first enters the equilibrium solver and then the observation density. Nearby accepted solutions can initialize the next steady-state or coefficient calculation. Verify the current equilibrium and branch before evaluating its likelihood. This sequence uses warm starts to reduce computational work while preserving the model associated with each proposal.
+
+An alternative treats equilibrium coefficients or allocations as optimization variables and imposes their defining equations as constraints. This mathematical-programming formulation changes the numerical arrangement without changing the statistical criterion when constraints are satisfied exactly \citep{SuJudd2012}. An approximate equilibrium fit is a different estimator unless its error is controlled relative to the statistical scale. Report constraint residuals in economic units to assess their effect on the likelihood.
+
+The two approaches offer independent checks on small models. A nested and a constrained implementation should agree on the maximized criterion and economic solution under the same parameter domain and initial conditions. Disagreement can expose derivative errors, loose constraints, or local optimization failures. Sparsity, the number of dates, and equilibrium-solution cost determine the computational comparison.
+
+Standardized innovations assess the conditional distribution that the likelihood claims to describe. Serial correlation suggests missing dynamics; systematic changes in their variance suggest unmodeled volatility; large asymmetries or tails question Gaussianity. These are comparisons with the model's observation law. A small raw forecast error can be consistent with poor density forecasts if the model routinely reports too much or too little uncertainty.
+
+Predictive evaluation should preserve time order. Estimate the model using an initial sample, then forecast or score later observations using only information available before each forecast. Declare whether parameters remain fixed or are reestimated on an expanding window. A smoothed state estimated from the full sample cannot be substituted for a real-time filtered state in this exercise. Data revisions and changes in measurement definitions can also alter what was knowable at the forecast date.
+
+For structural interpretation, examine untargeted economic implications. A likelihood that fits output growth with a large measurement-error variance may have learned little about technology. Average persistence can be matched under an implausible division of variation between spending and productivity shocks. The interpretation rests on those latent restrictions as well as the overall density score.
+
+Consistency of an extremum estimator also separates population and numerical premises. On a compact parameter set, suppose the average criterion converges uniformly in probability to a continuous function with a unique maximum at $\theta_0$. Suppose the achieved criterion lies within $o_p(1)$ of the maximum on that average scale. For any neighborhood of $\theta_0$, continuity and compactness give a strictly positive gap between the population maximum and the largest value outside that neighborhood. Uniform convergence and approximate maximization then make selection outside the neighborhood increasingly unlikely. This is the basic consistency argument in \citet{NeweyMcFadden1994}.
+
+An optimizer can stop at a local maximum whose average criterion remains separated from the global maximum. It can also stop in a flat region where parameters are unstable and criterion differences are tiny. Multiple starts, analytic benchmarks, profiles, and independent reevaluation address different parts of this problem. A report should identify which comparison supports the candidate optimum, its domain, and the accuracy of the equilibrium and density calculations.
+
+A constrained formulation must reproduce the same economic equations. If policy coefficients $s$ are variables and $F(s,\theta)=0$ is imposed exactly, maximizing $L(\theta,s)$ over that constraint set is equivalent to the nested problem when each $\theta$ has the same specified unique $s(\theta)$. Multiple branches require an equilibrium-selection rule in either formulation. Finite constraint tolerances permit approximate allocations. Their effect on the criterion follows through the sensitivity of the measurement law to those allocations, so a generic feasibility norm needs translation into economic and likelihood units.
+
+Likelihood assessment starts with standardized innovations under the fitted model. For a Cholesky factor $F_t=L_tL_t'$, define $z_t=L_t^{-1}e_t$. With known correct parameters and Gaussianity, these vectors have independent standard normal coordinates across dates. Estimated parameters change their finite-sample distribution, and a parametric simulation can reproduce that estimation effect. Serial correlation, changing dispersion, and tail discrepancies address different restrictions in the fitted predictive law.
+
+For a held-out comparison, give every model the same target, data revision, evaluation dates, and scoring rule. Squared error evaluates the conditional mean, and a density score evaluates location together with dispersion. Carry both comparisons through the common sample split used by the GDP example. Their results answer the predictive question attached to each score.
+
+\section{Python workshop: a reproducible recovery study}
+
+Begin the workshop with the conditional autoregressive likelihood and compare its numerical maximum with \eqref{eq:12-ar1-mle}. On the same sample, evaluate the stationary likelihood using its specified initial distribution. Repeated simulations at known parameters then show how initialization affects the comparison as persistence and sample length change. The known data generator makes this a direct assessment of the likelihood calculation.
+
+Next use the state-space likelihood from Chapter~\ref{ch:11} for an RBC simulation. At each candidate parameter, rebuild the equilibrium solution and stationary covariance. Estimate the shock-parameter vector specified for the experiment, with weakly informed structural inputs externally fixed. Use several starting points, calculate profiles, and compare curvature intervals with a parametric-bootstrap distribution. Assess bias and interval coverage across repeated simulated samples with reported Monte Carlo uncertainty.
+
+For an observed-data extension, save the data source, vintage, transformations, fixed measurement-error assumptions, and estimation dates alongside the result. The selected output-growth series and fixed measurement assumptions define a restricted observed-data likelihood for this application.
+
+The workshop's first phase can be verified using exact sums. Save the conditional autoregressive residual sum of squares, regressor sum of squares, closed-form estimates, numerical estimates, gradients, and objective differences. A discrepancy can then be traced to the probability convention or the optimization. Reevaluate the numerical candidate using the same closed-form density and the same included dates. The comparison checks the finite-sample maximized criterion under matched likelihood conventions.
+
+The second phase extends the experiment to the structural state-space likelihood. At each parameter proposal, rebuild the steady state and policy coefficients, compute the initial covariance, and run the filter with the retained observation mask. Compare likelihoods under tighter numerical tolerances near the optimum and at profile points. A profile is meaningful only if nuisance optimization is reliable at each fixed target value. Its numerical failure can otherwise create artificial gaps or peaks that resemble economic exclusion.
+
+For a policy quantity, recompute the full intervention at each bootstrap estimate or parameter draw used for its uncertainty. Keep the reform's financing rule and information assumptions fixed across these evaluations. If a draw produces an undefined equilibrium under that reform, record its domain failure and determine what the intended policy question permits. Silent deletion would condition the reported policy distribution on successful counterfactual solution. The estimate, the inferential procedure, and the economic experiment therefore remain connected through explicit admissibility and measurement rules.
+
+Likelihood-ratio calculations are also sensitive to numerical error in constrained maxima. Suppose the exact unrestricted and restricted maximum values are approximated with errors bounded by $\epsilon$ each. Their difference has error at most $2\epsilon$, and the twice-log-likelihood ratio has error at most $4\epsilon$. If an economic conclusion depends on a statistic close to its critical value, that error can be material. A tighter check at both maxima is more informative than a general optimizer tolerance reported in parameter units. Profiles need the same check at every candidate value used to define their endpoints.
+
+The scale of the objective changes optimization reports without changing its exact maximizer. Dividing the total log likelihood by $T$ divides its gradient and Hessian by $T$. The inverse Hessian of the average criterion estimates the inverse information per observation, and a covariance calculation then divides by $T$. The inverse Hessian of the total criterion already has the estimator covariance scale. A software report should state which objective was optimized. Otherwise the same derivative matrix can be interpreted with an erroneous extra sample-size factor.
+
+The score covariance requires a dependence model when the likelihood is used as a quasi-likelihood. Under a correctly specified conditional density its score is a martingale difference, and cross-date score covariances vanish. Under misspecification, a score can have serial dependence. The sandwich middle matrix is then the long-run covariance of the score, including lagged terms. Using only the contemporaneous outer product can understate or overstate dispersion around the pseudo-true target. A dependence-aware estimator or a justified block resampling procedure addresses this sampling issue without altering the structural mechanism assumed by the fitted model.
+
+A long-run policy quantity can amplify an otherwise regular parameter uncertainty. For a scalar response sum $\tau=\frac{s}{1-\rho}$ with $\rho<1$, the derivatives are $\frac{\partial\tau}{\partial s}=\frac1{1-\rho}$ and $\frac{\partial\tau}{\partial\rho}=\frac{s}{(1-\rho)^2}$. Near high persistence, the second derivative magnitude makes persistence uncertainty particularly influential. The delta variance includes covariance between persistence and scale estimates, which can offset or reinforce their separate contributions. Applying standard errors to each coordinate independently and adding response ranges misses that covariance and the functional's curvature.
+
+For a counterfactual defined on the retained parameter domain, assume a reliable constrained optimizer and a nonzero policy gradient under the usual interior likelihood-ratio conditions. If the target changes discontinuously across policy regimes, the inference problem must respect that domain change. Maximize the likelihood subject to $\tau(\theta)=t$ at each candidate $t$ to profile the policy target. This follows the economically relevant nuisance adjustments and can reveal a well-constrained multiplier along a ridge of individual parameter values.
+
+Forecast comparisons should also preserve the fitted-state uncertainty. A one-step density forecast integrates the latent state conditional on the training history. Substituting a single smoothed state obtained using held-out observations leaks future information and can improve apparent performance. Substituting a single filtered mean without its covariance omits state uncertainty and can create excessively concentrated predictive densities. The Kalman predictive likelihood uses both mean and covariance and offers a direct way to maintain the declared forecast experiment.
+
+At the end of estimation, the point estimate refers to a maximized observation density on a stated domain. Its interval comes from the chosen curvature, sandwich, profile, or resampling procedure. The policy effect comes from the solved intervention under its invariance assumptions. Independent density checks and tolerance comparisons establish the numerical accuracy in the units relevant to those claims.
+
+\input{chapters/ch12/teaching_figure.tex}
+
+\section{Further reading}
+
+\citet{NeweyMcFadden1994} provide the general extremum-estimation framework. \citet{White1982} treats maximum likelihood under misspecification. \citet{Hamilton1994} develops time-series likelihood methods, and \citet{AnSchorfheide2007} connect them to estimated macroeconomic equilibrium models. \citet{NocedalWright2006} are useful for checking the numerical optimization on which these estimators depend.
+
+\section{Exercises}\label{exercises:ch12}
+\begin{exercise}[Conditional maximum likelihood]\label{ex:12-1}\exercisetag{D}{2}
+Derive \eqref{eq:12-ar1-mle} and the profile log likelihood for $\rho$. State conditions under which the formulas describe an interior finite maximum, and explain the change when stationarity is imposed.
+\end{exercise}
+\begin{exercise}[Density transformation]\label{ex:12-2}\exercisetag{D}{2}
+Compute the determinant in \eqref{eq:12-fiscal-jacobian}. If the primitive density is specified for $(\log A,\log\eta)$, derive the density of $(y,G)$ and explain which part of its Jacobian depends on $\psi$ and $\gamma$.
+\end{exercise}
+\begin{exercise}[Information and transformations]\label{ex:12-3}\exercisetag{D}{1}
+Suppose $v\in\R$, $q=e^v$, and an interior estimate has variance estimate $V_v$. Give the delta-method variance of $\widehat q$ and a positive confidence interval obtained by transforming a symmetric interval for $v$. Why do these two intervals generally differ?
+\end{exercise}
+\begin{exercise}[Bootstrap design]\label{ex:12-4}\exercisetag{C}{2}
+A researcher estimates shock persistence using stationary Kalman initialization and runs a bootstrap from a zero initial state, dropping every failed optimization. Identify the two problems and give a complete corrected parametric-bootstrap procedure for a maintained stable interior model.
+\end{exercise}
+
+\begin{exercise}[Information in the Gaussian autoregression]\label{ex:12-5}\exercisetag{D}{2}
+Under a stationary interior Gaussian autoregression, derive the one-period scores for $(\rho,q)$ and the information matrix \eqref{eq:12-rev-ar-information}. Use innovation independence and the normal second, third, and fourth moments. State the covariance scale for an estimator based on $T$ transitions.
+\end{exercise}
+\begin{exercise}[Approximate likelihood maximization]\label{ex:12-6}\exercisetag{D}{2}
+Suppose $|\widetilde\ell-\ell|\leq\epsilon$ uniformly on a feasible set and both exact and approximate maxima exist. Prove the $2\epsilon$ loss bound. If the exact negative log likelihood is strongly convex with curvature at least $m$, derive the resulting distance bound. Explain the failure of a useful distance bound along a flat ridge.
+\end{exercise}
+\begin{exercise}[A Gaussian approximation to a non-Gaussian law]\label{ex:12-7}\exercisetag{D}{2}
+Let independent observations have mean $m$, positive variance $v$, and finite fourth moment. Fit a Gaussian density with free mean and variance. Derive its population likelihood target. For the variance estimator with the mean known, derive its asymptotic variance in terms of the fourth centered moment and compare it with the Gaussian information formula.
+\end{exercise}
+\begin{exercise}[Profile and slice curvature]\label{ex:12-8}\exercisetag{D}{2}
+A local negative Hessian for $(a,\lambda)$ is $\left(\begin{smallmatrix}9&6\\6&9\end{smallmatrix}\right)$. Derive the nuisance movement along the profile, its scalar curvature, and the ratio of profile to slice standard errors. State the likelihood-ratio set under a scalar smooth reparameterization and compare its invariance with a symmetric Wald interval.
+\end{exercise}
+
+\chapteranswers{12}

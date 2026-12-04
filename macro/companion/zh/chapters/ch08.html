@@ -1,0 +1,189 @@
+<!doctype html>
+
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="宏观经济学结构估计教材：正文、习题、参考答案与 Python 交互实验。"><title>转移路径与偶尔绑定约束 | 宏观经济学中的结构估计</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="../../assets/vendor/katex/katex.min.js"></script><script defer src="../../assets/locale.js"></script><script defer src="../../assets/reader.js"></script>
+</head><body class="reader-page" data-chapter="08"><a class="skip-link" href="ch08.html#main">跳至正文</a>
+<header class="mobile-bar"><button class="icon-button" data-open-nav aria-controls="reading-sidebar" aria-expanded="false">目录</button><a href="../index.html">宏观经济学</a><a href="../../../interactive_html/index.html?lang=zh">课程</a><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch08.html">English</a></header>
+<aside class="reading-sidebar" id="reading-sidebar" aria-label="教材导航">
+  <div class="sidebar-top"><a class="book-home" href="../index.html">宏观经济学中的 <br><span>结构估计</span></a><button class="nav-close icon-button" type="button" data-close-nav aria-label="关闭教材导航">×</button></div>
+  <div class="sidebar-language"><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch08.html">English</a></div><label class="nav-search-label" for="nav-search">查找章节</label><input class="nav-search" id="nav-search" type="search" placeholder="章名或篇名" autocomplete="off" data-nav-search>
+  <p class="visually-hidden" role="status" data-nav-status></p><nav class="chapter-navigation" aria-label="章节"><details class="nav-part"><summary>问题、测量与均衡</summary><ol><li data-nav-item data-search="Structural questions and policy experiments Questions, measurement, and equilibrium 结构问题与政策实验 问题、测量与均衡 结构研究的对象 一个财政实验的完整推导 为什么均衡观测需要识别限制 从证据到估计后的实验 闭合政策预算与选择证据 数值工作坊：先恢复参数，再进行应用 延伸阅读 习题 参考文献"><a href="ch01.html"><span class="nav-number">01</span><span>结构问题与政策实验</span></a></li><li data-nav-item data-search="Macroeconomic data and measurement Questions, measurement, and equilibrium 宏观数据与测量 问题、测量与均衡 模型的核算边界 存量、流量与时间单位 构造的状态：资本与生产率 观测方程是一种统计模型 趋势、周期与信息日期 数值工作坊：测量审计 延伸阅读 习题 参考文献"><a href="ch02.html"><span class="nav-number">02</span><span>宏观数据与测量</span></a></li><li data-nav-item data-search="Growth and dynamic optimization Questions, measurement, and equilibrium 增长与动态优化 问题、测量与均衡 资源、增长与收敛 最优储蓄与无穷远处的边界 递归选择与精确解 增长、税收与平稳数量的识别内容 连续时间与数值步长 数值工作坊：三项独立求解核对 延伸阅读 习题 参考文献"><a href="ch03.html"><span class="nav-number">03</span><span>增长与动态优化</span></a></li><li data-nav-item data-search="Competitive equilibrium, welfare, and generations Questions, measurement, and equilibrium 竞争均衡、福利与世代 问题、测量与均衡 竞争交易与资源核算 私人状态与递归一致性 效率、社会权重与福利单位 有限寿命、储蓄与代际政策 分配归宿与政策总体 数值工作坊：均衡与世代核算 延伸阅读 习题 参考文献"><a href="ch04.html"><span class="nav-number">04</span><span>竞争均衡、福利与世代</span></a></li><li data-nav-item data-search="Uncertainty and recursive macroeconomics Questions, measurement, and equilibrium 不确定性与递归宏观经济学 问题、测量与均衡 信息、可容许计划与充分状态 概率转移与平稳风险 状态依存选择、资产价格与保险 贝尔曼迭代与数值证书 精确增长、预防性储蓄与可观测风险 数值工作坊：已知答案的期望计算 延伸阅读 习题 参考文献"><a href="ch05.html"><span class="nav-number">05</span><span>不确定性与递归宏观经济学</span></a></li></ol></details><details class="nav-part" open><summary>宏观经济模型求解</summary><ol><li data-nav-item data-search="Local solutions and determinacy Solving macroeconomic models 局部解与均衡确定性 宏观经济模型求解 时序、稳态与导数单位 稳定路径与投影条件 广义矩阵束 RBC 政策与归一化脉冲反应 可观测矩与近似阶数 数值工作坊：先求解，再检验近似 延伸阅读 习题 参考文献"><a href="ch06.html"><span class="nav-number">06</span><span>局部解与均衡确定性</span></a></li><li data-nav-item data-search="Global methods and endogenous grids Solving macroeconomic models 全局方法与内生网格 宏观经济模型求解 储蓄问题与数值定义域 近似、政策评价与政策改进 内生节点与借贷约束分支 条件风险与期望精度 决策误差与估计误差 数值工作坊：控制精度的方法比较 延伸阅读 习题 参考文献"><a href="ch07.html"><span class="nav-number">07</span><span>全局方法与内生网格</span></a></li><li data-nav-item data-search="Transition paths and occasionally binding constraints Solving macroeconomic models 转移路径与偶尔绑定约束 宏观经济模型求解 宣布、继承状态与实验 有限边值问题与尾部 打靶法、稀疏系统与延续法 不可逆性与资本边际价值 互补区域、识别与价格 数值工作坊：求解路径与不等式 延伸阅读 习题 参考文献"><a href="ch08.html" aria-current="page"><span class="nav-number">08</span><span>转移路径与偶尔绑定约束</span></a></li></ol></details><details class="nav-part"><summary>识别与统计推断</summary><ol><li data-nav-item data-search="Identification in structural macroeconomics Identification and statistical inference 结构宏观经济学中的识别 识别与统计推断 识别的对象是观测规律 联立决定的财政例子 完整的观测等价 局部导数与弱信息 弱识别与矩反演置信集合 测量、冲击与政策不变性 Python 工作坊：诊断脊线 延伸阅读 习题 参考文献"><a href="ch09.html"><span class="nav-number">09</span><span>结构宏观经济学中的识别</span></a></li><li data-nav-item data-search="Calibration, GMM, and simulated moments Identification and statistical inference 校准、广义矩估计与模拟矩 识别与统计推断 校准是一个经济逆问题 从经济限制到 GMM 模拟矩方法 间接推断与目标选择 Python 实践：受控的矩实验 用最小距离法匹配脉冲响应 RBC与新凯恩斯模型的受控比较 延伸阅读 习题 参考文献"><a href="ch10.html"><span class="nav-number">10</span><span>校准、广义矩估计与模拟矩</span></a></li><li data-nav-item data-search="State-space models and the Kalman likelihood Identification and statistical inference 状态空间模型与卡尔曼似然 识别与统计推断 从均衡动态到测量 预测与高斯条件分布 新息似然 预测及预测不确定性的来源 平滑使用完整样本 Python实践：似然与学习检验 延伸阅读 习题 参考文献"><a href="ch11.html"><span class="nav-number">11</span><span>状态空间模型与卡尔曼似然</span></a></li><li data-nav-item data-search="Maximum likelihood and frequentist uncertainty Identification and statistical inference 最大似然与频率学派不确定性 识别与统计推断 最大化的是哪个概率模型？ 结构模型的求逆需要雅可比 寻找并核对最大值 剖面、边界与自助法推断 嵌套求解与约束估计 Python实践：可复现的恢复研究 延伸阅读 习题 参考文献"><a href="ch12.html"><span class="nav-number">12</span><span>最大似然与频率学派不确定性</span></a></li><li data-nav-item data-search="Bayesian estimation and posterior diagnostics Identification and statistical inference 贝叶斯估计与后验诊断 识别与统计推断 后验及其经济支撑集 先验、单位与变换 从后验比率得到Metropolis–Hastings 预测检验与识别 后验政策分析与模型证据 边际似然的精确先验宽度实验 Python实践：从精确后验到RBC后验 延伸阅读 习题 参考文献"><a href="ch13.html"><span class="nav-number">13</span><span>贝叶斯估计与后验诊断</span></a></li><li data-nav-item data-search="Nonlinear filtering and particle methods Identification and statistical inference 非线性滤波与粒子方法 识别与统计推断 超出高斯分布的滤波问题 重要性采样与序贯权重 无偏似然与有偏对数似然 非线性详例：随机波动率 固定样本下的粒子对数似然方差测量 粒子参数估计与平滑 Python实践：非线性估计之前的精确基准 延伸阅读 习题 参考文献"><a href="ch14.html"><span class="nav-number">14</span><span>非线性滤波与粒子方法</span></a></li></ol></details><details class="nav-part"><summary>结构宏观经济应用</summary><ol><li data-nav-item data-search="An estimated real business cycle model Structural macroeconomic applications 一个估计的真实经济周期模型 结构宏观经济应用 经济实验及其来源 稳态与增长约定 推导局部解 测量、恢复与识别 Python实践：求解、模拟、估计与评估 恢复与历史预测的数值证据 使用模拟测量的最大似然 独立模拟样本的后验 观测测量与留出预测 延伸阅读 习题 参考文献"><a href="ch15.html"><span class="nav-number">15</span><span>一个估计的真实经济周期模型</span></a></li><li data-nav-item data-search="New Keynesian models and monetary policy Structural macroeconomic applications 新凯恩斯模型与货币政策 结构宏观经济应用 RBC均衡框架的扩展 价格设定与菲利普斯曲线 政策规则与局部均衡确定性 什么识别货币政策参数？ 政策比较、福利与利率下限 Python实践：系数、根与干预 实践：估计简化三方程系统 延伸阅读 习题 参考文献"><a href="ch16.html"><span class="nav-number">16</span><span>新凯恩斯模型与货币政策</span></a></li><li data-nav-item data-search="Fiscal policy and the composition of public spending Structural macroeconomic applications 财政政策与公共支出构成 结构宏观经济应用 财政实验及其核算 偏好与公共服务价值 搜寻、工资支出与匹配剩余 可比乘数与再配置 教学经济中的生产性投资 识别与Python执行 延伸阅读 习题 参考文献"><a href="ch17.html"><span class="nav-number">17</span><span>财政政策与公共支出构成</span></a></li><li data-nav-item data-search="Deterministic policy experiments and Japan Structural macroeconomic applications 确定性政策实验与日本 结构宏观经济应用 历史实验、信息与继承状态 家庭价值、工时与税收日期 匹配流量、职位销毁与议价 作为双边界均衡的转移 定义并解释政策比较 Python执行与转移检验 延伸阅读 习题 参考文献"><a href="ch18.html"><span class="nav-number">18</span><span>确定性政策实验与日本</span></a></li><li data-nav-item data-search="Growth, development, and business cycle accounting Structural macroeconomic applications 增长、发展与经济周期核算 结构宏观经济应用 生产边界与残差生产率 增长与发展分解 投资价格与安装资本 原型楔子与条件实验 测量与机制评估 Python 执行与独立核算检查 延伸阅读 习题 参考文献"><a href="ch19.html"><span class="nav-number">19</span><span>增长、发展与经济周期核算</span></a></li><li data-nav-item data-search="Search, matching, and labor market estimation Structural macroeconomic applications 搜寻、匹配与劳动市场估计 结构宏观经济应用 劳动市场对象、风险率与匹配 价值、议价与稳态进入 比较静态与招聘效率 转移证据与结构识别 动态价值与财政干预 Python执行与闭式基准 延伸阅读 习题 参考文献"><a href="ch20.html"><span class="nav-number">20</span><span>搜寻、匹配与劳动市场估计</span></a></li></ol></details><details class="nav-part"><summary>异质性与分布动态</summary><ol><li data-nav-item data-search="Incomplete markets and household heterogeneity Heterogeneity and distributional dynamics 不完全市场与家庭异质性 异质性与分布动态 家庭风险、资产与市场机会 最优储蓄、约束与预防性动机 内生网格与经济误差检查 稳态债券与资本市场均衡 家庭证据与结构识别 Python执行与精确储蓄比较 延伸阅读 习题 参考文献"><a href="ch21.html"><span class="nav-number">21</span><span>不完全市场与家庭异质性</span></a></li><li data-nav-item data-search="Stationary distributions and aggregate transitions Heterogeneity and distributional dynamics 稳态分布与总量转移 异质性与分布动态 人口输运与矩保持 稳态、混合与残差证书 分布统计量与比较静态 已宣布改革与均衡转移路径 原始人群的转移福利 Python执行与分布检查 延伸阅读 习题 参考文献"><a href="ch22.html"><span class="nav-number">22</span><span>稳态分布与总量转移</span></a></li><li data-nav-item data-search="Aggregate risk and the Krusell--Smith method Heterogeneity and distributional dynamics"><a href="ch23.html"><span class="nav-number">23</span><span>总量风险与Krusell–Smith方法</span></a></li><li data-nav-item data-search="Sequence-space methods and HANK Heterogeneity and distributional dynamics 序列空间方法与HANK 异质性与分布动态 逐期家庭反应与消息 分布导数与假消息构造 均衡组合与资本时序 单资产货币经济及财政账户 传导渠道与结构推断 Python执行与局部均衡精度 延伸阅读 习题 参考文献"><a href="ch24.html"><span class="nav-number">24</span><span>序列空间方法与HANK</span></a></li><li data-nav-item data-search="Firm dynamics, misallocation, and environmental policy Heterogeneity and distributional dynamics 企业动态、资源错配与环境政策 异质性与分布动态 给定价格的生产与继续经营决策 进入、占用测度与行业规模 再配置基准与生产率计量 环境收费、技术采用与财政归宿 调度约束与可再生能源进入价值 估计、实现与政策比较 不可逆采用、选择与企业面板信息 延伸阅读 习题 参考文献"><a href="ch25.html"><span class="nav-number">25</span><span>企业动态、资源错配与环境政策</span></a></li></ol></details><details class="nav-part"><summary>敏感性、政策评估与可复现性</summary><ol><li data-nav-item data-search="Derivatives, sensitivity, and surrogate models Sensitivity, policy assessment, and reproducibility 导数、敏感性与代理模型 敏感性、政策评估与可复现性 均衡映射与求导对象 残差、近似与经济精度预算 有限扰动与受控求导 自动导数、不动点与有效约束 近似误差如何进入估计与政策 代理与最终决策精度 均衡曲率与政策决策精度 延伸阅读 习题 参考文献"><a href="ch26.html"><span class="nav-number">26</span><span>导数、敏感性与代理模型</span></a></li><li data-nav-item data-search="Model assessment and policy uncertainty Sensitivity, policy assessment, and reproducibility 模型评估与政策不确定性 敏感性、政策评估与可复现性 哪些观测能评估拟合模型？ 预测分布与诊断比较 政策不变性与报告效应的识别 状态、冲击、参数与模型不确定性 预期损失、遗憾与信息价值 遵循证据的政策评估 明确有界模型模糊性下的政策选择 延伸阅读 习题 参考文献"><a href="ch27.html"><span class="nav-number">27</span><span>模型评估与政策不确定性</span></a></li><li data-nav-item data-search="Reproducible structural macroeconomics Sensitivity, policy assessment, and reproducibility 可复现的结构宏观经济学 敏感性、政策评估与可复现性 结果及其依赖结构 快照、日期与观测定义 移植时序、单位与频率 嵌套计算与可复现随机设计 独立检查与比较容差 重建与扩展研究记录 从投资决策到政策报告的完整解析基准 延伸阅读 习题 参考文献"><a href="ch28.html"><span class="nav-number">28</span><span>可复现的结构宏观经济学</span></a></li></ol></details></nav>
+  <nav class="reference-navigation" aria-label="参考资料"><h2>参考资料</h2><ul><li><a href="../appendices/mathematical-certificates.html">数学误差界及其适用范围</a></li><li><a href="../appendices/computational-record.html">计算实验</a></li><li><a href="../appendices/python-guide.html">使用与修改 Python 配套程序</a></li><li><a href="../appendices/references.html">参考文献</a></li><li><a href="../../../interactive_html/index.html?lang=zh">交互课程</a></li></ul></nav>
+</aside><button class="nav-scrim" data-close-nav aria-label="关闭教材导航" tabindex="-1"></button>
+<div class="reader-layout"><main class="reading-main" id="main"><header class="chapter-heading" id="ch:08"><p class="chapter-identity">第 8 章</p><h1>转移路径与偶尔绑定约束</h1><nav class="page-resources" aria-label="本页资源"><a href="../../../book/Structural_Estimation_in_Macroeconomics.pdf#page=147" title="在教材 PDF 中打开本节">PDF 第 115 页</a> <a href="../answers/ch08.html">参考答案</a> <a href="../../../notebooks/01_growth.ipynb" download>Python 笔记本</a> <a href="../../../latex/chapters/ch08/main.tex">LaTeX 源文件</a></nav></header>
+<article class="manuscript"><p>已宣布的税率变动早在新税率正式生效前便会改变家庭计划：已安装资本在冲击当期保持不变，而消费与储蓄会立即对消息作出反应。在随后的路径上，足够严重的衰退还可能把投资压到不可逆下限上，从而切换支配决策的边际条件。求解转移动态路径在初始宣布与最终平稳经济之间同时追踪两种制度下的价格与配置。</p>
+<p>继承状态、未来外生路径以及主体所获关于这些路径的信息，共同定义了一项确定性转移实验。其解追踪以该设定为条件的价格与配置。<span class="citation" data-cites="EstebanPretelMengTanaka2022">Esteban-Pretel et al. (<a href="ch08.html#ref-EstebanPretelMengTanaka2022" role="doc-biblioref">2022</a>)</span>利用完全预见转移路径研究日本的财政反事实。下文各方法由资源方程、边际决策以及限制投资的不等式构造此类路径。</p>
+<div class="learningobjectives">
+<div class="block-title">
+<p><strong>学习目标</strong></p>
+</div>
+<p>读者应能说明宣布与实施时序；将无限转移表述为有限边值近似；推导不可逆投资最优性条件；求解并验证互补区域；解释终端假设与未来不确定性如何影响政策解释。</p>
+</div>
+<h2 id="announcements-inherited-states-and-the-experiment"><span class="section-number">8.1</span> 宣布、继承状态与实验</h2>
+<p>在零期，令经济继承资本<span class="math inline">\(k_0\)</span>以及在既有政策下形成的预期。改革宣布给出一条生产率、政府购买或税率路径。在完全预见下，家庭在该日期获知包括任何实施延迟在内的全部后续路径。价格与选择随消息即刻调整；已安装资本则通过随后的投资逐步调整。</p>
+<p>序贯意外下，日期<span class="math inline">\(t\)</span>信息包含当期与过去实现，以及维持过程下的后续预测。支出增加在实施时才揭示，该事件不会改变此前预测。每次意外后重新求解，形成一系列继承状态已更新的条件问题。随机信息下，主体对可能未来路径赋概率，并在这些路径间积分后续边际价值。预防性动机与未来约束概率随之影响当期选择。</p>
+<p>若要在给定生产率放缓的条件下分离某项改革的效应，应在两条路径中置入相同的已知放缓过程。令两条路径从相同的资本、债务及相关家庭分布出发，再改变政策。若同时移除生产率放缓，就会改变所比较的干预本身。</p>
+<p>历史条件计算以观测生产率与支出作为路径输入，明确的信息实验决定各日期主体知道什么。因果分解还需要识别外生成分与当时信息的限制。生产率残差可包含利用率或测量效应，支出可响应产出。在这些输入与信息定义下，模型计算给定序列的条件均衡配置。第<a href="ch18.html#ch:18" data-reference-type="ref" data-reference="ch:18" title="Printed PDF page 315">18</a>章将此区分用于日本应用。</p>
+<p>有效的受控比较固定日期零状态与已实现改革序列，仅改变宣布日期。令制度 A 在日期零宣布变化，制度 B 在实施日期<span class="math inline">\(J\)</span>才揭示。<span class="math inline">\(J\)</span>之前，B 的基准预测不受未来事件改变。A 中的任何反应通过前瞻边际条件产生。两条消费路径之差，衡量模型与明确信号条件下的预期效应。同时改变宣布与税收融资，会结合两种机制，需要更广比较。</p>
+<p>政策宣布可以在零期作为意外到来，一旦发生便揭示全部后续路径。完全预见描述揭示之后的决策。随机后续路径则为约束可能绑定或松弛的不同路径赋予概率，预期边际价值随之在这些可能性上积分。在均值冲击处计算确定性模型定义的是一条条件路径计算；对随机后续路径积分则定义相应的风险实验。</p>
+<p>经济在政策宣布时携带着过去决策留下的承诺。增长模型携带资本；政府债务模型携带负债与到期支付；更丰富的家庭与企业模型携带分布、合约与调整位置。转移计算从宣布时点起将这些承诺向前推进；平稳比较则从平稳总体及其头寸出发。初始设定决定了每项计算所衡量的是哪一部分群体的剩余机会与福利。</p>
+<h2 id="a-finite-boundary-problem-and-its-tail"><span class="section-number">8.2</span> 有限边值问题与尾部</h2>
+<p>考虑固定劳动增长模型的内点路径，生产率<span class="math inline">\(A_t&gt;0\)</span>与购买<span class="math inline">\(G_t\geq0\)</span>已知，消费与资本为正，贴现因子为<span class="math inline">\(0&lt;\beta&lt;1\)</span>，继承存量给定。假定外生路径最终固定，可行且满足横截条件的均衡收敛至正的最终稳态<span class="math inline">\(\bar k^1\)</span>。资源与内点边际条件为<span class="equation-wrap"><span class="math-anchor" id="eq:08-resource"></span><span class="math-anchor" id="eq:08-euler"></span><span class="math display">\[\begin{align}
+ c_t+k_{t+1}&amp;=A_tf(k_t)+(1-\delta)k_t-G_t,\tag{8.1}\\
+ u'(c_t)&amp;=\beta u'(c_{t+1})[A_{t+1}f'(k_{t+1})+1-\delta].\tag{8.2}
+\end{align}\]</span></span>。消费是初始跳跃变量，已安装资本预定。</p>
+<p>固定<span class="math inline">\(k_T=\bar k^1\)</span>时，未知量为<span class="math inline">\(T\)</span>个消费值<span class="math inline">\(c_0,\ldots,c_{T-1}\)</span>及<span class="math inline">\(T-1\)</span>个内部资本值<span class="math inline">\(k_1,\ldots,k_{T-1}\)</span>。资源方程适用于<span class="math inline">\(t=0,\ldots,T-1\)</span>，欧拉方程在<span class="math inline">\(t=0,\ldots,T-2\)</span>连接相邻消费。固定终端存量闭合<span class="math inline">\(2T-1\)</span>条方程、<span class="math inline">\(2T-1\)</span>个未知量的系统。最后资源方程确定与所施加终端存量相容的消费。</p>
+<p>加入日期<span class="math inline">\(T-1\)</span>的欧拉方程，需要终端消费或边际后续价值，并相应改变未知量或闭合。保留固定存量闭合又增加该方程，会使系统过度约束。尾部足够接近最终稳态时，终端政策函数或局部稳定流形关系可提供替代闭合，其边际限制近似剩余无限后续。</p>
+<p>以正参考商品流量缩放资源残差，以正当期边际效用缩放欧拉残差。CRRA 效用与正总边际回报下，边际效用比的对数给出残差<span class="math display">\[-\sigma\log c_t-\log\beta+\sigma\log c_{t+1}
+ -\log[A_{t+1}f'(k_{t+1})+1-\delta].\]</span>。内点路径中，对自由正变量写出<span class="math inline">\(k_t=e^{\xi_t}\)</span>与<span class="math inline">\(c_t=e^{\chi_t}\)</span>。变换雅可比将每个水平导数乘以对应变量水平。线搜索保持与零足够距离，因为 CRRA 边际效用在零附近急剧增长。可为零的投资与乘子使用活动集或互补坐标。</p>
+<p>在缩放残差之前，应先明确其经济单位。资源偏差以商品为单位衡量，可除以正的参考产出；边际效用偏差可除以当期边际效用，或在两边均为正时表为对数比。这些变换会改变最小二乘中未精确满足方程所获得的权重。将原始偏差与缩放后的准则一并报告，可以说明数值拟合如何转化为资源与决策精度。</p>
+<p>终端后续价值提供了另一种闭合方式。令有限期问题自由选择<span class="math inline">\(k_T\)</span>，加上<span class="math inline">\(\beta^T\Phi(k_T)\)</span>，并将基础效用累计至日期<span class="math inline">\(T-1\)</span>。内点处最后一个资产条件为<span class="math inline">\(u'(c_{T-1})=\beta\Phi'(k_T)\)</span>。若<span class="math inline">\(\Phi\)</span>是最终政策下正确的无限期价值，该终端边际条件便匹配所需的后续价值。当终端状态足够接近目标稳态时，可采用局部二次近似或稳定政策近似，并通过延长期限检验其近似误差。</p>
+<p>明确衰减条件下，可约束福利计算的无限尾部。设从日期<span class="math inline">\(T\)</span>起有<span class="math inline">\(|u(c_{T+j})-\bar u|\leq Mq^j\)</span>，其中<span class="math inline">\(0&lt;q&lt;1\)</span>。相对稳态效用尾部，遗漏偏离绝对值不超过<span class="math inline">\(\frac{\beta^TM}{1-\beta q}\)</span>，稳态部分本身贡献<span class="math inline">\(\frac{\beta^T\bar u}{1-\beta}\)</span>。平稳效用不同的制度比较，须保留不同稳态部分。贴现缓慢时，福利精度所需期限可能长于早期资本反应所需期限。</p>
+<h2 id="shooting-sparse-systems-and-continuation"><span class="section-number">8.3</span> 打靶法、稀疏系统与延续法</h2>
+<p>打靶法先猜测<span class="math inline">\(c_0\)</span>，借助资源约束推进<span class="math inline">\(k_1\)</span>，再通过欧拉方程向前递推<span class="math inline">\(c_1\)</span>直到出现终端偏差，并通过标量求根调整<span class="math inline">\(c_0\)</span>以命中边界条件。但在鞍点路径经济体中，初始跳跃的微小误差会激发不稳定特征根，导致终端失配在长时期限上极为敏感，甚至在找到有效括区间前就产生不可行路径。</p>
+<p>堆叠法联合求解各日期全部未知量。日期<span class="math inline">\(t\)</span>资源行依赖<span class="math inline">\(k_t,c_t,k_{t+1}\)</span>，欧拉行依赖<span class="math inline">\(c_t,c_{t+1},k_{t+1}\)</span>与已知下期生产率。按日期排列未知量产生稀疏块带状雅可比。牛顿步利用该结构求解<span class="math inline">\(J\Delta x=-F(x)\)</span>，线搜索选择保持可行性、降低残差优值函数的步长。联合施加两端边界条件，避免长期打靶中的序贯放大。</p>
+<p>在连通均衡分支上，先从已求解的平稳路径出发，引入改革的一小部分；求解该经济后，用所得路径初始化下一增量。这种延续法通过一系列邻近问题追踪均衡分支。若政策比较容许多个分支，则由不同的起始路径与指定的选择规则决定报告哪一个均衡。</p>
+<p>固定早期外生序列，延长<span class="math inline">\(T\)</span>并比较早期消费、资本与福利，同时检查尾部距最终稳态的距离及其终端政策关系。有限系统残差衡量各期方程的求解精度；延长期限下的解变动衡量终端闭合的影响。这两项比较将求解器精度与对剩余未来的处理区分开来。</p>
+<p>局部特征基展示打靶敏感性。鞍点稳态附近，将偏离写为<span class="math inline">\(v_s a_s\lambda_s^t+v_u a_u\lambda_u^t\)</span>，其中<span class="math inline">\(|\lambda_s|&lt;1&lt;|\lambda_u|\)</span>。初始消费误差通常改变不稳定系数<span class="math inline">\(a_u\)</span>，终端贡献被<span class="math inline">\(\lambda_u^T\)</span>放大，因此长期限可将极小初始误差转为巨大终端偏差。数学上精确的打靶解可能难以在浮点精度下定位。堆叠系统联合施加边界条件，以另一数值表示求解相同经济限制。</p>
+<p>延续法通过已知参数改变外生改革幅度。对<span class="math inline">\(\lambda\in[0,1]\)</span>，定义在基准与改革输入间插值的路径，令<span class="math inline">\(F(x,\lambda)=0\)</span>为其有限均衡系统。已求解点上<span class="math inline">\(F_x\)</span>非奇异时，隐函数定理给出局部光滑分支，其导数为<span class="math inline">\(\frac{dx}{d\lambda}=-F_x^{-1}F_\lambda\)</span>。该导数或前一步解可初始化邻近步骤。折叠点、绑定区域变化或可行性边界处，延续步骤失败时须诊断雅可比秩、活动区域与可行域。这些检查区分局部分支表示失效与经济上不存在解。</p>
+<p>初始猜测可利用经济结构。在继承与最终存量间对资本单调插值，得到首条候选路径。随后资源可行性给出消费，取对数前须核对其为正。另一种方法在最终值附近初始化消费，并在起点使用局部稳定路径调整。购买大幅增加、占用过多资源时，两种猜测均可能不可行。分支存在时，逐步改革延续提供一系列可行邻近问题。猜测影响求解可靠性，最终残差与分支选择仍须独立验证。</p>
+<p>对于内点路径，选择缩放残差优值函数，并将线搜索保持在正消费与正资本范围内。对于受约束路径，还应纳入既定的互补表示与尺度。算法停止后，直接计算原始资源方程、边际条件与不等式符号。优值函数用于引导搜索，而这些经济限制确立其终点是否为均衡。</p>
+<h2 id="irreversibility-and-the-marginal-value-of-capital"><span class="section-number">8.4</span> 不可逆性与资本边际价值</h2>
+<p>设总投资必须满足<span class="math inline">\(I_t\geq0\)</span>：<span class="equation-wrap"><span class="math-anchor" id="eq:08-investment"></span><span class="math display">\[\begin{equation}
+ c_t+I_t=A_tf(k_t)-G_t,\qquad
+ k_{t+1}=(1-\delta)k_t+I_t.\tag{8.3}
+\end{equation}\]</span></span>。该限制强于非负资本，资本只能通过折旧下降。下期资本下界依赖当期资本，因此也影响下期包络条件。</p>
+<p>对已知外生路径与正当期资源<span class="math inline">\(A_tf(k)-G_t\)</span>，以投资为控制变量。含时间的贝尔曼问题为<span class="equation-wrap"><span class="math-anchor" id="eq:08-rev-investment-bellman"></span><span class="math display">\[\begin{equation}
+\tag{8.4}
+ V_t(k)=\max_{0\leq I&lt;A_tf(k)-G_t}
+ \left\{u(A_tf(k)-G_t-I)
+ +\beta V_{t+1}((1-\delta)k+I)\right\}.
+\end{equation}\]</span></span>。上界保证正消费，这些控制坐标中投资下界独立于<span class="math inline">\(k\)</span>。在可微凹最优解上，令<span class="math inline">\(\mu_t\geq0\)</span>为当期边际效用乘子。对投资求导得到<span class="math inline">\(-u'(c_t)+\beta V_{k,t+1}+\mu_t=0\)</span>。对继承资本求导时固定投资，同时计入当期生产与存续后续存量。选择与包络方程为<span class="equation-wrap"><span class="math-anchor" id="eq:08-choice"></span><span class="math display">\[\begin{align}
+ u'(c_t)&amp;=\beta V_{k,t+1}(k_{t+1})+\mu_t,\tag{8.5}\\
+ V_{k,t}(k_t)&amp;=u'(c_t)A_tf'(k_t)
+ +\beta(1-\delta)V_{k,t+1}(k_{t+1}).
+\end{align}\]</span></span>。将选择条件中的<span class="math inline">\(\beta V_{k,t+1}=u'(c_t)-\mu_t\)</span>代入包络，得到<span class="math display">\[V_{k,t}(k_t)=u'(c_t)[A_tf'(k_t)+1-\delta]-(1-\delta)\mu_t.\]</span>，更新日期再代入，得到受约束欧拉条件<span class="equation-wrap"><span class="math-anchor" id="eq:08-constrained-euler"></span><span class="math display">\[\begin{equation}
+ u'(c_t)=\beta\{u'(c_{t+1})[A_{t+1}f'(k_{t+1})+1-\delta]
+ -(1-\delta)\mu_{t+1}\}+\mu_t.\tag{8.7}
+\end{equation}\]</span></span>，同时满足<span class="equation-wrap"><span class="math-anchor" id="eq:08-complementarity"></span><span class="math display">\[\begin{equation}
+ I_t\geq0,\qquad\mu_t\geq0,\qquad I_t\mu_t=0.\tag{8.8}
+\end{equation}\]</span></span>。未来乘子的系数为负，因为存续继承资本提高明日最低保留存量。额外资本既提供生产及存续存量，也在未来约束绑定时降低撤资灵活性。包络共同评价这些效应。完全折旧下，存续资本系数为零，<span class="math inline">\(I_t\geq0\)</span>与<span class="math inline">\(k_{t+1}\geq0\)</span>一致。部分折旧下，状态依赖下界<span class="math inline">\(k_{t+1}\geq(1-\delta)k_t\)</span>产生未来保留成本项。</p>
+<p>当期投资为正时，<span class="math inline">\(\mu_t=0\)</span>。正的<span class="math inline">\(\mu_{t+1}\)</span>改变今日边际后续价值，因此已知未来约束状态影响当期投资激励。</p>
+<div class="example">
+<div class="block-title">
+<p><strong>例 8.1（精确不可逆阈值）。</strong></p>
+</div>
+<p>考虑两个日期，<span class="math inline">\(k_0,A_0,A_1\)</span>、<span class="math inline">\(0&lt;\alpha,\beta&lt;1\)</span>与<span class="math inline">\(0\leq\delta&lt;1\)</span>为正。令<span class="math inline">\(B=A_0k_0^\alpha\)</span>、<span class="math inline">\(L=(1-\delta)k_0&gt;0\)</span>、<span class="math inline">\(W=B+L\)</span>及<span class="math inline">\(q=\alpha\beta\)</span>。日期零选择<span class="math inline">\(L\leq k_1&lt;W\)</span>，满足<span class="math inline">\(c_0=W-k_1\)</span>。日期一消费<span class="math inline">\(c_1=A_1k_1^\alpha\)</span>，终端资本残值为零。对数效用目标为<span class="math inline">\(\log(W-k_1)+q\log k_1+\beta\log A_1\)</span>，严格凹。内点导数条件<span class="math inline">\(\frac{1}{W-k_1}=\frac{q}{k_1}\)</span>给出<span class="math inline">\(k_1^u=\frac{qW}{1+q}\)</span>。该候选低于<span class="math inline">\(L\)</span>时，<span class="math inline">\(L\)</span>处导数非正，边界最优。因此，<span class="math display">\[k_1^*=\max\left\{L,\frac{\alpha\beta W}{1+\alpha\beta}\right\}.\]</span>。整理<span class="math inline">\(L\geq\frac{q(B+L)}{1+q}\)</span>得到绑定条件<span class="math inline">\(L\geq qB=\alpha\beta B\)</span>。该区域中，<span class="math inline">\(I_0=0\)</span>、<span class="math inline">\(c_0=B\)</span>及<span class="math display">\[\mu_0=\frac{1}{B}-\frac{\alpha\beta}{L}\geq0.\]</span>。取等号时，投资与乘子均为零。精确公式为数值实现提供区域切换检验。</p>
+</div>
+<p>在对数效用、完全折旧、柯布—道格拉斯生产以及满足价值问题可积性条件的已知生产率路径下，第<a href="ch03.html#ch:03" data-reference-type="ref" data-reference="ch:03" title="Printed PDF page 33">3</a>章的储蓄份额推导给出<span class="math display">\[k_{t+1}=\alpha\beta A_tk_t^\alpha\]</span>。生产率取对数后，未来生产率仅进入随时间变化的加性价值项，对数资本系数与当期储蓄份额保持不变；因此未来生产率阶跃的消息不会在实施前改变当期储蓄。相比之下，部分折旧、调整成本、税收与非对数效用会改变连接当期储蓄与未来机会的边际条件。</p>
+<p>特殊基准的永久生产率跳变中，令<span class="math inline">\(x_t=\log k_t\)</span>，新水平从日期<span class="math inline">\(J\)</span>开始适用，则<span class="math inline">\(x_{t+1}=\log(\alpha\beta)+\log A_t+\alpha x_t\)</span>。实施后，对数资本与新稳态的差距每期按因子<span class="math inline">\(\alpha\)</span>缩小。这一精确路径提供第二项转移基准，与有限期受约束例子分开。</p>
+<p>带终端后续价值的有限问题可保留同一逻辑。选择<span class="math inline">\(c_0,\ldots,c_{T-1}\)</span>、<span class="math inline">\(k_1,\ldots,k_T\)</span>与<span class="math inline">\(\mu_0,\ldots,\mu_{T-1}\)</span>。资源提供<span class="math inline">\(T\)</span>条方程，受约束欧拉关系提供<span class="math inline">\(T-1\)</span>条，终端选择条件为<span class="math inline">\(u'(c_{T-1})=\beta\Phi'(k_T)+\mu_{T-1}\)</span>。<span class="math inline">\(T\)</span>对互补条件闭合<span class="math inline">\(3T\)</span>条限制、<span class="math inline">\(3T\)</span>个未知量的系统。尾部价值须描述预定后续制度。最终稳态总投资严格为正时，尾部乘子为零；预期绑定的尾部需要自身一致的后续问题。</p>
+<p>阈值也给出单侧比较静态。固定<span class="math inline">\(L&gt;0\)</span>，改变当期产出资源<span class="math inline">\(B\)</span>。绑定区域中，<span class="math inline">\(k_1=L\)</span>与<span class="math inline">\(c_0=B\)</span>，因此对<span class="math inline">\(B\)</span>的导数分别为零与一。松弛区域中，<span class="math inline">\(k_1=\frac{q(B+L)}{1+q}\)</span>与<span class="math inline">\(c_0=\frac{B+L}{1+q}\)</span>，因此导数为<span class="math inline">\(\frac{q}{1+q}\)</span>与<span class="math inline">\(\frac{1}{1+q}\)</span>。水平值在<span class="math inline">\(B=\frac{L}{q}\)</span>连续，导数在那里变化。跨阈值的有限差分步混合不同区域，局部导数须明确所用一侧或方向。</p>
+<h2 id="complementary-regimes-identification-and-prices"><span class="section-number">8.5</span> 互补区域、识别与价格</h2>
+<p>给定外生路径、继承状态与终端闭合，活动集方法提出投资约束绑定的日期。松弛日期施加相应无约束选择条件及<span class="math inline">\(\mu_t=0\)</span>，绑定日期施加<span class="math inline">\(I_t=0\)</span>，并将乘子与其余各日期变量联合求解。松弛日期投资与绑定日期乘子均非负时，接受候选集合。任一符号不符，则更新日期，重新求解相互连接的路径。</p>
+<p>改变某一期的投资会改变下期资本、后续产出以及未来边际产出。因此，更新活动集后需要重新求解包含消费在内的整条关联路径。若候选绑定日期在迭代间往复循环，阻尼、改革延续法或直接互补公式可以改变数值搜索方式。最终的资源与欧拉检验确立所恢复的绑定日期是否属于一条一致路径。</p>
+<p>对代表正缩放投资及乘子的实数变量，非线性互补函数编码二者非负及乘积为零。Fischer–Burmeister 函数为<span class="equation-wrap"><span class="math-anchor" id="eq:08-fb"></span><span class="math display">\[\begin{equation}
+ \phi(a,b)=\sqrt{a^2+b^2}-a-b=0\tag{8.9}
+\end{equation}\]</span></span>。函数为零时，<span class="math inline">\(\sqrt{a^2+b^2}=a+b\geq0\)</span>，平方得到<span class="math inline">\(2ab=0\)</span>。一个自变量为零，两者之和非负使另一个非负。反过来，两个非负自变量乘积为零时，其平方和的平方根等于二者之和。因此，方程<a href="ch08.html#eq:08-fb" data-reference-type="eqref" data-reference="eq:08-fb" title="Printed PDF page 122">(8.9)</a>等价于<span class="math inline">\(a\geq0\)</span>、<span class="math inline">\(b\geq0\)</span>与<span class="math inline">\(ab=0\)</span>。正重缩放保留这些条件，改变数值导数。应使用适合其原点非光滑性的方法，将该方程与资源及欧拉残差结合。<span class="citation" data-cites="DirkseFerris1995">Dirkse and Ferris (<a href="ch08.html#ref-DirkseFerris1995" role="doc-biblioref">1995</a>)</span>发展混合互补算法。</p>
+<p>对于给定的松弛与绑定日期序列，分段线性方法在每个制度内求解线性化均衡，随后检查决定切换的不等式并修正日期序列，直至切换日期与选择一致。<span class="citation" data-cites="GuerrieriIacoviello2015">Guerrieri and Iacoviello (<a href="ch08.html#ref-GuerrieriIacoviello2015" role="doc-biblioref">2015</a>)</span>发展了这一方法。对切换条件的核验将分段路径与受约束经济问题联系起来。</p>
+<p>参数既可影响区域内部行为，也可改变区域切换日期。因此，似然或模拟矩映射可能具有折点。跨越切换点的有限差分，估计对象不同于固定活动集计算的导数。应报告使用哪种导数，并在阈值附近检查步长敏感性。经济上定义的折点可能违反光滑优化器的可微性假设。</p>
+<p>解释观测记录中的零投资，首先要通过报告口径、舍入与加总机制映射个体选择：部分企业可能面临绑定上限，而总量投资依然为正，因此需要微观记录与显式加总模型将测得的零值连接到潜在制度条件。</p>
+<p>当宣布日期或预期存在不确定性时，可比较指定的信息情景或估计信息过程。对于宣布时在世的总体，应从继承状态出发，利用转移期间的消费、劳动及适当的后续价值评估福利。</p>
+<p>借贷上限需要对其精确经济定义求导。下期资产的固定下界产生当期欧拉乘子。抵押上限若随耐用品未来转售价变化，约束就依赖价格与另一状态。对贝尔曼问题求导，会在最优性条件中增加相应抵押项。这些价格与状态导数决定抵押项及其符号。</p>
+<p>价格内生时，须规定市场出清方程与继承头寸分布。困境出售可降低抵押品价格，总储蓄可改变利率。家庭活动集解给出候选价格路径下的条件需求。外层均衡算法更新价格路径并重新求解选择，直到每个日期总供给等于需求。固定利率或价格界，是另一项维持的市场或政策限制。</p>
+<p>尾部政策决定了家庭在数值终点之后的预期。从异常低的水平人为跳回平稳值会成为一项预期事件，并可能改变今日决策。应规定与目标制度一致的尾部，再在保持事件日期不变的前提下延长该后续部分。所得比较可衡量终端近似对制度持续期及早期响应的影响。</p>
+<p>约束弱活动日期，投资与乘子都接近零。除区域标签外，应报告二者、其乘积及配置，使容差敏感性可按经济单位评价。显著为负的乘子违反候选绑定区域。原始符号与乘积检查决定可容许分类，配置变化衡量敏感切换日期的实际重要性。</p>
+<p>给定共同宣布路径、继承状态、价格调整与风险处理，比较受约束和放松约束的路径。消费、投资与乘子之差，通过已推导边际条件衡量模型中不可逆性的影响。</p>
+<p>平滑平方根会改变精确边界关系。将其替换为<span class="math inline">\(\sqrt{a^2+b^2+2\epsilon}\)</span>，其中<span class="math inline">\(\epsilon&gt;0\)</span>，令所得值等于<span class="math inline">\(a+b\)</span>，在所需符号分支成立时得到<span class="math inline">\(ab=\epsilon\)</span>。正则化内点中，两个自变量均为正，乘积等于<span class="math inline">\(\epsilon\)</span>。对<span class="math inline">\(\epsilon\)</span>作延续可帮助计算，最终解须随<span class="math inline">\(\epsilon\)</span>减小评估。延续过程中政策数量之差衡量正则化影响。在单一正<span class="math inline">\(\epsilon\)</span>处，光滑系统残差很小意味着解出了正则化问题。</p>
+<p>两期模型中精确观测<span class="math inline">\(B&gt;0\)</span>与<span class="math inline">\(L&gt;0\)</span>时，区域观测约束<span class="math inline">\(q=\alpha\beta\)</span>。零投资要求<span class="math inline">\(q\leq\frac{L}{B}\)</span>，满足不等式的每个正<span class="math inline">\(q\)</span>均支持相同边界资本与当期消费。正投资给出内点方程<span class="math inline">\(q=\frac{k_1}{W-k_1}=\frac{k_1}{c_0}\)</span>。因此，维持模型下，内点观测可点识别乘积<span class="math inline">\(\alpha\beta\)</span>，边界观测提供不等式。此前观测模型决定这一潜在变量不等式如何进入含噪、舍入或加总记录的似然。</p>
+<p>区域序列可提供关于阈值与调整持续期的信息。参数改变绑定日期时，它也产生非正则估计映射。固定活动集的导数描述区域内部反应，跨切换点的方向导数包含活动方程变化。光滑海森近似不可靠时，剖面似然或直接有限政策比较仍可解释。研究者应报告实际使用的统计与数值对象，将区域不确定性与求解器分类容差区分。</p>
+<h2 id="numerical-workshop-solve-the-path-and-its-inequalities"><span class="section-number">8.6</span> 数值工作坊：求解路径与不等式</h2>
+<p>从正对数变量下的无约束拉姆齐转移开始 Python 工作坊。规定一条在尾部保持常数的示例生产率或支出路径。比较打靶法与稀疏堆叠解，并独立检查原始资源约束与欧拉条件。保持早期实验不变并延长期限，早期配置的稳定性即可在所需精度下提供关于终端近似的证据。</p>
+<p>随后加入不可逆投资。在精确两期阈值上测试实现，包含阈值两侧及接近等号的情况。较长路径中，求解可使期望投资为负的负生产率扰动。记录投资、乘子、活动日期及受约束欧拉残差，包含未来乘子项。收敛后检查每个符号与互补乘积。</p>
+<p>保持同一继承经济不变，在各自指定的信息下比较即时宣布、非预期修正以及可用的随机解。对每条路径，追踪资源、边际价值与投资直至约束绑定的日期，并将信息假设与路径一并记录。它们之间的差异刻画了所定义信息实验的经济效应。</p>
+<p>期限延长比较应保留早期信息实验。相同宣布改革固定在原日期，附加更多预定尾部。延长期限前，先定义极限的永久或暂时政策。任何预期逆转均保持在该政策规定的日期，使新增尾部保留实验。比较早期消费、资本、约束乘子，以及包含相关尾部调整的福利。效用差持续多个日期时，早期产出路径稳定仍可同福利数值敏感并存。</p>
+<p>固定基准模型、继承资本、外生序列、宣布日期与终端闭合后，求解路径并核验资源残差、边际条件、投资水平、乘子与互补乘积，便能确立条件均衡。即便如此，观测数据仍必须能够把模型参数与既定信息假设区分开来，这一识别问题将在第<a href="ch09.html#ch:09" data-reference-type="ref" data-reference="ch:09" title="Printed PDF page 131">9</a>章展开。</p>
+<figure id="fig:round2-08" data-latex-placement="tbp">
+<img src="../../../results/figures/announced_growth_transition.svg" alt="模拟模型路径：初始宣布并在点线处实施永久性生产率提高的数值完全预见 Ramsey 过渡路径。资本和消费均相对于各自初始稳态衡量。">
+<figcaption><strong>图 8.1.</strong> 模拟模型路径：期初宣布并在虚线处实施永久性生产率提高的完全预见拉姆齐数值转移路径。资本与消费均相对于初始稳态衡量。</figcaption>
+</figure>
+<h2 id="further-reading"><span class="section-number">8.7</span> 延伸阅读</h2>
+<p><span class="citation" data-cites="Judd1998">Judd (<a href="ch08.html#ref-Judd1998" role="doc-biblioref">1998</a>)</span>讨论非线性转移方法与数值诊断。<span class="citation" data-cites="GuerrieriIacoviello2015">Guerrieri and Iacoviello (<a href="ch08.html#ref-GuerrieriIacoviello2015" role="doc-biblioref">2015</a>)</span>发展偶尔绑定约束的分段解，<span class="citation" data-cites="DirkseFerris1995">Dirkse and Ferris (<a href="ch08.html#ref-DirkseFerris1995" role="doc-biblioref">1995</a>)</span>研究互补计算。<span class="citation" data-cites="EstebanPretelMengTanaka2022">Esteban-Pretel et al. (<a href="ch08.html#ref-EstebanPretelMengTanaka2022" role="doc-biblioref">2022</a>)</span>的日本应用规定初始校准与完全预见外生驱动路径；第<a href="ch18.html#ch:18" data-reference-type="ref" data-reference="ch:18" title="Printed PDF page 315">18</a>章考察所得历史比较。</p>
+<h2 id="exercises:ch08"><span class="section-number">8.8</span> 习题</h2>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 8.1（转移系统计数）。</strong></p>
+</div>
+<p><span id="ex:08-1" data-label="ex:08-1"></span><span class="sans-serif">[I] 难度 2</span> 对正文中固定<span class="math inline">\(k_T\)</span>的近似，列出未知量与方程。解释为何不改变表述就增加另一终端消费条件，会使系统过度约束。描述期限延长检查。</p>
+<p><a href="../answers/ch08.html#answer:08-1" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 8.2（投资乘子）。</strong></p>
+</div>
+<p><span id="ex:08-2" data-label="ex:08-2"></span><span class="sans-serif">[D] 难度 2</span> 用贝尔曼选择与包络条件推导方程<a href="ch08.html#eq:08-constrained-euler" data-reference-type="eqref" data-reference="eq:08-constrained-euler" title="Printed PDF page 120">(8.7)</a>。解释<span class="math inline">\(\mu_{t+1}\)</span>项的经济来源与符号。在<span class="math inline">\(\delta=1\)</span>时有何变化？</p>
+<p><a href="../answers/ch08.html#answer:08-2" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 8.3（阈值解）。</strong></p>
+</div>
+<p><span id="ex:08-3" data-label="ex:08-3"></span><span class="sans-serif">[D] 难度 2</span> 求解两期不可逆示例。在<span class="math inline">\(B=1\)</span>、<span class="math inline">\(L=1\)</span>与<span class="math inline">\(\alpha\beta=\frac{1}{4}\)</span>下，计算资本、投资、日期零消费及乘子。与不可行的无约束候选比较。</p>
+<p><a href="../answers/ch08.html#answer:08-3" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 8.4（互补与消息）。</strong></p>
+</div>
+<p><span id="ex:08-4" data-label="ex:08-4"></span><span class="sans-serif">[D] 难度 3</span> 证明方程<a href="ch08.html#eq:08-fb" data-reference-type="eqref" data-reference="eq:08-fb" title="Printed PDF page 122">(8.9)</a>表示的等价性。解释为何直接截断负投资路径不充分。在完全折旧、对数增长基准中，推导未来生产率跳变的消息为何不改变实施前当期储蓄。</p>
+<p><a href="../answers/ch08.html#answer:08-4" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 8.5（切换点的两期导数）。</strong></p>
+</div>
+<p><span id="ex:08-5" data-label="ex:08-5"></span><span class="sans-serif">[D] 难度 2</span> 在两期示例中固定<span class="math inline">\(L&gt;0\)</span>与<span class="math inline">\(q=\alpha\beta&gt;0\)</span>，推导资本、消费及乘子关于<span class="math inline">\(B&gt;0\)</span>的函数。计算<span class="math inline">\(B=\frac{L}{q}\)</span>处单侧导数，解释跨阈值中心差分为何未必等于任一区域内导数。</p>
+<p><a href="../answers/ch08.html#answer:08-5" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 8.6（后续尾部）。</strong></p>
+</div>
+<p><span id="ex:08-6" data-label="ex:08-6"></span><span class="sans-serif">[D] 难度 3</span> 有限转移以后续价值<span class="math inline">\(\Phi(k_T)\)</span>结束。推导不可逆投资下最后边际条件，统计正文表述中的未知量与限制。若尾部效用偏离由<span class="math inline">\(Mq^j\)</span>约束，推导遗漏贴现偏离的上界，并指出还必须计入的稳态部分。</p>
+<p><a href="../answers/ch08.html#answer:08-6" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 8.7（平滑互补对）。</strong></p>
+</div>
+<p><span id="ex:08-7" data-label="ex:08-7"></span><span class="sans-serif">[D] 难度 2</span> 对正<span class="math inline">\(\epsilon\)</span>，推导<span class="math inline">\(\sqrt{a^2+b^2+2\epsilon}-a-b=0\)</span>的含义。给出所需符号条件，将互补乘积与精确互补对比较。解释如何评价由一系列正则化问题计算的政策。</p>
+<p><a href="../answers/ch08.html#answer:08-7" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 8.8（零投资的信息）。</strong></p>
+</div>
+<p><span id="ex:08-8" data-label="ex:08-8"></span><span class="sans-serif">[I] 难度 2</span> 在精确两期模型中，假定<span class="math inline">\(B,L\)</span>、资本与消费均被无误差观测。推导零投资对<span class="math inline">\(q=\alpha\beta\)</span>施加的限制，以及正投资所确定的值。解释哪些额外观测或限制可以区分<span class="math inline">\(\alpha\)</span>与<span class="math inline">\(\beta\)</span>，以及舍入后的总量零为何需要观测模型。</p>
+<p><a href="../answers/ch08.html#answer:08-8" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<p><a href="../answers/ch08.html#answers:ch08">阅读参考答案。</a></p>
+<h2 class="unnumbered" id="bibliography">参考文献</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-DirkseFerris1995" class="csl-entry" role="listitem">
+Dirkse, Steven P., and Michael C. Ferris. 1995. <span>“The <span>PATH</span> Solver: A Non-Monotone Stabilization Scheme for Mixed Complementarity Problems.”</span> <em>Optimization Methods and Software</em> 5 (2): 123–56. <a href="https://doi.org/10.1080/10556789508805606">https://doi.org/10.1080/10556789508805606</a>.
+</div>
+<div id="ref-EstebanPretelMengTanaka2022" class="csl-entry" role="listitem">
+Esteban-Pretel, Julen, Xiangcai Meng, and Ryuichi Tanaka. 2022. <span>“Fiscal Policy Changes and Labor Market Dynamics in <span>Japan</span>’s Lost Decade.”</span> <em>Macroeconomic Dynamics</em> 26 (7): 1691–730. <a href="https://doi.org/10.1017/S136510052100002X">https://doi.org/10.1017/S136510052100002X</a>.
+</div>
+<div id="ref-GuerrieriIacoviello2015" class="csl-entry" role="listitem">
+Guerrieri, Luca, and Matteo Iacoviello. 2015. <span>“<span>OccBin</span>: A Toolkit for Solving Dynamic Models with Occasionally Binding Constraints Easily.”</span> <em>Journal of Monetary Economics</em> 70: 22–38. <a href="https://doi.org/10.1016/j.jmoneco.2014.08.005">https://doi.org/10.1016/j.jmoneco.2014.08.005</a>.
+</div>
+<div id="ref-Judd1998" class="csl-entry" role="listitem">
+Judd, Kenneth L. 1998. <em>Numerical Methods in Economics</em>. MIT Press.
+</div>
+</div>
+</article>
+<nav class="page-turns" aria-label="继续阅读"><a rel="prev" href="ch07.html"><span>上一章</span>全局方法与内生网格</a><a rel="next" href="ch09.html"><span>下一章</span>结构宏观经济学中的识别</a></nav><footer class="reader-footer"><a href="../index.html">全部章节</a><a href="ch08.html#main">返回顶部</a><p>支持中英文与离线阅读。</p><div class="creator-credit"><span class="credit-lead">由</span> <strong>Jiacheng Zheng</strong><span class="credit-suffix"> 制作</span> <a href="https://karcen.github.io/zhengjiacheng.github.io/" target="_blank" rel="noopener"><strong>联系我</strong></a></div></footer></main>
+<aside class="on-this-page" aria-label="本页目录"><h2>本页目录</h2><nav><ol><li class="toc-level-2"><a href="ch08.html#announcements-inherited-states-and-the-experiment">宣布、继承状态与实验</a></li><li class="toc-level-2"><a href="ch08.html#a-finite-boundary-problem-and-its-tail">有限边值问题与尾部</a></li><li class="toc-level-2"><a href="ch08.html#shooting-sparse-systems-and-continuation">打靶法、稀疏系统与延续法</a></li><li class="toc-level-2"><a href="ch08.html#irreversibility-and-the-marginal-value-of-capital">不可逆性与资本边际价值</a></li><li class="toc-level-2"><a href="ch08.html#complementary-regimes-identification-and-prices">互补区域、识别与价格</a></li><li class="toc-level-2"><a href="ch08.html#numerical-workshop-solve-the-path-and-its-inequalities">数值工作坊：求解路径与不等式</a></li><li class="toc-level-2"><a href="ch08.html#further-reading">延伸阅读</a></li><li class="toc-level-2"><a href="ch08.html#exercises:ch08">习题</a></li><li class="toc-level-2"><a href="ch08.html#bibliography">参考文献</a></li></ol></nav></aside></div><p class="visually-hidden" id="reader-status" role="status" aria-live="polite"></p></body></html>

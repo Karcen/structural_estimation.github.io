@@ -1,0 +1,46 @@
+If the reported household value function stopped at an iteration cap, tightening the nominal tolerance in a configuration file does not tighten the solution. If a likelihood optimizer stopped on a small change in value, its score\idx{score} may still be large. Numerical records must show the residual and stopping reason actually achieved, and compare the remaining error with the precision required for the estimate.
+
+For NFXP, the record follows the two nested solves. The inner calculation states whether it uses successive approximations, policy iteration, or Newton--Kantorovich, and gives its stopping criterion, such as $\sup_x |V_{k+1}(x) - V_k(x)| < \varepsilon_{\text{inner}}$ in the chosen norm. The reported tolerance $\varepsilon_{\text{inner}}$ needs a basis in the accuracy required by estimation. The iteration count and termination reason distinguish convergence from an iteration cap. At the returned value function $V^*$, the Bellman operator $T$ gives the achieved residual
+\begin{equation}
+        r_{\text{inner}} = \underbrace{\sup_x |TV^*(x) - V^*(x)|}_{\text{achieved equation error}},
+        \label{eq:ch27-bellman-residual}
+    \end{equation}
+Let $V^\dagger$ denote the exact fixed point\idx{fixed point} and $V^*$ the returned numerical function. If $T$ is a contraction in the recorded norm with modulus $\beta<1$, the residual controls solution error through
+\[
+\begin{aligned}
+ \|V^*-V^\dagger\|_\infty
+ &\leq\|V^*-TV^*\|_\infty+\|TV^*-TV^\dagger\|_\infty\\
+ &\leq r_{\mathrm{inner}}+\beta\|V^*-V^\dagger\|_\infty,\\
+ \|V^*-V^\dagger\|_\infty&\leq\frac{r_{\mathrm{inner}}}{1-\beta}.
+\end{aligned}
+\]
+The amplification factor $\frac{1}{1-\beta}$ explains why the same residual can imply different solution accuracy at different discount factors. Passing from value error to likelihood or parameter error additionally requires the sensitivity of those objects, as in Chapter~\ref{ch:differentiable-structural}. Different starting functions should be compared at that residual; disagreement calls for examining why the inner solutions differ.
+
+The outer record identifies the optimizer, whether BFGS, Nelder--Mead, trust-region Newton, or another method. It states whether termination follows the score condition $\|\nabla_\theta \mathcal{L}(\hat{\theta})\| < \varepsilon_{\text{grad}}$, a change in the objective below $\varepsilon_{\text{func}}$, or the iteration cap. The reported score norm $\|\nabla_\theta \mathcal{L}(\hat{\theta})\|$, iteration count, restart count, and starting values make that stopping decision checkable. Agreement across five starts examines the searched region; different objective values reveal competing local solutions for investigation.
+
+Hessian\idx{hessian} eigenvalues add a local curvature check. They are nonpositive at a smooth interior local maximum, while a constrained optimum requires the feasible-tangent or KKT check. A near-zero eigenvalue indicates weak curvature or poor scaling and leaves identification to a separate assessment. A positive eigenvalue contradicts a smooth interior local maximum and calls for checking stationarity, derivatives, and constraints.
+
+For MSM or SMLE, the number of simulation draws $S$ and the seed identify the numerical experiment. The contribution of simulation error to total reported variance shows whether that draw count supplies the required precision. A non-negligible contribution requires an explicit justification for $S$.
+
+Archive convergence diagnostics with the estimates in structured JSON or CSV. Table~\ref{tab:ch27-numerical-record} lists the fields needed to compare independent runs and locate a discrepancy.
+
+\begin{table}[htbp]
+\centering\small
+\caption{\textbf{Method schematic.} The numerical record linking an estimate to its executed pipeline.}
+\label{tab:ch27-numerical-record}
+\begin{tabularx}{\textwidth}{@{}p{0.22\textwidth}XX@{}}
+\toprule
+Record & Required fields & Verification \\
+\midrule
+Inputs & Raw-file hash, selection rule, processed-file hash, observation count & Re-run cleaning and compare transformations and counts \\
+Inner solution & Method, requested tolerance, achieved residual, iteration count, termination reason & Re-evaluate the Bellman equation; tighten the tolerance \\
+Outer estimate & Parameters, objective, score or KKT residual, starts, parameter bounds & Re-evaluate the criterion and compare starts \\
+Uncertainty & Sampling unit, covariance procedure, draws and seed & Re-run both stages in the stated resampling design \\
+Outputs & Source version, configuration, data dependencies, output hashes & Run from a clean build and verify numerical or byte agreement as declared \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Tightening the inner tolerance by an order of magnitude, changing outer starts and doubling simulation draws assess how much the estimate depends on numerical choices. Report the resulting changes, including negligible ones, with the residuals attained under each configuration.
+
+An explicit configuration makes each comparison a change in one recorded input followed by a new run. Tolerances scattered through scripts make the same comparison difficult to reconstruct.

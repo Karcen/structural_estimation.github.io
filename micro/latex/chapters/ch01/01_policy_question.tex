@@ -1,0 +1,30 @@
+\section{Policy questions and counterfactual targets}
+\label{sec:ch01-policy-question}
+\label{sec:ch01-objectives}
+\label{sec:ch01-fare-example}
+\label{sec:ch01-question-types}
+
+
+\lettrine{O}{n} September 11, 1972, Bay Area Rapid Transit opened twelve stations along the 28-mile segment between Fremont and MacArthur; BART's retrospective estimates that more than 15,000 people came to try the trains that day \citep{BARTHistory2022}.
+
+Before the railway opened, planners had no trips on it to count, yet they still had to forecast who would leave a car or a bus, how many trains would be needed, and how proposed fares would interact with travel time and station access. Any credible forecast had to use choices observed in an existing transport system to predict behavior in an institutional environment that the data had not yet seen. To make such a forecast, the researcher must specify whose choice is being modeled, which alternatives are available, what each traveler knows, and which parts of the environment will change. Those choices define the outcome to be estimated and the economic role of each coefficient.
+
+A stripped-down artificial transit record exposes the core identification problem. Suppose a transit agency observes a single baseline fare and ridership share: at a normalized fare of \(p^0=1\), half of the relevant commuters ride. Raising the fare to \(p^1=2\), the agency wants to predict three quantities: ridership at the higher fare, expected payment receipts, and the resulting change in commuter welfare.
+
+Because the baseline file records only one point on a demand curve\idx{demand curve}, it leaves the price slope unresolved. The raw count also omits whether higher fare receipts would finance better service, whether the commuter population would shift, or how utility units should convert into money, and the agency must specify each of those structural links before interpreting any numerical forecast.
+
+Let \(e^0\) denote the observed environment and \(e^1\) the proposed environment. In this narrow exercise, the fare changes while service quality, the choice set, and the target population remain fixed. If \(Y(e)=1\) denotes transit choice in environment \(e\), the ridership target is
+\begin{equation}
+  \tau_s(e^1,e^0)
+  :=
+  \underbrace{\Prb(Y(e^1)=1)}_{\text{policy ridership}}-\underbrace{\Prb(Y(e^0)=1)}_{\text{baseline ridership}}.
+  \label{eq:ch01-share-target}
+\end{equation}
+If market size is normalized to one potential rider, expected payment receipts are
+\begin{equation}
+  R(e)=\underbrace{p(e)}_{\text{fare}}\underbrace{\Prb(Y(e)=1)}_{\text{choice probability}}.
+  \label{eq:ch01-receipts-target}
+\end{equation}
+Expected receipts are not profit, because the exercise specifies no operating-cost equation; commuter welfare is a distinct third target that requires additional utility structure, including a monetary scale.
+
+Even this simple comparison depends on the time horizon. Whereas a temporary fare adjustment next month can plausibly hold residential locations fixed, a permanent fare schedule may alter vehicle ownership, residential sorting, and the service frequency supplied by the agency. Imposing the same price change across those two horizons defines two fundamentally different policy experiments.

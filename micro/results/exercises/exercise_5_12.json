@@ -1,0 +1,117 @@
+{
+  "adaptation": "Four declared starts on one separate800-person synthetic sample, not canonical search-path reproduction.",
+  "records": [
+    {
+      "start": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "endpoint": [
+        0.9127507814212558,
+        0.18426596386054855,
+        0.9145814144845761,
+        -1.621898783742513
+      ],
+      "NLL": 648.0948562654677,
+      "score": 9.398510769642598e-08,
+      "nit": 12,
+      "success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "information_eigenvalues": [
+        2.8226709447640155,
+        104.65088104625431,
+        166.36138026838762,
+        308.7126971761527
+      ]
+    },
+    {
+      "start": [
+        0.6,
+        -0.25,
+        0.9,
+        -1.1
+      ],
+      "endpoint": [
+        0.9127507833420222,
+        0.18426596853897034,
+        0.9145814145506185,
+        -1.621898788153492
+      ],
+      "NLL": 648.0948562654677,
+      "score": 1.1861516213684808e-08,
+      "nit": 10,
+      "success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "information_eigenvalues": [
+        2.8226709444733182,
+        104.65088107553184,
+        166.3613802771172,
+        308.7126971639992
+      ]
+    },
+    {
+      "start": [
+        1,
+        -1,
+        0.5,
+        -0.5
+      ],
+      "endpoint": [
+        0.9127507857643768,
+        0.18426597194577865,
+        0.9145814139769065,
+        -1.621898791836751
+      ],
+      "NLL": 648.0948562654677,
+      "score": 1.6943562286542146e-07,
+      "nit": 11,
+      "success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully.",
+      "information_eigenvalues": [
+        2.8226709445175984,
+        104.65088108561447,
+        166.36138029982615,
+        308.712697310992
+      ]
+    },
+    {
+      "start": [
+        -2,
+        2,
+        -1,
+        2
+      ],
+      "endpoint": [
+        0.9127507897332863,
+        0.1842659691243958,
+        0.9145814144812751,
+        -1.6218987811196737
+      ],
+      "NLL": 648.0948562654677,
+      "score": 1.1143472420371836e-06,
+      "nit": 13,
+      "success": false,
+      "status": 2,
+      "message": "Desired error not necessarily achieved due to precision loss.",
+      "information_eigenvalues": [
+        2.822670944159727,
+        104.6508811033014,
+        166.3613800789905,
+        308.71269738881574
+      ]
+    }
+  ],
+  "maximum_endpoint_difference": 8.312030508328405e-09,
+  "maximum_objective_difference": 0.0,
+  "exercise": "5.12",
+  "seed": 20261517,
+  "evidence": "Simulated data",
+  "canonical": "Retained repository version and original outputs are separate.",
+  "source_sha256": "03b506c8fca2b13e27ecbe006fe5b81e7e53db38dc59e86e15feebe640ac6a1f",
+  "runtime_seconds": 0.030528791976394132
+}

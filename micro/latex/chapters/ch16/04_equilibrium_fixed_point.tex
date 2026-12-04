@@ -1,0 +1,78 @@
+A candidate strategy profile determines both expected current profits and the public states that firms will face later. Evaluating that profile and improving current choices gives a policy map. Its fixed points\idx{fixed point} impose the mutual consistency needed for MPE, and its off-equilibrium values supply the objects used in two-step estimation\idx{two-step estimation}.
+
+Let $\mathbf{p}=(p_1,\ldots,p_N)$ denote the profile of CCPs across all firms, where each $p_i:\Omega\times\mathcal S\to\Delta(\mathcal{A})$ maps states to probability distributions over actions. Given $\mathbf{p}$, define the implied continuation value for firm $i$ when choosing action $a_i$ from state $(\omega_i,\mathbf{s})$:
+\begin{equation}
+W_i(a_i,\omega_i,\mathbf{s};\mathbf{p},\theta)=\underbrace{\beta\E[V_i(\omega'_i,\mathbf{s}';\mathbf{p})\mid \omega_i,\mathbf{s},a_i,\mathbf{p}_{-i}]}_{\text{continuation under the profile}},
+\label{eq:ch18-continuation-given-p}
+\end{equation}
+where the expectation integrates over rivals' actions according to $\mathbf{p}_{-i}$ and over the transitions \eqref{eq:ch18-firm-transition}--\eqref{eq:ch18-industry-transition}.
+
+Write $x$ for the complete maintained public state, which must contain the information required by the joint transition. Conditional independence of private shocks across firms gives the rival-action weight $q_{-i}(a_{-i}\mid x;p)=\prod_{j\ne i}p_j(a_j\mid x)$. For a fixed own action, averaging primitive profits and the joint transition over those weights gives $\pi_i(a_i,x,p_{-i};\theta)$ and $P_i^{a_i,p_{-i}}(x,x')$ (Exercise~\ref{ex:ch18-middle-steps}). Here $P$ denotes the specified joint kernel; the separate marginal transition laws must be completed by that joint law. Rival policies therefore enter both current profits and continuation values without changing the primitive kernel.
+
+For policy evaluation, hold every player's policy fixed. Averaging deterministic profits and the joint transition over $i$'s own policy gives
+\[
+ \begin{aligned}
+ \bar\pi_i(x;p,\theta)&=\sum_{a_i}p_i(a_i\mid x)\pi_i(a_i,x,p_{-i};\theta),\\
+ P^p(x,x')&=\sum_{a_i}p_i(a_i\mid x)P_i^{a_i,p_{-i}}(x,x').
+ \end{aligned}
+\]
+Under mean-zero unit-scale Gumbel threshold rules,
+\begin{equation}
+ V_i^p=(I-\beta P^p)^{-1}\left\{\underbrace{\bar\pi_i(p,\theta)}_{\text{mean flow profit}}\underbrace{-\sum_a p_i(a\mid x)\log p_i(a\mid x)}_{\text{selected shocks}}\right\}.
+ \label{eq:ch18-V-given-p}
+\end{equation}
+On a grid of $S$ joint states, $V_i^p$ and $\bar\pi_i$ are $S\times1$ and $P^p$ is $S\times S$. Moving the continuation term to the left and applying the stochastic-matrix inverse from Chapter~\ref{ch:ccp-methods} yields \eqref{eq:ch18-V-given-p}; Exercise~\ref{ex:ch18-middle-steps} gives the algebra. This is a profile-evaluation equation; the supplied policy need not be a best response at the candidate payoff.
+
+Improving the current action against rivals' policies, with this evaluated continuation, gives a policy-iteration map. A full best-response map solves firm $i$'s nonlinear Bellman problem against fixed rivals until its own policy is optimal. At a fixed point, both maps impose the MPE restriction. Away from that point, each map uses its own policy evaluation and incurs the corresponding computational cost.
+
+Define the policy-improvement operator $\Psi:\mathbb{P}\to\mathbb{P}$ using one current-action improvement and the fixed-profile continuation value:
+\begin{equation}
+[\Psi(\mathbf{p})]_i(a_i\mid\omega_i,\mathbf{s})=\frac{\exp\left\{\pi_i(a_i,\omega_i,\mathbf{s},\mathbf{p}_{-i};\theta)+W_i(a_i,\omega_i,\mathbf{s};\mathbf{p},\theta)\right\}}{\sum_{a'\in\mathcal{A}}\exp\left\{\pi_i(a',\omega_i,\mathbf{s},\mathbf{p}_{-i};\theta)+W_i(a',\omega_i,\mathbf{s};\mathbf{p},\theta)\right\}}.
+\label{eq:ch18-best-response-operator}
+\end{equation}
+
+An MPE in CCPs is a fixed point $\mathbf{p}^*=\Psi(\mathbf{p}^*)$. Unlike the single-agent Bellman operator, $\Psi$ is not generally a contraction\idx{contraction}: strategic complementarity or substitutability in actions can amplify small changes in beliefs about rivals' behavior. A bound on the derivative of $\Psi$ establishes the sufficient contraction condition in Proposition~\ref{prop:ch18-unique-ccp}. When $\Psi$ is not a contraction, multiple fixed points may exist and the choice of initialization matters; Section~\ref{sec:ch18-identification-selection} treats selection and set estimation.
+
+Full-solution maximum likelihood solves the equilibrium at each candidate $\theta$: it maximizes the equilibrium choice log-likelihood $\sum_{i,t}\log p_i(a_{it}\mid\omega_{it},\mathbf{s}_t;\mathbf{p}^*(\theta),\theta)$, where $\mathbf{p}^*(\theta)$ is the equilibrium CCP profile solving $\mathbf{p}^*=\Psi(\mathbf{p}^*;\theta)$. This is a nested fixed-point (NFXP) problem: the inner loop computes $\mathbf{p}^*(\theta)$ via policy iteration, and the outer loop searches over $\theta$. When the state space is large or $N$ is large, the inner loop dominates computation time. Two-step estimators instead estimate CCPs from the data and use the equilibrium restrictions \eqref{eq:ch18-hotz-miller-game} to recover $\theta$ without solving for equilibrium at each trial. Section~\ref{sec:ch18-two-step-estimation} develops the two-step approach and its inference.
+
+\citet{AguirregabiriaMira2007} proposed a nested pseudo-likelihood (NPL) algorithm that iterates between updating CCPs and updating $\theta$. The calculation starts from the two-step $\hat{\theta}^{(0)}$ and first-stage $\hat{\mathbf{p}}^{(0)}$. Holding $\hat{\mathbf{p}}^{(k)}$ fixed, the next $\theta$ maximizes
+\begin{equation}
+\hat{\theta}^{(k+1)}=\arg\max_\theta\sum_{i,t}\underbrace{\log p_i(a_{it}\mid\omega_{it},\mathbf{s}_t;\hat{\mathbf{p}}^{(k)},\theta)}_{\text{pseudo-likelihood contribution}}.
+\label{eq:ch18-npl-theta-update}
+\end{equation}
+The maximizing $\hat{\theta}^{(k+1)}$ enters the policy-improvement operator to produce
+\begin{equation}
+\hat{\mathbf{p}}^{(k+1)}=\underbrace{\Psi(\hat{\mathbf{p}}^{(k)};\hat{\theta}^{(k+1)})}_{\text{joint policy improvement}}.
+\label{eq:ch18-npl-p-update}
+\end{equation}
+The two blocks are repeated until their parameter and policy conditions meet the declared tolerances.
+
+At convergence, the estimated CCPs are mutual best responses at $\hat\theta$, and the parameters optimize the pseudo-likelihood with that profile held fixed. Full-solution likelihood evaluates parameter changes along a re-solved equilibrium path, a different optimization problem.
+
+\begin{proposition}[Local consistency conditions]\label{prop:ch18-npl-consistency}
+Write $z=(\theta,p)$ and let $G_n(z)$ stack the sample parameter estimating equations and policy residual $p-\Psi(p;\theta)$, using the estimated transition law. Suppose $G_n$ converges uniformly in probability on a compact neighborhood $\mathcal N$ to a continuous population map $G$, whose unique zero in $\mathcal N$ is $z_0=(\theta_0,p_0)$. If a selected numerical solution satisfies $\Prb(\hat z_n\in\mathcal N)\to1$ and $\|G_n(\hat z_n)\|\to_p0$, then $\hat z_n\to_p z_0$.
+\end{proposition}
+
+\begin{proof}
+Fix $\epsilon>0$ and consider
+$\mathcal N_\epsilon=\{z\in\mathcal N:\|z-z_0\|\geq\epsilon\}$.
+If this set is empty the conclusion is immediate. Otherwise it is compact,
+and continuity and the unique-zero condition give
+\[
+ c_\epsilon:=\min_{z\in\mathcal N_\epsilon}\|G(z)\|>0.
+\]
+On the event $\hat z_n\in\mathcal N$ and
+$\|\hat z_n-z_0\|\geq\epsilon$, the triangle inequality implies
+\[
+ c_\epsilon\leq\|G(\hat z_n)\|
+ \leq\sup_{z\in\mathcal N}\|G(z)-G_n(z)\|
+       +\|G_n(\hat z_n)\|.
+\]
+Both terms on the right converge to zero in probability. The probability of
+that event therefore tends to zero; so does the probability that
+$\hat z_n$ lies outside $\mathcal N$. This proves consistency.
+\end{proof}
+Consistent first-stage transitions, supported policies, and appropriate sampling and smoothness conditions must justify the uniform convergence for the implemented equations. The neighborhood condition specifies which local solution is selected. An isolated population root alone establishes neither continuity of a parameterized root branch nor convergence of the NPL algorithm to that root; these require separate regularity and stability arguments. Dynamic-game NPL estimation and numerical convergence are treated by \citet{AguirregabiriaMira2007}.
+Estimation therefore needs supported first-stage policies, a specified selection regime, correctly modeled transitions, and numerical residual checks.
+
+Stage 1 smoothing and trimming decisions set the variance and sparse-cell behavior of the first-stage log odds, so report them alongside the second-stage estimates. In stage 2, different initializations of $\hat{\mathbf{p}}^{(0)}$ may lead to different NPL fixed points: try multiple starts and model the selection rule explicitly when estimates are sensitive.

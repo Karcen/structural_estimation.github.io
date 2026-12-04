@@ -1,0 +1,186 @@
+{
+  "adaptation": "Entry after values, entrant count revealed before bidding, no reserve; sole entrant bids zero.",
+  "potential_bidders": 4,
+  "threshold": 0.5,
+  "sunk_entry_cost": 0.0625,
+  "auctions": 5000,
+  "entry_type_grid": [
+    0.0,
+    0.05,
+    0.1,
+    0.15000000000000002,
+    0.2,
+    0.25,
+    0.30000000000000004,
+    0.35000000000000003,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6000000000000001,
+    0.65,
+    0.7000000000000001,
+    0.75,
+    0.8,
+    0.8500000000000001,
+    0.9,
+    0.9500000000000001,
+    1.0
+  ],
+  "entry_net_surplus": [
+    -0.0625,
+    -0.05625,
+    -0.05,
+    -0.04375,
+    -0.0375,
+    -0.03125,
+    -0.024999999999999994,
+    -0.018749999999999996,
+    -0.012499999999999997,
+    -0.006249999999999999,
+    0.0,
+    0.007251562500000017,
+    0.016775000000000012,
+    0.029001562500000022,
+    0.04440000000000001,
+    0.0634765625,
+    0.08677500000000002,
+    0.11487656250000006,
+    0.14840000000000006,
+    0.18800156250000005,
+    0.234375
+  ],
+  "entry_surplus_oracle_error": 5.551115123125783e-17,
+  "entrant_count_histogram": [
+    298,
+    1231,
+    1840,
+    1287,
+    344
+  ],
+  "entrant_fraction": 0.5074,
+  "sole_bid_zero_count": 1231,
+  "stratified_recovery": [
+    {
+      "entrants": 2,
+      "auctions": 1840,
+      "submitted_bids": 3680,
+      "correct_max_error": 1.1102230246251565e-16,
+      "wrong_potential_count_MAE": 0.08254840839249764,
+      "correct_quantiles": [
+        0.5479960824415698,
+        0.7446458415931129,
+        0.9505632118416892
+      ],
+      "wrong_quantiles": [
+        0.5319973882943799,
+        0.6630972277287419,
+        0.8003754745611262
+      ]
+    },
+    {
+      "entrants": 3,
+      "auctions": 1287,
+      "submitted_bids": 3861,
+      "correct_max_error": 1.1102230246251565e-16,
+      "wrong_potential_count_MAE": 0.02854088511780414,
+      "correct_quantiles": [
+        0.5531791371655941,
+        0.76173922742237,
+        0.9517314333307868
+      ],
+      "wrong_quantiles": [
+        0.5472703441471948,
+        0.7326570910421067,
+        0.9015390518495883
+      ]
+    },
+    {
+      "entrants": 4,
+      "auctions": 344,
+      "submitted_bids": 1376,
+      "correct_max_error": 1.1102230246251565e-16,
+      "wrong_potential_count_MAE": 2.6303248984578564e-17,
+      "correct_quantiles": [
+        0.5495514435704811,
+        0.7508988609596151,
+        0.9508247894648815
+      ],
+      "wrong_quantiles": [
+        0.5495514435704811,
+        0.7508988609596151,
+        0.9508247894648815
+      ]
+    }
+  ],
+  "cdf_grid": [
+    0.0,
+    0.1,
+    0.2,
+    0.30000000000000004,
+    0.4,
+    0.5,
+    0.6000000000000001,
+    0.7000000000000001,
+    0.8,
+    0.9,
+    1.0
+  ],
+  "entrant_empirical_CDF": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1947964562072446,
+    0.3957609061343501,
+    0.5906695076819558,
+    0.7939890097566447,
+    1.0
+  ],
+  "entrant_population_CDF": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.20000000000000018,
+    0.40000000000000013,
+    0.6000000000000001,
+    0.8,
+    1.0
+  ],
+  "potential_population_CDF": [
+    0.0,
+    0.1,
+    0.2,
+    0.30000000000000004,
+    0.4,
+    0.5,
+    0.6000000000000001,
+    0.7000000000000001,
+    0.8,
+    0.9,
+    1.0
+  ],
+  "pooled_baseline_KDE_quantiles": [
+    0.5885419093910371,
+    0.7001524464837239,
+    0.8182559974844767
+  ],
+  "bandwidth": 0.016017617096982663,
+  "limitation": "Below-threshold values are unobserved; pooled fixed-N inversion also ignores entrant-count-specific bidding. Sole-entrant point masses are excluded from this continuous KDE.",
+  "exercise": "8.18",
+  "seed": 20261823,
+  "evidence": "Simulated data",
+  "canonical": "Retained repository task and outputs are separate.",
+  "source_sha256": "727237b6089e7b52391a553310a6e6abe9f9e580e8dace008f20335410674458",
+  "runtime_seconds": 0.02197654198971577,
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.18.1"
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "scope": "Finite-state dynamic logit and its generic normed-space error certificates",
+  "parameters": "All payoff, transition and discount primitives are held fixed",
+  "value_space": "State -> Real with the ordinary finite-product sup norm",
+  "conditions": [
+    "Finite state type",
+    "Finite nonempty common action type",
+    "Real-valued payoffs",
+    "Nonnegative transitions with each state/action row summing to one",
+    "Discount in [0,1); the textbook uses (0,1)"
+  ],
+  "not_formalized": [
+    "Extreme-value expectation identity",
+    "Chapter13 general nonfinite-state, state-dependent-action shock model",
+    "Empirical credibility or statistical identification",
+    "The remainder of the textbook",
+    "Floating-point execution of the companion Python and JavaScript implementations"
+  ],
+  "appendix_support": {
+    "source": "latex/appendices/appB_numerical_methods.tex",
+    "topic": "Fixed points and residual bounds; existence uses completeness, conditional estimates need only the stated norm and fixed point"
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "theorems": [
+    {
+      "name": "StructuralEstimation.exp_sum_pos",
+      "source": "latex/chapters/ch10/main.tex",
+      "label": "prop:ch10-contraction",
+      "meaning": "Positive finite exponential sum for a nonempty action set"
+    },
+    {
+      "name": "StructuralEstimation.logSumExp_mono",
+      "source": "latex/chapters/ch10/main.tex",
+      "label": "prop:ch10-contraction",
+      "meaning": "Monotonicity used in the proof"
+    },
+    {
+      "name": "StructuralEstimation.logSumExp_add_const",
+      "source": "latex/chapters/ch10/main.tex",
+      "label": "prop:ch10-contraction",
+      "meaning": "Exact common-shift identity used in the proof"
+    },
+    {
+      "name": "StructuralEstimation.abs_logSumExp_sub_le",
+      "source": "latex/chapters/ch10/main.tex",
+      "label": "prop:ch10-contraction",
+      "meaning": "The log-sum-exp unit sup-distance bound"
+    },
+    {
+      "name": "StructuralEstimation.FiniteLogitModel.abs_transition_sum_sub_le",
+      "source": "latex/chapters/ch10/main.tex",
+      "label": "prop:ch10-contraction",
+      "meaning": "A row-stochastic expectation cannot amplify the value sup norm"
+    },
+    {
+      "name": "StructuralEstimation.FiniteLogitModel.abs_choiceValue_sub_le",
+      "source": "latex/chapters/ch10/main.tex",
+      "label": "eq:ch10-choice-specific-value",
+      "meaning": "Fixed payoffs cancel; discounted continuation differences remain"
+    },
+    {
+      "name": "StructuralEstimation.FiniteLogitModel.bellman_contraction",
+      "source": "latex/chapters/ch10/main.tex",
+      "label": "prop:ch10-contraction",
+      "meaning": "Contraction of the explicit finite-state Bellman map"
+    },
+    {
+      "name": "StructuralEstimation.FiniteLogitModel.bellman_contracting",
+      "source": "latex/chapters/ch10/main.tex",
+      "label": "prop:ch10-contraction",
+      "meaning": "The proved map satisfies the mathlib metric-contraction interface"
+    },
+    {
+      "name": "StructuralEstimation.FiniteLogitModel.value_is_fixedPoint",
+      "source": "latex/chapters/ch10/main.tex",
+      "label": "prop:ch10-contraction",
+      "meaning": "Existence of the Bellman value vector"
+    },
+    {
+      "name": "StructuralEstimation.FiniteLogitModel.value_unique",
+      "source": "latex/chapters/ch10/main.tex",
+      "label": "prop:ch10-contraction",
+      "meaning": "Uniqueness for fixed primitives"
+    },
+    {
+      "name": "StructuralEstimation.FiniteLogitModel.exists_unique_value",
+      "source": "latex/chapters/ch10/main.tex",
+      "label": "prop:ch10-contraction",
+      "meaning": "Combined existence and uniqueness"
+    },
+    {
+      "name": "StructuralEstimation.FiniteLogitModel.iterate_tendsto_value",
+      "source": "latex/chapters/ch10/main.tex",
+      "label": "prop:ch10-contraction",
+      "meaning": "Value iteration converges from every finite initial value vector"
+    },
+    {
+      "name": "StructuralEstimation.contraction_residual_scaled",
+      "source": "latex/chapters/ch10/main.tex",
+      "label": "prop:ch10-residual-bound",
+      "meaning": "Triangle-inequality estimate before division"
+    },
+    {
+      "name": "StructuralEstimation.contraction_residual_bound",
+      "source": "latex/chapters/ch10/main.tex",
+      "label": "prop:ch10-residual-bound",
+      "meaning": "Generic normed-group residual estimate with explicit fixed point"
+    },
+    {
+      "name": "StructuralEstimation.contraction_stopping_certificate",
+      "source": "latex/chapters/ch10/main.tex",
+      "label": "prop:ch10-residual-bound",
+      "meaning": "Generic residual-based stopping certificate"
+    },
+    {
+      "name": "StructuralEstimation.contraction_fixedPoint_unique",
+      "source": "latex/chapters/ch10/main.tex",
+      "label": "prop:ch10-contraction",
+      "meaning": "Uniqueness of an explicitly given contraction fixed point"
+    },
+    {
+      "name": "StructuralEstimation.contraction_iterate_error",
+      "source": "latex/chapters/ch10/main.tex",
+      "label": "prop:ch10-contraction",
+      "meaning": "Geometric error bound by induction"
+    },
+    {
+      "name": "StructuralEstimation.FiniteLogitModel.value_error_le_residual",
+      "source": "latex/chapters/ch10/main.tex",
+      "label": "prop:ch10-residual-bound",
+      "meaning": "Residual estimate for the actual Bellman map and its proved value"
+    },
+    {
+      "name": "StructuralEstimation.FiniteLogitModel.stopping_certificate",
+      "source": "latex/chapters/ch10/main.tex",
+      "label": "prop:ch10-residual-bound",
+      "meaning": "Returned-vector residual tolerance implies requested value accuracy"
+    },
+    {
+      "name": "StructuralEstimation.FiniteLogitModel.iterate_error_bound",
+      "source": "latex/chapters/ch10/main.tex",
+      "label": "prop:ch10-contraction",
+      "meaning": "Concrete geometric value-iteration error bound"
+    },
+    {
+      "name": "StructuralEstimation.FiniteLogitModel.iterate_error_le_initial_residual",
+      "source": "latex/chapters/ch10/main.tex",
+      "label": "prop:ch10-contraction",
+      "meaning": "A priori error estimate from the initial residual"
+    },
+    {
+      "name": "StructuralEstimation.FiniteLogitModel.value_at_zero_discount",
+      "source": "latex/chapters/ch10/main.tex",
+      "label": "eq:ch10-bellman-equation",
+      "meaning": "Additional boundary check: zero discount removes all continuation"
+    }
+  ]
+}

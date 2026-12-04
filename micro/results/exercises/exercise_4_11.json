@@ -1,0 +1,59 @@
+{
+  "adaptation": "Common complete synthetic record and full score, not arbitrary GMM/MLE equivalence.",
+  "rows": [
+    {
+      "method": "MLE",
+      "beta": [
+        0.594324288161061,
+        -0.2053131074833316,
+        0.8472866065304306,
+        -1.1659721357557968
+      ],
+      "NLL": 1013.512091479374,
+      "score": 8.001082392183889e-07,
+      "GMM_I": 1.0654973679891707e-18,
+      "GMM_W": 2.822217404851803e-18,
+      "information_eigenvalues": [
+        4.874225192707558,
+        168.2868140827316,
+        263.82989775442456,
+        460.0839184854036
+      ]
+    },
+    {
+      "method": "full_score_GMM",
+      "beta": [
+        0.5943242887462311,
+        -0.20531310031935865,
+        0.8472866038832794,
+        -1.1659721358943396
+      ],
+      "NLL": 1013.5120914793741,
+      "score": 1.7394086171407253e-11,
+      "GMM_I": 3.8317463460996577e-28,
+      "GMM_W": 9.948134847915233e-28,
+      "information_eigenvalues": [
+        4.874225200250948,
+        168.28681466853288,
+        263.82989827401315,
+        460.0839195698008
+      ]
+    }
+  ],
+  "coefficient_difference": 7.1639729426475895e-09,
+  "MLE_status": [
+    true,
+    "Optimization terminated successfully."
+  ],
+  "root_status": [
+    true,
+    "The solution converged."
+  ],
+  "Jacobian_error": 3.2573098385224597e-10,
+  "exercise": "4.11",
+  "seed": 20261416,
+  "evidence": "Simulated data",
+  "canonical": "Retained repository version and original outputs are separate.",
+  "source_sha256": "98b1734eb8d2a0880ee99cb21e0ed1fab3269aaa7e63ed6bb667966e5433ae5f",
+  "runtime_seconds": 0.015516167011810467
+}

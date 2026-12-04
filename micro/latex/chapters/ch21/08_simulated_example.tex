@@ -1,0 +1,21 @@
+\section{The fixed-price checkpoint and observed household wealth}
+\label{sec:ha-simulated-example}
+\label{sec:ha-real-data}
+
+At $r=0.02$ and $w=1$, the supplied household checkpoint follows savings choices into an induced stationary distribution.  The inputs are $\beta=0.96$, $\gamma=2$, an 80-point asset grid on $[0,20]$, income states $(0.5,1.5)$ and transition matrix
+\[
+ \Pi=\begin{pmatrix}0.9&0.1\\0.1&0.9\end{pmatrix}.
+\]
+In the household code, \texttt{sigma} denotes the CRRA curvature written as $\gamma$ here. The code builds the induced joint transition matrix, iterates a stationary distribution and aggregates assets, without solving firm price conditions, estimating parameters or reproducing the earlier printed MSM tables.
+
+Check positive consumption and budget identities, Bellman residuals, transition row sums, stationary residuals, total mass, and sensitivity to the asset grid and upper boundary. State ordering is income-major in the transition matrix, so the distribution vector must use the same ordering when aggregating assets. A small stationary residual is consistent with several recurrent classes or slow mixing, so inspect recurrent classes as well.
+
+To extend the checkpoint to general equilibrium, add the firm wage-interest relation and asset-market root described in Section~\ref{sec:ha-equilibrium}. To study recovery, simulate or draw repeated cross-sections from a known model and estimate with a documented moment criterion; report the weighting matrix, simulation error, rank and conditioning of moment derivatives, failures and sampling dispersion. The checkpoint supplies no estimated preference parameters or general-equilibrium recovery result, and its outputs concern only the stated exogenous prices and discretized household economy.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../results/ch24/policy_and_distribution.pdf}
+\caption{Exact model calculation at $r=0.02$, $w=1$, $\beta=0.96$, and CRRA curvature 2 on the retained 80-point asset grid. The upper panel shows next-period assets by income state and the unchanged-asset line. The lower panel uses the induced income-major transition matrix to obtain stationary mass. Model assets have the stated model units; this is not a fit to SCF total net worth.}
+\label{fig:ch24-policy-and-distribution}
+\end{figure}

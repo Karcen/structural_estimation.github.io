@@ -1,0 +1,48 @@
+\section{When a design or a few statistics answer the policy question}
+\label{sec:ch06-design-and-sufficient-statistics}
+
+A transit agency that randomizes a fare offer can learn about that offer before estimating a distribution of commuter tastes. Let $D\in\{0,1\}$ indicate receipt of the offer, let $Y(d)\in\{0,1\}$ indicate ridership under treatment $d$, and assume a well-defined treatment with no interference across sampled commuters. If assignment is independent of $(Y(0),Y(1))$ and both assignments occur with positive probability, consistency of the observed outcome gives
+\[
+ \begin{aligned}
+ \E[Y\mid D=1]-\E[Y\mid D=0]
+ &=\E[Y(1)\mid D=1]-\E[Y(0)\mid D=0]\\
+ &=\underbrace{\E[Y(1)-Y(0)]}_{\text{average effect in the experiment's population}}.
+ \end{aligned}
+\]
+The first equality uses the treatment actually received; the second uses random assignment. Identifying this average effect requires neither a complete utility distribution nor individual taste coefficients. Transporting it to another population or changing service frequency requires additional restrictions on who travels and on how the treatment changes their choice environment.
+
+An offer may be randomly assigned while receipt is voluntary. Write $Z$ for the binary offer assignment and $D(z)$ for receipt under assignment $z$. With $0<\Prb(Z=1)<1$, independence of $Z$ from all potential outcomes and receipt choices, exclusion of a direct assignment effect, monotonicity $D(1)\ge D(0)$, and a nonzero first stage, the Wald ratio identifies the average effect for compliers \citep{AngristImbensRubin1996}. To see the restriction, exclusion and consistency imply $Y=Y(0)+D(Z)[Y(1)-Y(0)]$. Independence then gives
+\[
+ \begin{aligned}
+ \Delta_Y
+ &:=\E[Y\mid Z=1]-\E[Y\mid Z=0]\\
+ &=\E[Y(0)+D(1)(Y(1)-Y(0))]\\
+ &\quad-\E[Y(0)+D(0)(Y(1)-Y(0))]\\
+ &=\E\!\left[(Y(1)-Y(0))(D(1)-D(0))\right],\\
+ \Delta_D
+ &:=\E[D\mid Z=1]-\E[D\mid Z=0]\\
+ &=\E[D(1)-D(0)]\\
+ &=\Prb\{D(1)>D(0)\}.
+ \end{aligned}
+\]
+Always-takers and never-takers have $D(1)-D(0)=0$; monotonicity leaves a difference of one only for compliers. Dividing by their positive probability yields
+\begin{equation}
+ \underbrace{\frac{\Delta_Y}{\Delta_D}}_{\text{Wald estimand}}
+ =\E[Y(1)-Y(0)\mid D(1)>D(0)].
+ \label{eq:ch06-complier-effect}
+\end{equation}
+This group is selected by the assignment's effect on receipt. A universal fare change can reach different commuters, and a network-wide change can alter congestion and service. Those extensions require the relevant population and equilibrium responses, beyond the conditions establishing \eqref{eq:ch06-complier-effect}.
+
+A local policy calculation can also require fewer objects than a full model. For per-person fare receipts $R(p)=p\,s(p)$, differentiability of demand at the current fare gives the product-rule calculation
+\begin{equation}
+ R'(p)=\underbrace{s(p)}_{\text{extra receipts on continuing riders}}
+       +\underbrace{p\,s'(p)}_{\text{receipt change from the demand response}}.
+ \label{eq:ch06-receipt-sufficient-statistics}
+\end{equation}
+The current share and its local derivative are sufficient for this marginal receipt question, provided service, population, and other demand shifters remain fixed or their responses are included in $s'(p)$. Credible exogenous fare variation can estimate those objects directly. The sufficient-statistic approach to welfare similarly combines identified responses with the optimizing and accounting restrictions needed for the particular welfare derivative \citep{Chetty2009}; sufficiency is relative to that target and those restrictions.
+
+A finite fare change requires information along the policy path. If $s$ is continuously differentiable between $p^0$ and $p^1$, the fundamental theorem of calculus gives
+\[
+ R(p^1)-R(p^0)=\int_{p^0}^{p^1}[s(p)+p\,s'(p)]\,dp.
+\]
+One derivative at $p^0$ generally does not determine this integral. The binary experiment, the local receipt derivative, and the structural forecast therefore answer distinct, precisely stated questions. Choose the smallest set of behavioral and equilibrium restrictions that identifies the question at hand; use richer models when the intervention needs their additional responses.

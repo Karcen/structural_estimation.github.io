@@ -1,0 +1,15 @@
+{
+  "boundary_sensitivity": [
+    101.01010134322408,
+    4.000000000009334
+  ],
+  "exercise": "12.14",
+  "inversion_error": 2.7755575615628914e-17,
+  "linear_residual": 0.0,
+  "optimal_policy": [
+    0.1269930503612207,
+    0.4228109722535714
+  ],
+  "policy_fixed_point_error": 0.0,
+  "seed": 20262219
+}

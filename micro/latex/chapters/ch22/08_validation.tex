@@ -1,0 +1,92 @@
+A missing transition derivative can leave the Rust likelihood score numerically plausible while moving the estimate in the wrong direction. A BLP derivative can similarly omit the response of mean utilities. Independent directional checks, step-size comparisons and local curvature tests examine whether the computed derivative belongs to the stated criterion.
+
+
+A finite-difference check compares the analytic gradient with a numerical gradient
+approximation at a randomly chosen test point. The central-difference approximation
+\begin{equation}
+    \left[\nabla Q(\theta)\right]_k^{\text{FD}}
+        = \frac{Q(\theta + h e_k) - Q(\theta - h e_k)}{2h}
+\end{equation}
+has truncation error $O(h^2)$, so the relative difference between the analytic
+and numerical gradients
+\begin{equation}
+    \delta_k = \frac{\left|\left[\nabla Q(\theta)\right]_k
+                         - \left[\nabla Q(\theta)\right]_k^{\text{FD}}\right|}
+                    {\max\!\left(\left|\left[\nabla Q(\theta)\right]_k\right|,
+                                 \left|\left[\nabla Q(\theta)\right]_k^{\text{FD}}\right|,
+                                 1\right)}
+    \label{eq:fd-check}
+\end{equation}
+should be small at an appropriate step size $h$. A standard choice is $h = 10^{-5}$
+for double-precision arithmetic; at this step size, truncation error is $O(h^2) = 10^{-10}$
+and roundoff error is $O(\frac{\epsilon_{\text{mach}}}{h}) \approx 10^{-11}$, so the
+dominant error is truncation. Relative errors below $10^{-5}$ are excellent;
+errors between $10^{-5}$ and $10^{-3}$ are acceptable; larger errors require checking scaling, solver tolerance, smoothness, and the difference step before concluding that the analytic gradient is wrong.
+
+An inner-solver error enters the difference quotient on a different scale from truncation. If the computed criterion $\widehat Q$ obeys $|\widehat Q(\theta)-Q(\theta)|\leq\eta$ at both perturbed points, then
+\[
+ \left|\frac{\widehat Q(\theta+he_k)-\widehat Q(\theta-he_k)}{2h}
+ -\frac{Q(\theta+he_k)-Q(\theta-he_k)}{2h}\right|
+ \leq\frac{2\eta}{2|h|}=\frac{\eta}{|h|}.
+\]
+Shrinking $h$ therefore also requires tighter solved-criterion accuracy. A step-size sweep seeks a region where truncation, roundoff and inner-solver error are all controlled. The check should be performed at multiple test points, not just one. A gradient
+formula may be accidentally correct at a special point (such as zero or the initial
+value) while being wrong in general. Three to five randomly drawn test points
+from the interior of the parameter space is standard practice.
+
+
+When the program has a suitable holomorphic extension and preserves complex perturbations, the complex-step
+method provides a numerically cleaner alternative to finite differences:
+\begin{equation}
+    \left[\nabla Q(\theta)\right]_k^{\text{CS}}
+        = \underbrace{\frac{\mathrm{Im}\!\left[Q(\theta + i h e_k)\right]}{h}}_{\text{complex perturbation slope}},
+\end{equation}
+where $i = \sqrt{-1}$ and $h$ is a small real step. The complex-step derivative
+has no subtractive cancellation with $O(h^2)$ truncation error and ordinary floating-point error, so very small steps can work for suitable operations. Absolute values, conjugation, branch tests, real casts, and many optimization routines violate this requirement; $h=10^{-30}$ is not a universal safe choice \citep{MartinsSturdzaAlonso2003}. For
+models implemented in languages that support complex arithmetic (Julia, Python,
+MATLAB), the complex-step check is more reliable than the central-difference check
+and can validate gradient formulas to near machine precision.
+
+
+The Hessian of a twice-differentiable objective is symmetric: $H_{jk} = H_{kj}$.
+If the researcher computes the Hessian analytically or via automatic differentiation,
+checking symmetry provides a consistency test:
+\begin{equation}
+    \max_{j \neq k} \frac{|H_{jk} - H_{kj}|}{|H_{jk}| + |H_{kj}| + 1} < 10^{-8}.
+\end{equation}
+Asymmetry in the computed Hessian indicates either a bug in the second-derivative
+code or a numerical issue in the forward pass. Simulation-based objectives with
+non-reproducible randomness can make the function value differ across calls
+at the same point.
+
+
+At a smooth interior local maximum $\hat{\theta}$, the Hessian of the log-likelihood
+$H = \nabla^2 \ell(\hat{\theta})$ should be negative semi-definite: all eigenvalues
+should be non-positive. A positive eigenvalue indicates that the optimizer has not
+found a true maximum. The optimization may have converged to a saddle point, or the computed gradient may have been inaccurate and the optimizer stopped at the
+wrong point.
+
+The practical check is to compute the eigenvalues of the symmetric matrix
+$-\frac{H + H'}{2}$ (enforced to be symmetric) and verify that all are non-negative.
+The ratio of the largest to the smallest positive eigenvalue gives a condition number that
+also signals near-identification. A condition number above $10^6$ flags a weak curvature direction in the current parameterization, which may reflect weak identification or parameter scaling; standard
+errors computed from $H^{-1}$ will be large and sensitive to the regularization
+used in the inversion.
+
+
+For estimators with known analytic gradient formulas (Rust's NFXP score,
+the BLP GMM gradient), the automatic and analytic calculations should agree when they differentiate the same numerical object at matched accuracy. A threshold such as $10^{-10}$ is meaningful only after accounting for inner-solve, linear-algebra and floating-point error. A larger discrepancy calls for isolating omitted dependencies or mismatched approximations before labeling either implementation a bug. Verifying
+the two implementations against each other at a test point is a useful cross-check
+for models where both are available.
+
+Across structural applications, perturbing a deep parameter shifts an inner equilibrium or fixed-point object—whether BLP mean utilities, a Bellman value vector, or a stationary household distribution—before entering the outer estimation criterion. Whereas implicit differentiation computes the exact local sensitivity of a converged root via a single linear solve, unrolled automatic differentiation differentiates the finite sequence of executed solver steps; both routes require careful attention to kinks, active constraints, and Jacobian conditioning.
+
+In practice, reliable derivative-based estimation follows a three-step discipline: solve the inner economic equilibrium to high precision, evaluate its implicit or adjoint derivative under verified regularity conditions, and cross-check the resulting score against centered finite differences or complex-step perturbations across multiple step sizes and interior points. Chapter~\ref{ch:surrogates-ml} asks how estimation and error propagation change when the expensive model map itself is replaced by a learned surrogate.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../results/ch25/derivative_accuracy.pdf}
+\caption{Computed derivative checks for the retained scalar $\tanh$ fixed point at $\theta=0.65$, $b=0.1$. Central differences are compared with the implicit derivative and 64-bit automatic differentiation through 128 iterations; errors below machine epsilon are drawn at that floor. The lower panel computes $\max(0,\theta)$: its derivative changes at the corner, where the ordinary two-sided derivative is undefined.}
+\label{fig:ch25-derivative-accuracy}
+\end{figure}

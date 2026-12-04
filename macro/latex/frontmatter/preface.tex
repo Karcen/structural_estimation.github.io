@@ -1,0 +1,77 @@
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+
+This book is for graduate students taking a first systematic course in
+structural macroeconomic modeling and estimation. It assumes intermediate
+macroeconomics, graduate microeconomics, probability, econometrics, calculus,
+linear algebra, and introductory Python. Dynamic optimization is developed
+from the resource constraint in Chapter~\ref{ch:03}.
+
+An economy carries its past into every new decision. Households begin the
+period with assets, firms with installed capital, and the government with
+outstanding obligations. A change in productivity or policy reaches these
+inherited positions before it appears in a national-accounts release. I follow
+that passage through the book: who observes the change, which decisions move,
+how markets clear, and what the statistician eventually records. The equations
+give each event its place in time. Estimation asks which features of that
+sequence the observations can distinguish.
+
+The opening chapters build from measurement, saving, and competitive
+equilibrium to the local and global methods that turn those decisions
+into computable paths. Identification, moment methods, likelihoods,
+filtering, and Bayesian inference then link those paths to observations.
+The applications follow productivity through a business-cycle model,
+monetary policy through price adjustment, public spending through
+budgets and labor markets, and household saving through the distribution
+of wealth, before later chapters carry the same choices into aggregate
+risk, firm entry, and policy reform. The reading routes on
+page~\pageref{routes:reading} organize this progression.
+
+The worked models cover closed-economy saving, price adjustment, and
+distributional dynamics. Financial-intermediation frictions require
+balance-sheet states and observations; open-economy adjustment requires
+international prices and transactions; staggered wage contracts require wage
+states and a labor-contract structure. These mechanisms lie outside the
+solved model set developed here. \citet{GertlerKaradi2011},
+\citet{GaliMonacelli2005}, and \citet{ErcegHendersonLevin2000} develop the
+respective extensions and explain their policy transmission.
+
+A flat estimation criterion can arise for three distinct reasons:
+different parameters generate the same population distribution, the
+sample carries little information along a direction, or inaccurate
+computation obscures a genuine optimum. Because the remedy---an
+identification argument, richer observations, or tighter numerical
+control---depends on the cause, I keep these diagnoses separate
+throughout the book, developing each application's economic restrictions
+before interpreting an estimate.
+
+In Chapter~\ref{ch:16}, for example, the likelihood search on measured
+output gaps, inflation, and interest rates reaches parameter bounds and
+returns different optima across starting values, so that reduced
+system remains a workshop in identification and numerical diagnosis.
+Observed-data estimation is accordingly confined to Chapter~\ref{ch:15},
+whereas the monetary-policy and heterogeneous-agent applications use
+calibrated or simulated experiments under stated observation and
+equilibrium rules.
+
+The companion programs use Python throughout. A reader can change a
+restriction and follow its consequences from household or firm behavior to an
+equilibrium and an estimated policy effect. Market-clearing residuals,
+distribution mass errors, optimization starts, posterior diagnostics, and
+forecast errors make the intermediate calculations visible. Each answers a
+specific question about the result. The reference answers work through the
+derivations and computational exercises so that these connections can be
+reconstructed independently.
+
+I used OpenAI's GPT-6.1 Sol and Anthropic's Claude for discussion, language editing, code development and debugging, and mathematical and computational checks. I am responsible for the text and implementations I contributed. The acknowledgments and permissions statement identify the sources and materials whose contributions require separate attribution.
+
+The numerical examples distinguish simulated observations from processed empirical samples. For a simulation, the data-generating process is known and estimation can be checked against its parameters. For an observed sample, a numerical fit also requires an argument about measurement, identification, and model specification. Each calculation reports the inputs and numerical settings needed to examine it.
+
+I hope students will use the book to move between economic reasoning, equations, and executable calculations, and to judge which conclusions the available data and maintained assumptions support.
+
+\vspace{1.5em}
+\begin{flushright}
+Jiacheng Zheng\\[0.3em]
+Ma Yinchu School of Economics, Tianjin University\\[0.3em]
+2026
+\end{flushright}

@@ -1,0 +1,348 @@
+<!doctype html>
+
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="宏观经济学结构估计教材：正文、习题、参考答案与 Python 交互实验。"><title>结构宏观经济学中的识别 | 宏观经济学中的结构估计</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="../../assets/vendor/katex/katex.min.js"></script><script defer src="../../assets/locale.js"></script><script defer src="../../assets/reader.js"></script>
+</head><body class="reader-page" data-chapter="09"><a class="skip-link" href="ch09.html#main">跳至正文</a>
+<header class="mobile-bar"><button class="icon-button" data-open-nav aria-controls="reading-sidebar" aria-expanded="false">目录</button><a href="../index.html">宏观经济学</a><a href="../../../interactive_html/index.html?lang=zh">课程</a><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch09.html">English</a></header>
+<aside class="reading-sidebar" id="reading-sidebar" aria-label="教材导航">
+  <div class="sidebar-top"><a class="book-home" href="../index.html">宏观经济学中的 <br><span>结构估计</span></a><button class="nav-close icon-button" type="button" data-close-nav aria-label="关闭教材导航">×</button></div>
+  <div class="sidebar-language"><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch09.html">English</a></div><label class="nav-search-label" for="nav-search">查找章节</label><input class="nav-search" id="nav-search" type="search" placeholder="章名或篇名" autocomplete="off" data-nav-search>
+  <p class="visually-hidden" role="status" data-nav-status></p><nav class="chapter-navigation" aria-label="章节"><details class="nav-part"><summary>问题、测量与均衡</summary><ol><li data-nav-item data-search="Structural questions and policy experiments Questions, measurement, and equilibrium 结构问题与政策实验 问题、测量与均衡 结构研究的对象 一个财政实验的完整推导 为什么均衡观测需要识别限制 从证据到估计后的实验 闭合政策预算与选择证据 数值工作坊：先恢复参数，再进行应用 延伸阅读 习题 参考文献"><a href="ch01.html"><span class="nav-number">01</span><span>结构问题与政策实验</span></a></li><li data-nav-item data-search="Macroeconomic data and measurement Questions, measurement, and equilibrium 宏观数据与测量 问题、测量与均衡 模型的核算边界 存量、流量与时间单位 构造的状态：资本与生产率 观测方程是一种统计模型 趋势、周期与信息日期 数值工作坊：测量审计 延伸阅读 习题 参考文献"><a href="ch02.html"><span class="nav-number">02</span><span>宏观数据与测量</span></a></li><li data-nav-item data-search="Growth and dynamic optimization Questions, measurement, and equilibrium 增长与动态优化 问题、测量与均衡 资源、增长与收敛 最优储蓄与无穷远处的边界 递归选择与精确解 增长、税收与平稳数量的识别内容 连续时间与数值步长 数值工作坊：三项独立求解核对 延伸阅读 习题 参考文献"><a href="ch03.html"><span class="nav-number">03</span><span>增长与动态优化</span></a></li><li data-nav-item data-search="Competitive equilibrium, welfare, and generations Questions, measurement, and equilibrium 竞争均衡、福利与世代 问题、测量与均衡 竞争交易与资源核算 私人状态与递归一致性 效率、社会权重与福利单位 有限寿命、储蓄与代际政策 分配归宿与政策总体 数值工作坊：均衡与世代核算 延伸阅读 习题 参考文献"><a href="ch04.html"><span class="nav-number">04</span><span>竞争均衡、福利与世代</span></a></li><li data-nav-item data-search="Uncertainty and recursive macroeconomics Questions, measurement, and equilibrium 不确定性与递归宏观经济学 问题、测量与均衡 信息、可容许计划与充分状态 概率转移与平稳风险 状态依存选择、资产价格与保险 贝尔曼迭代与数值证书 精确增长、预防性储蓄与可观测风险 数值工作坊：已知答案的期望计算 延伸阅读 习题 参考文献"><a href="ch05.html"><span class="nav-number">05</span><span>不确定性与递归宏观经济学</span></a></li></ol></details><details class="nav-part"><summary>宏观经济模型求解</summary><ol><li data-nav-item data-search="Local solutions and determinacy Solving macroeconomic models 局部解与均衡确定性 宏观经济模型求解 时序、稳态与导数单位 稳定路径与投影条件 广义矩阵束 RBC 政策与归一化脉冲反应 可观测矩与近似阶数 数值工作坊：先求解，再检验近似 延伸阅读 习题 参考文献"><a href="ch06.html"><span class="nav-number">06</span><span>局部解与均衡确定性</span></a></li><li data-nav-item data-search="Global methods and endogenous grids Solving macroeconomic models 全局方法与内生网格 宏观经济模型求解 储蓄问题与数值定义域 近似、政策评价与政策改进 内生节点与借贷约束分支 条件风险与期望精度 决策误差与估计误差 数值工作坊：控制精度的方法比较 延伸阅读 习题 参考文献"><a href="ch07.html"><span class="nav-number">07</span><span>全局方法与内生网格</span></a></li><li data-nav-item data-search="Transition paths and occasionally binding constraints Solving macroeconomic models 转移路径与偶尔绑定约束 宏观经济模型求解 宣布、继承状态与实验 有限边值问题与尾部 打靶法、稀疏系统与延续法 不可逆性与资本边际价值 互补区域、识别与价格 数值工作坊：求解路径与不等式 延伸阅读 习题 参考文献"><a href="ch08.html"><span class="nav-number">08</span><span>转移路径与偶尔绑定约束</span></a></li></ol></details><details class="nav-part" open><summary>识别与统计推断</summary><ol><li data-nav-item data-search="Identification in structural macroeconomics Identification and statistical inference 结构宏观经济学中的识别 识别与统计推断 识别的对象是观测规律 联立决定的财政例子 完整的观测等价 局部导数与弱信息 弱识别与矩反演置信集合 测量、冲击与政策不变性 Python 工作坊：诊断脊线 延伸阅读 习题 参考文献"><a href="ch09.html" aria-current="page"><span class="nav-number">09</span><span>结构宏观经济学中的识别</span></a></li><li data-nav-item data-search="Calibration, GMM, and simulated moments Identification and statistical inference 校准、广义矩估计与模拟矩 识别与统计推断 校准是一个经济逆问题 从经济限制到 GMM 模拟矩方法 间接推断与目标选择 Python 实践：受控的矩实验 用最小距离法匹配脉冲响应 RBC与新凯恩斯模型的受控比较 延伸阅读 习题 参考文献"><a href="ch10.html"><span class="nav-number">10</span><span>校准、广义矩估计与模拟矩</span></a></li><li data-nav-item data-search="State-space models and the Kalman likelihood Identification and statistical inference 状态空间模型与卡尔曼似然 识别与统计推断 从均衡动态到测量 预测与高斯条件分布 新息似然 预测及预测不确定性的来源 平滑使用完整样本 Python实践：似然与学习检验 延伸阅读 习题 参考文献"><a href="ch11.html"><span class="nav-number">11</span><span>状态空间模型与卡尔曼似然</span></a></li><li data-nav-item data-search="Maximum likelihood and frequentist uncertainty Identification and statistical inference 最大似然与频率学派不确定性 识别与统计推断 最大化的是哪个概率模型？ 结构模型的求逆需要雅可比 寻找并核对最大值 剖面、边界与自助法推断 嵌套求解与约束估计 Python实践：可复现的恢复研究 延伸阅读 习题 参考文献"><a href="ch12.html"><span class="nav-number">12</span><span>最大似然与频率学派不确定性</span></a></li><li data-nav-item data-search="Bayesian estimation and posterior diagnostics Identification and statistical inference 贝叶斯估计与后验诊断 识别与统计推断 后验及其经济支撑集 先验、单位与变换 从后验比率得到Metropolis–Hastings 预测检验与识别 后验政策分析与模型证据 边际似然的精确先验宽度实验 Python实践：从精确后验到RBC后验 延伸阅读 习题 参考文献"><a href="ch13.html"><span class="nav-number">13</span><span>贝叶斯估计与后验诊断</span></a></li><li data-nav-item data-search="Nonlinear filtering and particle methods Identification and statistical inference 非线性滤波与粒子方法 识别与统计推断 超出高斯分布的滤波问题 重要性采样与序贯权重 无偏似然与有偏对数似然 非线性详例：随机波动率 固定样本下的粒子对数似然方差测量 粒子参数估计与平滑 Python实践：非线性估计之前的精确基准 延伸阅读 习题 参考文献"><a href="ch14.html"><span class="nav-number">14</span><span>非线性滤波与粒子方法</span></a></li></ol></details><details class="nav-part"><summary>结构宏观经济应用</summary><ol><li data-nav-item data-search="An estimated real business cycle model Structural macroeconomic applications 一个估计的真实经济周期模型 结构宏观经济应用 经济实验及其来源 稳态与增长约定 推导局部解 测量、恢复与识别 Python实践：求解、模拟、估计与评估 恢复与历史预测的数值证据 使用模拟测量的最大似然 独立模拟样本的后验 观测测量与留出预测 延伸阅读 习题 参考文献"><a href="ch15.html"><span class="nav-number">15</span><span>一个估计的真实经济周期模型</span></a></li><li data-nav-item data-search="New Keynesian models and monetary policy Structural macroeconomic applications 新凯恩斯模型与货币政策 结构宏观经济应用 RBC均衡框架的扩展 价格设定与菲利普斯曲线 政策规则与局部均衡确定性 什么识别货币政策参数？ 政策比较、福利与利率下限 Python实践：系数、根与干预 实践：估计简化三方程系统 延伸阅读 习题 参考文献"><a href="ch16.html"><span class="nav-number">16</span><span>新凯恩斯模型与货币政策</span></a></li><li data-nav-item data-search="Fiscal policy and the composition of public spending Structural macroeconomic applications 财政政策与公共支出构成 结构宏观经济应用 财政实验及其核算 偏好与公共服务价值 搜寻、工资支出与匹配剩余 可比乘数与再配置 教学经济中的生产性投资 识别与Python执行 延伸阅读 习题 参考文献"><a href="ch17.html"><span class="nav-number">17</span><span>财政政策与公共支出构成</span></a></li><li data-nav-item data-search="Deterministic policy experiments and Japan Structural macroeconomic applications 确定性政策实验与日本 结构宏观经济应用 历史实验、信息与继承状态 家庭价值、工时与税收日期 匹配流量、职位销毁与议价 作为双边界均衡的转移 定义并解释政策比较 Python执行与转移检验 延伸阅读 习题 参考文献"><a href="ch18.html"><span class="nav-number">18</span><span>确定性政策实验与日本</span></a></li><li data-nav-item data-search="Growth, development, and business cycle accounting Structural macroeconomic applications 增长、发展与经济周期核算 结构宏观经济应用 生产边界与残差生产率 增长与发展分解 投资价格与安装资本 原型楔子与条件实验 测量与机制评估 Python 执行与独立核算检查 延伸阅读 习题 参考文献"><a href="ch19.html"><span class="nav-number">19</span><span>增长、发展与经济周期核算</span></a></li><li data-nav-item data-search="Search, matching, and labor market estimation Structural macroeconomic applications 搜寻、匹配与劳动市场估计 结构宏观经济应用 劳动市场对象、风险率与匹配 价值、议价与稳态进入 比较静态与招聘效率 转移证据与结构识别 动态价值与财政干预 Python执行与闭式基准 延伸阅读 习题 参考文献"><a href="ch20.html"><span class="nav-number">20</span><span>搜寻、匹配与劳动市场估计</span></a></li></ol></details><details class="nav-part"><summary>异质性与分布动态</summary><ol><li data-nav-item data-search="Incomplete markets and household heterogeneity Heterogeneity and distributional dynamics 不完全市场与家庭异质性 异质性与分布动态 家庭风险、资产与市场机会 最优储蓄、约束与预防性动机 内生网格与经济误差检查 稳态债券与资本市场均衡 家庭证据与结构识别 Python执行与精确储蓄比较 延伸阅读 习题 参考文献"><a href="ch21.html"><span class="nav-number">21</span><span>不完全市场与家庭异质性</span></a></li><li data-nav-item data-search="Stationary distributions and aggregate transitions Heterogeneity and distributional dynamics 稳态分布与总量转移 异质性与分布动态 人口输运与矩保持 稳态、混合与残差证书 分布统计量与比较静态 已宣布改革与均衡转移路径 原始人群的转移福利 Python执行与分布检查 延伸阅读 习题 参考文献"><a href="ch22.html"><span class="nav-number">22</span><span>稳态分布与总量转移</span></a></li><li data-nav-item data-search="Aggregate risk and the Krusell--Smith method Heterogeneity and distributional dynamics"><a href="ch23.html"><span class="nav-number">23</span><span>总量风险与Krusell–Smith方法</span></a></li><li data-nav-item data-search="Sequence-space methods and HANK Heterogeneity and distributional dynamics 序列空间方法与HANK 异质性与分布动态 逐期家庭反应与消息 分布导数与假消息构造 均衡组合与资本时序 单资产货币经济及财政账户 传导渠道与结构推断 Python执行与局部均衡精度 延伸阅读 习题 参考文献"><a href="ch24.html"><span class="nav-number">24</span><span>序列空间方法与HANK</span></a></li><li data-nav-item data-search="Firm dynamics, misallocation, and environmental policy Heterogeneity and distributional dynamics 企业动态、资源错配与环境政策 异质性与分布动态 给定价格的生产与继续经营决策 进入、占用测度与行业规模 再配置基准与生产率计量 环境收费、技术采用与财政归宿 调度约束与可再生能源进入价值 估计、实现与政策比较 不可逆采用、选择与企业面板信息 延伸阅读 习题 参考文献"><a href="ch25.html"><span class="nav-number">25</span><span>企业动态、资源错配与环境政策</span></a></li></ol></details><details class="nav-part"><summary>敏感性、政策评估与可复现性</summary><ol><li data-nav-item data-search="Derivatives, sensitivity, and surrogate models Sensitivity, policy assessment, and reproducibility 导数、敏感性与代理模型 敏感性、政策评估与可复现性 均衡映射与求导对象 残差、近似与经济精度预算 有限扰动与受控求导 自动导数、不动点与有效约束 近似误差如何进入估计与政策 代理与最终决策精度 均衡曲率与政策决策精度 延伸阅读 习题 参考文献"><a href="ch26.html"><span class="nav-number">26</span><span>导数、敏感性与代理模型</span></a></li><li data-nav-item data-search="Model assessment and policy uncertainty Sensitivity, policy assessment, and reproducibility 模型评估与政策不确定性 敏感性、政策评估与可复现性 哪些观测能评估拟合模型？ 预测分布与诊断比较 政策不变性与报告效应的识别 状态、冲击、参数与模型不确定性 预期损失、遗憾与信息价值 遵循证据的政策评估 明确有界模型模糊性下的政策选择 延伸阅读 习题 参考文献"><a href="ch27.html"><span class="nav-number">27</span><span>模型评估与政策不确定性</span></a></li><li data-nav-item data-search="Reproducible structural macroeconomics Sensitivity, policy assessment, and reproducibility 可复现的结构宏观经济学 敏感性、政策评估与可复现性 结果及其依赖结构 快照、日期与观测定义 移植时序、单位与频率 嵌套计算与可复现随机设计 独立检查与比较容差 重建与扩展研究记录 从投资决策到政策报告的完整解析基准 延伸阅读 习题 参考文献"><a href="ch28.html"><span class="nav-number">28</span><span>可复现的结构宏观经济学</span></a></li></ol></details></nav>
+  <nav class="reference-navigation" aria-label="参考资料"><h2>参考资料</h2><ul><li><a href="../appendices/mathematical-certificates.html">数学误差界及其适用范围</a></li><li><a href="../appendices/computational-record.html">计算实验</a></li><li><a href="../appendices/python-guide.html">使用与修改 Python 配套程序</a></li><li><a href="../appendices/references.html">参考文献</a></li><li><a href="../../../interactive_html/index.html?lang=zh">交互课程</a></li></ul></nav>
+</aside><button class="nav-scrim" data-close-nav aria-label="关闭教材导航" tabindex="-1"></button>
+<div class="reader-layout"><main class="reading-main" id="main"><header class="chapter-heading" id="ch:09"><p class="chapter-identity">第 9 章</p><h1>结构宏观经济学中的识别</h1><nav class="page-resources" aria-label="本页资源"><a href="../../../book/Structural_Estimation_in_Macroeconomics.pdf#page=163" title="在教材 PDF 中打开本节">PDF 第 131 页</a> <a href="../answers/ch09.html">参考答案</a> <a href="../../../notebooks/02_rbc.ipynb" download>Python 笔记本</a> <a href="../../../latex/chapters/ch09/main.tex">LaTeX 源文件</a></nav></header>
+<article class="manuscript"><p>政府购买上升之后，记录到的产出随之提高。在这一共移背后，支出可能在对衰退作出内生反应，家庭可能扩大了劳动供给，税收也可能正在调整以完成融资；恢复财政机制离不开能够拆解这些决策的变异。本章追问在计算任何有限样本估计量之前，总体观测规律能够揭示什么。</p>
+<p>持久产出既可能源自持久的生产率冲击，也可能来自缓慢的资本积累或系统的政策反馈。由于每种机制都在同一组记录序列上留下轨迹，结构识别比较这些可容许机制生成的概率分布：只要其分布完全重合，即使数据能支撑精确的简约式预测，因果起源仍然无法分辨。</p>
+<div class="learningobjectives">
+<div class="block-title">
+<p><strong>学习目标</strong></p>
+</div>
+<ul>
+<li><p>说明参数、均衡选择和政策泛函各自的识别含义。</p></li>
+<li><p>根据均衡限制和明确的冲击归一化条件，建立识别论证。</p></li>
+<li><p>利用矩对参数的导数诊断局部识别，并说明局部识别与有限样本估计精度的区别。</p></li>
+<li><p>针对特定的观测等价关系，设计观测方案和敏感性分析。</p></li>
+</ul>
+</div>
+<h2 id="the-observation-law-is-the-object-to-identify"><span class="section-number">9.1</span> 识别的对象是观测规律</h2>
+<p>在固定的初始状态分布、去趋势约定、均衡选择与观测方程下，令<span class="math inline">\(\theta\in\Theta\subset\R^p\)</span>包含偏好、技术、冲击与测量参数。均衡解生成潜在配置，观测方程将其转化为<span class="math inline">\(Y_{1:T}\)</span>。跨参数比较所得分布族<span class="math inline">\(P_\theta\)</span>，即可确立这些观测记录能够区分哪些内容。</p>
+<div class="definition">
+<div class="block-title">
+<p><strong>定义 9.1（识别）。</strong></p>
+</div>
+<p><span id="def:09-identification" data-label="def:09-identification"></span> 考察参数值 <span class="math inline">\(\theta_0\)</span>。若观测分布相等 <span class="math inline">\(P_\theta=P_{\theta_0}\)</span> 能推出参数相等 <span class="math inline">\(\theta=\theta_0\)</span>，且这条推论对每个 <span class="math inline">\(\theta\in\Theta\)</span> 都成立，就称该参数值被全局识别。若在 <span class="math inline">\(\theta_0\)</span> 的某个邻域内，观测分布相同能够推出参数相同，就称该参数值被局部识别。对泛函 <span class="math inline">\(\tau(\theta)\)</span>，在参数值 <span class="math inline">\(\theta_0\)</span> 处的识别要求所有观测规律相同的候选参数都给出同一泛函值，即 <span class="math inline">\(\tau(\theta)=\tau(\theta_0)\)</span>。</p>
+</div>
+<p>在给定的模型假设下，上述定义比较的是每段可观测历史的联合分布。仅要求某个方差相等，所施加的限制更弱。若估计只使用矩向量 <span class="math inline">\(m(\theta)\)</span>，那么要用这些矩识别目标参数，就必须由等式 <span class="math inline">\(m(\theta)=m(\theta_0)\)</span> 唯一确定该参数。完整分布能够识别某个参数时，研究者选取的矩未必也能识别它。识别文献强调了这一区别 <span class="citation" data-cites="Rothenberg1971 Iskrev2010 Lewbel2019">(<a href="ch09.html#ref-Rothenberg1971" role="doc-biblioref">Rothenberg 1971</a>; <a href="ch09.html#ref-Iskrev2010" role="doc-biblioref">Iskrev 2010</a>; <a href="ch09.html#ref-Lewbel2019" role="doc-biblioref">Lewbel 2019</a>)</span>。</p>
+<p>参数限制可以在不增加观测信息的条件下打破观测等价。固定潜变量冲击的方差往往只是无害的单位归一化，而仅仅因为似然面平坦就固定某个偏好弹性，则施加了实质性的行为限制。某条限制究竟是否无害，取决于它究竟只是给潜变量指派计量单位，还是排除了经济上截然不同的行为。</p>
+<p>均衡多重性带来了另一重困难：当同一组参数允许多条观测规律时，写出似然必须先规定均衡选择规则，或赋予不同均衡上的概率权重。数值程序固定选出其中一支只提供了计算约定，但要将其用于实证分析，还须说明为何历史样本遵循该分支以及反事实政策如何改变均衡选择。</p>
+<p>识别从明确定义的总体实验与观测安排出发。设研究者从偏好与技术稳定的经济体中观测季度国民账户总量，因此<span class="math inline">\(P_\theta=P_{\theta_0}\)</span>要求两组参数对有限历史生成的一切事件——包括条件动态——赋予完全相同的概率。由于一年期截面数据、季度时间序列与地区面板所含变异不同，同一个参数完全可能在一种设计下实现点识别，而在另一种设计中仅得集合识别。</p>
+<p>初始状态约定同样属于这一实验的一部分。平稳经济中的初始状态服从不变分布，而在已知时点发生改革的样本中，它可以作为条件给定，或由改革前数据估计的分布抽取；若初始分布不同，即便转移动态相同，有限样本观测规律也未必重合。务实的识别论证因此在比较候选参数前先固定初值规则，这也是第<a href="ch11.html#ch:11" data-reference-type="ref" data-reference="ch:11" title="Printed PDF page 171">11</a>章似然算法在每个候选点执行的约定。</p>
+<p>每条识别限制都承担着可检验的结构作用。将潜生产率指数与其生产载荷同比例缩放，不会改变任何实物配置，而约束劳动供给弹性则会改变工时对工资干预的反应。尽管两类限制都缩小了等价类，单位归一化在单位换算后保留了全部真实经济含义，弹性限制却排除了其他反事实行为。</p>
+<p>经济主体掌握哪些冲击信息、何时获得这些信息，是模型需要明确的设定。在财政政策研究中，家庭可以在政府记录当期支出之前，就获知未来政府购买的消息。只观测当期购买的计量研究者，掌握的信息少于家庭。同一条支出序列在非预期支出模型和预期支出模型中，因而可以有不同含义。要从数据中区分两类模型，就需要考察它们对消息公布时作出反应的变量有何不同预测。在给定模型下，如果消费、资产价格或调查预期对这类消息的反应能够区分两种机制，这些变量就可作为候选观测指标。</p>
+<p>对于高斯测量，有限观测向量<span class="math inline">\(Y\)</span>的分布由其均值与协方差决定。对于零均值高斯历史，全部自协方差相等即可确立观测规律相等。在具有非对称冲击或绑定约束的非线性经济中，即使均值与协方差相同，尾部概率与条件响应仍可能不同。在此设定下，协方差秩检验确立的是这些选定协方差所能识别的内容。</p>
+<p>统计模型还可以包含支配测量噪声或初始分布的干扰参数向量<span class="math inline">\(\lambda\)</span>。结构识别集是完整等价类的投影：<span class="equation-wrap"><span class="math-anchor" id="eq:09-rev-nuisance"></span><span class="math display">\[\begin{equation}
+\tag{9.1}
+ \Theta_s(P)=\{\theta_s:\exists\lambda\text{ such that }
+ P_{(\theta_s,\lambda)}=P\}.
+\end{equation}\]</span></span>。其中的存在量词至关重要。在拟合模型前固定测量噪声，可以分离出一个在该噪声自由变化时无法识别的冲击尺度。条件识别命题将这些固定的干扰参数值作为前提。</p>
+<h2 id="a-fiscal-example-with-simultaneous-determination"><span class="section-number">9.2</span> 联立决定的财政例子</h2>
+<p>财政均衡提供一个明确识别例子，观测支出与产出共同取决于生产率和偏好。家庭效用为<span class="equation-wrap"><span class="math-anchor" id="eq:09-fiscal-utility"></span><span class="math display">\[\begin{equation}
+\tag{9.2}
+ \log c-\frac{n^{1+\psi}}{1+\psi}+\gamma\eta\log G,
+ \qquad \psi&gt;0,\quad \gamma,\eta&gt;0.
+\end{equation}\]</span></span>，生产为<span class="math inline">\(y=An\)</span>，资源约束为<span class="math inline">\(c+G=y\)</span>。规划者观测生产率<span class="math inline">\(A\)</span>与公共品偏好移位变量<span class="math inline">\(\eta\)</span>后，选择工时及公共消费。一阶条件为<span class="equation-wrap"><span class="math-anchor" id="eq:09-fiscal-foc"></span><span class="math display">\[\begin{equation}
+\tag{9.3}
+ n^\psi=\frac{A}{c},\qquad \frac{\gamma\eta}{G}=\frac1c.
+\end{equation}\]</span></span>，第二条件意味着<span class="math inline">\(s\equiv\frac{G}{y}=\frac{\gamma\eta}{1+\gamma\eta}\)</span>，代入劳动条件得到<span class="equation-wrap"><span class="math-anchor" id="eq:09-inverse"></span><span class="math display">\[\begin{equation}
+\tag{9.4}
+ y=A(1-s)^{-\frac{1}{1+\psi}},\qquad
+ A=y(1-s)^{\frac{1}{1+\psi}},\qquad
+ \eta=\frac{s}{\gamma(1-s)}.
+\end{equation}\]</span></span>。给定<span class="math inline">\(\psi\)</span>与<span class="math inline">\(\gamma\)</span>，这些方程定义从可观测量到潜在冲击的映射。只有将尺度相对<span class="math inline">\(\gamma\)</span>固定后，支出份额才能识别偏好移位变量。若<span class="math inline">\(\eta\)</span>的分布不受限制，将<span class="math inline">\(\gamma\)</span>换为<span class="math inline">\(a\gamma\)</span>、将<span class="math inline">\(\eta\)</span>换为<span class="math inline">\(\frac{\eta}{a}\)</span>，保留全部配置。对<span class="math inline">\(\log\eta\)</span>采用已知均值等归一化，可打破等价。维持<span class="math inline">\(A\)</span>与<span class="math inline">\(\eta\)</span>独立时，候选逆映射还须满足额外限制。</p>
+<p>干预改变选择问题。观测经济中，公共购买满足规划者的公共品条件。干预下，<span class="math inline">\(G\)</span>由外部固定，家庭依据所得资源调整劳动。因此，导数固定<span class="math inline">\(A\)</span>，放开观测公共品条件。从<span class="math inline">\(c=y-G\)</span>与劳动最优性出发，<span class="math display">\[y^{1+\psi}-Gy^\psi=A^{1+\psi},\]</span>，在生产率固定时全微分得到<span class="math display">\[\big[(1+\psi)y^\psi-\psi Gy^{\psi-1}\big]dy
+ =y^\psi dG.\]</span>。除以严格为正的因子<span class="math inline">\(y^\psi\)</span>，即得干预乘数。观测限制识别偏好冲击变异，反事实则外部固定购买。</p>
+<p>对外部施加的支出变化，固定<span class="math inline">\(A\)</span>，允许劳动与消费按劳动最优性及资源约束调整。使用<span class="math inline">\(y^{1+\psi}-Gy^\psi=A^{1+\psi}\)</span>，求导得到<span class="equation-wrap"><span class="math-anchor" id="eq:09-multiplier"></span><span class="math display">\[\begin{equation}
+\tag{9.5}
+ \left.\frac{dy}{dG}\right|_A
+ =\frac{1}{1+\psi(1-\frac{G}{y})}.
+\end{equation}\]</span></span>。内点配置上，导数介于零与一之间。生产率创新沿不变支出份额规则，同时改变<span class="math inline">\(y\)</span>与<span class="math inline">\(G\)</span>。偏好创新改变支出份额，引起劳动与产出的另一种变化。产出对支出的回归混合这些变化，仅在对支出变异来源与条件变量施加额外限制时，其系数才等于干预导数。</p>
+<p>地区支出设计可以把共同税收、利率与转移支付排除在局部比较之外；全国性干预则会把它们的一般均衡响应带入实验。将地区估计引入总量模型时，需要同时明确两个层面的总体、干预方式与共同调整，以确定原始变异识别的是全国乘数的哪一部分。</p>
+<p>财政逆映射可在揭示识别限制的变量中推导。定义支出份额<span class="math inline">\(s=\frac{G}{y}\in(0,1)\)</span>、对数生产率<span class="math inline">\(a=\log A\)</span>与对数偏好移位变量<span class="math inline">\(h=\log\eta\)</span>。最优政府条件取对数得到<span class="equation-wrap"><span class="math-anchor" id="eq:09-rev-share-index"></span><span class="math display">\[\begin{equation}
+\tag{9.6}
+ \underbrace{\log\frac{s}{1-s}}_{\text{observed share index}}
+ =\underbrace{\log\gamma}_{\text{preference location}}
+ +\underbrace{h}_{\text{preference innovation}}.
+\end{equation}\]</span></span>。已知<span class="math inline">\(h\)</span>均值时，由该指数均值识别<span class="math inline">\(\log\gamma\)</span>。<span class="math inline">\(h\)</span>均值自由时，仅识别两者之和。计算精确指出哪项位置限制使支出份额提供效用权重证据。</p>
+<p>劳动条件提供第二个观测指数。写出<span class="math inline">\(b=\log(1-s)\)</span>与<span class="math inline">\(u=\log y\)</span>，逆映射意味着<span class="equation-wrap"><span class="math-anchor" id="eq:09-rev-fiscal-indices"></span><span class="math display">\[\begin{equation}
+\tag{9.7}
+ a=u+\frac{b}{1+\psi},\qquad
+ h=\log\frac{s}{1-s}-\log\gamma.
+\end{equation}\]</span></span>。设<span class="math inline">\(s\)</span>的总体变异非退化，相关协方差存在，原始冲击满足<span class="math inline">\(\Cov(a,h)=0\)</span>。代入得到<span class="math inline">\(\psi\)</span>的标量限制<span class="math display">\[\Cov\left(u,\log\frac{s}{1-s}\right)
+ +\frac{1}{1+\psi}
+ \Cov\left(b,\log\frac{s}{1-s}\right)=0.\]</span>。第二协方差非零时，该矩将<span class="math inline">\(\frac{1}{1+\psi}\)</span>识别为两个协方差之比的相反数。可容许解还要求<span class="math inline">\(\psi&gt;0\)</span>。若观测比值超出<span class="math inline">\((0,1)\)</span>，给定财政模型与正交限制无法匹配这些总体矩。</p>
+<p>协方差论证使用弱于独立性的正交条件。<span class="math inline">\(a\)</span>与<span class="math inline">\(h\)</span>独立，为逆变换后的联合分布提供更多限制，可通过第<a href="ch12.html#ch:12" data-reference-type="ref" data-reference="ch:12" title="Printed PDF page 189">12</a>章的条件矩或分解密度检查。其经济内容是公共品偏好创新与生产率无关。财政当局在高生产率状态更看重公共购买，就违反该限制。模型若未明确允许这种联系，逆映射会将相关政策动机重新归为结构生产率变异。</p>
+<p>在共同的响应定义下，支出份额弹性<span class="math inline">\(\frac{d\log y}{d\log G}\)</span>等于<span class="math inline">\(\frac{G}{y}\frac{dy}{dG}\)</span>。将百分比响应比乘以<span class="math inline">\(\frac{y}{G}\)</span>即可换算为商品单位。该换算随基准支出份额而变。因此，跨国家或跨时期比较时，应先固定响应定义与基准份额，再将其余差异解释为传导效应。</p>
+<h2 id="a-complete-observational-equivalence"><span class="section-number">9.3</span> 完整的观测等价</h2>
+<div class="example">
+<div class="block-title">
+<p><strong>例 9.2（载荷与冲击尺度）。</strong></p>
+</div>
+<p><span id="example:09-scale" data-label="example:09-scale"></span> 设潜状态与单一可观测量满足<span class="equation-wrap"><span class="math-anchor" id="eq:09-scale"></span><span class="math display">\[\begin{equation}
+\tag{9.8}
+ x_t=\rho x_{t-1}+\sigma\varepsilon_t,\qquad
+ y_t=b x_t,\qquad \varepsilon_t\sim N(0,1),\quad |\rho|&lt;1.
+\end{equation}\]</span></span>。将<span class="math inline">\(x_t\)</span>初始化于平稳分布，假定<span class="math inline">\(b,\sigma&gt;0\)</span>。可观测自协方差为<span class="equation-wrap"><span class="math-anchor" id="eq:09-covariances"></span><span class="math display">\[\begin{equation}
+\tag{9.9}
+ \Gamma_j=\frac{b^2\sigma^2}{1-\rho^2}\rho^j,\qquad j\geq0.
+\end{equation}\]</span></span>因此<span class="math inline">\(\rho=\frac{\Gamma_1}{\Gamma_0}\)</span>与<span class="math inline">\(b\sigma=\{\Gamma_0(1-\rho^2)\}^{\frac12}\)</span>得到识别，而单个载荷<span class="math inline">\(b\)</span>与冲击尺度<span class="math inline">\(\sigma\)</span>却不能分开：对任意<span class="math inline">\(a&gt;0\)</span>，<span class="math inline">\((\frac{b}{a},a\sigma)\)</span>诱导出完全相同的高斯观测规律。</p>
+</div>
+<p>沿着这一等价类，任何样本量都生成相同的观测分布，因此更长的时间序列只会提高对<span class="math inline">\(b\sigma\)</span>的估计精度，却无法分解其因子。若能在已知误差过程下以实物单位直接测量<span class="math inline">\(x_t\)</span>，便可打破尺度等价；但若仅追加另一个带有未知载荷的噪声指标，除非对其载荷加限制，否则共同尺度模糊性依然存在。</p>
+<p>政策泛函在这种部分识别下未必失效。此时<span class="math inline">\(y_{t+h}\)</span>对一标准差新息的响应为<span class="math inline">\(b\sigma\rho^h\)</span>，这是已识别的；而对<span class="math inline">\(x_t\)</span>一单位冲击的响应为<span class="math inline">\(b\rho^h\)</span>，这是未识别的。像“一个技术冲击”这样的标签因此必须附带明确的单位与尺度约定，因为用不同冲击归一化去对比两条脉冲响应，会把纯粹的尺度差异误当作经济结论分歧。</p>
+<p>尺度等价可直接逐路径构造。固定标准化创新序列与从平稳状态分布抽取的初始值。对<span class="math inline">\(a&gt;0\)</span>，定义<span class="math inline">\(\widetilde x_t=ax_t\)</span>、<span class="math inline">\(\widetilde\sigma=a\sigma\)</span>及<span class="math inline">\(\widetilde b=\frac{b}{a}\)</span>。转移方程乘以<span class="math inline">\(a\)</span>得到<span class="math inline">\(\widetilde x_t=\rho\widetilde x_{t-1}+\widetilde\sigma\varepsilon_t\)</span>。对每段创新历史的每个日期，观测均满足<span class="math inline">\(\widetilde b\widetilde x_t=bx_t\)</span>。这种耦合无需依赖有限个样本矩，即证明完整观测规律相等。</p>
+<p>对数参数坐标下，令<span class="math inline">\(u=\log b\)</span>与<span class="math inline">\(v=\log\sigma\)</span>。观测规律取决于其和<span class="math inline">\(\zeta=u+v\)</span>。变换<span class="math inline">\((u,v)\mapsto(u+c,v-c)\)</span>保留<span class="math inline">\(\zeta\)</span>，切向量为<span class="math inline">\((1,-1)'\)</span>。因此，任意可微可观测矩映射的雅可比都将该向量映为零。这一精确零方向可核对数值微分。有限差分若在该方向报告强信息，说明实现改变了归一化、使用不同初始化，或引入数值误差。</p>
+<p>明确测量可提供缺失单位。设研究者还观测<span class="math inline">\(z_t=x_t+\nu_t\)</span>，误差相互独立、均值为零、已知方差为<span class="math inline">\(r\)</span>。<span class="math inline">\(z_t\)</span>的总体方差将状态方差识别为<span class="math inline">\(V_x=\Var(z_t)-r\)</span>，条件是<span class="math inline">\(V_x&gt;0\)</span>。当期交叉协方差为<span class="math inline">\(\Cov(y_t,z_t)=bV_x\)</span>，进而识别<span class="math inline">\(b=\frac{\Cov(y_t,z_t)}{V_x}\)</span>与<span class="math inline">\(\sigma^2=V_x(1-\rho^2)\)</span>。新测量中<span class="math inline">\(x_t\)</span>的载荷为一，固定实物尺度。若将载荷换为自由系数，共同尺度歧义将恢复。</p>
+<p>未知测量方差有时可由动态分离。在相同独立性假设与<span class="math inline">\(\rho\neq0\)</span>下，滞后矩满足<span class="math inline">\(\Cov(z_t,z_{t-1})=\rho V_x\)</span>与<span class="math inline">\(\Cov(z_t,z_{t-2})=\rho^2V_x\)</span>。比值识别<span class="math inline">\(\rho\)</span>，第一滞后识别<span class="math inline">\(V_x\)</span>，方差识别<span class="math inline">\(r\)</span>。在<span class="math inline">\(\rho=0\)</span>处，全部滞后协方差为零，这一基于滞后的逆映射不可用。在完整双测量系统中，精确测量的<span class="math inline">\(y_t\)</span>提供额外当期限制：<span class="math inline">\(\frac{\Var(y_t)}{\Cov(y_t,z_t)}=b\)</span>与<span class="math inline">\(\frac{\Cov(y_t,z_t)^2}{\Var(y_t)}=V_x\)</span>。正分母存在时，这些矩仍区分尺度。因此，零持续性边界针对这一特定动态论证，完整观测实验保留当期逆映射。</p>
+<p>时间加总可删除月度数据包含的信息。考虑稳定标量转移系数<span class="math inline">\(\rho\in(-1,1)\)</span>，仅每两期无测量噪声地观测状态。观测转移系数为<span class="math inline">\(\rho^2\)</span>，两期创新方差为<span class="math inline">\(\sigma^2(1+\rho^2)\)</span>。创新尺度相同时，抽样规律无法区分<span class="math inline">\(\rho\)</span>与<span class="math inline">\(-\rho\)</span>。将持续性限制为正，是通过假设消除歧义。观测中间日期提供另一实验，可由一期自协方差区分符号。该例解释抽样频率为何进入结构识别命题。</p>
+<p>要识别某个参数或政策量，应将其变化追踪至某条可观测限制，并检验其他可容许参数是否会重现该限制。这种比较不同于恢复潜在状态：两个不可分离的成分可以具有服从可识别自回归规律的可观测总和，而赋予经济名称的状态也可能容许等价的冲击尺度与载荷。</p>
+<h2 id="local-derivatives-and-weak-information"><span class="section-number">9.4</span> 局部导数与弱信息</h2>
+<p>设<span class="math inline">\(m:\Theta\to\R^q\)</span>连续可微，令<span class="equation-wrap"><span class="math-anchor" id="eq:09-jacobian"></span><span class="math display">\[\begin{equation}
+\tag{9.10}
+ D(\theta_0)=\frac{\partial m(\theta_0)}{\partial\theta'},\qquad q\geq p.
+\end{equation}\]</span></span>。<span class="math inline">\(D\)</span>各列描述小幅参数变化的可观测含义。向量<span class="math inline">\(v\)</span>若满足<span class="math inline">\(Dv=0\)</span>，是所选矩在一阶无法检测的方向。</p>
+<div class="proposition">
+<div class="block-title">
+<p><strong>命题 9.3（充分的局部秩条件）。</strong></p>
+</div>
+<p><span id="prop:09-rank" data-label="prop:09-rank"></span> 若<span class="math inline">\(D(\theta_0)\)</span>满列秩，<span class="math inline">\(\theta_0\)</span>为内点，则<span class="math inline">\(\theta_0\)</span>可由<span class="math inline">\(m(\theta)\)</span>局部识别。</p>
+</div>
+<div class="proof">
+<div class="block-title">
+<p><em>证明。</em> <strong>证明</strong></p>
+</div>
+<p>满列秩意味着存在<span class="math inline">\(p\)</span>行构成非奇异<span class="math inline">\(p\times p\)</span>导数。选取这些矩得到映射<span class="math inline">\(\widetilde m:\R^p\to\R^p\)</span>。逆函数定理给出邻域，使<span class="math inline">\(\widetilde m\)</span>在其中具有唯一逆。完整矩向量相等意味着选定向量相等，进而意味着该邻域内参数相等。◻</p>
+</div>
+<p>对标量映射<span class="math inline">\(m(\theta)=\theta^3\)</span>，不同实参数在处处都对应不同矩——包括导数为零的原点在内，因此导数秩检验始终依赖于自身的正则条件与求值点。在正则线性化 DSGE 模型中，<span class="citation" data-cites="Iskrev2010">Iskrev (<a href="ch09.html#ref-Iskrev2010" role="doc-biblioref">2010</a>)</span>与<span class="citation" data-cites="QuTkachenko2012">Qu and Tkachenko (<a href="ch09.html#ref-QuTkachenko2012" role="doc-biblioref">2012</a>)</span>针对观测矩和谱建立了严格的秩判据；数值导数探测某点附近的局部敏感性，而要得出全局识别结论仍须比较整个可容许参数空间。</p>
+<p>有限样本精度同时取决于导数与估计矩的噪声。令<span class="math inline">\(S\)</span>为<span class="math inline">\(\sqrt T(\widehat m-m)\)</span>的长期协方差，假定其正定。有效最小距离的局部信息正比于<span class="equation-wrap"><span class="math-anchor" id="eq:09-information"></span><span class="math display">\[\begin{equation}
+\tag{9.11}
+ \mathcal I_m=D'S^{-1}D.
+\end{equation}\]</span></span>。小特征值表示某个参数组合相对抽样变异的影响较小。满秩矩阵含小特征值，描述正则局部分离及该方向弱信息。以有经济含义的单位缩放参数，并用<span class="math inline">\(S\)</span>白化矩，可以使比较可解释。产出由美元改为百万美元时，原始奇异值也随之改变。</p>
+<p>似然剖面展示同一区分。参数为<span class="math inline">\(a\)</span>、干扰向量为<span class="math inline">\(\lambda\)</span>时，剖面准则为<span class="math inline">\(\ell_p(a)=\max_\lambda\ell(a,\lambda)\)</span>。重新优化干扰参数，沿数据允许的脊线移动。将其固定得到截面，可能人为显得陡峭。剖面可揭示宽广可容许范围、多个峰值，或报告逆海森矩阵时被掩盖的边界最大值<span class="citation" data-cites="CanovaSala2009">(<a href="ch09.html#ref-CanovaSala2009" role="doc-biblioref">Canova and Sala 2009</a>)</span>。</p>
+<figure id="fig:09-profile" data-latex-placement="tbp">
+<img src="../../../results/figures/identification_profile.svg" alt="解析识别示例。总体准则沿基准乘积对应的等价类取零值，随着乘积偏离基准而变化。该准则确定乘积，对两个因子的分别取值保留观测等价性。">
+<figcaption><strong>图 9.1。</strong> 解析识别示例。总体准则沿<span class="math inline">\(ab=1\)</span>为零，在其他乘积上等于<span class="math inline">\((ab-1)^2\)</span>。准则识别乘积，两个因子仍观测等价。</figcaption>
+</figure>
+<p>计入矩噪声后，秩计算具有明确几何解释。设<span class="math inline">\(S\)</span>正定，采用对称正定逆平方根，定义白化导数<span class="math inline">\(G=S^{-\frac12}D\)</span>。对局部扰动<span class="math inline">\(\Delta\theta\)</span>，以协方差为单位的总体平方偏差为<span class="equation-wrap"><span class="math-anchor" id="eq:09-rev-whitened"></span><span class="math display">\[\begin{equation}
+\tag{9.12}
+ \underbrace{(D\Delta\theta)'S^{-1}(D\Delta\theta)}_{\text{detectable moment movement}}
+ =\underbrace{\|G\Delta\theta\|^2}_{\text{whitened distance}}.
+\end{equation}\]</span></span>。固定参数尺度下，<span class="math inline">\(G\)</span>最小右奇异向量确定一阶变化最难检测的参数组合，奇异值量化该变化相对矩变异的大小。以具有经济意义的变化量组成对角矩阵缩放参数，使比较对应合理的偏好、技术与持续性变化。</p>
+<p>干扰参数即使对观测有明显影响，也可因反应方向重叠，削弱政策敏感参数的信息。将<span class="math inline">\(\theta=(a,\lambda')'\)</span>与信息矩阵分块为<span class="math display">\[\mathcal I_m=\begin{pmatrix}I_{aa}&amp;I_{a\lambda}\\
+ I_{\lambda a}&amp;I_{\lambda\lambda}\end{pmatrix},
+ \qquad I_{\lambda\lambda}&gt;0.\]</span>。固定变化<span class="math inline">\(\Delta a\)</span>，选择使局部偏差最小的干扰参数变化。二次型对<span class="math inline">\(\Delta\lambda\)</span>求导，得到<span class="math display">\[\Delta\lambda^\star=-I_{\lambda\lambda}^{-1}I_{\lambda a}\Delta a.\]</span>。代入后有效信息为<span class="math inline">\(I_{aa}-I_{a\lambda}I_{\lambda\lambda}^{-1}I_{\lambda a}\)</span>。这一舒尔补是重新优化干扰参数后的局部曲率。似然截面固定<span class="math inline">\(\Delta\lambda=0\)</span>，因此采用<span class="math inline">\(I_{aa}\)</span>；干扰调整能抵消<span class="math inline">\(a\)</span>变化时，截面会夸大精度。</p>
+<p>额外测量的价值可用同一计算评价。设其矩创新与当前矩向量条件独立，导数行为<span class="math inline">\(d'\)</span>、方差为<span class="math inline">\(s&gt;0\)</span>。信息增加<span class="math inline">\(\frac{dd'}{s}\)</span>，是半正定矩阵。对任意方向<span class="math inline">\(v\)</span>，信息增量为<span class="math inline">\(\frac{(d'v)^2}{s}\)</span>。满足<span class="math inline">\(d'v=0\)</span>的测量，在此前薄弱方向上不贡献一阶信息。导数适中、噪声小的测量，可对政策敏感方向贡献显著更多信息。</p>
+<div class="proposition">
+<div class="block-title">
+<p><strong>命题 9.4（局部政策信息条件）。</strong></p>
+</div>
+<p><span id="prop:09-rev-functional" data-label="prop:09-rev-functional"></span> 令<span class="math inline">\(D\)</span>为可微矩映射在内点参数的导数，<span class="math inline">\(t=\nabla\tau\)</span>为同一点可微政策泛函的梯度。泛函沿每个矩零方向一阶不变，当且仅当<span class="math inline">\(t\)</span>属于<span class="math inline">\(D'\)</span>的列空间。</p>
+</div>
+<div class="proof">
+<div class="block-title">
+<p><em>证明。</em> <strong>证明</strong></p>
+</div>
+<p>矩零方向组成<span class="math inline">\(\ker D\)</span>。方向<span class="math inline">\(v\)</span>的一阶政策变化为<span class="math inline">\(t'v\)</span>。因此，所述不变性恰好要求<span class="math inline">\(t\)</span>与<span class="math inline">\(\ker D\)</span>中每个向量正交。有限维欧氏空间中，<span class="math inline">\(\ker D\)</span>的正交补等于<span class="math inline">\(D'\)</span>的列空间。验证该恒等式：每个向量<span class="math inline">\(D'w\)</span>均与核正交，因为<span class="math inline">\(w'Dv=0\)</span>。秩零度定理给出两个空间维数均为<span class="math inline">\(\operatorname{rank}D\)</span>，因此包含关系即为相等。两项条件等价。◻</p>
+</div>
+<p>全局政策结论假定完整识别集合非空、紧致，<span class="math inline">\(\tau\)</span>连续，在该集合上评价泛函。极值定理保证最小值与最大值均达到。集合还连通时，连续标量像是区间。不连通的等价参数区域可产生分离政策范围。此时报告单一区间给出最小覆盖区间，可能包含任何可容许模型都无法达到的政策值。范围定义保留这一区分。</p>
+<p>设福利差异<span class="math inline">\(\Delta W(\theta)\)</span>在整个识别集上均为正。在该识别集上考察其符号，同时允许其数值大小变化。此时，总体证据对每一个观测等价的参数都支持相同的政策排序。若符号发生改变，则需要额外限制或显式决策准则来确定政策选择。</p>
+<h3 id="sec:09-weak-id-inversion"><span class="section-number">9.4.1</span> 弱识别与矩反演置信集合</h3>
+<p>考虑正参数<span class="math inline">\((a,b)\)</span>及独立观测<span class="equation-wrap"><span class="math-anchor" id="eq:09-weak-id-design"></span><span class="math display">\[\begin{equation}
+\tag{9.13}
+ Y_t=ab+\varepsilon_t,\qquad
+ Z_t=\kappa\log a+\eta_t,\qquad
+ (\varepsilon_t,\eta_t)'\stackrel{\mathrm{iid}}\sim N(0,I_2),
+\end{equation}\]</span></span>，其中<span class="math inline">\(\kappa\geq0\)</span>已知。第一方程为乘积脊线<span class="math inline">\(ab=1\)</span>（见图<a href="ch09.html#fig:09-profile" data-reference-type="ref" data-reference="fig:09-profile" title="Printed PDF page 139">9.1</a>），第二方程则直接测量<span class="math inline">\(a\)</span>，敏感度为<span class="math inline">\(\kappa\)</span>。当<span class="math inline">\(\kappa=0\)</span>时，<span class="math inline">\(Z_t\)</span>属于辅助变量，仅乘积<span class="math inline">\(p=ab\)</span>得到识别；当<span class="math inline">\(\kappa&gt;0\)</span>时，两均值点识别<span class="math inline">\((a,b)\)</span>，但较小的<span class="math inline">\(\sqrt T\kappa\)</span>会使有限样本反演不够精确。</p>
+<p>完全指定原假设<span class="math inline">\((a_0,b_0)\)</span>时，统计量<span class="equation-wrap"><span class="math-anchor" id="eq:09-ar-type-statistic"></span><span class="math display">\[\begin{equation}
+\tag{9.14}
+ S_T(a_0,b_0)=T\left[(\bar Y-a_0b_0)^2+
+ (\bar Z-\kappa\log a_0)^2\right]
+\end{equation}\]</span></span>在原假设下精确服从<span class="math inline">\(\chi^2_2\)</span>分布，对每个<span class="math inline">\(\kappa\)</span>成立。两个标准化样本均值是独立标准正态，平方和直接确立参考分布。反演该检验得到<span class="math display">\[C_{.95}=\{(a,b)\in(0,\infty)^2:S_T(a,b)\leq c_{.95,2}\}.\]</span>。这是对未约化矩统计量的 Anderson–Rubin 型反演：在反演参数导数前，先检验指定观测均值并使用其协方差。<span class="citation" data-cites="StockWright2000">Stock and Wright (<a href="ch09.html#ref-StockWright2000" role="doc-biblioref">2000</a>)</span>发展弱识别 GMM 的置信集合反演。</p>
+<p><span class="math inline">\(\kappa\)</span>与<span class="math inline">\(\bar Y\)</span>均为正时，精确匹配估计为<span class="math inline">\(\widehat a=\exp(\frac{\bar Z}{\kappa})\)</span>与<span class="math inline">\(\widehat b=\frac{\bar Y}{\widehat a}\)</span>。原始坐标下 Wald 协方差使用<span class="math display">\[D(a,b)=\begin{pmatrix}b&amp;a\\\frac\kappa a&amp;0\end{pmatrix},\qquad
+ \widehat V=\frac1T\widehat D^{-1}\widehat D^{-\prime}.\]</span>，名义联合区域在<span class="math inline">\(W_T=(\widehat\theta-\theta_0)'\widehat V^{-1}
+(\widehat\theta-\theta_0)\leq c_{.95,2}\)</span>时接受原假设。在<span class="math inline">\(\kappa=0\)</span>处，<span class="math inline">\(D\)</span>奇异，两参数 Wald 构造无定义。已识别乘积具有精确区间<span class="math inline">\(\bar Y\pm\frac{z_{.975}}{\sqrt T}\)</span>，对每个<span class="math inline">\(\kappa\)</span>成立，因为其样本均值具有已知高斯方差。</p>
+<p>模拟设<span class="math inline">\(T=200\)</span>、<span class="math inline">\((a_0,b_0)=(1,1)\)</span>，采用 20,000 次独立样本均值抽样。四种测量敏感性复用相同标准化抽样。表中以百分比报告原始坐标联合 Wald 区域、两矩反演区域及标量乘积区间的覆盖率。实验中每个<span class="math inline">\(\bar Y\)</span>均为正。</p>
+<div class="center">
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(\kappa\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\sqrt T\kappa\)</span></th>
+<th style="text-align: right;">Wald（%）</th>
+<th style="text-align: right;">AR 类（%）</th>
+<th style="text-align: right;">乘积（%）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1.00</td>
+<td style="text-align: right;">14.142</td>
+<td style="text-align: right;">94.59</td>
+<td style="text-align: right;">94.91</td>
+<td style="text-align: right;">94.88</td>
+</tr>
+<tr>
+<td style="text-align: left;">0.20</td>
+<td style="text-align: right;">2.828</td>
+<td style="text-align: right;">70.26</td>
+<td style="text-align: right;">94.91</td>
+<td style="text-align: right;">94.88</td>
+</tr>
+<tr>
+<td style="text-align: left;">0.05</td>
+<td style="text-align: right;">0.707</td>
+<td style="text-align: right;">22.29</td>
+<td style="text-align: right;">94.91</td>
+<td style="text-align: right;">94.88</td>
+</tr>
+<tr>
+<td style="text-align: left;">0.00</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">未定义</td>
+<td style="text-align: right;">94.91</td>
+<td style="text-align: right;">94.88</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>在<span class="math inline">\(\kappa=1\)</span>处，Wald 区域覆盖 94.59% 的样本，但到了<span class="math inline">\(\kappa=.05\)</span>处其覆盖率骤降至 22.29%。相比之下，矩反演在每个敏感度下都维持 94.91% 的覆盖率（蒙特卡洛标准误为 0.155 个百分点），标量乘积区间覆盖 94.88%。个体参数信息减弱时，原始坐标下的导数反演会失效，而对未约化矩检验作反演仍能保持精确的有限样本参考分布。</p>
+<p>为描述接受集合，写出<span class="math inline">\(p=ab\)</span>与<span class="math inline">\(\ell=\log a\)</span>。<span class="math inline">\(\kappa\)</span>为正时，其在<span class="math inline">\((p,\kappa\ell)\)</span>中的像是半径<span class="math inline">\(r=\sqrt{\frac{c_{.95,2}}T}\)</span>、中心为<span class="math inline">\((\bar Y,\bar Z)\)</span>的圆盘，并限制于<span class="math inline">\(p&gt;0\)</span>。映回得到<span class="math inline">\(a=e^\ell\)</span>与<span class="math inline">\(b=pe^{-\ell}\)</span>，形成沿乘积方向弯曲的集合。圆盘保持在<span class="math inline">\(p&gt;0\)</span>时，其在<span class="math inline">\(a\)</span>上的投影为<span class="math display">\[\left[\exp\!\left(\frac{\bar Z-r}{\kappa}\right),
+       \exp\!\left(\frac{\bar Z+r}{\kappa}\right)\right].\]</span>。零敏感性时，接受集合满足<span class="math inline">\((ab-\bar Y)^2\leq r^2-\bar Z^2\)</span>。右端为负给出空集；非负给出双曲线带，允许不受上界限制的正<span class="math inline">\(a\)</span>及相应补偿的<span class="math inline">\(b\)</span>。辅助第二测量仍保留在二自由度检验中。表中仅乘积区间采用其一维高斯实验。</p>
+<p>对于第一个模拟样本及所述联合检验，<span class="math inline">\(\kappa=.05\)</span>给出投影<span class="math inline">\(a\in[0.0477,48.4077]\)</span>。在<span class="math inline">\(\kappa=0\)</span>下，检验求逆接受乘积区间<span class="math inline">\([0.7826,1.1262]\)</span>，而相互补偿的正因子水平沿脊线无界。该集合的形状同时记录了未能分离的单个因子水平以及已识别乘积的精度。</p>
+<h2 id="measurements-shocks-and-policy-invariance"><span class="section-number">9.5</span> 测量、冲击与政策不变性</h2>
+<p>在线性状态空间系统<span class="math inline">\(x_{t+1}=Ax_t+B\varepsilon_{t+1}\)</span>与<span class="math inline">\(y_t=Cx_t\)</span>中，施加可逆坐标变换<span class="math inline">\(\widetilde x_t=Hx_t\)</span>。变换后的矩阵<span class="math inline">\((HAH^{-1},HB,CH^{-1})\)</span>产生完全相同的测量。经济限制将技术、偏好或政策等解释赋予这些坐标。标准高斯扰动的正交旋转同样保留联合分布并改变响应列。冲击名称只有通过区分这些列的载荷限制与信息限制，才能获得实证内容。</p>
+<p>存在精确核算关系时，联合观测分布可奇异。增加独立测量误差定义扩展统计模型，其协方差正定时具有正则密度。所选误差方差决定模型如何在测量偏差与结构扰动间分配记录变异。命名扰动的识别取决于扩展观测规律上的限制。</p>
+<p>对前所未有的改革，跨政策规则维持明确的偏好、技术、信息与均衡选择原始设定。在新税收规则下重新求解预期与决策规则。这一原始设定不变性假设，提供卢卡斯批判强调的从观测政策规律到反事实规律的外推<span class="citation" data-cites="Lucas1976">(<a href="ch09.html#ref-Lucas1976" role="doc-biblioref">Lucas 1976</a>)</span>。</p>
+<p>已知约化动态规律，可以对扰动具有多种经济解释。设 VAR 残差为<span class="math inline">\(u_t=H\varepsilon_t\)</span>，其中<span class="math inline">\(\E\varepsilon_t\varepsilon_t'=I\)</span>。残差协方差识别<span class="math inline">\(HH'\)</span>。对任意正交矩阵<span class="math inline">\(O\)</span>，载荷<span class="math inline">\(HO\)</span>具有相同协方差。高斯扰动下，完整创新规律不变。将第一个创新称为货币政策、第二个称为技术，需要估计协方差以外的限制。</p>
+<p>递归限制在指定顺序后使<span class="math inline">\(H\)</span>为三角矩阵。若一个变量在观测期内无法对另一个变量的扰动作反应，该限制可有依据。观测期间重要：无法在一天内调整的财政决策，可能在一年内调整。时序限制也涉及作决策时可用信息。已宣布支出可以在记录前影响消费，因此记录购买的创新可能不同于家庭首次收到的消息。</p>
+<p>外部工具提供另一论证。令<span class="math inline">\(z_t\)</span>与第一个结构创新相关、与其他创新不相关，则<span class="math inline">\(\E[u_tz_t]=H e_1\E[\varepsilon_{1t}z_t]\)</span>，在相关性与尺度归一化条件下识别第一载荷列的方向。排除限制要求工具不直接加载于其他结构扰动。</p>
+<p>若工具变量与目标新息相关性弱，一阶矩接近于零，载荷方向会变得噪声很大，因此推断必须针对分母可能接近零的比值进行处理，而不能依赖普通正态近似。结构均衡模型诚然可通过跨变量和跨期限约束收紧识别，但这些附加限制也成为所有经验结论背后必须维持的前提。</p>
+<p>符号限制同样会留下一个可容许载荷矩阵集合。仅仅因为某次旋转给出看起来理想的脉冲响应而选中它，等于偷偷引入了未经声明的选择规则；只要证据尚不足以点识别唯一旋转，不确定性报告就应保留完整的可容许识别集，并将总体识别歧义与有限样本估计误差严格区分开。</p>
+<p>令<span class="math inline">\(\Theta(P)\)</span>为产生观测规律<span class="math inline">\(P\)</span>的全部可容许参数。反事实的识别范围为<span class="math inline">\(\{\tau(\theta):\theta\in\Theta(P)\}\)</span>。范围窄时，剩余未识别参数集合上的政策比较可以有信息。范围宽时，仅报告任意校准点的反事实，会掩盖经济上相关的歧义。因此，应沿影响参数估计的同一似然或矩脊线检查政策目标。</p>
+<p>固定参数值的一阶诊断采用矩与政策导数。若<span class="math inline">\(Dv=0\)</span>，沿<span class="math inline">\(v\)</span>的小幅移动对所选矩没有一阶影响，政策的一阶变化为<span class="math inline">\(\nabla\tau'v\)</span>。对每个这样的零方向均不敏感的目标，对无法检测的参数移动局部不变。</p>
+<p>尺度例子中，<span class="math inline">\(\log b\)</span>与<span class="math inline">\(\log\sigma\)</span>可作等量反向变化。标准差冲击反应取决于二者之和，沿该方向不变；单位状态冲击反应仅取决于载荷，沿该方向变化。收集更多数据或固定参数前，应先说明哪个目标回答经济问题。区分潜在单位的测量，对一个政策对象可不必要，对另一个则必不可少。</p>
+<p>冲击旋转论证也可在可观测残差层面推导。令<span class="math inline">\(u_t=H\varepsilon_t\)</span>，其中<span class="math inline">\(\E\varepsilon_t\varepsilon_t'=I\)</span>，设工具<span class="math inline">\(z_t\)</span>满足<span class="math inline">\(\E[\varepsilon_{jt}z_t]=0\)</span>，适用于<span class="math inline">\(j&gt;1\)</span>与<span class="math inline">\(\E[\varepsilon_{1t}z_t]=c\neq0\)</span>。残差方程乘以<span class="math inline">\(z_t\)</span>并取期望，得到<span class="equation-wrap"><span class="math-anchor" id="eq:09-rev-proxy"></span><span class="math display">\[\begin{equation}
+\tag{9.15}
+ \underbrace{\E[u_tz_t]}_{\text{observable covariance vector}}
+ =\underbrace{cHe_1}_{\text{selected shock loading}}.
+\end{equation}\]</span></span>。非零元素比值识别第一列内部载荷比。对某个反应或冲击方差归一化，可固定尺度。若另一结构扰动与<span class="math inline">\(z_t\)</span>相关，右侧加入该扰动载荷。此时工具识别由这些协方差决定的混合。</p>
+<p><span class="math inline">\(z_t\)</span>的时序是该排除论证的前提。短事件窗口中记录的意外可衡量相对市场信息的未预期消息，模型须规定它揭示哪项扰动。窄窗口中同期相关的政策消息与前景修订，可使单一冲击解释失效。随后需要时间加总规则，将事件证据映射为估计所用季度冲击。所得第一阶段协方差、支持集与抽样不确定性属于识别设计。</p>
+<p>在观测规则下确立识别后，才进入政策不变性问题。设旧政策参数为<span class="math inline">\(r_0\)</span>，新规则为<span class="math inline">\(r_1\)</span>，结构原始设定为<span class="math inline">\(\theta\)</span>。观测由<span class="math inline">\(P_{\theta,r_0}\)</span>识别一个集合。反事实须沿用相同原始设定解释求解<span class="math inline">\(P_{\theta,r_1}\)</span>。外推假定模型规定的偏好、技术、信息结构与可容许均衡选择继续适用。模型采用共同原始参数向量、各制度分别有决策规则时，多制度证据可约束这一假设。</p>
+<p>制度比较中，应先允许两个制度采用相同冲击与测量，再将变化归因于政策规则。每个制度分别估计技术过程的模型，同时允许两种解释。固定冲击规律的模型，对观测施加更强限制。限制明确、在共同测量定义下评估似然或矩偏差时，比较可以有信息。历史观测规律支持关于这些维持制度的陈述，前所未有的机制需要单独经济论证。</p>
+<p>稳定线性高斯模型中，完整协方差序列可表示为频域矩阵。令<span class="math inline">\(x_t=Ax_{t-1}+B\varepsilon_t\)</span>与<span class="math inline">\(y_t=Cx_t+\nu_t\)</span>，假定白扰动独立，协方差为<span class="math inline">\(Q\)</span>与<span class="math inline">\(R\)</span>。稳定性允许移动平均展开<span class="math inline">\(x_t=\sum_{j=0}^\infty A^jB\varepsilon_{t-j}\)</span>。过去<span class="math inline">\(j\)</span>期创新的载荷为<span class="math inline">\(CA^jB\)</span>。两个移动平均展开相乘并匹配共同创新日期，这些脉冲系数便确定全部观测自协方差。</p>
+<p>对频率<span class="math inline">\(\omega\)</span>，定义传递矩阵<span class="math inline">\(H(\omega)=C(I-Ae^{-i\omega})^{-1}B\)</span>。稳定性下，矩阵几何级数给出<span class="math inline">\((I-Ae^{-i\omega})^{-1}=\sum_{j=0}^\infty A^je^{-ij\omega}\)</span>。该级数乘以其共轭转置，收集匹配滞后，得到谱密度<span class="equation-wrap"><span class="math-anchor" id="eq:09-rev-spectrum"></span><span class="math display">\[\begin{equation}
+\tag{9.16}
+ f_y(\omega)=\frac{1}{2\pi}
+ \left[H(\omega)QH(\omega)^*+R\right].
+\end{equation}\]</span></span>。星号表示共轭转置，所得谱矩阵维数为<span class="math inline">\(m\times m\)</span>，<span class="math inline">\(\omega\in[-\pi,\pi]\)</span>以每观测期弧度计量。测量噪声跨期独立，因此噪声项不随频率改变。</p>
+<p>协方差与该谱是同一二阶规律的傅里叶表示。在高斯性及给定平稳条件下，谱几乎处处相同、均值相同，意味着观测分布相同。因此，频域识别计算询问参数变化是否产生可区分谱矩阵。低频能量可反映持久冲击、内生传播或二者共同作用。互谱可增加单一无条件方差遗漏的相位与协动限制。<span class="citation" data-cites="QuTkachenko2012">Qu and Tkachenko (<a href="ch09.html#ref-QuTkachenko2012" role="doc-biblioref">2012</a>)</span>的正式线性化模型分析用该表示研究识别。</p>
+<p>谱也展示旋转等价。若<span class="math inline">\(Q=I\)</span>且<span class="math inline">\(O\)</span>正交，将<span class="math inline">\(B\)</span>替换为<span class="math inline">\(BO\)</span>，使<span class="math inline">\(H\)</span>变为<span class="math inline">\(HO\)</span>，与共轭转置的乘积仍为<span class="math inline">\(HOO'H^*=HH^*\)</span>。因此，可观测谱不变。高斯模型中，该变换保留完整规律。限制哪项冲击进入政府支出方程的经济条件，或满足排除限制的外部工具，可区分已命名创新。单独观测跨变量协方差，并不会自动识别各项创新。</p>
+<p>同一谱表示还能揭示代数抵消问题。设已求解的标量可观测量在共同因子良定义的可容许域上具有传递函数<span class="math inline">\(\frac{1-aL}{(1-aL)(1-bL)}\)</span>：约分后只剩<span class="math inline">\(\frac{1}{1-bL}\)</span>，从而<span class="math inline">\(a\)</span>从可观测动态中完全消失，携带根<span class="math inline">\(a\)</span>的状态也不再留下独立的经验痕迹。计数潜状态特征根因此无法确立参数识别，必须在施加观测约束与载荷后再检查传递函数。</p>
+<p>数值协方差或谱雅可比须在明确频率或滞后集合、参数域上计算。有限网格可能遗漏集中于其他频率的含义。特定模型类的解析结构可证明有限矩集合足够，数值网格则为选定集合提供诊断。增加频率网格并检查导数稳定性，可以评估该诊断的近似。全局识别论证还须排除不连通的等价参数向量。</p>
+<p>经频域变换后，一段较短的持续性记录对低频变异的估计仍可能不够精确。固定测量方差或某个冲击载荷零限制也可以提供重要的识别限制。放松该特定限制并比较政策区间，其变化会揭示哪项维持信息支撑着政策结论。频域表示将动态限制定位在同一观测证据之中；估计精度与设定敏感性则属于两项不同的比较。</p>
+<h2 id="python-workshop-diagnosing-a-ridge"><span class="section-number">9.6</span> Python 工作坊：诊断脊线</h2>
+<p>从例<a href="ch09.html#example:09-scale" data-reference-type="ref" data-reference="example:09-scale" title="Printed PDF page 136">9.2</a>中的高斯尺度经济开始本工作坊，在固定参数下生成样本。对持续性使用<span class="math inline">\(\rho=\tanh r\)</span>变换，对正尺度使用指数变换。在<span class="math inline">\((\log b,\log\sigma)\)</span>网格上计算精确平稳似然，并对<span class="math inline">\(r\)</span>作剖面化。当<span class="math inline">\(\log b+\log\sigma\)</span>保持不变时，解析观测规律不变。重现这一似然恒等性，可检验程序是否保留了已知的观测等价关系。</p>
+<p>随后构造<span class="math inline">\(m=(\Gamma_0,\Gamma_1,\Gamma_2)\)</span>，用中心差分计算雅可比，并使用几个差分步长重复。将最小奇异向量与等量提高<span class="math inline">\(\log b\)</span>、降低<span class="math inline">\(\log\sigma\)</span>的解析方向比较。报告矩尺度与参数坐标。奇异值随步长大幅变化时，应先提高导数精度，再解释经济含义。</p>
+<p>最后加入第二个测量<span class="math inline">\(z_t=x_t+\nu_t\)</span>，其中<span class="math inline">\(\nu_t\)</span>相互独立且方差已知。当持续性非零时，滞后交叉协方差与自协方差包含关于<span class="math inline">\(x_t\)</span>的尺度信息；可直接核验所得矩阵秩。在重复模拟样本上重新估计模型，并比较原先未识别方向上的离散程度。</p>
+<p>工作坊可围绕一系列可证伪的实现恒等式组织。创新数组固定时，逐路径重缩放变换须在每个日期产生相同<span class="math inline">\(y_t\)</span>。高斯模型中，短样本的直接协方差似然与创新似然须一致。附加测量噪声已知时，<span class="math inline">\(b\)</span>与<span class="math inline">\(\sigma\)</span>的解析逆须重现总体矩。这些比较对同一模型采用不同计算，揭示不同类型实现错误。</p>
+<p>数值脊线应在可行参数域上评价。在已识别和<span class="math inline">\(\zeta=\log b+\log\sigma\)</span>与自由差<span class="math inline">\(\xi=\log b-\log\sigma\)</span>上计算网格。观测系统恰为尺度模型时，似然须对<span class="math inline">\(\xi\)</span>保持常数，条件是<span class="math inline">\(\zeta\)</span>固定。原始<span class="math inline">\(b,\sigma\)</span>坐标中的图形是弯曲双曲线，变换图形是直脊线。外观变化来自坐标，不增加信息。应沿相同脊线报告相应政策泛函，使图形回答经济问题。</p>
+<p>有限样本实验应保留一张表，记录生成观测规律、实测序列、固定参数、估计参数、参数变换、导数步长与准则差。从分散起点估计同一样本，区分准则一致与坐标一致。估计沿解析等价类移动时，离散程度反映未解决归一化。准确重评后准则仍显著不同，候选最优对应不同拟合观测规律。两种情况需要不同分析处理。</p>
+<p>为评估新增测量的收益，保留原始样本并在其测量误差模型下附加新的模拟指标。比较白化导数的奇异值、原先自由方向上的剖面函数以及政策目标的不确定性。在新的生成样本上重复该实验，可衡量维持模型下的抽样变异；仅在单一样本上重复数值求导，衡量的则是一项计算检验。</p>
+<p>一旦证明所选观测能够区分特定参数或政策量，这些区分就成为估计的前提。有限样本准则随后衡量经济限制与观测目标之间的差距。第<a href="ch10.html#ch:10" data-reference-type="ref" data-reference="ch:10" title="Printed PDF page 151">10</a>章发展的校准与矩方法会将这一差距转化为参数与政策不确定性。</p>
+<h2 id="further-reading"><span class="section-number">9.7</span> 延伸阅读</h2>
+<p><span class="citation" data-cites="Rothenberg1971">Rothenberg (<a href="ch09.html#ref-Rothenberg1971" role="doc-biblioref">1971</a>)</span>在正则条件下发展识别与信息的联系。<span class="citation" data-cites="Iskrev2010">Iskrev (<a href="ch09.html#ref-Iskrev2010" role="doc-biblioref">2010</a>)</span>与<span class="citation" data-cites="QuTkachenko2012">Qu and Tkachenko (<a href="ch09.html#ref-QuTkachenko2012" role="doc-biblioref">2012</a>)</span>讨论线性化 DSGE 模型的识别，<span class="citation" data-cites="CanovaSala2009">Canova and Sala (<a href="ch09.html#ref-CanovaSala2009" role="doc-biblioref">2009</a>)</span>记录区分结构参数的实际困难。<span class="citation" data-cites="Lewbel2019">Lewbel (<a href="ch09.html#ref-Lewbel2019" role="doc-biblioref">2019</a>)</span>更广泛地介绍识别论证。</p>
+<h2 id="exercises:ch09"><span class="section-number">9.8</span> 习题</h2>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 9.1（尺度与脉冲反应）。</strong></p>
+</div>
+<p><span id="ex:09-1" data-label="ex:09-1"></span><span class="sans-serif">[I] 难度 2</span> 对<a href="ch09.html#eq:09-scale" data-reference-type="eqref" data-reference="eq:09-scale" title="Printed PDF page 136">(9.8)</a>，证明<span class="math inline">\((\rho,b\sigma)\)</span>由平稳高斯观测规律识别，条件是<span class="math inline">\(b,\sigma&gt;0\)</span>。给出<span class="math inline">\((b,\sigma)\)</span>的识别集合，判断一个标准差创新反应的长期总和是否识别。</p>
+<p><a href="../answers/ch09.html#answer:09-1" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 9.2（财政干预）。</strong></p>
+</div>
+<p><span id="ex:09-2" data-label="ex:09-2"></span><span class="sans-serif">[I] 难度 2</span> 推导<a href="ch09.html#eq:09-inverse" data-reference-type="eqref" data-reference="eq:09-inverse" title="Printed PDF page 134">(9.4)</a>与<a href="ch09.html#eq:09-multiplier" data-reference-type="eqref" data-reference="eq:09-multiplier" title="Printed PDF page 134">(9.5)</a>。解释区分<span class="math inline">\(\gamma\)</span>与<span class="math inline">\(\eta\)</span>需要什么归一化，以及同时使用生产率与偏好变异的回归为何通常不识别干预导数。</p>
+<p><a href="../answers/ch09.html#answer:09-2" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 9.3（导数秩）。</strong></p>
+</div>
+<p><span id="ex:09-3" data-label="ex:09-3"></span><span class="sans-serif">[I] 难度 3</span> 令<span class="math inline">\(m(\theta_1,\theta_2)=(\theta_1+\theta_2,\theta_1\theta_2)'\)</span>。确定雅可比满秩的点，证明满秩的局部识别含义，并另行判断<span class="math inline">\(\R^2\)</span>上的全局识别。讨论对角线上发生什么。</p>
+<p><a href="../answers/ch09.html#answer:09-3" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 9.4（已识别政策泛函）。</strong></p>
+</div>
+<p><span id="ex:09-4" data-label="ex:09-4"></span><span class="sans-serif">[I] 难度 2</span> 假定观测规律对<span class="math inline">\((\theta_1,\theta_2)\in[0,1]^2\)</span>的限制仅来自已识别和<span class="math inline">\(a=\theta_1+\theta_2\)</span>。求识别集合，以及<span class="math inline">\(\tau=\theta_1\theta_2\)</span>的范围，适用条件为<span class="math inline">\(0\leq a\leq2\)</span>。<span class="math inline">\(\tau\)</span>是否在某些<span class="math inline">\(a\)</span>值处得到点识别？</p>
+<p><a href="../answers/ch09.html#answer:09-4" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 9.5（测量潜在尺度）。</strong></p>
+</div>
+<p><span id="ex:09-5" data-label="ex:09-5"></span><span class="sans-serif">[I] 难度 3</span> 在尺度模型中加入<span class="math inline">\(z_t=x_t+\nu_t\)</span>，噪声独立，已知方差为<span class="math inline">\(r\)</span>。潜在方差为正时，利用方差与交叉协方差识别<span class="math inline">\(b\)</span>与<span class="math inline">\(\sigma\)</span>。随后允许<span class="math inline">\(r\)</span>未知，在<span class="math inline">\(\rho\neq0\)</span>下推导动态识别论证。说明<span class="math inline">\(\rho=0\)</span>处的失效。</p>
+<p><a href="../answers/ch09.html#answer:09-5" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 9.6（隔期抽样）。</strong></p>
+</div>
+<p><span id="ex:09-6" data-label="ex:09-6"></span><span class="sans-serif">[I] 难度 2</span> 对<span class="math inline">\(x_t=\rho x_{t-1}+\sigma\varepsilon_t\)</span>，采用独立标准正态创新与平稳初始化，推导<span class="math inline">\(x_{2j}\)</span>的规律。判断抽样观测对<span class="math inline">\(\rho\)</span>符号识别什么，解释中间日期观测的作用。</p>
+<p><a href="../answers/ch09.html#answer:09-6" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 9.7（剖面与新信息）。</strong></p>
+</div>
+<p><span id="ex:09-7" data-label="ex:09-7"></span><span class="sans-serif">[I] 难度 2</span> 令局部信息矩阵为<span class="math inline">\(I=\left(\begin{smallmatrix}4&amp;3\\3&amp;4\end{smallmatrix}\right)\)</span>，对应标量目标参数<span class="math inline">\(a\)</span>与干扰参数<span class="math inline">\(\lambda\)</span>。推导<span class="math inline">\(a\)</span>的剖面信息，将其方差与<span class="math inline">\(\lambda\)</span>已知时的方差比较，计算增加关于<span class="math inline">\(\lambda\)</span>的五单位独立信息的影响。</p>
+<p><a href="../answers/ch09.html#answer:09-7" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 9.8（零方向上的政策信息）。</strong></p>
+</div>
+<p><span id="ex:09-8" data-label="ex:09-8"></span><span class="sans-serif">[I] 难度 2</span> 令矩映射对<span class="math inline">\((u,v)\)</span>的依赖仅通过<span class="math inline">\(u+v\)</span>。判断<span class="math inline">\(\tau_1=e^{u+v}\)</span>与<span class="math inline">\(\tau_2=e^u\)</span>的一阶识别状态。对<span class="math inline">\(u,v\in[0,1]\)</span>与已识别和<span class="math inline">\(a\in[0,2]\)</span>，推导<span class="math inline">\(\tau_2\)</span>的精确识别范围。将计算与命题<a href="ch09.html#prop:09-rev-functional" data-reference-type="ref" data-reference="prop:09-rev-functional" title="Printed PDF page 140">9.4</a>联系。</p>
+<p><a href="../answers/ch09.html#answer:09-8" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<p><a href="../answers/ch09.html#answers:ch09">阅读参考答案。</a></p>
+<h2 class="unnumbered" id="bibliography">参考文献</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-CanovaSala2009" class="csl-entry" role="listitem">
+Canova, Fabio, and Luca Sala. 2009. <span>“Back to Square One: Identification Issues in <span>DSGE</span> Models.”</span> <em>Journal of Monetary Economics</em> 56 (4): 431–49. <a href="https://doi.org/10.1016/j.jmoneco.2009.03.014">https://doi.org/10.1016/j.jmoneco.2009.03.014</a>.
+</div>
+<div id="ref-Iskrev2010" class="csl-entry" role="listitem">
+Iskrev, Nikolay. 2010. <span>“Local Identification in <span>DSGE</span> Models.”</span> <em>Journal of Monetary Economics</em> 57 (2): 189–202. <a href="https://doi.org/10.1016/j.jmoneco.2009.12.007">https://doi.org/10.1016/j.jmoneco.2009.12.007</a>.
+</div>
+<div id="ref-Lewbel2019" class="csl-entry" role="listitem">
+Lewbel, Arthur. 2019. <span>“The Identification Zoo: Meanings of Identification in Econometrics.”</span> <em>Journal of Economic Literature</em> 57 (4): 835–903. <a href="https://doi.org/10.1257/jel.20181361">https://doi.org/10.1257/jel.20181361</a>.
+</div>
+<div id="ref-Lucas1976" class="csl-entry" role="listitem">
+Lucas, Robert E., Jr. 1976. <span>“Econometric Policy Evaluation: A Critique.”</span> <em>Carnegie-Rochester Conference Series on Public Policy</em> 1: 19–46. <a href="https://doi.org/10.1016/S0167-2231(76)80003-6">https://doi.org/10.1016/S0167-2231(76)80003-6</a>.
+</div>
+<div id="ref-QuTkachenko2012" class="csl-entry" role="listitem">
+Qu, Zhongjun, and Denis Tkachenko. 2012. <span>“Identification and Frequency Domain Quasi-Maximum Likelihood Estimation of Linearized Dynamic Stochastic General Equilibrium Models.”</span> <em>Quantitative Economics</em> 3 (1): 95–132. <a href="https://doi.org/10.3982/qe126">https://doi.org/10.3982/qe126</a>.
+</div>
+<div id="ref-Rothenberg1971" class="csl-entry" role="listitem">
+Rothenberg, Thomas J. 1971. <span>“Identification in Parametric Models.”</span> <em>Econometrica</em> 39 (3): 577–91. <a href="https://doi.org/10.2307/1913267">https://doi.org/10.2307/1913267</a>.
+</div>
+<div id="ref-StockWright2000" class="csl-entry" role="listitem">
+Stock, James H., and Jonathan H. Wright. 2000. <span>“<span>GMM</span> with Weak Identification.”</span> <em>Econometrica</em> 68 (5): 1055–96. <a href="https://doi.org/10.1111/1468-0262.00151">https://doi.org/10.1111/1468-0262.00151</a>.
+</div>
+</div>
+</article>
+<nav class="page-turns" aria-label="继续阅读"><a rel="prev" href="ch08.html"><span>上一章</span>转移路径与偶尔绑定约束</a><a rel="next" href="ch10.html"><span>下一章</span>校准、广义矩估计与模拟矩</a></nav><footer class="reader-footer"><a href="../index.html">全部章节</a><a href="ch09.html#main">返回顶部</a><p>支持中英文与离线阅读。</p><div class="creator-credit"><span class="credit-lead">由</span> <strong>Jiacheng Zheng</strong><span class="credit-suffix"> 制作</span> <a href="https://karcen.github.io/zhengjiacheng.github.io/" target="_blank" rel="noopener"><strong>联系我</strong></a></div></footer></main>
+<aside class="on-this-page" aria-label="本页目录"><h2>本页目录</h2><nav><ol><li class="toc-level-2"><a href="ch09.html#the-observation-law-is-the-object-to-identify">识别的对象是观测规律</a></li><li class="toc-level-2"><a href="ch09.html#a-fiscal-example-with-simultaneous-determination">联立决定的财政例子</a></li><li class="toc-level-2"><a href="ch09.html#a-complete-observational-equivalence">完整的观测等价</a></li><li class="toc-level-2"><a href="ch09.html#local-derivatives-and-weak-information">局部导数与弱信息</a></li><li class="toc-level-3"><a href="ch09.html#sec:09-weak-id-inversion">弱识别与矩反演置信集合</a></li><li class="toc-level-2"><a href="ch09.html#measurements-shocks-and-policy-invariance">测量、冲击与政策不变性</a></li><li class="toc-level-2"><a href="ch09.html#python-workshop-diagnosing-a-ridge">Python 工作坊：诊断脊线</a></li><li class="toc-level-2"><a href="ch09.html#further-reading">延伸阅读</a></li><li class="toc-level-2"><a href="ch09.html#exercises:ch09">习题</a></li><li class="toc-level-2"><a href="ch09.html#bibliography">参考文献</a></li></ol></nav></aside></div><p class="visually-hidden" id="reader-status" role="status" aria-live="polite"></p></body></html>

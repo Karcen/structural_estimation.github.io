@@ -1,0 +1,158 @@
+\section{Exercises}\label{exercises:ch24}
+\label{sec:ch27-exercises-notes}
+
+Use the bus-replacement application to build and deliberately test a small replication package. The exercises ask whether a change in a tolerance, input or saved figure is detected and propagated through the dependency graph. A successful run leaves enough evidence to explain its numbers and trace each dependency.
+
+\subsection*{Concepts}
+
+\begin{exercise}[Evidence labels and what each claim requires]\label{ex:ch24:01}
+The chapter uses five evidence labels: historical record, observed processed teaching extract,
+simulated data, method schematic, and exact model classification. Assign the most specific label
+to each item and state the record that must accompany it:
+  \begin{enumerate}
+    \item a table of Olley--Pakes coefficients cited from a published paper;
+    \item the FRED NK likelihood fit computed on the archived series;
+    \item a recovery experiment with known generating parameters and seeded draws;
+    \item the configuration block in Section~\ref{sec:ch27-code-structure} that lists inner and
+      outer tolerances;
+    \item the pure-equilibrium regions of the two-firm entry game in
+      Chapter~\ref{ch:multiple-equilibria}.
+  \end{enumerate}
+For each item, state in one sentence what the label requires a replicator to check.
+\end{exercise}
+
+\subsection*{Algebra and identification}
+
+\begin{exercise}[The contraction bound and the tolerance that was not achieved]\label{ex:ch24:02}
+Let $T$ be a contraction in the sup norm with modulus $\beta<1$, with fixed point
+$V^\dagger$. A numerical solve returns $V^*$ and the achieved residual
+$r_{\text{inner}}=\sup_x|TV^*(x)-V^*(x)|$.
+  \begin{enumerate}
+    \item Supply the intermediate steps in the chain leading to
+      $\|V^*-V^\dagger\|_\infty\le \frac{r_{\text{inner}}}{1-\beta}$.
+    \item A run requests inner tolerance $\varepsilon_{\text{inner}}$ but stops at an iteration
+      cap. Explain why the error bound uses $r_{\text{inner}}$ rather than
+      $\varepsilon_{\text{inner}}$.
+    \item Compare two runs with the same achieved residual $r$ at discount factors
+      $\beta_1<\beta_2$. Which run supports the tighter solution-error claim, and by what factor?
+      Derive the ratio of the two bounds.
+    \item Passing from value error to parameter error also requires the sensitivity of the
+      likelihood to $V$. Explain why agreement with the gradient check
+      \eqref{eq:ch27-gradient-check} at tolerance $\varepsilon$ does not by itself bound
+      parameter error.
+  \end{enumerate}
+\end{exercise}
+
+\subsection*{Computation}
+
+\begin{exercise}[Build a Make pipeline for the Rust model]\label{ex:ch24:03}
+Starting from the \citet{Rust1987}
+replication code from Chapter~\ref{ch:rust-full}, write a \texttt{Makefile} that defines the full pipeline
+from raw data to paper-ready outputs. The pipeline should include at minimum: a data
+cleaning rule that produces the estimation sample from the raw Zurcher data; an estimation
+rule that runs the NFXP estimator and writes the parameter estimates and convergence log to
+file; a figure rule that produces the conditional choice probability plot; and a table rule
+that formats the parameter estimates as a \LaTeX\ table. Verify that running \texttt{make}
+from a clean state (with all intermediate outputs deleted) reproduces the figures and tables
+correctly. Then modify one tolerance value in the configuration file and verify that
+\texttt{make} reruns only the affected downstream steps.
+\end{exercise}
+
+\begin{exercise}[Write and verify a manifest]\label{ex:ch24:04}
+For the replication package produced in
+Exercise~\ref{ex:ch24:03}, write a Python script that (a) runs after the full pipeline completes,
+(b) computes the SHA-256 hash of each output file, (c) writes those hashes to a
+manifest file alongside the code version and a timestamp, and (d) on subsequent
+runs, compares the current hashes to the stored values and reports any mismatches.
+Verify the manifest by deliberately modifying a figure after the build completes and
+confirming that the verification step detects the modification. Then verify that rerunning
+the full pipeline restores the hash to the stored value.
+\end{exercise}
+
+\begin{exercise}[Achieved residual versus the iteration cap]\label{ex:ch24:05}
+Take the two-state contraction $TV=r+\beta PV$ with
+\[
+ P=\begin{pmatrix}0.80&0.20\\0.10&0.90\end{pmatrix},\qquad
+ r=\begin{pmatrix}1.00\\2.00\end{pmatrix},\qquad \beta=0.95 .
+\]
+  \begin{enumerate}
+    \item Compute the exact fixed point $V^\dagger=(I-\beta P)^{-1}r$.
+    \item Run value iteration from $V_0=0$ with requested tolerance $10^{-10}$ and iteration cap
+      $100$. Report the iteration count, the termination reason, the achieved residual, the
+      error against $V^\dagger$, and the bound $\frac{r_{\text{inner}}}{1-\beta}$.
+    \item Rerun with requested tolerance $10^{-12}$ and the same cap. Explain why the returned
+      value and residual are unchanged, and what the numerical record should report instead of
+      the requested tolerance.
+    \item Run with requested tolerance $10^{-8}$ and cap $5000$. Report the iteration count,
+      residual, error, and bound.
+    \item Start two runs from $V_0=0$ and a random $V_0'$ drawn with seed $20262701$, and report
+      the ratio $\frac{\|V_k-V_k'\|_\infty}{\|V_0-V_0'\|_\infty}$ after $20$ iterations. Compare it with
+      $\beta^{20}$.
+  \end{enumerate}
+\end{exercise}
+
+\subsection*{Research design}
+
+\begin{exercise}[Write a README for the Chapter~\ref{ch:rust-full} replication package]\label{ex:ch24:06}
+Following the
+Social Science Data Editors standard README template, write a README for the Rust model
+replication package. The README should include: a data availability statement (the Zurcher
+data are publicly available; document the source); a statement about the computational
+requirements (operating system, Python version, required packages with exact version
+numbers, expected runtime); a description of the programs and code; and a complete list of
+tables and figures with the script that produces each one. The README should be detailed
+enough that a researcher who has never seen the code could set up the environment, obtain
+the data, and reproduce all results without contacting the authors.
+\end{exercise}
+
+\begin{exercise}[Identify reproducibility gaps in a published structural paper]\label{ex:ch24:07}
+Choose a
+published structural estimation paper in an economics or finance journal that has a public
+replication package. Download the package and attempt to reproduce one main table or figure.
+Document: (a) whether the README is sufficient to set up the environment without additional
+assistance; (b) whether the data can be obtained as documented; (c) whether the code runs
+without modification; (d) whether the output matches the published result; and (e) what
+numerical documentation is provided (tolerances, convergence criteria, starting values,
+iteration counts). For each gap you find, state what the researcher would have needed to
+document to close it. If full replication is not feasible, document as far as you can and
+note where you stopped and why.
+\end{exercise}
+
+\begin{exercise}[An acceptance procedure for a structural package]\label{ex:ch24:08}
+A journal data editor asks you to write the acceptance procedure that will be applied to a
+structural-estimation replication package built around the FRED example.
+  \begin{enumerate}
+    \item Specify the two acceptance criteria the procedure can use, byte identity of outputs
+      and numerical agreement within a declared tolerance, and the records each requires.
+    \item Give the exhibit-map entry for one parameter table, naming the program, inputs,
+      configuration, output, and diagnostics.
+    \item State the minimum environment record needed to re-execute the likelihood on another
+      machine, and whether a version range is acceptable.
+    \item Describe the verification route for a restricted dataset and the disclosure the
+      package must contain.
+    \item List the conditions under which the procedure must reject the package rather than
+      record a warning.
+  \end{enumerate}
+\end{exercise}
+
+\chapteranswers{24}
+
+\section{Notes and further reading}
+
+The AEA Data and Code Availability Policy, adopted in 2019 and revised periodically, is the
+primary institutional reference for replication requirements in economics. The current
+policy and the associated guidance for authors are maintained at
+\url{https://www.aeaweb.org/journals/data/data-code-policy}. The Social Science Data
+Editors, a group that advises multiple journals on data availability requirements, maintain
+the standard README template and associated guidance at
+\url{https://social-science-data-editors.github.io/template_README/}.
+
+\citet{GentzkowShapiro2014} develop practical guidance for automation, directory organization, keys, version control, and documentation in empirical social science. \citet{WilsonEtAl2017} explain related practices for scientific computing. \citet{SandveEtAl2013} give ten rules, including tracing results, versioning custom scripts, and recording random seeds.
+
+For numerical reproducibility, record the numerical-library backend, compiler, software versions and hardware relevant to the calculation. Floating-point order and platform-specific libraries can change outputs even when source and inputs agree. Archive those environment details with the numerical run, and state whether acceptance compares bytes or numerical values within a declared tolerance.
+
+For build systems, the GNU Make documentation (\url{https://www.gnu.org/software/make/})
+describes dependency rules and build execution. The Snakemake documentation
+(\url{https://snakemake.readthedocs.io}) includes tutorials for
+scientific workflow use cases. The DVC documentation (\url{https://dvc.org/doc}) covers
+data versioning alongside code versioning.

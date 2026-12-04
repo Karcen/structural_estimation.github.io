@@ -1,0 +1,15 @@
+{
+  "dependencies": [
+    "NFXP: parameter search -> inner Bellman solve -> likelihood",
+    "MPEC: joint parameter/value search -> Bellman constraints -> likelihood",
+    "CCP: first stage -> inversion -> policy evaluation -> structural step"
+  ],
+  "diagram_contains_runtime_or_estimates": false,
+  "evidence": "Method schematic",
+  "exercise": "12.17",
+  "numerical_illustration": {
+    "bellman_residual": 1.1796119636642288e-16,
+    "fixed_policy_residual": 0.0
+  },
+  "seed": 20262222
+}

@@ -1,0 +1,61 @@
+The simplest output gap model treats log output $y_t$ as the sum of a stochastic trend $\tau_t$ (potential output) and a cyclical component $c_t$ (the gap):
+\begin{align}
+    y_t &= \underbrace{\tau_t + c_t + \eta_t^y}_{\text{trend, cycle and noise}}, \quad \eta_t^y \sim \mathcal{N}(0, \sigma_y^2), \label{eq:gap-obs} \\
+    \tau_t &= \tau_{t-1} + g_{t-1}, \label{eq:gap-trend} \\
+    g_t &= g_{t-1} + \varepsilon_t^g, \quad \varepsilon_t^g \sim \mathcal{N}(0, \sigma_g^2), \label{eq:gap-growth} \\
+    c_t &= \underbrace{\phi_1 c_{t-1} + \phi_2 c_{t-2}}_{\text{persistent cycle}} + \underbrace{\varepsilon_t^c}_{\text{cycle innovation}}, \quad \varepsilon_t^c \sim \mathcal{N}(0, \sigma_c^2). \label{eq:gap-cycle}
+\end{align}
+The state vector is $\alpha_t = (\tau_t, g_t, c_t, c_{t-1})^\top$. The trend $\tau_t$ follows an integrated random walk (integrated twice), so the model has two diffuse initial conditions. Inflation is added as a second observable through a reduced-form inflation-gap observation equation $\pi_t = \lambda c_t + \eta_t^\pi$, which helps identify the gap separately from the trend. The parameter vector $\theta = (\phi_1, \phi_2, \lambda, \sigma_y, \sigma_g, \sigma_c, \sigma_\pi)$ is estimated by MLE via the Kalman filter log-likelihood \eqref{eq:kf-loglik}.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Method schematic.} State and observation components of the output-gap specification in \eqref{eq:gap-obs}--\eqref{eq:gap-cycle}.}
+\label{tab:ch23-gap-state-map}
+\begin{tabularx}{\textwidth}{@{}p{0.17\textwidth}XX@{}}
+\toprule
+Component & Law or loading & Role in inference\\
+\midrule
+Trend $\tau_t$ & $\tau_t=\tau_{t-1}+g_{t-1}$ & Nonstationary output level; diffuse initial component.\\
+Growth $g_t$ & $g_t=g_{t-1}+\varepsilon_t^g$ & Trend innovation; second diffuse component.\\
+Cycle $(c_t,c_{t-1})$ & AR(2) transition & Stationary gap when its companion roots are stable.\\
+Log output & $Z_y=(1,0,1,0)$ & Observes the sum of trend and cycle with noise $\sigma_y^2$.\\
+Inflation & $Z_\pi=(0,0,\lambda,0)$ & Additional cycle loading with noise $\sigma_\pi^2$.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The transition and observation matrices can be read directly from the four state equations:
+\[
+ T=\begin{pmatrix}1&1&0&0\\0&1&0&0\\0&0&\phi_1&\phi_2\\0&0&1&0\end{pmatrix},\qquad
+ R=\begin{pmatrix}0&0\\1&0\\0&1\\0&0\end{pmatrix},\qquad
+ Z=\begin{pmatrix}1&0&1&0\\0&0&\lambda&0\end{pmatrix}.
+\]
+Under independent trend-growth and cycle innovations, $Q=\operatorname{diag}(\sigma_g^2,\sigma_c^2)$; independent observation errors give $H=\operatorname{diag}(\sigma_y^2,\sigma_\pi^2)$. The unit-root trend block requires the diffuse initialization already described, while the cycle block can use its stationary law when its roots are stable.
+
+The filtered output gap $\hat{c}_{t|t}$ and the smoothed output gap $\hat{c}_{t|T}$ use different information in real-time and final-revision assessments. A real-time exercise uses the data vintage and parameter information available at that date, while retrospective smoothing uses later observations, and re-estimation and data revisions add further differences. \citet{LaubachWilliams2003} link potential output, inflation and the real rate in a model with a time-varying natural rate of interest.
+
+The stochastic volatility\idx{stochastic volatility} (SV) model specifies that the log-variance of returns follows a stationary AR(1):
+\begin{align}
+    y_t &= \underbrace{\exp(\frac{h_t}{2})}_{\text{latent volatility}}\, \eta_t, \quad \eta_t \sim \mathcal{N}(0, 1), \label{eq:sv-obs} \\
+    h_t &= \mu + \phi(h_{t-1} - \mu) + \sigma_\varepsilon \varepsilon_t, \quad \varepsilon_t \sim \mathcal{N}(0, 1). \label{eq:sv-state}
+\end{align}
+Squaring a nonzero return and taking logs gives
+\[
+ y_t^2=\exp(h_t)\eta_t^2,\qquad
+ \log y_t^2=\underbrace{h_t}_{\text{latent log variance}}+\underbrace{\log\eta_t^2}_{\text{log-chi-squared error}}.
+\]
+The log-chi-squared error $\log \eta_t^2$ makes the transformed linear observation non-Gaussian. \citet{KimShephardChib1998} approximate the log-chi-squared by a mixture of Gaussians, enabling the Kalman filter to be applied conditional on a latent mixture indicator. \citet{HarveyRuizShephard1994} apply the Kalman filter to the log-squared observation directly, accepting the non-Gaussian approximation error. The particle MCMC approach of Section~\ref{sec:ch23-particle-filter} targets the stated non-Gaussian model, evaluating its likelihood with finite-particle Monte Carlo error.
+
+The SV model captures volatility clustering and heavy tails. Its latent log-variance has its own innovation. A GARCH variance is determined recursively by past observations; leverage and asymmetric responses require correlated return and volatility shocks or an asymmetric extension. \citet{JacquierPolsonRossi1994} develop Bayesian inference for SV models by sampling the latent variance.
+
+\citet{OlleyPakes1996} treat firm-level productivity $\omega_{it}$ as a latent state that follows a first-order Markov process. Their original estimator uses investment and capital jointly in a nonparametric control function to proxy for $\omega_{it}$ and identify the production function parameters. When $\omega_{it}$ is assumed to follow a linear law of motion,
+\begin{equation}
+    \omega_{it} = \rho \omega_{i,t-1} + \varepsilon_{it}^\omega, \quad \varepsilon_{it}^\omega \sim \mathcal{N}(0, \sigma_\omega^2),
+    \label{eq:ss-op-transition}
+\end{equation}
+the state-space framework provides an alternative. The observation equation links log output to log inputs and the latent productivity:
+\begin{equation}
+    y_{it} = \underbrace{\beta_k k_{it} + \beta_l l_{it}}_{\text{input contribution}} + \underbrace{\omega_{it}}_{\text{latent productivity}} + \underbrace{\eta_{it}^y}_{\text{output noise}}, \quad \eta_{it}^y \sim \mathcal{N}(0, \sigma_y^2).
+    \label{eq:ss-op-obs}
+\end{equation}
+A Kalman likelihood conditional on inputs is valid only when their information and stochastic relationship with latent productivity have been specified consistently. Firms choose inputs in response to productivity, so treating them as exogenous regressors generally fails to correct simultaneity. A joint input-demand/production observation model or valid conditioning and instrument restrictions are needed. Under those restrictions, filtering can process the panel, producing filtered productivity estimates $\hat{\omega}_{it|t}$ and a log-likelihood over $(\beta_k, \beta_l, \rho, \sigma_\omega, \sigma_y)$. Identification requires the same variation as the Olley--Pakes control function approach: capital and labor variation not fully absorbed by the latent productivity state.

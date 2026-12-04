@@ -1,0 +1,89 @@
+\section{Chapter 21: Incomplete markets and household heterogeneity}\label{answers:ch21}
+\begin{referenceanswer}{21.1}
+For $x,y>0$, $\beta>0$, and saving constrained by $a'\geq0$ and positive consumption at both dates, the objective is $\log(x-a')+\beta\log(a'+y)$. Its derivative is $-\frac1{x-a'}+\frac\beta{a'+y}$, and its second derivative is negative.
+
+In the feasible interval $0\leq a'<x$, direct differentiation gives
+\[
+ -\frac1{(x-a')^2}-\frac\beta{(a'+y)^2}<0.
+\]
+Strict concavity makes a feasible stationary point the unique interior maximum. Multiplying the first-order condition by the positive product $(x-a')(a'+y)$ gives $\beta(x-a')=a'+y$. At the lower boundary, the right derivative is nonpositive precisely when $\beta x\leq y$. These two conditions determine the interior and constrained regions.
+
+ The unconstrained solution is $a'=\frac{\beta x-y}{1+\beta}$; therefore
+\[
+a'(x)=\max\{0,\frac{\beta x-y}{1+\beta}\}.
+\]
+If $x\leq \frac y\beta$, the constraint binds and $c=x$, so the current-resource MPC is one. Otherwise $c=\frac{x+y}{1+\beta}$ and the MPC is $\frac1{1+\beta}$. At the threshold consumption is continuous and its derivative has distinct one-sided limits. A finite transfer crossing the threshold uses both policy regions.
+\end{referenceanswer}
+\begin{referenceanswer}{21.2}
+With constant $R>1$ and earnings bounded below by $y_{\min}>0$, consider the worst earnings history.
+
+Impose the no-Ponzi terminal condition in present-value units. Iterating the budget through date $T$ gives
+\[
+ a_0=\sum_{j=0}^T R^{-j-1}(c_j-y_j)
+       +R^{-T-1}a_{T+1}.
+\]
+The equality follows by solving the date-zero budget for $a_0$ and repeatedly substituting the next dated budget. On the constant lowest-income history, the greatest resources available for debt repayment are the discounted earnings stream. Positive consumption uses some of that stream at every date.
+
+ On that history, the present value of earnings arriving at current and later dates is $y_{\min}\sum_{j=0}^\infty R^{-j}=\frac{Ry_{\min}}{R-1}$. Since current financial resources are $Ra_t$, solvency implies $Ra_t\geq-\frac{Ry_{\min}}{R-1}$, or $a_t\geq-\frac{y_{\min}}{R-1}$. Equivalently, this asset level can be rolled over indefinitely because $(R-1)a+y_{\min}=0$. At the exact limit on the worst history, rollover leaves zero consumption at every date, which violates $c>0$ and gives unboundedly negative utility under log utility. A feasible problem therefore treats the natural limit as a lower boundary with the required strict feasibility or tightens it. The imposed constraint $a\geq0$ is tighter and excludes otherwise solvent borrowing.
+\end{referenceanswer}
+\begin{referenceanswer}{21.3}
+For the interior EGM step, CRRA curvature two gives $u'(c)=c^{-2}$. The expectation is taken over next earnings conditional on the current state and the fixed trial next asset. The Euler equation is
+\[
+ c^{-2}=(\beta R)\E[(c')^{-2}].
+\]
+Evaluate each next consumption's marginal utility before averaging. Inverting the positive right side gives current consumption. The current budget then determines the asset coordinate; EGM treats the chosen future asset as the grid input.
+
+Expected next marginal utility is $\frac{1+\frac14}2=\frac58$. Current consumption is $[0.96(\frac58)]^{-\frac12}=(0.6)^{-\frac12}=\sqrt{\frac53}\simeq1.2910$. Equation \eqref{eq:21-egmassets} then gives $a=\frac{\sqrt{\frac53}+0.5-0.8}{1.04}\simeq0.9529$. This endogenous current-state coordinate is the asset position at which chosen future assets $a'=0.5$ satisfy the interior Euler condition.
+\end{referenceanswer}
+\begin{referenceanswer}{21.4}
+Use a stationary probability distribution with a finite asset mean and a policy satisfying household budgets. Invariance means that integrating any integrable next-state statistic equals integrating its current-state counterpart. Apply this identity to the asset coordinate. Wage income aggregates to $wL$, where $L$ is aggregate efficiency labor. Integrating the household budget therefore respects both the timing of next saving and the earnings weights.
+
+At stationarity, $\int a'\,d\mu=\int a\,d\mu=K$. Aggregating budgets gives $C+K=(1+r)K+wL$, hence $C=rK+wL$. Competitive factor payments imply $(r+\delta)K+wL=Y$, so $C=Y-\delta K$.
+
+With public bonds, assets clear as $\int a\,d\mu=K+B$. A fixed debt supply pays net interest $rB$, financed by negative net transfers: $T=-rB$ when there are no government purchases. Aggregation gives $C=r(K+B)+wL+T=rK+wL$. Therefore the same resource identity holds. For purchases $G$, the stationary budget becomes $T=-rB-G$ and resources become $C+\delta K+G=Y$. Bond interest is an internal transfer. Purchases absorb goods.
+\end{referenceanswer}
+
+\begin{referenceanswer}{21.5}
+For the stated finite state and feasible-action sets, finite rewards, row-stochastic transitions, and $0<\beta<1$, fix a state and action. The continuation difference is $\beta\sum_{s'}P(s'\mid s,a)[V(s')-W(s')]$. Taking its absolute value and using nonnegative probabilities gives an upper bound $\beta\sum_{s'}P(s'\mid s,a)\|V-W\|_\infty=\beta\|V-W\|_\infty$. Flow rewards cancel because both operators use the same primitives. To verify the maximization step explicitly, choose an action attaining $TV(s)$. Evaluating $TW(s)$ at that same feasible action gives
+\[
+ TV(s)-TW(s)\leq\beta\|V-W\|_\infty.
+\]
+Interchange $V$ and $W$ to bound the negative difference. Both comparisons use the same feasible set, which is why a parameter change that alters that set is a different operator comparison.
+
+For any finite nonempty collection, the difference of two maxima is bounded by the maximum of the absolute differences of the corresponding entries. Applying that fact state by state proves the contraction.
+
+A finite-dimensional space with the sup norm is complete, and the operator maps the space of bounded value functions on the finite grid to itself. The contraction theorem gives a unique fixed point $V^*$. For an approximation $\widehat V$, write $\widehat V-V^*=(\widehat V-T\widehat V)+(T\widehat V-TV^*)$. The triangle inequality and contraction yield $\|\widehat V-V^*\|_\infty\leq\epsilon+\beta\|\widehat V-V^*\|_\infty$. Rearranging gives the bound $\frac\epsilon{1-\beta}$. It controls solution error for that exact finite operator. An asset ceiling, interpolated rewards, restricted actions, quadrature, and the difference from a continuous-asset economy change the operator and need their own approximation assessment.
+\end{referenceanswer}
+\begin{referenceanswer}{21.6}
+Under the stated fixed-price mean-preserving spread, strict concavity, convex marginal utility, positive feasible consumption, and interior optima, let $F(a)=-u'(x-a)+\beta R\E u'(Ra+Y)$. For each fixed feasible saving choice, $y\mapsto u'(Ra+y)$ is convex by the marginal-utility assumption. The mean-preserving-spread comparison therefore increases its expectation. Multiplication by the positive factor $\beta R$ preserves that inequality, and the current-consumption derivative term is unchanged. This determines the sign of the changed first-order expression at the original root.
+
+The original interior optimum satisfies $F(a_0)=0$. Its derivative is $F_a=u''(x-a)+\beta R^2\E u''(Ra+Y)<0$, so the first-order condition has at most one interior root. Under the stipulated spread, the new expected marginal utility is weakly larger at every relevant choice. The new first-order expression at $a_0$ is therefore nonnegative. Since that expression is strictly decreasing, its new feasible interior root is weakly to the right of $a_0$. This establishes weakly higher saving under the stated fixed-price comparison.
+
+For current resources, $F_x=-u''(x-a)>0$. Implicit differentiation gives $a_x=-\frac{F_x}{F_a}$. Set $A=-u''(x-a)>0$ and $B=-\beta R^2\E u''(Ra+Y)>0$. Then $F_a=-(A+B)$ and $a_x=\frac A{A+B}$, which lies between zero and one. Current consumption is $c=x-a$, giving $c_x=\frac B{A+B}$. The implicit derivatives use this smooth interior region. At a borrowing boundary that remains binding, saving is fixed and consumption's resource derivative is one. A finite transfer crossing the boundary uses both regions.
+\end{referenceanswer}
+\begin{referenceanswer}{21.7}
+For the stated parameters, the interior saving rule is $a=\frac{x-1}{2}$, subject to $a\geq0$. The threshold is $x=1$. The associated consumption function is
+\[
+ c(x)=\begin{cases}x,&0<x\leq1,\\
+ \frac{x+1}{2},&x>1.
+ \end{cases}
+\]
+The two branches agree at one. Thus the finite consumption response can be obtained either by subtracting endpoint consumption or by integrating its piecewise derivative over the transferred-resource interval.
+
+At initial resources $0.5$, the unconstrained choice is negative, so the optimum is $a=0$ and $c_0=0.5$. Terminal consumption is one. A one-unit transfer makes resources $1.5$, giving interior saving $0.25$, current consumption $1.25$, and terminal consumption $1.25$. The finite current consumption increase is $0.75$ and the response per transferred unit is $0.75$.
+
+The original local marginal propensity is one because a sufficiently small transfer leaves the borrowing constraint binding. The first half-unit of the actual transfer raises resources from $0.5$ to one and is fully consumed. The remaining half-unit lies in the interior region with marginal propensity $\frac12$, contributing another quarter-unit of consumption. Their sum is $0.75$. The example demonstrates why a local derivative at the initial state does not describe a finite reform crossing a constraint. It is an exact partial-equilibrium two-period calculation, with prices and future income held fixed.
+\end{referenceanswer}
+\begin{referenceanswer}{21.8}
+The real government budget is $B'= (1+r)B+G+T$ when $T$ is a transfer to households and no separate tax instrument is written. Constant debt requires $B'=B$, so $T=-rB-G$. The transfer is negative when it finances positive interest and purchases. Stationary household asset holdings satisfy $A'=A$, and aggregation of their budgets gives $C+A=(1+r)A+wL+T$. Hence $C=r(K+B)+wL-rB-G=rK+wL-G$. Competitive production gives $rK+wL=Y-\delta K$, leading to $C+\delta K+G=Y$.
+
+The cancellation can also be checked before imposing stationarity. Substitute $A=K+B$ and $A'=K'+B'$ into the aggregate household budget, then eliminate $B'$ with the government budget. This gives
+\[
+ C+K'=(1+r)K+wL-G.
+\]
+Using factor exhaustion and $K'=K$ yields the resource equation above. The same elimination is a diagnostic for the economic account: household and fiscal equations must use identical debt-service and transfer conventions.
+
+The debt-interest terms cancel because government liabilities are household assets and the interest is financed by households collectively. Purchases remain because they absorb goods. Treating all mean assets $A$ as productive capital inserts government claims into the production function, raising the apparent stock by $B$ without a corresponding physical resource. It changes factor prices and output and breaks the intended asset-market distinction. Under a common return, productive capital, total household wealth, and fiscal liabilities retain their distinct production and budget roles.
+\end{referenceanswer}
+
+\answerexerciseslink{21}

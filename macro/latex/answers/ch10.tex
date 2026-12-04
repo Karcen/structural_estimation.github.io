@@ -1,0 +1,117 @@
+\section{Chapter 10: Calibration, GMM, and simulated moments}\label{answers:ch10}
+\begin{referenceanswer}{10.1}
+At a stationary allocation, the capital equation becomes $\Gamma\bar k=(1-\delta)\bar k+\bar i$. Subtract the undepreciated stock, divide by output, and obtain $s_i=(\Gamma-1+\delta)\kappa$. Solving gives $\delta=\frac{s_i}{\kappa}-(\Gamma-1)$. Competitive factor pricing gives the rental payment per unit of capital as $\bar r=\frac{\alpha\bar y}{\bar k}=\frac{\alpha}{\kappa}$. Constant marginal utility in the course's stationary Euler equation implies $1=\frac{\beta}{\Gamma}(\bar r+1-\delta)$ and therefore $\beta=\frac{\Gamma}{\bar r+1-\delta}$.
+
+For the stated teaching inputs,
+\[
+ \delta=\frac{\frac14}{10}=\frac1{40},\qquad
+ \bar r=\frac{\frac13}{10}=\frac1{30},\qquad
+ \beta=\frac{1}{1+\frac1{30}-\frac1{40}}=\frac{120}{121}.
+\]
+All admissibility checks pass: depreciation is positive and below one, the gross capital return exceeds one, and the discount factor lies in $(0,1)$. These values exactly reproduce the capital-accounting targets used to select them.
+
+The ratio $\kappa$ divides a stock by a flow measured over a specified period. Dividing the same stock by annual output gives approximately one quarter of the ratio based on quarterly output. The rental payment, depreciation, discount factor, and growth adjustment must then be converted to the annual period before using the equation. Combining the annual ratio with quarterly depreciation would imply a different replacement-investment share and violate the accounting target. Frequency conversion is therefore part of the economic measurement definition that precedes calibration.
+
+The target uncertainty can be propagated through these same inverse equations. A capital-output revision changes both inferred depreciation and the rental payment, and both enter the discount-factor formula. A covariance calculation that varies only one channel understates or overstates its effect. The Jacobian developed in the chapter keeps this accounting dependency explicit.
+\end{referenceanswer}
+\begin{referenceanswer}{10.2}
+For this sampling expansion, require numerical moment error to be negligible on the sampling scale. A fixed deterministic simulator bias enters the same influence map as a population discrepancy. The exact optimum of that biased criterion can differ from the intended estimator. Tolerance checks should therefore compare parameter or policy shifts with the sampling uncertainty being interpreted.
+
+Let $D_T=\frac{\partial\bar g_T}{\partial\theta'}$. A fixed symmetric weight gives gradient $2D_T'W_T\bar g_T$. Assume the true parameter is interior, moments are correctly specified, the sample estimator is consistent, the derivative converges to full-column-rank $D$, and the moment central limit theorem has covariance $S$. Taylor expansion yields
+\[
+ \bar g_T(\widehat\theta)
+ =\bar g_T(\theta_0)+D(\widehat\theta-\theta_0)
+  +o_p(T^{-\frac12}).
+\]
+Substitution in the first-order condition gives
+\[
+ D'WD\sqrt T(\widehat\theta-\theta_0)
+ =-D'W\sqrt T\bar g_T(\theta_0)+o_p(1).
+\] Positive definiteness of $W$ and rank of $D$ make the left coefficient invertible. Solving produces the influence matrix $A_W=(D'WD)^{-1}D'W$ with a minus sign in the estimator expansion.
+
+The limiting covariance is $A_WS A_W'$, which is the displayed sandwich after substitution. The sign disappears because covariance uses the matrix and its transpose. The estimated covariance of the unscaled estimator divides that limiting matrix by $T$. A covariance routine returning a covariance of sample means has already included that scaling and must be interpreted accordingly.
+
+In exact identification, $q=p$ and $D$ is nonsingular. Since $A_WD=I$, the square matrix $D$ gives $A_W=D^{-1}$. Thus $V=D^{-1}S(D')^{-1}$ for every positive-definite weight. The point estimate also solves all moment equations exactly when an admissible root exists. In overidentification, the parameter cannot generally eliminate every sample discrepancy, so the weight changes the projection of those discrepancies and affects its covariance.
+
+\end{referenceanswer}
+\begin{referenceanswer}{10.3}
+Let the data target be independent of all simulated targets and let the $S$ simulated samples be independent. Each target covariance is $\frac{S_m}{T}$. The average simulated target has covariance
+\[
+ \Var\left(\frac1S\sum_{s=1}^S\widetilde m_s\right)
+ =\frac1{S^2}\sum_{s=1}^S\frac{S_m}{T}
+ =\frac{S_m}{ST}.
+\]
+Independence from the data means the covariance of the discrepancy is the sum of these contributions, $\frac{1}{T}(1+\frac1S)S_m$. Its simulation share is $\frac{\frac1S}{1+\frac1S}=\frac1{S+1}$, giving one half for one replication and one tenth for nine replications.
+
+Common random numbers across candidate parameter values do not change this marginal calculation at a fixed parameter. They create covariance between criterion evaluations and can reduce the variation of their difference. For two nearby candidates using the same innovation array, the variance of a moment difference equals the sum of individual variances less the two cross-covariance terms. That reduction can make optimization and finite differences more stable.
+
+The final estimate still depends on the retained simulation array. Repeating the estimation with fresh simulation arrays and the observation sample fixed measures this conditional simulation sensitivity. Regenerating the observation sample as well measures sampling variation. Both experiments need their own replication counts and variability summaries. Unequal path lengths, shared aggregate histories, and dependent replications have covariance contributions determined by their actual design.
+
+The independent-simulation assumption concerns replications at a fixed parameter. It is compatible with sharing each replication's standardized innovations across candidate parameters. Sharing a single aggregate shock history across several nominal replications creates dependence between those replications and changes the covariance of their average. The variance reduction then follows their actual covariance matrix.
+\end{referenceanswer}
+\begin{referenceanswer}{10.4}
+Multiply the autoregression by itself and take expectations. Independence of its innovation from the lagged state gives $m_0=\rho^2m_0+q$. Multiplication by $y_{t-1}$ gives $m_1=\rho m_0$. Thus $\rho=\frac{m_1}{m_0}$ and $q=m_0(1-\rho^2)$ for $m_0>0$. Stationarity and positive innovation variance require $|m_1|<m_0$.
+
+Multiplication by $y_{t-2}$ gives $m_2=\rho m_1=\rho^2m_0$. Hence $m_0m_2=m_1^2$. An exact fit to the first two sample moments fixes the model's second-lag covariance at $\frac{\widehat m_1^2}{\widehat m_0}$. If the sample third target differs, the model has no remaining parameter with which to remove that discrepancy. An overidentified criterion balances the three discrepancies under its weight.
+
+Under correct specification, a finite sample produces a random deviation from the population equality. A test requires the covariance of the discrepancy, including dependence among the three sample autocovariances. Its sampling distribution can be approximated analytically under regularity or by a justified time-series bootstrap. The equality alone supplies a population restriction, and its sample violation supplies a statistic whose uncertainty needs evaluation.
+
+If exact matching gives $q\leq0$ or $|\rho|\geq1$, the sample inverse lies outside the maintained stationary domain. A constrained estimate then solves a different finite-sample minimization problem. Its boundary behavior and uncertainty should be reported with that constraint visible. Clipping the unconstrained values without reevaluating the criterion does not solve the stated weighted estimation problem.
+
+The overidentification statistic projects out the moment variation that parameter fitting can absorb. Its regular chi-square reference uses efficient weighting and a full-rank derivative. A discrepancy in a fitted direction can move the estimate with little remaining test statistic. The resulting test assesses joint moment compatibility under the declared experiment.
+\end{referenceanswer}
+\begin{referenceanswer}{10.5}
+For positive weights $w_1,w_2$, the derivative of the population criterion is $-2w_1(1-\theta)-4w_2(3-2\theta)$. Setting it to zero gives $(w_1+4w_2)\theta=w_1+6w_2$ and therefore
+\[
+ \theta^\star=\frac{w_1+6w_2}{w_1+4w_2}.
+\]
+The second derivative is $2w_1+8w_2>0$, so this stationary point is the unique minimum. As $\frac{w_1}{w_2}\to\infty$, the fitted parameter tends to one and matches the first target. As $\frac{w_2}{w_1}\to\infty$, it tends to $\frac32$ and matches the second target.
+
+There is no parameter that sets both discrepancies to zero: the first requires $\theta=1$ and the second requires $\theta=\frac32$. Consequently the weight enters the population objective and changes the pseudo-true parameter before any sampling variation appears. Under correct specification, a parameter satisfying all population moments would minimize every such positive-definite quadratic at zero. This example has a positive minimized discrepancy for every finite positive pair of weights.
+
+Economic interpretation requires stating why a target receives its weight. A sampling-precision weight gives more influence to accurately measured restrictions under a maintained specification. A decision-based weight can emphasize a policy-sensitive margin. With incompatible population targets those choices define different approximation targets, so a weight comparison has substantive meaning. Calling the resulting changes optimizer sensitivity would misclassify a feature of the population model-evidence compromise as a numerical defect.
+
+For equal weights the solution lies strictly between the exact-match values associated with each target. The signs of the two residuals reveal the compromise: the first model moment exceeds its target and the second lies below its target. Reporting those original-unit residuals makes the economic trade-off readable alongside the minimized quadratic.
+\end{referenceanswer}
+\begin{referenceanswer}{10.6}
+For the autoregression initialized in its stationary distribution with $|\rho|<1$, $\Gamma_j=V\rho^{|j|}$. The stated Gaussian fourth-moment identity gives autocovariance $2V^2\rho^{2|j|}$ for the centered square moment. Summing over all integer lags yields
+\[
+ S_{00}=2V^2\left(1+2\sum_{j=1}^{\infty}\rho^{2j}\right)
+       =2V^2\left(1+\frac{2\rho^2}{1-\rho^2}\right)
+       =2V^2\frac{1+\rho^2}{1-\rho^2}.
+\]
+The series converges for $|\rho|<1$. Independent observations have $\rho=0$ and long-run variance $2V^2$. Positive or negative persistence raises the long-run variance of the squared moment because both enter through $\rho^2$.
+
+For a long sample, the sample mean of squares has approximate variance $\frac{S_{00}}{T}$. The effective length for this statistic relative to independent observations is therefore approximately $T\frac{1-\rho^2}{1+\rho^2}$. This is a statistic-specific comparison, and its expression uses Gaussianity and the exact autoregressive covariance structure. A nonlinear macroeconomic simulator requires its own dependence-aware calculation.
+
+Increasing simulation length reduces the variance at a fixed stable parameter. Close to the unit-root boundary the required length for a given absolute accuracy rises because $V$ and the serial-correlation factor can both increase. A simulation budget that is adequate at one persistence value can therefore become inaccurate elsewhere in the estimation region. Retaining independent repeated simulations and comparing their target dispersion with the analytic expression supplies an implementation check for this benchmark.
+
+A simulation started from zero has lower early variance and introduces a separate bias in the average squared observation. Extending the burn-in checks that initialization effect. Repeating independent simulations checks variance around their maintained finite-length target. Both belong in the accuracy record.
+\end{referenceanswer}
+\begin{referenceanswer}{10.7}
+The linearized scalar equation is $2(\widehat\theta-\theta_0)\simeq-\widehat g-3(\widehat a-a_0)$. Multiply by $\sqrt T$. Under independence and $\frac{T}{N}\to\frac14$, the external contribution to the variance inside the right side is $3^2\frac14\times1=\frac94$. The aggregate contribution is four. Division by the squared parameter derivative gives
+\[
+ V_\theta=\frac{1}{2^2}\left(4+\frac94\right)=\frac{25}{16}.
+\]
+The conditional calculation holding $a$ fixed gives $\frac44=1$. The additional contribution is $\frac9{16}$. These are covariances for the scaled estimator; the asymptotic variance of $\widehat\theta$ itself is $\frac{25}{16T}$.
+
+The external sample is four times as large asymptotically, and its effect remains material because the aggregate equation is sensitive to the external input through a derivative of three. Its sampling precision alone therefore does not determine its importance. If the two samples overlap, the covariance between their errors adds cross terms before division by four. Their signs determine whether the complete uncertainty exceeds or falls below the independent-sample result.
+
+A bootstrap implementation would reestimate the external input and the aggregate parameter in each replication, preserving independence for this design. Keeping a single estimated $a$ in every replication measures the conditional distribution and omits the external study's variability. The target reported in the question is the unconditional two-sample uncertainty, so both estimation stages belong in its calculation.
+
+The variance contribution depends on relative sample sizes and sensitivity. If the external estimator becomes arbitrarily precise relative to the aggregate sample, its scaled contribution vanishes. If external evidence remains imprecise, a conditional interval based on many aggregate observations can omit a material external contribution. The sample design determines which limit applies.
+\end{referenceanswer}
+\begin{referenceanswer}{10.8}
+Near a regular exactly identified point, consider an additive simulator moment approximation. Its local parameter shift is $\Delta\theta=-D^{-1}e$. The inverse is
+\[
+ D^{-1}=\begin{pmatrix}1&0\\-1&1\end{pmatrix}.
+\]
+For $e=(\epsilon,0)'$, multiplication gives $D^{-1}e=(\epsilon,-\epsilon)'$. Hence $\Delta\theta=(-\epsilon,\epsilon)'$ and the policy shift is $\Delta\tau=\epsilon$. The first moment error moves the first parameter downward. The second moment loads on both parameters, so maintaining its fit requires an offsetting upward change in the policy-sensitive second parameter.
+
+For $e=(\epsilon,\epsilon)'$, multiplication gives $D^{-1}e=(\epsilon,0)'$. The parameter shift is $(-\epsilon,0)'$ and the policy shift is zero to first order. The errors now move together in precisely the direction associated with the first parameter. The second parameter absorbs no discrepancy.
+
+Both error vectors have a component of size $\epsilon$, and the second has a larger Euclidean norm. The policy depends on the difference between the two moment errors, so the equal-error case has zero first-order policy error. Algebraically the policy influence row is $-(0,1)D^{-1}=(1,-1)$. This row applied to the two errors gives $\epsilon$ and zero. A useful simulator-accuracy requirement should therefore consider the influence of its error direction on the reported economic target. If the model or policy is nonlinear, the zero first-order change leaves higher-order terms that require separate control for finite errors.
+
+Parameter-dependent numerical errors can also change derivatives, and finite errors can move the optimizer beyond this local region. A direct reestimate at tighter numerical settings assesses those effects after the influence calculation identifies the potentially important error direction.
+\end{referenceanswer}
+\answerexerciseslink{10}

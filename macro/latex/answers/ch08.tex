@@ -1,0 +1,71 @@
+\section{Chapter 08: Transition paths and occasionally binding constraints}\label{answers:ch08}
+\begin{referenceanswer}{08.1}
+Inherited $k_0$ and fixed terminal $k_T$ are data of this finite approximation. The unknowns are $T$ consumption values $c_0,\ldots,c_{T-1}$ and $T-1$ interior stocks $k_1,\ldots,k_{T-1}$. Resource equations supply $T$ restrictions, and Euler equations at dates zero through $T-2$ supply $T-1$. The system is square with $2T-1$ unknowns and restrictions. The last resource equation determines consumption compatible with the fixed terminal stock and the preceding state.
+
+Adding another terminal consumption restriction on the same unknown list creates an additional equation. Unless one replaces a closure or introduces a corresponding new unknown and restriction, a least-squares routine can only compromise between inconsistent conditions. Evaluate the original equilibrium residuals to assess whether the proposed allocation satisfies the restrictions. An alternative formulation can leave terminal capital free and supply a continuation-value marginal condition, as in Exercise~\ref{ex:08-6}.
+
+For horizon extension, preserve inherited capital and the original early exogenous path, append more of the intended eventual regime, and solve again. Compare early consumption, capital, constraint status when relevant, and welfare with a consistent tail treatment. The tail should approach the final stationary or stable-policy relation. If extending the horizon also moves an artificial policy reversal, the comparison changes the anticipated experiment and needs a specified limiting policy. A small residual checks the finite equations; stability of early outcomes and the appropriate utility tail checks the truncation used to approximate the infinite economy.
+\end{referenceanswer}
+\begin{referenceanswer}{08.2}
+For the known exogenous path and positive current resources, use gross investment $0\leq I_t<A_tf(k_t)-G_t$ as the control. Current consumption is $A_tf(k_t)-G_t-I_t$ and next capital is $(1-\delta)k_t+I_t$. The nonnegative-investment choice condition is $u'(c_t)=\beta V_{k,t+1}+\mu_t$, with $\mu_t\geq0$ and $I_t\mu_t=0$. The envelope holds investment fixed and gives
+\[
+ V_{k,t}=u'(c_t)A_tf'(k_t)+\beta(1-\delta)V_{k,t+1}.
+\]
+Substitute $\beta V_{k,t+1}=u'(c_t)-\mu_t$ to obtain $V_{k,t}=u'(c_t)[A_tf'(k_t)+1-\delta]-(1-\delta)\mu_t$. Evaluate this expression next period and substitute it into today's choice condition. The result is equation~\eqref{eq:08-constrained-euler}.
+
+The future multiplier has a negative coefficient because surviving inherited capital tightens tomorrow's minimum retained stock when disinvestment is prohibited. Extra capital provides production and surviving assets, and it also reduces flexibility at a future binding constraint. The envelope values both effects. At a current slack date, $\mu_t=0$ and a positive $\mu_{t+1}$ enters the marginal continuation value. Expecting future irreversibility changes today's investment incentive.
+
+With full depreciation, $1-\delta=0$ and the future multiplier term vanishes. In that case nonnegative investment is the same as nonnegative next capital. With partial depreciation, a fixed bound $k'\geq0$ is weaker than $k'\geq(1-\delta)k$. The state-dependent bound generates the future retention-cost term through the envelope derivative.
+\end{referenceanswer}
+\begin{referenceanswer}{08.3}
+Let $q=\alpha\beta>0$ and $W=B+L$. The objective on $L\leq k_1<W$ is $\log(W-k_1)+q\log k_1+\beta\log A_1$. Its derivative is $-\frac{1}{W-k_1}+\frac{q}{k_1}$, and its second derivative is negative. The unconstrained maximum is $k_1^u=\frac{qW}{1+q}$. The constrained maximum is $\max\{L,k_1^u\}$ because a concave objective decreases to the right of its interior maximizer. The condition for the boundary to bind is $L\geq qB$.
+
+For the stated analytical illustration, $B=L=1$, $q=\frac{1}{4}$, and $W=2$. The unconstrained stock is $0.4$, below the floor one. The constrained solution is $k_1=1$, $I_0=k_1-L=0$, and $c_0=W-k_1=1$. Its multiplier is $\mu_0=\frac{1}{B}-\frac{q}{L}=\frac{3}{4}$. It is positive and the complementary product is zero, so the boundary satisfies both feasibility and the one-sided marginal condition.
+
+The unconstrained choice would give investment $-0.6$ and consumption $1.6$. Those consumption resources require selling or dismantling surviving capital, an action ruled out by the technology. Clipping investment to zero without changing consumption would exceed available current output. The whole allocation must be recomputed at the new capital choice. The exact allocation and multiplier supply a reference test of the numerical regime logic.
+\end{referenceanswer}
+\begin{referenceanswer}{08.4}
+Suppose $\sqrt{a^2+b^2}-a-b=0$. Then $a+b\geq0$. Squaring both sides gives $a^2+b^2=(a+b)^2$, so $ab=0$. At least one argument is zero, and the nonnegative sum forces the other to be nonnegative. Conversely, if both arguments are nonnegative with zero product, one is zero and the square root equals their sum. This proves equivalence with the exact complementary pair, including the weakly active point $(0,0)$.
+
+Clipping a negative investment path changes next capital. That changes every later output, marginal product, consumption opportunity, and multiplier affected by the stock. Holding the previously computed consumption and prices fixed generally violates resources and marginal conditions. An active-set repair must solve the linked equilibrium again and check both investment and multiplier signs.
+
+For log utility, full depreciation, Cobb--Douglas production, and a known productivity path admitting the stated continuation value, write $V_t(k)=B\log k+D_t$. Matching the log-capital coefficient gives $B=\frac{\alpha}{1-\alpha\beta}$. The first-order condition then gives $k_{t+1}=\alpha\beta A_tk_t^\alpha$. Future productivity enters the time-dependent additive value $D_t$ and leaves this current saving fraction unchanged. A future step at date $J$ therefore has no pre-implementation saving effect when current productivity remains at baseline. The coefficient calculation therefore establishes the exact no-anticipation saving result for this benchmark.
+\end{referenceanswer}
+\begin{referenceanswer}{08.5}
+With $L,q$ fixed, define the threshold $B^*=\frac{L}{q}$. For $0<B\leq B^*$, the constraint binds and
+\[
+ k_1=L,\qquad c_0=B,\qquad \mu_0=\frac{1}{B}-\frac{q}{L}.
+\]
+For $B>B^*$, the optimum is interior and $k_1=\frac{q(B+L)}{1+q}$, $c_0=\frac{B+L}{1+q}$, and $\mu_0=0$. At the threshold the two capital and consumption formulas agree, and the multiplier equals zero. These facts establish continuity of the level solution.
+
+The left derivatives in $B$ are zero for capital, one for consumption, and $-\frac{1}{(B^*)^2}$ for the multiplier. The right derivatives are $\frac{q}{1+q}$, $\frac{1}{1+q}$, and zero. Capital and consumption thus have different one-sided slopes at the switch. A symmetric centered difference with equally distant points on the two sides tends to the arithmetic mean of the corresponding slopes for these continuous piecewise-linear level functions. It equals neither side's derivative when the slopes differ.
+
+A derivative calculated with the active set fixed is a within-regime object. A finite policy change crossing the threshold includes both regimes and can be evaluated directly from their exact formulas. An estimator differentiating moments near such a switch must identify which object its numerical step approximates. Reducing the step does not create an ordinary two-sided derivative where the economic policy itself has a kink. It can clarify the one-sided limits and the resulting directional response.
+\end{referenceanswer}
+\begin{referenceanswer}{08.6}
+Let $\Phi$ describe the intended post-$T$ policy and constraint regime, or a verified local approximation to that continuation. A final state with positive replacement investment has a zero irreversibility multiplier; a binding tail uses a continuation incorporating its boundary. Take the finite objective through date $T-1$ and add $\beta^T\Phi(k_T)$. At the final investment choice, the marginal cost is current marginal utility, the discounted continuation benefit is $\beta\Phi'(k_T)$, and the nonnegative-investment multiplier supplies the boundary term. The last condition is $u'(c_{T-1})=\beta\Phi'(k_T)+\mu_{T-1}$. The unknowns are $T$ consumptions, $T$ next-capital values, and $T$ multipliers. There are $T$ resource equations, $T-1$ interior-date constrained Euler relations, one terminal marginal condition, and $T$ complementarity pairs, giving $3T$ restrictions.
+
+For the tail, assume $|u(c_{T+j})-\bar u|\leq Mq^j$ with $0<q<1$ and $0<\beta<1$. Apply the triangle inequality and sum a geometric series:
+\[
+ \left|\sum_{j=0}^{\infty}\beta^{T+j}[u(c_{T+j})-\bar u]\right|
+ \leq\frac{\beta^TM}{1-\beta q}.
+\]
+The steady component itself contributes $\frac{\beta^T\bar u}{1-\beta}$. Different final stationary utilities produce different steady components, which enter the welfare difference separately.
+
+The count establishes a coherent finite formulation. Horizon extension assesses the remaining approximation to the infinite continuation.
+\end{referenceanswer}
+\begin{referenceanswer}{08.7}
+The equality implies $a+b=\sqrt{a^2+b^2+2\epsilon}>0$. Squaring gives $2ab=2\epsilon$, so $ab=\epsilon>0$. Both arguments have the same nonzero sign, and their positive sum implies both are positive. Conversely, positive arguments with product $\epsilon$ satisfy the squared equality and its positive-root branch. The regularized problem therefore has a strictly positive complementary product, compared with zero product in the exact pair.
+
+Consider a sequence of regularized equilibrium solutions in the economic domain, each satisfying the resource and marginal restrictions. Along any bounded convergent subsequence with $\epsilon\downarrow0$, nonnegativity is preserved and the product converges to zero. The limit therefore satisfies the exact complementary pair. Convergence and branch selection for the complete equilibrium sequence are assessed through its allocations and remaining restrictions.
+
+For a computed policy, compare allocations, multiplier signs, original complementary products, and the policy quantity of interest as the regularization parameter decreases. Inspect the exact residual after removing the smoothing term. The regularized residual assesses the solved $\epsilon$-problem, and the original product assesses distance from exact complementarity. If policy outcomes change materially with further decreases, the smoothing error remains relevant. A scale for each argument is also required because investment has goods units and its multiplier has marginal-utility units; positive rescaling preserves exact complementarity and affects the regularized numerical path.
+\end{referenceanswer}
+\begin{referenceanswer}{08.8}
+With $B>0$, $L>0$, and $q=\alpha\beta>0$, zero investment means $k_1=L$. Its marginal condition requires $\mu_0=\frac{1}{B}-\frac{q}{L}\geq0$, equivalent to $q\leq\frac{L}{B}$. This inequality is intersected with the model's intrinsic parameter domain, including $q<1$ when $0<\alpha,\beta<1$. Every product in that set can support the same boundary capital and current consumption, so the zero observation supplies set information.
+
+With positive investment, the multiplier is zero and the interior first-order condition gives $\frac{1}{c_0}=\frac{q}{k_1}$. Therefore $q=\frac{k_1}{c_0}$, a point restriction under exact observation and the maintained two-date model. This observation point identifies the product. With independent production evidence identifying $\alpha$ and an admissible implied discount factor, recover $\beta=\frac{q}{\alpha}$. A second observation whose response depends separately on curvature or technology can also add information, provided its corresponding model restriction is justified.
+
+Recorded zeros can arise from rounding small positive quantities or aggregating firms with different investment regimes. A likelihood for such records must map latent investment into the reported category. Treating every rounded aggregate zero as an exact individual binding constraint changes the event whose probability is being estimated. The model's threshold inequality is exact for its economic variable; an observation model determines which implications it has for the actual data file.
+\end{referenceanswer}
+\answerexerciseslink{08}

@@ -1,0 +1,16 @@
+\section{Structural monetary mechanisms and equilibrium conditions}
+\label{sec:dsge-where-fits}
+\label{sec:dsge-system}
+
+Evaluating a monetary-policy rule couples the household Euler equation to firm price-setting and aggregate market clearing: an interest-rate movement alters consumption, output, and inflation simultaneously, while the policy rule itself feeds back on those endogenous outcomes. Like the microeconomic counterfactuals of Chapter~\ref{ch:structural-questions}, a DSGE policy experiment rests on the maintained invariance\idx{invariance assumption} of specified preference, technology, and information primitives—an assumption made explicit by the cross-equation rational-expectations restrictions rather than certified by the DSGE label itself. Consider a monetary policy rule
+\begin{equation}
+i_t = \underbrace{\phi_\pi \pi_t}_{\text{inflation feedback}} + \underbrace{\phi_y y_t}_{\text{activity feedback}} + \underbrace{\varepsilon_t^m}_{\text{policy innovation}},
+\label{eq:dsge-taylor-rule-intro}
+\end{equation}
+where $i_t$ is the nominal interest rate, $\pi_t$ inflation, $y_t$ output gap, and $\varepsilon_t^m$ a policy shock. OLS on pre-Volcker data summarizes an association between the rate, inflation and output. Recovering the rule coefficients additionally requires restrictions on the policy disturbance or valid instruments. A different rule changes the equilibrium distribution of $(\pi_t,y_t)$, so evaluating it requires solving the changed behavioral system \citep{Lucas1976}.
+
+A DSGE model writes $(\phi_\pi, \phi_y)$ as parameters in an equilibrium system that also includes household Euler equations, firm pricing decisions and resource constraints. When the policy rule changes, the equilibrium distribution of $(\pi_t, y_t)$ changes, while the experiment assumes the discount factor $\beta$, curvature $\gamma$ and the firm's pricing friction remain invariant. Pricing frequencies can themselves respond to policy, so the analysis assumes the Calvo parameter's invariance, an assumption open to assessment. Recovering these quantities requires identification\idx{identification} of the chosen observation law; the observation law determines the identifying content of the equilibrium parameters.
+
+Early DSGE estimation used calibration: set $\beta = 0.99$ to match an annual interest rate of 4\%, set the labor share to match national accounts, and simulate to see if the model's moments resemble the data. Sampling uncertainty and moment-restriction tests require a sampling model; moment-based inference need not specify a full likelihood.
+
+When aggregate time series leave some directions flat, the Kalman likelihood in Section~\ref{sec:dsge-kalman} reflects that limited information in maximum likelihood\idx{maximum likelihood} estimation: distinct parameter combinations can yield nearly identical observable predictions with different latent states or policy responses. Bayesian methods combine the likelihood with prior information drawn from microeconomic studies; \citet{AnSchorfheide2007} explain the combination, while \citet{SmetsWouters2007} provide an estimated medium-scale application. The conditional FRED calculation here holds its equilibrium coefficients fixed and uses likelihood inference for a smaller set of quantities.

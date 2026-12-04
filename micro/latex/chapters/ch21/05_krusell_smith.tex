@@ -1,0 +1,30 @@
+\section{Aggregate risk and sequence-space equilibrium responses}
+\label{sec:ha-krusell-smith}
+\label{sec:ha-ssj}
+
+With aggregate productivity shocks, households need forecasts of future prices before choosing savings. \citet{KrusellSmith1998} approximate those forecasts with a small set of distributional moments, chiefly mean capital. Their high-$R^2$ result concerns a specified capital forecasting rule; policy, forecast and market-clearing errors still have to be checked.
+
+Aggregate productivity $z_t \in \{z_L, z_H\}$ has low and high states and follows the Markov transition $\Pi^z$. Aggregate TFP is $A_t = z_t$. Production is $Y_t = z_t K_t^\alpha L_t^{1-\alpha}$, with factor prices conditional on $z_t$:
+\begin{align}
+r_t &= \alpha z_t (\frac{K_t}{L_t})^{\alpha - 1} - \delta, \label{eq:ks-rt}\\
+w_t &= (1-\alpha) z_t (\frac{K_t}{L_t})^\alpha. \label{eq:ks-wt}
+\end{align}
+Each household $i$ has idiosyncratic productivity $e_{it} \in \{e_1, \ldots, e_N\}$ and observes the aggregate state $z_t$, so
+\begin{equation}
+V(a, e, z, K) = \max_{c, a'} \left\{ u(c) + \underbrace{\beta \E_{e', z' \mid e, z}[V(a', e', z', K')]}_{\text{aggregate-risk continuation}} \right\}
+\label{eq:ks-bellman}
+\end{equation}
+subject to $c + a' = (1 + r_t)a + w_t e$ and $a' \ge \underline{a}$. The state space is $(a, e, z, K)$: individual wealth, individual productivity, aggregate productivity, and aggregate capital. Forecasting $K_{t+1}$ needs the full distribution $\mu_t(a, e)$, because $K_{t+1}$ depends on everyone's saving decision; the state is infinite-dimensional and the full problem is computationally intractable.
+
+Krusell and Smith replace the distribution with a low-dimensional summary, the simplest being mean wealth $\bar{K}_t = \int a \, d\mu_t(a, e)$. Households forecast
+\begin{equation}
+\log K_{t+1} = \underbrace{\beta_0(z_t)}_{\text{regime intercept}} + \underbrace{\beta_1(z_t) \log K_t}_{\text{capital persistence}},
+\label{eq:ks-forecast-rule}
+\end{equation}
+with coefficients that differ in recession $z_L$ and expansion $z_H$. Households behave as if \eqref{eq:ks-forecast-rule} were exact, which makes this an approximate equilibrium. Krusell and Smith report $R^2 > 0.9999$ for the rule in their simulations, and \citet{DenHaan2010} warns that a persistent regression's $R^2$ overstates accuracy because most of the variation in $K_{t+1}$ is inherited from $K_t$ itself.
+
+The forecast-rule iteration starts from coefficients $\{\beta_0(z), \beta_1(z)\}$. Given the rule, solve \eqref{eq:ks-bellman} by value function iteration on a discretized $(a,e,z,K)$ grid with $M = 10$--20 capital points spanning the ergodic range, interpolating between them. Draw a long aggregate shock path and a cross-section of households; at each date, compute factor prices from current capital and efficiency labor, update each household by $a_{i,t+1}=g(a_{i,t},e_{i,t},z_t,K_t)$, and set $K_{t+1}=H^{-1}\sum_i a_{i,t+1}$. Draw the aggregate and idiosyncratic states jointly under a law consistent with aggregate employment; independent idiosyncratic draws need not reproduce the Krusell--Smith employment process.
+
+After discarding burn-in, regress $\log K_{t+1}$ on $\log K_t$ separately by regime and compare the $R^2$ with the forecast error itself; \citet{DenHaan2010} treats $R^2$ as a screen. Damp the coefficient update by putting weight $\lambda = 0.5$ on the new estimates, resolve the household problem, and repeat until every regime-specific intercept and slope moves by less than $\epsilon = 10^{-4}$, for example. At the coefficient fixed point, the simulated regression reproduces the forecasting coefficients households use; prediction errors can remain because the rule conditions on only a few distributional moments. Check one-step and recursive forecast errors, capital aggregated from household policies, Euler residuals and market clearing.
+
+Aggregation remains approximate. Unconstrained households' policies are close to linear over much of the distribution, so mean capital carries most of the price information, while future mean savings can still depend on higher distributional moments. A log-normal wealth distribution is neither necessary nor sufficient for approximate aggregation. Adding aggregate shocks, lagged capital or further distribution moments enlarges the state space, and cost grows exponentially in dimension. For models with three or more aggregate state variables, the sequence-space method below is more practical.

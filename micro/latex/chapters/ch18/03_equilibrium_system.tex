@@ -1,0 +1,26 @@
+The trade experiment is ready for computation once household and firm problems yield excess-demand equations.
+
+Walrasian tatonnement imagines an auctioneer who announces a price vector and revises it in the direction of excess demand:
+\begin{equation}
+    \dot{p}_g = \underbrace{\lambda_g}_{\text{adjustment speed}} \underbrace{z_g(p)}_{\text{excess demand}}, \quad g = 1, \ldots, G,
+    \label{eq:ge-tatonnement}
+\end{equation}
+where $\lambda_g > 0$ is an adjustment speed. At a fixed point\idx{fixed point} of \eqref{eq:ge-tatonnement}, $z(p^*) = 0$, which is the equilibrium condition. The tatonnement has global stability results under gross substitutability ($\frac{\partial z_g}{\partial p_{g'}} > 0$ for all $g \neq g'$) and the associated regularity conditions. Without such restrictions, stability is not guaranteed. Tatonnement is mainly an existence motivation and a metaphor for market adjustment.
+
+\citet{Scarf1967} developed a constructive method for approximating a fixed point, which can be used to compute general equilibria. The algorithm is based on the Brouwer fixed-point theorem. Normalize prices to the unit simplex $\Delta = \{p \in \R^G_+ : \sum_g p_g = 1\}$ and define the map $f : \Delta \to \Delta$ by
+\begin{equation}
+    f_g(p) = \frac{\max(0,\, p_g + z_g(p))}{\sum_{g'} \max(0,\, p_{g'} + z_{g'}(p))}.
+    \label{eq:ge-scarf-map}
+\end{equation}
+A fixed point of $f$ satisfies $f(p^*) = p^*$, which requires $z_g(p^*) = 0$ for all $g$ with $p^*_g > 0$. Brouwer's theorem guarantees that $f$ has at least one fixed point when $f$ is continuous and maps a compact convex set to itself. Scarf's algorithm labels points in a subdivision of the simplex and uses a combinatorial search to locate an approximate fixed point. Refining the subdivision improves the approximation under the method's continuity and labeling conditions. A finite numerical calculation returns an approximation; check the residual against the required tolerance. The search can be costly in high dimensions.
+
+The standard approach in applied GE work is to reformulate equilibrium as a mixed complementarity problem\idx{mixed complementarity problem} (MCP). For constant-returns, single-output production activities, let $c_{jg}(p)$ be activity $j$'s unit cost for good $g$. The formulation pairs market and zero-profit inequalities with prices and activity levels:
+\begin{align}
+    p_g \geq 0, \quad z_g(p) \leq 0, \quad \underbrace{p_g \cdot z_g(p)}_{\text{market complementarity}} &= 0, \label{eq:ge-mcp-goods} \\
+    y_{jg} \geq 0, \quad p_g - c_{jg}(p) \leq 0, \quad \underbrace{y_{jg} \cdot (p_g - c_{jg}(p))}_{\text{activity complementarity}} &= 0. \label{eq:ge-mcp-firms}
+\end{align}
+The first condition clears any market with a positive price and leaves excess supply only at a zero price. The second prices an active constant-returns activity at unit cost and leaves an activity inactive below it. A technology with decreasing returns or joint outputs requires its corresponding production optimality conditions.
+
+The PATH solver \citep{DirkseFerris1995} uses a Newton-type method to solve MCPs of this form. The GAMS modeling language provides a high-level interface for specifying the equilibrium conditions and calling PATH, and remains the dominant platform for models with hundreds of sectors and household types.
+
+The excess demand function $z(p)$ defined in \eqref{eq:ge-excess-demand} inherits three properties from individual optimization: (i) homogeneity of degree zero in $p$ (only relative prices matter), (ii) Walras's law $p \cdot z(p) = 0$, and (iii) continuity under standard regularity conditions. Equilibrium existence also requires boundary behavior, feasibility and the relevant preference and technology assumptions. The argument maps $z$ to the simplex via \eqref{eq:ge-scarf-map} and applies the fixed-point theorem. Uniqueness is a separate requirement; multiple equilibria can arise even with convex preferences and technologies when the aggregate excess-demand map has several zeros.

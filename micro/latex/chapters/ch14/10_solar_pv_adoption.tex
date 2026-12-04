@@ -1,0 +1,83 @@
+\section{Solar adoption and the option to wait}
+\label{sec:ch17-solar}
+\label{sec:solar-model}
+\label{sec:solar-counterfactual}
+\label{sec:ch17-investigation-established}
+
+\citet{FegerPavaniniRadulescu2022}, in the \emph{Review of Economic
+Studies}, estimate a dynamic model of residential solar panel adoption and use
+it to study how electricity tariffs redistribute surplus. The paper follows
+Swiss households over the 2008 to 2014 period, when some households faced a
+feed-in tariff and others, from 2014 onward, a self-consumption scheme. The
+authors combine a demand model for electricity with a forward-looking model of
+the decision to install a panel, in which a household weighs the discounted
+revenue from the panel against the installation cost net of subsidies and tax
+deductions. The estimated model evaluates how the solar energy target and the distribution of
+grid expenditure change when the regulator replaces the feed-in tariff with a
+different combination of a volumetric grid price and an installation subsidy.
+
+The absorbing adoption decision can be written as a comparison between installation now and retaining the option to wait.
+
+The adoption decision belongs to the dynamic optimal-stopping family developed in this chapter. A
+household in state $s_t$, which collects discounted PV revenue and net
+installation cost, chooses once whether to adopt. Adoption is absorbing and
+delivers the capitalized adoption value
+\begin{equation}
+V^{1}_t(s_t) = \underbrace{\theta^{\top} X(s_t)}_{\text{capitalized adoption payoff}},
+\end{equation}
+where $X(s_t)$ stacks revenue, cost, and, in the full specification, wealth
+interactions and household indicators. A household that has not adopted keeps
+the option to adopt later, so its value solves the log-sum Bellman equation
+\begin{equation}
+V^{0}(s) = \rho \sum_{s'} \underbrace{p(s' \mid s)}_{\text{state transition}}\,
+\Bigl( \underbrace{\gamma_E}_{\text{Euler mean correction}} + \log\!\bigl( e^{V^{1}(s')} + e^{V^{0}(s')} \bigr) \Bigr),
+\end{equation}
+with discount factor $\rho = 0.877$ and Euler constant $\gamma_E = 0.5772$. The
+adoption probability is the two-option logit
+\begin{equation}
+\Pr(\text{adopt} \mid s) = \underbrace{\frac{e^{V^{1}(s)}}{e^{V^{0}(s)} + e^{V^{1}(s)}}}_{\text{adopt-versus-wait logit}}.
+\end{equation}
+The waiting equation follows the timing in which a household that waits receives no current adoption payoff and makes the next comparison after $s'$ is drawn. Under the displayed location-zero, unit-scale extreme-value convention, the expected next comparison is $\gamma_E+\log(e^{V^1(s')}+e^{V^0(s')})$; multiplying by $\rho$ and averaging over $p(s'\mid s)$ gives $V^0(s)$. The adoption value $V^1$ is already capitalized, so its future revenue is not added again to the waiting equation. This application keeps the uncentered shock mean and writes that constant as $\gamma_E$; the earlier mean-zero convention removes the term by centering the shocks. The difference is not a relabeling. On the 21-by-21 teaching grid at the retained reference calibration, dropping $\gamma_E$ raises the mean adoption probability from $0.0079$ to $0.1358$, with a maximum change of $0.168$; matching the centered model requires adding $\frac{\rho\gamma_E}{1-\rho}\approx4.12$ to the uncentered model's capitalized adoption value. Its waiting value then rises by the same amount, preserving the action-value difference. The application therefore keeps the uncentered convention explicit, and the same comparison moves the fitted payoff coefficients away from the simulated parameter when the payoff level is held fixed.  The policy-iteration implementation note in Chapter~\ref{ch:ccp-methods} retains the same Euler constant as a common additive value level that cancels from action-value differences, so no choice probability or payoff estimate depends on it there.
+
+The teaching state space is a two-dimensional grid over revenue and installation cost. AR(1) transition laws represent their persistence, with separate specifications for the feed-in-tariff and self-consumption regimes. The value $\rho=0.877$ is retained as a reference discount calibration associated with \citet{DeGrooteVerboven2019}. The estimation
+minimizes the negative log-likelihood
+\begin{equation}
+\mathcal{L}(\theta)
+= -\sum_{i,t} \log\!\bigl( \underbrace{y_{it}\,p_{it}(\theta)}_{\text{adoption contribution}}
++ \underbrace{(1 - y_{it})\,(1-p_{it}(\theta))}_{\text{waiting contribution}} \bigr),
+\end{equation}
+where $y_{it}$ records adoption and $p_{it}(\theta)$ is the model-implied
+probability, and a Pearson-style discrepancy diagnostic is
+\begin{equation}
+\chi^{2} = \sum_{i,t} \underbrace{\frac{\left( y_{it} - p_{it}(\theta) \right)^{2}}
+{p_{it}(\theta)\, (1 - p_{it}(\theta)) }}_{\text{scaled squared error}}.
+\end{equation}
+The displayed discrepancy has no automatic chi-square reference distribution after parameter estimation or with dependent household histories and small expected counts. The waiting-value fixed point gives a stationary nested estimation problem; it differs from the finite-horizon backward induction and Gaussian integration in the career model.
+
+Because a subsidy alters both upfront installation cost and future waiting value, any subsidy--tariff reform shifts adoption incentives along both sides of the threshold equation and requires re-solving adoption jointly with household electricity demand and network-cost recovery, as \citet{FegerPavaniniRadulescu2022} do in their empirical application. Whereas the local solar-adoption module implements only the stationary waiting-value fixed point at reference calibrations—reproducing the paper's empirical estimates would require the household inputs, tariff mapping, demand system, and network budget—both the stationary option-value calculation and the finite-horizon career model address the same underlying policy-invariance question.
+
+Unlike the finite-horizon career model solved by backward induction, the solar model has a compact state space and an absorbing adoption decision whose stationary waiting-value equation is solved by fixed-point iteration. Integrating over the extreme-value taste shocks yields closed-form logit probabilities; those shocks remain part of the economic specification even though the solver uses their analytic log-sum expectation. The
+counterfactual exercises, which move a subsidy or a grid price and recompute
+adoption and welfare, are the same policy invariance argument developed in
+Chapter~\ref{ch:assessment-counterfactuals}: the counterfactual maintains fixed preference and technology parameters, a policy-stability assumption, while recomputing decision rules. Whether that assumption is plausible depends on the proposed tariff change.
+
+\subsection*{Exercises}
+
+\begin{exercise}[The option value of waiting]\label{ex:ch14:04}
+With $\theta^{\top} X(s)$ the
+adoption value, show from
+$V^{0}(s) = \rho \sum_{s'} p(s' \mid s) (\gamma_E + \log(e^{V^{1}(s')} + e^{V^{0}(s')}))$
+that $V^{0}(s) \geq \rho \sum_{s'} p(s' \mid s) V^{1}(s')$, and explain in
+words why a household may choose not to adopt even when the current flow value
+of doing so is positive.
+\end{exercise}
+
+\begin{exercise}[A subsidy experiment]\label{ex:ch14:05}
+Let installation cost enter as
+$\theta_{F} F(1 - s)$, where $s$ is the subsidy rate. With $\theta_F<0$, hold the waiting value fixed and derive the positive direct partial derivative of the logit probability with respect to $s$. Then explain why a permanent subsidy also changes the waiting value. Write the total derivative including that term and determine its sign only under stated restrictions or a re-solved numerical comparison.
+\end{exercise}
+
+\chapteranswers{14}
+
+\noindent Further reading: \citet{DeGrooteVerboven2019} study discounting in technology adoption; \citet{Tauchen1986} supplies the state-space
+discretization of the AR(1) revenues and costs.

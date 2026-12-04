@@ -1,0 +1,297 @@
+\chapter{Search, matching, and labor market estimation}\label{ch:20}\chaptercode{20}
+
+\lettrine[lines=2]{A}{ firm} sinks resources into posting a vacancy before knowing when a worker will arrive, while unemployed workers search and existing matches earn rents that take time to replace. A search model links those decisions through a matching technology, continuation values, and wage bargaining, whose joint implications for worker flows, wages, and vacancies separate structural channels that an aggregate labor wedge compresses together.
+
+\begin{learningobjectives}
+Construct unemployment dynamics from worker flows; derive vacancy creation and bargained wages with a stated timing convention; distinguish matching technology from recruiting behavior; estimate transition and matching parameters; and interpret public hiring within an explicit equilibrium and budget.
+\end{learningobjectives}
+
+\section{Labor-market objects, hazards, and matching}
+
+
+In the two-sector economy of \citet{EstebanPretelMengTanaka2022}, public employment changes the worker's outside option, and public services and capital enter specified preference and production links. Begin here with a stationary private-sector match and derive its entry and bargaining equations. Then add the public sector and aggregate risk through the restrictions each requires. The numerical workshop evaluates the recruiting mechanism at its stated illustrative parameters.
+
+A useful starting distinction is between employment stocks and transition flows. Two countries with the same unemployment rate can have different spell lengths and job-loss frequencies. Those economies can react differently to an identical hiring subsidy. Estimating a model only from the unemployment rate therefore leaves policy-relevant turnover parameters undetermined.
+
+
+A unit mass of risk-neutral workers, of whom $u$ are unemployed, faces a mass $v$ of vacancies. An employed worker produces flow output $z$ and earns flow wage $w$. Unemployment delivers flow value $b$, which can include home production, leisure, and a benefit. Filled jobs separate at Poisson rate $s$. A vacancy costs $\kappa$ units of output per unit of time. The common discount rate is $r>0$.
+
+Use continuous time for the benchmark so that event rates are distinct from period probabilities. Matching is constant returns:
+\begin{equation}\label{eq:20-matching}
+M(u,v)=\mu u^\gamma v^{1-\gamma},\qquad
+\theta=\frac vu,\qquad 0<\gamma<1.
+\end{equation}
+The job-finding rate is $f(\theta)=\frac Mu=\mu\theta^{1-\gamma}$; the vacancy-filling rate is $q(\theta)=\frac Mv=\mu\theta^{-\gamma}$. These are event hazards and can exceed one per year. A discrete-period observation or transition calculation uses their corresponding probabilities. Over a short interval $\Delta$, a single independent hazard $f$ corresponds to probability $1-e^{-f\Delta}$; allowing repeated transitions requires the full transition matrix exponential.
+
+Employment accounting gives
+\begin{equation}\label{eq:20-unemployment}
+\dot u=s(1-u)-f(\theta)u.
+\end{equation}
+For constant tightness, the steady state is $u^*=\frac s{s+f}$ and the exact path is $u(t)=u^*+[u(0)-u^*]e^{-(s+f)t}$. This expression describes stock adjustment conditional on tightness. Vacancy creation and wage bargaining determine the tightness on which this conditional stock adjustment depends.
+
+
+The continuous-time law follows by accounting over a short interval of length $dt$. An employed worker separates with probability $s\,dt+o(dt)$, and an unemployed worker finds a job with probability $f\,dt+o(dt)$. The expected change in the unemployment mass is $s(1-u)dt-fu\,dt+o(dt)$. Divide by $dt$ and take its limit to obtain equation~\eqref{eq:20-unemployment}. This derivation fixes the objects as event intensities. A monthly value of $f=0.5$ means an intensity of one half per month, with a one-event probability $1-e^{-0.5}$ over a month if the person remains at risk throughout.
+
+Repeated transitions alter the observed state at the next interview. A person unemployed today can find work, separate, and be unemployed again at the interview date. Their observed unemployment-to-employment transition therefore differs from the probability of at least one job-finding event. The latter is $1-e^{-f\Delta}$ when the finding clock operates during the initial unemployment spell. The state-transition calculation incorporates the subsequent separation clock and is the appropriate observation model when a survey records states only at the endpoints.
+
+Matching's constant-returns assumption permits aggregation using tightness. Divide $M(u,v)=\mu u^\gamma v^{1-\gamma}$ by $u$ to get $f=\mu(\frac v u)^{1-\gamma}$ and by $v$ to get $q=\mu(\frac v u)^{-\gamma}$. Their ratio is $\frac f q=\theta$. The identity supplies a direct unit check: finding is a rate per unemployed worker and filling is a rate per vacancy, so multiplying each by its at-risk stock produces the same aggregate match flow. A data set with incompatible hire and vacancy definitions can violate this equality before any bargaining parameter is estimated.
+
+The derivative restrictions follow from the same technology. The matching elasticity with respect to unemployment is $\gamma$ and the elasticity with respect to vacancies is $1-\gamma$. At fixed unemployment, doubling vacancies raises matches by factor $2^{1-\gamma}$ and lowers the filling rate by factor $2^{-\gamma}$. These are constructed technological comparisons. Changes in recruiting intensity or search composition require additional inputs or a changing efficiency term and do not belong to the same fixed-technology derivative.
+
+At a common time frequency, discounting, transition hazards, wages, and recruiting costs can be valued together. Converting continuous-time monthly hazards and the discount rate to annual units multiplies them by twelve. Annual flow wages and vacancy costs use the same conversion, leaving present values in unchanged goods units. At a fixed stationary unemployment ratio, scaling both hazards still changes spell durations and recruiting values. The stock ratio alone leaves that timing unresolved.
+
+
+\section{Values, bargaining, and stationary entry}
+Let $U$ and $W$ be the values of unemployment and employment, and let $J$ and $V$ be firm values of a filled job and a vacancy. Bellman equations are
+\begin{align}
+rU&=b+f(W-U),&rW&=w+s(U-W),\label{eq:20-workers}\\
+rJ&=z-w-sJ,&rV&=-\kappa+q(J-V).\label{eq:20-firms}
+\end{align}
+Free entry means $V=0$ whenever vacancies are positive, hence
+\begin{equation}\label{eq:20-freeentry}
+\kappa=qJ,\qquad J=\frac{z-w}{r+s}.
+\end{equation}
+A firm posts vacancies until the expected recruiting cost of a filled position equals its value. The ratio $\frac\kappa q$ measures cost per hire; $\kappa$ measures cost per unit of vacancy time. Vacancy-duration data distinguish them.
+
+Suppose the worker obtains Nash weight $\eta\in(0,1)$. Bargaining maximizes $(W-U)^\eta J^{1-\eta}$ taking outside values as given. A wage transfer changes the two parties' values with opposite signs, giving
+\begin{equation}\label{eq:20-sharing}
+W-U=\frac{\eta}{1-\eta}J.
+\end{equation}
+Subtracting the worker Bellman equations yields $(r+s)(W-U)=w-b-f(W-U)$. Substituting the sharing rule and $(r+s)J=z-w$ gives
+\begin{equation}\label{eq:20-wage}
+w=(1-\eta)b+\eta[z+fJ]
+=(1-\eta)b+\eta(z+\kappa\theta).
+\end{equation}
+The last equality uses $\frac fq=\theta$. Tight labor markets raise wages because a worker can find another relationship more quickly. Ignoring this outside-option response overstates the amount of additional productivity available to finance vacancies.
+
+Combining free entry and bargaining produces a scalar equilibrium equation:
+\begin{equation}\label{eq:20-jobcreation}
+(1-\eta)(z-b)=\frac{(r+s)\kappa}{\mu}\theta^\gamma
++\eta\kappa\theta.
+\end{equation}
+For $z>b$, the left side is positive and the right side increases continuously from zero to infinity. There is exactly one positive stationary tightness under these assumptions. It determines $f,q,w,u$, and $v=\theta u$. The result concerns the stated one-sector benchmark with exogenous separation, homogeneous jobs, and constant-returns matching.
+
+For homogeneous jobs, exogenous separation, positive $r+s,\kappa,\mu$, $0<\gamma<1$, and $0<\eta<1$, examine $H(\theta)=\frac{(r+s)\kappa}{\mu}\theta^\gamma+\eta\kappa\theta$ on $\theta\geq0$. It is continuous, begins at zero, increases strictly at positive tightness, and diverges. A positive target $(1-\eta)(z-b)$ therefore has one positive preimage. Under $z\leq b$, the same surplus conditions cannot sustain positive vacancy creation. Continuity and monotonicity establish existence and uniqueness within this stationary entry benchmark.
+
+
+The Bellman equations can be derived from a short waiting interval. For a worker currently unemployed, collect flow payoff $b\,dt$, remain unemployed with probability $1-f\,dt$, and enter employment with probability $f\,dt$, discounting the continuation at $e^{-r dt}$. The recursion is $U=b\,dt+e^{-r dt}[(1-f\,dt)U+f\,dt W]+o(dt)$. Expand $e^{-r dt}=1-r\,dt+o(dt)$, subtract $U$, divide by $dt$, and take limits. The result is $rU=b+f(W-U)$. The other value equations follow from their corresponding flow payoff and event hazards.
+
+A stationary wage bargain treats outside values at the bargaining stage as given and chooses a feasible division with positive surplus. Its objective is $\eta\log(W-U)+(1-\eta)\log J$. Under the benchmark wage-transfer effect, a higher wage transfers surplus between the two parties at equal marginal value in their common goods units. The first-order condition gives equation~\eqref{eq:20-sharing}. This is a restriction on the bargaining institution. An alternative bargaining protocol or a tax that changes the two marginal wage effects changes the relation.
+
+To obtain the wage equation step by step, define worker surplus $D=W-U$. Subtract the two worker Bellman equations to get $rD=w-b-(s+f)D$, so $(r+s+f)D=w-b$. Firm surplus is $J=\frac{z-w}{r+s}$ under free entry. Insert $D=\frac\eta{1-\eta}J$ into the worker equation, multiply by $1-\eta$, and replace $(r+s)J$ by $z-w$. Rearranging gives $w=(1-\eta)b+\eta z+\eta fJ$. Finally use $J=\frac\kappa q$ and $\frac f q=\theta$ to obtain equation~\eqref{eq:20-wage}.
+
+As tightness raises the unemployed worker's arrival rate of another offer, it raises the outside option entering the wage bargain through $fD$. Free entry links that arrival rate to recruiting costs. Combining the two conditions produces $\eta\kappa\theta$ in flow-wage units. This term records how the prospect of another match reaches the wage in the current one.
+
+
+\section{Comparative statics and recruiting efficiency}
+Define $F(\theta,z,b)$ as the right side of \eqref{eq:20-jobcreation} minus its left side. Implicit differentiation gives
+\begin{equation}\label{eq:20-sensitivity}
+\frac{\partial\theta}{\partial z}=
+\frac{1-\eta}{\frac{(r+s)\kappa\gamma\theta^{\gamma-1}}\mu+\eta\kappa}>0,
+\qquad \frac{\partial\theta}{\partial b}=-\frac{\partial\theta}{\partial z}.
+\end{equation}
+Higher productivity increases job surplus and entry. Higher nonemployment value reduces the privately appropriable surplus. The derivative measures the entry response to the nonemployment payoff in this risk-neutral benchmark. Evaluating benefit welfare adds its insurance, search-effort, financing, and distributional equations.
+
+
+For a resource-based planner comparison, treat nonemployment payoff $b$ as a real opportunity value. A public transfer included in $b$ first has to be consolidated with its financing. With the same matching technology and separation law, the planner chooses $v(t)\geq0$ and $n(t)=1-u(t)$ to obtain flow surplus $zn+b(1-n)-\kappa v$ under employment motion $\dot n=M(1-n,v)-sn$. The current-value multiplier $\Lambda$ then values one additional employed worker. This setup supplies the benchmark for the matching externality.
+
+The current-value Hamiltonian is
+\[
+ \mathcal H=zn+b(1-n)-\kappa v+
+ \Lambda[M(1-n,v)-sn].
+\]
+An interior vacancy choice satisfies $\kappa=\Lambda M_v=\Lambda(1-\gamma)q$. The costate equation is $\dot\Lambda=r\Lambda-\mathcal H_n$. Because $\frac{\partial M(1-n,v)}{\partial n}=-M_u=-\gamma f$, this becomes $\dot\Lambda=(r+s+\gamma f)\Lambda-(z-b)$. At a stationary optimum, $\Lambda=\frac{z-b}{r+s+\gamma f}$. Substitution into the vacancy condition yields
+\begin{equation}\label{eq:20-rev-planner}
+ (1-\gamma)(z-b)=\frac{(r+s)\kappa}{q}
+ +\gamma\kappa\theta.
+\end{equation}
+Using $q=\mu\theta^{-\gamma}$ makes this the decentralized job-creation equation when $\eta=\gamma$. Each step uses the same matching technology, cost concept, outside payoff, and stationary boundary.
+
+Matching creates congestion externalities. An extra vacancy raises the job-finding rate and lowers the vacancy-filling rate. An extra searching worker raises the vacancy-filling rate and lowers the job-finding rate. In the basic planner comparison with the same matching technology and no additional distortions, efficiency requires the worker's bargaining weight to equal the matching elasticity with respect to unemployment, $\eta=\gamma$, the Hosios condition \citep{Hosios1990}. Bargaining allocates a private match surplus; efficiency compares that private return with the social marginal contribution to matching.
+
+In the specified planner environment, setting $\eta=\gamma$ imposes recruiting efficiency as a calibration restriction. Wage and outside-option evidence disciplines bargaining power when that parameter is estimated. Payroll taxes, unemployment insurance, wage rigidity, directed search, and endogenous search effort change the relevant efficiency comparison. A policy evaluation reports which version of that comparison its model actually implements.
+
+The two terms in the planner equation have distinct interpretations. The first covers the waiting-time and separation cost of a productive job. The second captures the opportunity cost of additional recruiting when unemployed workers help other vacancies fill. Nash bargaining with the stated weight aligns private and social recruiting incentives exactly at $\eta=\gamma$ in this environment. An extra tax, a subsidy, endogenous search effort, or a distorted public-employment outside option adds terms to one or both problems. The efficiency comparison then needs its own derivation using those added margins.
+
+The comparative statics of unemployment require both a tightness response and a flow response. Write $u^*=\frac s{s+f(\theta)}$. Holding separation fixed, $\frac{du^*}{d\theta}=-\frac{s f'(\theta)}{[s+f(\theta)]^2}<0$. Multiply this derivative by $\theta_z$ from equation~\eqref{eq:20-sensitivity} to obtain $u_z$. If $b$ changes with productivity, the job-surplus target depends on $z-b(z)$ and the numerator of $\theta_z$ becomes $(1-\eta)[1-b'(z)]$. A one-for-one outside-payoff response sets that derivative to zero in the stated stationary model. Wage and benefit indexing are therefore policy-relevant restrictions on the productivity channel.
+
+At fixed $b$, let $A=\frac{(r+s)\kappa}{\mu}\theta^\gamma$ and $B=\eta\kappa\theta$, giving $A+B=(1-\eta)(z-b)$. Implicit differentiation yields $\frac{d\log\theta}{d\log z}=\frac{(1-\eta)z}{\gamma A+B}$. Vacancy entry is financed from the surplus $z-b$, so a small surplus can give a large tightness elasticity at the same productivity level. Evidence on outside payoffs, wages, and recruiting jointly determines whether that surplus calibration describes the labor market being modeled.
+
+
+\section{Transition evidence and structural identification}
+With correctly measured continuous histories, unemployment durations identify exit hazards and employment durations identify separation hazards under the maintained homogeneous-hazard model. With observations only at monthly interview dates, observed transitions can conceal intervening job changes. Employment-to-employment moves also differ from unemployment exits. The measurement equation needs to match the panel's observation frequency and destination definitions.
+
+When $u$ and $v$ measure effective search inputs and matching efficiency is stable, matching data can discipline $\mu$ and $\gamma$ through
+\begin{equation}\label{eq:20-regression}
+\log(\frac Mu)=\log\mu+(1-\gamma)\log(\frac vu).
+\end{equation}
+Vacancies can differ in recruiting intensity, and unemployed workers can differ in search effort. A residual shift may represent composition, effort, or technology. Simultaneity matters when aggregate shocks change tightness and unobserved efficiency together. Instruments or a full structural shock model need an exclusion that addresses this covariance.
+
+To interpret the stationary value equations empirically, measure marginal output of the modeled job and recruiting expenditure. Given $f$, $q$, $r$, and $s$, known recruiting cost lets free entry recover $J=\frac\kappa q$. Wages and marginal job output then restrict $(r+s)J=z-w$. Aggregate output per worker and unmeasured vacancy expenditure can leave these inputs unresolved. Different $b$, $\eta$, and $\kappa$ can consequently reproduce one unemployment rate.
+
+Useful additional evidence concerns wage responses of new hires, vacancy durations, recruiting expenditure, and transitions following policy changes. Each speaks to a different margin. A benefit reform can help identify outside-option effects if concurrent labor demand changes and eligibility selection are addressed. The government-hiring response additionally follows the program's public-search, wage, entry, and financing equations.
+
+
+For panel data observed at equally spaced dates, the continuous-time benchmark implies an exact finite-interval observation model. In state order unemployment and employment, its generator is
+\begin{equation}\label{eq:20-generator}
+G=\begin{pmatrix}-f&f\\s&-s\end{pmatrix},\qquad P_\Delta=\exp(\Delta G).
+\end{equation}
+For fixed nonnegative hazards with positive sum and a positive observation interval, derive the finite-interval matrix from the probability law. Starting unemployed, let $p_E(t)$ be the probability of employment at time $t$. Its law is $\dot p_E=f(1-p_E)-sp_E=f-(f+s)p_E$, with $p_E(0)=0$. Solve the linear differential equation using integrating factor $e^{(f+s)t}$ to obtain $p_E(\Delta)=\frac f{f+s}[1-e^{-(f+s)\Delta}]$. Starting employed gives unemployment probability $\frac s{f+s}[1-e^{-(f+s)\Delta}]$. The diagonal entries are one minus the corresponding exit probabilities, giving the same matrix as $\exp(\Delta G)$.
+
+The off-diagonal probabilities are $P_{UE}=\frac{f[1-e^{-(f+s)\Delta}]}{f+s}$ and $P_{EU}=\frac{s[1-e^{-(f+s)\Delta}]}{f+s}$. These allow job finding followed by separation within the observation interval. The persistence term is $e^{-(f+s)\Delta}$. The stationary employment share is $\frac f{f+s}$. Those are distinct identifying features of the transition matrix.
+
+If $N_{ij}$ denotes observed transitions from state $i$ to state $j$, a homogeneous Markov likelihood conditional on initial states is $\ell(f,s)=\sum_{ij}N_{ij}\log(P_{\Delta,ij})$. The sample transition counts provide sufficient statistics for this simplified likelihood. When both off-diagonal probabilities are positive and sum to less than one, their ratio identifies $\frac fs$ and their sum identifies $f+s$ through the exponential relation. Observation error or nonparticipation enters through additional states or an explicit measurement model. Sample length then determines precision within that observation specification.
+
+Duration dependence gives a concrete model assessment. Under a homogeneous Poisson finding hazard, the probability of finding a job over the next month does not depend on how long a worker has already been unemployed. If the observed exit rate declines with duration, candidate explanations include skill loss, discouragement, changing search effort, and selection among workers with different fixed hazards. A mixture of workers with distinct constant hazards can generate declining aggregate hazards through survivor selection. Both selection and within-worker duration dependence can generate the observed declining exit pattern; repeated spells and worker characteristics supply discriminating restrictions.
+
+The response is to use worker characteristics, repeated spells, policy variation, or a richer state process that makes the alternatives predict different observations. Repeated low exit rates for the same people across spells support persistent heterogeneity more directly than a single cross-sectional duration profile. A reform that changes search incentives can inform effort responses if eligibility and labor demand are handled appropriately. The baseline likelihood is a useful starting point because its restrictions are explicit and its failures have an economic interpretation.
+
+Measurement of vacancies creates a related decision. A posted opening measures a potential recruitment position. Effective recruiting input also includes the resources devoted to advertising, screening, and filling it. If firms intensify advertising and screening in booms, the observed $v$ understates the cyclical change in recruiting input. An estimated change in matching efficiency can then absorb recruiting effort. Comparing vacancy postings, vacancy durations, hires, and recruitment expenditure helps locate this discrepancy. Imposing a stable matching intercept without that comparison can attribute an effort response to bargaining or nonemployment value.
+
+Finally, the likelihood identifies worker transition rates before it identifies the vacancy-creation mechanism. The same estimated finding rate can arise from low tightness and high matching efficiency or high tightness and low efficiency. Adding observed vacancies helps separate them; adding wages and recruitment costs helps discipline surplus and entry. The structural sequence is therefore transition measurement, matching inputs, and surplus formation. The added observations and restrictions identify the distinct parameters at each step of this sequence.
+
+
+
+
+This derivation yields a closed-form inverse from a valid population transition matrix. Let $a=P_{UE}>0$ and $b=P_{EU}>0$, with $a+b<1$. Set $h=f+s$. Adding the off-diagonal equations gives $a+b=1-e^{-h\Delta}$, so $h=-\frac1\Delta\log(1-a-b)$. Their ratio gives $\frac f s=\frac a b$, and therefore
+\begin{equation}\label{eq:20-rev-rate-inversion}
+ f=\frac a{a+b}\left[-\frac1\Delta\log(1-a-b)\right],\qquad
+ s=\frac b{a+b}\left[-\frac1\Delta\log(1-a-b)\right].
+\end{equation}
+The admissibility condition is part of the result. A transition matrix with off-diagonal sum at least one cannot be generated by finite positive homogeneous hazards in this two-state model at that interval.
+
+The row-count likelihood below assumes homogeneous rates, correctly observed endpoint states, and independent worker panels conditional on their initial states. Repeated-interval dependence, common aggregate variation, and observation error require their corresponding likelihood or uncertainty adjustment. Each transition row is a conditional multinomial. Its unrestricted probability estimate is the observed destination count divided by the observed origin count. When these estimates lie in the interior admissible region, the inverse above gives the likelihood-maximizing homogeneous rates because rates and admissible row probabilities are in one-to-one correspondence.
+
+Identification of the hazards does not identify the full stationary recruiting model. Given observed $f,s,\theta,w,z,r$ with $z>w$ and positive recruiting, choose an admissible $\gamma\in(0,1)$ and set $\mu=\frac f{\theta^{1-\gamma}}$. Free entry fixes $\kappa=\frac{f(z-w)}{\theta(r+s)}$. For each candidate $\eta\in(0,1)$, the wage equation implies $b=\frac{w-\eta(z+\kappa\theta)}{1-\eta}$. The model reproduces the same observed stationary allocation for every choice respecting the intended outside-payoff domain. A stationary unemployment rate identifies the hazard ratio and leaves the common speed free.
+
+Persistent heterogeneity offers another exact identification example. Let unemployed workers draw fixed job-finding hazard $f_1$ with initial probability $\pi$ and $f_2$ otherwise, with both positive. The unemployment-spell survivor is $S(t)=\pi e^{-f_1t}+(1-\pi)e^{-f_2t}$. Its observed duration hazard is a survivor-weighted mean of the two fixed hazards. Differentiating this mean gives minus their variance under the survivor weights. It is therefore weakly decreasing under the assumed constant individual hazards. A declining aggregate exit profile can arise from selection without individual duration dependence.
+
+Persistent worker types and within-spell skill loss predict different records across repeated unemployment spells. Low-hazard types tend to have long spells repeatedly; depreciation predicts changes within a person's spell conditional on type. Specify completed-spell and censoring selection, then use repeated spells and characteristics to compare those implications. Their distinct policy-response predictions supply another route to identifying the duration mechanism.
+
+
+\section{Dynamic values and fiscal interventions}
+With aggregate risk and risk-averse owners, firm values use the household's stochastic discount factor. A discrete-time vacancy equation may be
+\begin{equation}\label{eq:20-riskvacancy}
+\kappa_t=q_t\E_t[m_{t,t+1}J_{t+1}],
+\end{equation}
+when recruiting at $t$ produces a job first operating at $t+1$. When a new match produces immediately, its current profit enters the value equation. This timing changes impulse responses and the mapping from a vacancy to a hire. The continuous-time benchmark uses its stated event timing. A delayed-production implementation translates its rates, payoffs, and continuation values into the corresponding dated convention.
+
+In a match with its own productivity state, the continuation surplus determines whether the relationship survives. Exit when that surplus turns negative gives the entry-and-destruction logic of \citet{MortensenPissarides1994}. Observed separations then restrict a threshold and productivity transition. Worker and firm panels distinguish within-match deterioration, aggregate disturbances, and survivor selection through their different histories. Those records add information absent from an employment stock.
+
+Public hiring requires another destination and a public budget. If unemployed workers choose between private and public queues, sector-specific finding rates and job values govern queue allocation; when both queues operate, unemployed values equalize across them. Public wages can attract searchers away from private vacancies, whereas public output can raise private productivity or the marginal utility of private goods under the specified technology and preferences; \citet{EstebanPretelMengTanaka2022} specify public production, public capital, and a private--public consumption aggregate in a historical fiscal application.
+
+A model with public employment financed by lump-sum taxes answers a different question from a debt-financed hiring program with future payroll taxes. An empirical private-hiring response is also distinct from a welfare effect: employed and unemployed households can value risk, public services, and tax burdens differently. The full policy chain is instrument, budget, outside option and production, vacancy entry, employment, and welfare. Every arrow corresponds to a behavioral or equilibrium restriction that needs evidence.
+
+
+An aggregate-risk extension changes valuation before it changes accounting. A vacancy posted today buys a chance of receiving a future job payoff. With risk-averse owners, its value uses the stochastic discount factor times that payoff, conditional on the information at posting. At a fixed unconditional mean, moving payoffs toward high-marginal-utility states raises their discounted value. With a constant valuation kernel, or an orthogonality restriction allowing the expectation to factor, the equation reduces to the risk-neutral present-value formula.
+
+A time-varying deterministic benchmark also needs continuation values. With an announced future productivity path and exogenous wage path, firm value solves $\dot J=(r+s)J-(z_t-w_t)$, with a transversality or terminal condition. Its solution is the discounted integral of future flow profits weighted by survival. Substituting the stationary value $\frac{z_t-w_t}{r+s}$ separately at each date assumes the current profit remains constant forever at each date. A stationary shortcut uses current profit at each date. It excludes the announced continuation-value change, which can alter current posting at a common long-run endpoint.
+
+Define who pays and receives a hiring intervention before solving entry. A subsidy per vacancy-day changes recruiting cost directly; a payment per filled job reaches firm value through filling and acceptance. The public budget specifies financing. Under risk-neutral homogeneous households it can be assigned lump-sum incidence; uninsured households or distortionary taxes add outside-option and incentive effects. Solving those stated arrangements explains why equal gross expenditure can produce different recruiting responses.
+
+
+\section{Python execution and a closed-form benchmark}
+\begin{example}\label{ex:20-worked}
+Take annual flow units with $z=1$, $b=0.6$, $r=0.04$, $s=0.06$, $\kappa=0.3$, $\mu=0.6$, and $\eta=\gamma=\frac12$. These are constructed values. Put $x=\sqrt\theta$. Job creation becomes
+\[
+0.2=0.05x+0.15x^2.
+\]
+Its positive solution is $x=1$, so $\theta=1$, $f=q=0.6$, and $u=\frac{0.06}{0.06+0.6}=\frac1{11}$. Free entry gives $J=0.5$ and the wage is $w=1-0.1(0.5)=0.95$. Worker surplus equals $0.5$ by equal bargaining weights; independently, $\frac{w-b}{r+s+f}=\frac{0.35}{0.7}=0.5$.
+
+Both value equations and the flow equation are satisfied. The relatively high wage is consistent with a lower nonemployment flow because the worker also bargains over the value of avoiding a search spell. The numerical equality $\eta=\gamma$ satisfies the benchmark efficiency restriction; it is imposed in this illustration.
+\end{example}
+
+
+Implement the scalar entry residual in \eqref{eq:20-jobcreation} and bracket its positive root, using log tightness to preserve positivity. From the solution, recover the continuation values and calculate wages separately through bargaining and the firm's Bellman equation. Compare all of them with the constructed analytic benchmark.
+
+For simulation, integrate the constant-rate unemployment equation exactly. This avoids negative unemployment and separates integration error from economic propagation. Introduce a temporary productivity path, solve forward-looking values under an announced path, and compare with the shortcut of imposing the stationary tightness formula at every date. The stationary-at-each-date shortcut assigns each current state its permanent continuation. The announced transition uses the actual future path in its forward-looking values.
+
+For a simulated-recovery exercise, generate transition observations from known hazards and recover them with the matching observation likelihood. Then deliberately estimate a one-transition-per-month approximation from data that allow multiple transitions. The comparison isolates time aggregation bias. Use the same realized sample when comparing optimizers so that they evaluate the same economic evidence.
+
+A substantive model assessment uses moments not targeted in estimation. \citet{Shimer2005} emphasizes the difficulty of generating observed unemployment and vacancy fluctuations from a standard productivity-driven benchmark. That historical assessment motivates comparing wage cyclicality, vacancy volatility, and adjustment speed jointly. Increasing a parameter until unemployment alone fits can worsen the wage or vacancy prediction and conceal the source of the discrepancy.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{../results/figures/search_matching.pdf}
+\caption{Calibrated search-and-matching illustration. Productivity changes equilibrium tightness and unemployment in the stated stationary benchmark. The two curves report calibrated stationary model implications under the stated productivity inputs.}\label{fig:20-search}
+\end{figure}
+
+
+The Python assessment can follow the model's chain of objects. Compute a positive tightness root, reconstruct wages from the bargaining equation, and reconstruct firm value independently from profits and free entry. Compute stationary unemployment from the flow balance and compare it with the long-time limit of the exact unemployment transition. Then construct the finite-interval worker matrix and recover its hazards through \eqref{eq:20-rev-rate-inversion}.
+
+A simulated-recovery investigation should state which parameters the observations can identify. If only employment states are simulated, estimate the two hazard parameters and assess their finite-sample behavior. If vacancies, wages, recruiting costs, and productivity are also generated, the maintained structural map can estimate additional surplus parameters. Fix the population and data definitions across the generating and estimating layers. A successful recovery under the complete artificial model establishes that the chosen procedure can recover the parameters targeted by that experiment.
+
+For actual labor-market evidence, define employment, unemployment, and participation before constructing the transition records. A move from unemployment to nonparticipation enters the participation destination. A job-to-job move preserves employment and creates recruiting and separation events. A vacancy can be filled by an employed searcher absent from this two-state benchmark. These distinctions determine the observed state space and matching inputs. Form the data under those definitions before estimating their structural transition equations.
+
+
+
+Complete duration records yield a second likelihood that is distinct from the endpoint-transition likelihood. Suppose every unemployment spell has a constant finding hazard $f>0$, exact spell length $d_i$, and an event indicator $\delta_i$ equal to one for a completed job-finding spell and zero for right censoring. Independent censoring conditional on the modeled information contributes a factor $f^{\delta_i}e^{-fd_i}$ to the hazard likelihood. Multiplication over spells and taking logarithms gives $\ell(f)=N_E\log f-fD$, where $N_E=\sum_i\delta_i$ and $D=\sum_id_i$ is total unemployment exposure. The sufficient statistics are events and time at risk.
+
+With at least one completed event and positive exposure, the score is $\frac{N_E}{f}-D$ and the maximum is $\widehat f=\frac{N_E}{D}$. Its second derivative is $-\frac{N_E}{f^2}<0$, establishing the unique interior maximum. If all spells are censored, the criterion decreases with $f$ and the likelihood maximum lies at the zero-hazard boundary if that boundary is included. An optimizer that reports a tiny positive number is then approximating a boundary estimate. The economic interpretation follows from the absence of observed exits during the available exposure.
+
+A right-censored spell contributes information about survival and no completed event. Dropping it conditions on eventual observed completion and selects shorter spells. Treating it as a completed spell invents an exit at the censoring date. Both operations change the likelihood and can distort the finding-rate estimate. Independent censoring is also a substantive restriction. If workers leave the survey because they found a job or because their labor-market prospects changed, the censoring process needs its own model or design-based adjustment.
+
+A monthly interview panel contains a different information set. It records the state at each interview and can miss multiple events between them. Its likelihood uses the finite-interval transition probabilities derived above. Exact event times contain more information about rates when they are measured accurately; endpoint observations identify rates through the nonlinear interval transformation under the maintained homogeneous model. Comparing estimates from the two records can reveal time aggregation or event-classification differences. The appropriate comparison translates each estimator's assumptions into the actual observed histories.
+
+Sampling uncertainty can be traced through the transition inverse. The total hazard is $h=-\frac1\Delta\log(1-a-b)$, so $h_a=h_b=\frac1{\Delta(1-a-b)}$. As the sum of endpoint exit probabilities approaches one, small errors in that sum can imply large errors in the recovered total intensity. Sampling information about the probability ratio can be substantially stronger than information about the common speed. This is a finite-sample information issue near the boundary of the admissible family, separate from population identification at an interior transition matrix.
+
+The matching slope has its own simultaneity restriction. With unobserved log matching efficiency $\xi_t$, write $\log f_t=\log\mu+(1-\gamma)\log\theta_t+\xi_t$. Regressing log finding on log tightness identifies the technological slope only under an appropriate restriction on the covariance of tightness with $\xi_t$. An aggregate labor-demand shock can raise vacancies, and a recruiting-efficiency shock can raise both matches and equilibrium vacancies. A structural shock model or an instrument has to distinguish these channels through an economic exclusion. Serially robust standard errors address sampling dependence and leave this covariance restriction unchanged.
+
+An experiment with two stationary states can identify the matching elasticity under a stable technology. If $(f_1,\theta_1)$ and $(f_2,\theta_2)$ are known, tightness differs, and matching efficiency is common, subtract the two log equations to obtain $1-\gamma=\frac{\log f_2-\log f_1}{\log\theta_2-\log\theta_1}$. The result requires both states to share the matching technology and effective-input definitions. If recruiting effort changes across the states and is omitted, the same ratio combines an effort response with the technological elasticity.
+
+Bargaining power can be disciplined by different variation. At fixed productivity, recruiting technology, and stationary environment, a measured shift in outside payoff $b$ changes wages and vacancy creation according to the joint wage and entry equations. Observing only the wage response leaves the endogenous tightness term in the wage equation unresolved. Observing vacancies and the filling rate adds the entry response and helps separate the outside option from the surplus share. A benefit reform also needs its financing and eligibility treatment to describe which workers experience the outside-payoff change.
+
+Recruiting expenditure is useful when it measures the model's vacancy cost. The stationary cost per hire is $\frac\kappa q$ and equals filled-job value under free entry. A survey that reports cost per vacancy-day measures $\kappa$ in a time unit; a survey reporting total hiring expenditure divided by completed hires measures a ratio closer to $\frac\kappa q$, subject to the expenditure boundary. Replacing one with the other changes inferred job values by a factor of the filling rate. The units should be translated before inserting the observation into a structural criterion.
+
+Welfare analysis of a benefit reform adds risk and incidence to the recruiting equations. In the present risk-neutral model, a rise in a real nonemployment opportunity payoff changes the social surplus of employment. A transfer funded by taxpayers redistributes resources and can additionally change search incentives, according to the modeled mechanism. Introducing risk-averse uninsured workers makes the insurance value of the transfer depend on earnings risk and assets. The stationary response of tightness alone therefore supplies one behavioral margin, whose welfare meaning follows from the full household and fiscal specification.
+
+An endogenous-separation extension adds observations that can discriminate between entry and destruction mechanisms. A productivity decline can reduce new vacancies, raise the surplus cutoff for keeping a job in a cost convention, or move a productivity threshold in the opposite direction under a productivity-state convention. The cutoff's orientation must be declared before interpreting its sign. Gross separations and gross hires then identify separate flows behind the same employment-stock movement. A model fitted only to net employment can reproduce that movement with very different underlying turnover and policy responses.
+
+For a public-employment application, sectoral destinations provide a similar distinction. A public vacancy can directly absorb an unemployed worker and can alter private recruiting through search congestion and outside options. The observed private employment response is informative about the combined equilibrium after a stated intervention. Identifying the congestion component separately requires queue shares, vacancy filling, or a maintained search-allocation equation. The source fiscal models make those allocations explicit, and the data comparison can assess the resulting sectoral implications.
+
+A useful numerical report therefore places the stationary root, worker and firm values, hazard measurements, and identifying restrictions in the same chain. The root establishes an equilibrium under a parameter vector. The likelihood estimates event rates under an observation process. The additional wage, vacancy, and cost restrictions map those rates into structural surplus parameters. The policy evaluator changes a declared instrument and resolves all affected equations.
+
+
+
+At a positive interior hazard estimate, the likelihood score checks stationarity of the fitted criterion. In the complete-duration experiment, substituting $\widehat f=\frac{N_E}{D}$ into $\frac{N_E}{f}-D$ gives zero exactly. The Hessian is negative, and the boundary comparison rules out a larger interior value. In a more general structural likelihood, a small numerical score checks stationarity of the supplied criterion. The matching exclusion is supported by the empirical design, and wage, recruiting, and outside-option observations separate the surplus parameters.
+
+A policy sensitivity report can retain the full derivative chain. For productivity, record $\theta_z$, then $f_\theta\theta_z$, then $u_f f_\theta\theta_z$, and compare with a small positive and negative change in the stationary equilibrium. A centered finite difference should approach the analytic derivative over a suitable step range. Near zero entry, the positive-entry derivative can cease to apply and a directional comparison should use the corner equilibrium.
+
+For an estimated model, sampling uncertainty and parameter sensitivity also have different meanings. A confidence interval around $f$ describes uncertainty about an event rate under the observation model. Changing the matching elasticity or the benefit-financing rule changes the structural map from that rate to the policy response. A simulation that draws parameters from an estimated covariance explores the first source conditional on the model. Resolving alternative maintained closures explores the second. Both can matter for a policy conclusion and should be recorded as distinct comparisons.
+
+The smallest complete research exercise uses one observed object and one claimed mechanism at a time. Estimate hazards from the worker histories, check their stationary stock implication, and then bring in vacancies and wages to assess the entry equations. Declare the policy instrument and budget before introducing the intervention.
+
+With matching, bargaining, and vacancy entry specified, employment flows and wages have a structural account that can be compared with observations. Chapter~\ref{ch:21} changes the household insurance arrangement. Earnings risk then reaches consumption and saving through heterogeneous asset positions.
+
+
+\section{Further reading}
+\citet{MortensenPissarides1994} connect job creation and destruction; \citet{Hosios1990} analyzes matching efficiency; and \citet{Shimer2005} examines the quantitative business-cycle implications. \citet{EstebanPretelMengTanaka2022} develop a public--private labor-market application with endogenous job destruction, whereas the numerical workshop here solves its stated one-sector recruiting benchmark.
+
+\section{Exercises}\label{exercises:ch20}
+\begin{exercise}\label{ex:20-1}\exercisetag{D}{2}
+With constant $s$ and $f$, derive the exact unemployment path. For a worker currently unemployed, derive the probability of being employed after interval $\Delta$ allowing repeated transitions. Compare it with $1-e^{-f\Delta}$.
+\end{exercise}
+\begin{exercise}\label{ex:20-2}\exercisetag{D}{3}
+Starting from the four Bellman equations, derive the wage and scalar job-creation equations. State conditions for a unique positive stationary tightness and show why no positive solution exists when $z\leq b$.
+\end{exercise}
+\begin{exercise}\label{ex:20-3}\exercisetag{D}{2}
+At the worked example, calculate $\frac{\partial\theta}{\partial z}$ and $\frac{\partial u}{\partial z}$ from the equilibrium equations. Interpret their units. Would these derivatives remain valid if $b$ rose one-for-one with $z$?
+\end{exercise}
+\begin{exercise}\label{ex:20-4}\exercisetag{I}{3}
+Suppose observed data identify $f,s,\theta,w,z$, and $r$. Treat $\mu,\gamma,\eta,b,\kappa$ as unknown. Show how to construct observationally equivalent stationary parameterizations indexed by $\gamma$ and $\eta$. Specify their admissibility restrictions and name two additional observations that could break the equivalence.
+\end{exercise}
+
+\begin{exercise}[Inverting a worker transition matrix]\label{ex:20-5}\exercisetag{D}{2}
+Let $P_{UE}=0.3$, $P_{EU}=0.1$, and interview interval $\Delta=1$ in the chosen time unit. Recover the continuous-time finding and separation hazards exactly, and obtain stationary unemployment. State the admissibility restrictions for this inverse and compare the two hazards with the observed off-diagonal probabilities.
+\end{exercise}
+\begin{exercise}[Persistent types and duration dependence]\label{ex:20-6}\exercisetag{D}{3}
+At the start of unemployment, type 1 has probability $\pi\in(0,1)$ and hazard $f_1>0$, and type 2 has hazard $f_2>0$. Derive the survivor function, the survivor weights, and the observed duration hazard. Prove its derivative is minus the survivor-weighted variance of the fixed hazards. State when it is strictly negative.
+\end{exercise}
+\begin{exercise}[The planner's recruiting choice]\label{ex:20-7}\exercisetag{D}{3}
+For the planner with flow objective $zn+b(1-n)-\kappa v$ and employment law $\dot n=M(1-n,v)-sn$, derive the interior vacancy condition and stationary shadow value. Obtain \eqref{eq:20-rev-planner} and compare it with decentralized job creation. State the treatment of unemployment benefits required for $b$ to enter the planner's resource objective.
+\end{exercise}
+\begin{exercise}[The value of an announced temporary profit]\label{ex:20-8}\exercisetag{D}{2}
+An existing job has deterministic flow profit $\pi(t)$, discount rate $r>0$, and exogenous separation hazard $s>0$. Derive its present value. If profit rises by $a$ only between future dates $T$ and $T+H$, find the date-zero value change. Explain why an anticipated future profit can change current recruiting before current output changes.
+\end{exercise}
+
+\chapteranswers{20}

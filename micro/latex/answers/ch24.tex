@@ -1,0 +1,149 @@
+\Needspace{10\baselineskip}
+\section{Chapter 24: Reproducible structural research}\label{answers:ch24}
+
+\begin{referenceanswer}{24.1}[Evidence labels]
+(a) A table of published Olley--Pakes coefficients is a historical record. The package must cite the
+primary source and identify the sample and institutional setting; the coefficients remain a
+description of that source until a replication package reproduces the empirical calculation.
+
+(b) The FRED likelihood fit is an observed processed teaching extract. The record must identify the
+archived series and vintage, the access date, the extraction and transformation rules, and the
+observation count actually used.
+
+(c) The recovery experiment is simulated data. The record must give the seed, generating parameters,
+sample dimensions, solver settings, and number of repetitions; its bias and dispersion are findings
+for that design, not for the empirical sample.
+
+(d) The configuration listing is a method schematic. It illustrates the objects and settings a
+configuration carries; it is not an executed result and carries no information about the data.
+
+(e) The pure-equilibrium regions are an exact model classification. The record must state the
+payoffs, information, and tie conventions that define the classification, and distinguish the exact
+regions from any grid approximation drawn from them.
+\par\smallskip\noindent
+\hyperref[ex:ch24:01]{Return to Exercise~24.1 (page~\pageref*{ex:ch24:01}).}
+\end{referenceanswer}
+
+\begin{referenceanswer}{24.2}[The contraction bound and the tolerance that was not achieved]
+(a) Add and subtract $TV^*$, then apply the triangle inequality and the contraction property:
+\[
+\begin{aligned}
+\|V^*-V^\dagger\|_\infty
+&\le \|V^*-TV^*\|_\infty+\|TV^*-TV^\dagger\|_\infty\\
+&\le r_{\text{inner}}+\beta\|V^*-V^\dagger\|_\infty,
+\end{aligned}
+\]
+so $(1-\beta)\|V^*-V^\dagger\|_\infty\le r_{\text{inner}}$ and the stated bound follows.
+
+(b) The requested tolerance is only the stopping rule the caller asked for. If the iteration cap
+ends the solve first, the achieved residual $r_{\text{inner}}$ can exceed $\varepsilon_{\text{inner}}$.
+The bound is a theorem about the achieved residual, so the record must report $r_{\text{inner}}$ and
+the termination reason; reporting $\varepsilon_{\text{inner}}$ would claim an error certificate that
+was never produced.
+
+(c) The two bounds are $\frac{r}{1-\beta_1}$ and $\frac{r}{1-\beta_2}$. Since $\beta_1<\beta_2$,
+$1-\beta_1>1-\beta_2$, so the run with the smaller discount factor supports the tighter claim. The
+ratio of the first bound to the second is $\frac{1-\beta_2}{1-\beta_1}<1$. A moderate discount factor
+amplifies the same residual far less than one close to unity.
+
+(d) The gradient check compares the analytic score with a centered finite difference at a point. It
+measures whether the derivative is implemented correctly, not how far the parameter is from the
+maximizer. A small score discrepancy can move the estimate substantially when the likelihood is flat,
+so bounding parameter error needs the value-error bound plus the curvature or sensitivity of the
+likelihood, as in Chapter~\ref{ch:differentiable-structural}.
+\par\smallskip\noindent
+\hyperref[ex:ch24:02]{Return to Exercise~24.2 (page~\pageref*{ex:ch24:02}).}
+\end{referenceanswer}
+
+\begin{referenceanswer}{24.3}[A bus-model build graph]
+Define raw bus files and the configuration as inputs to a cleaning rule, the resulting panel and model configuration as inputs to estimation, and the saved estimate and solver record as inputs to CCP and table exporters. Use declared dependencies for each rule and retain source hashes. The chapter's actual panel is \codepath{data/ch14/processed/rust_bus_panel.csv}; the canonical model and estimation routines are listed in the \hyperref[repo:ch14]{Chapter~14 repository entry}. Thin scripts can import those routines and export data for the book's TikZ figures.
+
+A clean build deletes regenerable outputs while preserving the archived raw inputs, then reconstructs the panel, estimates, diagnostics, and exhibits in dependency order. Check the 104-bus and 8,156-observation sample contract, estimated transitions, Bellman residual, objective, and output records. Changing the inner tolerance should invalidate estimation and its descendants while leaving raw retrieval and unchanged cleaning intact. A build tool can rerun a larger group when rules intentionally bundle outputs; document that grouping.
+\end{referenceanswer}
+
+\begin{referenceanswer}{24.4}[Manifest verification]
+After a successful build, stream each declared output into SHA-256 and store the full hexadecimal digest alongside its producing script, input and configuration hashes, source version, and UTC run time. Keep a reference manifest separate from the new-run manifest. Verification compares declared fields and reports missing files and mismatches explicitly.
+
+Modify a figure's bytes and verify that its digest changes. Rebuild it from unchanged inputs and compare its numerical data and digest with the archived reference. Byte restoration requires a deterministic renderer and stable metadata; if timestamps or platform-dependent rendering change bytes, preserve that mismatch and use the predeclared numerical or visual comparison as an additional check. Do not overwrite the reference manifest before comparison. Hash agreement verifies file identity; the dependency log establishes which inputs the executed program used.
+\end{referenceanswer}
+
+\begin{referenceanswer}{24.5}[Achieved residual versus the iteration cap]
+(a) The exact fixed point is
+$V^\dagger=(I-\beta P)^{-1}r=(31.3433,\ 34.3284)$.
+
+(b) From $V_0=0$ with requested tolerance $10^{-10}$ and cap $100$, the run ends at the iteration
+cap after $100$ iterations. The achieved residual is $0.0098675$, the error against $V^\dagger$ is
+$0.197351$, and the bound $\frac{r_{\text{inner}}}{1-\beta}$ is $0.197351$; here the bound is essentially
+the actual error.
+
+(c) With requested tolerance $10^{-12}$ and the same cap, the run again stops at $100$ iterations
+with the identical residual, returned value, and error. A tighter request cannot tighten a solve
+that ends at the cap. The numerical record should report the achieved residual and the termination
+reason, not the requested tolerance.
+
+(d) With requested tolerance $10^{-8}$ and cap $5000$, the run terminates on tolerance after $371$
+iterations. The achieved residual is $9.0637\times10^{-9}$, the error is $1.81274\times10^{-7}$, and
+the bound is $1.81274\times10^{-7}$.
+
+(e) Two starts at sup-norm distance $1.4064$ come after $20$ iterations to a distance ratio of
+$0.09744$, below $\beta^{20}=0.35849$. The largest ratio over the twenty steps relative to its
+discount bound is $0.7163$, so the contraction inequality holds throughout.
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Exact model calculation).} The two-state contraction uses
+seed $20262701$ for the random starting function; value iteration is otherwise deterministic. The fallback script and its retained output are listed in the
+\hyperref[repo:ch24]{Chapter~24 repository entry}, which remains canonical.
+\par\endgroup
+\par\smallskip\noindent
+\hyperref[ex:ch24:05]{Return to Exercise~24.5 (page~\pageref*{ex:ch24:05}).}
+\end{referenceanswer}
+
+\begin{referenceanswer}{24.6}[README and entry point]
+Write the README from the executed package: identify the archived raw bus source, exact extract definition, cleaning rules, panel dimensions, and transition construction. Record operating system, language runtime, exact dependency versions, numerical backend, and hardware relevant to timing. State a measured full-run time and distinguish a small demonstration from the full calculation.
+
+Map each table and figure to its actual script, inputs, outputs, and diagnostic record. Give a single entry-point command plus the required working directory and environment setup. For the chapter's estimates state $\beta=0.9999$, the 90-state mileage discretization, cost convention, starting values, tolerances, and bus-level uncertainty procedure. Test the instructions in a clean environment and record what was executed. The data-access and rights statements must describe the actual distributed files; copy no generic assertion from an unrelated package.
+\end{referenceanswer}
+
+\begin{referenceanswer}{24.7}[An independent replication attempt]
+Select a paper with an accessible package, record its title, primary publication link, package version, access date, and hashes, then choose a named main exhibit. Follow its README in a clean environment and keep the commands and unedited logs. Trace the exhibit through raw inputs, processing, model solution, estimation, uncertainty, and rendering.
+
+Report separately the documented environment, actual data access, execution status, numerical agreement, and available solver records. Compare the published and reproduced objects with declared rounding and tolerances. For a failed stage, identify the first missing input, dependency, command, or numerical condition and the information needed to resolve it. If access or computational cost limits the attempt, record the last executed stage and the exact downstream objects not reached. The answer is the audit evidence for the selected package; the exercise supplies no universal pass or failure outcome.
+\end{referenceanswer}
+
+\begin{referenceanswer}{24.8}[An acceptance procedure for a structural package]
+(a) Byte identity compares the SHA-256 digest of each declared output with the archived manifest; it
+requires a deterministic renderer, pinned environment, and stable file metadata. Numerical agreement
+compares estimates and figure data against a declared tolerance with a predeclared comparison rule;
+it requires the tolerance, the sequence of numerical operations, and the comparison code to be in
+the package. Byte identity is the stronger claim and is appropriate only where output bytes are
+deterministic; otherwise the numerical criterion must be stated before the run.
+
+(b) One exhibit-map entry: Table~2 (parameter estimates) is generated by the estimation program,
+consumes the cleaned estimation sample and the estimation configuration, writes the \LaTeX\ table,
+and points to the convergence diagnostics, tolerance records, and the model definition separate from
+estimation.
+
+(c) The environment record must name the operating system, the exact language runtime, exact
+package versions, the numerical backend or compiler and its version, and any hardware-sensitive
+settings; for containerized packages it records the immutable image digest. A version range such as
+\codepath{numpy>=1.20} is a reproducibility risk and is not an exact environment record.
+
+(d) For restricted data the package states the restriction in its data statement, identifies the
+exact files and applicable terms, and gives a verification path: who may check the actual results and
+under what access conditions. The disclosure must contain enough source detail for an editor or
+referee to assess reliability; a synthetic file tests interfaces but does not substitute for the
+verification route.
+
+(e) The procedure rejects the package when a number in the paper has no producing program, when the
+package cannot run from a clean state on the documented environment, when a declared output is
+missing or fails the predeclared comparison, when an output hash mismatch has no documented
+explanation, when raw inputs cannot be obtained or verified as documented, or when only synthetic
+data are offered in place of a verification route under an access restriction. A byte mismatch
+explained by recorded metadata with numerical agreement inside tolerance is recorded as a warning,
+not a rejection, when the package predeclares that criterion.
+\par\smallskip\noindent
+\hyperref[ex:ch24:08]{Return to Exercise~24.8 (page~\pageref*{ex:ch24:08}).}
+\end{referenceanswer}
+
+\answerexerciseslink{24}

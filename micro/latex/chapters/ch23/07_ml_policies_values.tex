@@ -1,0 +1,68 @@
+\section{Learned decision rules and reference-model validation}
+\label{sec:ch26-ml-policies-values}
+\label{sec:ch26-validation}
+\label{sec:ch26-what-established}
+
+A network can approximate the household saving policy or value function directly. This moves the approximation inside the economic calculation. Budget feasibility, Euler or Bellman residuals, distribution propagation and market clearing then become part of validating the learned solution.
+
+
+In a standard discrete-time dynamic programming problem, the value function satisfies
+\begin{equation}
+    V(s; \theta) = \max_a \bigl\{ \underbrace{u(s, a; \theta)}_{\text{current payoff}} + \underbrace{\beta \E[V(s'; \theta) \mid s, a]}_{\text{continuation payoff}} \bigr\},
+\end{equation}
+where $s$ is the state vector, $a$ is the action, and $\theta$ are structural parameters.
+Conventional methods represent $V$ on a grid over $s$, which requires $n^d$ grid points
+for a $d$-dimensional state space with $n$ points per dimension. For $d = 10$ and $n = 10$,
+this is $10^{10}$ points, computationally infeasible.
+
+A neural network value function approximation parameterizes $V(s; \theta) \approx V_\psi(s; \theta)$
+where $\psi$ are the network weights. The network is trained to satisfy the Bellman equation
+approximately, by minimizing the Bellman residual
+\begin{equation}
+    \mathcal{L}(\psi) = \E_s \left\|
+        V_\psi(s; \theta) - \max_a \bigl\{u(s,a;\theta) + \beta \E[V_\psi(s';\theta) \mid s, a]\bigr\}
+    \right\|^2.
+\end{equation}
+Training iterates between evaluating the right-hand side of the Bellman equation using
+the current network $V_\psi$ and updating $\psi$ to reduce the residual, in the spirit
+of fitted value iteration.
+
+
+\citet{MaliarMaliarWinant2021} develop a deep learning framework for solving heterogeneous-agent
+models with aggregate shocks. Their approach represents the policy function
+$a(s; \theta) \approx a_\psi(s; \theta)$ as a neural network and trains it by minimizing
+the Euler equation residuals on a distribution of simulated states. Policy networks permit batched evaluation and training and can avoid a full tensor grid. Runtime and accuracy depend on the architecture, hardware, training distribution and state coverage; extrapolation to arbitrary states is not certified.
+
+For estimation, compare actual solution residuals and end-to-end costs with the reference grid method before asserting a speedup or feasibility of posterior inference.
+
+
+Deep reinforcement learning (deep RL) provides an alternative algorithmic framework
+for computing policies in high-dimensional state spaces. Policy gradient methods such
+as proximal policy optimization (PPO) directly optimize the expected cumulative utility
+by gradient ascent on the policy network parameters. For structural estimation, deep RL
+is useful as a solver for the inner optimization problem in models where the researcher
+needs the optimal policy at many parameter values during outer estimation.
+
+Once the neural policy $a_\psi(s; \theta)$
+is computed for a given $\theta$, the researcher can simulate the model to compute
+model-implied moments and compare them to data. The surrogate for the moment function
+$f(\theta)$ is then the composition of the neural policy, the simulation, and the moment
+calculation. Differentiating through the policy network with the fixed-point methods of
+Section~\ref{sec:ch25-fixed-points} provides gradient information for the outer estimator.
+
+
+\citet{RackauckasEtAl2020} introduce the universal differential equation (UDE)
+framework, in which unknown components of a structural model are parameterized by
+neural networks while known components retain their specified equations. Equilibrium, boundary, and market-clearing restrictions enter through the stated parameterization or residual equations. In a
+continuous-time HA model, the Kolmogorov forward equation governing the evolution
+of the wealth distribution has a specified analytical form conditional on the saving policy. The saving function can be parameterized
+as a neural network. A UDE implementation can encode some structure in the equations and train other restrictions through residuals. Check its constraints, numerical solution, and approximation errors against the stated equilibrium equations.
+
+For structural estimation, UDEs allow the researcher to impose known structural
+restrictions (budget constraints, first-order conditions, market clearing) while
+flexibly approximating components that are difficult to compute analytically. The
+estimated neural network components can be inspected to assess whether the data are
+consistent with additional restrictions implied by economic theory.
+
+
+Networks can still require substantial training when the state's effective dimension is high. Economic sufficient-statistic arguments sometimes reduce the individual decision state even when the aggregate state is large. Principal components of simulated histories offer another projection. Discarded directions must be checked for their effect on policy and equilibrium, particularly along counterfactual paths outside those histories.

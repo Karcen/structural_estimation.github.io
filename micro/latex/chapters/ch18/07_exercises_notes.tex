@@ -1,0 +1,115 @@
+\section{Exercises}
+\label{exercises:ch18}
+\label{sec:ch21-exercises-notes}
+
+The numerical inputs below define teaching economies, not estimates of the NAFTA episode.
+
+\subsection*{Concepts}
+
+\begin{exercise}[Closure choices in the two-sector trade model]
+\label{ex:ch18:01}
+Section~\ref{sec:ch21-trade-application} closes a two-sector economy. For each item, state which
+market or account it closes and what the calculation loses without it: (a) the services-price
+normalization $p_S=1$; (b) the zero-profit conditions
+\eqref{eq:ge-trade-zero-profit-M}--\eqref{eq:ge-trade-zero-profit-S}; (c) the factor-clearing
+conditions \eqref{eq:ge-trade-labor-clearing}--\eqref{eq:ge-trade-capital-clearing}; (d) trade
+balance and the allocation of tariff revenue. Then explain why holding the wage fixed instead of
+closing the labor market changes the household incidence of a tariff change.
+\end{exercise}
+
+\subsection*{Algebra and identification}
+
+\begin{exercise}[Verify Walras's law]
+\label{ex:ch18:02}
+Consider a two-good exchange economy with two households. Household 1 has endowment $\omega^1 = (2, 1)$ and utility $U^1 = c_1^{\frac{1}{2}} c_2^{\frac{1}{2}}$. Household 2 has endowment $\omega^2 = (1, 2)$ and utility $U^2 = c_1^{\frac{1}{3}} c_2^{\frac{2}{3}}$.
+\begin{enumerate}[label=(\alph*)]
+    \item Derive the demand functions $c^h(p_1, p_2)$ for each household.
+    \item Compute the excess demand functions $z_g(p_1, p_2)$ for $g = 1, 2$.
+    \item Verify that $p_1 z_1(p) + p_2 z_2(p) = 0$ for all $(p_1, p_2) > 0$.
+    \item Set $p_2 = 1$ (numeraire) and find the equilibrium price $p_1^*$ by solving $z_1(p_1, 1) = 0$. Verify that $z_2(p_1^*, 1) = 0$ also holds.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Calibrate a two-sector GE model to a SAM]
+\label{ex:ch18:03}
+You are given the following benchmark data for a two-sector economy (manufacturing $M$, services $S$) in a benchmark year. The social accounting matrix shows: manufacturing pays \$30 in wages and \$20 in capital income; services pays \$40 in wages and \$10 in capital income. The single representative household earns \$70 in wages and \$30 in capital income, and spends 50\% on each good. Assume a closed economy without government, intermediate inputs or trade, unit sector productivities, and factor endowments $\bar L=70$, $\bar K=30$. Each sector has sales of \$50.
+\begin{enumerate}[label=(\alph*)]
+    \item Assume Cobb-Douglas production in each sector: $Y_s = K_s^{\alpha_s} L_s^{1-\alpha_s}$. Use the SAM to calibrate $\alpha_M$ and $\alpha_S$.
+    \item Set the wage equal to 1 (numeraire) and infer the benchmark capital rental rate $r^0$, goods prices $p_M^0$ and $p_S^0$, and output levels $Y_M^0$ and $Y_S^0$.
+    \item Assume Cobb-Douglas utility $U = C_M^\beta C_S^{1-\beta}$. Use household expenditure shares to calibrate $\beta$.
+    \item Write the market-clearing conditions and verify that your calibrated parameters produce $z_g = 0$ at the benchmark prices and quantities.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Cost shares and Stolper--Samuelson signs]\label{ex:ch18:04}
+Let $\theta_{fs}$ be factor $f$'s cost share in sector $s$ and $\hat x$ a proportional change; the
+zero-profit system \eqref{eq:ge-trade-ss} holds with the services price fixed. (a) Using
+$\theta_{LM}=1-\theta_{KM}$ and $\theta_{LS}=1-\theta_{KS}$, reproduce
+$\Delta=\theta_{KM}-\theta_{KS}$ and the solutions for $\hat r$ and $\hat w$. (b) Show that if
+manufacturing is capital intensive, a fall in $p_M$ implies $\hat r<\hat p_M<0<\hat w$.
+(c) Show that if $\theta_{KM}<\theta_{KS}$, the sign of $\Delta$ and of both factor-price changes
+reverses. (d) Explain why the same price variation is then consistent with either factor-intensity
+ranking, and state the additional data that would identify the ranking.
+\end{exercise}
+
+\subsection*{Computation}
+
+\begin{exercise}[Compute welfare effects of a tariff]
+\label{ex:ch18:05}
+Extend the trade application of Section \ref{sec:ch21-trade-application} with the following parameter values: $\alpha_M = 0.6$, $\alpha_S = 0.3$, $\sigma_M = \sigma_S = 1$ (Cobb-Douglas), $\beta = 0.4$, $\bar{L} = \bar{K} = 1$. The world manufacturing price is $p_M^*=1$ and the domestic tariff price is $p_M^0=1.2$. Before computing a quantitative equilibrium, specify the services-price/trade closure, household ownership, tariff-revenue rebates, and trade balance. Check the sectors active in each equilibrium. If the tariff change crosses a specialization boundary, solve the appropriate corner instead of imposing both zero-profit equalities; these closure choices affect the welfare amounts.
+\begin{enumerate}[label=(\alph*)]
+    \item Solve the benchmark equilibrium with $p_M^0 = 1.2$. Report factor prices $(w^0, r^0)$, sectoral employment shares, and household incomes.
+    \item Simulate liberalization by setting $p_M^1 = 1.0$. Solve the new equilibrium. Report $(w^1, r^1)$.
+    \item Compute the equivalent variation $EV^W$ and $EV^K$ for worker and capitalist households. Who gains and who loses? By how much, as a fraction of benchmark income?
+    \item How do the results change if $\alpha_M = 0.2$ (labor-intensive manufacturing)? Explain intuitively why the direction of the Stolper--Samuelson effect now reverses.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Solve the exchange economy by bisection and price adjustment]\label{ex:ch18:06}
+Return to the two-household exchange economy of Exercise~\ref{ex:ch21:02}. (a) With $p_2=1$,
+solve $z_1(p_1,1)=0$ by bisection; report $p_1^*$, the excess-demand residual, $z_2(p_1^*,1)$ and
+$p\cdot z$. (b) Iterate $p_1^{(k+1)}=p_1^{(k)}+\lambda z_1(p_1^{(k)},1)$ from $p_1^{(0)}=0.5$ and
+$1.5$ for $\lambda\in\{0.05,0.1,0.4\}$; report the iteration count to a $10^{-12}$ change and the
+final price. (c) Normalize the equilibrium to the simplex and evaluate the Scarf map
+\eqref{eq:ge-scarf-map} there and at prices $0.05$ above and below the equilibrium share; report
+each distance from the fixed point. (d) Report the equilibrium allocation and its feasibility
+error.
+\end{exercise}
+
+\begin{exercise}[Compare partial versus general equilibrium multipliers for a labor demand shock]
+\label{ex:ch18:07}
+Consider the calibrated two-sector model from Exercise~\ref{ex:ch21:03}. Suppose the government introduces a wage subsidy in manufacturing that reduces the effective wage paid by manufacturing firms by 10\%.
+\begin{enumerate}[label=(\alph*)]
+    \item \textit{Conditional partial-equilibrium calculation}: hold manufacturing output and the rental rate fixed and derive cost-minimizing labor demand. For Cobb--Douglas technology, show that $L_M^{PE}=L_M^0(1-s)^{-\alpha_M}$. Explain why an unconstrained CRS firm facing a fixed goods price need not have a finite interior factor demand after the subsidy changes unit cost.
+    \item \textit{General equilibrium calculation}: solve the full model with $s = 0.1$. Specify subsidy financing, household income and the goods-market closure. Jointly solve factor prices and employment, verify market clearing, and report the actual GE changes.
+    \item Compute the partial-equilibrium employment multiplier and the general-equilibrium employment multiplier. Define each as the change in total manufacturing employment per dollar of subsidy.
+    \item Determine whether the GE multiplier is smaller for the chosen closure. Explain the actual wage, income, financing and reallocation channels; there is no universal ordering from factor reallocation alone.
+\end{enumerate}
+\end{exercise}
+
+\subsection*{Research design}
+
+\begin{exercise}[Auditing a calibrated policy model]\label{ex:ch18:08}
+A study uses the calibrated two-sector model of Section~\ref{sec:ch21-calibration} to predict the
+employment effect of a 10\% wage subsidy in manufacturing. Design an audit of the calibration:
+(a) which parameters are exactly identified by the SAM, and which require outside evidence or
+additional moments; (b) the moments that would identify the substitution elasticities and the
+independent variation supplying them; (c) how to report sensitivity of the policy conclusion to
+those elasticities and to the closure; (d) one check that would invalidate the benchmark as an
+equilibrium and one that would not.
+\end{exercise}
+
+\chapteranswers{18}
+
+\section{Notes and further reading}
+\label{sec:ch21-notes}
+
+\citet{ArrowDebreu1954} establish competitive equilibrium under explicit assumptions on preferences and technologies. \citet{Debreu1959} develops the axiomatic framework; \citet{MasColellWhinstonGreen1995} connect existence, welfare theorems and expenditure functions. These readings separate existence and uniqueness arguments from the stability of a particular price adjustment process.
+
+The numerical tariff investigation follows the applied-equilibrium approach of \citet{ShovenWhalley1992}: balance the accounts, choose a closure, solve the benchmark and then change a policy. \citet{Scarf1967} develops a constructive fixed-point approximation. For complementarity formulations, \citet{DirkseFerris1995} describe PATH. Solver residuals measure numerical consistency for the supplied equations.
+
+\citet{CaliendoParro2015} study NAFTA in a multi-country, multi-sector model with intermediate inputs and sectoral trade elasticities, a richer architecture than the chapter's two-sector factor-price exercise. \citet{AltigEtAl2001} carry the same accounting discipline into dynamic tax reform, where generations and transition paths change welfare incidence.
+
+For tax design, \citet{Mirrlees1971} derives an optimal income tax under private information. \citet{AtkinsonStiglitz1976} analyze the interaction of direct and indirect taxation, including the separability conditions used in the commodity-tax discussion. \citet{DiamondSaez2011} connect optimal-tax reasoning to empirical elasticities and policy choices.
+
+\citet{GonzalesItoReguant2023} study market integration and renewable investment in Chilean electricity. The indexed dispatch implementation solves a related least-cost allocation problem with thermal and renewable generation, transmission, losses, ramping and a daily hydro budget. Its teaching inputs and exported integration and capacity experiments are recorded separately from the paper's empirical estimates. 

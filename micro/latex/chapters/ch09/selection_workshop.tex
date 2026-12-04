@@ -1,0 +1,105 @@
+With two firms and independent standard normal shocks, the relevant event probabilities can be calculated directly, exposing exactly how much mass selection may reallocate. Let
+\begin{equation}
+ a_i=\Phi(-\kappa_i),\qquad b_i=\Phi(\Delta-\kappa_i),
+ \qquad \mu=\underbrace{(b_1-a_1)(b_2-a_2)}_{\text{multiplicity probability}},
+ \label{eq:ch09-normal-region-mass}
+\end{equation}
+where \(\Phi\) is the standard normal CDF. The quantity \(\mu\) is the probability of the multiplicity rectangle.
+
+In particular, \(a_i\) is the probability that Firm \(i\)'s stand-alone profit is negative, and \(b_i\) is the probability that its profit against an entrant is negative. For shocks that make stand-alone entry optimal and staying out against a rival optimal,
+\[
+ \Prb(-\kappa_i\leq\varepsilon_i\leq\Delta-\kappa_i)
+ =\Phi(\Delta-\kappa_i)-\Phi(-\kappa_i)=b_i-a_i.
+\]
+Independence multiplies these two interval probabilities to give \(\mu\). The symbol \(b_i\) here denotes a CDF value, not the bid used in the preceding auction chapter. The boundaries have probability zero under these continuous shocks.
+
+The probabilities of no entry and joint entry are fixed by unique-equilibrium events:
+\begin{equation}
+ p_{00}=\underbrace{a_1a_2}_{\text{no-entry probability}},\qquad p_{11}=\underbrace{(1-b_1)(1-b_2)}_{\text{joint-entry probability}}.
+ \label{eq:ch09-normal-unique-probabilities}
+\end{equation}
+The lower probabilities for the asymmetric outcomes are
+\begin{align}
+ L_{10}&=\underbrace{(1-a_1)b_2}_{\text{equilibrium membership mass}}-\underbrace{\mu}_{\text{ambiguous selection mass}},
+ \label{eq:ch09-normal-lower10}\\
+ L_{01}&=b_1(1-a_2)-\mu.
+ \label{eq:ch09-normal-lower01}
+\end{align}
+Their upper probabilities are \(U_{10}=L_{10}+\mu\) and \(U_{01}=L_{01}+\mu\). For example, the event that \((1,0)\) is an equilibrium requires \(\varepsilon_1\geq-\kappa_1\) and \(\varepsilon_2\leq\Delta-\kappa_2\), which has probability \((1-a_1)b_2\). Subtracting the rectangle leaves the event on which that equilibrium is unique.
+
+The subtraction can also be written as two disjoint unique-equilibrium regions:
+\[
+ \begin{aligned}
+ L_{10}
+ &=(1-b_1)b_2+(b_1-a_1)a_2\\
+ &=(1-a_1)b_2-(b_1-a_1)(b_2-a_2).
+ \end{aligned}
+\]
+In the first region Firm 1 enters even against a rival, while Firm 2 stays out against Firm 1. In the second, Firm 1 enters only alone and Firm 2 does not enter even alone. This decomposition accounts for all unique \((1,0)\) realizations; exchanging the firm indices gives \(L_{01}\).
+
+These formulas let a reader test the enumerator without relying on another simulation. The unique-event probabilities sum to \(1-\mu\); the remaining mass must be distributed across the two asymmetric outcomes. With a constant selection probability \(\lambda\),
+\begin{equation}
+ p_{10}=L_{10}+\underbrace{\lambda\mu}_{\text{mass selected for Firm 1}},\qquad
+ p_{01}=L_{01}+\underbrace{(1-\lambda)\mu}_{\text{mass selected for Firm 2}}.
+ \label{eq:ch09-normal-selected-probabilities}
+\end{equation}
+The two probabilities cannot be chosen independently. Raising the first by a given amount lowers the second by the same amount.
+
+The general warning about outer regions in \cref{sec:ch09-probability-bounds} remains relevant for richer games. This two-firm model allows a sharper conclusion. Suppose a population probability vector sums to one, agrees with \cref{eq:ch09-normal-unique-probabilities}, and satisfies \(L_{10}\leq p_{10}\leq L_{10}+\mu\). When \(\mu>0\), choose
+\begin{equation}
+ \lambda=\underbrace{\frac{p_{10}-L_{10}}{\mu}}_{\text{Firm 1 selection fraction}}.
+ \label{eq:ch09-implied-selection}
+\end{equation}
+The bound makes \(\lambda\) lie in \([0,1]\), and the adding-up restriction gives \(p_{01}=L_{01}+(1-\lambda)\mu\). A constant rule therefore reproduces the entire probability vector. This construction proves sufficiency for the stated two-firm, one-multiplicity-region model at a given covariate value. If \(\mu=0\), all outcome probabilities are fixed and selection has no role.
+
+With many firms, several overlapping equilibrium sets can occur. A single selection mechanism must allocate mass consistently across them, so separate bounds for individual outcomes may leave infeasible probability vectors. The two-firm construction should not be carried over to those games without checking the joint allocation problem.
+
+Suppose sample frequencies replace the population probabilities in \cref{eq:ch09-implied-selection}. Sampling variation can place the implied \(\widehat\lambda\) below zero or above one even when the parameter vector is correct. Truncating it to the unit interval and reporting a point estimate hides that discrepancy. The unique-outcome frequencies may also differ from their model probabilities. A report should show these deviations and then use an inference procedure that treats sample moments as uncertain.
+
+The indicator of a given outcome has variance \(p_a(x)(1-p_a(x))\) in a covariate group of \(N_x\) independent markets. Its frequency has standard error of order \(N_x^{-\frac{1}{2}}\). The frequencies of different outcomes are negatively correlated because they sum to one. A market bootstrap retains that multinomial dependence by resampling complete market observations. If airport or network shocks induce dependence across routes, the sampling design must preserve the corresponding groups instead.
+
+With common simulation draws, every candidate parameter is evaluated using the same random inputs. The simulated probabilities retain integration error. When a simulated probability is close to a binding inequality, increase the number of draws or use the analytical calculation where available. Refine the parameter grid near accepted-set boundaries. The rectangular mesh is a numerical approximation to the region's shape.
+
+\section{Which policy targets require selection}
+\label{sec:ch09-selection-free-targets}
+\label{sec:ch09-simulated-lab}
+\label{sec:ch09-competition}
+
+
+A policymaker may care about which carrier serves a route, whether any carrier serves it, or how many carriers serve it. These targets use different parts of the correspondence. In the multiplicity rectangle, both admissible profiles contain exactly one carrier. Every admissible selection therefore gives the same entrant count and can assign service to a different carrier.
+
+Consequently, under the stated two-firm game,
+\begin{equation}
+ \Prb(A_1+A_2\geq1)=1-p_{00},\qquad
+ \E[A_1+A_2]=\underbrace{1-p_{00}+p_{11}}_{\text{one per served market plus joint entry}}.
+ \label{eq:ch09-selection-free-service}
+\end{equation}
+
+To see the adding-up step, write the entrant count as \(N_A=A_1+A_2\). Then
+\[
+ \begin{aligned}
+ \Prb(N_A\geq1)&=p_{10}+p_{01}+p_{11}=1-p_{00},\\
+ \E[N_A]&=p_{10}+p_{01}+2p_{11}\\
+ &=(1-p_{00}-p_{11})+2p_{11}=1-p_{00}+p_{11}.
+ \end{aligned}
+\]
+Only the sum of the two asymmetric outcome probabilities enters either target, so reallocating their common multiplicity mass cancels.
+The target can be point identified conditional on the payoff parameters even when the probability that Carrier~1 enters depends on selection. The distinction between parameter identification and target identification in Chapter~\ref{ch:identification} explains the result.
+
+If a subsidy raises \(\kappa_1\) by \(s\), the selection-free probability of service becomes
+\begin{equation}
+ 1-\underbrace{\Phi(-\kappa_1-s)\Phi(-\kappa_2)}_{\text{no-entry probability after subsidy}}.
+ \label{eq:ch09-selection-free-subsidy}
+\end{equation}
+The correspondence must still be recomputed. The allocation of mass between \((1,0)\) and \((0,1)\) does not affect this target. Uncertainty remains about profit indices, shock distributions, network responses, and how a real subsidy enters payoffs.
+
+The probability of no entry depends on both stand-alone profit cutoffs. Under this particular game, strategic rivalry matters only after some firm is willing to enter alone, so changing the competitive effect with fixed indices leaves the probability of any service unchanged. Expected entrant count also uses the joint-entry probability and therefore depends on the duopoly cutoffs. A dataset containing only whether any carrier serves each route would discard this source of information about the competitive effect. The full market-structure record preserves it even when the choice of sole carrier remains unexplained by selection.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{../results/ch09/entry_selection_targets.pdf}
+\caption{\textbf{Method schematic.} Selection changes Carrier~1's entry probability while the probability of any service is constant, for independent normal shocks, \(\kappa=(0.15,-0.05)\), and \(\Delta=0.9\). The horizontal axis is the probability of choosing \((1,0)\) in the multiplicity rectangle. No airline parameters are estimated.}
+\label{fig:ch09-selection-targets}
+\end{figure}
+
+A useful policy report begins by stating which target is requested. It then separates uncertainty over parameters from uncertainty over equilibrium selection. In a many-carrier game, equilibrium sets can contain different numbers of entrants, so even total service can depend on selection. The invariance in \cref{eq:ch09-selection-free-service} follows from the particular two-firm payoff structure and should be checked again when that structure changes.

@@ -1,0 +1,75 @@
+Having checked the reduced equilibrium solution, the archived FRED sample tests whether a small monetary model can describe the joint movements of output growth, inflation and the funds rate before the effective lower-bound episode. A six-parameter conditional fit improves the rate forecast against a training-mean benchmark. It leaves substantial serial dependence in growth and rate innovations and forecasts growth and inflation worse than that benchmark.
+
+The inputs are the official FRED series \href{https://fred.stlouisfed.org/series/GDPC1}{GDPC1}, \href{https://fred.stlouisfed.org/series/GDPDEF}{GDPDEF} and \href{https://fred.stlouisfed.org/series/FEDFUNDS}{FEDFUNDS}, downloaded on 2026-10-02. Real GDP is in billions of chained 2017 dollars at a seasonally adjusted annual rate, the quarterly GDP deflator has base 2017=100, and the monthly funds rate is an annual percentage rate. This is a latest-vintage revised-data snapshot, not an ALFRED real-time vintage of what policymakers knew, and the raw CSVs and SHA-256 hashes are retained with the acquisition manifest. 
+
+The estimation sample contains 92 quarters, 1985Q1--2007Q4, with the preceding 1984Q4 observations supplying the first log difference. Growth is $100\Delta\log Y_t$, inflation is $400\Delta\log P_t$, and the rate observation is the arithmetic mean of the three monthly FEDFUNDS observations in each quarter. The first is measured in quarterly percentage points and the other two in annual percentage points. 
+
+The empirical calculation uses the canonical reduced NK implementation, distinct from the Calvo derivation above and the calibrated RBC example.  Its equilibrium coefficients and shock persistence parameters are fixed at
+\begin{equation}
+ (\sigma,\beta,\kappa,\phi_\pi,\phi_y,\rho_r,\rho_g,\rho_z,\rho_m)
+ =(1,0.99,0.1,1.5,0.5,0.8,0.8,0.9,0.5).
+ \label{eq:fred-fixed-calibration}
+\end{equation}
+Here $g_t$ shifts the IS equation, $z_t$ shifts the Phillips curve and $m_t$ shifts the policy rule. Their innovation standard deviations are estimated; their persistence is not. The canonical QZ solution satisfies the original equilibrium equations, with a maximum residual of $1.11\times10^{-15}$ at this calibration, so the four stable roots and equilibrium residual validate the solution. Identification is assessed over the six parameters varied in the likelihood.
+
+The seven canonical coordinates $(y_t,\pi_t,i_t,g_t,z_t,m_t,i_{t-1})$ are augmented by $y_{t-1}$ so that GDP growth has the correct timing. Let $u_t$ denote these eight coordinates and $T_8,R_8$ the augmented transition and innovation-loading matrices; with $d=(\mu_g,\mu_\pi,\mu_i)^\top$, the observation law is
+\begin{equation}
+ o_t=d+
+ \underbrace{\begin{pmatrix}
+ 100&0&0&0&0&0&0&-100\\
+ 0&400&0&0&0&0&0&0\\
+ 0&0&\frac{400}{\beta}&0&0&0&0&0
+ \end{pmatrix}u_t}_{\text{scaled model observables}}+\eta_t.
+ \label{eq:fred-observation-law}
+\end{equation}
+Structural innovations have covariance $Q=\operatorname{diag}(\sigma_g^2,\sigma_z^2,\sigma_m^2)$, and the independent measurement-error standard deviations are fixed at $(0.02,0.05,0.05)$ percentage points, so $H$ is their squared diagonal; this positive $H$ is an explicit observation-model restriction. The initial state has mean zero and the stationary covariance solving \eqref{eq:ss-lyapunov} for $(T_8,R_8,Q)$, and the filter uses Cholesky solves and a Joseph covariance update.
+
+The optimized coordinates are $(\log\sigma_g,\log\sigma_z,\log\sigma_m,\mu_g,\mu_\pi,\mu_i)$. Three dispersed L-BFGS-B starts reach negative log likelihoods within $1.21\times10^{-11}$ of one another. At the retained solution the log likelihood is $-246.1231$ and the maximum central score component is $1.34\times10^{-4}$ using steps of $2\times10^{-4}$ in those coordinates.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Observed processed teaching extract.} Conditional NK estimates from the archived FRED sample. Shock scales are in model decimal units; measurement means and their standard errors use the observation units stated above.}
+\label{tab:fred-conditional-estimates}
+\begin{tabular}{lrrr}
+\toprule
+Quantity & Estimate & Information SE & Score HAC SE\\
+\midrule
+$\sigma_g$ & 0.00313002 & 0.00023511 & 0.00031144\\
+$\sigma_z$ & 0.00038578 & 0.00002876 & 0.00003923\\
+$\sigma_m$ & 0.00104505 & 0.00008053 & 0.00008828\\
+$\mu_g$ & 0.787536 & 0.007306 & 0.012795\\
+$\mu_\pi$ & 2.671464 & 0.573426 & 0.434696\\
+$\mu_i$ & 5.323590 & 0.653440 & 0.725891\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The information column in Table~\ref{tab:fred-conditional-estimates} inverts a positive definite central-difference observed information matrix and applies the delta method to the shock scales. Its smallest eigenvalue is 1.4546 and its condition number is approximately 13,651 in the chosen optimization coordinates. These are local properties of the six-dimensional conditional likelihood, not evidence that policy or pricing parameters would be well identified if released. The final column uses a Bartlett score covariance with four lags. Halving and doubling the fixed measurement-error standard deviations gives log likelihoods of $-245.6751$ and $-247.8824$, and both sensitivity fits and their changed shock scales are retained in the result manifest.
+
+Cholesky-standardized innovation lag-one correlations are 0.694 for growth, $-0.148$ for inflation and 0.379 for the funds rate. The eight-lag Ljung--Box statistics are 161.27, 14.90 and 67.05, with unadjusted chi-square reference probabilities of approximately $8.7\times10^{-31}$, 0.061 and $1.9\times10^{-11}$; these are diagnostic references, not exact finite-sample tests after parameter fitting. Growth and rate innovations retain clear serial dependence, and the inflation Jarque--Bera reference probability of about 0.0031 points to a poor Gaussian innovation approximation.
+
+For a separate forecast check, the program fits only 1985Q1--2004Q4 and evaluates the twelve 2005Q1--2007Q4 observations. Parameter estimation uses the training sample. Each one-step forecast conditions on the earlier holdout observations through the filter update. The comparison forecast is the training-sample mean, and all RMSEs use the same observed units within each row.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Observed processed teaching extract.} Sequential holdout forecast errors, 2005Q1--2007Q4. A ratio above one means that the conditional NK forecast is worse than the training-mean forecast.}
+\label{tab:fred-holdout}
+\begin{tabular}{lrrr}
+\toprule
+Observable & NK RMSE & Mean RMSE & Ratio\\
+\midrule
+GDP growth & 0.549245 & 0.363888 & 1.5094\\
+Inflation & 0.956015 & 0.850719 & 1.1238\\
+Funds rate & 0.171425 & 1.234377 & 0.1389\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../results/ch22/fred_relative_rmse.pdf}
+\caption{\textbf{Observed processed teaching extract.} Sequential one-quarter forecast RMSE relative to the corresponding training-mean benchmark in 2005Q1--2007Q4. The dashed line marks equal RMSE; values above it indicate worse forecasts. Each ratio uses the same observable and twelve holdout quarters. Fitted shock scales and measurement offsets use only 1985Q1--2004Q4 under the declared fixed coefficients.}
+\label{fig:fred-relative-rmse}
+\end{figure}
+
+A new download defines a new data version, not a reproduction of the archived 2026-10-02 results. 

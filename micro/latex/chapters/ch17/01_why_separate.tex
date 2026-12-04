@@ -1,0 +1,24 @@
+\section{Equilibrium multiplicity and observable restrictions}
+\label{sec:ch20-why-separate}
+\label{sec:ch20-correspondence}
+
+In a strategic entry game, two firms can face the same realized market payoffs and each prefer to operate as a monopolist rather than stay out or share the market. Whenever the payoff restrictions support more than one equilibrium configuration for a single shock realization, equilibrium multiplicity enters estimation directly: instruments that address latent payoff endogeneity do not, by themselves, determine which equilibrium is played. Consequently, even an arbitrarily large sample can leave structural parameters only partially identified if the equilibrium selection mechanism remains unrestricted.
+
+The simplest example is a symmetric binary entry game\idx{entry game} with two potential entrants. Each firm
+$i \in \{1, 2\}$ chooses to enter ($a_i = 1$) or stay out ($a_i = 0$). Firm $i$'s profit from
+entering is:
+
+\begin{equation}
+  \label{eq:ch20-profit}
+  \pi_i(a_i, a_{-i}) = \underbrace{\alpha}_{\text{standalone return}} - \underbrace{\beta a_{-i}}_{\text{competition cost}} + \underbrace{\epsilon_i}_{\text{payoff shock}},
+\end{equation}
+
+where $\beta>0$ measures the competitive effect and the iid payoff shocks have CDF $F$. Both firms observe the realized payoffs in the complete-information game; the econometrician does not. Each firm's pure-strategy action must be a best response to its rival. The sign of the realized standalone profit $\alpha+\epsilon_i$ governs entry.
+
+For zero realized shocks, $\alpha>\beta$ yields $(1,1)$ and $\alpha<0$ yields $(0,0)$. When $0<\alpha<\beta$, both $(1,0)$ and $(0,1)$ are equilibria, while $(0,0)$ is not: either firm profits by entering alone. With nonzero shocks the payoff threshold regions below give the relevant regions.
+
+Selection affects observables according to how they vary across equilibria. In this substitutes game the only positive-probability multiplicity is between the two asymmetric outcomes, both with one entrant. Hence the entry count is selection invariant. A likelihood for entrant identity needs a selection model; a likelihood for the count can use its exact probability. Observing the count alone may still fail to identify all payoff parameters because its parameter-to-distribution map can be noninjective.
+
+In more general games, distinct equilibria can imply different counts or other observables. The model then needs a selection rule to assign a distribution, or restrictions that describe all feasible distributions. Point identification\idx{identification} then requires an injective parameter-to-observation map.
+
+A specified selection rule can assign equal probability to available equilibria or select the outcome with highest joint profits. It supplies an observable distribution whose injectivity still has to be established, and its empirical implications become part of the model. Leaving selection unrestricted instead admits every parameter value consistent with the observations under an admissible rule. The set-identified approach of \citet{Tamer2003} retains that ambiguity in the estimate.

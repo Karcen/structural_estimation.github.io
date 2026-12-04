@@ -1,0 +1,87 @@
+\section{Chapter 03: Growth and dynamic optimization}\label{answers:ch03}
+\begin{referenceanswer}{03.1}
+Let $G=g_Ag_L$ and $d=G-1+\delta>0$. The positive normalized stationary stock solves $Gk=(1-\delta)k+sk^\alpha$, so $dk=sk^\alpha$. Division by positive $k^\alpha$ and raising to the positive power $\frac{1}{1-\alpha}$ gives
+\[
+ k^*=\left(\frac{s}{d}\right)^{\frac{1}{1-\alpha}},\qquad
+ y^*=\left(\frac{s}{d}\right)^{\frac{\alpha}{1-\alpha}}.
+\]
+The saving elasticity of output is $\frac{\alpha}{1-\alpha}$, obtained by differentiating $\log y^*$ with respect to $\log s$ at fixed growth and depreciation. The transition derivative is $T'(k)=\frac{1-\delta+s\alpha k^{\alpha-1}}{G}$. Substituting the stationary restriction yields $\lambda=\frac{1-\delta+\alpha d}{G}\in(0,1)$.
+
+Steady-state consumption per effective worker is $(1-s)y^*$. Differentiation gives $\frac{d\log c^*}{ds}=-\frac{1}{1-s}+\frac{\alpha}{(1-\alpha)s}$. Putting these terms over a positive common denominator shows that its sign is the sign of $\alpha-s$. Saving raises sustainable consumption below the golden-rule share, leaves it locally unchanged at that share, and reduces it above the share. Current consumption falls at the date of any increase in saving because current capital and output are predetermined. Lifetime welfare evaluates the initial consumption cost and the subsequent path under the stated preferences.
+\end{referenceanswer}
+\begin{referenceanswer}{03.2}
+At the terminal date $T$, remaining capital has no bequest or later productive value. Monotonicity of utility therefore gives $k_{T+1}=0$ and $c_T=Ak_T^\alpha$. At the preceding date the household chooses $k_T$ to maximize
+\[
+ \log(Ak_{T-1}^\alpha-k_T)+\beta\log(Ak_T^\alpha).
+\]
+The choice is interior for positive inherited capital, $A>0$, and $\alpha\beta>0$. Its derivative is $-\frac{1}{Ak_{T-1}^\alpha-k_T}+\frac{\alpha\beta}{k_T}$ and its second derivative is negative. The unique optimum satisfies $k_T=\alpha\beta(Ak_{T-1}^\alpha-k_T)$, giving a saving fraction $\frac{\alpha\beta}{1+\alpha\beta}$.
+
+In the infinite-horizon economy the saving fraction is $\alpha\beta$. Since $1+\alpha\beta>1$, the penultimate finite-horizon fraction is smaller. Capital installed there supports only terminal consumption. In the infinite horizon it supports the entire sequence of later production and saving. This is an economic terminal-value difference, so a finite numerical horizon that imposes liquidation studies a different endpoint incentive. An approximation to the infinite economy can append a continuation value or place the terminal boundary sufficiently far into a verified stationary tail. Extending the horizon and inspecting early allocations assesses the influence of that approximation separately from the solver's equation residual.
+\end{referenceanswer}
+\begin{referenceanswer}{03.3}
+The guessed Bellman objective is $\log(Ak^\alpha-k')+\beta a+\beta b\log k'$. For positive $b$, its strictly concave optimum has $q=\frac{k'}{Ak^\alpha}=\frac{\beta b}{1+\beta b}$. Substitution gives a log-capital coefficient $\alpha(1+\beta b)$. Matching it to $b$ yields $b=\frac{\alpha}{1-\alpha\beta}$ and hence $q=\alpha\beta$.
+
+The constant terms give
+\[
+ (1-\beta)a=\log[(1-\alpha\beta)A]
+ +\beta b\log(\alpha\beta A).
+\]
+Every coefficient of the Bellman equation therefore matches at every positive stock. Strict concavity verifies the maximizing action. The associated transversality check is supplied in Exercise~\ref{ex:03-5}. Stationary capital solves $k^*=\alpha\beta A(k^*)^\alpha$, giving $k^*=(\alpha\beta A)^{\frac{1}{1-\alpha}}$. Subtracting the stationary log law from the dynamic log law gives $\log(\frac{k_{t+1}}{k^*})=\alpha\log(\frac{k_t}{k^*})$ exactly.
+
+An observation of the saving fraction identifies the product $\alpha\beta$ within this benchmark. For every admissible factorization of that product, the same current saving share is obtained. Production-factor evidence or transition dynamics can add information about $\alpha$; the saving fraction can then discipline $\beta$. The log-utility, full-depreciation model therefore supplies a product restriction; production-factor or transition evidence supplies the additional restriction separating its factors.
+\end{referenceanswer}
+\begin{referenceanswer}{03.4}
+Use labor-augmenting efficiency and fixed population. Divide the original resource constraint by $A_t$, remembering that $k_{t+1}=A_{t+1}\widetilde k_{t+1}=g_AA_t\widetilde k_{t+1}$. The result is
+\[
+ \widetilde c_t+g_A\widetilde k_{t+1}
+ =\widetilde k_t^\alpha+(1-\delta)\widetilde k_t.
+\]
+For CRRA utility with $\sigma\ne1$, the consumption-dependent term in the original objective is proportional to $\beta^tA_t^{1-\sigma}\widetilde c_t^{1-\sigma}$. Substitution of $A_t=A_0g_A^t$ gives effective discount factor $\widetilde\beta=\beta g_A^{1-\sigma}$. The additive utility normalization is independent of the allocation. Appropriate finiteness and the transformed discount restriction are needed for the normalized optimization problem.
+
+On balanced growth, original consumption grows by $g_A$. Its Euler equation is $1=\beta g_A^{-\sigma}R^*$, so $R^*=\frac{g_A^\sigma}{\beta}$. At $g_A=1$, this reduces to $R^*=\frac{1}{\beta}$ and places no restriction on curvature $\sigma$. A stationary return therefore identifies patience within the deterministic undistorted benchmark and leaves curvature unidentified from that condition. If positive growth is observed, the same condition identifies a combination of patience and curvature. Return or growth variation, correctly specified expectations, or external preference information is required to separate them. Omitting the growth factor in normalized feasibility would change the opportunity cost and fail to reproduce the original Euler equation.
+\end{referenceanswer}
+\begin{referenceanswer}{03.5}
+Let $x_t=\log k_t$ and $a=\log(\alpha\beta A)$. The exact saving policy gives $x_{t+1}=a+\alpha x_t$. Repeated substitution yields
+\[
+ x_t=\alpha^t x_0+\frac{1-\alpha^t}{1-\alpha}a
+ =x^*+\alpha^t(x_0-x^*),\qquad x^*=\frac{a}{1-\alpha}.
+\]
+Exponentiating recovers the full capital path. Consumption is $c_t=(1-\alpha\beta)Ak_t^\alpha$, so its logarithm is the corresponding constant plus $\alpha x_t$. Its deviation from stationary log consumption is $\alpha^{t+1}(x_0-x^*)$.
+
+For a nonzero initial log deviation, halving its magnitude requires $\alpha^h=\frac{1}{2}$, giving $h=\frac{\log(\frac12)}{\log\alpha}$. This is a real-valued horizon in model periods; the first integer period attaining at least a halving is its ceiling. Since $0<\alpha<1$, convergence is monotone in log capital from either side of the stationary stock.
+
+Finally, the policy and consumption share give $\frac{k_{t+1}}{c_t}=\frac{\alpha\beta}{1-\alpha\beta}$. Thus $\beta^tu'(c_t)k_{t+1}=\beta^t\frac{\alpha\beta}{1-\alpha\beta}\to0$ under log utility and $0<\beta<1$. The limiting condition completes the explicit verification of the candidate path. Its equality holds for every positive inherited stock in the benchmark and provides a direct numerical certificate independent of the finite-grid Bellman iteration.
+\end{referenceanswer}
+\begin{referenceanswer}{03.6}
+With a rental-income tax and no depreciation deduction, the stationary private return condition is $1=\beta[1-\delta+(1-\tau_k)\alpha A(k^*)^{\alpha-1}]$. Rearranging gives
+\[
+ k^*=\left[\frac{(1-\tau_k)\alpha A}{\beta^{-1}-1+\delta}\right]^{\frac{1}{1-\alpha}}.
+\]
+Its elasticity with respect to $1-\tau_k$ is $\frac{1}{1-\alpha}$, holding the other primitives fixed. The aggregate tax rebate cancels from the resource constraint and remains relevant for household income. The private return retains the marginal tax wedge after the rebate cancels from aggregate resources.
+
+A tax on net income produces gross return $1+(1-\tau_k)[f'(k')-\delta]$. Its depreciation term is multiplied by the after-tax share, reflecting deduction of depreciation from taxable income. The two tax definitions imply different stationary restrictions for the same numerical statutory rate. Their comparison requires an explicit tax-base mapping.
+
+If a fitted model omits the tax and uses the observed stationary stock with an untaxed Euler equation, its implied discount factor is $\widehat\beta=\frac{1}{1-\delta+f'(k^*)}$. For a positive rental-income tax and positive marginal product, this is below the true $\beta$ satisfying the after-tax condition. The model attributes part of the depressed saving incentive to impatience. More observations of the same stationary stock sharpen that conditional fit without identifying the omitted wedge. Tax records and pre-tax factor prices supply distinct restrictions on the opportunity set.
+\end{referenceanswer}
+\begin{referenceanswer}{03.7}
+The present-value Hamiltonian is $e^{-\rho t}u(c)+p[f(k)-\delta k-c]$. Its control condition is $p=e^{-\rho t}u'(c)$, and its costate equation is $\dot p=-p[f'(k)-\delta]$. Set $\lambda=e^{\rho t}p$ and apply the product rule:
+\[
+ \dot\lambda=\rho e^{\rho t}p+e^{\rho t}\dot p
+ =[\rho+\delta-f'(k)]\lambda.
+\]
+Under CRRA preferences, $\lambda=c^{-\sigma}$, so $\frac{\dot\lambda}{\lambda}=-\sigma\frac{\dot c}{c}$. Equating the expressions yields $\frac{\dot c}{c}=\frac{f'(k)-\delta-\rho}{\sigma}$.
+
+At the interior steady state $f'(k^*)=\delta+\rho$ and $c^*=f(k^*)-\delta k^*$. The Jacobian of $(\dot k,\dot c)$ is
+\[
+ J=\begin{pmatrix}\rho&-1\\\frac{c^*f''(k^*)}{\sigma}&0\end{pmatrix}.
+\]
+Its determinant is $\frac{c^*f''(k^*)}{\sigma}<0$ for positive consumption and curvature. Two real eigenvalues have a negative product, so one is negative and one is positive. Exactly one local direction converges forward in time. Inherited capital locates the initial vertical line, and consumption must be chosen to lie on the stable path selected by the terminal condition. The costate transformation's impatience term is necessary for both the steady-state return and this Jacobian.
+\end{referenceanswer}
+\begin{referenceanswer}{03.8}
+The exact scalar solution is $x(t+h)=e^{-ah}x(t)$. Its transition coefficient lies strictly between zero and one for $a,h>0$, so every positive interval preserves monotone decay. A forward step has coefficient $1-ah$. Asymptotic stability requires $|1-ah|<1$, equivalent to $0<ah<2$. For $1<ah<2$ it converges with alternating signs, and for $ah\geq2$ it fails to decay. The sign alternation is a numerical effect absent from the exact scalar solution.
+
+An implicit step satisfies $x_{j+1}=x_j-ahx_{j+1}$, giving coefficient $\frac{1}{1+ah}\in(0,1)$. It is stable for every positive step. Quantitative accuracy of its decay rate is assessed by step refinement. Numerical stability and quantitative accuracy are distinct properties.
+
+In the Ramsey system, an integrator propagates a supplied pair of initial capital and consumption. The economic problem supplies only inherited capital and a terminal optimality condition. The free initial consumption must select the stable branch. A stable numerical integrator can faithfully propagate a trajectory with an economically wrong initial consumption, leading to depletion or excess accumulation. Shooting or a boundary-value method must determine that initial choice using the economic terminal condition. Refining the integration step then assesses numerical accuracy conditional on the selected path.
+\end{referenceanswer}
+\answerexerciseslink{03}

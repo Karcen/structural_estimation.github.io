@@ -1,0 +1,20 @@
+The FRED parameter table consumes a filtered likelihood; that likelihood consumes transformed observations and a solved NK model; the observations consume three archived series. Representing these dependencies as a directed acyclic graph\idx{directed acyclic graph} makes the order executable and exposes inputs that would otherwise exist only in the author's memory.
+
+The graph begins with immutable source files and ends with reported exhibits.
+
+Raw files remain as downloaded or received, with source URL or application identifier, access date and SHA-256 hash. Cleaning, merging and reshaping programs turn them into processed files, whose parents are the inputs and scripts and whose children are the estimators that consume them. A script specifies its inputs and outputs explicitly. Parameter vectors, convergence logs and simulation draws are intermediate outputs when later programs consume them; the tables and figures reported in the paper are terminal nodes.
+
+A \LaTeX\ build makes the paper PDF another terminal node, consuming the text sources and final exhibit files. The same entry point can then regenerate the text, tables and figures through the documented dependencies.
+
+In this project, the English book, the full English manuscript reader, and the English and Chinese learning routes are downstream outputs of the same source and numerical records. The editable companion index supplies chapter resources; the widget exporter supplies common numerical fixtures; the reader generator consumes the current manuscript, reference labels, and figure triplets. Localized course sources supply the corresponding explanations and controls. Rebuilding the PDF alone leaves these readers stale. Appendix~\ref{app:reproducibility} records the generation commands and the local browser checks that verify both language routes.
+
+Make, Snakemake, and DVC offer different ways to record or execute these dependencies. Appendix~\ref{app:workflow-tools} gives optional examples alongside the repository's generation commands.
+
+A data cleaning script that reads a file not listed among its inputs has a hidden
+dependency. So does a figure script that depends on an intermediate output not tracked
+by the build system. Hidden dependencies mean
+the DAG is incomplete, and an incomplete DAG cannot be reliably re-executed.
+
+Inputs and outputs should be supplied by configuration or command-line arguments. Hardcoded absolute paths, undocumented working-directory conventions and runtime-selected output locations conceal dependencies; making those paths explicit allows the build system to track them.
+
+Cheap intermediate outputs can be regenerated. A calculation that takes days is better retained as a hash-recorded checkpoint in the manifest of Section~\ref{sec:ch27-manifest-version}. The build graph then distinguishes quick verification from expensive work that needs repeating when its inputs change.

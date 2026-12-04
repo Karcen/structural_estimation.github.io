@@ -1,0 +1,81 @@
+\section{Chapter 14: Nonlinear filtering and particle methods}\label{answers:ch14}
+\begin{referenceanswer}{14.1}
+The proposal must cover every path region with positive target mass. This coverage makes the target-to-proposal ratio defined wherever the target assigns positive mass. For the bootstrap proposal, the transition support matches by construction when the same economic transition is used in target and proposal. A guided approximation can need an explicit mixture component to preserve support.
+
+The unnormalized target path density is $\pi_0(x_0)\prod_{j=1}^tf(x_j\mid x_{j-1})g(y_j\mid x_j)$. Extending the previous proposal path with $q(x_t\mid x_{t-1},y_t)$ multiplies the previous target-to-proposal ratio by $\frac{f(x_t\mid x_{t-1})g(y_t\mid x_t)}{q(x_t\mid x_{t-1},y_t)}$. Using previous normalized weights gives the expression in the chapter. For $q=f$, the transition terms cancel. An observation-guided proposal draws plausible states more often; its denominator compensates for that oversampling. Omitting the denominator applies the observation information through both proposal frequency and weight, changing the distribution being approximated.
+
+The previous normalized weight in the recursion represents the accumulated past likelihood information. After resampling, ancestors are equally weighted under the corresponding algorithm, so the factor is replaced by the common resampled weight. Between resampling dates it remains nonuniform and must be retained. The sum of the incremental weights supplies the next predictive-density estimate. A common normalizing factor cancels in normalized state weights and enters the complete likelihood. Validate state expectations and predictive normalizing factors separately.
+
+\end{referenceanswer}
+\begin{referenceanswer}{14.2}
+The sum of squared weights is $0.01+0.04+0.09+0.16=0.30$, so $N_{\mathrm{eff}}=\frac{10}{3}$. Expected offspring are $(0.4,0.8,1.2,1.6)$. Each multinomial draw misses the region with probability $1-p$, independently conditional on the weights, so the chance of no descendants is $(1-p)^N$. The positive missing-region probability quantifies finite resampling loss. Equal resampled weights describe offspring weighting; the retained state locations describe coverage.
+
+The weight statistic uses the distribution before resampling. Multinomial offspring have integer realized counts and potentially fractional expected counts. For the largest-weight particle, repeated copies increase representation of that region and can reduce the number of distinct states. Those are different descriptions of the same resampling operation.
+
+The missing-region probability concerns conditional draws from the current empirical weights. If no initial particle represented that region, it has zero empirical weight, including in cases with positive true filtering probability. Resampling from the current cloud cannot create it. Transition propagation or a covering guided proposal must supply new states in future steps. An effective sample size near the particle count can coexist with an empirical cloud missing a posterior mode. A weight diagnostic therefore needs comparison with state coverage or an exact benchmark when the model allows one.
+
+\end{referenceanswer}
+\begin{referenceanswer}{14.3}
+Fix the observations and use the stated generative transition and initial law with finite likelihood. With one particle, resampling keeps that particle. Draw $x_0\sim\pi_0$, $x_1\sim f(\cdot\mid x_0)$, and $x_2\sim f(\cdot\mid x_1)$. The estimate is $g(y_1\mid x_1)g(y_2\mid x_2)$. Its expectation is
+\[
+ \int\pi_0(x_0)f(x_1\mid x_0)g(y_1\mid x_1)
+ f(x_2\mid x_1)g(y_2\mid x_2)\,dx_0dx_1dx_2,
+\]
+which is exactly $p(y_1,y_2)$. Logarithms do not commute with expectation. Concavity gives $\E\log\widehat L\leq\log\E\widehat L=\log L$ when expectations exist, with strict inequality for a nondegenerate positive estimate under the usual conditions.
+
+The expectation is over the complete generative path of the one-particle algorithm for fixed observations. The resulting exact integral identity gives an unbiased likelihood estimator. Its variance can be very high because a path drawn without using the observations often has low likelihood and occasionally a very large contribution. Repeated path draws estimate the finite-run variability around this target.
+
+If the likelihood estimate is positive and nondegenerate with finite log expectation, strict concavity gives a strict downward log bias. A nonnegative estimate can also be zero with positive probability, making its log equal to negative infinity and its expected log undefined as a finite number. That possibility is compatible with a positive unbiased likelihood in levels. Repeated fixed-parameter calculations should therefore retain zero or nonfinite outcomes and assess the actual support and precision of the estimator used in an optimization or pseudo-marginal algorithm.
+
+\end{referenceanswer}
+\begin{referenceanswer}{14.4}
+For the observation-likelihood maximum, take $y\neq0$. Conditional on $h$, $y$ is normal with variance $e^h$, so its log density is $-\tfrac12[\log(2\pi)+h+y^2e^{-h}]$. The derivative is $-\frac12+\frac{y^2e^{-h}}2$, zero at $h=\log y^2$ for $y\neq0$. The second derivative is $-\frac{y^2e^{-h}}2<0$, confirming a maximum. Since $\E[y\mid h]=0$ for every $h$, a mean-based local linear observation update can have no sensitivity to volatility. The full density learns from $y^2$. A posterior mode maximizes the observation log density plus the log predictive density of $h$; it therefore need not equal $\log y^2$.
+
+At a zero observation, the likelihood derivative is negative one half for every finite volatility state. There is then no finite observation-only maximizing state; the likelihood favors variance approaching zero. A normal predictive state density penalizes arbitrarily negative states and gives a different posterior optimization with that density included. The predictive density therefore determines the posterior mode in this zero-observation case.
+
+For a nonzero observation, the negative second derivative verifies a unique maximum in the log-variance coordinate. The posterior incorporates both this density and the predictive transition information. A persistent predictive distribution can moderate the state response to an isolated large observation. Comparing only the observation maximum across dates would omit that dynamic learning and generally yield an excessively variable volatility path. A particle filter weights the joint density and preserves the declared transition restriction throughout the update.
+
+\end{referenceanswer}
+
+\begin{referenceanswer}{14.5}
+For a fixed ancestor $z$, assume $m(z)=\int f(x\mid z)g(y\mid x)\,dx$ is finite and positive. Define $q^\star(x\mid z,y)=\frac{f(x\mid z)g(y\mid x)}{m(z)}$. Substitution into the importance ratio gives the constant $m(z)$ wherever the proposal is positive. Its conditional variance over destination draws is zero.
+
+For any covering density $q$, the second moment of its importance weight is $\int\frac{[f(x\mid z)g(y\mid x)]^2}{q(x)}\,dx$. Cauchy--Schwarz bounds this below by $m(z)^2$, since $\int q=1$. The mean weight equals $m(z)$, so its variance is nonnegative and reaches the minimum zero at $q^\star$. The result is conditional on the ancestor and the fixed observation, with the required integral and sampling operation available.
+
+Different ancestors have different predictive likelihoods $m(z)$. Thus their remaining weights can differ even under optimal destination sampling. An auxiliary step can favor ancestors in proportion to the previous weight times this predictive factor, with the appropriate normalizers retained. In a finite-state model the integral is a sum and this construction is available exactly. In a nonlinear continuous model it can be difficult to evaluate, so an approximate guided proposal must retain its actual density in the importance ratio. The exact calculation identifies the efficiency objective and the correction that preserves the target.
+\end{referenceanswer}
+\begin{referenceanswer}{14.6}
+Use a nonnegative unbiased likelihood estimate and finite positive evidence for the observed sample. Integrate the extended density over simulation variables. Unbiasedness gives $\int\widehat L(\theta,u)m_\theta(u)\,du=L(\theta)$, so the parameter marginal is proportional to $L(\theta)\pi(\theta)$ with the ordinary evidence normalizer. The stated nonnegativity and evidence conditions normalize this extended probability density.
+
+The joint proposal is $q(\theta^\star\mid\theta)m_{\theta^\star}(u^\star)$. In the Metropolis target-to-proposal ratio the simulation-law terms cancel, leaving
+\[
+ \frac{\widehat L(\theta^\star,u^\star)\pi(\theta^\star)
+ q(\theta\mid\theta^\star)}
+ {\widehat L(\theta,u)\pi(\theta)
+ q(\theta^\star\mid\theta)}.
+\]
+The current pair is the state of this Markov chain. On rejection, both entries are retained. Its invariant conditional law for simulation variables at a fixed parameter is proportional to $\widehat L(\theta,u)m_\theta(u)$, which is tilted toward larger estimates. It generally differs from the original simulation law.
+
+Refreshing the current likelihood independently on rejection replaces that tilted conditional distribution without an accepted transition of the defined extended chain. The displayed detailed-balance cancellation then no longer describes the algorithm. A valid pseudo-marginal chain can be computationally sticky because a large current estimate lowers acceptance of ordinary proposals. Increasing particles or improving proposals addresses that efficiency issue. It leaves the exact parameter marginal argument intact when nonnegative unbiasedness and the stated extended transition are preserved.
+\end{referenceanswer}
+\begin{referenceanswer}{14.7}
+For a positive observation-unit multiplier $c$, let $\widetilde h=h+2\log c$. Then $\exp(\frac{\widetilde h}{2})=c\exp(\frac h2)$, so $\widetilde y=\exp(\frac{\widetilde h}{2})\eta$ has the same standardized disturbance. Substituting into the state equation gives a shifted location $\widetilde\mu=\mu+2\log c$, the same persistence $\rho$, and the same log-volatility innovation scale $\sigma_h$.
+
+The observation-density change obeys the usual data Jacobian. At corresponding values, $g_{\widetilde y}(\widetilde y\mid\widetilde h)=\frac1c g_y(\frac{\widetilde y}{c}\mid h)$. Its log contribution therefore changes by $-\log c$. Across a fixed number of measurements this is a parameter-independent constant. Consistently transformed units preserve the likelihood maximizer and filtering probability statements after mapping the state.
+
+A prior for the log-variance location must shift by twice the logarithm of the unit multiplier to represent the same economic distribution. The priors for persistence and log-volatility innovation scale remain the same under this constant location shift. Keeping the old numerical location prior after changing observation units imposes a new economic prior and can materially change a short-sample posterior. The transformation also supplies an implementation check: mapped filtered state distributions should coincide, and likelihoods should differ by the known observation Jacobian. This check concerns unit consistency and is independent of the Monte Carlo dispersion across independent particle runs.
+\end{referenceanswer}
+\begin{referenceanswer}{14.8}
+Factor the joint conditional density of $x_t,x_{t+1}$ and later observations given data through $t$. The hidden Markov property gives the factor $p(x_t\mid y_{1:t})f(x_{t+1}\mid x_t)$. Conditional on the next state, the later observation likelihood no longer depends on $x_t$. It cancels in normalization over the current state. The backward density is therefore proportional to the filtering density times the transition likelihood to the chosen next state.
+
+Replacing the filtering distribution by its weighted empirical measure gives probabilities
+\[
+ B_t^i=\frac{W_t^if(x_{t+1}^\star\mid x_t^i)}
+ {\sum_jW_t^jf(x_{t+1}^\star\mid x_t^j)}.
+\]
+A backward simulation starts from a final filtered particle and draws earlier particles using these probabilities. It can choose an earlier particle independently of the stored forward genealogical parent, increasing access to the retained earlier cloud. Its result still depends on the accuracy and support of that cloud.
+
+Equal current weights address current weight concentration only. Repeated resampling can give many equal-weight descendants with a common early ancestor. Counting distinct ancestors at a selected historical date or lag measures this genealogical collapse. An accurate current-state mean can coexist with many historical paths sharing the same ancestor. A smoother or path-based policy calculation therefore needs that historical diagnostic in addition to current weight effective sample size. A fixed-lag approximation can reduce the genealogy problem and introduces a separate truncation in the future information used for each old state.
+\end{referenceanswer}
+
+\answerexerciseslink{14}

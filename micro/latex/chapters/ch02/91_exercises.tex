@@ -1,0 +1,109 @@
+\section{Exercises}\label{exercises:ch02}
+\label{sec:ch02-exercises}
+
+
+\subsection*{Concepts and interpretation}
+
+
+  \begin{exercise}\label{ex:ch02:01}
+ Explain why the first simulated person's realized choice can be alternative 2 even though it has the lowest systematic utility.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch02:02}
+ Add a person-specific constant to all three utilities and prove that no MNL probability changes.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch02:03}
+ Explain why fixing the Type I extreme value scale is a normalization rather than evidence about the variance of unobserved preferences.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch02:04}
+ List every additional object needed to interpret expected payment receipts as profit.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch02:05}
+ Explain why alternative 0 in the individual simulation should not be called an outside option.
+
+\end{exercise}
+
+
+\subsection*{Derivations}
+
+
+  \begin{exercise}\label{ex:ch02:06}
+ Derive \cref{eq:ch02-mnl-probabilities} from the Type I extreme value distribution without citing the final logit formula.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch02:07}
+ Derive the score and Hessian. State the rank condition needed for strict concavity over the normalized parameter space.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch02:08}
+ Derive \cref{eq:ch02-price-derivatives}. Show that a price increase for one alternative raises the probabilities of the other alternatives when \(\beta_p<0\).
+
+\end{exercise}
+\begin{exercise}\label{ex:ch02:09}
+ Prove that removing one alternative leaves the odds between the remaining alternatives unchanged.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch02:10}
+ Derive the homogeneous share inversion and explain why all shares must be strictly positive.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch02:11}
+ Prove that lowering one price weakly raises consumer surplus under the assumptions used in \cref{eq:ch02-logsum-welfare}.
+
+\end{exercise}
+
+
+\subsection*{Code and diagnostics}
+
+
+  \begin{exercise}\label{ex:ch02:12}
+ Run the MNL test suite. Match each test to an equation or claim in this chapter. 
+
+\end{exercise}
+\begin{exercise}\label{ex:ch02:13}
+ Remove one alternative from the softmax denominator without changing the numerator. Record which tests fail and why.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch02:14}
+ Compare the analytic score with centered finite differences at twenty parameter vectors. Report the largest absolute and relative discrepancy.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch02:15}
+ Estimate the model from the four starting values in \cref{tab:ch02-multistart}. Preserve every termination message and score residual.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch02:16}
+ Repeat the recovery exercise at several sample sizes. Plot the maximum parameter error against sample size over repeated samples.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch02:17}
+ Add a shock shared by alternatives 1 and 2, simulate choices by direct utility maximization, and estimate the iid MNL. Compare aggregate share fit with substitution predictions.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch02:18}
+ Reproduce \cref{tab:ch02-counterfactual}. Check that the counterfactual probabilities sum to one for every person and multiplier.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch02:19}
+ Repeat the bootstrap with a different declared seed. Report raw optimizer failures and the numerical acceptance rule.
+
+\end{exercise}
+
+
+\subsection*{Audit}
+
+
+  \begin{exercise}\label{ex:ch02:20}
+ Write a one-page audit with three columns: facts imposed by the simulator, quantities estimated from the simulated sample, and assumptions used only in the policy calculation.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch02:21}
+ Replace the externally set price with a price chosen by a supplier. List the extra equations required before recomputing profit and social welfare.
+
+\end{exercise}
+
+
+\chapteranswers{02}

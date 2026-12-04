@@ -1,0 +1,215 @@
+\Needspace{10\baselineskip}
+\section{Chapter 15: Firm dynamics: entry, exit, and investment}\label{answers:ch15}
+
+\begin{referenceanswer}{15.1}[Information sets and the identifying contract]
+(a) Investment is chosen by the manager after observing $\omega_{it}$ and is predetermined relative
+to the next period's productivity innovation. It is observed, and under the strict monotonicity
+restriction it inverts to the proxy $\phi(k_{it},i_{it})$ used in the first stage.
+
+(b) The composite control $\Phi(k_{it},i_{it})=\beta_K k_{it}+\phi(k_{it},i_{it})$ is a function of
+observed $(k,i)$ estimated flexibly. It absorbs both the capital contribution and current
+productivity, so it is not an estimate of either separately.
+
+(c) The survival probability $P_{it}=\Prb(S_{it}=1\mid k_{it},i_{it},D_{it}=1)$ is estimated from
+the next-period survival indicator. It indexes truncation of the next productivity innovation. It is
+not an independent current-productivity measure.
+
+(d) The selected innovation $\eta^s_{it}=\omega_{it}-g^s(\omega_{i,t-1},P_{i,t-1})$ is a population
+object; the sample analogue $\hat\eta_{it}(\beta_K)$ uses the fitted control and the estimated
+selected mean. Only $\eta^s$ enters the capital moment \eqref{eq:ch19-gmm-moment}, instrumented by
+predetermined $k_{it}$. The fitted $\hat\Phi$ and $\hat P$ enter as generated controls, and local
+identification needs the rank condition on the moment derivative.
+\par\smallskip\noindent
+\hyperref[ex:ch15:01]{Return to Exercise~15.1 (page~\pageref*{ex:ch15:01}).}
+\end{referenceanswer}
+
+\begin{referenceanswer}{15.2}[Exit selection and OLS]
+(a) Investment and labor demand can rise with privately observed productivity, creating positive input--productivity covariance. A lower exit threshold at high capital can admit lower-productivity plants among high-capital survivors, exerting an offsetting selection effect. Their relative strengths and the capital distribution determine the selected covariance.
+
+(b) In the surviving sample let $\tilde k$ be capital residualized on the intercept and labor. If the transitory production error is mean independent of the included inputs and selection,
+\[
+\operatorname{plim}\hat\beta_K-\beta_K
+=\frac{\operatorname{Cov}(\tilde k,\omega\mid\text{survive all }T)}
+{\operatorname{Var}(\tilde k\mid\text{survive all }T)}.
+\]
+An additional covariance with $\varepsilon$ must be included if that mean independence fails. Partial covariance controls the multivariate regression coefficient; the marginal covariance of $k$ and $\omega$ need not have its sign.
+
+(c) Increasing $T$ conditions on a longer survival history and changes both the selected input distribution and productivity histories. Persistence makes these restrictions consequential, but the threshold direction and $\rho\in(0,1)$ do not imply a monotone bias magnitude. Calculate the partial covariance under a specified joint input and exit model to determine the comparison.
+\end{referenceanswer}
+
+\begin{referenceanswer}{15.3}[Investment as a proxy]
+(a) Strict monotonicity gives
+$\omega=\frac{i-a_0-a_1k}{a_2}$.
+
+(b) Substitute to obtain
+\[
+y=\beta_L l+\Phi(k,i)+\varepsilon,\qquad
+\Phi(k,i)=(\beta_K-\frac{a_1}{a_2})k+\frac{i}{a_2}-\frac{a_0}{a_2}.
+\]
+The generic OP first stage estimates $\Phi$ flexibly; with externally known $(a_0,a_1,a_2)$ the linear inversion additionally supplies more parametric restrictions.
+
+(c) Identifying $\beta_L$ from the flexible-control first stage needs variation in labor conditional on $(k,i)$ and a condition such as $\E[\varepsilon\mid l,k,i]=0$. If labor is itself a deterministic function of those controls, its coefficient can be absorbed into $\Phi$ and this first stage does not identify it. The ACF strategy then uses later innovation moments, input timing, and a joint rank condition.
+\end{referenceanswer}
+
+\begin{referenceanswer}{15.4}[Why a flexible labor input can be absorbed]
+(a) Substituting $\omega_{it}=\phi(k_{it},i_{it})$ into the labor rule gives
+$l_{it}=L(k_{it},i_{it})=\ell_0+\ell_1k_{it}+\ell_2\phi(k_{it},i_{it})$. The first stage becomes
+\[
+y_{it}=\beta_L L(k_{it},i_{it})+\Phi(k_{it},i_{it})+\varepsilon_{it},
+\]
+so labor lies in the span of the controls and its coefficient is not separately identified: only the
+combination $\beta_L L+\Phi$ is identified.
+
+(b) For any candidate $\tilde\beta_L$, define
+$\tilde\Phi=\Phi+(\beta_L-\tilde\beta_L)L$. Then
+$\tilde\beta_L l+\tilde\Phi=\beta_Ll+\Phi$ at every observation, so the two parameterizations
+produce the same conditional distribution of $y$ given $(k,i)$. This is observational equivalence.
+In the OP first stage the control is unrestricted, so the equivalence is exact and the ACF
+collinearity critique follows.
+
+(c) With $l_{it}=L(k_{it},i_{it})+\nu_{it}$,
+\[
+y_{it}=\beta_L\nu_{it}+[\beta_L L(k_{it},i_{it})+\Phi(k_{it},i_{it})]+\varepsilon_{it}
+=\beta_L\nu_{it}+H(k_{it},i_{it})+\varepsilon_{it}.
+\]
+The composite $H$ is absorbed by a flexible control, while $\nu_{it}$ varies independently of the
+controls. Mean independence of $\nu_{it}$ from $(k_{it},i_{it})$ and $\varepsilon_{it}$ is the
+input-demand restriction that identifies $\beta_L$ from this variation.
+
+(d) The ACF moments are
+\[
+\E[\eta_{it}(\beta_K,\beta_L)k_{it}]=0,\qquad
+\E[\eta_{it}(\beta_K,\beta_L)l_{i,t-1}]=0,
+\]
+with $\eta$ the innovation from the fitted control and selected conditional mean, and $l_{i,t-1}$
+predetermined relative to the current innovation. Joint local identification requires the derivative
+of this moment vector with respect to $(\beta_K,\beta_L)$ to have full column rank, in addition to
+the timing and innovation restrictions.
+\par\smallskip\noindent
+\hyperref[ex:ch15:04]{Return to Exercise~15.4 (page~\pageref*{ex:ch15:04}).}
+\end{referenceanswer}
+
+\begin{referenceanswer}{15.5}[Materials as a proxy]
+(a) The stated materials law gives
+$\omega=\frac{m-\alpha_0-\alpha_1k}{\alpha_2}$ and
+\[
+y=\beta_Ll+\Phi_M(k,m)+\varepsilon,\qquad
+\Phi_M=(\beta_K-\frac{\alpha_1}{\alpha_2})k+\frac{m}{\alpha_2}-\frac{\alpha_0}{\alpha_2}.
+\]
+Conditional labor variation and the transitory-error restriction are needed for the flexible-control labor coefficient.
+
+(b) Maintain strict monotonicity of materials demand in productivity at fixed capital and other observed input-demand shifters. Additional uncontrolled materials-price or demand shocks can break the scalar inversion. Subsequent moments also need the materials and labor timing restrictions.
+
+(c) A strictly increasing law can pass through zero at a single boundary without losing injectivity. A positive-probability corner region with $m=0$ for several productivity values collapses the inverse map, just as a zero-investment plateau does. Determine whether zero materials represents a corner, a log transformation problem, or recording error before applying the proxy.
+\end{referenceanswer}
+
+\begin{referenceanswer}{15.6}[Stationary plant masses]
+Let $\chi=\chi_L$, and time exit before incumbent productivity transition, with entrant flow $m$. The balances are
+\[
+\mu_L=m\pi_0+(1-\chi)(1-p)\mu_L+q\mu_H,\qquad
+\mu_H=m(1-\pi_0)+(1-\chi)p\mu_L+(1-q)\mu_H.
+\]
+Summing gives $m=\chi\mu_L$. For $\chi>0$ and $q>0$,
+\[
+\mu_L=\frac{m}{\chi},\qquad
+\mu_H=\frac{m[\chi(1-\pi_0)+(1-\chi)p]}{q\chi}.
+\]
+Zero-exit or nonreturning immortal states require separate existence analysis; positive continuing entry can prevent a finite stationary mass.
+
+Set $A=(1-\chi)p+\chi(1-\pi_0)$. The high-productivity share is $\frac{A}{q+A}$ and its derivative with respect to $\chi$ is
+$\frac{q(1-\pi_0-p)}{(q+A)^2}$.
+More low-state exit increases the share if entrants supply relatively more high-state mass than the low-to-high incumbent transition does; it decreases it when removing low incumbents also removes the stronger source of future high-state plants. The entry composition makes the sign conditional.
+\end{referenceanswer}
+
+\begin{referenceanswer}{15.7}[Stationary mass from the transition matrix]
+(a) The nearest-grid transition matrix and the substochastic matrix
+$T=\operatorname{diag}(1-e)P$ are recorded in the executed output. Solving
+$\mu=mG_0(I-T)^{-1}$ gives
+\[
+\mu=(1.20422,\ 2.79285,\ 3.72384,\ 2.88601,\ 0.95080)
+\]
+in the order of the productivity grid, with maximum absolute balance residual
+$4.44\times10^{-16}$.
+
+(b) The mass identity gives entry minus exit mass $2.22\times10^{-16}$, zero at retained precision.
+
+(c) The total pre-exit mass is $11.55773$ and the survivor mass is $10.55773$. Mean productivity is
+$-0.03579$ among pre-exit plants and $0.06530$ among survivors; exit removes the low tail.
+
+(d) Raising the exit probabilities at the two lowest states by $0.10$ lowers the survivor mass to
+$7.37911$ and raises survivor mean productivity to $0.13997$, a change of $0.07467$. In this
+calculation the higher low-state exit removes low-productivity survivors, so composition raises the
+survivor mean. The change is a composition effect: it says nothing about within-plant productivity
+growth.
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Exact model calculation).} The deterministic five-state
+chain uses an AR(1) mapped to the nearest grid value and state-specific exit probabilities. The
+recorded seed $20261901$ is unused because no random draw enters. The fallback script and its retained output are listed in the
+\hyperref[repo:ch15]{Chapter~15 repository entry}, which remains canonical.
+\par\endgroup
+\par\smallskip\noindent
+\hyperref[ex:ch15:07]{Return to Exercise~15.7 (page~\pageref*{ex:ch15:07}).}
+\end{referenceanswer}
+
+\begin{referenceanswer}{15.8}[Proxy-variable estimates on a simulated panel]
+(a) Pooled OLS gives $(\hat\beta_K,\hat\beta_L)=(0.2572,\ 0.9577)$ against generating values
+$(0.30,\ 0.60)$. The capital coefficient is biased down by $0.0428$ and the labor coefficient up by
+$0.3577$: capital and labor are correlated with the productivity term the regression omits.
+
+(b) The degree-two polynomial first stage gives $\hat\beta_L=0.6077$, close to the generating
+$0.60$. In this design investment is an exact function of $(k,\omega)$, so the control recovers
+$\Phi=\beta_K k+\omega$ and the labor coefficient is identified from the independent input-demand
+disturbance.
+
+(c) The sample moment at the generating value is $-1.49\times10^{-4}$. On $\beta_K\in[0,1]$ the
+moment has the single root $\hat\beta_K=0.2938$, where the moment is zero to numerical precision;
+the bias is $0.0062$.
+
+(d) The proxy procedure removes the labor bias and almost all of the capital bias, while OLS keeps
+both. The balanced panel contains no exit, so $S_{it}=1$ and $P_{it}=1$ throughout; the selected
+conditional mean $g^s$ collapses to the unconditional AR(1) mean, which is the regression used in
+part (c). Minimum investment is $0.2917$ with no zero-investment rows, so the inversion is
+supported on the simulated sample.
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Simulated data).} The 400-plant, 8-period panel uses seed
+$20261902$ and fixed coefficients stated in Exercise~19.8. The fallback script and its retained output are listed in the
+\hyperref[repo:ch15]{Chapter~15 repository entry}, which remains canonical.
+\par\endgroup
+\par\smallskip\noindent
+\hyperref[ex:ch15:08]{Return to Exercise~15.8 (page~\pageref*{ex:ch15:08}).}
+\end{referenceanswer}
+
+\begin{referenceanswer}{15.9}[Auditing a released plant panel]
+(a) Check the sampling frame before the estimate. Confirm that an absent record is a closure
+rather than a missing survey response or an identifier change, and report the positive-investment
+support. A zero-investment plateau breaks scalar inversion, so the audit needs the share of zero
+investment by year and a statement that the estimate uses the Levinsohn--Petrin or ACF version,
+or an argument that the plateau is a corner outside the estimated region.
+
+(b) Reconstruct the fitted composite control and the survival law, then evaluate the sample moment
+\eqref{eq:ch19-sample-moment} at the reported $\hat\beta_K$. A plant-level bootstrap around that
+moment, or a comparison with the moment evaluated at nearby $\beta_K$, shows whether the estimate
+satisfies the restriction it claims. A violated moment means the stated orthogonality does not hold
+in the released sample, so the reported capital coefficient is not supported by the selection
+argument; it must be replaced by an estimate with a different, explicit restriction.
+
+(c) Resample entire plant histories, not plant-years. Each draw must re-estimate the proxy first
+stage, the survival probability, the selected conditional mean, and the GMM moment; resampling only
+the last-stage residuals would understate the generated-regressor uncertainty.
+
+(d) A valid bootstrap interval for the proxy-minus-OLS capital-coefficient difference that lies
+wholly below zero provides evidence against a positive difference. An interval containing zero
+leaves the sign statistically unresolved; it does not establish an opposite effect. A rank failure
+in the moment derivative invalidates the claimed local identification. A proxy estimate that
+differs from OLS does not itself confirm the correction, because some difference is
+expected whenever the proxy controls are informative; a robustness check with a richer polynomial
+that leaves the reported sign and significance intact would not overturn it.
+\par\smallskip\noindent
+\hyperref[ex:ch15:09]{Return to Exercise~15.9 (page~\pageref*{ex:ch15:09}).}
+\end{referenceanswer}
+
+\answerexerciseslink{15}

@@ -1,0 +1,65 @@
+A small open economy produces manufactured goods and services. A manufacturing tariff raises the domestic price above the world price. Removing it changes both consumption costs and factor returns, and the two-sector model follows that change from cost minimization to household welfare without holding the wage fixed.
+
+The economy has two sectors: manufacturing ($M$) and services ($S$). Each sector uses labor $L$ and capital $K$ with CES production functions:
+\begin{equation}
+    Y_s = \underbrace{A_s}_{\text{productivity}} \underbrace{\left[ \alpha_s K_s^{\rho_s} + (1-\alpha_s) L_s^{\rho_s} \right]^{\frac{1}{\rho_s}}}_{\text{factor composite}}, \quad s \in \{M, S\},
+    \label{eq:ge-trade-production}
+\end{equation}
+where $\rho_s = \frac{\sigma_s - 1}{\sigma_s}$ and $\sigma_s$ is the elasticity of substitution between capital and labor in sector $s$. Assume manufacturing has a strictly larger capital cost share over the relevant factor-price region and there is no factor-intensity reversal. With different CES elasticities, the capital-intensity ranking depends on the elasticity values as well as on the cost shares.
+
+The economy has two household types: worker households $h = W$ own one unit of labor and no capital, and capitalist households $h = K$ own one unit of capital and supply no labor. Both households have identical Cobb-Douglas preferences over manufactured goods $M$ and services $S$:
+\begin{equation}
+    U^h = \underbrace{C_M^{\beta}}_{\text{manufactures}} \underbrace{C_S^{1-\beta}}_{\text{services}}, \quad h \in \{W, K\}.
+    \label{eq:ge-trade-utility}
+\end{equation}
+The world price of manufactured goods is $p_M^*$. Before liberalization, a specific tariff $\tau$ drives the domestic price to $p_M^0 = p_M^* + \tau$. Liberalization sets $\tau = 0$, moving the domestic price to $p_M^1 = p_M^*$.
+
+Given factor prices $(w, r)$ and goods prices $(p_M, p_S)$, profit maximization by competitive firms determines factor demands. Setting the service price as numeraire, $p_S = 1$, market clearing in the two factor markets requires:
+\begin{align}
+    \underbrace{L_M(w, r, p_M) + L_S(w, r)}_{\text{total labor demand}} &= \bar{L}, \label{eq:ge-trade-labor-clearing} \\
+    \underbrace{K_M(w, r, p_M) + K_S(w, r)}_{\text{total capital demand}} &= \bar{K}, \label{eq:ge-trade-capital-clearing}
+\end{align}
+where $\bar{L}$ and $\bar{K}$ are total endowments. Zero profit conditions under perfect competition pin down factor prices:
+\begin{align}
+    \underbrace{c_M(w, r)}_{\text{manufacturing unit cost}} &= p_M, \label{eq:ge-trade-zero-profit-M} \\
+    \underbrace{c_S(w, r)}_{\text{service unit cost}} &= 1, \label{eq:ge-trade-zero-profit-S}
+\end{align}
+where $c_s(w,r)$ is the unit cost function dual to \eqref{eq:ge-trade-production}. For an interior diversified equilibrium, zero-profit conditions determine factor prices and full-employment conditions determine sector scales. A trade balance, an import/export pattern and a tariff-revenue allocation complete the closure; constant-returns firms do not choose a finite scale from profit maximization alone.
+
+Liberalization lowers $p_M$ from $p_M^0$ to $p_M^1 < p_M^0$. By the Stolper--Samuelson theorem, a fall in the price of the capital-intensive good lowers the return to capital and raises the wage. To see the magnitudes, totally differentiate the zero-profit conditions \eqref{eq:ge-trade-zero-profit-M}--\eqref{eq:ge-trade-zero-profit-S}:
+\begin{equation}
+    \underbrace{\begin{pmatrix} \theta_{KM} & \theta_{LM} \\ \theta_{KS} & \theta_{LS} \end{pmatrix}}_{\text{factor cost shares}}
+    \underbrace{\begin{pmatrix} \hat{r} \\ \hat{w} \end{pmatrix}}_{\text{factor-price changes}}
+    = \begin{pmatrix} \hat{p}_M \\ 0 \end{pmatrix},
+    \label{eq:ge-trade-ss}
+\end{equation}
+where $\hat{x} = \frac{dx}{x}$ denotes a proportional change and $\theta_{fs}$ is the cost share of factor $f$ in sector $s$. Each sector's two shares sum to one, so the determinant is
+\[
+ \Delta=\theta_{KM}\theta_{LS}-\theta_{LM}\theta_{KS}
+ =\theta_{KM}(1-\theta_{KS})-(1-\theta_{KM})\theta_{KS}
+ =\theta_{KM}-\theta_{KS}>0.
+\]
+Inverting the $2\times2$ share matrix therefore gives
+\[
+ \begin{pmatrix}\hat r\\\hat w\end{pmatrix}
+ =\frac{1}{\Delta}
+ \begin{pmatrix}\theta_{LS}&-\theta_{LM}\\-\theta_{KS}&\theta_{KM}\end{pmatrix}
+ \begin{pmatrix}\hat p_M\\0\end{pmatrix},\qquad
+ \hat r=\frac{\theta_{LS}}{\Delta}\hat p_M,\quad
+ \hat w=-\frac{\theta_{KS}}{\Delta}\hat p_M.
+\]
+For the interior case with both factors used in both sectors, $\frac{\theta_{LS}}{\Delta}>1$ because $\theta_{LS}-\Delta=\theta_{LM}>0$. Hence $\hat r<\hat p_M<0<\hat w$: the proportional fall in the rental rate exceeds the proportional fall in the manufacturing price, and the wage rises.
+
+Substituting the new factor prices into household income gives the equivalent variation for each household type. Worker household income is $I^W = w$; capitalist household income is $I^K = r$. After liberalization:
+\begin{align}
+    EV^W &= \underbrace{e^W(p^0, V^W(p^1, w^1))}_{\text{old-price utility cost}} - w^0, \label{eq:ge-trade-ev-worker} \\
+    EV^K &= \underbrace{e^K(p^0, V^K(p^1, r^1))}_{\text{old-price utility cost}} - r^0. \label{eq:ge-trade-ev-capitalist}
+\end{align}
+For Cobb-Douglas utility \eqref{eq:ge-trade-utility}, the indirect utility function is
+\[
+ V^h(p_M,p_S,I^h)=\frac{I^h}{p_M^\beta p_S^{1-\beta}}\,\beta^\beta(1-\beta)^{1-\beta}.
+\] Workers gain through both the higher wage and the lower manufacturing price. Under the stated local Stolper--Samuelson assumptions, capitalists lose in units of both goods because $\hat r<\hat p_M<0$ and $\hat p_S=0$. For $0<\beta<1$, their proportional real-income change is $\hat r-\beta\hat p_M<0$. Revenue rebates or other endowments could change that conclusion and must enter income explicitly.
+
+Here the manufacturing price equals the world price plus the tariff while the economy remains an importer. This conditional price experiment separates factor incidence from the endogenous trade-share and external-balance equations used in quantitative trade estimation.
+
+Whereas a partial-equilibrium calculation of consumer surplus holds factor prices fixed—missing both the wage increase that benefits workers and the rental-rate decline that hurts capital owners—a general-equilibrium evaluation tracks goods prices and factor returns jointly. Comparing the two closures therefore requires consistent ownership, fiscal, and external-balance accounting, in which expenditure shares govern the price-index effect while factor endowments determine income incidence.

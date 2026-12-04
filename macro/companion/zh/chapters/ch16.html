@@ -1,0 +1,300 @@
+<!doctype html>
+
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="宏观经济学结构估计教材：正文、习题、参考答案与 Python 交互实验。"><title>新凯恩斯模型与货币政策 | 宏观经济学中的结构估计</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="../../assets/vendor/katex/katex.min.js"></script><script defer src="../../assets/locale.js"></script><script defer src="../../assets/reader.js"></script>
+</head><body class="reader-page" data-chapter="16"><a class="skip-link" href="ch16.html#main">跳至正文</a>
+<header class="mobile-bar"><button class="icon-button" data-open-nav aria-controls="reading-sidebar" aria-expanded="false">目录</button><a href="../index.html">宏观经济学</a><a href="../../../interactive_html/index.html?lang=zh">课程</a><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch16.html">English</a></header>
+<aside class="reading-sidebar" id="reading-sidebar" aria-label="教材导航">
+  <div class="sidebar-top"><a class="book-home" href="../index.html">宏观经济学中的 <br><span>结构估计</span></a><button class="nav-close icon-button" type="button" data-close-nav aria-label="关闭教材导航">×</button></div>
+  <div class="sidebar-language"><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch16.html">English</a></div><label class="nav-search-label" for="nav-search">查找章节</label><input class="nav-search" id="nav-search" type="search" placeholder="章名或篇名" autocomplete="off" data-nav-search>
+  <p class="visually-hidden" role="status" data-nav-status></p><nav class="chapter-navigation" aria-label="章节"><details class="nav-part"><summary>问题、测量与均衡</summary><ol><li data-nav-item data-search="Structural questions and policy experiments Questions, measurement, and equilibrium 结构问题与政策实验 问题、测量与均衡 结构研究的对象 一个财政实验的完整推导 为什么均衡观测需要识别限制 从证据到估计后的实验 闭合政策预算与选择证据 数值工作坊：先恢复参数，再进行应用 延伸阅读 习题 参考文献"><a href="ch01.html"><span class="nav-number">01</span><span>结构问题与政策实验</span></a></li><li data-nav-item data-search="Macroeconomic data and measurement Questions, measurement, and equilibrium 宏观数据与测量 问题、测量与均衡 模型的核算边界 存量、流量与时间单位 构造的状态：资本与生产率 观测方程是一种统计模型 趋势、周期与信息日期 数值工作坊：测量审计 延伸阅读 习题 参考文献"><a href="ch02.html"><span class="nav-number">02</span><span>宏观数据与测量</span></a></li><li data-nav-item data-search="Growth and dynamic optimization Questions, measurement, and equilibrium 增长与动态优化 问题、测量与均衡 资源、增长与收敛 最优储蓄与无穷远处的边界 递归选择与精确解 增长、税收与平稳数量的识别内容 连续时间与数值步长 数值工作坊：三项独立求解核对 延伸阅读 习题 参考文献"><a href="ch03.html"><span class="nav-number">03</span><span>增长与动态优化</span></a></li><li data-nav-item data-search="Competitive equilibrium, welfare, and generations Questions, measurement, and equilibrium 竞争均衡、福利与世代 问题、测量与均衡 竞争交易与资源核算 私人状态与递归一致性 效率、社会权重与福利单位 有限寿命、储蓄与代际政策 分配归宿与政策总体 数值工作坊：均衡与世代核算 延伸阅读 习题 参考文献"><a href="ch04.html"><span class="nav-number">04</span><span>竞争均衡、福利与世代</span></a></li><li data-nav-item data-search="Uncertainty and recursive macroeconomics Questions, measurement, and equilibrium 不确定性与递归宏观经济学 问题、测量与均衡 信息、可容许计划与充分状态 概率转移与平稳风险 状态依存选择、资产价格与保险 贝尔曼迭代与数值证书 精确增长、预防性储蓄与可观测风险 数值工作坊：已知答案的期望计算 延伸阅读 习题 参考文献"><a href="ch05.html"><span class="nav-number">05</span><span>不确定性与递归宏观经济学</span></a></li></ol></details><details class="nav-part"><summary>宏观经济模型求解</summary><ol><li data-nav-item data-search="Local solutions and determinacy Solving macroeconomic models 局部解与均衡确定性 宏观经济模型求解 时序、稳态与导数单位 稳定路径与投影条件 广义矩阵束 RBC 政策与归一化脉冲反应 可观测矩与近似阶数 数值工作坊：先求解，再检验近似 延伸阅读 习题 参考文献"><a href="ch06.html"><span class="nav-number">06</span><span>局部解与均衡确定性</span></a></li><li data-nav-item data-search="Global methods and endogenous grids Solving macroeconomic models 全局方法与内生网格 宏观经济模型求解 储蓄问题与数值定义域 近似、政策评价与政策改进 内生节点与借贷约束分支 条件风险与期望精度 决策误差与估计误差 数值工作坊：控制精度的方法比较 延伸阅读 习题 参考文献"><a href="ch07.html"><span class="nav-number">07</span><span>全局方法与内生网格</span></a></li><li data-nav-item data-search="Transition paths and occasionally binding constraints Solving macroeconomic models 转移路径与偶尔绑定约束 宏观经济模型求解 宣布、继承状态与实验 有限边值问题与尾部 打靶法、稀疏系统与延续法 不可逆性与资本边际价值 互补区域、识别与价格 数值工作坊：求解路径与不等式 延伸阅读 习题 参考文献"><a href="ch08.html"><span class="nav-number">08</span><span>转移路径与偶尔绑定约束</span></a></li></ol></details><details class="nav-part"><summary>识别与统计推断</summary><ol><li data-nav-item data-search="Identification in structural macroeconomics Identification and statistical inference 结构宏观经济学中的识别 识别与统计推断 识别的对象是观测规律 联立决定的财政例子 完整的观测等价 局部导数与弱信息 弱识别与矩反演置信集合 测量、冲击与政策不变性 Python 工作坊：诊断脊线 延伸阅读 习题 参考文献"><a href="ch09.html"><span class="nav-number">09</span><span>结构宏观经济学中的识别</span></a></li><li data-nav-item data-search="Calibration, GMM, and simulated moments Identification and statistical inference 校准、广义矩估计与模拟矩 识别与统计推断 校准是一个经济逆问题 从经济限制到 GMM 模拟矩方法 间接推断与目标选择 Python 实践：受控的矩实验 用最小距离法匹配脉冲响应 RBC与新凯恩斯模型的受控比较 延伸阅读 习题 参考文献"><a href="ch10.html"><span class="nav-number">10</span><span>校准、广义矩估计与模拟矩</span></a></li><li data-nav-item data-search="State-space models and the Kalman likelihood Identification and statistical inference 状态空间模型与卡尔曼似然 识别与统计推断 从均衡动态到测量 预测与高斯条件分布 新息似然 预测及预测不确定性的来源 平滑使用完整样本 Python实践：似然与学习检验 延伸阅读 习题 参考文献"><a href="ch11.html"><span class="nav-number">11</span><span>状态空间模型与卡尔曼似然</span></a></li><li data-nav-item data-search="Maximum likelihood and frequentist uncertainty Identification and statistical inference 最大似然与频率学派不确定性 识别与统计推断 最大化的是哪个概率模型？ 结构模型的求逆需要雅可比 寻找并核对最大值 剖面、边界与自助法推断 嵌套求解与约束估计 Python实践：可复现的恢复研究 延伸阅读 习题 参考文献"><a href="ch12.html"><span class="nav-number">12</span><span>最大似然与频率学派不确定性</span></a></li><li data-nav-item data-search="Bayesian estimation and posterior diagnostics Identification and statistical inference 贝叶斯估计与后验诊断 识别与统计推断 后验及其经济支撑集 先验、单位与变换 从后验比率得到Metropolis–Hastings 预测检验与识别 后验政策分析与模型证据 边际似然的精确先验宽度实验 Python实践：从精确后验到RBC后验 延伸阅读 习题 参考文献"><a href="ch13.html"><span class="nav-number">13</span><span>贝叶斯估计与后验诊断</span></a></li><li data-nav-item data-search="Nonlinear filtering and particle methods Identification and statistical inference 非线性滤波与粒子方法 识别与统计推断 超出高斯分布的滤波问题 重要性采样与序贯权重 无偏似然与有偏对数似然 非线性详例：随机波动率 固定样本下的粒子对数似然方差测量 粒子参数估计与平滑 Python实践：非线性估计之前的精确基准 延伸阅读 习题 参考文献"><a href="ch14.html"><span class="nav-number">14</span><span>非线性滤波与粒子方法</span></a></li></ol></details><details class="nav-part" open><summary>结构宏观经济应用</summary><ol><li data-nav-item data-search="An estimated real business cycle model Structural macroeconomic applications 一个估计的真实经济周期模型 结构宏观经济应用 经济实验及其来源 稳态与增长约定 推导局部解 测量、恢复与识别 Python实践：求解、模拟、估计与评估 恢复与历史预测的数值证据 使用模拟测量的最大似然 独立模拟样本的后验 观测测量与留出预测 延伸阅读 习题 参考文献"><a href="ch15.html"><span class="nav-number">15</span><span>一个估计的真实经济周期模型</span></a></li><li data-nav-item data-search="New Keynesian models and monetary policy Structural macroeconomic applications 新凯恩斯模型与货币政策 结构宏观经济应用 RBC均衡框架的扩展 价格设定与菲利普斯曲线 政策规则与局部均衡确定性 什么识别货币政策参数？ 政策比较、福利与利率下限 Python实践：系数、根与干预 实践：估计简化三方程系统 延伸阅读 习题 参考文献"><a href="ch16.html" aria-current="page"><span class="nav-number">16</span><span>新凯恩斯模型与货币政策</span></a></li><li data-nav-item data-search="Fiscal policy and the composition of public spending Structural macroeconomic applications 财政政策与公共支出构成 结构宏观经济应用 财政实验及其核算 偏好与公共服务价值 搜寻、工资支出与匹配剩余 可比乘数与再配置 教学经济中的生产性投资 识别与Python执行 延伸阅读 习题 参考文献"><a href="ch17.html"><span class="nav-number">17</span><span>财政政策与公共支出构成</span></a></li><li data-nav-item data-search="Deterministic policy experiments and Japan Structural macroeconomic applications 确定性政策实验与日本 结构宏观经济应用 历史实验、信息与继承状态 家庭价值、工时与税收日期 匹配流量、职位销毁与议价 作为双边界均衡的转移 定义并解释政策比较 Python执行与转移检验 延伸阅读 习题 参考文献"><a href="ch18.html"><span class="nav-number">18</span><span>确定性政策实验与日本</span></a></li><li data-nav-item data-search="Growth, development, and business cycle accounting Structural macroeconomic applications 增长、发展与经济周期核算 结构宏观经济应用 生产边界与残差生产率 增长与发展分解 投资价格与安装资本 原型楔子与条件实验 测量与机制评估 Python 执行与独立核算检查 延伸阅读 习题 参考文献"><a href="ch19.html"><span class="nav-number">19</span><span>增长、发展与经济周期核算</span></a></li><li data-nav-item data-search="Search, matching, and labor market estimation Structural macroeconomic applications 搜寻、匹配与劳动市场估计 结构宏观经济应用 劳动市场对象、风险率与匹配 价值、议价与稳态进入 比较静态与招聘效率 转移证据与结构识别 动态价值与财政干预 Python执行与闭式基准 延伸阅读 习题 参考文献"><a href="ch20.html"><span class="nav-number">20</span><span>搜寻、匹配与劳动市场估计</span></a></li></ol></details><details class="nav-part"><summary>异质性与分布动态</summary><ol><li data-nav-item data-search="Incomplete markets and household heterogeneity Heterogeneity and distributional dynamics 不完全市场与家庭异质性 异质性与分布动态 家庭风险、资产与市场机会 最优储蓄、约束与预防性动机 内生网格与经济误差检查 稳态债券与资本市场均衡 家庭证据与结构识别 Python执行与精确储蓄比较 延伸阅读 习题 参考文献"><a href="ch21.html"><span class="nav-number">21</span><span>不完全市场与家庭异质性</span></a></li><li data-nav-item data-search="Stationary distributions and aggregate transitions Heterogeneity and distributional dynamics 稳态分布与总量转移 异质性与分布动态 人口输运与矩保持 稳态、混合与残差证书 分布统计量与比较静态 已宣布改革与均衡转移路径 原始人群的转移福利 Python执行与分布检查 延伸阅读 习题 参考文献"><a href="ch22.html"><span class="nav-number">22</span><span>稳态分布与总量转移</span></a></li><li data-nav-item data-search="Aggregate risk and the Krusell--Smith method Heterogeneity and distributional dynamics"><a href="ch23.html"><span class="nav-number">23</span><span>总量风险与Krusell–Smith方法</span></a></li><li data-nav-item data-search="Sequence-space methods and HANK Heterogeneity and distributional dynamics 序列空间方法与HANK 异质性与分布动态 逐期家庭反应与消息 分布导数与假消息构造 均衡组合与资本时序 单资产货币经济及财政账户 传导渠道与结构推断 Python执行与局部均衡精度 延伸阅读 习题 参考文献"><a href="ch24.html"><span class="nav-number">24</span><span>序列空间方法与HANK</span></a></li><li data-nav-item data-search="Firm dynamics, misallocation, and environmental policy Heterogeneity and distributional dynamics 企业动态、资源错配与环境政策 异质性与分布动态 给定价格的生产与继续经营决策 进入、占用测度与行业规模 再配置基准与生产率计量 环境收费、技术采用与财政归宿 调度约束与可再生能源进入价值 估计、实现与政策比较 不可逆采用、选择与企业面板信息 延伸阅读 习题 参考文献"><a href="ch25.html"><span class="nav-number">25</span><span>企业动态、资源错配与环境政策</span></a></li></ol></details><details class="nav-part"><summary>敏感性、政策评估与可复现性</summary><ol><li data-nav-item data-search="Derivatives, sensitivity, and surrogate models Sensitivity, policy assessment, and reproducibility 导数、敏感性与代理模型 敏感性、政策评估与可复现性 均衡映射与求导对象 残差、近似与经济精度预算 有限扰动与受控求导 自动导数、不动点与有效约束 近似误差如何进入估计与政策 代理与最终决策精度 均衡曲率与政策决策精度 延伸阅读 习题 参考文献"><a href="ch26.html"><span class="nav-number">26</span><span>导数、敏感性与代理模型</span></a></li><li data-nav-item data-search="Model assessment and policy uncertainty Sensitivity, policy assessment, and reproducibility 模型评估与政策不确定性 敏感性、政策评估与可复现性 哪些观测能评估拟合模型？ 预测分布与诊断比较 政策不变性与报告效应的识别 状态、冲击、参数与模型不确定性 预期损失、遗憾与信息价值 遵循证据的政策评估 明确有界模型模糊性下的政策选择 延伸阅读 习题 参考文献"><a href="ch27.html"><span class="nav-number">27</span><span>模型评估与政策不确定性</span></a></li><li data-nav-item data-search="Reproducible structural macroeconomics Sensitivity, policy assessment, and reproducibility 可复现的结构宏观经济学 敏感性、政策评估与可复现性 结果及其依赖结构 快照、日期与观测定义 移植时序、单位与频率 嵌套计算与可复现随机设计 独立检查与比较容差 重建与扩展研究记录 从投资决策到政策报告的完整解析基准 延伸阅读 习题 参考文献"><a href="ch28.html"><span class="nav-number">28</span><span>可复现的结构宏观经济学</span></a></li></ol></details></nav>
+  <nav class="reference-navigation" aria-label="参考资料"><h2>参考资料</h2><ul><li><a href="../appendices/mathematical-certificates.html">数学误差界及其适用范围</a></li><li><a href="../appendices/computational-record.html">计算实验</a></li><li><a href="../appendices/python-guide.html">使用与修改 Python 配套程序</a></li><li><a href="../appendices/references.html">参考文献</a></li><li><a href="../../../interactive_html/index.html?lang=zh">交互课程</a></li></ul></nav>
+</aside><button class="nav-scrim" data-close-nav aria-label="关闭教材导航" tabindex="-1"></button>
+<div class="reader-layout"><main class="reading-main" id="main"><header class="chapter-heading" id="ch:16"><p class="chapter-identity">第 16 章</p><h1>新凯恩斯模型与货币政策</h1><nav class="page-resources" aria-label="本页资源"><a href="../../../book/Structural_Estimation_in_Macroeconomics.pdf#page=309" title="在教材 PDF 中打开本节">PDF 第 277 页</a> <a href="../answers/ch16.html">参考答案</a> <a href="../../../notebooks/09_policy.ipynb" download>Python 笔记本</a> <a href="../../../latex/chapters/ch16/main.tex">LaTeX 源文件</a></nav></header>
+<article class="manuscript"><p>企业按某一价格接收订单，而这一价格往往需要维持若干期。名义利率变动后，家庭调整支出，企业面临的需求随之变化，其生产成本也相对于这一固定价格发生变动。重新定价的企业还会前瞻价格维持期内的未来成本。新凯恩斯经济通过这一系列支出与定价决策追踪货币政策。</p>
+<p>在交错价格调整下，部分挂牌价格保持不变，而名义储蓄的预期真实回报率改变了家庭需求的时序。估计由此产生的产出响应，需要相互兼容的通胀与利率单位、一项政策规则以及关于未来政策的信息结构。多变量联合响应可以区分货币扰动与自然真实利率下降。仅凭观测到的低名义利率本身，无法将这两种来源区分开来。</p>
+<p><span class="citation" data-cites="RotembergWoodford1997">Rotemberg and Woodford (<a href="ch16.html#ref-RotembergWoodford1997" role="doc-biblioref">1997</a>)</span> 通过匹配已识别脉冲响应估计最优化货币模型，并评估不同政策规则。</p>
+<div class="learningobjectives">
+<div class="block-title">
+<p><strong>学习目标</strong></p>
+</div>
+<ul>
+<li><p>推导基本新凯恩斯模型的动态需求方程与通货膨胀方程。</p></li>
+<li><p>说明泰勒原则均衡确定性条件背后的时序与假设。</p></li>
+<li><p>解析求解货币扰动，区分其响应与内生政策利率变动。</p></li>
+<li><p>构造兼顾潜在自然产出、测量单位与均衡选择的估计和政策实验。</p></li>
+</ul>
+</div>
+<h2 id="an-extension-of-the-rbc-equilibrium-framework"><span class="section-number">16.1</span> RBC均衡框架的扩展</h2>
+<p>从家庭跨期选择以及垄断竞争下销售差异化产品的企业出发。交错调整限制了每家企业可以重新设定价格 <span class="citation" data-cites="Calvo1983 ClarRich1999 Woodford2003">(<a href="ch16.html#ref-Calvo1983" role="doc-biblioref">Calvo 1983</a>; <a href="ch16.html#ref-ClarRich1999" role="doc-biblioref">Clarida et al. 1999</a>; <a href="ch16.html#ref-Woodford2003" role="doc-biblioref">Woodford 2003</a>)</span> 的日期。这在弹性价格RBC框架中加入了名义工具与定价决策。求解这些决策会产生相对价格离散，并使总量配置与其有效基准之间可能出现缺口。</p>
+<p>为建立清晰基准，假设封闭经济、无资本、代表性家庭、灵活工资与完备资产市场。消费等于总产出。家庭具有曲率为 <span class="math inline">\(\sigma&gt;0\)</span> 的CRRA消费效用，以及Frisch弹性倒数为 <span class="math inline">\(\varphi&gt;0\)</span> 的可分劳动负效用。差异化中间品生产者面对恒定需求弹性，使用共同劳动市场和线性生产。在零通胀稳态附近分析，最初不考虑有效利率下限。</p>
+<p>将 <span class="math inline">\(y_t^n\)</span> 定义为给定冲击与楔子下经济在灵活价格时产出的对数值，并将产出缺口定义为 <span class="math inline">\(x_t=y_t-y_t^n\)</span>。由于灵活价格产出会随生产率与偏好冲击波动，这一与模型一致的自然产出水平属于潜变量，通常不同于确定性或统计滤波趋势。</p>
+<p>令 <span class="math inline">\(i_t\)</span> 为一期对数名义利率的偏离，<span class="math inline">\(\pi_{t+1}\)</span> 为对数通货膨胀。这里 <span class="math inline">\(I_t\)</span> 和 <span class="math inline">\(\Pi_{t+1}\)</span> 分别为水平名义利率和总通胀率。</p>
+<p>名义债券回报在下一期通胀未知之前选定。当前为债券放弃的一单位货币，下期带来 <span class="math inline">\(1+I_t\)</span>，届时可购买 <span class="math inline">\(\frac{1+I_t}{P_{t+1}}\)</span> 单位商品。家庭使用未来边际效用贴现该支付。除以按当前货币计的当前边际效用，得到名义欧拉方程。一阶近似中的相关预期实际利率，是名义回报扣除预期通胀。实际实现通胀可以偏离预期，产生事后回报新息。</p>
+<p>家庭名义债券欧拉条件为 <span class="equation-wrap"><span class="math-anchor" id="eq:16-euler"></span><span class="math display">\[\begin{equation}
+\tag{16.1}
+ 1=\beta\E_t\left[
+ \frac{u_c(c_{t+1})}{u_c(c_t)}
+ \frac{1+I_t}{\Pi_{t+1}}\right].
+\end{equation}\]</span></span>。在相对风险厌恶恒定、没有偏好移动时，围绕零通胀和参考总利率作一阶对数微分，得到 <span class="math display">\[\sigma\E_t(c_{t+1}-c_t)=i_t-\E_t\pi_{t+1},\]</span>，其中小写消费表示对数偏离，<span class="math inline">\(i_t\)</span> 为对数名义总利率偏离。无资本经济中，消费等于产出。灵活价格对应经济在自然产出处满足同一跨期限制。将粘性价格方程减去灵活价格方程，定义 <span class="math inline">\(x_t=y_t-y_t^n\)</span>，并用自然实际利率偏离 <span class="math inline">\(r_t^n\)</span> 定义下面的需求关系。相减前一致移除常数移动与稳态名义利率。</p>
+<p>由两条消费路径得到的产出缺口方程为 <span class="equation-wrap"><span class="math-anchor" id="eq:16-is"></span><span class="math display">\[\begin{equation}
+\tag{16.2}
+ x_t=\E_tx_{t+1}
+ -\frac1\sigma(i_t-\E_t\pi_{t+1}-r_t^n).
+\end{equation}\]</span></span>。自然实际利率 <span class="math inline">\(r_t^n\)</span> 是与灵活价格消费路径一致的实际回报，若存在偏好移动项，也包含其效应。</p>
+<p>方程 <a href="ch16.html#eq:16-is" data-reference-type="eqref" data-reference="eq:16-is" title="Printed PDF page 279">(16.2)</a> 使每项政策比较都必须条件于预期通胀与自然实际利率。若预期通胀跌幅更大或自然利率急剧下滑，下调名义利率未必能弥合负产出缺口；反过来，一次加息也可能只是对需求走强的系统性响应，而非外生紧缩。名义利率与产出的简单相关性因此将政策规则与底层冲击混为一谈。</p>
+<p>对有限期 <span class="math inline">\(H\)</span>，迭代时保留终端缺口：<span class="equation-wrap"><span class="math-anchor" id="eq:16-rev-finite-is"></span><span class="math display">\[\begin{equation}
+\tag{16.3}
+ x_t=\E_tx_{t+H}
+ -\frac1\sigma\E_t\sum_{j=0}^{H-1}
+ (i_{t+j}-\pi_{t+j+1}-r_{t+j}^n).
+\end{equation}\]</span></span>。无穷求和形式要求预期和收敛，并使终端缺口期望消失的条件成立。已宣布的未来利率变动通过预期实际利率路径，以及诱导的通胀和自然利率响应发挥作用。在理性预期、可用金融交易与指定制度下，实际利率路径决定该效应。</p>
+<p>向前迭代说明预期的作用。在消除远期缺口项的终端条件下，<span class="equation-wrap"><span class="math-anchor" id="eq:16-forward-is"></span><span class="math display">\[\begin{equation}
+\tag{16.4}
+ x_t=-\frac1\sigma\E_t\sum_{j\geq0}
+ [i_{t+j}-\pi_{t+j+1}-r_{t+j}^n].
+\end{equation}\]</span></span>。已宣布的未来政策变化，可通过预期实际利率路径影响当期活动。这一渠道的量化强度取决于模型的消费平滑与信息假设。将预期干预视为意外，会改变实验。</p>
+<p>这些假设给出一个三方程经济：跨期需求、价格设定与货币政策规则。</p>
+<p>自然实际利率取决于灵活价格配置。在前述固定偏好设定下，以偏离单位表示，它等于 <span class="math inline">\(\sigma\E_t(y_{t+1}^n-y_t^n)\)</span>。预期自然产出正增长，提高与家庭沿灵活价格路径平滑消费一致的回报。偏好移动项通过影响边际效用改变这一表达式。因此，潜在自然利率的统计估计，依赖自然产出和偏好的经济规律，以及记录产出和通胀的观测模型。</p>
+<p>在指定的系统性规则下，货币扰动是该规则的外生偏离。通胀性成本上升或自然利率提高同样会促使规则上调观测利率。利用三方程系统的联合限制可以将这些变动区分开来。当外部事件或工具变量的时序与排他性前提能够识别规则新息时，它们就提供了进一步信息。货币政策的因果响应便遵循这一已识别干预。</p>
+<h2 id="price-setting-and-the-phillips-curve"><span class="section-number">16.2</span> 价格设定与菲利普斯曲线</h2>
+<p>设每期有比例 <span class="math inline">\(1-\vartheta\)</span> 的企业独立于历史重新设定价格，其中 <span class="math inline">\(0&lt;\vartheta&lt;1\)</span>。其余企业维持原有的挂牌名义价格。在需求弹性 <span class="math inline">\(\epsilon&gt;1\)</span> 下，企业 <span class="math inline">\(i\)</span> 面临 <span class="math inline">\(Y_t(i)=(\frac{P_t(i)}{P_t})^{-\epsilon}Y_t\)</span>。因此，重新定价的企业是为未来可能的一系列销售选择价格。用家庭贴现因子和价格存续概率 <span class="math inline">\(\vartheta^j\)</span> 对每期利润贡献进行贴现，会使预期未来成本进入当期重置价格。预期成本上升可以支撑更高的当期加成。</p>
+<p>对重定价格 <span class="math inline">\(P^*\)</span>，将未来需求写为 <span class="math inline">\((P^*)^{-\epsilon}P_{t+j}^{\epsilon}Y_{t+j}\)</span>。对相应名义利润关于 <span class="math inline">\(P^*\)</span> 求导，得到正比于 <span class="math inline">\((1-\epsilon)P^*+\epsilon P_{t+j}MC_{t+j}\)</span> 的项。加权并加总这些导数，得到最优价格等于恒定期望加成 <span class="math inline">\(\frac{\epsilon}{\epsilon-1}\)</span> 乘以未来名义边际成本的贴现平均。平均权重包含需求与贴现，因为价值更高的销售在利润目标中权重更大。</p>
+<p>在零通胀确定性稳态，定义最优价格的比率中，这些加权项的一阶变化约去。此时，对数重定价格可写成未来实际边际成本和总价格水平变化的几何加权期望。将当期项与剩余求和分开，得到 <span class="math inline">\(q_t=p_t^*-p_t\)</span> 的递推。该推导使用恒定重定价概率、共同需求弹性及指定稳态归一化。非零趋势通胀改变权重，并引入额外状态关系。</p>
+<p>在恒定需求弹性下，精确价格指数关系为 <span class="equation-wrap"><span class="math-anchor" id="eq:16-price-index"></span><span class="math display">\[\begin{equation}
+\tag{16.5}
+ P_t^{1-\epsilon}=
+ \vartheta P_{t-1}^{1-\epsilon}
+ +(1-\vartheta)(P_t^\star)^{1-\epsilon},\qquad \epsilon&gt;1.
+\end{equation}\]</span></span>。围绕零通胀的一阶近似为 <span class="math inline">\(q_t\equiv p_t^\star-p_t=\frac{\vartheta\pi_t}{1-\vartheta}\)</span>。重定价企业考虑新价格可能持续若干期。线性化贴现最优价格条件得到 <span class="equation-wrap"><span class="math-anchor" id="eq:16-reset"></span><span class="math display">\[\begin{equation}
+\tag{16.6}
+ q_t=(1-\beta\vartheta)\widehat{mc}_t
+      +\beta\vartheta\E_t(q_{t+1}+\pi_{t+1}),
+\end{equation}\]</span></span>，其中实际边际成本相对于稳态加成目标表示。价格指数提供第二项关系。其精确加总方程在一阶上给出 <span class="math inline">\(p_t=\vartheta p_{t-1}+(1-\vartheta)p_t^*\)</span>。从重定价格中减去 <span class="math inline">\(p_t\)</span>，并使用 <span class="math inline">\(\pi_t=p_t-p_{t-1}\)</span>，得到 <span class="math display">\[q_t=p_t^*-p_t=\frac{\vartheta}{1-\vartheta}\pi_t.\]</span>。将该表达式及下一期对应式代入重定价递推。未来通胀系数为 <span class="math inline">\(\beta\vartheta+\beta(1-\vartheta)=\beta\)</span>，当期边际成本系数为 <span class="math inline">\(\frac{(1-\vartheta)(1-\beta\vartheta)}{\vartheta}\)</span>。这些步骤得到以边际成本单位表示的前瞻菲利普斯曲线。</p>
+<p>将该方程与价格指数关系结合，得到 <span class="equation-wrap"><span class="math-anchor" id="eq:16-phillips-mc"></span><span class="math display">\[\begin{equation}
+\tag{16.7}
+ \pi_t=\beta\E_t\pi_{t+1}
+       +\lambda\widehat{mc}_t,
+ \qquad \lambda=\frac{(1-\vartheta)(1-\beta\vartheta)}{\vartheta}.
+\end{equation}\]</span></span>。</p>
+<p>产出缺口映射还需要生产与劳动供给论证。在共同劳动市场与线性生产下，实际边际成本随相对于生产率的实际工资变化。家庭劳动供给给出对数实际工资等于 <span class="math inline">\(\sigma c_t+\varphi n_t\)</span> 加上任何指定偏好楔子。无资本资源配置中，产出与消费共同变化，就业跟随扣除生产率后的产出。减去灵活价格配置，剩下 <span class="math inline">\((\sigma+\varphi)x_t\)</span>。Calvo部分与这一劳动消费斜率相乘，得到 <span class="math inline">\(\kappa\)</span>。</p>
+<p>在共同要素市场、线性技术基准下，相对灵活价格配置的边际成本偏离等于 <span class="math inline">\((\sigma+\varphi)x_t\)</span>。允许成本推动楔子 <span class="math inline">\(u_t\)</span>，得到 <span class="equation-wrap"><span class="math-anchor" id="eq:16-phillips"></span><span class="math display">\[\begin{equation}
+\tag{16.8}
+ \pi_t=\beta\E_t\pi_{t+1}+\kappa x_t+u_t,
+ \qquad \kappa=\lambda(\sigma+\varphi)&gt;0.
+\end{equation}\]</span></span>。企业特定投入、资本、工资粘性、指数化或非零趋势通胀率，都会改变这一映射。未维持其余结构假设时，无法从拟合菲利普斯斜率恢复价格调整概率。同一个估计 <span class="math inline">\(\kappa\)</span> 可以与不同价格持续期和边际成本弹性组合相容。</p>
+<p>拟合菲利普斯斜率 <span class="math inline">\(\kappa\)</span> 因此在这些前提下只识别一个复合参数。固定效用曲率与劳动供给弹性会把 <span class="math inline">\(\kappa\)</span> 映射为重定价概率，固定重定价概率则会把它映射为边际成本弹性；若允许二者同时变动，不同参数组合仍可能产生几乎一致的通胀—缺口动态。工资粘性、企业特定投入与价格指数化会进一步改变这一映射，因此识别结构定价参数离不开额外可观测量或外部调价持续期证据。</p>
+<p>进行福利分析时，首先明确对稳态垄断加成和有效参考配置的处理方式。未经修正的加成会使自然产出偏离有效产出；在相应假设下，持续补贴则可使二者对齐。利用这一参考配置推导二次福利损失。下文相机抉择问题直接设定政策制定者的二次目标函数，赋予其权重明确的决策解释。</p>
+<h2 id="a-policy-rule-and-local-determinacy"><span class="section-number">16.3</span> 政策规则与局部均衡确定性</h2>
+<p>为在不同均衡区域之间进行基于似然的比较，<span class="citation" data-cites="LubikSchorfheide2004">Lubik and Schorfheide (<a href="ch16.html#ref-LubikSchorfheide2004" role="doc-biblioref">2004</a>)</span> 同时允许确定性与不确定性解，并估计基本面冲击与太阳黑子冲击的传播。</p>
+<p>使用当期规则 <span class="equation-wrap"><span class="math-anchor" id="eq:16-rule"></span><span class="math display">\[\begin{equation}
+\tag{16.9}
+ i_t=\phi_\pi\pi_t+\phi_xx_t+v_t,
+ \qquad \phi_\pi,\phi_x\geq0,
+\end{equation}\]</span></span> 封闭基准，其中 <span class="math inline">\(v_t\)</span> 为外生政策扰动。该版本没有利率惯性。消息到来后，<span class="math inline">\(x_t\)</span> 与 <span class="math inline">\(\pi_t\)</span> 均可跳跃。给定平稳外生冲击，唯一有界理性预期解要求前向预期系统具有相应的两个不稳定根。</p>
+<p>去掉冲击并由菲利普斯曲线解出 <span class="math inline">\(\E_t\pi_{t+1}=\frac{\pi_t-\kappa x_t}{\beta}\)</span>。将该期望项和政策规则代入需求方程，再解出 <span class="math inline">\(\E_tx_{t+1}\)</span>。当期缺口系数为 <span class="math inline">\(1+\frac{\phi_x}{\sigma}+\frac{\kappa}{\sigma\beta}\)</span>，通胀系数为 <span class="math inline">\(\frac{\phi_\pi-\frac1\beta}{\sigma}\)</span>。将两个预期未来方程堆叠即可构成前向矩阵。在这一紧凑基准中，两个当期内生变量均为跳跃变量，这决定了相关的特征根数量要求。</p>
+<p>求根时略去冲击项，写成 <span class="math inline">\(\E_t(x_{t+1},\pi_{t+1})'=M(x_t,\pi_t)'\)</span>，其中 <span class="equation-wrap"><span class="math-anchor" id="eq:16-forward-matrix"></span><span class="math display">\[\begin{equation}
+\tag{16.10}
+ M=\begin{pmatrix}
+ 1+\frac{\phi_x}{\sigma}+\frac{\kappa}{\sigma\beta}&amp;
+ \frac{\phi_\pi-\frac1\beta}{\sigma}\\
+ -\frac\kappa\beta&amp;\frac1\beta
+ \end{pmatrix}.
+\end{equation}\]</span></span>。在指定非负系数下，其行列式大于一。特征多项式在一处的值为 <span class="equation-wrap"><span class="math-anchor" id="eq:16-polynomial-one"></span><span class="math display">\[\begin{equation}
+\tag{16.11}
+ 1-\operatorname{tr}M+\det M
+ =\frac{\kappa(\phi_\pi-1)+(1-\beta)\phi_x}{\sigma\beta}.
+\end{equation}\]</span></span>。对实二阶矩阵 <span class="math inline">\(M\)</span>，在逆存在时，两个根均在单位圆外等价于 <span class="math inline">\(M^{-1}\)</span> 稳定。对该逆应用二阶单位圆条件，化为 <span class="math inline">\(\det M&gt;1\)</span>、<span class="math inline">\(1-\operatorname{tr}M+\det M&gt;0\)</span> 与 <span class="math inline">\(1+\operatorname{tr}M+\det M&gt;0\)</span>。在指定非负规则域中，<span class="math inline">\(\det M=\frac{1+\frac{\phi_x}{\sigma}}{\beta}+\frac{\kappa\phi_\pi}{\sigma\beta}&gt;1\)</span>，迹与行列式使第三项不等式为正。剩余不等式正是广义泰勒条件。</p>
+<p>相应的单位圆条件给出熟知的判据 <span class="equation-wrap"><span class="math-anchor" id="eq:16-taylor"></span><span class="math display">\[\begin{equation}
+\tag{16.12}
+ \phi_\pi+\frac{1-\beta}{\kappa}\phi_x&gt;1.
+\end{equation}\]</span></span> 判据 <a href="ch16.html#eq:16-taylor" data-reference-type="eqref" data-reference="eq:16-taylor" title="Printed PDF page 283">(16.12)</a> 在指定时序、非负系数且无额外内生状态变量 <span class="citation" data-cites="Woodford2003">(<a href="ch16.html#ref-Woodford2003" role="doc-biblioref">Woodford 2003</a>)</span> 的条件下成立。当 <span class="math inline">\(\phi_x=0\)</span> 时，通胀上升必须引致名义利率以大于一比一的幅度作出响应。其他规则时序、利率平滑、财政体制以及绑定约束则需要各自独立的确定性计算。</p>
+<p>在指定的均衡确定参数域上，该条件选择局部唯一有界均衡。将估计限制于该域，会排除不确定均衡。福利评估使用政策问题规定的目标与扰动分布。</p>
+<div class="example">
+<div class="block-title">
+<p><strong>例 16.1（持久政策扰动）。</strong></p>
+</div>
+<p><span id="example:16-monetary" data-label="example:16-monetary"></span> 设 <span class="math inline">\(r_t^n=u_t=0\)</span>，令 <span class="math inline">\(v_t=\rho v_{t-1}+s_v\varepsilon_t\)</span>，其中 <span class="math inline">\(0\leq\rho&lt;1\)</span>。猜测 <span class="math inline">\(x_t=a v_t\)</span> 和 <span class="math inline">\(\pi_t=b v_t\)</span>。菲利普斯曲线给出 <span class="math inline">\(b=\frac{\kappa a}{1-\beta\rho}\)</span>，需求方程给出 <span class="equation-wrap"><span class="math-anchor" id="eq:16-shock-solution"></span><span class="math display">\[\begin{equation}
+\tag{16.13}
+ D=\sigma(1-\rho)+\phi_x+
+       \frac{\kappa(\phi_\pi-\rho)}{1-\beta\rho},\qquad
+ a=-\frac1D,\qquad
+ b=-\frac{\kappa}{(1-\beta\rho)D}.
+\end{equation}\]</span></span>。在这些前提下，也可证明持久货币冲击解的分母为正。将其乘以 <span class="math inline">\(1-\beta\rho&gt;0\)</span>，定义 <span class="math display">\[F(\rho)=\sigma(1-\rho)(1-\beta\rho)
+ +\phi_x(1-\beta\rho)+\kappa(\phi_\pi-\rho).\]</span>。其导数为 <span class="math inline">\(-\sigma(1+\beta-2\beta\rho)-\beta\phi_x-\kappa&lt;0\)</span>，范围为 <span class="math inline">\(0\leq\rho\leq1\)</span>。均衡确定性条件给出 <span class="math inline">\(F(1)=(1-\beta)\phi_x+\kappa(\phi_\pi-1)&gt;0\)</span>。由于 <span class="math inline">\(F\)</span> 递减，得到 <span class="math inline">\(F(\rho)&gt;F(1)&gt;0\)</span>，其范围为 <span class="math inline">\(\rho&lt;1\)</span>。除以正因子即证明 <span class="math inline">\(D&gt;0\)</span>，并确立正政策扰动的缺口与通胀系数为负。</p>
+<p>在均衡确定的基准下，<span class="math inline">\(D&gt;0\)</span>，因此正政策扰动降低产出缺口与通胀。政策利率响应为 <span class="math inline">\((1+\phi_xa+\phi_\pi b)v_t\)</span>，结合扰动与内生反馈。</p>
+</div>
+<p>对独立同分布政策扰动，<span class="math inline">\(D=\sigma+\phi_x+\kappa\phi_\pi\)</span>。在这一有意简化的模型中，当期之后通胀与产出缺口回到零。更大估计模型中的持续性可以来自持久冲击、利率惯性、习惯、资本调整或其他状态变量。观察到持续性并不识别生成它的渠道。</p>
+<p>该例子也提供受控反事实。改变 <span class="math inline">\(\phi_\pi\)</span> 会改变 <span class="math inline">\(a\)</span> 与 <span class="math inline">\(b\)</span>，因为主体预期新的反馈规则。复用旧系数、仅改变政策利率路径，会把私人预期固定在其已不再面对的规则上。这一区别是卢卡斯批判在货币政策中的体现 <span class="citation" data-cites="Lucas1976">(<a href="ch16.html#ref-Lucas1976" role="doc-biblioref">Lucas 1976</a>)</span>。</p>
+<figure id="fig:16-nk" data-latex-placement="tbp">
+<img src="../../../results/figures/nk_irf.svg" alt="给定校准下的新凯恩斯货币政策示例，根据给定教学模型和冲击归一化方式计算响应。">
+<figcaption><strong>图 16.1。</strong> 校准的新凯恩斯货币政策示例。响应由指定教学模型和冲击归一化生成。</figcaption>
+</figure>
+<p>持久情形中，观测名义利率的响应可能与外生规则扰动异号。将求得的系数代入规则并化简：<span class="equation-wrap"><span class="math-anchor" id="eq:16-rev-rate-response"></span><span class="math display">\[\begin{equation}
+\tag{16.14}
+ \frac{i_t}{v_t}
+ =\frac{\sigma(1-\rho)(1-\beta\rho)-\kappa\rho}
+ {(1-\beta\rho)D}.
+\end{equation}\]</span></span> 持续性为零时，其分子为 <span class="math inline">\(\sigma&gt;0\)</span>；随着持续性趋近于一，分子转向负值 <span class="math inline">\(-\kappa&lt;0\)</span>。由于持久紧缩会压低通胀与经济活动，可预期的内生规则降息反应可能压过规则中的直接正向扰动，使均衡名义利率反而走低——尽管实际利率路径相对自然利率仍在收紧。解读货币冲击因此必须检视整条均衡路径，而不能只看名义利率的方向。</p>
+<p>政策规则定义了一种制度，而扰动是该制度内部的一次实现。改变 <span class="math inline">\(\phi_\pi\)</span> 或 <span class="math inline">\(\phi_x\)</span> 会改写预期的系统性反馈，从而改变 <span class="math inline">\(a\)</span> 与 <span class="math inline">\(b\)</span>；相比之下，固定系数并输入新的扰动路径，研究的是旧预期规则下的一次暂时意外。评估反馈系数的永久性调整，始终需要重新求解均衡映射并重新检验确定性。</p>
+<p>利率惯性将过去的政策利率带入当期决策；习惯形成带入过去的消费；资本带入先前的投资。在检验确定性之前，应先将这些状态变量及其方程纳入系统。扩展后的状态向量与跳跃向量决定了新的特征根问题。</p>
+<h2 id="what-identifies-monetary-policy-parameters"><span class="section-number">16.4</span> 什么识别货币政策参数？</h2>
+<p>给定自然利率、成本推动和货币冲击规律，联合求解产出、通胀与政策利率。它们的同期变动将系统性反馈与外生扰动结合在一起。结构似然使用这一联合分布规律；在明确的信息和排他性假设下，外部工具变量与事件证据可识别额外的新息变异。这些限制确立了单靠政策利率回归无法解决的货币政策实验。</p>
+<p>通胀变化很小或缺口测量不准时，菲利普斯曲线斜率的信息可能很弱。自然利率与自然产出为潜在量，可以吸收其他设定归于冲击或政策的变化。允许持久成本推动冲击，可以模仿原本由价格粘性解释的部分通胀动态。因此，Calvo参数的后验精度同时依赖先验、边际成本映射、扰动设定与时间序列。</p>
+<p>观测方程必须将模型单位与数据连接起来。季度对数通胀与季度对数名义利率可乘以四百，表示年化百分比率。公布的同比通胀率使用四次季度变化，需要相应观测方程。产出增长同时包含缺口与自然产出的变化，因此不能视为缺口本身。线性规则若建议不可行利率，政策利率下限也会改变似然。</p>
+<p>更大的新凯恩斯模型引入资本、工资设定、习惯与投资摩擦。例如，<span class="citation" data-cites="SmetsWouters2007">Smets and Wouters (<a href="ch16.html#ref-SmetsWouters2007" role="doc-biblioref">2007</a>)</span> 用若干美国序列估计包含实际与名义摩擦的模型；<span class="citation" data-cites="ChristianoEichenbaumEvans2005">Christiano et al. (<a href="ch16.html#ref-ChristianoEichenbaumEvans2005" role="doc-biblioref">2005</a>)</span> 研究名义刚性与货币冲击动态。这些是来源文献报告的研究应用。这里的紧凑模型为机制与识别提供三方程教学校准。</p>
+<p>三序列观测系统必须同时定义潜在自然配置与记录量。模型产出增长等于自然产出变化加上产出缺口变化。统计滤波得到的产出缺口估计，是具有自身不确定性的构造序列，无需等于本模型的灵活价格缺口。若将其作为额外测量，应在观测方程中解释映射及共同数据输入。将生成缺口视为精确，可能施加比原始国民账户数据强得多的外部识别限制。</p>
+<p>通胀测量也改变状态表示。季度对数通胀为 <span class="math inline">\(\pi_t=\log P_t-\log P_{t-1}\)</span>。同比对数通胀为 <span class="math inline">\(\pi_t+\pi_{t-1}+\pi_{t-2}+\pi_{t-3}\)</span>。其似然需要这些滞后或等价状态增广。季度通胀乘以四，得到年化季度率，与四季度和是不同统计量。共同乘以一百，将对数单位转换为近似百分比单位。噪声方差按该转换因子的平方变化。</p>
+<p>政策利率测量要求对应的期限与复利约定。模型一期名义债券欧拉方程指向在该期固定的利率。按指定约定，可将报告的年化政策利率映射为季度对数总利率。更长期限收益率还依赖预期未来短期利率与期限溢价。将其作为模型当期短期利率纳入，会赋予错误观测载荷。测量选择影响货币扰动的表观持续性与识别。</p>
+<p>价格刚性与成本推动持续性可以生成重叠的通胀模式。在本基准中，保留价格的概率越高，通胀对边际成本的内生敏感性越低；更持久成本扰动则通过另一渠道维持通胀。只观测通胀时，这些贡献往往区分较弱。生产与工资假设可信时，实际工资或劳动份额测量可以约束边际成本。外部价格调整证据可以提供持续期信息。预期测量可以在明确调查误差模型下增加前瞻限制。</p>
+<p>包含这些测量的似然，对其扰动施加联合规律。相关测量误差可以吸收部分共同变化。偏好冲击可以改变需求与自然利率解释。加成扰动可以使通胀和活动沿类似其他楔子的方向变化。识别论证应说明哪些测量与限制组合区分选定参数。数值剖面与矩导数定位所维持参数域内的弱方向，先验敏感性揭示外部假设如何约束它们。</p>
+<p>本章引用的历史研究应用估计包含多种名义和实际机制的更丰富系统。其估计政策响应是来源文献在相应样本与设定下报告的发现。配套三方程校准清楚解释推导、根条件与归一化。所绘响应是Python生成的教学计算。</p>
+<p>第 <a href="ch10.html#sec:10-irf-matching" data-reference-type="ref" data-reference="sec:10-irf-matching" title="Printed PDF page 167">10.6</a> 节在受控的双参数匹配实验中使用求解得到的货币响应。它在估计前固定冲击归一化、跨期协方差与抽样不确定性。</p>
+<h2 id="policy-comparisons-welfare-and-the-lower-bound"><span class="section-number">16.5</span> 政策比较、福利与利率下限</h2>
+<p>在比较政策之前，先固定结构冲击、行为人信息集与财政支持方式。对于体制转换，求解新的系数并验证确定性。对于事先宣布的暂时性干预，保留其宣布日期与预期持续时间。同时追踪预期以及实现的政策工具路径。若家庭在不同日期获知政策，两条完全相同的利率路径也可能代表不同的实验。</p>
+<p>价格离散与低效产出缺口均进入福利问题。通胀和缺口的二次损失，可以在额外假设下近似家庭福利，其中包括稳态垄断扭曲的处理。权重应从相关模型推导，或标注为政策制定者目标。任意选择权重并将所得规则称为福利最优，会改变经济问题。</p>
+<p>在有效利率下限，诸如 <span class="math inline">\(i_t=\max\{\underline i,i_t^{\mathrm{rule}}\}\)</span> 的规则为非线性。较大负自然利率冲击可以使实际利率在达到下限时仍过高，通胀预期下降时尤为如此。绑定期长度与退出后的政策承诺影响当期结果。此时需要第 <a href="ch08.html#ch:08" data-reference-type="ref" data-reference="ch:08" title="Printed PDF page 115">8</a> 章的分段或全局方法；将小冲击重新缩放的线性脉冲响应，无法描述所有状态依赖效应。</p>
+<p>对这一相机抉择优化，假设当局可通过利率工具实现所选缺口，利率下限不绑定。设政策制定者观察 <span class="math inline">\(u_t\)</span> 后选择当期产出缺口，视预期未来通胀为给定，并最小化 <span class="math inline">\(\tfrac12(\pi_t^2+\omega_xx_t^2)\)</span>，其中 <span class="math inline">\(\omega_x&gt;0\)</span>。菲利普斯约束为 <span class="math inline">\(\pi_t=\beta\E_t\pi_{t+1}+\kappa x_t+u_t\)</span>。对约束下的当期损失关于 <span class="math inline">\(x_t\)</span> 求导，得到 <span class="equation-wrap"><span class="math-anchor" id="eq:16-discretion"></span><span class="math display">\[\begin{equation}
+\tag{16.15}
+ \kappa\pi_t+\omega_xx_t=0.
+\end{equation}\]</span></span>。将菲利普斯约束代入所选当期损失，即得相机抉择政策条件。令 <span class="math inline">\(a_t=\beta\E_t\pi_{t+1}+u_t\)</span>，当期政策制定者将其视为给定。目标为 <span class="math inline">\(\frac12[(a_t+\kappa x_t)^2+\omega_xx_t^2]\)</span>，导数为 <span class="math inline">\(\kappa(a_t+\kappa x_t)+\omega_xx_t\)</span>，二阶导数为 <span class="math inline">\(\kappa^2+\omega_x&gt;0\)</span>。因此，唯一当期最优值满足 <span class="math inline">\(\kappa\pi_t+\omega_xx_t=0\)</span>。在预期未来通胀为零的独立同分布扰动基准中，代入得到所述通胀与缺口响应。</p>
+<p>于是正成本推动冲击令相机抉择的政策制定者面临直接权衡：稳定通胀必须容忍负产出缺口，具体取舍比例由目标权重 <span class="math inline">\(\omega_x\)</span> 决定。</p>
+<p>在这一相机抉择基准下，对独立同分布成本推动冲击且未来通胀预期为零的情形，最优解给出 <span class="equation-wrap"><span class="math-anchor" id="eq:16-discretion-solution"></span><span class="math display">\[\begin{equation}
+\tag{16.16}
+ \pi_t=\frac{\omega_x}{\omega_x+\kappa^2}u_t,\qquad
+ x_t=-\frac{\kappa}{\omega_x+\kappa^2}u_t.
+\end{equation}\]</span></span> 给予产出缺口稳定更高权重，允许更多通胀与更温和的收缩。若自然利率冲击是唯一扰动（<span class="math inline">\(u_t=0\)</span>），跟踪自然实际利率即可同时稳定通胀与产出缺口；成本推动冲击打破了这种“神圣巧合”。</p>
+<p>承诺改变了优化问题，因为关于未来产出缺口的可信承诺会移动当期通胀预期。然而，一旦预期形成，逐期重优化的政策制定者便有动机背离先前承诺，因此若拿相机抉择决策规则去评估承诺方案，实际上已经改变了均衡本身。任何最优政策比较都必须明确损失函数、决策日信息集，以及关于未来行动的承诺是否约束后续政策制定者。</p>
+<p>在基准前瞻性菲利普斯曲线中，通胀持久性既可来自产出缺口、预期未来冲击或政策制度的序列相关，因而拟合出的通胀持久性本身并不能证明机械的价格指数化。加入后顾指数化固然会改变传导并提升短期统计拟合，但持久加成冲击也能生成类似的简约式动态，这就在结构传导与冲击持久性之间制造了识别权衡。</p>
+<p>工资粘性引入另一种名义扭曲与另一项通胀测量。稳定商品价格通胀的政策，仍可能留下工资离散与低效劳动变动。习惯形成或资本调整引入实际状态变量，使政策响应跨期延续。这些扩展同时改变经济损失和与均衡确定性相关的预定变量数量。其额外决策与状态变量必须进入均衡解 <span class="citation" data-cites="ErcegHendersonLevin2000">(<a href="ch16.html#ref-ErcegHendersonLevin2000" role="doc-biblioref">Erceg et al. 2000</a>)</span>。</p>
+<p>预测表现比较模型的预测推论。识别内部机制需要能够区分经济限制的变异。通胀预测相似的模型，可以对政策规则变化给出不同响应。有用的额外证据包括工资通胀、劳动份额或边际成本代理、预期测量，以及外部识别的政策新息。每项均具有自身测量误差与排除限制。如第 <a href="ch09.html#ch:09" data-reference-type="ref" data-reference="ch:09" title="Printed PDF page 131">9</a> 章矩导数论证所示，这些证据在竞争机制间具有不同推论时，加入它们才有价值。</p>
+<p>若工具无法实现所选缺口，可行集必须纳入该限制。承诺问题同时改变关于未来路径的可行承诺空间：由于当期预期会响应未来日期的既定承诺，其解具有历史依赖性；在承诺计算中沿用相机抉择一阶条件会抹除这一跨期边际。</p>
+<p>对有限期确定性承诺问题，先规定完整扰动序列与终端通胀，再选择配置路径。固定从日期零至 <span class="math inline">\(T\)</span> 的成本扰动序列和终端通胀 <span class="math inline">\(\pi_{T+1}=0\)</span>，选择全部缺口与通胀率，最小化 <span class="math inline">\(\frac12\sum_{t=0}^T\beta^t(\pi_t^2+\omega_xx_t^2)\)</span>，约束为 <span class="math inline">\(\pi_t-\beta\pi_{t+1}-\kappa x_t-u_t=0\)</span>。为各约束附加乘子 <span class="math inline">\(\beta^t\lambda_t\)</span>。缺口一阶条件为 <span class="math inline">\(\omega_xx_t-\kappa\lambda_t=0\)</span>。通胀条件为 <span class="math inline">\(\pi_t+\lambda_t-\lambda_{t-1}=0\)</span>，在初始承诺日期取 <span class="math inline">\(\lambda_{-1}=0\)</span>。</p>
+<p>消去乘子，得到这一初始化有限期问题的历史依赖目标 <span class="equation-wrap"><span class="math-anchor" id="eq:16-rev-commitment-target"></span><span class="math display">\[\begin{equation}
+\tag{16.17}
+ \kappa\pi_t+\omega_x(x_t-x_{t-1})=0,
+ \qquad x_{-1}=0
+\end{equation}\]</span></span>。初始日期，它类似相机抉择目标。以后日期中，此前承诺的缺口进入，因为当局选择的计划影响了更早通胀。二次目标严格凸，约束线性，因此一阶系统的可行驻点解就是唯一最优值。所得目标实现这一有限确定性计划的最优配置。</p>
+<p>利率下限绑定时，可行性与预期同时改变。规则 <span class="math inline">\(i_t=\max\{\underline i,i_t^{\mathrm{rule}}\}\)</span> 按内生解选择制度。猜测绑定日期集合，需要同时验证均衡方程与选择该集合的不等式。家庭获知干预的日期改变当期期望。完全预见政策路径与意外未来冲击定义不同信息实验，二者可以共享相同实现名义利率序列。第 <a href="ch08.html#ch:08" data-reference-type="ref" data-reference="ch:08" title="Printed PDF page 115">8</a> 章的方法提供相应转移框架。</p>
+<p>在共同冲击、明确目标函数和相互兼容的福利单位下，首先验证每个有界均衡的局部唯一性。随后在该目标下评估其完整配置路径或分布。确定性决定被排序的是哪一个均衡；损失泛函或福利泛函提供具体排序。通胀反馈、成本推动风险与目标权重共同决定稳定化政策比较的结果。</p>
+<h2 id="python-workshop-coefficients-roots-and-interventions"><span class="section-number">16.6</span> Python实践：系数、根与干预</h2>
+<p>在练习中，将独立同分布和持续性货币冲击系数代入全部三个均衡方程。在政策系数网格上构造前向矩阵，并在远离等号边界的网格点处将其特征根与 <a href="ch16.html#eq:16-taylor" data-reference-type="eqref" data-reference="eq:16-taylor" title="Printed PDF page 283">(16.12)</a> 进行比较。记录各特征根到单位圆的距离。</p>
+<p>从指定冲击过程与观测系统生成模拟样本。只有检查矩导数或似然剖面之后，才估计有限参数集合。将政策扰动与同样改变观测利率的自然利率扰动比较。不同产出通胀响应说明，观测政策利率变动本身并非被识别冲击。</p>
+<p>最后，使用相同标准化结构新息与重新计算的均衡规律，比较两种均衡确定的政策规则。区分意外干预与预期干预。若探索利率下限，应求解非线性制度序列，检验均衡方程及选择各制度的不等式。按校准或模拟证据类型标注实践响应。</p>
+<p>实践可从无需数值估计的代入检验开始。计算独立同分布政策扰动的解析系数，在同一冲击值下核对需求方程、菲利普斯曲线与规则。对持久冲击，使用其条件期望重复。将直接的观测利率系数与上面简化式比较。在引入优化器或后验之前，这些代数恒等式检验符号、贴现因子和冲击单位。</p>
+<p>根网格实验应保留每个特征值距单位圆的距离及所用参数域。根接近一时，二元均衡确定性标签在数值上可能很脆弱。用解析条件检验具有正裕度的内部点，并将等号视为需要单独分析的边界。将规则扩展到负系数，会使省略两项单位圆条件的化简失效。对该不同参数域，一般求根计算仍是相关检验。</p>
+<p>政策比较使用相同标准化扰动历史，重新计算每种规则的均衡系数。记录宣布日期、冲击归一化、测量单位与目标。在共同条件下比较完整通胀、缺口与名义利率路径。若练习考察持久规则扰动，应通过内生反馈解释名义利率响应。若考察系统性系数变化，应将其解释为私人重新优化预期的新制度。</p>
+<p>对于实证扩展，在放开受限参数向量之前，先明确观测变量并检查导数方向。比较关于价格持续期和边际成本的先验信息与似然信息，再评估该测量规律下通胀、工资和产出缺口的联合含义。下文观测数据练习应用这些检验，并在历史拟合未通过既定收敛准则时保留其练习定位。接下来的财政应用将在这一政策框架中加入资源选择与融资方式。</p>
+<h2 id="sec:16-observed-workshop"><span class="section-number">16.7</span> 实践：估计简化三方程系统</h2>
+<p>使用1984Q4–2007Q4窗口及2026年十一月13日获取的FRED序列。构造的产出缺口测量为 <span class="math inline">\(\log\!\left(\frac{\mathrm{GDPC1}}{\mathrm{GDPPOT}}\right)\)</span>，采用CBO潜在GDP。它是模型灵活价格缺口的外部代理。通胀是CPIAUCSL季度均值的对数变化。利率测量为FEDFUNDS季度均值，除以400，将年百分比报价转换为季度一阶对数利率单位。每项测量均减去样本均值中心化。这些构造在估计之前定义观测模型。</p>
+<p>为自然利率、成本推动和政策扰动分别指定相互独立的平稳AR(1)规律。固定 <span class="math inline">\(\beta=0.99\)</span>、<span class="math inline">\(\sigma=1\)</span>、<span class="math inline">\(\phi_x=0.125\)</span>，并在每个方程中固定独立测量噪声标准差 <span class="math inline">\(0.0005\)</span>。候选参数为三个扰动持续性、三个新息尺度、<span class="math inline">\(\phi_\pi\)</span> 和 <span class="math inline">\(\kappa\)</span>。对持续性为 <span class="math inline">\(\rho_j\)</span> 的扰动，猜测缺口、通胀与名义利率的响应系数为 <span class="math inline">\((a_j,b_j,c_j)\)</span>。代入三个均衡方程得到 <span class="equation-wrap"><span class="math-anchor" id="eq:16-observed-coefficients"></span><span class="math display">\[\begin{equation}
+\tag{16.18}
+ \begin{pmatrix}
+ 1-\rho_j&amp;-\frac{\rho_j}{\sigma}&amp;\frac1\sigma\\
+ -\kappa&amp;1-\beta\rho_j&amp;0\\
+ -\phi_x&amp;-\phi_\pi&amp;1
+ \end{pmatrix}
+ \begin{pmatrix}a_j\\b_j\\c_j\end{pmatrix}
+ =\begin{pmatrix}\frac{\mathbf1\{j=r\}}{\sigma}\\
+ \mathbf1\{j=u\}\\\mathbf1\{j=v\}\end{pmatrix}.
+\end{equation}\]</span></span>。堆叠这些系数列，得到观测载荷矩阵。对角扰动转移与新息方差构成完整高斯状态空间模型。在每个候选值处，前向矩阵必须有两个根位于单位圆外。运行优化器之前，应用协方差信息与剖面信息检验。</p>
+<p>对于八个候选坐标，首先应用参考校准下的信息筛选。其归一化最小与最大特征值之比为 0.0270，允许局部放开。随后比较三个有界优化初值，要求成功终止、达到共同似然值且取得内部解。历史数据下的不同初值结果并不一致，且最优受约束解触及多个边界。联合准则未获通过，因此这一计算仍作为优化练习保留。</p>
+<p>重构测量变量与系数解，将货币扰动列与例 <a href="ch16.html#example:16-monetary" data-reference-type="ref" data-reference="example:16-monetary" title="Printed PDF page 283">16.1</a> 比较，并检查剖面信息。在解释某个系数之前，先核对各初值的目标函数值与激活边界。改用不同的自然产出度量或含惯性的政策规则会改变实证设定。在将其用于另一项估计练习之前，应重新确立其识别方向。</p>
+<h2 id="further-reading"><span class="section-number">16.8</span> 延伸阅读</h2>
+<p><span class="citation" data-cites="Calvo1983">Calvo (<a href="ch16.html#ref-Calvo1983" role="doc-biblioref">1983</a>)</span> 发展交错价格调整，<span class="citation" data-cites="ClarRich1999">Clarida et al. (<a href="ch16.html#ref-ClarRich1999" role="doc-biblioref">1999</a>)</span> 与 <span class="citation" data-cites="Woodford2003">Woodford (<a href="ch16.html#ref-Woodford2003" role="doc-biblioref">2003</a>)</span> 发展前瞻需求和定价下的货币政策分析。<span class="citation" data-cites="ChristianoEichenbaumEvans2005">Christiano et al. (<a href="ch16.html#ref-ChristianoEichenbaumEvans2005" role="doc-biblioref">2005</a>)</span> 和 <span class="citation" data-cites="SmetsWouters2007">Smets and Wouters (<a href="ch16.html#ref-SmetsWouters2007" role="doc-biblioref">2007</a>)</span> 展示更丰富名义与实际机制如何进入量化模型。<span class="citation" data-cites="AnSchorfheide2007">An and Schorfheide (<a href="ch16.html#ref-AnSchorfheide2007" role="doc-biblioref">2007</a>)</span> 讨论其估计框架。</p>
+<h2 id="exercises:ch16"><span class="section-number">16.9</span> 习题</h2>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 16.1（从重定价格到通胀）。</strong></p>
+</div>
+<p><span id="ex:16-1" data-label="ex:16-1"></span><span class="sans-serif">[D] 难度 2</span> 将 <a href="ch16.html#eq:16-reset" data-reference-type="eqref" data-reference="eq:16-reset" title="Printed PDF page 281">(16.6)</a> 与 <span class="math inline">\(q_t=\frac{\vartheta\pi_t}{1-\vartheta}\)</span> 结合，推导 <a href="ch16.html#eq:16-phillips-mc" data-reference-type="eqref" data-reference="eq:16-phillips-mc" title="Printed PDF page 281">(16.7)</a>。解释哪些额外限制可将边际成本形式转换为产出缺口菲利普斯曲线。</p>
+<p><a href="../answers/ch16.html#answer:16-1" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 16.2（货币扰动）。</strong></p>
+</div>
+<p><span id="ex:16-2" data-label="ex:16-2"></span><span class="sans-serif">[D] 难度 2</span> 推导 <a href="ch16.html#eq:16-shock-solution" data-reference-type="eqref" data-reference="eq:16-shock-solution" title="Printed PDF page 283">(16.13)</a>。对独立同分布扰动，求每单位 <span class="math inline">\(v_t\)</span> 对缺口、通胀与名义利率的当期响应。解释名义利率响应为什么不等于一。</p>
+<p><a href="../answers/ch16.html#answer:16-2" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 16.3（均衡确定性与规则时序）。</strong></p>
+</div>
+<p><span id="ex:16-3" data-label="ex:16-3"></span><span class="sans-serif">[D] 难度 3</span> 推导 <a href="ch16.html#eq:16-forward-matrix" data-reference-type="eqref" data-reference="eq:16-forward-matrix" title="Printed PDF page 282">(16.10)</a> 的行列式与迹，核对 <a href="ch16.html#eq:16-polynomial-one" data-reference-type="eqref" data-reference="eq:16-polynomial-one" title="Printed PDF page 283">(16.11)</a>。在本章非负规则系数下，解释单位圆条件如何给出 <a href="ch16.html#eq:16-taylor" data-reference-type="eqref" data-reference="eq:16-taylor" title="Printed PDF page 283">(16.12)</a>。引入利率惯性后，为什么必须改变计算？</p>
+<p><a href="../answers/ch16.html#answer:16-3" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 16.4（自然利率消息）。</strong></p>
+</div>
+<p><span id="ex:16-4" data-label="ex:16-4"></span><span class="sans-serif">[I] 难度 2</span> 设 <span class="math inline">\(u_t=v_t=0\)</span>，令 <span class="math inline">\(r_t^n=\rho r_{t-1}^n+s_r\varepsilon_t\)</span>。推导系数 <span class="math inline">\(x_t=a_r r_t^n\)</span> 和 <span class="math inline">\(\pi_t=b_r r_t^n\)</span>。将符号与货币冲击例子比较，解释观察到政策利率上升为什么无法区分这两种扰动。</p>
+<p><a href="../answers/ch16.html#answer:16-4" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 16.5（菲利普斯斜率与价格持续期）。</strong></p>
+</div>
+<p><span id="ex:16-5" data-label="ex:16-5"></span><span class="sans-serif">[I] 难度 2</span> 对 <span class="math inline">\(\kappa=\frac{(1-\vartheta)(1-\beta\vartheta)}{\vartheta}(\sigma+\varphi)\)</span>，在 <span class="math inline">\(0&lt;\vartheta&lt;1\)</span> 上证明Calvo部分随 <span class="math inline">\(\vartheta\)</span> 严格递减。曲率与劳动供给斜率不受约束时，说明拟合的 <span class="math inline">\(\kappa\)</span> 识别哪个量。解释外部持续期证据的作用。</p>
+<p><a href="../answers/ch16.html#answer:16-5" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 16.6（持久扰动后的观测利率）。</strong></p>
+</div>
+<p><span id="ex:16-6" data-label="ex:16-6"></span><span class="sans-serif">[D] 难度 2</span> 从解析系数推导 <a href="ch16.html#eq:16-rev-rate-response" data-reference-type="eqref" data-reference="eq:16-rev-rate-response" title="Printed PDF page 284">(16.14)</a>。在指定均衡确定参数域下，证明分子在持续性为零时为正，持续性趋近一时为负。解释正外生规则扰动如何与观测名义利率下降并存。</p>
+<p><a href="../answers/ch16.html#answer:16-6" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 16.7（承诺目标）。</strong></p>
+</div>
+<p><span id="ex:16-7" data-label="ex:16-7"></span><span class="sans-serif">[D] 难度 3</span> 推导正文有限期确定性承诺问题的乘子条件，包括初始乘子条件。消去乘子，得到 <a href="ch16.html#eq:16-rev-commitment-target" data-reference-type="eqref" data-reference="eq:16-rev-commitment-target" title="Printed PDF page 289">(16.17)</a>。将其与相机抉择目标比较，指出历史依赖的来源。</p>
+<p><a href="../answers/ch16.html#answer:16-7" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 16.8（通胀观测）。</strong></p>
+</div>
+<p><span id="ex:16-8" data-label="ex:16-8"></span><span class="sans-serif">[D] 难度 2</span> 用季度通胀及其三个滞后写出同比对数通胀观测方程。将其与年化季度通胀比较。若季度通胀观测误差独立、方差为 <span class="math inline">\(r\)</span>，推导四季度误差和的方差及一阶滞后协方差，并解释对独立误差似然的含义。</p>
+<p><a href="../answers/ch16.html#answer:16-8" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<p><a href="../answers/ch16.html#answers:ch16">阅读参考答案。</a></p>
+<h2 class="unnumbered" id="bibliography">参考文献</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-AnSchorfheide2007" class="csl-entry" role="listitem">
+An, Sungbae, and Frank Schorfheide. 2007. <span>“<span>Bayesian</span> Analysis of <span>DSGE</span> Models.”</span> <em>Econometric Reviews</em> 26 (2–4): 113–72. <a href="https://doi.org/10.1080/07474930701220071">https://doi.org/10.1080/07474930701220071</a>.
+</div>
+<div id="ref-Calvo1983" class="csl-entry" role="listitem">
+Calvo, Guillermo A. 1983. <span>“Staggered Prices in a Utility-Maximizing Framework.”</span> <em>Journal of Monetary Economics</em> 12 (3): 383–98. <a href="https://doi.org/10.1016/0304-3932(83)90060-0">https://doi.org/10.1016/0304-3932(83)90060-0</a>.
+</div>
+<div id="ref-ChristianoEichenbaumEvans2005" class="csl-entry" role="listitem">
+Christiano, Lawrence J., Martin Eichenbaum, and Charles L. Evans. 2005. <span>“Nominal Rigidities and the Dynamic Effects of a Shock to Monetary Policy.”</span> <em>Journal of Political Economy</em> 113 (1): 1–45. <a href="https://doi.org/10.1086/426038">https://doi.org/10.1086/426038</a>.
+</div>
+<div id="ref-ClarRich1999" class="csl-entry" role="listitem">
+Clarida, Richard, Jordi Galí, and Mark Gertler. 1999. <span>“The Science of Monetary Policy: A New <span>K</span>eynesian Perspective.”</span> <em>Journal of Economic Literature</em> 37 (4): 1661–707.
+</div>
+<div id="ref-ErcegHendersonLevin2000" class="csl-entry" role="listitem">
+Erceg, Christopher J., Dale W. Henderson, and Andrew T. Levin. 2000. <span>“Optimal Monetary Policy with Staggered Wage and Price Contracts.”</span> <em>Journal of Monetary Economics</em> 46 (2): 281–313. <a href="https://doi.org/10.1016/s0304-3932(00)00028-3">https://doi.org/10.1016/s0304-3932(00)00028-3</a>.
+</div>
+<div id="ref-LubikSchorfheide2004" class="csl-entry" role="listitem">
+Lubik, Thomas A, and Frank Schorfheide. 2004. <span>“Testing for Indeterminacy: An Application to u.s. Monetary Policy.”</span> <em>American Economic Review</em> 94 (1): 190–217. <a href="https://doi.org/10.1257/000282804322970760">https://doi.org/10.1257/000282804322970760</a>.
+</div>
+<div id="ref-Lucas1976" class="csl-entry" role="listitem">
+Lucas, Robert E., Jr. 1976. <span>“Econometric Policy Evaluation: A Critique.”</span> <em>Carnegie-Rochester Conference Series on Public Policy</em> 1: 19–46. <a href="https://doi.org/10.1016/S0167-2231(76)80003-6">https://doi.org/10.1016/S0167-2231(76)80003-6</a>.
+</div>
+<div id="ref-RotembergWoodford1997" class="csl-entry" role="listitem">
+Rotemberg, Julio J., and Michael Woodford. 1997. <span>“An Optimization-Based Econometric Framework for the Evaluation of Monetary Policy.”</span> <em>NBER Macroeconomics Annual</em> 12: 297–346. <a href="https://doi.org/10.1086/654340">https://doi.org/10.1086/654340</a>.
+</div>
+<div id="ref-SmetsWouters2007" class="csl-entry" role="listitem">
+Smets, Frank, and Rafael Wouters. 2007. <span>“Shocks and Frictions in <span>US</span> Business Cycles: A <span>Bayesian</span> <span>DSGE</span> Approach.”</span> <em>American Economic Review</em> 97 (3): 586–606. <a href="https://doi.org/10.1257/aer.97.3.586">https://doi.org/10.1257/aer.97.3.586</a>.
+</div>
+<div id="ref-Woodford2003" class="csl-entry" role="listitem">
+Woodford, Michael. 2003. <em>Interest and Prices: Foundations of a Theory of Monetary Policy</em>. Princeton University Press.
+</div>
+</div>
+</article>
+<nav class="page-turns" aria-label="继续阅读"><a rel="prev" href="ch15.html"><span>上一章</span>一个估计的真实经济周期模型</a><a rel="next" href="ch17.html"><span>下一章</span>财政政策与公共支出构成</a></nav><footer class="reader-footer"><a href="../index.html">全部章节</a><a href="ch16.html#main">返回顶部</a><p>支持中英文与离线阅读。</p><div class="creator-credit"><span class="credit-lead">由</span> <strong>Jiacheng Zheng</strong><span class="credit-suffix"> 制作</span> <a href="https://karcen.github.io/zhengjiacheng.github.io/" target="_blank" rel="noopener"><strong>联系我</strong></a></div></footer></main>
+<aside class="on-this-page" aria-label="本页目录"><h2>本页目录</h2><nav><ol><li class="toc-level-2"><a href="ch16.html#an-extension-of-the-rbc-equilibrium-framework">RBC均衡框架的扩展</a></li><li class="toc-level-2"><a href="ch16.html#price-setting-and-the-phillips-curve">价格设定与菲利普斯曲线</a></li><li class="toc-level-2"><a href="ch16.html#a-policy-rule-and-local-determinacy">政策规则与局部均衡确定性</a></li><li class="toc-level-2"><a href="ch16.html#what-identifies-monetary-policy-parameters">什么识别货币政策参数？</a></li><li class="toc-level-2"><a href="ch16.html#policy-comparisons-welfare-and-the-lower-bound">政策比较、福利与利率下限</a></li><li class="toc-level-2"><a href="ch16.html#python-workshop-coefficients-roots-and-interventions">Python实践：系数、根与干预</a></li><li class="toc-level-2"><a href="ch16.html#sec:16-observed-workshop">实践：估计简化三方程系统</a></li><li class="toc-level-2"><a href="ch16.html#further-reading">延伸阅读</a></li><li class="toc-level-2"><a href="ch16.html#exercises:ch16">习题</a></li><li class="toc-level-2"><a href="ch16.html#bibliography">参考文献</a></li></ol></nav></aside></div><p class="visually-hidden" id="reader-status" role="status" aria-live="polite"></p></body></html>

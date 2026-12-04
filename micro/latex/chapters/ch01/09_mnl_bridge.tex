@@ -1,0 +1,19 @@
+\section{From the binary fare to multinomial choice}
+\label{sec:ch01-mnl-bridge}
+\label{sec:ch01-summary}
+\label{sec:ch01-established}
+
+
+The binary example isolated the missing fare response. Chapter~\ref{ch:multinomial-logit} estimates a model on a separate simulated sample in which each person faces three artificial alternatives, labeled 0, 1, and 2.
+
+The random utility specification is
+\begin{equation}
+  U_{ij}=\underbrace{X_{ij}^{\top}\beta}_{\text{systematic utility}}+\underbrace{\varepsilon_{ij}}_{\text{unobserved utility}},
+  \qquad j\in\{0,1,2\}.
+  \label{eq:ch01-mnl-preview}
+\end{equation}
+
+The index \(i\) denotes a person and \(j\) an alternative. The column vector \(X_{ij}\) contains that person's observed attributes for alternative \(j\), \(\beta\) is the conformable coefficient vector, and \(\varepsilon_{ij}\) is the utility component available to the decision maker and absent from the recorded covariates. The inner product \(X_{ij}^{\top}\beta\) and the shock are measured in the same normalized utility units.
+A shock distribution turns these utility comparisons into choice probabilities. Utility location and scale must be normalized before individual choices can identify coefficients through a likelihood and score. In the simulated design, price variation supplies information about the price coefficient, while independence of the utility shocks imposes a substitution restriction. Counterfactual shares, payment receipts, and consumer surplus then follow from the fitted probability map. Standard errors and bootstrap intervals measure the sampling uncertainty that remains under these maintained restrictions.
+
+Chapter~\ref{ch:multinomial-logit} develops that calculation for the three-alternative model. Chapters~\ref{ch:identification} through~\ref{ch:assessment-counterfactuals} examine the identification, estimation, computation, and assessment problems it contains.

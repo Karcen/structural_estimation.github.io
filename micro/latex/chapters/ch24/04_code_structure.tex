@@ -1,0 +1,69 @@
+\section{Model implementation, numerical accuracy, and evidence}
+\label{sec:ch27-code-structure}
+\label{sec:ch27-numerical-trust}
+\label{sec:ch27-simulation-vs-empirical}
+
+Separate the FRED transformation from the NK solution and the filter, so that a change in annualization can be checked without rewriting the equilibrium. In a household application, separate survey weighting from the Bellman and distribution solves. Modules that follow these economic objects make defects easier to locate and reuse easier to assess.
+
+Figure~\ref{fig:ch27-evidence-dependencies} follows the actual FRED application from the retained series through sample transformation, the state-space likelihood, and its printed results. The analogous household calculation begins with a stated income process and passes the policy into a probability-mass iteration. A change in a model input should regenerate its dependent results before their interpretation is revised.
+
+
+The value-function operator can be checked independently of estimation or data. An analytic contraction\idx{contraction} bound supplies a finite-case benchmark; selected input tests, several value-iteration starts and a final Bellman residual examine its implementation and convergence. These small model checks can run in seconds.
+
+Numerical choices should live in configuration files, not in code. A tolerance that is
+hardcoded in an estimation script is invisible to a reader examining the paper. A tolerance
+that appears in the estimation settings file is documented, version-controlled,
+and reproducible. The configuration file is part of the replication package.
+
+A minimal estimation settings file for an NFXP problem looks like:
+
+\begin{lstlisting}[language={},basicstyle=\ttfamily\small,breaklines=true,frame=none]
+inner_solver:
+    method: successive_approximations
+    tolerance: 1.0e-10
+    max_iterations: 5000
+    initial_value: zeros   # alternative: "random" with seed
+
+outer_solver:
+    method: BFGS
+    gradient_tolerance: 1.0e-6
+    function_tolerance: 1.0e-8
+    max_iterations: 500
+    n_restarts: 5
+    restart_seed: 42
+
+convergence_checks:
+    record_bellman_residual: true
+    record_gradient_norm: true
+    record_hessian_eigenvalues: true
+    convergence_log: "output/logs/convergence.txt"
+\end{lstlisting}
+
+Archiving this configuration with the code identifies the tolerances that produced the submitted estimate. A change in those settings can then be distinguished from a change in data or economic specification.
+
+A dynamic discrete choice\idx{dynamic discrete choice} implementation can be checked against the model's own restrictions. If the Bellman operator is a contraction with modulus below one, distinct input functions $V_0$ and $V_0'$ should satisfy $\|TV_0-TV_0'\|\le\beta\|V_0-V_0'\|$ in the stated norm. Selected input comparisons examine that implementation; the analytic contraction bound establishes the general property. Value iteration from zero should reach the documented tolerance within the recorded iteration count, and the final Bellman residual shows whether it did.
+
+The likelihood gradient supplies another comparison. For each coordinate $e_j$ and a small step $h$, its analytic derivative should agree with the centered perturbation:
+\begin{equation}
+        \left| \underbrace{\frac{\partial \mathcal{L}(\theta)}{\partial \theta_j}}_{\text{analytic score}}
+        - \underbrace{\frac{\mathcal{L}(\theta + h e_j)
+        - \mathcal{L}(\theta - h e_j)}{2h}}_{\text{resolved perturbation score}} \right| < \varepsilon
+        \label{eq:ch27-gradient-check}
+    \end{equation}
+A failure requires checking the derivative, step-size scaling, solver error, simulation draws, and smoothness. Agreement between independently implemented NFXP and MPEC routines then checks the larger estimation calculation. On simulated data with known parameters, compare their objectives and feasible solutions across several starts, allowing for solver tolerances and competing local minima.
+
+Recovery of the generating parameter is a repeated-sample question. Bias and sampling dispersion across simulated datasets examine the implementation and estimator under a known law; one finite sample need not equal the generating values. Observed-data specification checks address the economic model's account of the actual record.
+
+An integration test checks that the entire pipeline runs from end to end and produces
+consistent outputs. A small simulated dataset with known generating parameters supplies a controlled input for the integration run. Verify that every declared output exists and compare the estimates with the recovery tolerance declared for that fixed simulation. This tolerance is an implementation benchmark for the selected sample, distinct from repeated-sample bias or coverage. Where byte identity is intended, compare the output hashes with their archived values, as discussed in Section~\ref{sec:ch27-manifest-version}.
+
+The integration test should run in a few minutes and should be part of the build system, so
+that it is run automatically whenever the code changes. An integration failure directs attention to data interfaces, dependency use, and discrepancies that isolated tests may have missed. After the simulated check, run the actual sample and inspect its support, missingness, measurement definitions, and numerical diagnostics.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../results/ch27/evidence_dependencies.pdf}
+\caption{Computational dependency schematic for the supplied FRED application. Nodes represent the retained input, sample transformation, solved model and likelihood, numerical artifacts, and reading outputs. An arrow means that the downstream object uses the upstream output. It does not encode an economic causal effect.}
+\label{fig:ch27-evidence-dependencies}
+\end{figure}

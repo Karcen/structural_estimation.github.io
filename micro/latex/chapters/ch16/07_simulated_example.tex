@@ -1,0 +1,129 @@
+\section{A simulated capacity-investment game}
+\label{sec:ch18-simulated-example}
+\label{sec:ch18-sim-montecarlo}
+
+\textit{Simulated data.} Two firms choose capacity investment\idx{capacity investment} while anticipating each other's future choices. Known payoffs and transitions let us check a log-odds minimum-distance estimator and compare it with Bajari--Benkard--Levin (BBL) policy inequalities.
+
+Firm $i$ has capacity $\omega_{it}\in\{0,1,2,3,4\}$. At the beginning of a period it observes both capacities and its private action shocks. It chooses $a_{it}\in\{0,1\}$, earns profit at current capacity, and installs one unit if $a_{it}=1$, subject to a cap of four. Independent obsolescence then removes one unit with probability $\delta$ from each firm's post-investment stock, with a floor at zero.
+
+The deterministic flow payoff is
+\begin{equation}
+\pi_i(a_{it},\omega_{it},\omega_{-i,t};\theta)
+ =\underbrace{\theta_0\omega_{it}}_{\text{capacity return}}\underbrace{-\theta_2a_{it}}_{\text{investment cost}}\underbrace{-\theta_1\omega_{-i,t}a_{it}}_{\text{rival effect}}.
+\label{eq:ch18-sim-profit}
+\end{equation}
+The coefficient $\theta_0>0$ rewards current capacity, $\theta_2>0$ is the investment cost, and $\theta_1>0$ makes investment less profitable when the rival has more capacity, so the rival effect acts on the investment margin.
+
+The transition is
+\begin{equation}
+\omega_{i,t+1}=\max\{\underbrace{\min(\omega_{it}+a_{it},4)}_{\text{post-investment capacity}}-\underbrace{d_{it}}_{\text{obsolescence loss}},0\},
+\qquad d_{it}\sim\operatorname{Bernoulli}(\delta).
+\label{eq:ch18-sim-transition}
+\end{equation}
+Losses are independent across firms and periods and independent of action shocks. Investment precedes obsolescence: a unit installed at zero can be lost immediately, and investment at four does not protect capacity from a loss.
+
+The design sets
+\[
+ (\theta_0,\theta_1,\theta_2)=(2,0.5,8),\qquad
+ \beta=0.95,\quad\delta=0.5,\quad\sigma_\varepsilon=10.
+\]
+The Type I extreme value shocks in this capacity application have location zero, mean $\sigma_\varepsilon\gamma_E$, and a \emph{known} scale of ten profit units. The coefficients are estimated in these units. This experiment changes the transition law, the investment cost, and the shock scale together to obtain recurrent support across the capacity grid.
+
+For fixed rival policies, define $v_i(a,x)=\pi_i(a,x;\theta)+\beta \E[V_i(x')\mid x,a,p_{-i}]$, where $x=(\omega_i,\omega_{-i})$ and the expectation sums over the rival's action and both independent losses. The integrated value and best response are
+\[
+ \begin{aligned}
+ V_i(x)&=\sigma_\varepsilon\left[
+ \log\!\left\{e^{\frac{v_i(0,x)}{\sigma_\varepsilon}}
+             +e^{\frac{v_i(1,x)}{\sigma_\varepsilon}}\right\}+\gamma_E\right],
+ \\
+ p_i(1\mid x)&=\operatorname{logistic}
+ \!\left(\frac{v_i(1,x)-v_i(0,x)}{\sigma_\varepsilon}\right).
+ \end{aligned}
+\]
+The code solves each firm's best response by Howard policy evaluation and improvement, then updates the symmetric rival profile. The inner value is checked in the original logsum Bellman equation, and the outer loop checks the best-response residual at the returned CCPs.
+
+Starting from $p^{(0)}=0.5$, the outer loop takes eight iterations with tolerance $10^{-10}$; the returned residual is $2.98\times10^{-13}$. Initial profiles of $0.1$ and $0.9$ also take eight iterations and differ from the reference by less than $4.6\times10^{-13}$, so these starts locate the same numerical branch.
+
+Using seed 20260101, we draw initial capacities independently and uniformly from $\{0,1,2,3,4\}$. We simulate 1,000 independent markets for 50 periods, giving 100,000 firm-period observations. Table~\ref{tab:ch18-sim-counts} pools the two firms under symmetry. Every state cell is visited: counts range from 2,210 to 8,284, and $(4,4)$ accounts for 2,304 observations, or 2.304\%. Under the solved policy the invariant probabilities range from 0.0192 to 0.0876. Positive investment, positive losses, and self-transition probabilities make this finite-state chain irreducible and aperiodic.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Simulated data.} Firm-period counts by current own and rival capacity, 1,000 markets and 50 periods, seed 20260101.}
+\label{tab:ch18-sim-counts}
+\input{../results/ch18/ch18_cell_counts_table.tex}
+\end{table}
+
+The raw cell-frequency estimate is
+\begin{equation}
+\hat p_i(1\mid\omega_i,\omega_{-i})=
+ \frac{\sum_{m,t}\mathbf1\{a_{imt}=1,\omega_{imt}=\omega_i,
+                 \omega_{-i,mt}=\omega_{-i}\}}
+      {\sum_{m,t}\mathbf1\{\omega_{imt}=\omega_i,
+                 \omega_{-i,mt}=\omega_{-i}\}}.
+\label{eq:ch18-sim-stage1}
+\end{equation}
+The canonical estimator uses the add-one-half frequency
+$\hat p=\frac{s+\frac{1}{2}}{n+1}$, which keeps estimated log odds finite. All 25 cells in this panel contain both actions, so the raw frequencies are also interior. Table~\ref{tab:ch18-sim-ccps} gives the population equilibrium benchmark.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Simulated data.} Equilibrium investment probabilities at the known generating parameters; firm 2 has the transposed state interpretation.}
+\label{tab:ch18-sim-ccps}
+\input{../results/ch18/ch18_ccp_table.tex}
+\end{table}
+
+Investment is most likely at own capacity two and declines with rival capacity within each row. The floor at zero and the timing of losses alter the return to investment at low stocks; replacement incentives are strongest in the interior. At the cap, either action gives the same capacity transition, so only the current investment cost distinguishes the deterministic action values:
+\[
+ p_i(1\mid4,\omega_{-i})=
+ \operatorname{logistic}\!\left(\frac{-8-0.5\omega_{-i}}{10}\right).
+\]
+It ranges from 0.3100 at rival capacity zero to 0.2689 at rival capacity four.
+
+With the known scale restored, the Hotz--Miller restriction becomes
+\begin{align}
+&\underbrace{\pi_i(1,x;\theta)-\pi_i(0,x;\theta)}_{\text{current investment payoff gap}}\notag\\
+&\quad+\beta\{\E[V_i(x')\mid x,a_i=1,\hat p_{-i}]
+              -\E[V_i(x')\mid x,a_i=0,\hat p_{-i}]\}\notag\\
+&=\underbrace{\sigma_\varepsilon\log\frac{\hat p_i(1\mid x)}{\hat p_i(0\mid x)}}_{\text{log odds in profit units}}.
+\label{eq:ch18-sim-hm-system}
+\end{align}
+Let $P_0$ and $P_1$ average the transition kernels over the current rival policy. The code divides the left-hand side by the known scale and fits $h(x;\theta,p)=\frac{-\theta_2-\theta_1\omega_{-i}+\beta[(P_1-P_0)V_i](x)}{\sigma_\varepsilon}$ to the data log odds. Each update minimizes
+\[
+ \frac{1}{\sum_xn(x)}\sum_x n(x)
+ \left[h(x;\theta,p)-\log\frac{\hat p(x)}{1-\hat p(x)}\right]^2
+\]
+over positive payoff coefficients, then updates the rival policy to the fitted best response. Data log odds and weights remain fixed. We use three updates, starting at $(1,0.25,4)$, with lower coefficient bounds of $10^{-6}$; this is an iterated minimum-distance estimator, and the NPL pseudo-likelihood is developed in Section~\ref{sec:ch18-equilibrium-fixed-point}.
+
+The point estimate is $(1.9768,0.4769,7.9639)$. Resampling whole market histories 200 times gives standard errors $(0.0249,0.0482,0.1699)$. All three estimates are within one bootstrap standard error of truth, and the largest standard error belongs to the investment cost. All 603 parameter optimizations report success; the largest projected score norm is $7.94\times10^{-7}$. The retained draw file supports the percentile calculation in Exercise~\ref{ex:ch18-bootstrap}.
+
+We compare the estimated policy with three pure deviations: invest whenever own capacity is below four, never invest, and invest only at capacities zero and one. Rival policies remain fixed. For any fixed threshold policy $p$, the selected-shock reward is $\sigma_\varepsilon\{\gamma_E-\sum_a p(a)\log p(a)\}$; adding that reward to average deterministic profits gives a linear policy-evaluation system, and a pure action rule has zero entropy term.
+
+The finite state space permits exact evaluation of the observed policy and each deviation, and holding policies fixed while $\theta$ changes preserves the revealed-preference comparison. The grid searches $\theta_0\in[0.25,4]$, $\theta_1\in[0.25,2]$, and $\theta_2\in[0.25,20]$, all at step 0.25: 10,240 candidate vectors, of which 8,436 have squared positive deviation gains below $10^{-6}$. The zero region reaches every coordinate limit of the search box, and the criterion is zero at truth with either estimated or population policies, so these three pure deviations leave weak payoff restrictions in this design. Additional deviations can supply tighter restrictions; a confidence region would also allow first-stage sampling error and use a suitable inequality-inference procedure. Table~\ref{tab:ch18-sim-estimates} reports the point estimate and the coordinate box of the grid region.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Simulated data.} Iterated minimum-distance estimates with 200 market-bootstrap standard errors, and coordinate extrema of the BBL sample zero region within the specified search grid.}
+\label{tab:ch18-sim-estimates}
+\input{../results/ch18/ch18_estimates_table.tex}
+\end{table}
+
+Table~\ref{tab:ch18-sim-montecarlo} reports 700 replications across four panel designs. The first comparison changes smoothing and criterion weighting jointly: raw cell frequencies with equal cell weights versus add-one-half frequencies with count weights. The next two comparisons hold those choices fixed and increase the number of markets. Each replication has 50 periods and three minimum-distance updates.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Simulated data.} Monte Carlo means and root mean squared errors in parentheses. Replications number 200 for each of the first three designs and 100 for 10,000 markets.}
+\label{tab:ch18-sim-montecarlo}
+\input{../results/ch18/ch18_montecarlo_table.tex}
+\end{table}
+
+At 100 markets the two designs have similar mean estimates. The joint smoothing-and-weighting change reduces root mean squared error (RMSE) from $0.0892$, $0.1560$, and $0.5447$ to $0.0874$, $0.1489$, and $0.5330$. With these choices fixed, 1,000 markets reduce RMSE to $0.0269$, $0.0529$, and $0.1727$, and 10,000 reduce it to $0.0089$, $0.0136$, and $0.0580$. Broad recurrent support makes the raw small-panel estimator much more stable than a process that quickly accumulates at the capacity cap.
+
+All 700 estimates are finite and below the driver's magnitude cutoff; all 2,100 optimization steps report success, with a largest projected score norm of $8.14\times10^{-7}$. These diagnostics accompany every replication in the generated JSON. The comparison measures estimation error, while coverage would require a separate interval experiment.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../results/ch18/investment_probabilities.pdf}
+\caption{Simulated data. The curves read the smoothed cell frequencies from the retained capacity-investment experiment, pooling the two firms under symmetry. Each curve fixes rival capacity and varies own capacity. These frequencies are first-stage estimates; locating one numerical equilibrium branch does not establish uniqueness.}
+\label{fig:ch18-investment-probabilities}
+\end{figure}

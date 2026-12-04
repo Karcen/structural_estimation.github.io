@@ -1,0 +1,115 @@
+\section{Chapter 22: Stationary distributions and aggregate transitions}\label{answers:ch22}
+\begin{referenceanswer}{22.1}
+The exact asset choice lies between grid nodes one and two. Mean preservation requires weights $\omega_1+\omega_2=1$ and $\omega_1+2\omega_2=1.3$, hence $\omega_2=0.3$. Conditional on the current state, the earnings transition and interpolation lottery are independent in this construction. Their joint destination probabilities are products of the asset weight and the stated earnings probability.
+
+For a policy perturbation inside one grid interval, hold the earnings transition $\Pi_{ee'}$ fixed and write $\omega=\frac{g-a_j}{a_{j+1}-a_j}$. At a grid node, use the appropriate one-sided interval. The two destination probabilities for each next earnings state are
+\[
+ Q_{(a,e),(a_j,e')}=(1-\omega)\Pi_{ee'},\qquad
+ Q_{(a,e),(a_{j+1},e')}=\omega\Pi_{ee'}.
+\]
+Differentiation with respect to the chosen saving level gives
+\[
+ \partial_g Q_{(a,e),(a_j,e')}
+ =-\frac{\Pi_{ee'}}{a_{j+1}-a_j},\qquad
+ \partial_g Q_{(a,e),(a_{j+1},e')}
+ =\frac{\Pi_{ee'}}{a_{j+1}-a_j}.
+\]
+The two derivatives cancel for every $e'$, so the transport derivative has zero row sum. Weighting them by their destination assets gives $\Pi_{ee'}$; summing over $e'$ gives a first-asset-moment derivative of one. The interpolation Jacobian therefore preserves probability mass and transmits the saving perturbation exactly to the conditional mean.
+
+The asset weights are $0.7$ on one and $0.3$ on two. Multiplying by earnings probabilities gives $Q(1,L)=0.28$, $Q(1,H)=0.42$, $Q(2,L)=0.12$, and $Q(2,H)=0.18$. Their sum is one. The asset mean is $0.7(1)+0.3(2)=1.3$, exactly the policy choice. The conditional variance is $0.7(1-1.3)^2+0.3(2-1.3)^2=0.21$. The exact deterministic asset choice has zero conditional variance; the positive $0.21$ is introduced by grid interpolation.
+\end{referenceanswer}
+\begin{referenceanswer}{22.2}
+For $p,q>0$, the equations are $pd_L=qd_H$ and $d_L+d_H=1$, hence $d=\frac{(q,p)^{\mathsf T}}{p+q}$. For fixed $q$, $d_p=\frac{(-q,q)^{\mathsf T}}{(p+q)^2}$, which has zero total mass. Write $d_L=q(p+q)^{-1}$ and $d_H=p(p+q)^{-1}$. The quotient rule gives the two derivative coordinates separately and makes their opposite signs explicit. For the spectrum, expand the characteristic determinant:
+\[
+ \det(\lambda I-Q)=(\lambda-1)
+ [\lambda-(1-p-q)].
+\]
+The unit root describes invariant mass. The other root describes redistribution within the unit-mass simplex.
+
+The eigenvalues are one and $1-p-q$; the latter governs deviations from the invariant distribution. With $p=q=0$, $Q=I$, every distribution is invariant and uniqueness fails. With $p=q=1$, the unique invariant distribution is $(\frac12,\frac12)$ and the second eigenvalue is $-1$: a population concentrated initially in one state alternates forever. Here periodicity preserves oscillation around the unique invariant mass.
+\end{referenceanswer}
+\begin{referenceanswer}{22.3}
+For the same fixed discretized $Q$, unit-mass $\widehat d$, and a contraction factor $\rho<1$ on zero-mass vectors, let $e=\widehat d-d^*$ and $r=Q^{\mathsf T}\widehat d-\widehat d$. Both candidate distributions have mass one, so $\boldsymbol1^{\mathsf T}e=0$. Row stochasticity also gives
+\[
+ \boldsymbol1^{\mathsf T}r
+ =(Q\boldsymbol1)^{\mathsf T}\widehat d
+  -\boldsymbol1^{\mathsf T}\widehat d=0.
+\]
+The assumed contraction applies on this zero-mass subspace. It is not a contraction of the invariant mass direction, whose eigenvalue is one.
+
+Since $Q^{\mathsf T}d^*=d^*$, $e=Q^{\mathsf T}e-r$. The triangle inequality and contraction on zero-mass vectors give $\|e\|\leq\rho\|e\|+\|r\|$, so $\|e\|\leq\frac{\|r\|}{1-\rho}$. Here the bound is $\frac{10^{-7}}{0.01}=10^{-5}$. This bound compares invariant vectors for the same discretized $Q$. Policy, asset-ceiling, and lottery refinements assess changes to that transition matrix separately.
+
+For normalized power iterates $d^{n+1}=Q^{\mathsf T}d^n$ under this same contraction, the step is the residual $r^n=d^{n+1}-d^n$. Consecutive residuals satisfy
+\[
+ r^{n+1}=Q^{\mathsf T}r^n,\qquad
+ \|r^n\|\leq\rho^n\|r^0\|.
+\]
+The fixed-point bound then gives
+\[
+ \|d^n-d^*\|\leq\frac{\|r^n\|}{1-\rho}
+ \leq\frac{\rho^n\|r^0\|}{1-\rho}.
+\]
+A requested distribution tolerance $\tau>0$ is certified by the stopping rule $\|r^n\|\leq(1-\rho)\tau$. The factor $1-\rho$ converts the observed iteration step into the remaining distribution error. This calculation supplies a stopping criterion in the norm and discretization used by the contraction hypothesis.
+\end{referenceanswer}
+\begin{referenceanswer}{22.4}
+Use log consumption utility with discount factor $0.95$ and the same date-zero population weights, one half in each group. For a fixed original household, a proportional scaling $1+\lambda$ of its entire baseline consumption stream raises log-utility value by
+\[
+ \sum_{t=0}^\infty\beta^t\log(1+\lambda)
+ =\frac{\log(1+\lambda)}{1-\beta}.
+\]
+Equating that amount to its value gain $\Delta V$ gives $\lambda=\exp[(1-\beta)\Delta V]-1$. A common scaling equates this expression to the value gain averaged using the fixed initial weights. These define the two compensation calculations before their values are compared.
+
+The individual equivalents are $0$ and $e^{0.1}-1$. Their average is $\frac{e^{0.1}-1}2\simeq0.05259$. The mean value gain is one, so a common proportional consumption equivalent is $e^{0.05}-1\simeq0.05127$. Convexity of the exponential makes the first larger. The average individual equivalent and the common equivalent summarize their respective compensation experiments. The date-zero weights and wealth states identify the original households evaluated under both policies. Reweighting by the reform's terminal distribution would change the population being evaluated.
+\end{referenceanswer}
+
+\begin{referenceanswer}{22.5}
+For $\ell<h$, $g\in[\ell,h]$, and twice differentiable $\psi$ with $|\psi''|\leq M$ on the interval, the high-node probability is $p=\frac{g-\ell}{h-\ell}$ and the low-node probability is $1-p=\frac{h-g}{h-\ell}$. The mean is $g$. Substitution into the variance gives $\frac{h-g}{h-\ell}(g-\ell)^2+\frac{g-\ell}{h-\ell}(h-g)^2=(g-\ell)(h-g)$. Let $x=g-\ell$ and $D=h-\ell$. The expression is $x(D-x)=\frac{D^2}{4}-(x-\frac D2)^2$, whose maximum is $\frac{D^2}{4}$ at the midpoint.
+
+For a destination $z$ in the interval, write the Taylor remainder as $r(z)=\psi(z)-\psi(g)-\psi'(g)(z-g)$. The curvature restriction implies $|r(z)|\leq\frac M2(z-g)^2$. Averaging at $z=\ell,h$ makes the constant term equal $\psi(g)$ and the linear term vanish because the mean is $g$. Only the weighted remainder contributes to the expectation error.
+
+The calculation concerns one conditional asset lottery; a stationary distribution combines repeated transport with household-policy approximation. Taylor expansion of $\psi$ around $g$ leaves a linear term proportional to the lottery's mean deviation, which is zero. Each second-order remainder is bounded in absolute value by $\frac M2$ times the squared deviation. Averaging therefore bounds the expectation error by $\frac M2(g-\ell)(h-g)\leq\frac{M(h-\ell)^2}{8}$. For convex $\psi$, Jensen's inequality makes the error nonnegative. The grid lottery preserves first moments and can bias nonlinear statistics in a known conditional direction.
+\end{referenceanswer}
+\begin{referenceanswer}{22.6}
+For a differentiable row-stochastic $Q$ with a locally unique stationary probability and the stated nonsingular normalized system, differentiate $d=Q^{\mathsf T}d$ to obtain $(I-Q^{\mathsf T})d_\vartheta=Q_\vartheta^{\mathsf T}d$. Differentiate $\boldsymbol1^{\mathsf T}d=1$ to obtain $\boldsymbol1^{\mathsf T}d_\vartheta=0$. Adding $u\boldsymbol1^{\mathsf T}d_\vartheta$ to the left leaves the equation unchanged. Under the stated nonsingularity, solve the normalized system to get \eqref{eq:22-rev-normalized-derivative}.
+
+Let $A=I-Q^{\mathsf T}$ and $b=Q_\vartheta^{\mathsf T}d$. The computational problem is to solve $(A+u\boldsymbol1^{\mathsf T})d_\vartheta=b$. The rank-one term selects normalization on the singular stationary system. Its derivative uses the same fixed vector $u$ as the level normalization; a numerical routine can factor this matrix once and use it for several parameter right-hand sides. Each resulting column must satisfy the unnormalized derivative equation and have zero mass.
+
+The normalized level equation supplies the same linear system directly. With $\boldsymbol1^{\mathsf T}u=1$ and $u$ fixed as the parameter changes,
+\[
+ (I-Q^{\mathsf T}+u\boldsymbol1^{\mathsf T})d=u.
+\]
+Its derivative is $(I-Q^{\mathsf T}+u\boldsymbol1^{\mathsf T})d_\vartheta=Q_\vartheta^{\mathsf T}d$: the derivative of the matrix contributes $-Q_\vartheta^{\mathsf T}d$, and the right-hand side has derivative zero. Thus level normalization and the constrained stationary derivative lead to one factorization and parameter-specific forcing terms.
+
+Every row sum of $Q$ is one at every parameter, so every row sum of $Q_\vartheta$ is zero. Premultiplication of the forcing term by $\boldsymbol1^{\mathsf T}$ gives $\boldsymbol1^{\mathsf T}Q_\vartheta^{\mathsf T}d=(Q_\vartheta\boldsymbol1)^{\mathsf T}d=0$. Premultiplication of the normalized derivative equation then gives zero derivative mass because $\boldsymbol1^{\mathsf T}u=1$. The invariant distribution belongs to the nullspace of $I-Q^{\mathsf T}$. The normalization selects the zero-mass derivative direction and makes the stated normalized system nonsingular. Numerically solve the normalized system, then verify both the original derivative equation and the zero-sum restriction.
+\end{referenceanswer}
+\begin{referenceanswer}{22.7}
+Write $\Delta c=c_1-c_0$ and $\Delta d=d_1-d_0$. Expanding the product $(c_0+\Delta c)^{\mathsf T}(d_0+\Delta d)$ and subtracting $c_0^{\mathsf T}d_0$ gives
+\[
+ \Delta C=(\Delta c)^{\mathsf T}d_0
+ +c_0^{\mathsf T}\Delta d+(\Delta c)^{\mathsf T}\Delta d.
+\]
+The interaction follows from changing both factors. Reversing the order moves the full interaction between the two ordered contributions; averaging those two orders assigns half to each margin.
+
+Baseline aggregate consumption is $1.5$ and reform consumption is $0.6(1.2)+0.4(2.1)=1.56$, giving change $0.06$. The policy difference is $(0.2,0.1)^{\mathsf T}$ and the mass difference is $(0.1,-0.1)^{\mathsf T}$. Their baseline-weight policy term is $0.15$. The baseline-policy distribution term is $1(0.1)+2(-0.1)=-0.1$. Their interaction is $0.2(0.1)+0.1(-0.1)=0.01$. Adding gives $0.15-0.1+0.01=0.06$, the independently calculated total.
+
+The symmetric attribution adds half the interaction to each first term. It assigns $0.155$ to policies and $-0.095$ to distribution changes. The positive policy response raises consumption at common initial weights. The population shift toward the lower-consumption state lowers the aggregate under the baseline policy, with a small positive interaction because that state also has the larger policy increase. The calculation is exact for the supplied finite allocations. The total follows from the two endpoint allocations and is invariant to decomposition order.
+\end{referenceanswer}
+\begin{referenceanswer}{22.8}
+At fixed policies, take the feasible zero-mass eigenvector perturbation with $a^{\mathsf T}v=0$, the stated consumption loading, and $|\beta\lambda|<1$. Linear distribution propagation gives $d_t-d^*=\epsilon(Q^{\mathsf T})^tv=\epsilon\lambda^tv$. Aggregate capital differs by $a^{\mathsf T}(d_t-d^*)=\epsilon\lambda^ta^{\mathsf T}v=0$ at every date. Aggregate consumption differs by $\epsilon\lambda^tc^{\mathsf T}v$, which is nonzero when the initial perturbation and loading are nonzero. Its sign can alternate if $\lambda<0$, and its magnitude decays at rate $|\lambda|$.
+
+A finite-horizon discounted consumption difference is
+\[
+ \epsilon c^{\mathsf T}v\,
+ \frac{1-(\beta\lambda)^{H+1}}{1-\beta\lambda}.
+\]
+This follows by summing the derived date-specific consumption responses. The absolute omitted tail is bounded by
+\[
+ \frac{|\epsilon c^{\mathsf T}v|\,
+ |\beta\lambda|^{H+1}}{1-|\beta\lambda|}.
+\]
+The loading $c^{\mathsf T}v$ and the persistence jointly determine the horizon required for this statistic.
+
+Since $|\beta\lambda|<1$, the discounted sum is $\epsilon c^{\mathsf T}v\sum_{t\geq0}(\beta\lambda)^t=\frac{\epsilon c^{\mathsf T}v}{1-\beta\lambda}$. An eigenvalue near one can give a persistent consumption effect with no capital response. Checking only the capital path therefore leaves this distributional direction unassessed. A transition report should also check a distribution distance and projections relevant to the stated consumption, fiscal, or welfare statistic. The example holds individual policies fixed to isolate transport; a complete equilibrium can add price and policy feedback.
+\end{referenceanswer}
+
+\answerexerciseslink{22}

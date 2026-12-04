@@ -1,0 +1,54 @@
+{
+  "adaptation": "Opposite-taste characteristic experiment; both baselines are reinverted to the same target shares.",
+  "records": [
+    {
+      "x": [
+        0.0,
+        1.0,
+        1.25
+      ],
+      "baseline": [
+        0.2999999999994628,
+        0.2500000000001507,
+        0.25000000000020833,
+        0.20000000000017806
+      ],
+      "change": [
+        0.02818477582234835,
+        0.023487313185346526,
+        -0.08919087613603471,
+        0.03751878712834
+      ],
+      "probability_overlap_2_3": 0.06918440543355545,
+      "inversion_residual": 8.901768211444505e-13
+    },
+    {
+      "x": [
+        0,
+        1,
+        -1
+      ],
+      "baseline": [
+        0.29999999999940213,
+        0.2500000000002005,
+        0.2500000000002263,
+        0.200000000000171
+      ],
+      "change": [
+        0.03573367213259565,
+        0.02977806011057965,
+        -0.07238003121565956,
+        0.006868298972484421
+      ],
+      "probability_overlap_2_3": 0.0137651737461633,
+      "inversion_residual": 9.052758542793526e-13
+    }
+  ],
+  "interpretation": "Product2 and3 appeal to opposite taste tails after the characteristic change; the probability overlap is computed explicitly.",
+  "exercise": "7.15",
+  "seed": 20261720,
+  "evidence": "Deterministic artificial example",
+  "canonical": "Retained repository version and original outputs are separate.",
+  "source_sha256": "a306481455f9ed6dac9d43a7b3a07aaef5a0a5b8aa5332710fdc09662fc1b06e",
+  "runtime_seconds": 0.12361695899744518
+}

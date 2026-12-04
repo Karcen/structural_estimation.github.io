@@ -1,0 +1,27 @@
+\section{Recoverable evidence and project dependencies}
+\label{sec:ch27-reproducibility-discipline}
+\label{sec:ch27-project-graph}
+\label{sec:ch27-data-provenance}
+
+Every structural estimate is a conditional claim: our New Keynesian fit to FRED macro series, for instance, rests simultaneously on a specific data vintage, a fixed structural calibration, a state-space observation equation, and an optimizer tolerance. Changing any one of those ingredients alters the meaning of the numbers reported in the parameter table. Formally, given an economic model $\mathcal{M}$, recorded data $\mathcal{D}$, and maintained identifying assumptions $\mathcal{A}$, a reported estimate $\hat\theta\in\Theta$ satisfies
+\begin{equation}
+    \hat{\theta} = \arg\max_{\theta \in \Theta} \, \mathcal{L}(\theta \mid \underbrace{\mathcal{D}}_{\text{recorded data}}, \underbrace{\mathcal{M}}_{\text{economic model}}, \underbrace{\mathcal{A}}_{\text{maintained assumptions}}),
+    \label{eq:ch27-claim}
+\end{equation}
+with estimated covariance $\hat{V}(\hat{\theta})$. Each element of that claim, $\mathcal{D}$,
+$\mathcal{M}$, $\mathcal{A}$, the maximization procedure, and the covariance estimator, can
+fail independently. Reproducibility\idx{reproducibility} means each element is checkable.
+
+Recoverable inputs let a reader examine the sample conditioning an estimate. Documented approximation settings connect the numerical model to the written model, and achieved solver residuals establish the accuracy of each evaluation. These records distinguish data, specification, and numerical discrepancies.
+
+A cleaned sample may depend on an interactive edit that left no record. A coded value function\idx{value function}, likelihood or moment map may differ from the written formula through a sign, index or normalization. A solver may stop under defaults that a later machine changes. Each failure interrupts a different link in the empirical claim, so reconstructing the cleaning path, comparing the model equations and recording achieved numerical accuracy provide different evidence.
+
+The records for equation~\eqref{eq:ch27-claim} must make each element checkable.
+
+Recovering $\mathcal{D}$ requires legally redistributable raw inputs or a documented access route and exact extract. Synthetic observations test code logic. Reproducing an empirical estimate requires its actual inputs. Inspecting $\mathcal{M}$ requires the coded $\mathcal{L}(\theta \mid \mathcal{D}, \mathcal{M}, \mathcal{A})$ to correspond to the written formulas. The assumptions $\mathcal{A}$ include sample restrictions, normalizations, distributions and state discretization; the paper and program must agree on them. Recorded tolerances, starting values, iterations, score norms and Hessian eigenvalues then connect optimization to the estimate. An entry-point command carries that chain into every reported table and figure without manual intervention.
+
+The effort depends on data access, computational cost, and the software environment. All of them require discipline in
+project organization from the beginning of the research. An explicit chain from data to conclusion lets the researcher inspect intermediate objects as the investigation develops.
+
+The project graph\idx{project graph} records the dependencies; provenance identifies the inputs; configuration and convergence records identify the executed numerical calculation. A replication package\idx{replication package} preserves those connections when the result leaves the author's machine.
+

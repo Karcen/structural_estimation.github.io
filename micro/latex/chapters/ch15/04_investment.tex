@@ -1,0 +1,77 @@
+\section{Investment proxies and production coefficients}
+\label{sec:ch19-investment}
+
+In \citet{OlleyPakes1996}, investment reveals
+productivity. Because the investment decision is made by a plant manager who observes the current
+productivity shock, investment responds to productivity. The econometrician observes positive investment and treats productivity as latent. Under a monotonicity condition, the relationship between investment
+and productivity can be inverted to recover productivity as a function of observables.
+
+The optimal investment policy satisfies $I_{it} = \mathfrak{i}(K_{it}, \omega_{it})$ where
+$\mathfrak{i}$ is the solution to the plant's Bellman equation\idx{bellman equation}. The inversion requires that
+$\mathfrak{i}(K, \omega)$ is strictly increasing in $\omega$ for each fixed $K$. A higher productivity draw raises the marginal value of future capital
+because future revenues are higher for any given capital stock. The marginal value of investment
+therefore rises with $\omega$, so the optimal investment level is higher when productivity is
+higher. Strict monotonicity is a maintained restriction: the input-demand specification must supply the required single-crossing structure. Flat zero-investment regions or additional latent cost shifters can prevent scalar inversion.
+
+Given strict monotonicity, the investment equation can be inverted at each value of $K$:
+
+\begin{equation}
+  \label{eq:ch19-inversion}
+  \omega_{it} = \underbrace{\mathfrak{i}^{-1}(K_{it}, I_{it})}_{\text{investment inverse}} \equiv \phi(K_{it}, I_{it}).
+\end{equation}
+
+The function $\phi$ maps the observables $(K_{it}, I_{it})$ to the unobserved productivity
+$\omega_{it}$. This is the proxy for productivity that drives the Olley--Pakes first stage.
+
+Substituting the inversion \eqref{eq:ch19-inversion} into the production function
+\eqref{eq:ch19-prod-fn} yields:
+
+\begin{equation}
+  \label{eq:ch19-first-stage}
+  y_{it} = \underbrace{\beta_L l_{it}}_{\text{labor contribution}} + \underbrace{\Phi(K_{it}, I_{it})}_{\substack{\text{capital contribution}\\\text{and productivity}}} + \varepsilon_{it},
+\end{equation}
+
+where $\Phi(K_{it}, I_{it}) \equiv \beta_K k_{it} + \phi(K_{it}, I_{it})$ absorbs both the
+capital coefficient and the productivity proxy into a single unknown function of $(K_{it}, I_{it})$.
+Here the capital term uses $k_{it}=\log K_{it}$ even when the policy is written in levels. The substitution is
+\[
+\begin{aligned}
+ y_{it}&=\beta_Ll_{it}+\beta_Kk_{it}+\phi(K_{it},I_{it})+\varepsilon_{it},\\
+ \Phi(K_{it},I_{it})&=\beta_K\log K_{it}+\phi(K_{it},I_{it}).
+\end{aligned}
+\]
+The function $\Phi(\cdot,\cdot)$ here is the composite production control; the scalar $\Phi$ in the exit problem denotes scrap value. Equation \eqref{eq:ch19-first-stage} can be estimated by regressing $y_{it} - \hat\beta_L l_{it}$
+on a flexible nonparametric function of $(k_{it}, i_{it})$, typically a polynomial series
+approximation, while simultaneously recovering the labor coefficient $\beta_L$.
+
+First-stage identification of $\beta_L$ requires variation in labor conditional on the proxy controls and a mean-independent transitory output error. The timing statement ``labor is chosen after productivity'' supplies neither condition. If $l_{it}=\ell(K_{it},\omega_{it})$ and $\omega_{it}=\phi(K_{it},I_{it})$, labor is a function of the same controls and its coefficient is not separately identified. A source of conditional labor variation needs an explicit timing or input-demand restriction; the alternative ACF construction estimates the coefficients jointly from later innovation moments.
+
+The investment inversion controls current productivity on the support of positive, strictly monotone investment. It does not invert a flat zero-investment region, and additional latent investment-cost shifters would break the scalar proxy unless controlled for.
+
+Selection enters the intertemporal productivity step. Among plants observed in $t+1$, low next-period productivity draws are truncated by the exit rule. Let $P_{it}$ be the next-period survival probability conditional on current proxy controls. The selected conditional mean can be represented as
+\begin{equation}
+ \E[\omega_{i,t+1}\mid\omega_{it},P_{it},S_{it}=1]
+ =g^s(\omega_{it},P_{it}),
+ \label{eq:ch19-first-stage-selection}
+\end{equation}
+under the threshold and Markov restrictions that make $P_{it}$ a sufficient index for the cutoff. Adding $P_{it}$ to a current-period production regression is not by itself a selection correction: it is already a function of $(K_{it},I_{it})$. \citet{OlleyPakes1996} use survival information to account for the selected evolution of productivity.
+
+The capital coefficient is absorbed into the composite function $\hat\Phi$. The first stage therefore delivers $\hat\beta_L$ and $\hat\Phi$. Recovering $\beta_K$ requires the subsequent stages. The
+second and third stages use the productivity dynamics to recover $\beta_K$. From the fitted first-stage control, form:
+
+\begin{equation}
+  \label{eq:ch19-omega-hat}
+  \hat\omega_{it}(\beta_K) = \underbrace{\hat\Phi(K_{it}, I_{it})}_{\text{fitted control}} - \underbrace{\beta_K k_{it}}_{\text{capital contribution}},
+\end{equation}
+
+which is a candidate for $\omega_{it}$ as a function of the unknown $\beta_K$. For adjacent observations of surviving plants, define the selection-adjusted innovation
+\[
+ \hat\eta_{it}(\beta_K)=\hat\omega_{it}(\beta_K)
+ -\hat g^s(\hat\omega_{i,t-1}(\beta_K),\hat P_{i,t-1}).
+\]
+The corresponding population innovation is $\eta^s_{it}=\omega_{it}-g^s(\omega_{i,t-1},P_{i,t-1})$. With capital installed before the date-$t$ innovation and a correctly specified selected conditional mean,
+\begin{equation}
+ \E[\underbrace{\eta^s_{it}}_{\text{selected innovation}}\underbrace{k_{it}}_{\text{predetermined capital}}\mid S_{i,t-1}=1]=0.
+ \label{eq:ch19-gmm-moment}
+\end{equation}
+The fitted $\hat\eta_{it}(\beta_K)$ supplies the sample analogue used in estimation. Without endogenous exit, the unconditional Markov mean can replace $g^s$. With selection, imposing the unconditional AR(1) residual on survivors does not generally give a zero moment. Local identification of $\beta_K$ additionally requires a full-rank moment derivative.

@@ -1,0 +1,334 @@
+\chapter{Growth and dynamic optimization}\label{ch:03}\chaptercode{03}
+
+\lettrine[lines=2]{H}{ouseholds} can carry goods into the future by giving up consumption today. Under a fixed saving rate, the accumulation law traces how much capital and income that sacrifice purchases, whereas in an optimizing economy preferences govern whether the sacrifice is worthwhile. Following the same resource accounting across both environments shows how shared technology yields analytical checks while distinct saving rules determine what investment data reveal about behavior.
+
+With production, population, and a mechanical saving rate, the Solow model tracks capital accumulation in a growing economy; introducing preferences converts that saving rate into an intertemporal choice governed by feasibility and a boundary condition at the end of the horizon \citep{Solow1956,Ramsey1928}. Placing both formulations side by side clarifies the exact behavioral restrictions behind each growth prediction.
+
+\begin{learningobjectives}
+The reader should be able to normalize a growing economy; prove convergence of the basic Solow recursion; derive Euler and transversality conditions; connect sequential and Bellman formulations; solve the log-utility growth model analytically; and identify the preference information supplied by transition observations beyond stationary combinations.
+\end{learningobjectives}
+
+\section{Resources, growth, and convergence}
+
+
+For an analytical demographic model, hold a productive resource fixed and let population respond to income. Let land be $Q>0$, population be $N$, and output be $Y=AQ^\xi N^{1-\xi}$ with $0<\xi<1$. Output per person is $y=A(\frac{Q}{N})^\xi$. Population increases total output and decreases average output: $\frac{\partial y}{\partial N}=-\xi \frac{y}{N}<0$.
+
+Suppose population follows $\frac{\dot N}{N}=\chi(y-\bar y)$, where $\chi>0$ and $\bar y>0$ is a subsistence reference. With constant technology, a positive demographic steady state has $y=\bar y$ and $N^*=Q(\frac{A}{\bar y})^{\frac{1}{\xi}}$. A permanent productivity increase initially raises income per person, then raises population until income returns to its reference.
+
+A fixed-coefficient accumulation model makes another assumption. If $Y=\frac{K}{v}$ with constant capital--output coefficient $v>0$, and $\dot K=sY-\delta K$, then output growth is $\frac{s}{v}-\delta$. Saving changes the growth rate because the model lacks diminishing returns to accumulable capital. The technology and adjustment margins determine the saving effect on growth. They motivate checking which scarce factors and endogenous responses a particular policy experiment actually requires.
+
+
+
+Time is discrete. Capital $K_t$ is available at the beginning of period $t$; investment during the period becomes available at $t+1$. Labor is $L_t$, efficiency per worker is $A_t$, and production is
+\[
+ Y_t=F(K_t,A_tL_t),\qquad
+ K_{t+1}=(1-\delta)K_t+sY_t.
+\]
+Assume $0<s<1$, $0<\delta\leq1$, and constant returns to scale. Let $f(k)=F(k,1)$ be strictly increasing and strictly concave, with $f(0)=0$, $f'(0)=\infty$, and $f'(k)\to0$ as $k\to\infty$. Population and efficiency grow at constant gross rates $g_L\geq1$ and $g_A\geq1$.
+
+Define capital per effective worker $k_t=\frac{K_t}{A_tL_t}$ and let $G=g_Ag_L$. Homogeneity gives
+\begin{equation}
+ k_{t+1}=T(k_t)=\frac{(1-\delta)k_t+sf(k_t)}{G}.\label{eq:03-solow}
+\end{equation}
+Both population growth and efficiency growth dilute capital per effective worker. The exact net dilution rate is $G-1$, whereas summing the net growth rates drops their cross-product. Along a balanced-growth path, normalized capital stays constant while aggregate capital and output grow at gross rate $G$.
+
+Diminishing average product follows directly from concavity and $f(0)=0$. For $0<k_1<k_2$, write $k_1=\omega k_2+(1-\omega)0$ with $\omega=\frac{k_1}{k_2}\in(0,1)$; strict concavity gives $f(k_1)>\omega f(k_2)$, and dividing by $k_1=\omega k_2$ yields $\frac{f(k_1)}{k_1}>\frac{f(k_2)}{k_2}$. Because the Inada conditions send this strictly decreasing ratio from infinity down to zero, the positive steady-state condition
+\begin{equation}
+ \frac{f(k^*)}{k^*}=\frac{G-1+\delta}{s}\label{eq:03-solow-steady}
+\end{equation}
+admits a unique positive solution $k^*>0$ alongside the degenerate zero-capital fixed point excluded by the positive initial-capital domain below.
+
+\begin{proposition}[Monotone convergence]\label{prop:03-solow}
+For every $k_0>0$, equation~\eqref{eq:03-solow} converges monotonically to $k^*$.
+\end{proposition}
+\begin{proof}
+For $0<k<k^*$, decreasing $\frac{f(k)}{k}$ implies $T(k)>k$. Since $T$ is strictly increasing, $T(k)<T(k^*)=k^*$. Thus a path starting below $k^*$ is increasing and bounded above. Its limit exists, is positive, and by continuity is a fixed point; it must equal $k^*$. For $k>k^*$, the same argument gives $k^*<T(k)<k$, so a path above the steady state decreases to it.
+\end{proof}
+
+The proof uses both decreasing average productivity and increasing $T$. The first gives the direction of adjustment, and the second keeps each iterate between its current value and the stationary stock. Together they establish monotone convergence in discrete time.
+
+
+
+For $f(k)=k^\alpha$, $0<\alpha<1$,
+\begin{equation}
+ k^*=\left(\frac{s}{G-1+\delta}\right)^{\frac{1}{1-\alpha}},\qquad
+ \frac{K}{Y}=\frac{s}{G-1+\delta}.\label{eq:03-solow-cd}
+\end{equation}
+Income per person on the balanced-growth path is $A_t(k^*)^\alpha$. At fixed efficiency growth, a permanent saving increase raises the balanced-growth level with elasticity $\frac{\alpha}{1-\alpha}$. Its asymptotic income growth remains $g_A-1$. Faster growth during the transition is a temporary consequence of moving toward a higher normalized stock.
+
+The local persistence formula is a derivative in normalized capital units. Differentiating the transition yields $T'(k)=\frac{1-\delta+sf'(k)}{G}$. For Cobb--Douglas production, $f'(k)=\alpha\frac{f(k)}{k}$. At stationarity, $s\frac{f(k^*)}{k^*}=G-1+\delta$. Substitution gives equation~\eqref{eq:03-convergence}. Since $0<\alpha<1$, $G\geq1$, and $\delta>0$, the numerator is positive and strictly less than $G$. These inequalities establish a local stable root in $(0,1)$ and show why normalized convergence is monotone in this economy.
+
+Near the steady state, normalized capital deviations evolve approximately as
+\begin{equation}
+ k_{t+1}-k^*\simeq\lambda(k_t-k^*),\qquad
+ \lambda=\frac{1-\delta+\alpha(G-1+\delta)}{G}\in(0,1).\label{eq:03-convergence}
+\end{equation}
+The local half-life is $\frac{\log(\frac12)}{\log\lambda}$, where $\lambda$ is the discrete-time persistence coefficient; $1-\lambda$ and $-\log\lambda$ are two related measures of convergence speed, which coincide only approximately for slow adjustment.
+
+\begin{example}[A saving experiment]
+Take $\alpha=\frac{1}{3}$, keep depreciation and growth fixed, and require $2s<1$ so both saving policies leave positive consumption. Doubling $s$ multiplies normalized capital by $2^{\frac{3}{2}}$ and normalized output by $\sqrt2$. Consumption is $(1-s)Y$, so the eventual consumption ratio also includes the factor $\frac{1-2s}{1-s}$. At the date of the increase capital is predetermined: higher investment initially reduces consumption. The specified saving experiment produces these exact comparative statics.
+\end{example}
+
+For a cross-economy convergence comparison, first specify common primitives or account for differences in saving, population growth, technology, and institutions. Follow each economy from its inherited stock toward the stationary stock implied by those conditions. The model predicts conditional adjustment along those paths. Attributing that adjustment to a saving policy requires variation that identifies saving under the same controls.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{../results/figures/solow_transition.pdf}
+\caption{Calibrated growth illustrations. Left: capital converges from a low initial stock at a fixed saving rate. Right: a finite-grid saving policy is compared with the exact continuous-choice policy of the log-utility, full-depreciation model.}\label{fig:03-solow}
+\end{figure}
+
+
+
+
+
+
+The half-life is defined by a proportion of the initial local deviation. For a linearized path $\widetilde k_h=\lambda^h\widetilde k_0$, setting $\lambda^h=\frac{1}{2}$ and taking logarithms gives $h=\frac{\log(\frac12)}{\log\lambda}$. The numerator and denominator are both negative, so the horizon is positive. It is measured in model periods. An annual model and a quarterly model require a frequency conversion before their half-lives can be compared. A mathematically dimensionless root therefore has a period-dependent economic interpretation.
+
+With effective dilution $d=G-1+\delta$, Cobb--Douglas normalized output is $y^*(s)=\left(\frac{s}{d}\right)^{\frac{\alpha}{1-\alpha}}$ and sustainable private consumption is $c^*(s)=(1-s)y^*(s)$. Its log derivative,
+\begin{equation}\label{eq:03-rev-golden-saving}
+ \frac{d\log c^*}{ds}
+ =\underbrace{-\frac{1}{1-s}}_{\text{current output share consumed}}
+ +\underbrace{\frac{\alpha}{(1-\alpha)s}}_{\text{eventual output gain}},
+\end{equation}
+changes sign at the golden-rule saving rate $s=\alpha$: saving beyond $\alpha$ lifts steady output while lowering sustainable consumption at fixed technology, population growth, and depreciation. A lifetime welfare ranking also weighs the transition path and the households bearing its cost.
+
+In the demographic economy, technology shifts income and population adjusts endogenously, whereas in the Solow economy population growth is fixed externally and labor-augmenting efficiency sustains income per person. Choosing which margin is endogenous determines both the state vector and the dynamics of the joint system; observations of population, investment, and technology can separate those adjustment paths where a cross-country income regression alone cannot.
+
+At the reform date, let both economies inherit $k_0$, with baseline saving $s_0$ and reform saving $s_1$. Accumulation immediately delivers $\Delta k_1=\frac{(s_1-s_0)f(k_0)}{G}$: because current output uses predetermined capital, current consumption shifts by $-(s_1-s_0)f(k_0)$ per effective worker, while extra saving raises output only at subsequent dates.
+
+\section{Optimal saving and the boundary at infinity}
+
+
+For the optimizing model, hold population and efficiency constant, normalize labor to one, and write $f(k)=Ak^\alpha$. Let $0<\beta<1$, let utility be increasing and strictly concave, and restrict feasible paths to well-defined lifetime utility. The planner chooses nonnegative capital and positive consumption to maximize
+\begin{equation}
+ \sum_{t=0}^{\infty}\beta^t u(c_t),\qquad
+ c_t+k_{t+1}=f(k_t)+(1-\delta)k_t,\quad k_0>0,\label{eq:03-planner}
+\end{equation}
+For a financial-asset formulation, an admissibility restriction prevents perpetual debt refinancing.
+
+An interior perturbation raises $k_{t+1}$ by one unit, reducing $c_t$ by one and increasing resources at $t+1$ by $f'(k_{t+1})+1-\delta$. The first-order condition is
+\begin{equation}
+ u'(c_t)=\beta u'(c_{t+1})[f'(k_{t+1})+1-\delta].\label{eq:03-euler}
+\end{equation}
+The return depends on next period's capital because it is the capital purchased today. The net rental rate $f'$ and the gross saving return $f'+1-\delta$ are different objects.
+
+For CRRA utility, $u'(c)=c^{-\sigma}$, equation~\eqref{eq:03-euler} becomes
+\[
+ \frac{c_{t+1}}{c_t}
+ =\{\beta[f'(k_{t+1})+1-\delta]\}^{\frac{1}{\sigma}}.
+\]
+The elasticity of the consumption-growth ratio with respect to a given gross return is $\frac{1}{\sigma}$. A saving response to an equilibrium return change also includes the resulting wealth and future-price effects.
+
+At a stationary interior allocation,
+\begin{equation}
+ f'(k^*)=\beta^{-1}-1+\delta.\label{eq:03-modified-golden}
+\end{equation}
+The golden-rule stock maximizes sustainable consumption $f(k)-\delta k$ at $f'(k)=\delta$. A discounted planner instead chooses a smaller stationary stock because $\beta^{-1}-1>0$, weighing the transition cost of foregone consumption against higher long-run output rather than maximizing steady-state consumption alone.
+
+
+
+For a finite-lived household with no bequest motive or terminal production benefit, remaining resources are consumed and $k_{T+1}=0$. An infinite-lived household still values production beyond the numerical endpoint. Giving it a terminal continuation value represents those opportunities. Imposing zero capital at an artificial endpoint gives it a liquidation incentive and changes the early path as well as the tail.
+
+A commonly applicable transversality condition for the nonnegative-capital problem is
+\begin{equation}
+ \lim_{T\to\infty}\beta^T u'(c_T)k_{T+1}=0.\label{eq:03-tvc}
+\end{equation}
+Transversality prevents a feasible plan from leaving resources with positive discounted marginal value unused in the limit. By contrast, a no-Ponzi restriction defines feasible borrowing behavior rather than optimality itself. Borrowing limits establish admissibility, whereas transversality supplies the optimal boundary condition; the two remain conceptually distinct even in a saving problem whose limiting expressions share the same numerical value.
+
+For a positive feasible candidate satisfying the Euler equations and transversality, assume concave production, concave utility, common initial capital, nonnegative future capital, and utility comparisons admitting the infinite-horizon limit. Compare that candidate $\{c_t^*,k_{t+1}^*\}$ with another feasible path. Concavity gives
+\[
+ u(c_t)-u(c_t^*)\leq u'(c_t^*)
+ \{[f'(k_t^*)+1-\delta](k_t-k_t^*)-(k_{t+1}-k_{t+1}^*)\}.
+\]
+After discounting and summing through $T$, the Euler equations cancel all interior capital terms. The common initial stock leaves
+\[
+ \sum_{t=0}^{T}\beta^t[u(c_t)-u(c_t^*)]
+ \leq-\beta^Tu'(c_T^*)(k_{T+1}-k_{T+1}^*)
+ \leq\beta^Tu'(c_T^*)k_{T+1}^*.
+\]
+The last inequality uses nonnegative alternative capital. Taking the admitted limit and applying equation~\eqref{eq:03-tvc} makes the upper bound zero. No feasible alternative improves lifetime utility, establishing sufficiency under the stated hypotheses.
+
+
+The Euler equation can be obtained without assuming a value function. Fix an interior feasible path and choose a date $t$. Increase $k_{t+1}$ by a small $h$, reduce current consumption by $h$, and increase next consumption by $f(k_{t+1}+h)-f(k_{t+1})+(1-\delta)h$. Hold all later stocks unchanged. The derivative of discounted utility at $h=0$ is
+\[
+ -\beta^tu'(c_t)
+ +\beta^{t+1}u'(c_{t+1})[f'(k_{t+1})+1-\delta].
+\]
+Both positive and negative small perturbations are feasible at an interior path, so optimality sets this expression to zero. At a capital boundary one perturbation direction can be unavailable, yielding an inequality and a complementary multiplier. The timing and interiority assumptions determine the form of the marginal restriction.
+
+A multiplier derivation makes the cancellation in the sufficiency proof explicit. Let $R_t^*=f'(k_t^*)+1-\delta$ and $\lambda_t=\beta^tu'(c_t^*)$. The candidate Euler equations give $\lambda_{t-1}=\lambda_tR_t^*$ for $t\geq1$. In the sum of concavity bounds, capital at an interior date $t$ has coefficient $\lambda_tR_t^*-\lambda_{t-1}=0$. The date-zero term is zero because every compared path begins with the same capital. Only the final term remains. This telescoping shows why an economically meaningful terminal restriction is necessary: it controls a boundary term that first-order conditions at finite dates never remove.
+
+Strict concavity strengthens the conclusion when two paths differ on a date with positive consumption. If production is concave and the feasible set is convex, the average of feasible capital and consumption paths is feasible after accounting for any disposable surplus. Strictly concave utility then makes distinct consumption paths strictly worse than their average if both were claimed optimal. Under the stated existence and limiting conditions, optimal consumption is consequently unique. A decentralized representation can choose price units independently of the unique consumption allocation.
+
+Measured in discounted utility, the terminal expression values what the household leaves unconsumed: $k_{T+1}$ records physical goods, $u'(c_T)$ supplies their marginal utility, and $\beta^T$ brings that value back to date zero. Under the proof's concavity and admissibility conditions, a positive limiting value signals unexploited resources that could finance a feasible welfare gain. Because adjacent-date Euler equations govern only period-to-period tradeoffs, the transversality condition closes this terminal choice.
+
+A finite-horizon calculation with a terminal value can approximate the infinite-horizon economy without imposing liquidation. Suppose a numerical problem ends at date $T$ with continuation value $\Phi(k_T)$. Its objective through date $T-1$ plus $\beta^T\Phi(k_T)$ yields the last marginal condition $u'(c_{T-1})=\beta\Phi'(k_T)$. If $\Phi$ is the exact infinite-horizon value, this condition reproduces the infinite-horizon choice. A local approximation to $\Phi$ introduces a tail error whose influence can be assessed by lengthening the horizon and comparing the early path, connecting the economic boundary condition to the transition solvers in Chapter~\ref{ch:08}.
+
+\section{Recursive choice and an exact solution}
+
+
+When current capital summarizes the relevant history, the value function solves
+\begin{equation}
+ V(k)=\max_{0\leq k'\leq f(k)+(1-\delta)k}
+ \{u(f(k)+(1-\delta)k-k')+\beta V(k')\}.\label{eq:03-bellman}
+\end{equation}
+The maximizing choice is a policy $k'=g(k)$. An envelope condition and the choice first-order condition recover equation~\eqref{eq:03-euler}. The recursive formulation computes choices across the relevant initial states. A transition calculation evaluates a sequence from a specified initial condition.
+
+For log utility, full depreciation, $A>0$, and positive capital, verify the Bellman equation directly using concavity, feasibility, and transversality. The logarithmic value is unbounded on the unrestricted positive domain, so a bounded-function contraction theorem requires a separate restricted domain. The recursive benchmark can be verified by tracing every coefficient. With $V(k)=a+b\log k$, the objective at capital $k$ is $\log(Ak^\alpha-k')+\beta a+\beta b\log k'$. Its derivative with respect to $k'$ is $-\frac{1}{Ak^\alpha-k'}+\frac{\beta b}{k'}$. For $b>0$, the second derivative is strictly negative. The unique interior optimum solves $k'=\beta b(Ak^\alpha-k')$, giving a saving fraction $q=\frac{\beta b}{1+\beta b}$. Current and next consumption opportunities are positive because $q\in(0,1)$.
+
+Substituting that policy into the objective gives
+\[
+ \log[(1-q)A]+\alpha\log k
+ +\beta a+\beta b\log(qA)+\alpha\beta b\log k.
+\]
+Equating the coefficient on $\log k$ with the left side yields $b=\alpha+\alpha\beta b$. Since $1-\alpha\beta>0$, $b=\frac{\alpha}{1-\alpha\beta}$ and $q=\alpha\beta$. Equating constants then gives the stated value of $a$. This coefficient matching proves the functional equation at every positive capital stock; the transversality calculation verifies the associated infinite-horizon resource choice.
+The resulting coefficients and allocation are
+\begin{equation}
+ b=\frac{\alpha}{1-\alpha\beta},\qquad
+ g(k)=\alpha\beta Ak^\alpha,\qquad
+ c(k)=(1-\alpha\beta)Ak^\alpha.\label{eq:03-exact}
+\end{equation}
+The constant is
+\[
+ a=\frac{\log[(1-\alpha\beta)A]+\beta b\log(\alpha\beta A)}{1-\beta}.
+\]
+Substitution verifies the Bellman and Euler equations. The transversality expression is $\beta^t\frac{k_{t+1}}{c_t}=\beta^t\frac{\alpha\beta}{1-\alpha\beta}\to0$, completing the optimal-path verification.
+
+In this log-utility economy, the observed saving share is $\alpha\beta$. That record first identifies a product. Competitive factor shares supply separate evidence about $\alpha$, after which the saving share identifies $\beta$. Partial depreciation or nonlog utility makes saving depend on the state. An average saving rate from such an economy therefore represents an average of decisions along its history; equating it to an exact constant policy adds a behavioral restriction.
+
+
+
+
+The exact policy also solves transition dynamics analytically. Taking logs gives $\log k_{t+1}=\log(\alpha\beta A)+\alpha\log k_t$. The stationary log stock is $\log k^*=\frac{\log(\alpha\beta A)}{1-\alpha}$. Subtracting that equation from the dynamic equation yields
+\begin{equation}\label{eq:03-rev-exact-transition}
+ \log\left(\frac{k_t}{k^*}\right)
+ =\alpha^t\log\left(\frac{k_0}{k^*}\right).
+\end{equation}
+For this benchmark, $\alpha$ is the exact transition root in log capital over the positive-capital domain. Consumption follows from its constant share of output, so its log deviation is $\alpha^{t+1}\log\left(\frac{k_0}{k^*}\right)$. A numerical program can use both formulas to verify policy evaluation and time indexing independently.
+
+On the finite numerical domain, strictly positive feasible consumption bounds the rewards. Bellman iteration solves that finite choice problem, with its residual controlling iteration error. Comparing the resulting policy with the exact analytic policy then exposes the effect of restricting the state domain and the available choices. The two comparisons locate different parts of the numerical discrepancy.
+
+A comparison of value levels needs the utility normalization as well as the policy rule. Adding a constant $d$ to every period's utility leaves choices unchanged and raises the infinite-horizon value by $\frac{d}{1-\beta}$. Multiplying utility by a positive constant scales value and marginal utilities and preserves choices. Welfare differences computed in consumption-equivalent units can remove these arbitrary units when the comparison uses consistent preferences and populations. A reported raw value difference should therefore be interpreted with the exact flow utility and discounting convention that produced it.
+
+\section{Growth, taxes, and what stationary quantities identify}
+
+
+With fixed population and labor-augmenting efficiency $A_{t+1}=g_AA_t$, define $\widetilde c_t=\frac{c_t}{A_t}$ and $\widetilde k_t=\frac{k_t}{A_t}$. Cobb--Douglas feasibility becomes
+\[
+ \widetilde c_t+g_A\widetilde k_{t+1}
+ =\widetilde k_t^\alpha+(1-\delta)\widetilde k_t.
+\]
+For CRRA utility the transformed objective has discount factor $\widetilde\beta=\beta g_A^{1-\sigma}$, up to additive terms independent of choices. A finite normalized objective requires appropriate boundedness and $\widetilde\beta<1$. On a balanced-growth path the original Euler condition requires
+\begin{equation}
+ f'(\widetilde k^*)+1-\delta=\frac{g_A^\sigma}{\beta}.\label{eq:03-growth-euler}
+\end{equation}
+The growth term in feasibility and the transformed preference weight must both be retained. Population growth additionally requires stating whether welfare weights people or average members of each cohort; it cannot be inserted into discounting without that convention.
+
+With expectations, taxes, risk, and measurement specified, stationary returns constrain the joint combination in \eqref{eq:03-growth-euler}, whereas transition paths supply consumption growth and return variation that separate $\sigma$ from $\beta$. Stationary allocations alone leave utility curvature unresolved: estimating a parameter that governs intertemporal adjustment requires data where adjustment actually occurs.
+
+
+
+At the same discount factor, different values of $\sigma$ give the same interior stationary capital in the deterministic benchmark. Curvature enters the Euler growth equation during adjustment. Following consumption after a predictable return change therefore provides information absent from the stationary capital--output ratio. Transition measurements or independent preference evidence supply the corresponding restriction when their information and measurement assumptions are specified.
+
+In the Solow economy, the stationary capital--output ratio records saving relative to depreciation and growth. Raising saving and effective dilution together can preserve that ratio and change the speed of adjustment. Investment observations and transition paths expose the two movements separately. Balanced-growth facts therefore enter estimation as a joint set of resource and equilibrium restrictions, each tied to the parameters it can distinguish.
+
+
+
+Suppose the government taxes capital rental income at rate $\tau_k\in[0,1)$ and rebates revenue as a lump-sum transfer. Firms pay the marginal product. After the specified tax, a household's gross return is $1-\delta+(1-\tau_k)f'(k')$. This convention taxes rental income without a depreciation deduction; a tax on net capital income would imply a different return. The tax rebate cancels from aggregate resources. The after-tax marginal return enters private saving incentives.
+
+At a stationary interior equilibrium, $1=\beta[1-\delta+(1-\tau_k)f'(k^*)]$. With Cobb--Douglas technology,
+\[
+ k^*=\left[\frac{(1-\tau_k)\alpha A}{\beta^{-1}-1+\delta}\right]^{\frac{1}{1-\alpha}}.
+\]
+Higher taxation reduces stationary capital in this environment. For welfare, evaluate the rebate and transition-consumption paths under the stated preferences. A policy providing public services additionally specifies those benefits and their financing.
+
+If a fitted model leaves out the capital tax, a low observed stock can be attributed to patience, productivity, or depreciation. Tax records locate the wedge in the household's return, factor prices measure marginal production, and transitions reveal how saving responds.
+
+
+Balanced-growth normalization can be derived at the objective as well as the constraint. For $\sigma\ne1$, use $u(c)=\frac{c^{1-\sigma}-1}{1-\sigma}$ and $c_t=A_0g_A^t\widetilde c_t$. The part of date-$t$ utility depending on choices is
+\[
+ \frac{A_0^{1-\sigma}}{1-\sigma}
+ \bigl(\beta g_A^{1-\sigma}\bigr)^t\widetilde c_t^{1-\sigma}.
+\]
+The positive constant $A_0^{1-\sigma}$ does not change optimal choices. The transformed discount factor is $\widetilde\beta=\beta g_A^{1-\sigma}$. For log utility, $\log c_t=\log A_0+t\log g_A+\log\widetilde c_t$; the first two terms are independent of choices, and the effective discount factor on normalized consumption remains $\beta$.
+
+The stationary return restriction uses the original consumption growth. With $c_{t+1}=g_Ac_t$, the Euler equation becomes $c_t^{-\sigma}=\beta g_A^{-\sigma}c_t^{-\sigma}R^*$. Cancel the positive marginal utility to obtain $R^*=\frac{g_A^\sigma}{\beta}$. In normalized feasibility, a unit of next normalized capital costs $g_A$ units of today's normalized goods. Using the transformed discount factor in that problem gives the same condition. Keeping only one of these adjustments changes the opportunity cost of future capital and therefore the inferred discount factor.
+
+A capital-tax wedge introduces another equation-level distinction. Under a tax on rental income with no depreciation deduction, the private gross return is $1-\delta+(1-\tau_k)\alpha A(k')^{\alpha-1}$. An observed pre-tax rental rate determines the firm's marginal product, and the tax record determines the private return. Matching capital without either observation confounds the discount factor with the wedge. A model that taxes net income would give $1+(1-\tau_k)[f'(k')-\delta]$. The difference is the treatment of depreciation inside the tax base. Comparing tax parameters across the two conventions requires a common statutory definition or an explicit mapping.
+
+For deterministic CRRA preferences with correctly measured consumption, returns, taxes, and information, taking logs of the Euler equation gives $\log\beta+\log R_{t+1}=\sigma\Delta\log c_{t+1}$. Variation across return and consumption-growth observations separates its intercept and slope. At a stationary allocation, zero consumption growth leaves only the intercept combination. Under uncertainty, the marginal-utility-weighted expected return supplies the relevant restriction. Chapter~\ref{ch:10} derives those conditional moments for estimation.
+
+\section{Continuous time and the numerical step}
+
+
+The same allocation problem can be written in continuous time, which makes the relation between rates, levels, and boundary conditions especially clear. Hold population and technology fixed, take concave technology and utility, and restrict paths to nonnegative capital and convergent utility comparisons. The planner maximizes $\int_0^\infty e^{-\rho t}u(c(t))\,dt$ subject to $\dot k=f(k)-\delta k-c$, with $\rho>0$ and given $k(0)$. A dot is a derivative with respect to calendar time. Consumption and output are flows per unit time; capital remains a stock. These units must be retained when a numerical differential-equation solver changes its step length.
+
+The costate equation follows from the present-value formulation. Let $p(t)$ multiply the capital accumulation equation in the present-value Hamiltonian $e^{-\rho t}u(c)+p[f(k)-\delta k-c]$. Control optimality gives $p=e^{-\rho t}u'(c)$, and the costate equation gives $\dot p=-p[f'(k)-\delta]$. Define the current-value multiplier $\lambda=e^{\rho t}p$. The product rule gives $\dot\lambda=\rho\lambda+e^{\rho t}\dot p=[\rho+\delta-f'(k)]\lambda$. Thus the impatience term arises from the multiplier's change of units. It is required for consistency between the discounted objective and the current-value equation.
+
+The current-value Hamiltonian is $\mathcal H=u(c)+\lambda[f(k)-\delta k-c]$. Interior control optimality gives $\lambda=u'(c)$. The current-value costate equation is $\dot\lambda=[\rho+\delta-f'(k)]\lambda$. With CRRA preferences, logarithmically differentiating $u'(c)=c^{-\sigma}$ yields
+\begin{equation}
+ \dot k=f(k)-\delta k-c,\qquad
+ \frac{\dot c}{c}=\frac{f'(k)-\delta-\rho}{\sigma}.
+ \label{eq:03-continuous}
+\end{equation}
+The corresponding optimal terminal restriction on admissible paths is $e^{-\rho t}u'(c(t))k(t)\to0$.
+
+At the steady state, $f'(k^*)=\delta+\rho$ and $c^*=f(k^*)-\delta k^*$. In the phase plane, the sustainable-consumption curve marks zero capital growth and the vertical line through $k^*$ marks zero consumption growth. Below that stock, the return net of depreciation exceeds impatience and consumption grows; above it, consumption falls. Inherited capital fixes the starting stock. Choosing initial consumption to reach the terminal condition selects the economically admissible path from that starting point.
+
+For $c^*>0$ and $f''(k^*)<0$, a local Jacobian makes the saddle structure precise. At the steady state it is
+\[
+ \begin{pmatrix}\rho&-1\\\frac{c^*f''(k^*)}{\sigma}&0\end{pmatrix}.
+\]
+Its determinant is $\frac{c^*f''(k^*)}{\sigma}<0$, so its two eigenvalues have opposite signs. Only one direction converges as time advances. This continuous-time characterization parallels the stable-root argument for the discrete economy, with negative real parts as its continuous-time stability criterion. The discrete-time criterion uses roots inside the unit circle.
+
+To connect time formulations, use a numerical interval of length $h$, discount $\beta_h=e^{-\rho h}$, and a flow resource update $k(t+h)\simeq k(t)+h[f(k(t))-\delta k(t)-c(t)]$. The approximate gross saving return is $1+h[f'(k)-\delta]$. The discrete Euler equation then gives $\log[\frac{c(t+h)}{c(t)}]\simeq \frac{h[f'(k)-\delta-\rho]}{\sigma}$ as $h$ approaches zero. As the numerical interval shrinks, the discrete Euler relation converges to the continuous-time marginal tradeoff.
+
+An explicit numerical step can itself induce instability even when the underlying continuous system is stable for every $a>0$. For the scalar ODE $\dot x=-ax$, the exact transition over step $h$ is $x(t+h)=e^{-ah}x(t)$, with contraction factor $e^{-ah}\in(0,1)$ for all $h>0$. By contrast, an explicit forward step yields $x_{j+1}=(1-ah)x_j$, turning negative once $ah>1$ and oscillating or exploding when $ah\geq2$, whereas an implicit step $x_{j+1}=x_j-ahx_{j+1}$ gives factor $\frac{1}{1+ah}\in(0,1)$. Comparing these integrators isolates numerical stability in a problem with known economic stability, showing why step refinement or an implicit solver is needed at unchanged economic parameters.
+
+The economic transition problem supplies inherited capital and a terminal condition. Initial consumption remains to be determined. A shooting method varies that choice, integrates the resulting capital and consumption path, and compares its tail with the terminal condition. A stacked method imposes both boundaries together. Numerical integration accuracy and the approximation of the distant tail enter at separate stages, so each is assessed with the economic parameters fixed.
+
+\section{Numerical workshop: three independent solution checks}
+
+
+Implement the Solow recursion in Python with exact gross growth factors. Start on each side of the analytical stationary stock and follow the capital sequence. Check its direction and its limit against the proof. Then move the starting points closer to stationarity and compare the resulting adjustment with the local half-life formula.
+
+For the optimizing economy, start with the exact log/full-depreciation benchmark. Compare an interpolated numerical policy with equation~\eqref{eq:03-exact} on points outside the solution grid. Then solve a partial-depreciation transition as a boundary-value problem, imposing initial capital and a distant stationary closure. Keep consumption and capital positive through a log transformation, and verify resource and Euler residuals in levels. Extend the horizon until the early path is insensitive to terminal closure. This checks truncation separately from equation-solver convergence.
+
+Using the exact policy as the benchmark, report policy-distance errors, optimality residuals, and feasibility at the test states. Save the illustrative parameter choices and resulting diagnostics with each output.
+
+
+\section{Further reading}
+
+
+\citet{Solow1956} develops the accumulation benchmark. \citet{Ramsey1928} formulates intertemporal allocation as an optimization problem. \citet{StokeyLucasPrescott1989} provide rigorous recursive methods, and \citet{Judd1998} develops numerical techniques.
+
+
+\section{Exercises}
+\label{exercises:ch03}
+\begin{exercise}[Solow comparative statics]\label{ex:03-1}\exercisetag{D}{2}
+For Cobb--Douglas production derive the steady state, the saving elasticity of output, and the local persistence coefficient with population and efficiency growth. Explain why a higher saving rate need not raise steady-state consumption.
+\end{exercise}
+\begin{exercise}[Finite and infinite horizons]\label{ex:03-2}\exercisetag{D}{2}
+With log utility and full depreciation, derive the saving share in the penultimate period of a finite-horizon problem with no bequests. Compare it with the infinite-horizon share and explain the difference.
+\end{exercise}
+\begin{exercise}[A recursive benchmark]\label{ex:03-3}\exercisetag{D}{2}
+Verify every coefficient of $V(k)=a+b\log k$ for equation~\eqref{eq:03-exact}. Derive the steady state and the exact log-capital convergence coefficient. Explain what saving data alone identify.
+\end{exercise}
+\begin{exercise}[Growth and discounting]\label{ex:03-4}\exercisetag{D}{2}
+With fixed population and efficiency growth $g_A$, derive the normalized resource constraint, transformed CRRA discount factor, and balanced-growth Euler condition. If $g_A=1$, which combination of $\beta$ and $\sigma$ is restricted by a constant stationary gross return?
+\end{exercise}
+
+\begin{exercise}[An exact transition]\label{ex:03-5}\exercisetag{D}{3}
+In the log-utility, full-depreciation economy with constant $A$, derive the entire capital and consumption path from $k_0>0$. Find the exact time required to halve an initial log-capital deviation. Show that the associated transversality expression tends to zero.
+\end{exercise}
+\begin{exercise}[A rental-income tax]\label{ex:03-6}\exercisetag{D}{2}
+Let the government tax rental income at $\tau_k\in[0,1)$ and rebate the proceeds. Derive stationary capital for Cobb--Douglas production and its elasticity with respect to $1-\tau_k$. Compare the return with a tax on net capital income that permits depreciation deduction. Explain the resulting identification implication for a fitted discount factor.
+\end{exercise}
+\begin{exercise}[Continuous-time multiplier units]\label{ex:03-7}\exercisetag{D}{3}
+Derive the current-value costate equation from the present-value Hamiltonian using $\lambda=e^{\rho t}p$. Derive CRRA consumption growth and the steady-state Jacobian. Show why one stable direction exists when $f''(k^*)<0$ and $c^*>0$.
+\end{exercise}
+\begin{exercise}[Economic and numerical stability]\label{ex:03-8}\exercisetag{D}{2}
+For $\dot x=-ax$, compare the exact interval transition with forward and implicit numerical steps. Derive each stability condition. Explain why stable integration of the Ramsey system does not determine its initial consumption without a terminal economic restriction.
+\end{exercise}
+
+\chapteranswers{03}

@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# LaTeX build artefacts (keep the .tex sources and the figures)
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+_build*/
+build/
+work/
+.venv/
+*.bcf
+*.run.xml
+*.bbl
+*.blg
+
+# OS / editor
+.DS_Store
+*.swp
+*~
+
+# Local recovery copies and superseded book exports
+/backup/
+/audit/backup_before_*/
+/_archive/
+/book/*.pdf
+!/book/Structural_Estimation_in_Microeconomics.pdf
+
+# Lean dependencies and compiled artifacts
+/formal/.lake/
+
+# Local browser validation dependencies
+/environment/node_modules/
+/environment/offline/

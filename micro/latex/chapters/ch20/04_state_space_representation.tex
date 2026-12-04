@@ -1,0 +1,43 @@
+\section{The observation law and its Gaussian likelihood}
+\label{sec:dsge-state-space}
+\label{sec:dsge-kalman}
+
+The monetary model speaks in latent deviations from a steady state; FRED reports GDP levels, a price index and a rate quoted per annum. The observation equation must specify growth, annualization, measurement intercepts and noise before the solved model has a likelihood for those series.
+
+A linear Gaussian state-space model is:
+\begin{align}
+\mathbf{s}_{t+1} &= T \mathbf{s}_t + R \varepsilon_{t+1}, \quad \varepsilon_{t+1} \sim \mathcal{N}(0, Q), \label{eq:ss-transition}\\
+y_t &= \underbrace{Z \mathbf{s}_t}_{\text{state signal}} + \underbrace{D}_{\text{measurement mean}} + \underbrace{\eta_t}_{\text{measurement noise}}, \quad \eta_t \sim \mathcal{N}(0, H), \label{eq:ss-observation}
+\end{align}
+with state $\mathbf{s}_t \in \R^{n_s}$, observables $y_t \in \R^{n_y}$, transition matrix $T$ ($n_s \times n_s$), shock loading $R$ ($n_s \times n_\varepsilon$), observation matrix $Z$ ($n_y \times n_s$), constant $D$, shock covariance $Q$ and measurement covariance $H$. Given $\mathbf{s}_t$, the distribution of $(\mathbf{s}_{t+1}, y_t)$ is independent of the past, so the filter can recurse.
+
+Use the solved controls $\mathbf{c}_t=Z\mathbf{s}_t$ with $\mathbf{s}_t=(\widehat a_t,\widehat i_{t-1},\widetilde\varepsilon_t^m,\varepsilon_t^p)^\top$. To observe output growth, augment the state by $\widehat y_{t-1}$:
+\begin{equation}
+ \tilde{\mathbf{s}}_t=(\widehat a_t,\widehat i_{t-1},\widetilde\varepsilon_t^m,\varepsilon_t^p,\underbrace{\widehat y_{t-1}}_{\text{lagged output}})^\top.
+ \label{eq:ss-augmented-state}
+\end{equation}
+The transition stacks the technology AR(1), the solved interest row, zero-persistence rows for the transitory shocks and the solved output row, and the loading matrix maps the three innovations into those rows. Current interest and output are known controls conditional on $\tilde{\mathbf{s}}_t$, so no next-period innovation enters their rows.
+
+Use log output growth in quarterly decimal units and inflation and interest in annualized decimal units. The measurement equations are
+\begin{align}
+ \Delta\log Y_t^{\mathrm{obs}}&=\bar g+\underbrace{\widehat y_t-\widehat y_{t-1}}_{\text{gap growth}}+\eta_t^y,\label{eq:ss-obs-output}\\
+ \pi_t^{\mathrm{obs}}&=4\bar\pi+\underbrace{4\pi_t}_{\text{annualized inflation}}+\eta_t^\pi,\label{eq:ss-obs-inflation}\\
+ i_t^{\mathrm{obs}}&=4\bar i+\underbrace{4(1+\bar i)\widehat i_t}_{\text{annualized rate deviation}}+\eta_t^i.\label{eq:ss-obs-interest}
+\end{align}
+The factor $(1+\bar i)$ converts the model's gross-rate log deviation back to a net-rate deviation to first order. A reported annual percentage rate is first divided by 100, and multiplying a quarterly decimal by four annualizes it. Demeaning, deterministic growth, annualization and the data vintage belong to the empirical observation model.
+
+With zero measurement error for macro aggregates ($H=0$), stochastic singularity arises when the innovation covariance $F_t=ZP_{t|t-1}Z^\top+H$ is rank deficient and no full-dimensional Gaussian density exists. Rank depends on how shocks load into observables. A positive-definite $H=\operatorname{diag}(\sigma_y^2,\sigma_\pi^2,\sigma_i^2)$ makes $F_t$ nonsingular, at the cost of declaring those variances as calibrated quantities or estimated parameters.
+
+Here we assume $n_\varepsilon = n_y = 3$ by adding a preference shock $\varepsilon_t^p$ to the Euler equation:
+\begin{equation}
+ \widehat{y}_t = \E_t[\widehat{y}_{t+1}] - \frac{1}{\gamma}(\widehat{i}_t - \E_t[\pi_{t+1}]) + \underbrace{\varepsilon_t^p}_{\text{preference innovation}}, \quad \varepsilon_t^p \sim \mathcal{N}(0, \sigma_p^2).
+ \label{eq:ss-preference-shock}
+\end{equation}
+This shock is a transitory demand disturbance or an exogenous shifter in the marginal utility of consumption.
+
+The Kalman filter\idx{kalman filter} requires an initial state $\mathbf{s}_0$ and covariance $P_0$. For the stationary small-scale model here, set $\mathbf{s}_{0|0}=0$ and $P_{0|0}=P_\infty$, where the unconditional covariance solves the Lyapunov equation
+\begin{equation}
+ P_\infty = \underbrace{T P_\infty T^\top}_{\text{propagated uncertainty}} + \underbrace{R Q R^\top}_{\text{new shock variance}}.
+ \label{eq:ss-lyapunov}
+\end{equation}
+Nonstationary or unknown initial distributions require a diffuse prior; the FRED calculation below uses this stationary covariance.

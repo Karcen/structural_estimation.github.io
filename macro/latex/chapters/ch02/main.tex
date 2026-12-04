@@ -1,0 +1,281 @@
+\chapter{Macroeconomic data and measurement}\label{ch:02}\chaptercode{02}
+
+\lettrine[lines=2]{A}{n} economy produces goods throughout the quarter, while its statistical release arrives later accompanied by expenditure categories, price indexes, population counts, and a revision history. Because households and firms made their choices before that record was assembled, tying model decisions to published figures requires an explicit observation equation whose definitions and transformations determine which movements an estimator can see.
+
+A quarterly saving choice produces an investment flow and a capital stock on different reporting schedules: the published flow may be annualized, whereas the stock may be reported at year end, so bringing either series into a model requires reconstructing common units and timing. This chapter builds that accounting foundation before introducing estimators, connecting national-account boundaries to measured factor inputs and growth accounting \citep{Solow1957}.
+
+\begin{learningobjectives}
+The reader should be able to reconcile model resource constraints with national accounts; convert stocks, flows, and rates consistently; construct and diagnose capital and productivity measures; derive an observation equation; and explain how filtering and measurement error change the information used for estimation.
+\end{learningobjectives}
+
+\section{An accounting boundary for the model}
+
+In a one-good closed economy with government purchases, measure consumption, gross investment, and purchases as flows of the same good over one model period. Capital is a beginning-of-period stock. The resource and accumulation identities are
+\begin{equation}
+ Y_t=C_t+I_t+G_t,\qquad
+ K_{t+1}=(1-\delta)K_t+I_t.\label{eq:02-accounts}
+\end{equation}
+Investment includes replacement investment, so subtracting depreciation from $I_t$ before inserting it into the accumulation law would double-count depreciation. Government transfers redistribute purchasing power across household and government budgets, rather than absorbing physical goods in the resource constraint.
+
+In an open economy, goods cross the accounting boundary as net exports, while inside the economy inventory accumulation, housing, and consumer durables each force a modeling choice about which assets the state vector tracks. Treating durable purchases as investment alters the consumption stream paired with utility, whereas modeling business capital requires an investment series defined over the matching asset boundary; once those boundaries are fixed, any discrepancy marks a category the observation equation must account for.
+
+At current prices, nominal expenditure components sum exactly to total expenditure, whereas separately deflated components use period-specific price weights when relative prices move. Because chain-type quantity indexes update weights across adjacent periods, chained-dollar components generally do not sum to real GDP away from the reference year \citep{BEANIPAHandbook}. A one-good model imposes a common relative price on that record, using nominal expenditures for component shares and volume indexes for real growth, with the index-number link carried through the observation equation.
+
+Welfare calculations widen the scope beyond GDP's production boundary: the modeled population values leisure, public services, and environmental quality alongside marketed goods, using preferences and damage functions to price nonmarket benefits and costs.
+
+\section{Stocks, flows, and time units}
+
+Suppose quarterly GDP is reported at an annual rate, $Y_t^{\mathrm{ann}}=4Y_t^{q}$, and capital is measured as a stock. Converting that annualized flow to the model's quarterly units gives
+\begin{equation}
+ \frac{K_t}{Y_t^{q}}=4\frac{K_t}{Y_t^{\mathrm{ann}}}.\label{eq:02-stockflow}
+\end{equation}
+A capital--output ratio of three years corresponds to twelve quarters, an adjustment that enters steady-state rental returns and discount-factor calibration, whereas ratios between two annualized flows leave the annualization factor unchanged because it cancels.
+
+Compounding follows a nonlinear law. For a quarterly gross real return $R_q$, the annualized gross return is $R_q^4$; for a constant quarterly depreciation fraction $\delta_q$, annual depreciation equals $1-(1-\delta_q)^4$, so dividing an annual rate by four is only a first-order approximation. Similarly, $400\Delta\log Y_t$ reports continuously compounded annualized percentage growth, whereas the exact discrete annualized rate is $100[(\frac{Y_t}{Y_{t-1}})^4-1]$.
+
+Population denominators determine which labor margin is modeled, since output per person, output per worker, and output per hour diverge whenever employment or average hours move. With population $N_t$ and total hours $H_t$,
+\[
+ \Delta\log(\frac{Y_t}{N_t})
+ =\Delta\log(\frac{Y_t}{H_t})+\Delta\log(\frac{H_t}{N_t}),
+\]
+so dividing hours by population preserves both extensive and intensive labor margins in the second term, whereas dividing hours by employment isolates hours per employed worker.
+
+Output $Y_t$ is produced with beginning-of-period capital $K_t$ already in place, while period-$t$ investment builds $K_{t+1}$ for the next date. A published year-end capital stock records a later point in that timing sequence, so averaging or interpolating across stocks implicitly constructs a different measurement equation.
+
+
+In a closed, one-good economy, gross investment and the other uses of output share a common period. Household accounts record wages, asset payoffs, taxes, transfers, consumption, and saving. The public account records the other side of taxes and transfers. Summing the accounts cancels payments within the economy and leaves production equal to its resource uses. A transfer changes who can spend and save without directly using goods. Entering it as government consumption describes a different use of output and a different intervention.
+
+A two-sector example shows why prices cannot be omitted from aggregation. Let $q_{1t}$ and $q_{2t}$ be outputs with positive prices $p_{1t}$ and $p_{2t}$. Nominal output is $V_t=p_{1t}q_{1t}+p_{2t}q_{2t}$. Using base-period prices defines a particular fixed-price quantity aggregate $Y_t^0=p_{10}q_{1t}+p_{20}q_{2t}$. Its growth depends on the chosen price weights. A one-good production model matched to $Y_t^0$ interprets reallocations through those weights. If its policy changes relative prices substantially, the maintained aggregation can influence both measured productivity and the real expenditure comparison. A multi-sector model can keep the two quantities and the relative price explicit.
+
+A car purchase creates a durable stock that supplies services after the purchase date. If utility depends on those services, the model needs the stock's law of motion and a mapping from recorded purchases to services. Treating the expenditure as current consumption defines another approximation. The selected boundary then determines measured nondurable consumption, household saving, and the return entering the Euler equation. Housing, inventories, and government capital require the same alignment of recorded expenditure with the asset or service the model uses.
+
+Per-capita normalization also changes an accumulation equation. Suppose aggregate capital obeys $K_{t+1}=(1-\delta)K_t+I_t$ and population satisfies $N_{t+1}=G_NN_t$ with $G_N>0$. Define $k_t=\frac{K_t}{N_t}$ and $i_t=\frac{I_t}{N_t}$. Dividing the aggregate law by $N_{t+1}$ gives
+\begin{equation}\label{eq:02-rev-percapita-capital}
+ \underbrace{G_N k_{t+1}}_{\text{next capital for a growing population}}
+ =\underbrace{(1-\delta)k_t}_{\text{surviving current capital}}
+ +\underbrace{i_t}_{\text{current investment per person}}.
+\end{equation}
+The investment denominator is current population because the flow is assigned to current decision makers. A dataset reporting next-year population in that denominator requires an additional conversion. The reference population in each per-capita file therefore determines the demographic conversion entering the recursion.
+
+\section{Constructed states: capital and productivity}
+
+For a homogeneous asset with constant depreciation $0<\delta<1$, specify the initial stock and a price-consistent gross-investment series. At one step, $K_1=(1-\delta)K_0+I_0$. At two steps,
+\[
+ K_2=(1-\delta)^2K_0+(1-\delta)I_0+I_1.
+\]
+Continuing the substitution gives
+\begin{equation}
+ \widehat K_t=(1-\delta)^t\widehat K_0
+ +\sum_{j=0}^{t-1}(1-\delta)^{t-1-j}I_j.\label{eq:02-pim}
+\end{equation}
+Each investment flow has a survival weight determined by its age. A steady-state initialization assigns $\widehat K_0$ using that calibration. Holding investment and depreciation correct, its initial error evolves as $(1-\delta)^t(\widehat K_0-K_0)$. Aggregating assets with different service lives and price changes requires the corresponding asset-specific accumulation inputs. Low depreciation makes its effect persistent. A burn-in period reduces the initialization error at the stated geometric rate. Investment measurement and the asset boundary require separate evidence.
+
+Under Cobb--Douglas production with correctly measured inputs and no additional production wedges, output and its log technology residual satisfy
+\begin{equation}
+ Y_t=Z_tK_t^\alpha H_t^{1-\alpha},\qquad
+ z_t=\log Y_t-\alpha\log K_t-(1-\alpha)\log H_t.\label{eq:02-tfp}
+\end{equation}
+With variable utilization, labor-quality changes, markups, or aggregation error, the same constructed residual combines those sources. Interpreting its innovations as exogenous technology shocks additionally specifies a stochastic process and an exclusion relative to agents' information.
+
+For differentiable production $Y=F(K,H,t)$, total differentiation gives growth accounting. Competitive factor pricing and constant returns will identify its input coefficients with income shares. The derivative is
+\begin{equation}
+ \frac{\dot Y}{Y}=\frac{F_t}{Y}
+ +\frac{F_K\,K}{Y}\frac{\dot K}{K}
+ +\frac{F_H\,H}{Y}\frac{\dot H}{H}.\label{eq:02-growth-account}
+\end{equation}
+Under competitive factor pricing and constant returns, the coefficients are factor income shares $\frac{rK}{Y}$ and $\frac{wH}{Y}$. Subtracting these weighted input changes defines a residual. Interpreting it as pure technological change requires the pricing and measurement assumptions as well as the production representation.
+
+For labor-augmenting technology, $Y=K^\alpha(AH)^{1-\alpha}$, the Hicks-neutral residual is $Z=A^{1-\alpha}$. Hence $\Delta\log Z=(1-\alpha)\Delta\log A$. Confusing these technology conventions changes the estimated innovation variance and its translation into output responses. Factor shares also need a treatment of self-employment income, taxes, and economic profits before they can discipline a production elasticity.
+
+
+
+
+When depreciation varies by date, define $s_t=1-\delta_t$ and assume $0\leq s_t\leq1$. The same substitution gives
+\begin{equation}\label{eq:02-rev-varying-survival}
+ K_t=\left(\prod_{j=0}^{t-1}s_j\right)K_0
+ +\sum_{i=0}^{t-1}\left(\prod_{j=i+1}^{t-1}s_j\right)I_i,
+\end{equation}
+where an empty product equals one. A newly installed flow $I_{t-1}$ enters $K_t$ with no additional survival factor under the stated timing. A model in which investment becomes productive only after a construction lag shifts this index. This indexing detail changes both inferred capital and the date at which a public-investment shock can raise production.
+
+Investment errors accumulate differently from an initial error. Let reconstructed investment equal $I_t+\xi_t$, with the correct constant depreciation rate and initial error $e_0$. Subtract the true recursion from the measured recursion:
+\[
+ e_{t+1}=(1-\delta)e_t+\xi_t,
+ \qquad
+ e_t=(1-\delta)^t e_0+\sum_{j=0}^{t-1}(1-\delta)^{t-1-j}\xi_j.
+\]
+A one-time investment error decays geometrically after it occurs, whereas repeated errors inject fresh discrepancies every period. If $\xi_t$ is independent mean-zero noise with variance $\sigma_\xi^2$ and $0<\delta<1$, its stationary contribution to capital-error variance is $\frac{\sigma_\xi^2}{1-(1-\delta)^2}$, so low depreciation turns the capital stock into a persistent accumulator of investment measurement noise. Extending a pre-sample burn-in shrinks initialization error, while ongoing investment noise continues to enter through each new flow.
+
+The productivity residual inherits every input measurement assumption. Under the Cobb--Douglas representation, let recorded logs satisfy $\log\widehat Y=\log Y+e_Y$, $\log\widehat K=\log K+e_K$, and $\log\widehat H=\log H+e_H$. Holding the true production elasticity fixed gives
+\begin{equation}\label{eq:02-rev-tfp-measurement-error}
+ \widehat z-z
+ =\underbrace{e_Y}_{\text{output recording error}}
+ -\underbrace{\alpha e_K}_{\text{capital contribution}}
+ -\underbrace{(1-\alpha)e_H}_{\text{hours contribution}}.
+\end{equation}
+The covariance of those terms governs both the variance and persistence of $\widehat z-z$: correlated errors in output and hours can partially offset, whereas investment noise passed through $K_t$ generates persistent variation in measured productivity. Treating the constructed residual as an exogenous technology innovation therefore relies on restrictions that exclude or separately model these measurement errors.
+
+For exact input measures and a constructed elasticity $\widehat\alpha$, compare the residual with its value under the true $\alpha$. The difference is
+\[
+ \widehat z_t-z_t
+ =-(\widehat\alpha-\alpha)(\log K_t-\log H_t).
+\]
+A trending capital--labor ratio can therefore generate a trending discrepancy from a constant elasticity error. With both elasticity and input errors, the terms combine and include products of the elasticity error with recorded input errors. The constructed residual's persistence consequently depends on the production elasticity and factor-share assumptions.
+
+\section{The observation equation is a statistical model}
+
+Let $\widehat y_t$ denote a log deviation of model output from its stationary reference. If observed log output per person has deterministic trend $a+gt$, a simple observation equation is
+\begin{equation}
+ d_t=a+gt+\widehat y_t+v_t.\label{eq:02-level-observation}
+\end{equation}
+The constants $a$ and $g$ can be estimated jointly, anchored by external evidence, or removed through transformation, and each choice uses data differently. First differencing yields
+\[
+ \Delta d_t=g+\widehat y_t-\widehat y_{t-1}+v_t-v_{t-1},
+\]
+turning independent level measurement errors into moving-average errors in growth rates, so applying an independent-error likelihood to differenced series alters the statistical model.
+
+After solving a local model, write the recorded series as $d_t=a+Bs_t+v_t$. Each row of $B$ translates solved model states into a specific observable—consumption, output per person, or a percentage deviation—while imposed zeros exclude direct contributions from omitted states, and common deflators or survey sources enter through correlated measurement errors across rows.
+
+Whenever shocks are recovered through an invertible map $\varepsilon_t=h(d_t;\theta)$, the data density includes a Jacobian term:
+\begin{equation}
+ p(d_t\mid\theta)=p_\varepsilon(h(d_t;\theta)\mid\theta)
+ \left|\det\frac{\partial h(d_t;\theta)}{\partial d_t'}\right|.\label{eq:02-jacobian}
+\end{equation}
+Omitting a parameter-dependent determinant changes the likelihood: if $d=\sigma\varepsilon$ with standard normal $\varepsilon$, the density $\frac{1}{\sigma}\phi(\frac{d}{\sigma})$ relies on the $\frac{1}{\sigma}$ Jacobian factor to penalize inflated scale, so a valid likelihood always pairs the shock density with its change-of-variables determinant.
+
+\begin{example}[Persistent activity with noisy observations]
+Let latent activity satisfy $x_t=\rho x_{t-1}+\epsilon_t$, $|\rho|<1$, and observe $d_t=x_t+v_t$. Innovations and measurement errors are mutually independent over time, with variances $q$ and $r$. In stationarity set $S=\frac{q}{1-\rho^2}$. Then
+\[
+ \gamma_d(0)=S+r,\quad \gamma_d(1)=\rho S,\quad
+ \gamma_d(2)=\rho^2S.
+\]
+A regression of $d_t$ on its lag estimates $\frac{\rho S}{S+r}$, which is attenuated toward zero. When $\gamma_d(1)\neq0$, population autocovariances identify
+\[
+ \rho=\frac{\gamma_d(2)}{\gamma_d(1)},\quad
+ S=\frac{\gamma_d(1)}{\rho},\quad r=\gamma_d(0)-S.
+\]
+At $\rho=0$, latent activity and recording error are independent white noises. Their sum identifies $q+r$ and leaves the separate variances unidentified.
+\end{example}
+
+
+A linear data transformation preserves a complete likelihood when it is invertible and its Jacobian is handled consistently. Let $d\in\R^T$ have density $p_d(d;\theta)$ and set $\widetilde d=Ld$ for a known nonsingular matrix $L$. The transformed density is
+\[
+ p_{\widetilde d}(\widetilde d;\theta)
+ =p_d(L^{-1}\widetilde d;\theta)|\det L|^{-1}.
+\]
+If $L$ is independent of $\theta$, the log determinant is constant in the optimization and the maximizing parameter is unchanged. The data values, covariance, and initial-condition treatment must all be transformed together. Dropping observations or removing a fitted trend typically creates a noninvertible map and a different statistical experiment. That change can be intentional, and its information loss should be specified before fitting.
+
+Demeaning illustrates the distinction. Let $M=I-\frac{1}{T}\boldsymbol1\boldsymbol1'$ and $\widetilde d=Md$. Then $M\boldsymbol1=0$, so $M$ has rank $T-1$ and the transformed vector lies on the hyperplane $\boldsymbol1'\widetilde d=0$. It has no nonsingular $T$-dimensional Gaussian density on all of $\R^T$. A proper treatment can keep an intercept in the likelihood, use an appropriate $T-1$ dimensional transformation, or adopt a conditional procedure. Feeding demeaned observations into a likelihood designed for unconstrained independent levels imposes different assumptions about their covariance and degrees of freedom.
+
+A growth transformation needs an initial observation. For dates zero through $T$, define $\Delta d_t=d_t-d_{t-1}$ for $t=1,\ldots,T$. The map from $(d_0,d_1,\ldots,d_T)$ to $(d_0,\Delta d_1,\ldots,\Delta d_T)$ is invertible with determinant one. The map retaining only the $T$ growth rates removes the initial level. A likelihood for growth can condition on that level, integrate it out under an initial law, or use a stationary differenced representation. Each choice determines the early conditional density. The economic growth model and data transformation should state which initial information is being used.
+
+Independent level measurement noise becomes correlated after differencing. If $v_t$ has variance $r$ and is independent over time, let $u_t=v_t-v_{t-1}$. Then $\Var(u_t)=2r$, $\Cov(u_t,u_{t-1})=-r$, and $\Cov(u_t,u_{t-j})=0$ for $j\geq2$. The lag-one covariance follows by expanding
+\[
+ \E[(v_t-v_{t-1})(v_{t-1}-v_{t-2})]
+ =-\E[v_{t-1}^2]=-r.
+\]
+A likelihood that assigns independent growth noise with variance $2r$ gets the one-date variance right and the intertemporal covariance wrong. A lagged-noise state augmentation can retain the exact transformed representation.
+
+Mixed-frequency observations can be written with the same discipline. Suppose a monthly latent state follows $x_m=\rho x_{m-1}+\epsilon_m$, where innovations are independent with variance $q$. A quarter-end observation samples every third state:
+\[
+ x_{3t}=\rho^3x_{3t-3}
+ +\rho^2\epsilon_{3t-2}+\rho\epsilon_{3t-1}+\epsilon_{3t}.
+\]
+Its quarterly transition coefficient is $\rho^3$ and innovation variance is $q(1+\rho^2+\rho^4)$. A quarterly average of the three monthly states loads on a different combination of initial state and innovations. It consequently needs a different measurement equation. Converting frequency involves the decision timing and aggregation weights as well as a parameter power.
+
+The noisy-activity example also admits a full identification check. With $S=\frac{q}{1-\rho^2}$, independence gives $\gamma_d(j)=\rho^jS$ for $j\geq1$ and $\gamma_d(0)=S+r$. If $\gamma_d(1)\ne0$, the ratio $\frac{\gamma_d(2)}{\gamma_d(1)}$ recovers $\rho$. The implied $S$, $q$, and $r$ must satisfy nonnegativity, $|\rho|<1$, and the remaining autocovariance restrictions. Arbitrary sample covariance estimates can violate these restrictions through sampling variation. A constrained state-space likelihood respects the parameter domain and uses all dates. Agreement between the two methods in a long simulated sample is an implementation comparison under the common maintained assumptions.
+
+\section{Trends, cycles, and information dates}
+
+For a balanced-growth economy, estimation needs an account of how the recorded long-run movement relates to stationary decisions. Modeling growth uses changes directly. Adding a trend state separates long-run and cyclical components in levels. Applying a filter defines a transformed observation with its own covariance and information timing. Each choice supplies a different observation system for the same underlying economic question.
+
+For $T\geq3$, log data $d\in\R^T$, and $\lambda\geq0$, the Hodrick--Prescott trend minimizes
+\begin{equation}
+ \sum_{t=1}^{T}(d_t-\tau_t)^2
+ +\lambda\sum_{t=2}^{T-1}(\tau_{t+1}-2\tau_t+\tau_{t-1})^2.
+\end{equation}
+The Hodrick--Prescott transformation can be derived from its quadratic objective. For a fixed $T\geq3$ and $\lambda\geq0$, write the objective as $(d-\tau)'(d-\tau)+\lambda\tau'D'D\tau$. Its derivative with respect to $\tau$ is $-2d+2\tau+2\lambda D'D\tau$. Setting it to zero gives $(I+\lambda D'D)\tau=d$. For every nonzero vector $v$,
+\[
+ v'(I+\lambda D'D)v=v'v+\lambda(Dv)'Dv>0,
+\]
+so the matrix is positive definite and the solution is unique. For a given sample length and smoothing parameter, the deterministic cycle matrix $F=I-(I+\lambda D'D)^{-1}$ has rows near the sample endpoints that differ from its interior rows because the difference penalty has fewer neighboring terms there.
+The cycle covariance is $F\Sigma_dF'$. To compare filtered data with model moments, apply the same filter, sample length, and endpoint treatment to simulated observations.
+
+At the historical policy date, future statistical releases have not yet arrived. Because a two-sided filter draws on future observations to reconstruct today's trend and later revisions revise the past, a forecast or policy-information study must use the data vintage available at the decision date or model the information gap explicitly \citep{OrphanidesVanNorden2002}.
+
+Within a given quarter, monthly series may be averaged or sampled at quarter end, loading differently onto monthly innovations, while seasonal adjustment transforms the series further.
+
+A deterministic trend assumes the long-run growth path is fixed once its coefficients are known, whereas a stochastic trend admits permanent shocks, yielding different forecast errors and interpretations of persistent fluctuations. Suppose observed log output satisfies $d_t=\tau_t+x_t+v_t$, with $\tau_t=\tau_{t-1}+g+\eta_t$ and $x_t=\rho x_{t-1}+\epsilon_t$ ($|\rho|<1$): innovations to $x_t$ decay over time, while innovations to $\tau_t$ shift the long-run level permanently.
+
+In a levels likelihood, both trend and cycle enter the state vector, whereas differencing in a growth likelihood eliminates the trend level and alters the serial correlation of the remaining terms. Compare the out-of-sample forecasts implied by competing trend specifications before assigning persistent shifts to permanent income rather than a slow cycle.
+
+Data revisions add a distinct dimension. Let $d_t^{(r)}$ denote the release published at date $r$: the latest revised history differs from what policymakers observed at date $t$. An empirical rule study may therefore need two observation equations—one for the real-time release set $\mathcal R_t$ seen at the decision date and another for the final outcome vintage—since substituting revised final data gives decision makers hindsight and biases estimated rule coefficients.
+
+When new source information revises a block of history, the revisions connect measurements across dates. Reclassification can connect them across expenditure categories. A revision model represents those dependencies explicitly. For a historical-outcome comparison, one consistent latest vintage fixes the measured record. For a question about information at the time, the jointly available real-time vintages fix the record seen by decision makers. The choice follows the information experiment.
+
+With only annual capital observations, interpolation assigns a quarterly path between recorded stocks. The resulting points share that construction. Linking the quarterly state directly to an annual average or year-end measurement preserves the actual frequency of the evidence. A survey break or redefinition likewise needs a stated level-shift model or a comparable sample. The metadata and the economic question establish the measurement that enters the likelihood.
+
+Measurement conventions can affect identification through the parameters defining the recorded units. Multiplying every output observation by an unknown constant can be absorbed into a level parameter, leaving growth responses unchanged. Scaling hours changes labor-disutility coefficients and the interpretation of a Frisch elasticity if the time endowment is not rescaled consistently. A normalization should therefore be recorded with the parameters it changes. Cross-study parameter comparisons use a common unit normalization and the associated parameter transformation.
+
+
+
+
+A deterministic trend in the null space of $D$ receives no curvature penalty. For a linear sequence $d_t=a+bt$, $Dd=0$, and the unique solution is $\tau=d$ with zero cycle. Stochastic cyclical input need not remain independent after applying $F$. Even white noise with covariance $\sigma^2I$ becomes a transformed sequence with covariance $\sigma^2FF'$. Matching its filtered autocorrelations to an unfiltered model would attribute part of this induced dependence to economic propagation. Applying the same finite-sample transformation to simulated model observations creates the corresponding like-for-like moment comparison.
+
+A real-time information set can be represented as a collection of released measurements. Let $\mathcal R_t$ contain only values published by decision date $t$, including their then-current vintages. A policy rule based on $\mathcal R_t$ can differ from one based on the latest revised history $\mathcal R_T$ even for the same underlying past production. The relevant conditional forecast is $\E[Y_{t+h}\mid\mathcal R_t]$. Substituting a retrospective smoothed state conditioned on $\mathcal R_T$ changes that forecast's information. This distinction matters whenever the empirical question concerns policy reactions, forecast errors, or agents' beliefs.
+
+For missingness conditionally independent of unmodeled outcomes given the maintained information, let $S_t$ select the known observed rows at date $t$ from $d_t=a+Bx_t+v_t$. The observed system is
+\[
+ d_t^{\mathrm{obs}}=S_ta+S_tBx_t+S_tv_t,
+ \qquad \Var(S_tv_t)=S_t\Var(v_t)S_t'.
+\]
+When no row is observed, the transition evolves the state and there is no measurement update. When survey participation depends on unobserved income, the response event carries information and requires a joint selection model.
+
+A production quarter and its publication date locate different events. GDP is produced during the quarter and reported later; a policy decision can fall between them. Joining GDP to an interest rate solely by production quarter can give the policy equation information that had not been released. Aligning the release calendar with the model's decision date restores the intended sequence. The GDP exercise uses a consistent revised historical snapshot for a held-out forecasting comparison; Appendix~\ref{app:record} records its sample and evidence scope.
+
+\section{Numerical workshop: a measurement audit}
+
+Create a synthetic quarterly economy with known capital, investment, output, and population. Store flows both per quarter and at annual rates. Starting from the same initial capital, reconstruct the stock with equation~\eqref{eq:02-pim}; then deliberately feed annualized investment into the quarterly recursion. Compare resource residuals and the implied capital--output ratio. The synthetic path supplies the known capital benchmark for this controlled units experiment.
+
+Next simulate the noisy autoregression in the worked example. Compare the ordinary regression coefficient with the autocovariance-ratio estimate over repeated samples. The ratio can behave poorly when the first autocovariance is small; inspect its sampling distribution over the replications. A state-space likelihood provides another route once the observation and transition equations are specified.
+
+Keep the raw record and its transformed series separately. In the transformation function, specify frequency, annualization, price basis, population denominator, and vintage. Validate release dates before joining series, then record the sample remaining after the join so that an omitted date or an unavailable release is visible at the measurement stage.
+
+
+A useful audit begins with assertions whose expected values follow from accounting. Reconstruct the capital path from quarterly investment and verify that $K_{t+1}-(1-\delta)K_t-I_t$ is zero within rounding precision. Express output and investment once as actual quarterly flows and once at annual rates, convert them back, and compare the transformed values. Record an explicit beginning- versus end-of-period flag on capital. These checks test the transformation, so they require no estimated economic parameters beyond the assigned depreciation convention.
+
+Track the exact observations consumed by each transformation: a first difference uses two adjacent levels, a four-quarter log difference spans five quarterly dates, and a centered filter looks ahead into future periods. Record the first and last valid dates alongside every dropped observation; for a held-out forecast comparison, estimate centering and trend parameters solely on the training window and hold them fixed out of sample so the test uses only information available to the forecaster.
+
+Before running a filter, write the observation row in the exact units of the recorded series—whether log deviation, quarterly log growth, annualized percentage growth, or per-capita level—and test it with a known synthetic state path. A one-percent step increase followed by a constant level should produce nonzero growth only at the step date, exposing scaling or lag bugs before they enter the likelihood.
+
+\section{Further reading}
+
+\citet{BEANIPAHandbook} describes the national-account concepts and index-number conventions behind the measurement boundary. \citet{Harvey1989} develops models with explicit unobserved components, and \citet{OrphanidesVanNorden2002} show why retrospective and real-time output gaps differ. Chapter~\ref{ch:11} develops likelihood evaluation for linear observation systems.
+
+\section{Exercises}\label{exercises:ch02}
+\begin{exercise}[Frequency consistency]\label{ex:02-1}\exercisetag{D}{1}
+Capital is 300, annualized quarterly output is 100, and annualized quarterly investment is 20. Find the capital--output ratio in quarterly units and actual quarterly investment. If annual depreciation is $0.08$, compute the exact quarterly depreciation rate and the next capital stock.
+\end{exercise}
+\begin{exercise}[Initialization and the residual]\label{ex:02-2}\exercisetag{D}{2}
+Show how an initial capital error propagates under perpetual inventory. For Cobb--Douglas technology, derive the difference between measured and true log productivity when only capital is mismeasured. Explain its sign when capital is overstated.
+\end{exercise}
+\begin{exercise}[Separating activity and noise]\label{ex:02-3}\exercisetag{I}{2}
+In the worked example, suppose $\gamma_d(0)=3$, $\gamma_d(1)=1$, and $\gamma_d(2)=0.5$. Recover $\rho,q,r$ and the population lag-regression coefficient. Explain the identification failure at $\rho=0$.
+\end{exercise}
+\begin{exercise}[An invertible observation map]\label{ex:02-4}\exercisetag{D}{2}
+Suppose $d_t=\mu+\sigma\epsilon_t$, with independent standard normal $\epsilon_t$ and $\sigma>0$. Derive the log likelihood and the interior maximum-likelihood estimators of $\mu$ and $\sigma^2$. Show what happens if the Jacobian is omitted.
+\end{exercise}
+
+\begin{exercise}[Differenced recording noise]\label{ex:02-5}\exercisetag{D}{2}
+Let independent level measurement errors $v_t$ have mean zero and variance $r$. Derive the variance and every nonzero autocovariance of $u_t=v_t-v_{t-1}$. Form the covariance matrix of $(u_1,u_2,u_3)'$. Explain how an independent-growth-noise likelihood changes this observation model.
+\end{exercise}
+\begin{exercise}[Quarterly sampling of monthly activity]\label{ex:02-6}\exercisetag{D}{2}
+Take $x_m=\rho x_{m-1}+\epsilon_m$ with independent innovations of variance $q$. Derive the transition and innovation variance of quarter-end activity $X_t=x_{3t}$. Then derive the quarterly average $\bar X_t=\frac{x_{3t-2}+x_{3t-1}+x_{3t}}{3}$ conditional on $x_{3t-3}$. Explain why its innovation is correlated with the quarter-end transition innovation.
+\end{exercise}
+\begin{exercise}[A quadratic trend transformation]\label{ex:02-7}\exercisetag{D}{3}
+Derive the Hodrick--Prescott trend matrix from its first-order condition and prove uniqueness for $\lambda\geq0$. Show that an exactly linear input has zero estimated cycle. If input covariance is $\Sigma$, derive the cycle covariance and state the condition needed for an invertible transformation to preserve likelihood-based parameter estimates.
+\end{exercise}
+\begin{exercise}[Accumulated investment errors]\label{ex:02-8}\exercisetag{D}{2}
+Suppose reconstructed investment differs from true investment by independent mean-zero $\xi_t$ with variance $\sigma_\xi^2$, depreciation is correct and constant in $(0,1)$, and the initial stock is exact. Derive capital measurement error and its variance at date $t$. Find its stationary variance and explain how this error enters a Cobb--Douglas productivity residual.
+\end{exercise}
+
+\chapteranswers{02}

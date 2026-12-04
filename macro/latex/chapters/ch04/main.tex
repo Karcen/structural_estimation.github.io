@@ -1,0 +1,283 @@
+\chapter{Competitive equilibrium, welfare, and generations}\label{ch:04}\chaptercode{04}
+
+\lettrine[lines=2]{A}{} household enters the capital market with wealth and a saving plan. A firm enters the factor markets with desired capital and labor. At common prices, their separately chosen plans have to fit the same resource account. Specifying private budgets, contracts, technology, and government policy first lets us establish when the resulting allocation also solves a planner's problem. Taxes, missing markets, external effects, and successive generations each alter a particular link in that argument.
+
+The benchmark can be recorded as a sequence of trades, a market for dated goods, or a recursive decision. With common feasible plans and admissible terminal assets, these descriptions reproduce the same allocation. Following wealth across birth dates changes the comparison. In an overlapping-generations economy, privately optimal saving can maintain excessive capital. The institutions connecting today's savers to tomorrow's recipients determine which equations enter estimation and whose welfare enters the policy account.
+
+\begin{learningobjectives}
+The reader should be able to construct sequential, dated-goods, and recursive equilibria; distinguish private and aggregate states; state the assumptions behind a welfare theorem; calculate a consumption-equivalent change; derive saving and returns in a two-period life-cycle economy; and diagnose why a representative dynasty cannot answer every intergenerational policy question.
+\end{learningobjectives}
+
+\section{Competitive trade and the resource account}
+
+
+A unit mass of identical households has initial capital $k_0=K_0>0$ and supplies one unit of labor inelastically. A competitive firm produces $F(K_t,1)$ with a differentiable, concave, constant-returns technology. Capital depreciates at rate $\delta$. Households take the entire price sequence as given, own capital, rent it at per-unit rental payment $r_t$, receive wage $w_t$, and maximize $\sum_t\beta^tu(c_t)$ subject to
+\begin{equation}
+ c_t+k_{t+1}=(1-\delta+r_t)k_t+w_t,\qquad k_{t+1}\geq0.\label{eq:04-private-budget}
+\end{equation}
+The net capital return deducts depreciation from the rental payment.
+
+\begin{definition}[Sequential competitive equilibrium]
+An equilibrium is an allocation $\{c_t,k_{t+1},K_t\}_{t\geq0}$ and prices $\{r_t,w_t\}_{t\geq0}$ such that households optimize over feasible plans at those prices, firms maximize profits, capital and labor markets clear, and
+\begin{equation}
+ c_t+K_{t+1}=F(K_t,1)+(1-\delta)K_t\label{eq:04-goods}
+\end{equation}
+holds at each date, with $k_t=K_t$ and the given initial stock.
+\end{definition}
+
+At competitive prices, the firm's input choices give $r_t=F_K(K_t,1)$ and $w_t=F_L(K_t,1)$. Constant returns distribute its output as $r_tK_t+w_t=F(K_t,1)$. Inserting those payments into the household budget recovers the aggregate resource constraint. This is Walras' law in the benchmark economy. Computing the goods residual independently of the imposed equations makes that accounting consequence a useful numerical check.
+
+With competitive pricing, no wedges, concavity, feasibility, and transversality as in Chapter~\ref{ch:03}, the household Euler condition and aggregate resource constraint characterize the growth planner's allocation. A labor tax, for example, separates the household's after-tax marginal reward from the firm's marginal product when hours are chosen.
+
+
+
+In a deterministic economy, a unit of consumption at each date can be treated as a different commodity. Let $p_t$ be its date-zero price and normalize $p_0=1$. A household in a pure endowment economy with date endowments $e_{it}$ solves
+\[
+ \max\sum_{t\geq0}\beta^tu(c_{it})
+ \quad\text{subject to}\quad
+ \sum_{t\geq0}p_tc_{it}\leq\sum_{t\geq0}p_te_{it}+a_{i0}.
+\]
+The wealth term $a_{i0}$ is already valued in date-zero goods. At an interior optimum,
+\begin{equation}
+ \beta^tu'(c_{it})=\lambda_i p_t.\label{eq:04-dated-foc}
+\end{equation}
+The common dated prices align intertemporal marginal rates of substitution across households with their own consumption levels.
+
+To compare sequential trade with dated-goods trade, give the two arrangements the same feasible lifetime plans, convergent expenditure sums, and a vanishing terminal asset value. Consolidating the sequential budgets then reproduces the dated-goods allocation. A sequential borrowing limit changes the feasible plans at the date it binds. Under uncertainty, the comparison also needs contracts spanning the relevant successor payoffs.
+
+Sequential trade in a one-period bond uses a price $q_t$ for a claim delivering one good at $t+1$. With $a_{it}$ denoting units delivered at $t$, the budget is
+\[
+ c_{it}+q_ta_{i,t+1}=e_{it}+a_{it}.
+\]
+The Euler condition is $q_tu'(c_{it})=\beta u'(c_{i,t+1})$. Defining $p_{t+1}=p_tq_t$ makes it identical to equation~\eqref{eq:04-dated-foc}. Multiplying period budgets by $p_t$ and summing telescopes the bond terms. The terminal asset term disappears at an optimum satisfying the relevant no-Ponzi and transversality conditions. The resulting lifetime budget matches dated-goods trading.
+
+
+\begin{example}[Consumption shares with log utility]
+Let aggregate endowment be $E_t>0$, common discount factor satisfy $0<\beta<1$, and complete deterministic trade be available with finite present-value wealth. With log utility, an interior dated-goods optimum satisfies $c_{it}=\frac{\beta^t}{\lambda_ip_t}$. Summing over households gives $E_t=\frac{\beta^t}{p_t}\sum_i\frac{1}{\lambda_i}$. The date-zero normalization implies $\sum_i\frac{1}{\lambda_i}=E_0$, so $p_t=\frac{\beta^tE_0}{E_t}$. Household consumption is then $c_{it}=\frac{E_t}{\lambda_iE_0}$. Its lifetime expenditure equals $\frac{1}{\lambda_i(1-\beta)}$. Equating expenditure to initial present-value wealth gives the consumption share. Household consumption has the form $c_{it}=\omega_iE_t$, where
+\[
+ \omega_i=\frac{1-\beta}{E_0}
+ \left(a_{i0}+\sum_{t\geq0}p_te_{it}\right).
+\]
+Initial wealth determines the share. Two households with equal undiscounted lifetime endowment can have different shares if one receives goods when aggregate resources are scarce and dated prices are high. Complete trade assigns each household the consumption share financed by its initial present-value wealth.
+\end{example}
+
+
+At given prices, a household evaluates its own asset plans and the consumption its wealth can finance. The firm chooses desired inputs at those same prices. Market clearing then selects the prices and allocations at which their plans agree. Keeping this order visible preserves price-taking behavior in the argument. The planner representation follows after the institution supporting the allocation has been established.
+
+Constant returns make that institution explicit. Euler's theorem for a differentiable degree-one production function states $F(K,L)=F_K(K,L)K+F_L(K,L)L$. One derivation differentiates $F(aK,aL)=aF(K,L)$ with respect to $a$ at $a=1$. The left derivative is $F_KK+F_LL$, and the right derivative is $F(K,L)$. At competitive factor prices the firm therefore earns zero pure profit. If production has decreasing returns at the firm level, an ownership claim to profits enters household income and must appear in the aggregation. Omitting that income would prevent the private budgets from adding to the resource constraint.
+
+A capital-income tax provides an explicit wedge example. Let the household pay $\tau_kr_tk_t$ and receive a transfer $T_t$. Its budget is $c_t+k_{t+1}=[1-\delta+(1-\tau_k)r_t]k_t+w_t+T_t$. If the government rebates all revenue, $T_t=\tau_kr_tK_t$. Aggregate feasibility remains equation~\eqref{eq:04-goods}, because the tax and rebate cancel when summed across sectors. The private Euler return is $1-\delta+(1-\tau_k)r_{t+1}$. The resource account cancels the rebate, and the private optimality equation retains the tax wedge. Both relations hold in the distorted equilibrium.
+
+A finite-horizon consolidation makes the dated-goods equivalence exact. Define $p_{t+1}=p_tq_t$ with $p_0=1$ and assume $q_t>0$. Multiply the date-$t$ budget by $p_t$:
+\[
+ p_tc_t+p_{t+1}a_{t+1}=p_te_t+p_ta_t.
+\]
+Summing through $T$ cancels the terms $p_ta_t$ for dates one through $T$. The result is
+\begin{equation}\label{eq:04-rev-consolidated}
+ \underbrace{\sum_{t=0}^Tp_tc_t}_{\text{consumption expenditure}}
+ +\underbrace{p_{T+1}a_{T+1}}_{\text{remaining asset value}}
+ =\underbrace{a_0+\sum_{t=0}^Tp_te_t}_{\text{initial wealth and endowment value}}.
+\end{equation}
+An infinite-horizon equality requires convergence of the sums and vanishing terminal asset value. A borrowing admissibility condition prevents negative terminal wealth from financing an infeasible consumption plan. Optimality with local nonsatiation supplies the exhaustion of usable positive wealth when the required perturbations are feasible.
+
+\section{Private states and recursive consistency}
+
+
+For an atomistic household of measure zero, private assets and aggregate capital are distinct states. Take price functions $r(K)$, $w(K)$ and the aggregate law $K'=G(K)$ as fixed under a private deviation. Its Bellman equation is
+\begin{equation}
+ V(k,K)=\max_{k'\geq0}
+ \{u([1-\delta+r(K)]k+w(K)-k')+\beta V(k',G(K))\}.\label{eq:04-recursive}
+\end{equation}
+Private differentiation holds the aggregate argument fixed. Equilibrium consistency is imposed after that private optimization.
+
+A recursive equilibrium consists of $V$, a private saving rule $g(k,K)$, prices $r(K)=F_K(K,1)$ and $w(K)=F_L(K,1)$, and a consistent aggregate law
+\begin{equation}
+ G(K)=g(K,K).\label{eq:04-consistency}
+\end{equation}
+Optimality holds also for hypothetical private deviations $k\neq K$. Consistency is imposed only after the household problem has been solved. This separation becomes essential with heterogeneous households: the distribution of private states generally determines aggregate prices and future capital.
+
+With identical households, individual saving adds directly to the benchmark aggregate plan. With different consumption growth or borrowing constraints, marginal utilities and constraint multipliers vary across the population. Their distribution enters aggregate saving. A fitted representative parameter in that economy combines responses that depend on wealth and trading opportunities, so its interpretation requires an aggregation argument.
+
+
+For deterministic, stationary technology and policy, aggregate capital can summarize the information needed to price the representative household's future opportunities. An announced tax schedule brings a date or a remaining schedule into the state. Aggregate uncertainty brings the current productivity realization and its transition law. Wealth heterogeneity brings a distribution that affects future saving and prices. A proposed law $G$ is consistent only when histories sharing its recorded state imply the same future opportunities.
+
+For a private deviation, hold the aggregate state fixed and differentiate the household's assets. Set $R(K)=1-\delta+r(K)$ and let current consumption be $c=R(K)k+w(K)-k'$. When the optimum is interior and the envelope conditions apply,
+\[
+ V_k(k,K)=u'(c)R(K),\qquad
+ u'(c)=\beta V_k(k',G(K)).
+\]
+The derivative $V_k$ is with respect to its first argument. The aggregate law $G(K)$ is fixed under a private deviation. At the realized symmetric allocation, substituting $k=K$ and $k'=G(K)$ recovers the aggregate Euler condition. The equality of the two stocks imposes consistency on the already optimized private policy.
+
+An example with wealth dispersion shows why a representative Euler equation requires additional structure. Let two equally weighted households have consumptions $c_1$ and $c_2$ and log utility. Average marginal utility is $\frac{1}{2}\left(\frac{1}{c_1}+\frac{1}{c_2}\right)$. Marginal utility at average consumption is $\frac{2}{c_1+c_2}$. Their difference is
+\[
+ \frac{(c_1-c_2)^2}{2c_1c_2(c_1+c_2)}\geq0.
+\]
+Equality holds only at equal consumption. A mean-consumption state can therefore omit a component relevant for the aggregate relation between prices and private marginal values. Complete-market sharing restrictions or specific aggregation conditions can supply a representative description. The description needs those conditions in addition to an aggregate accounting identity.
+
+With unequal consumption propensities or different borrowing positions, a transfer changes the marginal utility attached to each household's resources. The resulting saving and labor responses can fail to cancel even when transfers sum to zero. Carrying the relevant cross-sectional states through the model preserves that redistribution mechanism. Chapters~\ref{ch:21} and \ref{ch:22} derive the household policies and population movements that make the aggregate response consistent with the individual decisions.
+
+\section{Efficiency, social weights, and welfare units}
+
+
+Consider first a finite collection of consumers and dated goods. Consumers have locally nonsatiated preferences and maximize within their budgets; firms maximize the value of production at a common nonnegative price vector; markets clear. Suppose another feasible allocation weakly improved every consumer and strictly improved one. A strictly preferred affordable bundle would contradict consumer optimality. A weakly preferred bundle costing strictly less than equilibrium wealth leaves room for a nearby strict improvement by local nonsatiation. It therefore costs at least equilibrium wealth, and a strict improvement costs strictly more. Summing yields
+\[
+ \sum_i p\widetilde x_i>
+ \sum_i p\omega_i+\sum_j py_j^*.
+\]
+Profit maximization gives $p\widetilde y_j\leq py_j^*$ for every firm. Feasibility of the alternative requires
+\[
+ \sum_i p\widetilde x_i\leq
+ \sum_i p\omega_i+\sum_j p\widetilde y_j,
+\]
+which contradicts the strict inequality. The competitive allocation is Pareto efficient \citep{Debreu1959,MasColellWhinstonGreen1995}.
+
+In the proof just given, optimizing budgets, profit maximization, and local nonsatiation deliver the first welfare implication. Convexity enters the separate questions of existence and decentralizing an arbitrary efficient allocation with transfers. A social objective supplies the weights used to choose among efficient allocations. Under the Pareto criterion, an unequal allocation remains efficient when every feasible improvement for one household reduces another's consumption.
+
+For infinitely many dates or generations, specify the convergence and admissibility conditions permitting the expenditure sums. The overlapping-generations model below evaluates efficiency through an explicit feasible reallocation for its intergenerational environment.
+
+A planner with positive weights $\mu_i$ maximizes $\sum_i\mu_iU_i$. Under standard concavity conditions it traces efficient allocations. Its consumption condition is $\mu_i\beta^tu'(c_{it})=\xi_t$. Comparing with equation~\eqref{eq:04-dated-foc} shows that the weights supporting a given equilibrium satisfy $\mu_i\lambda_i$ equal across households. More wealth lowers marginal utility of wealth $\lambda_i$ and changes the supporting weight. Equal planner weights specify a particular social objective.
+
+
+
+Fix a common information date, population, and baseline labor path, with finite regime values $W^0,W^1$. Restrict the consumption scaling to $1+\lambda>0$. Define the consumption-equivalent gain by scaling baseline consumption at every date and history:
+\begin{equation}
+ \E\sum_t\beta^tu((1+\lambda)c_t^0,\ell_t^0)=W^1.\label{eq:04-ce}
+\end{equation}
+For separable utility $\log c-v(\ell)$,
+\begin{equation}
+ \lambda=\exp\{(1-\beta)(W^1-W^0)\}-1.\label{eq:04-log-welfare}
+\end{equation}
+The formula uses the full welfare difference, including changed labor disutility. Scaling baseline consumption adds $\frac{\log(1+\lambda)}{1-\beta}$ to its value.
+
+For a chosen reference consumption path, compensation measures the scaling needed to attain another utility level. Increasing baseline consumption to reach the reform and reducing reform consumption to return to baseline use different denominators. Each household or cohort has its own equivalent variation. Population weights produce an average of those compensations; social weights produce an aggregate utility comparison. The reference path and the weights establish which welfare question the number answers.
+
+At the reform announcement, capital is inherited and people already retired have remaining consumption to finance. Fix that date, retain those people, and state the social weights. Following their full consumption paths records the transition costs alongside later gains. A separate stationary-entrant calculation describes people beginning life in the final regime.
+
+
+
+
+The welfare proof values every relevant traded margin in the budget comparison. An external effect requires a right or restriction covering the effect on others. A shared public good requires an account of joint consumption. Missing insurance restricts the state-contingent reallocations households can undertake. Once the omitted margin and the available institutions are specified, a policy calculation can compare the resulting allocation with feasible alternatives.
+
+The supporting planner weights can be recovered directly from household multipliers. Household optimality gives $\beta^tu_i'(c_{it})=\lambda_ip_t$. A planner maximizing $\sum_i\mu_iU_i$ subject to feasibility has $\mu_i\beta^tu_i'(c_{it})=\xi_t$. Substitution gives $\mu_i\lambda_ip_t=\xi_t$. Since $p_t$ is common, the products $\mu_i\lambda_i$ must be equal across households. Thus the market wealth distribution determines which planner weights support the equilibrium. Assigning equal planner weights usually selects a different distribution. Efficiency describes feasibility of simultaneous improvement, and a social objective supplies the interpersonal valuation used to select among efficient allocations.
+
+Consumption-equivalent welfare translates utility changes into a stated resource scale. For $\sigma\ne1$ and consumption-only CRRA utility, assume both regimes' discounted utility sums are finite and define $S_0=\E\sum_t\beta^t(c_t^0)^{1-\sigma}>0$. Restrict the regime difference to $1+\frac{(1-\sigma)(W^1-W^0)}{S_0}>0$, ensuring an admissible finite positive scaling. Scaling baseline consumption by $1+\lambda>0$ changes the consumption-dependent utility term by $\frac{[(1+\lambda)^{1-\sigma}-1]S_0}{1-\sigma}$. If labor disutility is separable and held at baseline during the compensation calculation, the full regime welfare difference satisfies
+\begin{equation}\label{eq:04-rev-crra-ce}
+ (1+\lambda)^{1-\sigma}
+ =1+\frac{(1-\sigma)(W^1-W^0)}{S_0}.
+\end{equation}
+At $\sigma=1$, taking the log-utility limit produces equation~\eqref{eq:04-log-welfare}. The compensation convention fixes what is scaled and holds every other baseline argument fixed.
+
+A heterogeneous-household calculation can report the distribution of these individual compensations. For a household state $s$, let $\lambda(s)$ equate its baseline scaled-consumption value to its reform value, conditional on the same inherited state. The fraction with $\lambda(s)>0$ measures the mass gaining under that convention. An average of $\lambda(s)$ is a distributional summary and can differ from the compensation computed after aggregating utilities with social weights. Each statistic answers a distinct question.
+
+\section{Finite lives, saving, and intergenerational policy}
+
+
+Each generation lives for two periods and supplies one unit of labor while young. There is one young person per old person, no population growth, no bequests, and no altruistic link between cohorts. For a two-period preference weight $\beta>0$, a young person at $t$ chooses saving $s_t$ to maximize
+\[
+ \log c_t^y+\beta\log c_{t+1}^o,
+ \qquad c_t^y=w_t-s_t,\qquad c_{t+1}^o=R_{t+1}s_t,
+\]
+For positive wage and return, restrict the interior choice to $0<s_t<w_t$ and take the future return as given. Substitute its budgets into utility to obtain $\log(w_t-s_t)+\beta\log R_{t+1}+\beta\log s_t$. The term involving $R_{t+1}$ is constant in the saving choice because the household takes the return as given. The derivative is $-\frac{1}{w_t-s_t}+\frac{\beta}{s_t}$, and the second derivative is negative on $0<s_t<w_t$. Solving the zero-derivative condition gives
+\begin{equation}
+ s_t=\frac{\beta}{1+\beta}w_t.\label{eq:04-olg-saving}
+\end{equation}
+For $F(K,L)=K^\alpha L^{1-\alpha}$ and full depreciation, $w_t=(1-\alpha)k_t^\alpha$, $R_t=\alpha k_t^{\alpha-1}$, and market clearing gives
+\begin{equation}
+ k_{t+1}=\frac{\beta(1-\alpha)}{1+\beta}k_t^\alpha.\label{eq:04-olg-law}
+\end{equation}
+The law is first order because each young household solves a finite-life problem, given prices. At the positive steady state,
+\begin{equation}
+ R^*=\frac{\alpha(1+\beta)}{\beta(1-\alpha)}.\label{eq:04-olg-return}
+\end{equation}
+The log saving fraction is independent of the given return. Market clearing then determines the return from the capital stock supplied by finite-life retirement saving.
+
+If $R^*<1$, the steady-state stock exceeds the golden-rule stock. To see the resource implication, reduce capital permanently by a small amount $\epsilon$. At the first date this frees investment resources. At subsequent dates it lowers output by approximately $F_K\epsilon$ and frees $\epsilon$ of replacement investment. Since full depreciation gives $F_K=R^*<1$, there are extra consumption resources at every date. Appropriate transfers can distribute the gain. The equilibrium is dynamically inefficient: too much output is used to maintain capital.
+
+With population growth the comparison is between the gross capital return and the gross growth factor in the relevant per-worker resource constraint. For an economy with risky capital, taxes, and multiple assets, construct the capital return and growth measure matching the resource condition. An observed safe rate prices a different payoff and requires that asset-risk mapping before the condition can be evaluated.
+
+A pure endowment example makes the intergenerational issue concrete. Each cohort receives $(3,1)$ when young and old, has $\beta=1$, and cannot trade with unborn people. Autarky is a sequential equilibrium with no net asset trade. An enforced transfer of one good from every young person to the contemporaneous old changes each complete life to $(2,2)$. All future cohorts prefer $\log4$ to $\log3$, and the initial old also gain. Financing is feasible at every date. The improvement depends on continuing transfers to future retirees; a one-time redistribution would not deliver the same comparison. \citet{Diamond1965} develops capital accumulation with overlapping generations.
+
+
+With constant gross population growth $G_N>0$, let the young population be $N_t$ and define capital per young worker as $k_t=\frac{K_t}{N_t}$. Total saving by the young supplies next period's capital, $K_{t+1}=N_ts_t$, so $k_{t+1}=\frac{s_t}{G_N}$. For full depreciation and Cobb--Douglas production,
+\[
+ k_{t+1}=\frac{\beta(1-\alpha)}{G_N(1+\beta)}k_t^\alpha.
+\]
+At the positive steady state, the capital return is $R^*=\frac{\alpha G_N(1+\beta)}{\beta(1-\alpha)}$. Dynamic overaccumulation compares $R^*$ with $G_N$, because maintaining one unit of per-worker capital requires investment growing with the young population. The resulting parameter inequality reduces to the same $\alpha<\frac{\beta}{1+2\beta}$ under these particular assumptions.
+
+A pay-as-you-go pension can be analyzed within the household budget. Let every young worker contribute $\tau$ and let the next old-age benefit be $b_{t+1}$, treated as given by an individual. Then $c_t^y=w_t-\tau-s_t$ and $c_{t+1}^o=R_{t+1}s_t+b_{t+1}$. For an interior solution, the first-order condition gives
+\begin{equation}\label{eq:04-rev-pension-saving}
+ s_t=\frac{\beta(w_t-\tau)-\frac{b_{t+1}}{R_{t+1}}}{1+\beta}.
+\end{equation}
+Current contributions reduce disposable young income, and the present value of future benefits reduces the need for private retirement assets. If the formula is negative and borrowing is prohibited, the borrowing boundary replaces the interior equality. A pension experiment must therefore check the admissible saving region as well as its government budget.
+
+With balanced pay-as-you-go financing, benefits paid to each old person at date $t$ satisfy $N_{t-1}b_t=N_t\tau$, giving $b_t=G_N\tau$. The initial old receive a benefit financed by people currently young, regardless of any earlier contribution. This initial transfer is part of the policy's incidence. For all later cohorts, the comparison includes their own contribution and promised benefit at the policy's growth-adjusted rate. Evaluating only the first transfer would omit the sequence that supports the system.
+
+The endowment example's Pareto improvement can be checked for every cohort. Initially each complete lifetime has utility $\log3+\log1=\log3$. With a contribution of one while young and benefit of one while old, every cohort born at or after reform receives $(2,2)$ and obtains $2\log2=\log4$. Since four exceeds three, each such cohort strictly gains. The initial old receive an additional good and gain by monotonicity. Each date's contribution exactly finances its benefit. This construction uses a continuing intergenerational transfer mechanism; its feasibility and utility comparison establish the improvement directly for that specified economy.
+
+\section{Distributional incidence and the policy population}
+
+
+Introducing valued leisure reveals why an equilibrium definition must precede aggregation. A household with efficiency $e_i$ and assets $k_i$ faces $c_i+k_i'=[1-\delta+r]k_i+we_i n_i$. Its intratemporal condition is $v'(n_i)=we_i u'(c_i)$ when preferences are separable. Holding household productivity fixed, a transfer changes consumption, marginal utility, and labor supply. Summing these conditions does not generally produce a condition involving only mean consumption and mean labor: marginal utility is nonlinear, and assets and productivity can be correlated.
+
+For households at different wealth and constraint positions, a lump-sum transfer changes consumption and marginal utility at a fixed marginal tax wedge. Their labor and saving choices then change aggregate demand for goods and assets, bringing prices into the adjustment. A labor-tax reform also changes the marginal reward to work. At a common revenue total, these interventions follow different household restrictions and can produce different aggregate allocations.
+
+A pension reform reaches a worker at two dates: the contribution reduces current resources, and the promised retirement benefit changes future resources. Both enter saving when the policy is known. The initial old can receive a benefit with no earlier contribution, and cohorts born during adjustment face the wages and returns along that transition.
+
+For a retirement model, wealth records accumulated resources, earnings profiles record labor income, eligibility rules determine promised pensions, and bequests reveal an intergenerational transfer margin. These observations distinguish motives that can generate the same aggregate wealth ratio.
+
+A representative dynasty embeds a particular intergenerational link: current decisions internalize some weighted value of descendants' consumption. A finite-life model without bequests does not. The two can agree on current aggregate output and disagree about debt issuance because their future tax liabilities fall on differently valued people. Selecting one environment is part of the policy argument. Aggregate historical fit alone cannot establish that a welfare comparison across unborn cohorts has the right social weights.
+
+At a fixed information date, the reference generation and survival convention determine whose utility enters the comparison. The consumption paths of people already alive remain separate from those of future entrants. Equivalent consumption changes are calculated under that convention and combined using the chosen social objective. The completed cohort accounts identify both the beneficiaries and the dates at which adjustment costs are borne.
+
+
+A transition welfare calculation should keep the initial old as a distinct cohort. Their past labor and saving choices are fixed, so a reform affects only their remaining consumption opportunities. A newly born cohort faces the complete tax-benefit sequence from its first period. A future cohort can enter after capital has reached a different level and face different wages and returns. Keeping these cohorts separate makes it possible to determine whether a proposed compensation is feasible at the dates when losers need it. A compensation plan also specifies dated transfers satisfying the corresponding resource and government budgets.
+
+The model comparison also changes the interpretation of debt. In a dynasty that fully values descendants' utility, future taxes can enter the current household's present-value resources. In a finite-life economy with no operative bequest link, part of those taxes can fall on people absent from current private objectives. The same debt issuance can consequently alter current demand and cohort welfare differently across the models. Historical agreement on one aggregate consumption path does not select a unique intergenerational objective. Evidence on age, retirement resources, asset holdings, and transfers is relevant because it disciplines the private links through which these liabilities are valued.
+
+\section{Numerical workshop: equilibrium and cohort accounts}
+
+
+Use Python to implement both the dynasty and the two-period economy with a common production technology. Solve each steady state from its own household optimality and market-clearing conditions. Use the life-cycle return from equation~\eqref{eq:04-olg-return} and the dynasty's own Euler condition. Verify private budgets and the aggregate resource constraint independently, counting the initial old's consumption and inherited capital.
+
+For the overlapping-generations example, calculate $R^*$ over a parameter grid and identify where it lies below one. Simulate the first-order law from several initial stocks. Then introduce a pay-as-you-go transfer and solve saving with both the current contribution and future retirement benefit in the household budget. Report cohort consumption and lifetime utility along the entire transition.
+
+For empirical work on life-cycle saving, begin by putting age profiles on a comparable footing across cohorts and household composition. Earnings, retirement resources, and asset holdings then supply restrictions on saving motives beyond the aggregate capital--output ratio, enabling estimation to separate patience, pension income, demographic structure, and bequest motives. Policy counterfactuals inherit whichever cohort variation distinguished those mechanisms.
+
+
+\input{chapters/ch04/teaching_figure.tex}
+
+\section{Further reading}
+
+
+\citet{ArrowDebreu1954} and \citet{Debreu1959} develop competitive equilibrium, and \citet{MasColellWhinstonGreen1995} present welfare theorems and their assumptions. \citet{Diamond1965} studies capital and generations. Later heterogeneous-household chapters retain the private-versus-aggregate distinction introduced here.
+
+
+\section{Exercises}
+\label{exercises:ch04}
+\begin{exercise}[Consolidating trade]\label{ex:04-1}\exercisetag{D}{2}
+Given $c_t+q_ta_{t+1}=e_t+a_t$, define dated prices and derive the finite-horizon consolidated budget. State the terminal restriction required for the corresponding infinite-horizon budget equality.
+\end{exercise}
+\begin{exercise}[Private and aggregate capital]\label{ex:04-2}\exercisetag{D}{2}
+Derive the household Euler condition from equation~\eqref{eq:04-recursive}. Explain which arguments are held fixed in differentiation, and show how equilibrium consistency recovers the planner's condition.
+\end{exercise}
+\begin{exercise}[Life-cycle capital]\label{ex:04-3}\exercisetag{D}{2}
+Derive equations~\eqref{eq:04-olg-saving}--\eqref{eq:04-olg-return}. Find the condition on $\alpha$ and $\beta$ for $R^*<1$. Evaluate that condition for $\alpha=\frac{1}{5}$ and $\beta=1$.
+\end{exercise}
+\begin{exercise}[Equivalent consumption]\label{ex:04-4}\exercisetag{D}{2}
+For separable log consumption and labor disutility, derive equation~\eqref{eq:04-log-welfare}. If $W^1-W^0=0.2$ and $\beta=0.95$, give the exact consumption-equivalent gain. Explain why it does not establish a Pareto improvement in an economy with different households.
+\end{exercise}
+
+\begin{exercise}[Prices and consumption shares]\label{ex:04-5}\exercisetag{D}{2}
+Derive the dated prices and individual consumption shares in the log-utility endowment example. Holding its undiscounted total endowment fixed, explain how endowment timing affects the household's share through present-value wealth.
+\end{exercise}
+\begin{exercise}[A pension and private saving]\label{ex:04-6}\exercisetag{D}{2}
+A young household consumes $w-\tau-s$ and retires with consumption $Rs+b$, with $R>0$, $b\geq0$, log preferences, and $s\geq0$. Derive its saving rule, the condition for an interior choice, and the effect of the announced benefit. With gross population growth $G_N$, derive balanced pay-as-you-go benefits from a fixed contribution $\tau$.
+\end{exercise}
+\begin{exercise}[Supporting welfare weights]\label{ex:04-7}\exercisetag{D}{2}
+Given positive household wealth multipliers $\lambda_i$ and complete dated-goods trade, derive the planner weights that support the equilibrium allocation. Explain why equal planner weights require a restriction on those multipliers. Derive the difference between average log marginal utility of two households and marginal utility at their average consumption.
+\end{exercise}
+\begin{exercise}[CRRA compensation]\label{ex:04-8}\exercisetag{D}{2}
+For $\sigma\ne1$, separable utility $\frac{c^{1-\sigma}-1}{1-\sigma}-v(\ell)$, and finite discounted values, derive equation~\eqref{eq:04-rev-crra-ce}. State the admissible domain for the compensation and explain how a distribution of individual gains differs from a social-weighted aggregate welfare gain.
+\end{exercise}
+
+\chapteranswers{04}

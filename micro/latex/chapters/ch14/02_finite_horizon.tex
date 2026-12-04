@@ -1,0 +1,61 @@
+The horizon closes the recursive investment problem and supplies the starting point for backward induction.
+
+The researcher's observation window and the agent's economic horizon are distinct objects: closing a panel at age 26 ends the data record, yet workers continue making career choices for decades beyond it. For the truncated teaching model, we set $T=26$ and specify a terminal continuation approximation
+\begin{equation}
+ \bar V_{T+1}(x_{T+1})=\underbrace{\psi(x_{T+1};\theta_\psi)}_{\text{value beyond the window}}.
+ \label{eq:ch17-terminal}
+\end{equation}
+The terminal function summarizes choices and earnings beyond the modeled window, so the modeler has to justify it or vary it in sensitivity analysis; the last observation date does not pin it down. The zero-terminal-value exercises below use a deliberately shorter economic horizon, so their results describe that teaching model and are not estimates of the original application.
+
+Given the terminal value, the solution proceeds from period $T$ back to the first modeled age, $t=16$.
+At each age $t$ and state $x_t$ in $\mathcal{X}_t$, the calculation draws $S$ vectors
+of preference shocks $\varepsilon^{(s)}_t$, $s = 1, \ldots, S$, from the joint normal
+distribution with covariance $\Sigma$.
+
+For each draw $s$ and action $a \in \mathcal{A}$, current utility and the already computed next-age value give
+\begin{equation}
+  v^a_t(x_t, \varepsilon^{(s)}_t) = \underbrace{u^a(x_t, \varepsilon^{(s)}_t)}_{\text{current utility}}
+    + \underbrace{\beta \, \bar{V}_{t+1}\bigl(x_{t+1}(x_t, a)\bigr)}_{\text{next-age value}}.
+  \label{eq:ch17-csv}
+\end{equation}
+
+Averaging the maximizing value across draws gives the simulated ex-ante value:
+\begin{equation}
+  \bar{V}_t(x_t) \approx \underbrace{\frac{1}{S} \sum_{s=1}^{S}
+    \max_{a \in \mathcal{A}} v^a_t(x_t, \varepsilon^{(s)}_t)}_{\text{simulated average of optimal values}}.
+  \label{eq:ch17-sim-exante}
+\end{equation}
+
+The stored values $\bar{V}_t(x_t)$ for all $x_t$ become the continuation inputs when $t$ is decremented by one. Repeating the calculation produces a table of ex-ante values $\{\bar{V}_t(x_t)\}$ for every
+$(t, x_t)$ pair. During estimation, this table is recomputed at each candidate parameter
+vector.
+
+The state space $\mathcal{X}_t$ at age $t$ contains the feasible schooling and experience combinations conditional on fixed initial stocks, subject to the constraint $(s_t-s_{16}) + (e^{wc}_t-e^{wc}_{16}) + (e^{bc}_t-e^{bc}_{16})
++ (e^{m}_t-e^{m}_{16}) + h_t = t - 16$, where $h_t$ counts years at home. The number of feasible states
+at age $t$ is the number of non-negative integer solutions of that constraint,
+\[
+  |\mathcal{X}_t| = \binom{t-12}{4},
+\]
+because the four increments relative to the fixed initial schooling and experience stocks, together with years at home, sum to $n=t-16$. Representing those $n$ years by identical marks and separating them into five categories requires four separators among $n+4$ positions. Choosing the separator positions gives $\binom{n+4}{4}$ solutions. The sum across all eleven ages can then be reconstructed from Pascal's identity:
+\[
+ \binom{n+4}{4}=\binom{n+5}{5}-\binom{n+4}{5},\qquad
+ \sum_{n=0}^{10}\binom{n+4}{4}
+ =\binom{15}{5}-\binom{4}{5}=\binom{15}{5},
+\]
+where $\binom{4}{5}=0$. Every intermediate term cancels in the sum. Thus
+\[
+  |\mathcal{X}| = \sum_{t=16}^{26} |\mathcal{X}_t|
+  = \sum_{t=16}^{26}\binom{t-12}{4}
+  = \binom{15}{5} = 3{,}003,
+\]
+about three thousand for the simplified stock-accounting specification and a fixed initial state. Initial-state heterogeneity and additional state variables enlarge the union of reachable states. The cost
+of one backward induction pass is then
+\[
+  O\bigl(|\mathcal{X}|\times|\mathcal{A}|\times S\bigr),
+\]
+where $S$ is the number of Monte Carlo draws per state. With five alternatives and a
+moderate draw count, the required work is given by the operation count above; adding even one more
+continuous experience stock would multiply $|\mathcal{X}|$ by a further factor linear in
+$t - 16$.
+
+Extending the economic horizon can test sensitivity to the terminal approximation. With a high $\beta$, a ten- or twenty-year extension can change schooling choices even after its effect on early values is discounted. Age-dependent earnings, feasibility, and human-capital accumulation also prevent a general claim that early-life values are stationary. An infinite-horizon approximation needs its own economically stationary state representation and a measured approximation error.

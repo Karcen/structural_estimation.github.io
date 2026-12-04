@@ -1,0 +1,16 @@
+{
+  "alignment_error": 0,
+  "buses": 4,
+  "discount": 0.92,
+  "exercise": "11.12",
+  "increment_frequency": 0.5909090909090909,
+  "parser": "First action is a placeholder; action on row t+1 governs transition from row t.",
+  "replacements": 13,
+  "seed": 20262117,
+  "transition_probability": 0.65,
+  "truth": [
+    1.3,
+    0.8
+  ],
+  "usable_rows": 32
+}

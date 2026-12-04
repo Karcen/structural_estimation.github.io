@@ -1,0 +1,71 @@
+\section{A price intervention and its sampling uncertainty}
+\label{sec:ch02-counterfactual-welfare}
+\label{sec:ch02-uncertainty-limits}
+\label{sec:ch02-summary}
+\label{sec:ch02-established}
+
+
+Let \(m\) multiply the price of alternative 1:
+\begin{equation}
+  p_{i1}(m)=m p_{i1}.
+  \label{eq:ch02-price-policy}
+\end{equation}
+All other covariates, alternative availability, coefficients, and shock distributions remain fixed. The mean predicted share of alternative \(j\) is
+\begin{equation}
+  \bar s_j(m)
+  =
+  \frac{1}{N}
+  \sum_{i=1}^{N}
+  \underbrace{P_{ij}\!\left(X_i(m);\widehat\beta\right)}_{\text{fitted policy probability}}.
+  \label{eq:ch02-counterfactual-share}
+\end{equation}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Simulated data.} Price counterfactual, \(N=20{,}000\), seed 20260831}
+\label{tab:ch02-counterfactual}
+\resizebox{\textwidth}{!}{\input{../results/ch02/mnl_counterfactual_table.tex}}
+\end{table}
+
+A 10\% price increase lowers alternative 1's fitted share from 0.4459 to 0.4173 while raising expected receipts from 0.6213 to 0.6391, whereas doubling its price cuts the share to 0.1974 and receipts to 0.5451, showing that the fitted receipt curve reaches an interior maximum over this range. These numbers describe the artificial sample under the maintained specification rather than fare or product pricing in general.
+
+For money-metric consumer surplus, write the utility as
+\begin{equation}
+  U_{ij}=\underbrace{\widetilde V_{ij}}_{\text{nonprice utility}}+\underbrace{\beta_p p_{ij}}_{\text{price contribution}}+\varepsilon_{ij},
+  \qquad \beta_p<0.
+  \label{eq:ch02-money-utility}
+\end{equation}
+Let \(L_i(m)=\log\sum_j\exp V_{ij}(m)\) be the inclusive utility index under price multiplier \(m\), and let \(M_i(m)=\max_j\{V_{ij}(m)+\varepsilon_{ij}\}\). Under the centered extreme-value distribution used above, independence gives
+\[
+ \begin{aligned}
+ \Prb\{M_i(m)\leq z\mid X_i\}
+ &=\prod_j\exp\{-e^{-(z-V_{ij}(m))-\gamma_E}\}\\
+ &=\exp\{-e^{-z-\gamma_E}\sum_j e^{V_{ij}(m)}\}\\
+ &=\exp\{-e^{-(z-L_i(m))-\gamma_E}\}.
+ \end{aligned}
+\]
+Thus the maximum has the same centered unit-scale distribution shifted by \(L_i(m)\), and its conditional expectation is \(L_i(m)\). The expected utility change is \(L_i(m)-L_i(1)\). The positive marginal utility of money is \(-\beta_p\); division by that coefficient expresses the change in price units. In this expression \(\widetilde V_{ij}\) collects the nonprice part of systematic utility, and \(\varepsilon_{ij}\) is the centered choice shock.
+
+Under quasilinearity, a common and invariant money coefficient, and the fixed Type I extreme value scale, the expected maximum utility change has money-metric form
+\begin{equation}
+  \Delta CS_i(m)
+  =
+  \underbrace{\frac{
+    \log\sum_j\exp V_{ij}(m)
+    -
+    \log\sum_j\exp V_{ij}(1)
+  }{-\widehat\beta_p}}_{\text{money-metric utility change}}.
+  \label{eq:ch02-logsum-welfare}
+\end{equation}
+Under a 10\% price increase, the mean consumer surplus change is \(-0.0601\) in the artificial price unit, with a median of \(-0.0577\) and 5th and 95th percentiles of \(-0.1159\) and \(-0.0126\) across simulated individuals. Note that these percentiles summarize cross-sectional heterogeneity in baseline exposure rather than a statistical confidence interval.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.77\textwidth]{../results/ch02/mnl_policy_path.pdf}
+\caption{\textbf{Simulated data.} Price policy path, \(N=20{,}000\), seed 20260831. The panels show choice share, expected receipts, and mean consumer surplus change. Receipts and consumer surplus use the artificial price unit.}
+\label{fig:ch02-policy-path}
+\end{figure}
+
+The calculation maintains utility that is quasilinear in the artificial price measure and a money coefficient common across people. It carries the MNL shock scale and distribution, choice set, and nonprice attributes unchanged into the counterfactual. Price is set externally; supply, capacity, quality, and equilibrium responses lie outside this price experiment.
+
+\Cref{eq:ch02-logsum-welfare} measures consumer surplus. Social welfare would also require costs, producer outcomes, government accounts when relevant, and external effects. None of those objects appears in this model.

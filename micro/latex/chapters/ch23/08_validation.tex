@@ -1,0 +1,87 @@
+A surrogate-optimal discount factor should be passed back through the reference household solver. Compare the resulting wealth moments and criterion with the surrogate's prediction, then examine other candidate regions and posterior draws. This connects held-out prediction error to the estimate the approximation was built to support.
+
+
+One check is the relative RMSE on a held-out test set drawn from
+the same design as the training set:
+\begin{equation}
+    \text{RRMSE} = \sqrt{
+        \frac{\sum_{j \in \mathcal{T}_{\text{test}}} \| g_\phi(\theta_j) - f(\theta_j) \|^2}
+             {\sum_{j \in \mathcal{T}_{\text{test}}} \| f(\theta_j) - \bar{f} \|^2}
+    },
+\end{equation}
+where $\bar{f}$ is the mean moment vector over the test set and the denominator must be positive. A relative RMSE below 1\% means that squared prediction error is below $10^{-4}$ times the centered sum of squares on this test set. That is an accuracy statement under the specified design distribution; parameter and posterior error need their own checks. Compare the error in covariance-weighted moment or log-likelihood units and along sensitive parameter directions before deciding whether more training data, another architecture, or active learning is needed.
+
+The distribution of errors across moments matters as well as the overall RMSE.
+If some moments are poorly approximated while others are accurate, the researcher
+should investigate whether those moments are sensitive along weakly identified directions, where even small errors can matter. If they are essential for
+identification, the training set should be enriched near the posterior
+and the architecture revisited.
+
+
+After running the surrogate MCMC chain, compare the surrogate-implied moments
+at the posterior mean $\bar{\theta}$ to the exact model solution:
+\begin{equation}
+    \text{posterior check:} \quad
+    \frac{\| f(\bar{\theta}) - g_\phi(\bar{\theta}) \|}
+         {\| f(\bar{\theta}) - \hat{m} \|}.
+\end{equation}
+The residual-relative ratio is undefined at an exact fit and unstable near one. It compares two moment distances at the posterior mean; it does not measure posterior displacement. Interpret it alongside moment weights, likelihood curvature and checks elsewhere in the posterior. No fixed cutoff such as 0.1 determines whether the approximation materially affects inference.
+
+A stronger check evaluates the exact model at a random subsample of MCMC draws
+from the posterior, not just at the mean. Compare the surrogate posterior with an exact-target approximation obtained by
+likelihood-ratio importance reweighting when overlap and weight diagnostics are adequate.
+For draws $\theta^{(s)}$ from the surrogate posterior with the same prior, the unnormalized correction weight is
+\[
+ \begin{aligned}
+ w_s&=\underbrace{\exp\{\ell(\theta^{(s)})-\widetilde\ell(\theta^{(s)})\}}_{\text{reference-to-surrogate likelihood ratio}},\\
+ \bar w_s&=\frac{w_s}{\sum_jw_j},\\
+ \E_p[h(\theta)\mid y]&\approx\sum_s\bar w_s h(\theta^{(s)}).
+ \end{aligned}
+\]
+The unknown posterior normalizing constants cancel from the normalized weights. This comparison requires the surrogate distribution to cover the exact target and weights stable enough for the reported functional; it cannot discover an exact-target mode that was never visited. Differences in interquartile ranges or tail behavior, beyond their Monte Carlo error, reveal approximation error in the sampled region.
+
+
+At the surrogate-optimal parameter vector $\tilde{\theta}$, compute the model-implied
+moments $f(\tilde{\theta})$ using the exact model and compare them to the observed
+moments $\hat{m}$. The distance $\| f(\tilde{\theta}) - \hat{m} \|$ should be
+comparable to the distance achieved by starting the exact model optimizer from
+$\tilde{\theta}$. If it is much larger, the surrogate has led the optimizer to a
+parameter vector that is spuriously good under the surrogate and inferior under the
+reference criterion. That indicates an inaccurate surrogate near $\tilde{\theta}$.
+
+
+For gradient-based estimation using the surrogate, the Jacobian $\frac{\partial g_\phi}{\partial\theta}$
+must also be accurate. Validate gradient accuracy by comparing the surrogate Jacobian
+to the finite-difference Jacobian of the exact model at a random selection of
+test points in the posterior region:
+\begin{equation}
+    \text{gradient RRMSE} = \frac{
+        \| \frac{\partial g_\phi(\theta_j)}{\partial\theta}
+         - \frac{\partial f(\theta_j)}{\partial\theta} \|_F
+    }{
+        \| \frac{\partial f(\theta_j)}{\partial\theta} \|_F
+    }.
+\end{equation}
+When the reference Jacobian norm is zero, report an absolute discrepancy. Derivative accuracy is a separate requirement from value accuracy: an optimizer follows the surrogate's local slopes, and even a small slope error can move a minimum substantially along a weak-curvature direction. Compare relevant scaled directions, check finite-difference stability against inner-solver tolerance, and evaluate the exact criterion near the candidate. There is no universal 10\% gradient-error threshold separating adequate and inadequate estimates.
+
+
+A Monte Carlo exercise tests the resulting estimates. Generate artificial data
+from the model at a known true parameter vector $\theta_0$, estimate using the
+surrogate, and check that the surrogate-based estimate recovers $\theta_0$ within
+sampling uncertainty. If the surrogate introduces systematic bias, it will show
+up as a persistent discrepancy between $\tilde{\theta}$ and $\theta_0$ across
+many Monte Carlo draws. This exercise also provides a direct comparison between
+surrogate-based and exact-model-based estimates, quantifying the cost of
+approximation in the units that matter for inference.
+
+Although a trained moment or likelihood surrogate can eliminate thousands of costly inner-loop solves during optimization or MCMC sampling, even small approximation errors in levels or derivatives can shift the estimated parameters along weakly identified directions. Consequently, surrogate error must be evaluated in the metric of the weighted estimation criterion and scaled by the local conditioning of the structural Jacobian.
+
+Crucially, the exact reference model remains indispensable: researchers must verify surrogate optima and posterior subsamples against exact model evaluations, check Bellman or Euler residuals whenever neural networks approximate policies directly, and report end-to-end computational costs inclusive of training-set generation. Chapter~\ref{ch:reproducible-structural} shows how to archive these training designs, random seeds, solver tolerances, and exact validation checks inside a reproducible research pipeline.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../results/ch26/surrogate_validation.pdf}
+\caption{Computed polynomial-surrogate checks using the existing structural map. The degree is fixed at seven while the number of deterministic Chebyshev training nodes changes; all validation errors use the same 101-point grid within the training domain. The lower panel shows the original 25-node surrogate error. Additional training need not eliminate approximation-class error; these are computed results, not an assumed monotone learning curve.}
+\label{fig:ch26-surrogate-validation}
+\end{figure}

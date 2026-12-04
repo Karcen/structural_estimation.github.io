@@ -1,0 +1,82 @@
+\section{Chapter 05: Uncertainty and recursive macroeconomics}\label{answers:ch05}
+\begin{referenceanswer}{05.1}
+The unemployment recursion adds new separations to continuing unemployment. With states ordered employed and unemployed, $u_{t+1}=s(1-u_t)+(1-f)u_t=s+(1-s-f)u_t$. At stationarity, flow balance gives $s(1-u^*)=fu^*$ and therefore $u^*=\frac{s}{s+f}$. Subtracting this fixed point from the recursion gives coefficient $1-s-f$. Its sign determines whether deviations alternate or approach the stationary share from one side. For the chapter's interior probabilities, its magnitude is below one.
+
+An unemployment spell survives one more period with probability $1-f$, independently of its elapsed duration under this chain. A spell's expected length, counting its current period, is
+\[
+ \E D=\sum_{j=1}^{\infty}\Pr(D\geq j)
+ =\sum_{j=1}^{\infty}(1-f)^{j-1}=\frac{1}{f}.
+\]
+A fixed stationary share $u\in(0,1)$ allows $(s,f)=(u\kappa,(1-u)\kappa)$ for every positive $\kappa$ consistent with both probabilities below one. The admissible interval is $0<\kappa<\min\{\frac{1}{u},\frac{1}{1-u}\}$. Thus the level identifies a ratio and leaves transition speed free.
+
+A measured mean duration satisfying the chain's sampling convention identifies $f$ from its reciprocal, after which flow balance identifies $s$. Observing the transition coefficient identifies $s+f=\kappa$ and also separates the two probabilities. These additional observations concern time dynamics that a single stationary unemployment share omits. A duration sample with censoring, duration dependence, or sampling of ongoing spells needs an observation model before its average can be inserted into the geometric-duration formula.
+\end{referenceanswer}
+\begin{referenceanswer}{05.2}
+For a freely adjustable asset, $1=\E(mR)=(\E m)(\E R)+\Cov(m,R)$. The risk-free asset satisfies $1=R^f\E m$. Subtract the two equalities and divide by positive $\E m$:
+\[
+ \E R-R^f=-\frac{\Cov(m,R)}{\E m}.
+\]
+An asset paying especially strongly in states with high marginal utility has positive covariance with the discount factor and can have a lower expected return. This is the price of its state-contingent insurance service under the maintained marginal pricing condition.
+
+In the two-state log example, current consumption is one and the stochastic discount factor is $m_j=\beta\frac{1}{c_j}$. Hence its two values are $1.2$ and $0.8$. Multiplying each by probability $\frac{1}{2}$ gives Arrow prices $q_1=0.6$, $q_2=0.4$. Their sum is one. A risk-free unit payoff is the sum of the two Arrow payoffs, so its price is one and its gross return is one. At equal physical probabilities, the lower-consumption state has a higher marginal-utility valuation and Arrow price.
+
+The calculation uses current goods as the price numeraire. A normalization of the probability vector alone could not produce these prices because the marginal utility ratios supply the scarcity valuation. If an asset cannot be increased or decreased at the margin because a portfolio constraint binds, its first-order relation can include a multiplier. The covariance formula then needs the corresponding adjustment. 
+\end{referenceanswer}
+\begin{referenceanswer}{05.3}
+Insert the guess into the Bellman objective. Its derivative in next capital is $-\frac{1}{e^zk^\alpha-k'}+\frac{\beta B}{k'}$. Strict concavity gives the unique interior optimum $k'=\frac{\beta B}{1+\beta B}e^zk^\alpha$. Matching the coefficient on log capital gives $B=\alpha(1+\beta B)$, so $B=\frac{\alpha}{1-\alpha\beta}$ and the saving fraction is $\alpha\beta$. The remaining constant-in-capital terms give the equation for $D(z)$ in the text. The productivity transition enters $D(z)$, and the log-utility/full-depreciation saving fraction remains $\alpha\beta$.
+
+For stationary centered logs, write $\widetilde x_{t+1}=\alpha\widetilde x_t+\widetilde z_t$ and $\widetilde z_{t+1}=\rho\widetilde z_t+\sigma\epsilon_{t+1}$. The innovation is independent of the current state. If $C=\Cov(x_t,z_t)$, taking the covariance of the two next-state equations gives $C=\alpha\rho C+\rho S_z$. Therefore $C=\frac{\rho S_z}{1-\alpha\rho}$. Taking the variance of the capital law gives $S_x=\alpha^2S_x+S_z+2\alpha C$ and hence $S_x=\frac{S_z+2\alpha C}{1-\alpha^2}$.
+
+These expressions use same-date covariance and predetermined capital. Replacing current productivity in saving by next productivity would change the covariance equation. Stationary initialization or an appropriate infinite-past construction is required for the moment equalities. A simulation from fixed capital has transitional means and covariances before approaching these values. Comparing both variance and cross-covariance is more informative for timing than matching one unconditional output variance, because different erroneous loadings can preserve a single variance.
+\end{referenceanswer}
+\begin{referenceanswer}{05.4}
+Assume the stated finite Bellman operator is a contraction with modulus $\beta<1$ and $V^*$ is its fixed point. Add and subtract the candidate's image:
+\[
+ \|\widetilde V-V^*\|_\infty
+ \leq\|\widetilde V-T\widetilde V\|_\infty
+ +\|T\widetilde V-TV^*\|_\infty
+ \leq\epsilon+\beta\|\widetilde V-V^*\|_\infty.
+\]
+Move the last term to the left and divide by $1-\beta>0$. The value-error bound is $\frac{\epsilon}{1-\beta}$. With the given inputs it is $\frac{10^{-5}}{0.02}=0.0005$ in the value units defined by flow utility.
+
+The amplification represents the discounted accumulation of a recurring error. Its magnitude rises with patience, so the same residual tolerance implies different value accuracy across discount factors. To guarantee a desired value tolerance $\delta_V$ using this certificate, a sufficient residual tolerance is $(1-\beta)\delta_V$. 
+
+A value bound does not directly bound consumption or saving distance when the maximand is flat. A policy loss can be bounded under further comparison, as in Exercise~\ref{ex:05-7}, and action distance requires curvature or direct policy checks. State truncation, interpolation, action restrictions, and expectation approximation also change the operator from the original continuous problem. Their errors need separate controls before the numerical residual can support a claim about that original problem. Operator comparisons supply the additional approximation terms.
+\end{referenceanswer}
+\begin{referenceanswer}{05.5}
+Given household information at date $t$, current productivity and news are known and the remaining innovation has conditional mean zero. Thus $\E_tz_{t+1}=\rho z_t+n_t$. A forecast using only $\rho z_t$ has residual $n_t+\epsilon_{t+1}$, which has household conditional mean $n_t$. It is predictable by the observed news and therefore fails the household innovation definition when that news is nonzero. The researcher's smaller information set can leave the news latent, requiring a state and signal structure that represents its uncertainty.
+
+For the benchmark with physical capital as its only endogenous stock, a sufficient state includes $(k_t,z_t,n_t)$ if the transition law for news and future shocks is Markov in these objects. If a future-news queue contains signals about several implementation dates, the corresponding signals must also be retained. Sufficiency is a statement about future conditional opportunities and cannot be inferred solely from the current production equation.
+
+Let a true Euler error $e_{t+1}$ satisfy $\E[e_{t+1}\mid\mathcal F_t]=0$, and let recorded information $\mathcal G_t$ be a sub-information set. Iterated expectations gives $\E[e_{t+1}\mid\mathcal G_t]=0$. Every appropriately integrable $\mathcal G_t$-measurable instrument then yields $\E[Z_te_{t+1}]=0$. This implication applies to the true residual. Substituting mismeasured consumption or a return with incorrect units creates a different residual, so the information inclusion alone does not establish the observed-variable moment. Both the measurement mapping and the conditional optimization restriction must be valid for the proposed estimation equation.
+\end{referenceanswer}
+\begin{referenceanswer}{05.6}
+The payoff matrix has columns $(1,1)'$ and $(a,b)'$, with determinant $b-a$. It has full row rank exactly when $a\ne b$. Let holdings in the bond and second asset be $h_0,h_1$. Replication of payoff $(x_1,x_2)'$ requires $h_0+ah_1=x_1$ and $h_0+bh_1=x_2$. Subtraction gives $h_1=\frac{x_2-x_1}{b-a}$, and substitution gives $h_0=\frac{bx_1-ax_2}{b-a}$. These formulas permit arbitrary real holdings under the problem's unrestricted-trade assumption.
+
+If the two asset prices are $p_0,p_1$, state prices solve $q_1+q_2=p_0$ and $aq_1+bq_2=p_1$. The unique solution is $q_1=\frac{bp_0-p_1}{b-a}$ and $q_2=\frac{p_1-ap_0}{b-a}$. For a positive-state-price equilibrium these solutions must also satisfy the relevant positivity restrictions. Invertibility establishes uniqueness conditional on prices, and it does not guarantee that arbitrary assigned prices admit positive state valuation.
+
+When $a=b$, the second asset duplicates $a$ times the bond. Replication can reach only equal state payoffs, and compatible asset prices satisfy $p_1=ap_0$. Individual state prices are then underdetermined by these traded prices alone. With portfolio limits, test whether the replicating holdings satisfy the admissible set. A full-rank payoff matrix can require short positions excluded by those limits. Independent payoff patterns and admissible holdings jointly establish spanning.
+\end{referenceanswer}
+\begin{referenceanswer}{05.7}
+Let $T_g$ evaluate one step of the policy greedy for $\widetilde V$, so $T_g\widetilde V=T\widetilde V$. For any action, replacing continuation $V^*$ by $\widetilde V$ changes its action value by at most $\beta\delta_V$. Compare an optimal action for $V^*$ with the selected action for $\widetilde V$. The first replacement costs at most $\beta\delta_V$, approximate maximization weakly favors the selected action, and the second replacement costs at most another $\beta\delta_V$. Hence $0\leq V^*-T_gV^*\leq2\beta\delta_V$ componentwise.
+
+Let $d=V^*-T_gV^*$ and use $V_g=T_gV_g$. Subtracting gives $V^*-V_g=d+\beta P_g(V^*-V_g)$. Iteration or the nonnegative inverse yields
+\[
+ V^*-V_g=(I-\beta P_g)^{-1}d,
+ \qquad \|V^*-V_g\|_\infty\leq\frac{2\beta\delta_V}{1-\beta}.
+\]
+The bound concerns discounted utility lost from following the selected feasible policy. It permits several actions far apart to have nearly identical values when current utility and continuation are locally flat in their difference. A bound on action distance would need a curvature condition that translates value loss into a distance, or an independent policy comparison. The policy must be evaluated under the same transition and reward operator for this proof. Changing its grid or expectation rule adds an operator approximation term beyond the approximate-value error used here.
+\end{referenceanswer}
+\begin{referenceanswer}{05.8}
+For a Gaussian log state, write the expectation as an integral of $e^z$ times its density. Combine exponents and complete the square:
+\[
+ z-\frac{(z-\mu)^2}{2S}
+ =-\frac{(z-\mu-S)^2}{2S}+\mu+\frac{S}{2}.
+\]
+The remaining integral is a normal density with shifted mean and integrates to one. Therefore $\E e^z=e^{\mu+\frac{S}{2}}$. To make mean level productivity equal one, choose $\mu=-\frac{S}{2}$. Setting the mean log state to zero produces mean level productivity $e^{\frac{S}{2}}>1$.
+
+In exact growth, log output is $\log y_t=z_t+\alpha x_t$, with $x_t=\log k_t$. Its variance is $S_y=S_z+\alpha^2S_x+2\alpha C$, where $C$ is the same-time capital-productivity covariance derived in Exercise~\ref{ex:05-3}. Its log mean is $\mu_y=\E z_t+\alpha\E x_t$. Under jointly Gaussian stationary logs, expected output in levels is $e^{\mu_y+\frac{1}{2}S_y}$. The half-variance term is the additional correction relative to exponentiating mean log output.
+
+This distinction identifies the forecast target. Exponentiating a Gaussian conditional log mean gives a conditional median in levels. Its conditional expected level includes the corresponding conditional variance correction. If the log distribution is not Gaussian, the first two moments need not determine that expectation, and the integral or an appropriate distribution approximation must be evaluated. A forecast label should therefore state whether it reports expected logs, a level median, or an expected level, with the distributional conditions used for the conversion.
+\end{referenceanswer}
+\answerexerciseslink{05}

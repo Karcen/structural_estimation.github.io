@@ -1,0 +1,221 @@
+\Needspace{10\baselineskip}
+\section{Chapter 17: Multiple equilibria and equilibrium selection}\label{answers:ch17}
+
+\begin{referenceanswer}{17.1}[What selection can and cannot move]
+(a) The entry count is invariant. In the substitutes game the only positive-probability
+multiplicity is between $(1,0)$ and $(0,1)$, and both profiles have exactly one entrant. Hence
+neither the number of entrants nor its conditional mean can change across equilibria of the same
+realized game; the identity of the entrant can change.
+
+(b) When distinct equilibria have different counts, a likelihood requires a selection rule
+$\lambda(e\mid X,\epsilon;\theta)$ that assigns probabilities across the equilibria of each realized
+game, as in \eqref{eq:ch20-berry-pr}. The identified set \eqref{eq:ch20-identified-set} instead
+retains every parameter value for which at least one admissible rule reproduces the observed
+distribution.
+
+(c) The identified set is a projection of the model's feasible observation laws onto the parameter
+space. A large set says that the observed distribution together with the maintained payoff and
+selection restrictions cannot distinguish those parameter values; it measures the information in
+the data and the model. Adding a selection rule adds substantive content that can shrink the set,
+and a misspecified rule adds a new source of error rather than removing the ambiguity.
+\par\smallskip\noindent
+\hyperref[ex:ch17:01]{Return to Exercise~17.1 (page~\pageref*{ex:ch17:01}).}
+\end{referenceanswer}
+
+\begin{referenceanswer}{17.2}[Exact entry counts]
+Maintain the exercise's domain $\alpha>\beta>0$, independent identically distributed shocks
+with continuous CDF $F$, and selection among pure-strategy Nash equilibria. Continuity makes
+indifference ties null; strict monotonicity of $F$ is not assumed. Put
+$a=F(-\alpha)$, $b=F(\beta-\alpha)$, $s=b-a$, and $r=(1-a)b$.
+A firm certainly stays out when $\epsilon_i<-\alpha$, certainly enters when $\epsilon_i>\beta-\alpha$, and chooses the opposite of its rival in the intermediate interval.
+
+The outcome $(0,0)$ is an equilibrium when both shocks are below $-\alpha$; $(1,1)$ when both exceed $\beta-\alpha$; $(1,0)$ when $\epsilon_1\ge-\alpha$ and $\epsilon_2\le\beta-\alpha$; and $(0,1)$ under the reversed conditions. Both asymmetric outcomes are equilibria in the intermediate square, with probability $s^2$.
+
+The union of the two asymmetric-equilibrium regions has probability $2r-s^2$. Their unique parts have total probability $2r-2s^2$. Necessary bounds that use the unique-one region for the lower bound and exclude only the unique-two region for the upper bound therefore give
+\[
+2r-2s^2\le\Prb(N=1)\le1-(1-b)^2
+=2r-s^2+a^2.
+\]
+All equilibria in the multiplicity region have one entrant, and the unique-zero region cannot
+produce one. Hence the exact probability is $2r-s^2$, the lower slack is $s^2$, and the upper
+slack is $a^2$. Observing only $p_{\mathrm{obs}}$ for one entrant gives the stated level set,
+intersected with the maintained parameter domain. For the full observed count law
+$(q_0,q_1,q_2)$, the necessary matching conditions are
+\[
+q_0=a^2,\qquad q_1=2r-s^2,\qquad q_2=(1-b)^2.
+\]
+They are jointly sufficient: select $(0,0)$ if it is an equilibrium, otherwise $(1,1)$ if it
+is an equilibrium, otherwise $(1,0)$ if it is an equilibrium, and $(0,1)$ otherwise. The
+threshold regions cover the shock space and are measurable, so this rule is an admissible
+pure selector. Its count probabilities equal the displayed vector; every other pure selector
+has the same count outside null boundaries. This also proves sharpness for the binary event.
+
+The mean-count bounds and their exact slack are
+\[
+2(1-b)\leq\E[N]=1-a^2+(1-b)^2\leq2(1-a),
+\]
+\[
+\E[N]-2(1-b)=s(a+b),\qquad
+2(1-a)-\E[N]=s(2-a-b).
+\]
+These outer mean bounds need not recover the full count law. A continuous CDF can have flat
+stretches, so its values do not necessarily identify the payoff thresholds uniquely.
+Sharpness requires feasible reproduction of the observed law; point identification requires
+an injective parameter-to-law map. Confidence calibration, grid accuracy, and uniqueness of
+a policy prediction require their own sampling, computational, and policy restrictions.
+\end{referenceanswer}
+
+\begin{referenceanswer}{17.3}[Count inequalities and sampling]
+For firm $i$, entry is certain when $\epsilon_i>-X\gamma+\beta$ and impossible when $\epsilon_i<-X\gamma$. Under standard normal errors,
+\[
+2\Phi(X\gamma-\beta)\le \E[N\mid X]\le2\Phi(X\gamma).
+\]
+To derive these bounds, a firm enters regardless of its rival when its shock exceeds
+$\beta-X\gamma$ and can enter only when its shock exceeds $-X\gamma$. Sum the two
+firms' probability bounds. With $a=\Phi(-X\gamma)$, $b=\Phi(\beta-X\gamma)$ and $s=b-a$,
+the exact count mean is $1-a^2+(1-b)^2$. The lower and upper slack in the displayed
+inequalities are $s(a+b)$ and $s(2-a-b)$, respectively. These formulas use the conditional
+i.i.d.\ shock law and pure-equilibrium selection.
+
+Choose nonnegative instruments or covariate cells, form the corresponding lower- and upper-bound sample moments, and evaluate them over a declared $(\gamma,\beta)$ grid. Save grid dimensions, moment values, and the selected feasibility criterion. Statistical confidence regions use a justified critical value rather than exact zero sample slack.
+
+As the number of independent markets grows, sampling uncertainty decreases under the relevant regularity conditions, and the sample criterion approaches its population counterpart. The population identified region is fixed by the observable law and maintained restrictions; increasing $M$ alone does not convert a partially identified parameter into a point-identified one. Richer covariate support or additional valid restrictions can change that population target. The displayed necessary count bounds may be less informative than the exact count law.
+\end{referenceanswer}
+
+\begin{referenceanswer}{17.4}[Which count objects point-identify the payoffs]
+(a) The zero-entry event is both shocks below $-\alpha$, so $q_0=\Prb(N=0)=F(-\alpha)^2=a^2$. The
+two-entry event is both shocks above $\beta-\alpha$, so $q_2=\Prb(N=2)=[1-F(\beta-\alpha)]^2=(1-b)^2$.
+Therefore $a=\sqrt{q_0}$ and $b=1-\sqrt{q_2}$ whenever the probabilities are interior. The remaining
+probability $q_1$ must satisfy $q_1=1-a^2-(1-b)^2$; the three probabilities contain two independent
+pieces of information.
+
+(b) For strictly increasing $F$, $a=F(-\alpha)$ gives $-\alpha=F^{-1}(a)$, hence
+$\alpha=-F^{-1}(a)$. Likewise $b=F(\beta-\alpha)$ gives $\beta-\alpha=F^{-1}(b)$, hence
+\[
+\beta=F^{-1}(b)-F^{-1}(a).
+\]
+With $F$ known, $(q_0,q_2)$ therefore determine $(\alpha,\beta)$ uniquely at the single covariate
+value: the full count law point-identifies both payoff parameters.
+
+(c) Let $F$ be constant on $[u,v]$ and suppose $-\alpha\in(u,v)$. For any $\alpha'$ with
+$-\alpha'\in(u,v)$, $F(-\alpha')=F(-\alpha)=a$. Set $\beta'=\alpha'+(\beta-\alpha)$, so that
+$\beta'-\alpha'=\beta-\alpha$ and $F(\beta'-\alpha')=b$. The pair $(\alpha',\beta')$ produces the
+same count law. The identified set contains the segment of slope one through $(\alpha,\beta)$
+with $\alpha'\in(-v,-u)$ and $\beta'>0$: neither $\alpha$ nor $\beta$ is point identified. Their difference stays fixed along this constructed segment, but need not be identified over the full set. If $F$ is also flat at $\beta-\alpha$, that threshold can move while preserving $b$, so the difference can vary too. Its identification requires unique inversion at $b$.
+
+(d) With scalar $X$ and $\alpha=X\gamma$,
+\[
+p_1(X)=1-F(-X\gamma)^2-\bigl[1-F(\beta-X\gamma)\bigr]^2=g(\gamma,\beta;X).
+\]
+One support point gives one equation in the two unknowns and hence a level set. Two support points
+$x_1\ne x_2$ give the system
+\[
+g(\gamma,\beta;x_1)=p_1(x_1),\qquad g(\gamma,\beta;x_2)=p_1(x_2),
+\]
+which generically has finitely many solutions; a unique solution requires the map to be injective at
+the truth. More than two support points add equations, so the model becomes overidentified and the
+extra equalities are testable restrictions rather than extra free parameters.
+\par\smallskip\noindent
+\hyperref[ex:ch17:04]{Return to Exercise~17.4 (page~\pageref*{ex:ch17:04}).}
+\end{referenceanswer}
+
+\begin{referenceanswer}{17.5}[Selection-invariant count]
+The exercise's stated values satisfy $\beta>0$ and $\alpha<\beta$; the general threshold
+classification still applies. Both rules select between $(1,0)$ and $(0,1)$ in the intermediate square, and both profiles have $N=1$. Therefore either rule gives
+\[
+\Prb(N=1)=2[1-F(-1)]F(0.5)
+-[F(0.5)-F(-1)]^2
+\]
+at $(\alpha,\beta)=(1,1.5)$. The CDF must be specified for a numerical probability. With count data alone the corresponding parameter level set is identical under A and B, provided $Z$ is excluded from profits and does not change the conditional shock law.
+
+Entrant-identity probabilities differ: A splits the multiplicity mass equally, while B assigns it according to the observable ranking. Neither selection restriction is needed for the count law; neither is universally a stronger restriction on the full identity law. If observed zero- and two-entry shares are also used, impose their exact model probabilities in addition to the one-entry level set.
+\end{referenceanswer}
+
+\begin{referenceanswer}{17.6}[Grid feasibility set for entry counts]
+(a) The simulated cell statistics are
+\[
+\begin{array}{c c c c c}
+X & \widehat{\E}[N\mid X] & \hat q_0 & \hat q_1 & \hat q_2\\\hline
+0.5 & 0.9275 & 0.1184 & 0.8357 & 0.0459\\
+1.0 & 1.0719 & 0.0450 & 0.8381 & 0.1169\\
+1.5 & 1.2376 & 0.0132 & 0.7360 & 0.2508\\
+2.0 & 1.4287 & 0.0030 & 0.5653 & 0.4317\\
+2.5 & 1.6240 & 0.0005 & 0.3750 & 0.6245\\
+3.0 & 1.7827 & 0.0002 & 0.2169 & 0.7829
+\end{array}
+\]
+with between 9,872 and 10,111 markets per cell.
+
+(b) On the declared grid the count-mean inequalities retain $\gamma\in[0.415,1.075]$ and every
+$\beta$ from $0.400$ to $2.000$: the feasible set includes $18{,}840$ of the $38{,}801$ grid points
+and reaches the upper edge of the $\beta$ grid. The generating value $(0.8,1.2)$ is inside it.
+
+(c) The exact count-law band retains $\gamma\in[0.785,0.815]$ and
+$\beta\in[1.173,1.233]$, a set of $24$ grid points that also contains the generating value. The
+band uses two binomial standard errors for each of the three cell frequencies, so it is a numerical
+comparison rather than a confidence region.
+
+(d) The set in (c) is a sample band for the full-count matching conditions stated after \eqref{eq:ch20-sharp-set}. That displayed level set itself concerns only $\mathbf1\{N=1\}$: matching $q_0$ and $q_2$ adds information beyond matching $q_1$ alone. The set in (b) uses only the outer count-mean bounds. The mean bounds are valid because each equilibrium satisfies the individual best-response inequalities. Put $a=\Phi(-X\gamma)$, $b=\Phi(\beta-X\gamma)$ and $s=b-a$. The exact mean is $\E[N\mid X]=1-a^2+(1-b)^2$, so the lower and upper slack are
+\[
+\begin{aligned}
+ \E[N\mid X]-2(1-b)&=b^2-a^2=s(a+b),\\
+ 2(1-a)-\E[N\mid X]&=s(2-a-b).
+\end{aligned}
+\]
+These gaps can be positive, so the mean bounds are not sharp here. The full count law also uses the zero- and two-entry cells to recover $a$ and $b$, which is why it contracts the set so sharply.
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Simulated data).} The $60{,}000$-market simulation uses
+seed $20262001$, standard-normal shocks, and the chapter's priority selector. The fallback script and its retained output are listed in the
+\hyperref[repo:ch17]{Chapter~17 repository entry}, which remains canonical.
+\par\endgroup
+\par\smallskip\noindent
+\hyperref[ex:ch17:06]{Return to Exercise~17.6 (page~\pageref*{ex:ch17:06}).}
+\end{referenceanswer}
+
+\begin{referenceanswer}{17.7}[Firm-specific exclusions]
+(a) Excluding $Z_i$ from the selection rule differs from excluding it from rival $j$'s payoff. The stated profit equation supplies the latter only if $Z_i$ enters solely firm $i$'s index. Identification also needs a conditional law such as $\epsilon\perp Z\mid X$ and a correctly specified selection restriction; the variable's name supplies no independence argument.
+
+(b) With $v_i=X'\gamma+\delta Z_i$ and a known continuous error CDF,
+\[
+1-F(\beta-v_i)\le \E[a_i\mid X,Z]\le1-F(-v_i).
+\]
+Use nonnegative functions of $(X,Z)$ as instruments and integrate these inequalities over supported covariate cells. Count and joint-profile restrictions can add information; check whether the resulting moment characterization is sharp.
+
+(c) Point identification requires that the conditional observation law or sharp inequalities admit a unique $(\gamma,\beta,\delta)$ after location and scale normalizations. Relevant excluded variation, sufficient support, controlled error dependence, and a full-rank or injective map are substantive conditions. For example, sufficiently large independent shifts that make one rival certainly absent or present can reveal the other firm's standalone and duopoly response curves; their difference identifies $\beta$ under a known error scale and common profit coefficients. A finite-support exclusion that only narrows necessary bounds need not identify a point.
+\end{referenceanswer}
+
+\begin{referenceanswer}{17.8}[Reporting a policy counterfactual under multiplicity]
+(a) The parameter-set ambiguity is the identified set $\Theta_0$ of payoff parameters consistent with
+the baseline data. The selection ambiguity is the admissible rule $\sigma$ that maps payoff
+realizations to outcomes. The data and the maintained payoff model determine $\Theta_0$; the policy
+specification can determine how selection operates in the new environment only if it states a
+selection mechanism or an invariance condition.
+
+(b) If the policy environment keeps the baseline selection rule, evaluate the counterfactual at
+every $\theta\in\Theta_0$ under that fixed rule and report the resulting interval or set of
+predicted changes. If selection may respond, the new rule must be specified, and the report becomes
+the set generated by $\Theta_0$ together with the admissible new rules. A point prediction is
+identified when the policy target agrees across all feasible parameter--selection pairs under
+the stated policy mapping and invariance restrictions. Point identification of the relevant
+primitives is sufficient for this agreement, but is not necessary.
+
+(c) The sign is identified when every feasible pair $(\theta,\sigma)$ produces a change of the same
+sign. A monotone comparative-statics condition for the maintained model, holding for every
+admissible rule, suffices. If sign distinguishes negative, zero, and positive effects, it is not
+identified whenever feasible changes occupy more than one of those categories. Different entrant
+counts across post-policy equilibria alone do not establish this failure: all of those counts
+may imply changes of the same sign relative to the baseline.
+
+(d) A confidence region for the counterfactual must cover, with the stated probability, the set of
+counterfactual outcomes generated by the parameter region and the admissible selection rules under
+the sampling law. The coverage statement \eqref{eq:ch20-coverage} covers the parameter set; it does
+not automatically cover a nonlinear image of that set under the counterfactual and selection maps,
+so the mapping needs its own coverage argument, including the sampling uncertainty in the estimated
+selection rule when one is specified.
+\par\smallskip\noindent
+\hyperref[ex:ch17:08]{Return to Exercise~17.8 (page~\pageref*{ex:ch17:08}).}
+\end{referenceanswer}
+
+\answerexerciseslink{17}

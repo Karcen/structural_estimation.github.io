@@ -1,0 +1,82 @@
+\Needspace{10\baselineskip}
+\section{Chapter 3: Identification in structural models}
+\label{answers:ch03}
+
+\begin{referenceanswer}{3.1}
+Higher service quality or a positive demand shock can raise willingness to pay and allow fares and ridership to rise together. On the supply side, a service expansion can increase both capacity costs and ridership, with fares adjusting to finance it. Observe service frequency and reliability, a cost shifter excluded from demand, or a fare intervention independent of those shocks to separate the accounts.
+\end{referenceanswer}
+
+\begin{referenceanswer}{3.2}
+Adding a common constant to all alternatives preserves every utility difference and choice. Fixing one alternative constant chooses an origin within that equivalence class. Assuming price is independent of the unobserved utility shock instead restricts the joint distribution of observed attributes and preferences; it has empirical identifying content.
+\end{referenceanswer}
+
+\begin{referenceanswer}{3.3}
+Identification on the observed fare interval establishes the parameter under the maintained model there. Prediction at 2.00 also uses the functional form and stable tastes, service, choice set, and supplier response outside that support. Specify those invariance restrictions and assess sensitivity to admissible extrapolations.
+\end{referenceanswer}
+
+\begin{referenceanswer}{3.4}
+Let the index be \(\alpha-\beta p-\mu\). Structures \((1,1,0)\) and \((2,1,1)\) produce identical probabilities at every fare. If the admissible set varies only in this common location direction, the target \(s(2)=\Lambda(-1)\) is point identified. The proposition requires a nonempty compatible identified set and a target defined and constant on that entire set, including every slope direction still allowed by the observations.
+\end{referenceanswer}
+
+\begin{referenceanswer}{3.5}
+The restriction is \(\alpha=\beta\), with \(\beta\in[0.25,2.5]\). Since \(\Lambda(-\beta)\) is decreasing,
+\[
+\mathcal S(2)=[0.075858,0.437823],\qquad
+\mathcal R(2)=[0.151716,0.875647]
+\]
+up to rounding, with market size one.
+\end{referenceanswer}
+
+\begin{referenceanswer}{3.6}
+For \(c>0\), \(\arg\max_j cU_{ij}=\arg\max_j U_{ij}\). Multiplying systematic utility coefficients and the shock scale by \(c\) preserves the observation law. A coefficient sign is unchanged because \(c\) is positive; its numerical magnitude is multiplied by \(c\). Fixing the shock scale selects a representative utility unit.
+\end{referenceanswer}
+
+\begin{referenceanswer}{3.7}
+For the observation map \(Q(\theta)=\theta^2\), a nonzero point has the global equivalence class \(\{\theta,-\theta\}\), while zero has the singleton class \(\{0\}\). Each point is locally identified in the pointwise sense of a neighborhood containing no other equivalent point. At zero the Jacobian vanishes and the map is not one-to-one on any open neighborhood; regular inverse-function arguments therefore fail there. For \(Q(\theta)=\theta^3\), every point is globally identified by strict monotonicity, though its derivative also vanishes at zero. The example distinguishes point identification from regular local invertibility.
+\end{referenceanswer}
+
+\begin{referenceanswer}{3.8}
+From \(Y=\beta X+U\) and \(\E[ZU]=0\), \(\E[ZY]=\beta\E[ZX]\). If the denominator is nonzero, \(\beta=\frac{\E[ZY]}{\E[ZX]}\). If \(\E[ZX]=0=\E[ZY]\), this moment admits every \(\beta\) in the parameter space. If \(\E[ZX]=0\) but \(\E[ZY]\ne0\), the moment has no admissible solution. Relevance and exclusion perform different jobs.
+\end{referenceanswer}
+
+\begin{referenceanswer}{3.9}
+A supply shifter \(Z_s\) identifies demand when it changes equilibrium price, is excluded from demand, and satisfies \(\E[Z_sU_d]=0\). After removing included controls, require \(\E[Z_sP]\ne0\). A demand shifter analogously identifies supply under its own exclusion. A variable entering both equations directly leaves its demand effect entangled with the price response unless additional restrictions separate them.
+\end{referenceanswer}
+
+\begin{referenceanswer}{3.10}
+Both curves give \(s(1)=\frac{1}{2}\). At \(p=2\), \(\Lambda(-0.5)=0.3775407\) and \(\Lambda(-2)=0.1192029\). Doubling these gives receipts \(0.7550813\) and \(0.2384058\). Check the generated data and curves against these formulas with their artificial-example label.
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Deterministic artificial example).} The deterministic fare calculation gives policy shares \((0.377541, 0.119203)\) and receipts \((0.755081, 0.238406)\); both baseline shares are one half. Curve SVGs are included in the recorded JSON. Seed \(20261315\). The fallback script and its retained output are listed in the \hyperref[repo:ch03]{Chapter~3 repository entry}, alongside the canonical calculation.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{3.11}
+Use the continuous parameter interval rather than a selected minimum. The extrema occur at \(\beta=2.5\) and \(0.25\), giving the ranges in Answer 3.5. A finer grid should approach those endpoints while satisfying \(\alpha=\beta\) exactly.
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Deterministic artificial example).} Tracing the declared artificial interval gives share range \([0.0758582, 0.437823]\) and receipts range \([0.151716, 0.875647]\). The derivative is strictly negative, and all three endpoint-inclusive grids reproduce these extrema. Seed \(20261316\). The fallback script and its retained output are listed in the \hyperref[repo:ch03]{Chapter~3 repository entry}, alongside the canonical calculation.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{3.12}
+One valid sample criterion is \(q_N(\theta)=\{Q(\theta)-y_N\}^2\), with \(y_N=Q(\theta_0)+\eta_N\) and declared small noise. For the square map, positive \(y_N\) generally gives two minimizers inside the parameter space, while negative \(y_N\) gives a boundary of the feasible image at zero. For the cube map, the real cube root gives one exact-fit minimizer when feasible. Near zero both inversions are nonregular. Plot the observation map and the squared-distance criterion separately: curvature of the latter depends on the point and realized noise.
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Simulated data).} The separate noisy observations at zero give the 2-power map observation \(-0.013137\) with minimizer candidates \((0)\); the 3-power map observation \(-0.00518248\) with minimizer candidates \((-0.173053)\). Separate map/criterion SVGs and centered-curvature checks are recorded; injectivity is a population property. Seed \(20261317\). The fallback script and its retained output are listed in the \hyperref[repo:ch03]{Chapter~3 repository entry}, alongside the canonical calculation.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{3.13}
+Retain the full person record after applying a declared price-band rule. Reestimate with the same normalization and diagnostics, then recompute the 10\% intervention using the same policy definition. Compare within-choice-set price variation, the information matrix's weak directions, standard errors, and policy intervals across repeated samples. The narrow band changes the amount of identifying variation and effective sample size. A numerical ordering of standard errors in one realized sample is not guaranteed.
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Simulated data).} Thirty paired synthetic samples retain complete people whose three price residuals lie within 0.08 of the declared price bases. Median band/full standard-error ratios are \((6.85908, 7.26216, 2.81463, 7.55291)\). Both fits forecast the same full-person record; the JSON retains information directions, conditional-on-covariate policy intervals and 2 raw solver warnings. The maximum policy-gradient check error is \(7.65459\times10^{-12}\); these thirty runs do not calibrate coverage. Seed \(20261318\). The fallback script and its retained output are listed in the \hyperref[repo:ch03]{Chapter~3 repository entry}, alongside the canonical calculation.
+\par\endgroup
+\end{referenceanswer}
+
+\answerexerciseslink{03}

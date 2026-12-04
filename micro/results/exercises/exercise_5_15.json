@@ -1,0 +1,74 @@
+{
+  "adaptation": "Same sample/start/10% price intervention; vary only outer BFGS tolerance and report achieved residuals.",
+  "records": [
+    {
+      "gtol": 0.0001,
+      "endpoint": [
+        0.5753159677434888,
+        -0.14270212030495774,
+        0.9248562388729132,
+        -1.2352824785388419
+      ],
+      "success": true,
+      "message": "Optimization terminated successfully.",
+      "nit": 11,
+      "score": 2.704685641674587e-06,
+      "NLL": 661.5012464131701,
+      "targets": [
+        0.40233533703353286,
+        0.6148529571965198,
+        -0.058184237274443225
+      ]
+    },
+    {
+      "gtol": 1e-06,
+      "endpoint": [
+        0.5753159799134493,
+        -0.14270206374982333,
+        0.9248562263620638,
+        -1.2352825051855243
+      ],
+      "success": true,
+      "message": "Optimization terminated successfully.",
+      "nit": 12,
+      "score": 2.9250884381326614e-08,
+      "NLL": 661.50124641317,
+      "targets": [
+        0.4023353347563621,
+        0.6148529535945235,
+        -0.0581842370052107
+      ]
+    },
+    {
+      "gtol": 1e-08,
+      "endpoint": [
+        0.5753159800385729,
+        -0.14270206350644574,
+        0.9248562264365527,
+        -1.2352825050549188
+      ],
+      "success": true,
+      "message": "Optimization terminated successfully.",
+      "nit": 13,
+      "score": 1.944385985552799e-09,
+      "NLL": 661.5012464131698,
+      "targets": [
+        0.4023353347725341,
+        0.6148529536197666,
+        -0.058184237007229724
+      ]
+    }
+  ],
+  "discrepancies": {
+    "share_probability_points": 2.2771707852697887e-09,
+    "share_percentage_points": 2.2771707852697887e-07,
+    "receipts_per_person": 3.6019962568190067e-09,
+    "artificial_money_units": 2.692325251629768e-10
+  },
+  "exercise": "5.15",
+  "seed": 20261520,
+  "evidence": "Simulated data",
+  "canonical": "Retained repository version and original outputs are separate.",
+  "source_sha256": "a329c6a98a91db7a041f7288544734c628453bd01c1d27b47eff2862bae978b5",
+  "runtime_seconds": 0.01566895897849463
+}

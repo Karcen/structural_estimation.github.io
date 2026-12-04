@@ -1,0 +1,86 @@
+A household may start choosing the borrowing limit as prices change; a firm may switch its optimal action; a simulated indicator may jump when a draw crosses a threshold. At these points the smooth derivative used by the optimizer can cease to exist. The economic source of the kink determines whether a directional derivative, a different simulator or a declared smoothing approximation is appropriate.
+
+
+A simulated indicator provides a simple example. An expression of the form $\mathbf{1}\{u_i(\theta) > 0\}$
+is zero below the threshold and one above. The derivative with respect to $\theta$
+is zero almost everywhere and undefined at the threshold. Simulation-based estimators
+that use indicator functions (such as the frequency simulator for the probit)
+inherit this non-smoothness: the simulated probability is piecewise constant in
+parameters, with jumps where a simulated draw crosses the
+threshold.
+
+For finitely many actions with smooth action values, the pointwise maximum
+$\max_{a} \{u(a, x) + \beta V(x')\}$ is locally Lipschitz: bounded derivatives give a local Lipschitz bound for each action value, and their finite maximum obeys the largest of those bounds. As $\theta$ changes, a switch between maximizing actions with different gradients can create a kink in $V$.
+
+A change in rankings can also change an assignment. In assignment and matching models, the equilibrium assignment
+depends on the ranking of agents by type. When parameter changes alter the ranking
+(a type moves from rank $k$ to rank $k+1$), the objective function has a kink.
+The objective is piecewise smooth with kinks at finitely many parameter values,
+and its derivative exists on each smooth piece.
+
+
+A Lipschitz function that is not everywhere differentiable may still admit
+directional derivatives. The Clarke subdifferential\idx{clarke subdifferential} \citep{Clarke1983}
+at a point $\theta$ is the convex hull of limits of gradients from nearby
+differentiable points:
+\begin{equation}
+    \partial_C f(\theta) = \text{conv}\!\left\{
+        \lim_{k \to \infty} \nabla f(\theta_k) : \theta_k \to \theta,
+        \, \theta_k \in \text{dom}(\nabla f)
+    \right\}.
+\end{equation}
+For a max of smooth functions, $f(\theta) = \max_i f_i(\theta)$, the Clarke
+subdifferential at a point where $f_{i^*}$ achieves the maximum is the gradient
+$\nabla f_{i^*}(\theta)$ if $i^*$ is unique. At a tie it is the convex hull of the gradients
+of all maximizing functions.
+
+
+A practical alternative to subgradients is to smooth the non-smooth objective.
+
+For a maximum over $n$ alternatives, a log-sum-exp approximation is
+\begin{equation}
+    \max_i f_i(\theta) \approx \underbrace{\tau \log \sum_i \exp(\frac{f_i(\theta)}{\tau})}_{\text{smoothed maximum}}
+\end{equation}
+The softmax temperature approximation is exact as $\tau \to 0$ and
+smooth for all $\tau > 0$. To obtain the error bound, put $M=\max_i f_i(\theta)$ and factor its exponential out of the sum:
+\[
+ \tau\log\sum_i e^{\frac{f_i}{\tau}}
+ =M+\tau\log\sum_i e^{\frac{f_i-M}{\tau}}.
+\]
+At least one summand equals one and every summand is at most one. Hence
+\[
+ 0\leq\tau\log\sum_i e^{\frac{f_i}{\tau}}-M\leq\tau\log n,
+\]
+which supplies the $O(\tau\log n)$ value-error bound for $n$ alternatives. The bound concerns values; near tied maximizers, derivative behavior requires its own check. For the logit-smoothed Bellman operator, $\tau$ is the scale of the
+mean-zero Type I extreme value shock, and the integrated value equals the stated log-sum-exp expression. A numerical smoothing temperature is a different modeling choice from an estimated or normalized taste-shock scale.
+
+For an indicator, a sigmoid supplies a smooth approximation:
+\begin{equation}
+    \mathbf{1}\{u > 0\} \approx \underbrace{\sigma(\frac{u}{\tau})}_{\text{smoothed indicator}} = \frac{1}{1 + \exp(-\frac{u}{\tau})}
+\end{equation}
+The sigmoid $\sigma$ is smooth and approaches the indicator as $\tau \to 0$ for $u\neq0$; at $u=0$, it remains $\frac{1}{2}$, and the strict indicator is $\mathbf1\{u>0\}=0$.
+For a fixed finite set of simulation draws with no threshold ties, sigmoid-smoothed probabilities converge to the frequency simulator as $\tau\to0$. Convergence of their logarithms additionally requires positive limiting simulated probabilities.
+
+The temperature sets the approximation scale. Near a change in the maximizing action, a small $\tau$ gives a narrow transition and rapidly changing gradients. A large $\tau$ broadens that transition and increases the value-error bound. In practice,
+$\tau$ is treated as a tuning parameter: start with a moderate value to locate the
+optimum, then decrease $\tau$ and refine. This is the continuation homotopy approach
+\citep{Judd1998}.
+
+
+Smoothing is preferred when the non-smoothness arises from a model approximation
+that is already present, for instance when continuous
+unobserved heterogeneity is being approximated by a discrete distribution.
+In that case the smoothed objective is a more accurate representation of the true criterion.
+Subgradients are preferred when the non-smoothness is structural and the researcher
+does not want to introduce additional bias from smoothing.
+
+For simulation-based estimators, smoothing is almost always preferred over frequency
+simulators for gradient-based optimization: GHK supplies smooth unbiased probability estimates under its construction. Artificial sigmoid or log-sum-exp smoothing generally changes the original deterministic model and introduces approximation bias; an exact logit integral is exact for a model with extreme-value tastes. The log of an unbiased probability estimate is generally biased.
+
+
+A function is directionally differentiable at $\theta$ in direction $v$ if the limit
+\[
+ \lim_{t\downarrow0}\frac{f(\theta+tv)-f(\theta)}{t}
+\]
+exists. Piecewise smooth
+functions with isolated kinks are directionally differentiable everywhere. Ordinary AD generally differentiates the selected computational branch. At a tie, neither forward nor reverse mode automatically computes the mathematical directional derivative or the Clarke subdifferential. For example, the directional derivative of $\max(x,0)$ at zero is $\max(v,0)$, which is not one fixed linear map in $v$. Use a valid directional or generalized derivative rule and test the kink explicitly.

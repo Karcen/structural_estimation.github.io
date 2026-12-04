@@ -1,0 +1,56 @@
+\section{Moment inequalities, computation, and sampling inference}
+\label{sec:ch20-moment-inequalities}
+\label{sec:ch20-computation-selection}
+\label{sec:ch20-investigation-established}
+
+Moment inequality estimators, including the framework of \citet{PakesEtAl2015}, replace the point-identified likelihood with a set of inequalities that
+bound the population moments of observables. Every parameter in the sharp identified set satisfies valid inequalities. A finite or non-sharp collection can also admit parameters outside that set; violating an inequality rules a parameter out, while satisfying all tested inequalities need not establish feasibility.
+
+Return to the entry game with profit function \eqref{eq:ch20-profit-x}. Observed data consist of
+market characteristics $X_m$ and the entry decisions $(a_{1m}, a_{2m})$ for each market $m$. The
+equilibrium conditions imply:
+
+If firm 1 entered ($a_{1m} = 1$), it was at least weakly profitable to do so given the rival's action: $X_m'\gamma - \beta a_{2m} + \epsilon_{1m} \geq 0$. If firm 1 did not enter ($a_{1m} = 0$), it was at least weakly unprofitable to do so: $X_m'\gamma - \beta a_{2m} + \epsilon_{1m} \leq 0$.
+
+These best-response conditions imply pointwise bounds, outside null indifference events:
+\[
+ \underbrace{\mathbf1\{X_m'\gamma-\beta+\epsilon_{1m}\geq0\}}_{\text{entry profitable against either rival action}}
+ \leq a_{1m}\leq
+ \underbrace{\mathbf1\{X_m'\gamma+\epsilon_{1m}\geq0\}}_{\text{entry profitable against no rival}}.
+\]
+The lower indicator forces entry even when the rival enters. The upper indicator is necessary for entry even when the rival stays out. Both conditions hold in any Nash equilibrium, regardless of the selection rule. Taking expectations
+conditional on $X_m$ and integrating over the distribution of $\epsilon_{1m}$, these conditions
+yield:
+
+\begin{align}
+  \label{eq:ch20-ineq-upper}
+  \E[a_{1m} \mid X_m] &\leq \underbrace{\Prb(X_m'\gamma+\epsilon_{1m}\geq0\mid X_m)}_{\text{entry profitable alone}},\\
+  \label{eq:ch20-ineq-lower}
+  \E[a_{1m} \mid X_m] &\geq \underbrace{\Prb(X_m'\gamma - \beta \cdot 1 + \epsilon_{1m} \geq 0 \mid X_m)}_{\text{entry profitable with rival}},
+\end{align}
+
+where the lower bound uses the worst-case rival action (the rival always enters, $a_{2m}=1$) and
+the upper bound uses the best case (the rival never enters, $a_{2m}=0$). Together these bracket
+the true entry probability from above and below. These inequalities define an outer set of $\theta =
+(\gamma, \beta)$ such that both inequalities hold simultaneously for every value of $X_m$ in the
+support.
+
+\citet{PakesEtAl2015} develop the Pakes--Porter--Ho--Ishii (PPHI)\idx{pphi inequality} framework for constructing moment inequalities in games.
+The starting point is the best-response condition: in any equilibrium, firm $i$'s action must
+maximize its payoff given the actions of other firms. For any alternative action $a_i'$ and any
+nonnegative instrument $Z_m$ that is a function of $X_m$, the equilibrium condition implies:
+
+\begin{equation}
+  \label{eq:ch20-pphi}
+  \E\bigl[(\underbrace{\pi_i(a_{im}, a_{-im}; X_m) - \pi_i(a_i', a_{-im}; X_m)}_{\text{observed-action payoff gain}}) \cdot \underbrace{Z_m}_{\text{nonnegative instrument}}\bigr] \geq 0.
+\end{equation}
+
+Here $\pi_i$ must include the realized payoff shock for the pointwise complete-information comparison. Dropping that shock after conditioning on the observed action is generally invalid, because actions select on it. A measurable moment requires explicit restrictions on the remaining payoff errors and instruments. Subject to those restrictions, the inequality says that the observed action earns weakly higher payoff than the specified
+counterfactual action, weighted by the instrument $Z_m$. Each choice of alternative action $a_i'$
+and instrument $Z_m$ generates one moment inequality. With $K$ firms, $J$ instruments, and one specified deviation per firm, this construction gives $K\times J$ inequalities. The parameter set satisfying them is an outer set unless their joint sharpness is established.
+
+The PPHI inequalities are valid regardless of the equilibrium selection\idx{equilibrium selection} rule, because the best-response condition holds in every Nash equilibrium and the inequalities do not require specifying which equilibrium is played. They can define a computationally tractable outer set
+containing the sharp identified set.
+
+Full information maximum likelihood (FIML) applied to an entry game requires specifying a unique
+probability for every market outcome, which in turn requires a selection rule. Under correct specification, regular point identification, and appropriate sampling assumptions, MLE can attain a parametric efficiency bound. For a misspecified selection rule that changes the observable outcome probabilities, the likelihood targets a criterion-defined pseudo-true value. This value can differ from the structural parameter. Selection-robust moment inequalities retain every selection rule allowed by the equilibrium restrictions and can identify a region. Compare the methods using their stated targets and selection assumptions: point-parameter efficiency and coverage of an identified region answer different inferential questions.

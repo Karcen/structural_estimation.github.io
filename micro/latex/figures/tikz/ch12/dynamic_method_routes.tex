@@ -1,0 +1,16 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{figures/tikz/shared/house_style.tex}
+\begin{document}
+\begin{tikzpicture}
+
+\tikzset{route/.style={draw=SEblue,rounded corners=2pt,text width=3.4cm,minimum height=1.2cm,align=center,font=\small},arrow/.style={-{Stealth},SEgray}}
+\node[route] (data) {Observed states, actions\\and transition data};
+\node[route,right=1cm of data] (nfxp) {NFXP\\Solve Bellman at each candidate};
+\node[route,below=.8cm of nfxp] (mpec) {MPEC\\Impose Bellman constraints};
+\node[route,below=.8cm of data] (ccp) {CCP\\Estimate policies, evaluate values};
+\node[route,right=1cm of mpec] (fit) {Payoff estimates\\and diagnostics};
+\draw[arrow] (data)--(nfxp);\draw[arrow] (data)--(mpec);\draw[arrow] (data)--(ccp);
+\draw[arrow] (nfxp)--(fit);\draw[arrow] (mpec)--(fit);\draw[arrow] (ccp.south)--++(0,-.4)-|(fit.south);
+
+\end{tikzpicture}
+\end{document}

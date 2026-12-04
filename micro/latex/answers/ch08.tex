@@ -1,0 +1,214 @@
+\Needspace{10\baselineskip}
+\section{Chapter 8: First-price auctions and private information}\label{answers:ch08}
+
+\begin{referenceanswer}{8.1}[Bidder count and shading]
+A bid is the action maximizing surplus times winning probability. The distribution of the highest competing bid depends on the number of rivals, so the same observed bid can imply different values. Under a scaled uniform risk-neutral IPV benchmark with support covering the amounts, $v_n=\frac{nb}{n-1}$: $b=75$ corresponds to $150$ with two bidders and $90$ with six. An observed timber bid requires its own conditional bid distribution, bidder count, and auction assumptions before making that inversion.
+\end{referenceanswer}
+
+\begin{referenceanswer}{8.2}[Winning probability]
+Condition on a fixed known number $n$ of participating bidders and on auction covariates defining a common value distribution. Values are independent across bidders, bidders are symmetric, and all use the same strictly increasing equilibrium strategy. Opponents' bids then have the common CDF $G_n$ and are conditionally independent, giving $\Prb(\max_{j\ne i}B_j\le b)=G_n(b)^{n-1}$. Continuity removes positive-probability ties. Endogenous entry, common unobserved auction heterogeneity, asymmetric bidder distributions, or a winning-bids-only sample changes this calculation.
+\end{referenceanswer}
+
+\begin{referenceanswer}{8.3}[Payment rules and information]
+In a lump-sum sale the winner commits to a total tract payment and bears uncertainty about realized harvest volume. A scaled sale ties payment to measured volume, reducing that particular quantity-risk exposure. Both can retain common uncertainty about timber quality and downstream prices, different bidder information, private harvest and transport costs, and endogenous bid preparation. A cruise provides public information while leaving room for bidder-specific signals. The payment rule therefore changes the information and payoff model to defend, rather than automatically establishing IPV.
+\end{referenceanswer}
+
+\begin{referenceanswer}{8.4}[Thin-support inversion]
+The inversion contains $\frac{G}{(n-1)g}$. Its first-order perturbation is
+\[
+\Delta v\approx\frac{\Delta G}{(n-1)g}
+-\frac{G\,\Delta g}{(n-1)g^2}.
+\]
+Small density magnifies both sampling and smoothing errors, especially the density error. Modal precision says little about boundary bias and rare tail observations. Diagnose pseudo-values over bid ranks, record the retained support, and vary bandwidth and support treatment. Tail trimming changes the population represented by the estimated value distribution.
+\end{referenceanswer}
+
+\begin{referenceanswer}{8.5}[Which bidders are counted?]
+Potential bidders are firms eligible or able to prepare a bid; actual bidders submit bids; bids above a reserve are a selected subset of submissions or potential values. The baseline no-reserve inversion uses the fixed known number of symmetric bidders whose independent values generate the conditional bid distribution. It can use an observed actual count when the maintained model justifies that conditional competition set. A count selected by private values or by the reserve needs an entry or reserve model. Counting only accepted bids while applying the unrestricted $G_n$ formula changes both the number of rivals and the input distribution.
+\end{referenceanswer}
+
+\begin{referenceanswer}{8.6}[The GPV first-order condition]
+Differentiate $(v-b)G_n(b)^{n-1}$:
+\[
+-G_n(b)^{n-1}
++(v-b)(n-1)G_n(b)^{n-2}g_n(b)=0.
+\]
+For $n\ge2$, an interior bid with $G_n(b)>0$ and $g_n(b)>0$ permits division by $G_n^{n-2}$ and $(n-1)g_n$. Thus
+$v=b+\frac{G_n(b)}{(n-1)g_n(b)}$. Differentiability and an interior optimum justify the equality, while strict monotonicity associates the recovered value with the observed bid. At a mass point, zero density, reserve boundary, or unsupported bid, use the appropriate model-specific conditions.
+\end{referenceanswer}
+
+\begin{referenceanswer}{8.7}[Uniform bidding equilibrium]
+Suppose rivals use $s(v)=av$, with $a=\frac{n-1}{n}$. A bid $b\in[0,a]$ wins with probability $(\frac{b}{a})^{n-1}$. The bidder maximizes $(v-b)(\frac{b}{a})^{n-1}$. For $0<v<1$, the interior first-order condition is
+$-b+(n-1)(v-b)=0$, giving $b=av$.
+This is the unique positive-surplus interior optimum; the objective is zero at $b=0$, and bidding above the support pays more for the same certain win. At $v=1$, the same expression attains its maximum at the upper support endpoint; at $v=0$, bidding zero is optimal. Independent continuous values give zero probability to ties, establishing the proposed symmetric equilibrium for $n\ge2$.
+\end{referenceanswer}
+
+\begin{referenceanswer}{8.8}[The bid distribution]
+With $a=\frac{n-1}{n}>0$ and $V\sim U[0,1]$, strict monotonicity gives
+$G_n(b)=\Prb(aV\le b)=\frac{b}{a}=\frac{nb}{n-1}$ on $0<b<a$.
+Differentiating yields $g_n(b)=\frac{1}{a}=\frac{n}{n-1}$. Outside that support the CDF is zero or one and the density is zero. The inversion consequently adds $\frac{b}{n-1}$ to $b$, recovering $v=\frac{nb}{n-1}$ at interior bids.
+\end{referenceanswer}
+
+\begin{referenceanswer}{8.9}[Two four-bidder calculations]
+For $n=4$, $b=0.75v$ and $g_4=\frac{4}{3}$. At $v=0.20$, $b=0.15$, $G_4(b)=0.20$, and
+$0.15+\frac{0.20}{3\left(\frac{4}{3}\right)}=0.20$.
+At $v=0.80$, $b=0.60$, $G_4(b)=0.80$, and
+$0.60+\frac{0.80}{3\left(\frac{4}{3}\right)}=0.80$.
+The shading amounts are $0.05$ and $0.20$ in normalized model units.
+\end{referenceanswer}
+
+\begin{referenceanswer}{8.10}[Sale probability]
+A sale occurs when $V_{(n)}\ge r$. Independence and uniformity imply
+$\Prb(V_{(n)}<r)=\prod_i\Prb(V_i<r)=r^n$, so the sale probability is $1-r^n$ for $0\le r\le1$. For four bidders at $r=0.45$ it is $0.95899375$. A value reserve is equivalent to the bidder's participation threshold in this benchmark; a different entry or payment rule requires its own threshold.
+\end{referenceanswer}
+
+\begin{referenceanswer}{8.11}[Risk aversion]
+With wealth increments and a common losing-state utility $u(0)$, expected utility is
+$[u(v-b)-u(0)]G_n(b)^{n-1}+u(0)$. The interior first-order condition gives
+\[
+\frac{u(v-b)-u(0)}{u'(v-b)}
+=\frac{G_n(b)}{(n-1)g_n(b)}.
+\]
+GPV's risk-neutral expression sets the left side equal to $v-b$. With nonlinear utility the value depends on the inverse of this utility-to-marginal-utility ratio and on risk-aversion parameters. For $u(w)=1-e^{-\alpha w}$, $\alpha>0$, the surplus is
+$w=\alpha^{-1}\log[1+\frac{\alpha G_n}{(n-1)g_n}]$.
+An unknown utility curvature and unknown value law require additional restrictions for separate identification.
+\end{referenceanswer}
+
+\begin{referenceanswer}{8.12}[Classifying the auction tests]
+The five tests in \codepath{tests/python/test_ch11_auction.py} have distinct targets:
+
+\begin{itemize}\raggedright
+\item \codepath{test_equilibrium_bids_monotone_and_shaded}: the exact uniform equilibrium slope and its monotonicity and shading implications.
+\item \codepath{test_analytic_gpv_recovers_values}: an exact inversion identity up to floating-point error.
+\item \codepath{test_kernel_gpv_reasonable_interior_accuracy}: a finite-sample density and CDF approximation on the declared interior range.
+\item \codepath{test_bidder_count_changes_shading_not_values}: exact model identities for two bidder counts.
+\item \codepath{test_reserve_changes_sale_probability_and_unconditional_revenue}: a simulated reserve counterfactual checked against an analytic sale probability.
+\end{itemize}
+All five passed in the reference execution. Their artificial IPV inputs check those calculations; timber specification uses institutional and observed-data evidence.
+
+\par\smallskip
+\begingroup\raggedright
+The self-contained synthetic calculation, whose fallback script is listed in the \hyperref[repo:ch08]{Chapter~8 repository entry}, checks these mathematical targets directly with seed $20261817$. The analytic inversion errors for $n=2,4,8$ are at most $1.11\times10^{-16}$. A separate 1,000-auction, four-bidder kernel calculation gives interior MAE $0.002326$. On 40,000 common value vectors, reserves $0$ and $0.45$ give sale frequencies $(1,0.957950)$ and unconditional revenues $(0.599527,0.610755)$; analytic revenue targets are $(0.6,0.61148175)$. The identity checks, estimated first stage, and simulated policy comparison therefore have different evidential meanings. These actual outputs are saved in the retained result listed in the same repository entry, which supplies the original task and reference outputs.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{8.13}[Exact analytic recovery]
+{\raggedright
+Evaluate 120 equally spaced values from $0.01$ to $1$, use \texttt{equilibrium\_bid\_uniform(values,4)}, obtain the analytic CDF and density, and call \texttt{gpv\_inverse}. The maximum absolute discrepancy in the reference execution is $1.1102230246251565\times10^{-16}$, below $10^{-12}$. Plot bids and recovered values against the generating values from the same array. The equality comes from the analytic benchmark, not estimated kernel inputs.
+\par}
+
+\par\smallskip
+\begingroup\raggedright
+The self-contained exact model calculation, whose fallback script is listed in the \hyperref[repo:ch08]{Chapter~8 repository entry}, evaluates the same 120 values using explicit bid, CDF, density, and inversion formulas. Its recorded seed is $20261818$, although this calculation needs no random draw. The maximum recovery error is $1.11\times10^{-16}$. An additional check over 2,001 reported types finds maximum deviation gain zero on that finite grid; the analytic equilibrium argument supplies the global best-response justification. The bid and recovered-value curves are stored as an SVG in the retained result listed in the same repository entry.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{8.14}[Kernel recovery by bid rank]
+Call \texttt{simulate\_uniform\_auctions(2500,4,seed=1101)} and retain all 10,000 bids with their auction identifiers. Sort bids and evaluate every twentieth order statistic. Use
+$h=1.06\,s_B\,N_B^{-\frac{1}{5}}$ with sample standard deviation $s_B$, compute pseudo-values, and compare with the known $v=\frac{4b}{3}$ only after estimation.
+
+Plot signed or absolute errors against rank and mark the $15$th and $85$th percentiles. Gaussian smoothing spills density outside the bounded bid support, and division by an inaccurate density amplifies tail error. In the reference execution, this interior grid has mean absolute error about $0.00255$, while the excluded tails average about $0.02525$. These are diagnostics for the specified evaluation grid and bandwidth, not population error guarantees.
+
+\par\smallskip
+\begingroup\raggedright
+Run the fallback script listed in the \hyperref[repo:ch08]{Chapter~8 repository entry} for a separate synthetic sample with the same 2,500-auction, four-bidder design and seed $20261819$. It keeps complete bid vectors, associates each evaluated sorted bid with its auction, and uses the generating values only to assess recovery. The bandwidth is $0.0363962$, interior MAE is $0.002378$, and tail MAE is $0.022557$; the rank rule excludes $30\%$ of the evaluation points. The signed rank-error curve, pseudo-values, and auction identifiers appear in the retained result listed in the same repository entry. These are the new seed's results; the seed-1101 reference remains above.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{8.15}[Bandwidth comparison]
+One declared comparison uses the same seed-1101 sample, every twentieth sorted bid, and bandwidths $(0.5,0.75,1,1.25,1.5)h_0$, where $h_0=0.03612016716$. Retain ranks $15$--$85$ percent for the interior statistic. Reference errors are:
+
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+Multiplier & Bandwidth & Interior MAE & Tail MAE & Trimmed fraction\\
+\midrule
+0.50 & 0.018060 & 0.003668 & 0.013610 & 0.30\\
+0.75 & 0.027090 & 0.003033 & 0.019451 & 0.30\\
+1.00 & 0.036120 & 0.002550 & 0.025249 & 0.30\\
+1.25 & 0.045150 & 0.002267 & 0.031045 & 0.30\\
+1.50 & 0.054180 & 0.002218 & 0.036649 & 0.30\\
+\bottomrule
+\end{tabular}
+\end{center}
+Compute errors against $\frac{4b}{3}$ on the same points for every row. This design shows improving interior smoothing alongside increasing boundary error. The fixed quantile trimming rule removes $30$ percent at every bandwidth. A density-dependent rule would instead require reporting its varying retained fraction.
+
+\par\smallskip
+\begingroup\raggedright
+The synthetic version listed in the \hyperref[repo:ch08]{Chapter~8 repository entry} uses seed $20261820$ and one fixed 2,500-auction sample throughout. Its base bandwidth is $0.0365759$. In multiplier order $(0.5,0.75,1,1.25,1.5)$, interior MAEs are $(0.003838,0.003505,0.003328,0.003270,0.003334)$ and tail MAEs are $(0.012502,0.018529,0.024785,0.030834,0.036668)$. The excluded fraction remains $0.30$ in every row. This realization has its smallest listed interior error at multiplier $1.25$, illustrating the sample dependence of that comparison. All five pseudo-value arrays and the error curves are recorded in the retained result listed in the same repository entry.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{8.16}[Bid and auction bootstrap]
+Choose the target quantile and support rule first. For example, estimate the median of pseudo-values retained by the declared interior trimming rule. In each bootstrap draw recompute the CDF, bandwidth rule, density, trimming, pseudo-values, and quantile. The bid bootstrap resamples $N_B$ individual bids; the auction bootstrap resamples $L$ auction identifiers and retains each complete bid vector. Use the same replication count and record seeds, failed draws, and the standard deviation or percentile interval under each design.
+
+In the uniform laboratory with fixed bidder count and independent values, bids are independent within auctions, so both schemes can approximate uncertainty and no universal finite-sample ordering follows. In an application with shared tract shocks or covariates, auction resampling preserves dependence that independent bid resampling discards. Keep the target and bandwidth policy identical when comparing the two estimates.
+
+\par\smallskip
+\begingroup\raggedright
+A complete synthetic comparison, listed in the \hyperref[repo:ch08]{Chapter~8 repository entry}, uses seed $20261821$, 160 four-bidder auctions, and 199 draws per resampling scheme. Every draw repeats the CDF, bandwidth, Gaussian density, $15$--$85\%$ trimming, and retained pseudo-value median. The baseline median is $0.508736$. All 398 draws are valid. Bid resampling gives SD $0.017396$ and a percentile interval $[0.467390,0.531627]$; auction resampling gives SD $0.018442$ and $[0.471708,0.536028]$. Seeds, retained fractions, and every draw's status are in the retained result listed in the same repository entry. These percentile intervals describe this bootstrap calculation; the experiment does not measure repeated-sample coverage.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{8.17}[Reserve simulation]
+Draw 120,000 four-bidder value vectors with seed 777 once and evaluate both reserves on these same values using \texttt{reserve\_outcomes\_uniform}. The reference run gives:
+
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+Reserve & Sale probability & Revenue given sale & Unconditional revenue\\
+\midrule
+0 & 1.000000 & 0.599667 & 0.599667\\
+0.45 & 0.959008 & 0.637316 & 0.611192\\
+\bottomrule
+\end{tabular}
+\end{center}
+Zero payment in unsold auctions belongs in the unconditional average. At $r=0.45$ the population targets are $1-r^4=0.95899375$ and
+$\mathcal R_4(r)=\frac{3}{5}(1-r^5)+r^4(1-r)=0.61148175$.
+Sampling accounts for the differences from these targets. Recompute reserve bidding rather than deleting low zero-reserve bids.
+
+\par\smallskip
+\begingroup\raggedright
+The self-contained synthetic program listed in the \hyperref[repo:ch08]{Chapter~8 repository entry} uses seed $20261822$ and 120,000 common four-bidder value vectors. Recomputed reserve bids give sale frequencies $(1,0.959433)$, conditional revenues $(0.600279,0.637740)$, and unconditional revenues $(0.600279,0.611869)$ for reserves $(0,0.45)$. Unsold auctions contribute zero. The paired revenue increase is $0.0115900$ with Monte Carlo standard error $0.0001776$. Both the winning-value payment formula and an independent revenue integral are checked. The retained result listed in the same repository entry records these results and their simulation errors; the original seed-777 calculation is retained above.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{8.18}[Value-dependent entry]
+A coherent illustrative entry design starts with $N$ potential bidders having independent uniform values. Let entry reveal the number $n$ of entrants before bidding, and let a fixed sunk entry cost induce a symmetric threshold $\tau$. Conditional on entry, values are uniform on $[\tau,1]$. For $n\ge2$, the bidding strategy is
+$b_n(v)=\tau+\frac{(n-1)(v-\tau)}{n}$; a sole entrant bids zero when the seller has no reserve. At the threshold, only the event of no rival entry gives positive auction surplus, so the indifference cost is $c=\tau^N$.
+
+Choose and record $(N,\tau)$ and a seed, draw potential values, retain entrants, and group submitted bids by $n\ge2$. Using the correct conditional bid CDF and density recovers entrant values, whose CDF is $\frac{v-\tau}{1-\tau}$ on $[\tau,1]$, rather than the original population CDF $v$. Values below $\tau$ are absent. Using $N$ in place of the actual $n$ also distorts the recovered values. This experiment distinguishes selection of the target population from incorrect bidder-count inversion; estimation noise is an additional effect.
+
+For this design, a type below $\tau$ earns auction surplus only when no rival enters. For a type above $\tau$, differentiating expected equilibrium auction surplus with respect to its value gives the ex ante winning probability $v^{N-1}$. After subtracting $c=\tau^N$, the entry gain is consequently
+\[
+\begin{cases}
+\tau^{N-1}(v-\tau),&0\le v<\tau,\\
+\frac{v^N-\tau^N}{N},&\tau\le v\le1.
+\end{cases}
+\]
+It is negative below the threshold, zero at it, and positive above it, justifying the proposed entry rule under the stated information and auction rules.
+
+\par\smallskip
+\begingroup\raggedright
+The synthetic program listed in the \hyperref[repo:ch08]{Chapter~8 repository entry} implements $N=4$, $\tau=0.5$, $c=0.0625$, 5,000 auctions, and seed $20261823$. Counts $n=0,1,2,3,4$ occur $(298,1231,1840,1287,344)$ times. Analytic inversion within each $n\ge2$ stratum recovers values to at most $1.11\times10^{-16}$; substituting the potential count gives MAEs $0.082548$ for $n=2$ and $0.028541$ for $n=3$. The program also applies a pooled Gaussian first stage to the multi-entrant bids and records the resulting distorted quantiles. Sole-entrant zero bids are excluded from that continuous-density calculation. Entrant and potential-population CDFs, the entry-gain check, and all count-specific results are saved in the retained result listed in the same repository entry; below-threshold values remain unobserved.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{8.19}[Timber evidence table]
+Use rows for the exact sale identifier and institution, payment rule, bidder count, reserve, bidder identity, and tract covariates. For every row give a primary-source location, observed field name, definition, timing, and verification status.
+
+\begin{itemize}
+\item Auction rule: official sale terms specifying first-price sealed bidding and lump-sum or scaled payment.
+\item Counts and identities: complete bid sheets or verified auction records, distinguishing eligibility, submission, and qualification.
+\item Reserve: published minimum and records of enforcement and unsold sales.
+\item Tract covariates: appraisal, cruise, acreage, timber volume and quality with their measurement dates.
+\end{itemize}
+Leave unsupported values blank and list the records needed to complete them. \citet{HaileHongShum2003} supply a historical empirical setting; a new tract-level evidence table requires the actual files and documentation, not values generated by the uniform simulator.
+\end{referenceanswer}
+
+\begin{referenceanswer}{8.20}[A bidder-count implication]
+Under symmetric risk-neutral IPV with exogenous bidder count and common conditional value distribution, recover pseudo-values separately by bidder count after conditioning on comparable tract covariates. The recovered conditional value laws should agree across counts even though bids differ. Common-value models can violate this implication because the information and winner's-curse adjustment vary with competition.
+
+Test a declared distributional distance or moments, preserving auction-level sampling and the first-stage estimation error. A rejection challenges the maintained IPV model jointly with symmetry, risk neutrality, covariate conditioning, and exogenous entry; it does not uniquely identify common values. If bidder count depends on latent tract quality or bidders' private values, the conditional value law can change with count even under IPV, invalidating the comparison without an entry control or design.
+\end{referenceanswer}
+
+\answerexerciseslink{08}

@@ -1,0 +1,363 @@
+\chapter{Symbols, abbreviations, and structural econometrics glossary}
+\label{app:glossary}
+
+A structural parameter, its estimate, and a counterfactual computed from that estimate answer different questions, even when the surrounding notation uses the letter \(\theta\).
+This glossary explains the symbols and terms used in the book.
+A chapter's notation table governs any stated exception. Section~\ref{sec:notation-concordance} reconciles letters whose meaning changes across chapters, and the book's symbols with the forms used in the cited literature and the repository code.
+
+\section{Symbol index}
+
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+Symbol & Use in this book \\
+\midrule
+\(i,j,m,t\) & individual, alternative, market, and time indices unless stated otherwise \\
+\(N,R\) & number of sampling units and number of simulation or integration draws \\
+\(W_i\) & full observed record for sampling unit \(i\) \\
+\(X_i,Z_i\) & covariates and instruments, with their economic roles stated in the chapter \\
+\(D_i,D_t\) & observed discrete choice or action \\
+\(\theta,\theta_0\) & candidate parameter and its population or pseudo-true target\idx{theta@$\theta$ (parameter)} \\
+\(\widehat\theta_N,\widetilde\theta_N\) & sample estimator and its numerically computed approximation\idx{thetahat@$\widehat\theta_N$ (estimator)} \\
+\(\Theta,\Theta_I\) & parameter space and identified set\idx{Theta@$\Theta$ (parameter space)} \\
+\(Q(\theta),Q_N(\theta)\) & population and sample criterion functions \\
+\(g(W_i,\theta)\) & moment function, often vector valued \\
+\(V(x;\theta),v_d(x;\theta)\) & value function and choice-specific value \\
+\(P_d(x,x')\) & transition probability after action \(d\) \\
+\(\beta\) & discount factor in dynamic chapters; another use must be stated locally\idx{beta@$\beta$ (discount factor)} \\
+\(\gamma_E\) & Euler--Mascheroni constant in the centered extreme-value convention; the solar application writes the uncentered shock mean with the same symbol \\
+\(\gamma\) & chapter-local curvature or relative risk aversion; the chapter states the economic meaning \\
+\(\gamma_{\mathrm{coord}}\) & coordination payoff slope in the dynamic entry game (Chapter~\ref{chap:dynamic-games}) \\
+\(\xi_p,\xi_w\) & Calvo probabilities that a price, respectively a wage, is not reset in the current period (Chapter~\ref{chap:dsge}); the Chapter~7 \(\xi_{jm}\) is an unobserved product attribute, and the Chapter~23 proposal increment is \(z\) \\
+\(\E,\Prb,\E_N\) & population expectation, probability, and sample average\idx{E@$\E$ (expectation)} \\
+\(\ind\{A\},\norm{x}\) & event indicator and a stated norm\idx{indicator@$\ind\{A\}$ (event indicator)} \\
+\(\xrightarrow{p},\xrightarrow{d}\) & convergence in probability and in distribution \\
+\(o_p(1),O_p(1)\) & convergence to zero and boundedness in probability \\
+\bottomrule
+\end{tabularx}
+
+The same Roman letter can have different conventional uses.
+For example, \(W_i\) can denote an observation while \(W\) denotes a GMM weighting matrix; dimensions and arguments must resolve the distinction.
+
+\section{Abbreviation index}
+
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+Abbreviation & Expansion \\
+\midrule
+AD & automatic differentiation \idx{AD@AD (automatic differentiation)} \\
+BLP & Berry, Levinsohn, and Pakes random-coefficients demand framework \idx{BLP@BLP (Berry, Levinsohn, and Pakes random-coefficients demand framework)} \\
+CCP & conditional choice probability \idx{CCP@CCP (conditional choice probability)} \\
+CDF & cumulative distribution function \idx{CDF@CDF (cumulative distribution function)} \\
+DGP & data-generating process \idx{DGP@DGP (data-generating process)} \\
+FOC & first-order condition \idx{FOC@FOC (first-order condition)} \\
+GMM & generalized method of moments \idx{GMM@GMM (generalized method of moments)} \\
+GPV & Guerre, Perrigne, and Vuong first-price auction inversion \idx{GPV@GPV (Guerre, Perrigne, and Vuong first-price auction inversion)} \\
+IID & independent and identically distributed \idx{IID@IID (independent and identically distributed)} \\
+IIA & independence of irrelevant alternatives \idx{IIA@IIA (independence of irrelevant alternatives)} \\
+IPV & independent private values \idx{IPV@IPV (independent private values)} \\
+KKT & Karush-Kuhn-Tucker conditions \idx{KKT@KKT (Karush-Kuhn-Tucker conditions)} \\
+LLN & law of large numbers \idx{LLN@LLN (law of large numbers)} \\
+MLE & maximum likelihood estimator or estimation \idx{MLE@MLE (maximum likelihood estimator or estimation)} \\
+MNL & multinomial logit \idx{MNL@MNL (multinomial logit)} \\
+MPEC & mathematical programming with equilibrium constraints \idx{MPEC@MPEC (mathematical programming with equilibrium constraints)} \\
+NFXP & nested fixed-point estimator or estimation algorithm \idx{NFXP@NFXP (nested fixed-point estimator or estimation algorithm)} \\
+NPL & nested pseudo-likelihood \idx{NPL@NPL (nested pseudo-likelihood)} \\
+PMLE & pseudo-maximum likelihood estimator or estimation \idx{PMLE@PMLE (pseudo-maximum likelihood estimator or estimation)} \\
+RNG & random-number generator \idx{RNG@RNG (random-number generator)} \\
+SMM & simulated method of moments \idx{SMM@SMM (simulated method of moments)} \\
+\bottomrule
+\end{tabularx}
+
+An acronym names a method family.
+For a GMM estimator, specify the moments, instruments, weighting matrix, sample construction, and computation.
+
+\section{Alphabetical glossary}
+
+\subsection*{A}
+\begin{description}[style=nextline]
+\item[Action]\idx{action}
+A choice available at a stated point in the model's timing; in a dynamic model it can affect current payoff and the next-state distribution.
+\item[Automatic differentiation]\idx{automatic differentiation}
+A programmatic application of chain rules to executed operations; it differentiates the implemented calculation, including any coding error or truncated solver.
+\item[Asymptotic distribution]\idx{asymptotic distribution}
+A limiting approximation to a scaled estimator's distribution as sample size grows, valid only under its sampling and regularity conditions.
+\end{description}
+
+\Needspace{8\baselineskip}
+\subsection*{B}
+\begin{description}[style=nextline]
+\item[Bellman equation]\idx{bellman equation}
+A recursive equation linking value today to current payoff and discounted continuation value under a stated state, timing, transition law, and information set.
+\item[BLP demand]\idx{blp demand}
+A random-coefficients differentiated-products model whose empirical implementation must address price endogeneity, instruments, share inversion, integration, and often a conduct assumption.
+\item[Bootstrap]\idx{bootstrap}
+A resampling approximation to an estimator's sampling distribution; the resampling unit must match the sampling and dependence structure.
+\end{description}
+
+\subsection*{C}
+\begin{description}[style=nextline]
+\item[Choice-specific value]\idx{choice-specific value}
+The value of choosing one action now and behaving optimally afterward, with current shocks integrated or conditioned on as the model states.
+\item[Common random numbers]\idx{common random numbers}
+Reuse of the same simulation draws across parameters or policies to reduce noise in comparisons without removing finite-draw error.
+\item[Conditional choice probability]\idx{conditional choice probability}
+An action probability conditional on the observed state, used by CCP methods to recover choice-specific value differences under additional restrictions.
+\item[Conditional independence]\idx{conditional independence}
+Independence after conditioning on a named information set; changing that set can change whether the claim holds.
+\item[Contraction]\idx{contraction}
+A map that uniformly shrinks distances in a stated norm, giving a unique fixed point and a residual-based error bound.
+\item[Counterfactual]\idx{counterfactual}
+A model-implied outcome in a changed policy environment, supported only by the primitives and behavior assumed invariant across environments.
+\item[Criterion function]\idx{criterion function}
+The scalar objective optimized by an estimator, with a population counterpart and a scaling that matters for numerical tolerances.
+\end{description}
+
+\subsection*{D}
+\begin{description}[style=nextline]
+\item[Data-generating process]\idx{data-generating process}
+A probabilistic account of how latent variables, behavior, outcomes, sampling, and recorded observations arise.
+\item[Delta method]\idx{delta method}
+A first-order propagation of an estimator's asymptotic distribution through a differentiable target, not a measure of policy-scenario uncertainty.
+\item[Dynamic discrete choice]\idx{dynamic discrete choice}
+A model in which discrete current actions affect expected future payoffs through a state transition law.
+\end{description}
+
+\subsection*{E}
+\begin{description}[style=nextline]
+\item[Equilibrium correspondence]\idx{equilibrium correspondence}
+A mapping from primitives and shocks to a set of equilibrium outcomes; that set can contain several outcomes when multiplicity remains.
+\item[Equilibrium selection]\idx{equilibrium selection}
+An added rule or process that chooses among multiple equilibria or assigns probabilities to them.
+\item[Estimate and estimator]\idx{estimate and estimator}
+An estimator is a rule applied to random data; an estimate is its realized value in one sample.
+\item[Exclusion restriction]\idx{exclusion restriction}
+A restriction that a variable enters one specified relation but not another, whose identifying force also needs relevance and an independence argument.
+\item[Extremum estimator]\idx{extremum estimator}
+An estimator defined as an optimizer of a sample criterion, including likelihood, GMM, and simulation-based cases.
+\end{description}
+
+\subsection*{F}
+\begin{description}[style=nextline]
+\item[Fixed point]\idx{fixed point}
+A value \(x^*=T(x^*)\); an approximation needs an original-equation residual and, when available, a residual-to-error bound.
+\item[Flow payoff]\idx{flow payoff}
+The payoff received in the current period, excluding the expected continuation value contained in a choice-specific value.
+\end{description}
+
+\subsection*{G}
+\begin{description}[style=nextline]
+\item[Generalized method of moments]\idx{generalized method of moments}
+Estimation that makes sample analogues of population moments small under a weighting matrix; validity, relevance, and weighting play separate roles.
+\item[GPV inversion]\idx{gpv inversion}
+A first-price auction relation recovering latent values from bids, bid distributions, densities, and bidder counts under the baseline auction environment.
+\end{description}
+
+\subsection*{H}
+\begin{description}[style=nextline]
+\item[Hessian]\idx{hessian}
+The matrix of second derivatives of a scalar function, used to describe local curvature, construct Newton steps, and form some variance estimates.
+\end{description}
+
+\subsection*{I}
+\begin{description}[style=nextline]
+\item[Independence of irrelevant alternatives]\idx{independence of irrelevant alternatives}
+The MNL restriction that odds between two alternatives do not depend on other alternatives, a consequence of the maintained shock structure.
+\item[Identification]\idx{identification}
+A population property asking whether observables and assumptions determine a parameter or target, separate from precision and convergence.
+\item[Identified set]\idx{identified set}
+All parameter values consistent with the population distribution and maintained assumptions; point identification means this set is a singleton.
+\item[Implicit derivative]\idx{implicit derivative}
+The derivative of a solution defined by an equation, obtained by differentiating that equation and solving the resulting linear system.
+\item[Instrument]\idx{instrument}
+A variable forming moments that moves an endogenous object while satisfying a stated orthogonality condition; relevance does not establish validity.
+\item[Invariance assumption]\idx{invariance assumption}
+A claim that a primitive, behavioral relation, or equilibrium rule stays fixed when the policy environment changes.
+\end{description}
+
+\subsection*{J}
+\begin{description}[style=nextline]
+\item[Jacobian]\idx{jacobian}
+The matrix of first derivatives of a vector mapping, whose dimensions and rank enter local identification and numerical analysis.
+\item[JAX]\idx{jax}
+An AD and array-computation library used here only to cross-check the Rust implicit derivative, not to identify or solve the core model.
+\end{description}
+
+\subsection*{K}
+\begin{description}[style=nextline]
+\item[Karush-Kuhn-Tucker conditions]\idx{karush-kuhn-tucker conditions}
+Constrained first-order conditions combining stationarity, feasibility, multiplier signs, and complementary slackness under a constraint qualification.
+\end{description}
+
+\subsection*{L}
+\begin{description}[style=nextline]
+\item[Latent variable]\idx{latent variable}
+An unobserved model object, such as utility or a bidder's value, connected to recorded data by the observation rule.
+\item[Likelihood]\idx{likelihood}
+The model-implied probability or density of the observed sample as a function of parameters, conditional on the stated sampling information.
+\item[Local and global identification]\idx{local and global identification}
+Local identification excludes nearby observationally equivalent values; global identification excludes them throughout the parameter space.
+\item[Log-sum value]\idx{log-sum value}
+The integrated maximum implied by Type-I extreme-value shocks after a location convention, not a generic value formula for every choice model.
+\item[Law of large numbers]\idx{law of large numbers}
+A convergence result for sample averages whose applicable version depends on moments and the sample's independence or dependence structure.
+\end{description}
+
+\subsection*{M}
+\begin{description}[style=nextline]
+\item[Markov state]\idx{markov state}
+A summary of recorded history sufficient for current payoff and the conditional distribution of future payoff-relevant variables under the model.
+\item[Maximum likelihood]\idx{maximum likelihood}
+Estimation that maximizes the observed-data likelihood, with the sampling unit, conditioning set, and initial conditions specified.
+\item[Moment condition]\idx{moment condition}
+A population restriction such as \(\E[g(W_i,\theta_0)]=0\), whose justification comes from the model and observation rule.
+\item[Multinomial logit]\idx{multinomial logit}
+A random-utility choice model with closed-form probabilities, utility normalizations, and the IIA substitution restriction.
+\item[Mathematical programming with equilibrium constraints]\idx{mathematical programming with equilibrium constraints}
+Estimation that places equilibrium equations inside one constrained optimization, making feasibility residuals part of the evidence.
+\end{description}
+
+\subsection*{N}
+\begin{description}[style=nextline]
+\item[Nested fixed point]\idx{nested fixed point}
+An estimator solving an inner dynamic-programming fixed point at each trial parameter of an outer optimization.
+\item[Nested pseudo-likelihood]\idx{nested pseudo-likelihood}
+An iterative estimator alternating a pseudo-likelihood parameter update with an update of conditional choice probabilities.
+\item[Normalization]\idx{normalization}
+A convention removing an observationally irrelevant location, scale, or label redundancy without supplying new data variation.
+\item[Numerical residual]\idx{numerical residual}
+The discrepancy obtained by substituting a computed object into its defining equation, stated with a norm and units.
+\end{description}
+
+\subsection*{O}
+\begin{description}[style=nextline]
+\item[Observation rule]\idx{observation rule}
+The mapping from latent objects and behavior to recorded variables, including aggregation, censoring, measurement, and sample selection.
+\item[Outer region]\idx{outer region}
+A set known to contain the identified set; necessary inequalities alone need not prove that every point in the region is attainable.
+\end{description}
+
+\subsection*{P}
+\begin{description}[style=nextline]
+\item[Partial identification]\idx{partial identification}
+A setting in which observables and assumptions restrict a target to more than one admissible value.
+\item[Policy operator]\idx{policy operator}
+A precise rule changing selected parts of the model environment while listing the objects held fixed.
+\item[Probability limit]\idx{probability limit}
+The object approached in probability by a sequence, which can differ from the intended parameter under misspecification.
+\item[Pseudo-value]\idx{pseudo-value}
+A latent auction value recovered from an estimated bid inversion and therefore carrying smoothing and maintained-model error.
+\end{description}
+
+\subsection*{R}
+\begin{description}[style=nextline]
+\item[Random coefficients]\idx{random coefficients}
+Parameters varying across agents under a maintained distribution, allowing observed attributes to induce heterogeneous substitution.
+\item[Rank condition]\idx{rank condition}
+A requirement that a sensitivity matrix contain enough independent variation to separate the parameters locally.
+\item[Reduced form]\idx{reduced form}
+A relation among observables that need not recover every behavioral primitive, though it can test implications of a structural model.
+\item[Root finding]\idx{root finding}
+Numerical solution of \(F(x)=0\), documented with equation residuals, scaling, step behavior, and bracket or Jacobian information.
+\end{description}
+
+\subsection*{S}
+\begin{description}[style=nextline]
+\item[Sandwich variance]\idx{sandwich variance}
+The covariance form \(A^{-1}BA^{-\top}\), with \(B\) recording score or moment variation under the relevant sampling structure.
+\item[Score]\idx{score}
+The log likelihood gradient, used both in likelihood inference and as a diagnostic at a computed optimum.
+\item[Selection mechanism]\idx{selection mechanism}
+A rule for multiple equilibria or selective observation; the two meanings concern different problems and require separate assumptions.
+\item[Simulated method of moments]\idx{simulated method of moments}
+Moment estimation with model expectations approximated by simulation, requiring a record of draws, seeds, and simulation error.
+\item[State variable]\idx{state variable}
+A measured or latent summary of payoff-relevant history whose sufficiency is an economic assumption, not a solver diagnostic.
+\item[Structural model]\idx{structural model}
+Behavioral, technological, informational, equilibrium, and observation restrictions mapping primitives into outcomes and policy predictions.
+\item[Support]\idx{support}
+The set of values a random variable can take with positive probability or density, which limits the variation available for identification.
+\end{description}
+
+\subsection*{T}
+\begin{description}[style=nextline]
+\item[Transition kernel]\idx{transition kernel}
+The conditional next-state distribution given current state and action, represented by row-stochastic matrices in a finite-state model.
+\end{description}
+
+\subsection*{U}
+\begin{description}[style=nextline]
+\item[Utility normalization]\idx{utility normalization}
+A choice of origin or scale for latent utility; money-metric welfare also needs a compatible marginal utility of income.
+\end{description}
+
+\subsection*{V}
+\begin{description}[style=nextline]
+\item[Validation]\idx{validation}
+Assessment of targeted and untargeted model implications, which can reveal failure without proving every counterfactual assumption.
+\item[Value function]\idx{value function}
+Expected discounted payoff under optimal behavior from a stated information point, with timing determining which shocks are integrated out.
+\end{description}
+
+\subsection*{W}
+\begin{description}[style=nextline]
+\item[Weighting matrix]\idx{weighting matrix}
+A positive semidefinite matrix combining GMM moments into a scalar criterion, chosen with both efficiency and finite-sample stability in view.
+\item[Welfare]\idx{welfare}
+A model-based gain or loss whose units, population, incidence, transfer treatment, equilibrium response, and uncertainty must be stated.
+\end{description}
+
+\section{One-page terminology check}
+
+\begin{summarybox}[Terminology check while reading or writing]
+\begin{enumerate}
+  \item Ask whether a symbol denotes a population object, sample estimator, or computed approximation.
+  \item Read the conditioning set and timing before interpreting a probability, payoff, or value.
+  \item Expand an acronym at first use in any chapter assigned on its own.
+  \item Do not treat an estimator family name as a complete empirical specification.
+  \item Separate identification, estimation, computation, validation, and policy invariance.
+  \item Call a set sharp only after showing that every value in it is attainable.
+  \item Label simulated, processed observed, and historical values by provenance.
+  \item Give residuals, parameters, welfare, and prices explicit units or normalizations.
+  \item Follow a chapter's notation table when it records a deliberate exception.
+\end{enumerate}
+\end{summarybox}
+
+\section{Notation concordance}
+\label{sec:notation-concordance}
+
+The symbol index above is exhaustive. This table lists only letters whose meaning changes across chapters, or whose form in the cited literature or in the repository code differs from the book's symbol. A chapter's own notation table still governs any local exception.
+
+\idx{notation concordance}
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{0.145\textwidth}p{0.345\textwidth}p{0.115\textwidth}p{0.295\textwidth}@{}}
+\toprule
+Symbol & Meaning & Chapters & Source or code form; local notes \\
+\midrule
+\endhead
+\(\theta,\theta_0,\widehat\theta_N\) & parameter vector, population target, sample estimator & 2--24 & generic estimator notation; in Calvo-pricing papers \(\theta\) often denotes the probability written here as \(\xi_p\) \\
+\(\xi_p,\xi_w\) & probability that a price, respectively a wage, is not reset & 19--20 & \(\xi_p,\xi_w\) in \citet{ChristianoEichenbaumEvans2005} and \citet{SmetsWouters2007}; the Chapter~7 \(\xi_{jm}\) is an unobserved product attribute, and the Chapter~19 proposal increment is \(z\) \\
+\(\gamma_E\) & Euler--Mascheroni constant, approximately \(0.5772\) & 2, 10--12, 14, 16 & written explicitly only where the shock location is uncentered; \(\S14.4\) and the Chapter~12 notes are the documented exceptions \\
+\(\gamma\) & relative risk aversion or curvature & 14, 20, 21 & the household code parameter named \texttt{sigma} is this \(\gamma\) (Chapter~21) \\
+\(\gamma_{\mathrm{coord}}\) & coordination payoff slope & 16 & distinct from the curvature \(\gamma\) \\
+\(\sigma_\varepsilon,\sigma_a,\sigma_m\) & shock scales & 2, 18--21 & code identifiers \texttt{sigma\_*}; the shock scale is not the curvature \(\gamma\) \\
+\(\beta\) & discount factor & 10--24 & also a coefficient in Chapters~3--4 and a household discount in Chapter~21; local uses are stated \\
+\(\kappa\) & New Keynesian Phillips-curve slope \(\frac{(1-\xi_p)(1-\beta\xi_p)}{\xi_p}\) & 20 & derived from \(\xi_p\); code identifier \texttt{kappa} \\
+\(\lambda\) & marginal utility of consumption & 20 & also used for Lagrange multipliers and arrival rates in other chapters; local uses are stated \\
+\(X_t,D_t\)\par\(RC,c\)\par\(V_\theta\) & bus mileage, keep/replace action, cost coefficients, integrated value & 10--12 & $D_t=0$ keeps and $D_t=1$ replaces; the running cost is $0.001cx$. Earlier notation $a_t$, $\theta_c$, and $V^*$ in the bus extension denotes these same objects. Generic actions $a$ in Chapter~10, continuous controls in Chapter~13, and finite-horizon $V_t$ in Chapter~14 retain their stated roles. \\
+\(V,v(a,x)\) & value function; choice-specific value & 10--16 & value notation depends on the timing and information set of the chapter \\
+\(\mathrm{EV}\) & next-period integrated-value expectation in the Rust model & 11--12 & equivalent variation in the welfare chapters is a money measure, a different object \\
+\(x,s\) & state variables & 10--20 & Rust and the dynamic chapters use \(x\); the state-space chapters use \(\mathbf s_t\) \\
+\(T,Z,R,Q,H\) & transition, observation, shock-loading, shock-covariance, and measurement-covariance matrices & 19--20 & local to the state-space representation; \(H\) is a household count in Chapter~21 \\
+\(c\) & consumption or continuous control & 2, 13, 20, 21 & hours in one Chapter~13 example and next-period assets in another; the chapter states which \\
+\(w\) & wage or wealth & 13, 20, 21 & \(w_t\) is wealth only in the Deaton application \\
+\(a\) & action, asset holding, or age grid & 8--21 & the chapter states which object is meant \\
+\(i\) & nominal interest rate or individual index & 20 & \(i_t\) is the policy rate only in Chapter~20; the index \(i\) is standard elsewhere \\
+\(\boldsymbol\vartheta\) & parameter vector in the Chapter~20 parameter list & 20 & the generic parameter is \(\theta\); the vector in \eqref{eq:dsge-parameters} is \(\boldsymbol\vartheta\) \\
+\(\pi\) & inflation rate & 20 & elsewhere the symbol is local and stated \\
+\(G\) & Gini coefficient or government spending & 21 & local to the distribution and fiscal exercises \\
+\bottomrule
+\end{longtable}
+\endgroup

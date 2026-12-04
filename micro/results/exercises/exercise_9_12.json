@@ -1,0 +1,117 @@
+{
+  "adaptation": "Five self-contained checks: multiplicity, unique regions, event bounds, competition and a reenumerated subsidy.",
+  "profiles": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "unique_case_sets": [
+    [
+      true,
+      false,
+      false,
+      false
+    ],
+    [
+      false,
+      true,
+      false,
+      false
+    ],
+    [
+      false,
+      false,
+      true,
+      false
+    ],
+    [
+      false,
+      false,
+      false,
+      true
+    ]
+  ],
+  "multiplicity_case": [
+    [
+      false,
+      true,
+      true,
+      false
+    ]
+  ],
+  "lower": [
+    0.2322,
+    0.3603,
+    0.2714,
+    0.0409
+  ],
+  "selected": [
+    0.2322,
+    0.437,
+    0.2899,
+    0.0409
+  ],
+  "upper": [
+    0.2322,
+    0.4555,
+    0.3666,
+    0.0409
+  ],
+  "analytic_lower": [
+    0.2289718511413629,
+    0.3609959550956025,
+    0.2683704941458055,
+    0.038765997013134386
+  ],
+  "analytic_upper": [
+    0.2289718511413629,
+    0.4638916576996972,
+    0.3712661967499002,
+    0.038765997013134386
+  ],
+  "multiplicity_by_competition": [
+    0.0201,
+    0.1101
+  ],
+  "subsidy_pre": [
+    [
+      false,
+      false,
+      true,
+      false
+    ]
+  ],
+  "subsidy_post": [
+    [
+      false,
+      true,
+      true,
+      false
+    ]
+  ],
+  "scope": "Payoff comparisons and common synthetic markets; no empirical airline replication.",
+  "evidence": "Simulated data",
+  "exercise": "9.12",
+  "seed": 20261917,
+  "canonical": "Retained repository task and outputs are separate.",
+  "source_sha256": "5d1b6504de4b198c6193d6c16dceadc6b0002737458549c82ac90d045f352e1f",
+  "runtime_seconds": 0.18567683300352655,
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.18.1"
+  }
+}

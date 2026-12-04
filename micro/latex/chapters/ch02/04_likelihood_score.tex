@@ -1,0 +1,95 @@
+\section{Estimating utility differences from individual choices}
+\label{sec:ch02-likelihood-score}
+\label{sec:ch02-estimation-computation}
+
+
+Let \(Y_{ij}=\ind\{Y_i=j\}\). Conditional independence\idx{conditional independence} across people gives the log likelihood\idx{likelihood}
+\begin{equation}
+  \ell_N(\beta)
+  =
+  \sum_{i=1}^{N}\sum_{j=0}^{2}
+  \underbrace{Y_{ij}\log P_{ij}(\beta)}_{\text{realized choice contribution}}.
+  \label{eq:ch02-log-likelihood}
+\end{equation}
+For \(V_{ij}=X_{ij}^{\top}\beta\), this is
+\begin{equation}
+  \ell_N(\beta)
+  =
+  \sum_{i=1}^{N}
+  \left[
+    \underbrace{X_{iY_i}^{\top}\beta}_{\text{chosen utility index}}
+    -
+    \underbrace{\log\sum_{j=0}^{2}\exp(X_{ij}^{\top}\beta)}_{\text{inclusive utility index}}
+  \right].
+  \label{eq:ch02-linear-mnl-log-likelihood}
+\end{equation}
+
+To differentiate the normalizing term, write \(S_i(\beta)=\sum_j\exp(X_{ij}^{\top}\beta)\). The chain rule gives
+\[
+ \nabla_\beta\log S_i
+ =\frac{\sum_j\exp(X_{ij}^{\top}\beta)X_{ij}}{S_i}
+ =\sum_jP_{ij}X_{ij}.
+\]
+The sum is over the three available alternatives, with the complete array \(X_i\) held fixed. Its value is the covariate vector averaged using the model's choice probabilities.
+
+Differentiation gives the score\idx{score}
+\begin{equation}
+  \nabla_{\beta}\ell_N(\beta)
+  =
+  \sum_{i=1}^{N}
+  \left[
+    \underbrace{X_{iY_i}}_{\text{chosen covariates}}
+    -
+    \underbrace{\sum_{j=0}^{2}P_{ij}(\beta)X_{ij}}_{\text{model mean covariates}}
+  \right].
+  \label{eq:ch02-score}
+\end{equation}
+The score compares the chosen alternative's covariates with their probability-weighted values. At an interior maximum, these differences sum to zero.
+
+For the first simulated person, the negative log likelihood contribution at \(\beta_0\) is
+\[
+  -\log(0.16894596)=1.778176.
+\]
+Because the realized choice is alternative 2, the individual score contribution is approximately
+\[
+  (-0.468907,\ 0.831054,\ 0.422103,\ 0.586895)^{\top}.
+\]
+
+Let \(X_i\) be the matrix whose rows are \(X_{ij}^{\top}\), and let \(P_i\) collect the three probabilities. The Hessian\idx{hessian} is
+\begin{equation}
+  \nabla_{\beta}^{2}\ell_N(\beta)
+  =
+  -\sum_{i=1}^{N}
+  X_i^{\top}
+  \left[
+    \underbrace{\operatorname{diag}(P_i)-P_iP_i^{\top}}_{\text{categorical covariance}}
+  \right]
+  X_i.
+  \label{eq:ch02-hessian}
+\end{equation}
+
+The dimensions also explain the Hessian. With four coefficients, \(X_i\) is \(3\) by \(4\), \(P_i\) is \(3\) by \(1\), and the categorical covariance between the two \(X_i\) factors is \(3\) by \(3\). Differentiating a single probability gives
+\[
+ \nabla_\beta P_{ij}
+ =P_{ij}\left(X_{ij}-\sum_kP_{ik}X_{ik}\right).
+\]
+Substituting this derivative into the score produces the \(4\) by \(4\) Hessian in \cref{eq:ch02-hessian}.
+
+\begin{proposition}[Concavity of linear MNL]
+\label{prop:ch02-concavity}
+The log likelihood in \cref{eq:ch02-linear-mnl-log-likelihood} is concave in \(\beta\). It is strictly concave if the only direction \(d\) satisfying \(X_{ij}^{\top}d=c_i\) for some person-specific constants \(c_i\), every alternative \(j\), and every person \(i\) is \(d=0\).
+\end{proposition}
+
+\begin{proof}
+The matrix \(\operatorname{diag}(P_i)-P_iP_i^{\top}\) is the covariance matrix of a categorical indicator vector, so it is positive semidefinite. Each term in \cref{eq:ch02-hessian} is therefore negative semidefinite. Strict curvature requires that no nonzero parameter direction produce only a common utility shift for every person.
+
+More explicitly, let \(\bar X_i=\sum_jP_{ij}X_{ij}\). For any coefficient direction \(d\),
+\[
+ -d^{\top}\nabla_\beta^2\ell_N(\beta)d
+ =\sum_i\sum_jP_{ij}
+       \{(X_{ij}-\bar X_i)^{\top}d\}^{2}\geq0.
+\]
+Every probability is positive at a finite coefficient vector, so this quadratic form is zero exactly when all of a person's directional utility changes are equal, for every person. The stated rank condition removes every such nonzero direction.
+\end{proof}
+
+The code minimizes the negative log likelihood and supplies the negative score analytically. A centered finite-difference check at a documented parameter point gives a maximum absolute discrepancy of \(1.80\times10^{-6}\). The regression test allows \(2\times10^{-4}\). This check verifies the implementation of the score formula; the substitution and price restrictions are assessed separately.

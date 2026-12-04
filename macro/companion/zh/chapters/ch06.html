@@ -1,0 +1,232 @@
+<!doctype html>
+
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="宏观经济学结构估计教材：正文、习题、参考答案与 Python 交互实验。"><title>局部解与均衡确定性 | 宏观经济学中的结构估计</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="../../assets/vendor/katex/katex.min.js"></script><script defer src="../../assets/locale.js"></script><script defer src="../../assets/reader.js"></script>
+</head><body class="reader-page" data-chapter="06"><a class="skip-link" href="ch06.html#main">跳至正文</a>
+<header class="mobile-bar"><button class="icon-button" data-open-nav aria-controls="reading-sidebar" aria-expanded="false">目录</button><a href="../index.html">宏观经济学</a><a href="../../../interactive_html/index.html?lang=zh">课程</a><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch06.html">English</a></header>
+<aside class="reading-sidebar" id="reading-sidebar" aria-label="教材导航">
+  <div class="sidebar-top"><a class="book-home" href="../index.html">宏观经济学中的 <br><span>结构估计</span></a><button class="nav-close icon-button" type="button" data-close-nav aria-label="关闭教材导航">×</button></div>
+  <div class="sidebar-language"><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch06.html">English</a></div><label class="nav-search-label" for="nav-search">查找章节</label><input class="nav-search" id="nav-search" type="search" placeholder="章名或篇名" autocomplete="off" data-nav-search>
+  <p class="visually-hidden" role="status" data-nav-status></p><nav class="chapter-navigation" aria-label="章节"><details class="nav-part"><summary>问题、测量与均衡</summary><ol><li data-nav-item data-search="Structural questions and policy experiments Questions, measurement, and equilibrium 结构问题与政策实验 问题、测量与均衡 结构研究的对象 一个财政实验的完整推导 为什么均衡观测需要识别限制 从证据到估计后的实验 闭合政策预算与选择证据 数值工作坊：先恢复参数，再进行应用 延伸阅读 习题 参考文献"><a href="ch01.html"><span class="nav-number">01</span><span>结构问题与政策实验</span></a></li><li data-nav-item data-search="Macroeconomic data and measurement Questions, measurement, and equilibrium 宏观数据与测量 问题、测量与均衡 模型的核算边界 存量、流量与时间单位 构造的状态：资本与生产率 观测方程是一种统计模型 趋势、周期与信息日期 数值工作坊：测量审计 延伸阅读 习题 参考文献"><a href="ch02.html"><span class="nav-number">02</span><span>宏观数据与测量</span></a></li><li data-nav-item data-search="Growth and dynamic optimization Questions, measurement, and equilibrium 增长与动态优化 问题、测量与均衡 资源、增长与收敛 最优储蓄与无穷远处的边界 递归选择与精确解 增长、税收与平稳数量的识别内容 连续时间与数值步长 数值工作坊：三项独立求解核对 延伸阅读 习题 参考文献"><a href="ch03.html"><span class="nav-number">03</span><span>增长与动态优化</span></a></li><li data-nav-item data-search="Competitive equilibrium, welfare, and generations Questions, measurement, and equilibrium 竞争均衡、福利与世代 问题、测量与均衡 竞争交易与资源核算 私人状态与递归一致性 效率、社会权重与福利单位 有限寿命、储蓄与代际政策 分配归宿与政策总体 数值工作坊：均衡与世代核算 延伸阅读 习题 参考文献"><a href="ch04.html"><span class="nav-number">04</span><span>竞争均衡、福利与世代</span></a></li><li data-nav-item data-search="Uncertainty and recursive macroeconomics Questions, measurement, and equilibrium 不确定性与递归宏观经济学 问题、测量与均衡 信息、可容许计划与充分状态 概率转移与平稳风险 状态依存选择、资产价格与保险 贝尔曼迭代与数值证书 精确增长、预防性储蓄与可观测风险 数值工作坊：已知答案的期望计算 延伸阅读 习题 参考文献"><a href="ch05.html"><span class="nav-number">05</span><span>不确定性与递归宏观经济学</span></a></li></ol></details><details class="nav-part" open><summary>宏观经济模型求解</summary><ol><li data-nav-item data-search="Local solutions and determinacy Solving macroeconomic models 局部解与均衡确定性 宏观经济模型求解 时序、稳态与导数单位 稳定路径与投影条件 广义矩阵束 RBC 政策与归一化脉冲反应 可观测矩与近似阶数 数值工作坊：先求解，再检验近似 延伸阅读 习题 参考文献"><a href="ch06.html" aria-current="page"><span class="nav-number">06</span><span>局部解与均衡确定性</span></a></li><li data-nav-item data-search="Global methods and endogenous grids Solving macroeconomic models 全局方法与内生网格 宏观经济模型求解 储蓄问题与数值定义域 近似、政策评价与政策改进 内生节点与借贷约束分支 条件风险与期望精度 决策误差与估计误差 数值工作坊：控制精度的方法比较 延伸阅读 习题 参考文献"><a href="ch07.html"><span class="nav-number">07</span><span>全局方法与内生网格</span></a></li><li data-nav-item data-search="Transition paths and occasionally binding constraints Solving macroeconomic models 转移路径与偶尔绑定约束 宏观经济模型求解 宣布、继承状态与实验 有限边值问题与尾部 打靶法、稀疏系统与延续法 不可逆性与资本边际价值 互补区域、识别与价格 数值工作坊：求解路径与不等式 延伸阅读 习题 参考文献"><a href="ch08.html"><span class="nav-number">08</span><span>转移路径与偶尔绑定约束</span></a></li></ol></details><details class="nav-part"><summary>识别与统计推断</summary><ol><li data-nav-item data-search="Identification in structural macroeconomics Identification and statistical inference 结构宏观经济学中的识别 识别与统计推断 识别的对象是观测规律 联立决定的财政例子 完整的观测等价 局部导数与弱信息 弱识别与矩反演置信集合 测量、冲击与政策不变性 Python 工作坊：诊断脊线 延伸阅读 习题 参考文献"><a href="ch09.html"><span class="nav-number">09</span><span>结构宏观经济学中的识别</span></a></li><li data-nav-item data-search="Calibration, GMM, and simulated moments Identification and statistical inference 校准、广义矩估计与模拟矩 识别与统计推断 校准是一个经济逆问题 从经济限制到 GMM 模拟矩方法 间接推断与目标选择 Python 实践：受控的矩实验 用最小距离法匹配脉冲响应 RBC与新凯恩斯模型的受控比较 延伸阅读 习题 参考文献"><a href="ch10.html"><span class="nav-number">10</span><span>校准、广义矩估计与模拟矩</span></a></li><li data-nav-item data-search="State-space models and the Kalman likelihood Identification and statistical inference 状态空间模型与卡尔曼似然 识别与统计推断 从均衡动态到测量 预测与高斯条件分布 新息似然 预测及预测不确定性的来源 平滑使用完整样本 Python实践：似然与学习检验 延伸阅读 习题 参考文献"><a href="ch11.html"><span class="nav-number">11</span><span>状态空间模型与卡尔曼似然</span></a></li><li data-nav-item data-search="Maximum likelihood and frequentist uncertainty Identification and statistical inference 最大似然与频率学派不确定性 识别与统计推断 最大化的是哪个概率模型？ 结构模型的求逆需要雅可比 寻找并核对最大值 剖面、边界与自助法推断 嵌套求解与约束估计 Python实践：可复现的恢复研究 延伸阅读 习题 参考文献"><a href="ch12.html"><span class="nav-number">12</span><span>最大似然与频率学派不确定性</span></a></li><li data-nav-item data-search="Bayesian estimation and posterior diagnostics Identification and statistical inference 贝叶斯估计与后验诊断 识别与统计推断 后验及其经济支撑集 先验、单位与变换 从后验比率得到Metropolis–Hastings 预测检验与识别 后验政策分析与模型证据 边际似然的精确先验宽度实验 Python实践：从精确后验到RBC后验 延伸阅读 习题 参考文献"><a href="ch13.html"><span class="nav-number">13</span><span>贝叶斯估计与后验诊断</span></a></li><li data-nav-item data-search="Nonlinear filtering and particle methods Identification and statistical inference 非线性滤波与粒子方法 识别与统计推断 超出高斯分布的滤波问题 重要性采样与序贯权重 无偏似然与有偏对数似然 非线性详例：随机波动率 固定样本下的粒子对数似然方差测量 粒子参数估计与平滑 Python实践：非线性估计之前的精确基准 延伸阅读 习题 参考文献"><a href="ch14.html"><span class="nav-number">14</span><span>非线性滤波与粒子方法</span></a></li></ol></details><details class="nav-part"><summary>结构宏观经济应用</summary><ol><li data-nav-item data-search="An estimated real business cycle model Structural macroeconomic applications 一个估计的真实经济周期模型 结构宏观经济应用 经济实验及其来源 稳态与增长约定 推导局部解 测量、恢复与识别 Python实践：求解、模拟、估计与评估 恢复与历史预测的数值证据 使用模拟测量的最大似然 独立模拟样本的后验 观测测量与留出预测 延伸阅读 习题 参考文献"><a href="ch15.html"><span class="nav-number">15</span><span>一个估计的真实经济周期模型</span></a></li><li data-nav-item data-search="New Keynesian models and monetary policy Structural macroeconomic applications 新凯恩斯模型与货币政策 结构宏观经济应用 RBC均衡框架的扩展 价格设定与菲利普斯曲线 政策规则与局部均衡确定性 什么识别货币政策参数？ 政策比较、福利与利率下限 Python实践：系数、根与干预 实践：估计简化三方程系统 延伸阅读 习题 参考文献"><a href="ch16.html"><span class="nav-number">16</span><span>新凯恩斯模型与货币政策</span></a></li><li data-nav-item data-search="Fiscal policy and the composition of public spending Structural macroeconomic applications 财政政策与公共支出构成 结构宏观经济应用 财政实验及其核算 偏好与公共服务价值 搜寻、工资支出与匹配剩余 可比乘数与再配置 教学经济中的生产性投资 识别与Python执行 延伸阅读 习题 参考文献"><a href="ch17.html"><span class="nav-number">17</span><span>财政政策与公共支出构成</span></a></li><li data-nav-item data-search="Deterministic policy experiments and Japan Structural macroeconomic applications 确定性政策实验与日本 结构宏观经济应用 历史实验、信息与继承状态 家庭价值、工时与税收日期 匹配流量、职位销毁与议价 作为双边界均衡的转移 定义并解释政策比较 Python执行与转移检验 延伸阅读 习题 参考文献"><a href="ch18.html"><span class="nav-number">18</span><span>确定性政策实验与日本</span></a></li><li data-nav-item data-search="Growth, development, and business cycle accounting Structural macroeconomic applications 增长、发展与经济周期核算 结构宏观经济应用 生产边界与残差生产率 增长与发展分解 投资价格与安装资本 原型楔子与条件实验 测量与机制评估 Python 执行与独立核算检查 延伸阅读 习题 参考文献"><a href="ch19.html"><span class="nav-number">19</span><span>增长、发展与经济周期核算</span></a></li><li data-nav-item data-search="Search, matching, and labor market estimation Structural macroeconomic applications 搜寻、匹配与劳动市场估计 结构宏观经济应用 劳动市场对象、风险率与匹配 价值、议价与稳态进入 比较静态与招聘效率 转移证据与结构识别 动态价值与财政干预 Python执行与闭式基准 延伸阅读 习题 参考文献"><a href="ch20.html"><span class="nav-number">20</span><span>搜寻、匹配与劳动市场估计</span></a></li></ol></details><details class="nav-part"><summary>异质性与分布动态</summary><ol><li data-nav-item data-search="Incomplete markets and household heterogeneity Heterogeneity and distributional dynamics 不完全市场与家庭异质性 异质性与分布动态 家庭风险、资产与市场机会 最优储蓄、约束与预防性动机 内生网格与经济误差检查 稳态债券与资本市场均衡 家庭证据与结构识别 Python执行与精确储蓄比较 延伸阅读 习题 参考文献"><a href="ch21.html"><span class="nav-number">21</span><span>不完全市场与家庭异质性</span></a></li><li data-nav-item data-search="Stationary distributions and aggregate transitions Heterogeneity and distributional dynamics 稳态分布与总量转移 异质性与分布动态 人口输运与矩保持 稳态、混合与残差证书 分布统计量与比较静态 已宣布改革与均衡转移路径 原始人群的转移福利 Python执行与分布检查 延伸阅读 习题 参考文献"><a href="ch22.html"><span class="nav-number">22</span><span>稳态分布与总量转移</span></a></li><li data-nav-item data-search="Aggregate risk and the Krusell--Smith method Heterogeneity and distributional dynamics"><a href="ch23.html"><span class="nav-number">23</span><span>总量风险与Krusell–Smith方法</span></a></li><li data-nav-item data-search="Sequence-space methods and HANK Heterogeneity and distributional dynamics 序列空间方法与HANK 异质性与分布动态 逐期家庭反应与消息 分布导数与假消息构造 均衡组合与资本时序 单资产货币经济及财政账户 传导渠道与结构推断 Python执行与局部均衡精度 延伸阅读 习题 参考文献"><a href="ch24.html"><span class="nav-number">24</span><span>序列空间方法与HANK</span></a></li><li data-nav-item data-search="Firm dynamics, misallocation, and environmental policy Heterogeneity and distributional dynamics 企业动态、资源错配与环境政策 异质性与分布动态 给定价格的生产与继续经营决策 进入、占用测度与行业规模 再配置基准与生产率计量 环境收费、技术采用与财政归宿 调度约束与可再生能源进入价值 估计、实现与政策比较 不可逆采用、选择与企业面板信息 延伸阅读 习题 参考文献"><a href="ch25.html"><span class="nav-number">25</span><span>企业动态、资源错配与环境政策</span></a></li></ol></details><details class="nav-part"><summary>敏感性、政策评估与可复现性</summary><ol><li data-nav-item data-search="Derivatives, sensitivity, and surrogate models Sensitivity, policy assessment, and reproducibility 导数、敏感性与代理模型 敏感性、政策评估与可复现性 均衡映射与求导对象 残差、近似与经济精度预算 有限扰动与受控求导 自动导数、不动点与有效约束 近似误差如何进入估计与政策 代理与最终决策精度 均衡曲率与政策决策精度 延伸阅读 习题 参考文献"><a href="ch26.html"><span class="nav-number">26</span><span>导数、敏感性与代理模型</span></a></li><li data-nav-item data-search="Model assessment and policy uncertainty Sensitivity, policy assessment, and reproducibility 模型评估与政策不确定性 敏感性、政策评估与可复现性 哪些观测能评估拟合模型？ 预测分布与诊断比较 政策不变性与报告效应的识别 状态、冲击、参数与模型不确定性 预期损失、遗憾与信息价值 遵循证据的政策评估 明确有界模型模糊性下的政策选择 延伸阅读 习题 参考文献"><a href="ch27.html"><span class="nav-number">27</span><span>模型评估与政策不确定性</span></a></li><li data-nav-item data-search="Reproducible structural macroeconomics Sensitivity, policy assessment, and reproducibility 可复现的结构宏观经济学 敏感性、政策评估与可复现性 结果及其依赖结构 快照、日期与观测定义 移植时序、单位与频率 嵌套计算与可复现随机设计 独立检查与比较容差 重建与扩展研究记录 从投资决策到政策报告的完整解析基准 延伸阅读 习题 参考文献"><a href="ch28.html"><span class="nav-number">28</span><span>可复现的结构宏观经济学</span></a></li></ol></details></nav>
+  <nav class="reference-navigation" aria-label="参考资料"><h2>参考资料</h2><ul><li><a href="../appendices/mathematical-certificates.html">数学误差界及其适用范围</a></li><li><a href="../appendices/computational-record.html">计算实验</a></li><li><a href="../appendices/python-guide.html">使用与修改 Python 配套程序</a></li><li><a href="../appendices/references.html">参考文献</a></li><li><a href="../../../interactive_html/index.html?lang=zh">交互课程</a></li></ul></nav>
+</aside><button class="nav-scrim" data-close-nav aria-label="关闭教材导航" tabindex="-1"></button>
+<div class="reader-layout"><main class="reading-main" id="main"><header class="chapter-heading" id="ch:06"><p class="chapter-identity">第 6 章</p><h1>局部解与均衡确定性</h1><nav class="page-resources" aria-label="本页资源"><a href="../../../book/Structural_Estimation_in_Macroeconomics.pdf#page=115" title="在教材 PDF 中打开本节">PDF 第 83 页</a> <a href="../answers/ch06.html">参考答案</a> <a href="../../../notebooks/02_rbc.ipynb" download>Python 笔记本</a> <a href="../../../latex/chapters/ch06/main.tex">LaTeX 源文件</a></nav></header>
+<article class="manuscript"><p>生产率新息在资本安装完成之后、家庭选择消费与工时之前抵达。追踪平稳配置附近的这种反应需要局部解，而估计会在候选参数向量之间重复这一计算。矩阵代数之所以具有经济含义，正取决于时序与边界条件：哪些状态是继承的、哪些决策在冲击当期立即调整，以及哪条终端条件选出有界路径。</p>
+<p>在工时内生时，家庭的边际条件、企业的要素需求与资源账户共同决定局部 RBC 政策系数。<span class="citation" data-cites="BlanchardKahn1980 Klein2000 Sims2002">Blanchard and Kahn (<a href="ch06.html#ref-BlanchardKahn1980" role="doc-biblioref">1980</a>; <a href="ch06.html#ref-Klein2000" role="doc-biblioref">Klein 2000</a>; <a href="ch06.html#ref-Sims2002" role="doc-biblioref">Sims 2002</a>)</span>中的矩阵方法组织了它们的联立求解。</p>
+<div class="learningobjectives">
+<div class="block-title">
+<p><strong>学习目标</strong></p>
+</div>
+<p>读者应能用正确份额与时序线性化均衡方程；计算确定性稳态；推导稳定政策规则；解释均衡确定性同时需要的特征值与秩条件；构造脉冲反应；评估一阶解在哪些地方失去经济精度。</p>
+</div>
+<h2 id="timing-the-steady-state-and-derivative-units"><span class="section-number">6.1</span> 时序、稳态与导数单位</h2>
+<p>代表性家庭选择消费<span class="math inline">\(c_t\)</span>、劳动<span class="math inline">\(n_t\in(0,1)\)</span>及下期资本<span class="math inline">\(k_{t+1}\)</span>，选择发生在观测当期生产率<span class="math inline">\(z_t\)</span>之后。效用为<span class="math inline">\(u(c_t)+\psi\log(1-n_t)\)</span>，其中<span class="math inline">\(u'(c)=c^{-\sigma}\)</span>、<span class="math inline">\(\sigma&gt;0\)</span>、<span class="math inline">\(\psi&gt;0\)</span>，贴现因子为<span class="math inline">\(0&lt;\beta&lt;1\)</span>。生产为<span class="math inline">\(y_t=\exp(z_t)k_t^\alpha n_t^{1-\alpha}\)</span>，折旧为<span class="math inline">\(\delta\)</span>。生产率满足<span class="math inline">\(z_{t+1}=\rho z_t+\sigma_z\epsilon_{t+1}\)</span>，其中<span class="math inline">\(|\rho|&lt;1\)</span>，创新相互独立且方差为一。</p>
+<p>竞争均衡满足<span class="equation-wrap"><span class="math-anchor" id="eq:06-production"></span><span class="math-anchor" id="eq:06-resource"></span><span class="math-anchor" id="eq:06-labor"></span><span class="math-anchor" id="eq:06-euler"></span><span class="math display">\[\begin{align}
+ y_t&amp;=\exp(z_t)k_t^\alpha n_t^{1-\alpha},\tag{6.1}\\
+ c_t+k_{t+1}&amp;=y_t+(1-\delta)k_t,\tag{6.2}\\
+ \frac{\psi}{1-n_t}&amp;=(1-\alpha)\frac{y_t}{n_t}c_t^{-\sigma},\tag{6.3}\\
+ c_t^{-\sigma}&amp;=\beta\E_t\left[c_{t+1}^{-\sigma}
+ \left(\alpha\frac{y_{t+1}}{k_{t+1}}+1-\delta\right)\right].\tag{6.4}
+\end{align}\]</span></span>。资本<span class="math inline">\(k_t\)</span>是前定状态，而工时<span class="math inline">\(n_t\)</span>则在包含今日新息的生产率<span class="math inline">\(z_t\)</span>被观测到后同步调整。将前定存量与当期冲击控制变量严格区分，可防止将当期冲击反应错移一个日期。</p>
+<p>确定性参考点令<span class="math inline">\(z=0\)</span>，并将创新设为零。非线性随机均值还需对状态分布积分。令<span class="math inline">\(\bar r=\alpha\frac{\bar y}{\bar k}\)</span>为租金回报。欧拉方程给出<span class="math inline">\(\bar r=\beta^{-1}-1+\delta\)</span>，设<span class="math inline">\(\kappa=\frac{\bar k}{\bar n}\)</span>得到<span class="equation-wrap"><span class="math-anchor" id="eq:06-steady"></span><span class="math display">\[\begin{equation}
+ \kappa=(\frac{\alpha}{\bar r})^{\frac{1}{1-\alpha}},\quad
+ \bar y=\kappa^\alpha\bar n,\quad
+ \bar c=(\kappa^\alpha-\delta\kappa)\bar n.\tag{6.5}
+\end{equation}\]</span></span>。劳动条件确定<span class="math inline">\(\bar n\)</span>。对数消费效用下，定义<span class="math inline">\(s_c=\frac{\bar c}{\bar y}=1-\delta\frac{\alpha}{\bar r}\)</span>，则<span class="math display">\[\bar n=\frac{1-\alpha}{1-\alpha+\psi s_c}.\]</span>。保留正消费与内点工时，在重构任何解析消去的变量后，核对原始四条方程。</p>
+<p>对正变量定义<span class="math inline">\(\widehat x_t=\log(\frac{x_t}{\bar x})\)</span>，一阶近似为<span class="math inline">\(x_t\simeq\bar x(1+\widehat x_t)\)</span>。乘积给出对数偏离之和，加性资源项则需要各自稳态权重。若<span class="math inline">\(a=b+d\)</span>，局部近似为<span class="math inline">\(\bar a\widehat a=\bar b\widehat b+\bar d\widehat d\)</span>。将和错误地当作积取对数，会抹去资源份额。</p>
+<p>应用这一规则得到<span class="equation-wrap"><span class="math-anchor" id="eq:06-ll-production"></span><span class="math-anchor" id="eq:06-ll-resource"></span><span class="math-anchor" id="eq:06-ll-labor"></span><span class="math display">\[\begin{align}
+ \widehat y_t&amp;=z_t+\alpha\widehat k_t+(1-\alpha)\widehat n_t,\tag{6.6}\\
+ \widehat k_{t+1}&amp;=(1-\delta)\widehat k_t
+ +\frac{\bar y}{\bar k}\widehat y_t
+ -\frac{\bar c}{\bar k}\widehat c_t,\tag{6.7}\\
+ \sigma\widehat c_t+
+ \left(\alpha+\frac{\bar n}{1-\bar n}\right)\widehat n_t
+ &amp;=z_t+\alpha\widehat k_t.\tag{6.8}
+\end{align}\]</span></span>。最后一式包含闲暇倒数的弹性<span class="math inline">\(\frac{\bar n}{1-\bar n}\)</span>。用负的对数劳动替代对数闲暇，会遗漏该系数。</p>
+<p>令<span class="math inline">\(\widehat r_t=z_t+(\alpha-1)\widehat k_t+(1-\alpha)\widehat n_t\)</span>。欧拉方程化为<span class="equation-wrap"><span class="math-anchor" id="eq:06-ll-euler"></span><span class="math display">\[\begin{equation}
+ \sigma(\E_t\widehat c_{t+1}-\widehat c_t)
+ =\beta\bar r\,\E_t\widehat r_{t+1}.\tag{6.9}
+\end{equation}\]</span></span>。总回报中仅有租金部分发生变动，因此其权重为<span class="math inline">\(\frac{\bar r}{\bar r+1-\delta}=\beta\bar r\)</span>；混淆租金回报与总回报会改变线性化后的欧拉方程。</p>
+<p>稳态值为零的变量不能作为对数偏离的分母。对于此类变量，应选用水平偏离或另一种有明确定义的尺度。生产率<span class="math inline">\(z_t\)</span>本身已记录为对数水平；通胀偏离、净国外资产以及拉格朗日乘子则可能需要其他坐标表示。</p>
+<p>家庭在期初持有<span class="math inline">\(k_t\)</span>（依据日期<span class="math inline">\(t-1\)</span>的信息选定），随后在观测到<span class="math inline">\(z_t\)</span>之后选择工时与储蓄。因此，在当期状态向量<span class="math inline">\((\widehat k_t,z_t)'\)</span>中，资本没有同期创新载荷，而生产率则带有同期创新载荷。两个坐标都刻画当期经济，而它们在决策序列中的位置决定了哪一个能够对今日冲击作出反应。</p>
+<p>偏好校准可先设稳态工时目标，再求闲暇权重。给定内点目标<span class="math inline">\(\bar n\)</span>，由欧拉方程解资本劳动比，计算该目标处的产出与消费，再使用<span class="math inline">\(\psi=(1-\alpha)\frac{\bar y}{\bar n}(1-\bar n)\bar c^{-\sigma}\)</span>。工时目标通过劳动条件确定闲暇权重，这就是该权重使用的校准限制。模型改变购买或增长归一化时，须按工时目标一致重算消费与相应闲暇权重。数值比较若直接保留旧权重，可能改变原定基准工时。</p>
+<p>对数线性化由坐标变换与微分复合而成。对光滑残差<span class="math inline">\(F(x)\)</span>与正参考值<span class="math inline">\(\bar x\)</span>，定义<span class="math inline">\(x_i=\bar x_i e^{\widehat x_i}\)</span>。由链式法则，零点处对<span class="math inline">\(\widehat x_i\)</span>的导数为<span class="math inline">\(F_{x_i}(\bar x)\bar x_i\)</span>。因此，对水平与对数偏离求得的两个雅可比矩阵相差一个对角尺度矩阵。不计入该尺度就比较，可能使正确导数看似不一致。混合变换对参考值为零的坐标采用相应水平尺度。</p>
+<p>劳动导数展示一种非平凡坐标选择。对<span class="math inline">\(\frac{\psi}{1-n}=wc^{-\sigma}\)</span>取对数得到<span class="math inline">\(\log\psi-\log(1-n)=\log w-\sigma\log c\)</span>。对数工时扰动满足<span class="math inline">\(dn=\bar n\,d\widehat n\)</span>，因此<span class="math inline">\(-d\log(1-n)=\frac{\bar n}{1-\bar n}d\widehat n\)</span>。工资<span class="math inline">\(w=(1-\alpha)e^zk^\alpha n^{-\alpha}\)</span>的对数导数为<span class="math inline">\(d\widehat w=dz+\alpha d\widehat k-\alpha d\widehat n\)</span>。结合这些表达式，得到方程<a href="ch06.html#eq:06-ll-labor" data-reference-type="eqref" data-reference="eq:06-ll-labor" title="Printed PDF page 84">(6.8)</a>中的系数。将闲暇与工时的对数视为互为相反数，会把实际弹性替换为错误的单位系数。</p>
+<p>预期欧拉导数利用确定性参考点消去一阶乘积。写出<span class="math inline">\(c_{t+1}^{-\sigma}\simeq\bar c^{-\sigma}(1-\sigma\widehat c_{t+1})\)</span>与<span class="math inline">\(R_{t+1}\simeq\bar R+\bar r\widehat r_{t+1}\)</span>，其中<span class="math inline">\(\bar R=\frac{1}{\beta}\)</span>。相乘给出常数<span class="math inline">\(\bar c^{-\sigma}\bar R\)</span>与一阶项<span class="math inline">\(\bar c^{-\sigma}[\bar r\widehat r_{t+1}-\sigma\bar R\widehat c_{t+1}]\)</span>。两个偏离的乘积为二阶。取条件期望并减去平稳欧拉等式，得到方程<a href="ch06.html#eq:06-ll-euler" data-reference-type="eqref" data-reference="eq:06-ll-euler" title="Printed PDF page 84">(6.9)</a>。该计算精确说明总回报中为何仅租金份额在一阶进入。</p>
+<h2 id="stable-paths-and-the-projection-condition"><span class="section-number">6.2</span> 稳定路径与投影条件</h2>
+<p>先去除生产率风险并固定劳动。采用水平偏离<span class="math inline">\(\widetilde k_t=k_t-\bar k\)</span>与<span class="math inline">\(\widetilde c_t=c_t-\bar c\)</span>，设<span class="math inline">\(R=\frac{1}{\beta}&gt;1\)</span>与<span class="math display">\[q=-\frac{\bar c f''(\bar k)}{\sigma R}&gt;0.\]</span>。线性化资源与欧拉方程为<span class="equation-wrap"><span class="math-anchor" id="eq:06-saddle"></span><span class="math display">\[\begin{equation}
+ \begin{pmatrix}\widetilde k_{t+1}\\\widetilde c_{t+1}\end{pmatrix}
+ =\begin{pmatrix}R&amp;-1\\-qR&amp;1+q\end{pmatrix}
+ \begin{pmatrix}\widetilde k_t\\\widetilde c_t\end{pmatrix}.
+ \tag{6.10}
+\end{equation}\]</span></span>，特征多项式为<span class="math inline">\(p(\lambda)=\lambda^2-(R+1+q)\lambda+R\)</span>。由于<span class="math inline">\(p(0)=R&gt;0\)</span>、<span class="math inline">\(p(1)=-q&lt;0\)</span>与<span class="math inline">\(p(\lambda)\to\infty\)</span>，一个根位于零与一之间，另一个大于一，乘积为<span class="math inline">\(R\)</span>。</p>
+<div class="example">
+<div class="block-title">
+<p><strong>例 6.1（初始消费跳跃）。</strong></p>
+</div>
+<p>令<span class="math inline">\(\lambda_s\in(0,1)\)</span>表示稳定根。收敛路径必须满足<span class="math display">\[\widetilde c_t=(R-\lambda_s)\widetilde k_t,\qquad
+ \widetilde k_{t+1}=\lambda_s\widetilde k_t.\]</span>。初始资本固定<span class="math inline">\(\widetilde k_0\)</span>，初始消费跳至该直线上的值，消除爆炸分量。任意设定初始消费并向前迭代，通常会激发不稳定根。在此局部线性系统中，具有非零不稳定分量的初始跳跃产生爆炸路径。</p>
+</div>
+<p>稳定根可计算为<span class="math inline">\(\frac{2R}{R+1+q+\sqrt{(R+1+q)^2-4R}}\)</span>，避免两个接近数相减。这项基本计算为矩阵程序提供基准，也给出经济解释：消费选定稳定路径后，偏好与生产曲率共同决定资本调整速度。</p>
+<p>对具有明确的信息与有界性标准的正则方程，假定单位圆上没有特征值。令预定状态为<span class="math inline">\(x_t\in\R^{n_x}\)</span>，自由调整变量为<span class="math inline">\(j_t\in\R^{n_j}\)</span>，确定性表示为<span class="equation-wrap"><span class="math-anchor" id="eq:06-linear-system"></span><span class="math display">\[\begin{equation}
+ \begin{pmatrix}x_{t+1}\\j_{t+1}\end{pmatrix}
+ =M\begin{pmatrix}x_t\\j_t\end{pmatrix}.\tag{6.11}
+\end{equation}\]</span></span>。采用一致稳定性约定。对每个附近的<span class="math inline">\(x_0\)</span>均存在唯一局部有界解，需要<span class="math inline">\(n_x\)</span>个稳定根，等价于<span class="math inline">\(n_j\)</span>个不稳定根，同时满足投影秩条件<span class="citation" data-cites="BlanchardKahn1980">(<a href="ch06.html#ref-BlanchardKahn1980" role="doc-biblioref">Blanchard and Kahn 1980</a>)</span>。</p>
+<p>将稳定不变子空间的一组基写为<span class="math display">\[V_s=\begin{pmatrix}S\\J\end{pmatrix}.\]</span>，即可明确投影条件。稳定维数为<span class="math inline">\(n_x\)</span>且<span class="math inline">\(S\)</span>可逆时，任意初始状态确定唯一稳定坐标<span class="math inline">\(a=S^{-1}x_0\)</span>，因此<span class="math inline">\(j_0=JS^{-1}x_0\)</span>。若<span class="math inline">\(S\)</span>奇异，有些初始状态无法表示，另一些可能有多个表示。根的个数与可逆状态投影共同给出唯一有界跳跃规则。</p>
+<p>对于远离单位根的正则系统，可将不稳定方向的数量同可调整跳跃变量的数量作比较。不稳定方向过多，通常会使任意继承状态出发的有界路径不存在；不稳定方向过少，则会留下自由的有界方向。单位根、冗余限制、奇异系统以及受约束的预测误差，需要下文给出的一般化处理。在明确了这些经济与代数情形之后，才应用单位圆附近的数值容差。</p>
+<p>当新信息到达时，跳跃变量可以偏离其先前的条件预测。期望方程要求预测误差的条件均值为零。均衡则限制了该预测误差如何吸纳模型的基本创新。一般求解方法在检验特定的冲击载荷矩阵<span class="citation" data-cites="Sims2002">(<a href="ch06.html#ref-Sims2002" role="doc-biblioref">Sims 2002</a>)</span>时将这两类对象区分开来，从而保留跳跃方程的随机含义。</p>
+<p>标量稳定路径可由消费斜率的二次方程推导。猜测<span class="math inline">\(\widetilde c_t=p\widetilde k_t\)</span>。资源约束意味着<span class="math inline">\(\widetilde k_{t+1}=(R-p)\widetilde k_t\)</span>，因此定义<span class="math inline">\(\lambda=R-p\)</span>。要求下期消费仍位于同一政策上，得到<span class="math inline">\(p\lambda=-qR+(1+q)p\)</span>。代入<span class="math inline">\(p=R-\lambda\)</span>并整理，得到正文特征多项式。两个代数根对应线性系统的两个不变方向。对附近的收敛转移，终端有界性条件选择单位区间中的根。</p>
+<p>稳定根公式来自满足<span class="math inline">\(b=R+1+q\)</span>的二次方程：<span class="math display">\[\lambda_s=\frac{b-\sqrt{b^2-4R}}{2}
+ =\frac{2R}{b+\sqrt{b^2-4R}}.\]</span>。第二种形式使分子分母同乘共轭式，并使用<span class="math inline">\(b^2-(b^2-4R)=4R\)</span>。较小根远小于较大根时，它避免近乎相等的数相减。两个公式表示同一精确根。有限精度下的数值差属于算术问题，解释隐含消费斜率变化前即可检查。</p>
+<p>稳定子空间投影将根的个数转为经济初始条件陈述。设一组基<span class="math inline">\(V_s\)</span>有<span class="math inline">\(n_x\)</span>列，其上方状态块为<span class="math inline">\(S\in\R^{n_x\times n_x}\)</span>。有界初始向量形式为<span class="math inline">\(V_sa\)</span>，继承状态施加<span class="math inline">\(Sa=x_0\)</span>。可逆<span class="math inline">\(S\)</span>给出恰好一个坐标向量与一个跳跃向量。奇异<span class="math inline">\(S\)</span>可能排除部分初始状态，使其他状态具有多个坐标。因此，秩检验在维数计数与实际经济初始条件的存在唯一性之间建立逻辑联系。</p>
+<p>投影可在奇异之前先变得病态。若<span class="math inline">\(S\)</span>具有小奇异值，稳定基或继承状态的小数值扰动可以使<span class="math inline">\(S^{-1}x_0\)</span>大幅改变。根的分离程度与状态投影条件性分别进入；小的投影奇异值放大政策系数敏感性。应报告考虑尺度的条件数诊断，并检查敏感性反映的是经济接近边界，还是可避免的单位问题。重缩放状态可改善算术条件性，不改变不变子空间或经济解。</p>
+<p>技术趋势提供了可容许的非平稳水平，其归一化表示则可以是平稳的。债务状态需要由财政闭合规则来界定其长期行为。在对变换后系统的根进行分类之前，须先行明确这些趋势与终端限制。均衡确定性计算随后为目标经济选出有效路径，而数值容差则记录了单位圆附近的根是如何分类的。</p>
+<h2 id="the-generalized-matrix-pencil"><span class="section-number">6.3</span> 广义矩阵束</h2>
+<p>线性化方程常具有形式<span class="equation-wrap"><span class="math-anchor" id="eq:06-pencil"></span><span class="math display">\[\begin{equation}
+ A\E_ty_{t+1}=By_t+D\varepsilon_t,\tag{6.12}
+\end{equation}\]</span></span>，其中<span class="math inline">\(A\)</span>可能因部分方程为静态而奇异。显式计算<span class="math inline">\(A^{-1}B\)</span>可能失败或放大数值误差。广义舒尔分解变换矩阵对，写为<span class="math inline">\(Q^*AZ=S\)</span>与<span class="math inline">\(Q^*BZ=T\)</span>，其中<span class="math inline">\(Q,Z\)</span>为酉矩阵，<span class="math inline">\(S,T\)</span>为三角矩阵。在该约定下，动态根为<span class="math inline">\(\frac{T_{ii}}{S_{ii}}\)</span>。交换矩阵对顺序会使比率取倒数。</p>
+<p>在所采用的有序矩阵约定下，重新排列稳定块与不稳定块，恢复不变子空间，并求解其投影方程。成熟的 Python 线性代数库可以在保持模型时序不变的情况下完成这些运算。<span class="citation" data-cites="Klein2000">Klein (<a href="ch06.html#ref-Klein2000" role="doc-biblioref">2000</a>)</span>中的分解论证确立了需要哪一个子空间，而在数值程序中将排序判据与有序矩阵相匹配，便可准确选出该子空间。</p>
+<p>验证先将导数与非线性方程比较。恢复政策后，正交残差与三角化残差检验分解；代入原始线性化方程则检验分解在均衡中的使用。</p>
+<p>广义特征值由有序矩阵束确定。对确定性候选<span class="math inline">\(y_t=v\lambda^t\)</span>及方程<span class="math inline">\(Ay_{t+1}=By_t\)</span>，代入得到<span class="math inline">\((\lambda A-B)v=0\)</span>。行列式表示正则时，根因此使<span class="math inline">\(\det(\lambda A-B)=0\)</span>。给定舒尔约定下，变换方程为<span class="math inline">\(S\widetilde y_{t+1}=T\widetilde y_t\)</span>，标量对角关系为<span class="math inline">\(S_{ii}\widetilde y_{i,t+1}=T_{ii}\widetilde y_{it}\)</span>。这解释比率<span class="math inline">\(\frac{T_{ii}}{S_{ii}}\)</span>及零分母处理。交换有序矩阵对时，约定与排序检验须一同改变。</p>
+<p>静态工时方程或定价方程可以在不带有自身未来导数项的情况下决定当期控制变量。它的存在可能使前导矩阵奇异，而整个均衡系统依然可解。广义分解将其一并纳入矩阵束中。若其静态雅可比矩阵非奇异，也可通过代入将其消去。重构该控制变量并比较两种解法，可为这一降维化简提供独立检验。</p>
+<p>理性预期系统中，须将预测误差与基本冲击区分。新信息到来时，跳跃变量可偏离此前条件预测。预测误差相对先前信息的条件均值为零，并受均衡方程限制。基本创新是模型冲击规律规定的外生输入。存在性要求预测误差调整能在可容许子空间内容纳基本冲击载荷。仅作确定性根分类，会遗漏奇异系统中的随机相容性问题；<span class="citation" data-cites="Sims2002">Sims (<a href="ch06.html#ref-Sims2002" role="doc-biblioref">2002</a>)</span>等一般方法明确表述这一问题。</p>
+<p>对于求得的线性政策，可将每个状态基向量代入原始系数方程。由于方程是线性的，这一步即可检验完整的系数矩阵。同时重构被消去的控制变量，并检验其静态限制。此时，政策残差度量了均衡精度，而正交性残差与三角化残差则度量了矩阵分解本身的精度。</p>
+<h2 id="rbc-policies-and-normalized-impulse-responses"><span class="section-number">6.4</span> RBC 政策与归一化脉冲反应</h2>
+<p>RBC 模型中，令当期状态为<span class="math inline">\((\widehat k_t,z_t)\)</span>，猜测<span class="math display">\[\widehat c_t=p_k\widehat k_t+p_z z_t,\qquad
+ \widehat k_{t+1}=g_k\widehat k_t+g_z z_t.\]</span>。方程<a href="ch06.html#eq:06-ll-labor" data-reference-type="eqref" data-reference="eq:06-ll-labor" title="Printed PDF page 84">(6.8)</a>将工时表示为这些状态与消费的线性函数。代入生产与资源约束，将<span class="math inline">\(g_k,g_z\)</span>表示为<span class="math inline">\(p_k,p_z\)</span>的函数。利用<span class="math inline">\(\E_tz_{t+1}=\rho z_t\)</span>，将下期政策代入预期欧拉方程。匹配当期资本与生产率系数，得到消费系数的两条方程。这种替代推导便于小模型计算，也可独立核对舒尔解。</p>
+<p>在各个代数分支中，均衡边界条件选出使内生资本稳定的分支。应核对该分支上的每一项系数限制。纳入生产率之后，<span class="math inline">\(g_k\)</span>与<span class="math inline">\(\rho\)</span>共同进入路径的持续性。二者的相对大小决定了暂时性生产率变动如何累积进资本存量，并随后从反应过程中消退。</p>
+<p>已求解状态系统为<span class="math inline">\(s_{t+1}=Ps_t+Q\epsilon_{t+1}\)</span>、可观测量为<span class="math inline">\(d_t=Hs_t\)</span>时，日期零创新的反应为<span class="math inline">\(HP^hQ\)</span>，期限为<span class="math inline">\(h\)</span>，条件是<span class="math inline">\(s_0=Q\epsilon_0\)</span>且冲击前状态为零。继承的日期零资本没有当期冲击载荷，消费与工时当期反应。一个标准差创新与百分之一生产率创新需要不同缩放，除非冲击标准差恰为百分之一。</p>
+<p>计算示例还包含由定额税融资的政府购买<span class="math inline">\(G_t\)</span>。在此扩展中，将可行性条件替换为<span class="math inline">\(c_t+k_{t+1}+G_t=y_t+(1-\delta)k_t\)</span>，并加入一个马尔可夫对数购买状态。线性资源方程随之增加<span class="math inline">\(-\left(\frac{\bar G}{\bar k}\right)\widehat G_t\)</span>，稳态消费变为<span class="math inline">\(\bar c=\bar y-\delta\bar k-\bar G\)</span>，所有系数均采用这一修正后的稳态。劳动条件与欧拉条件保持原有形式。由此得到的三状态解绘制于图<a href="ch06.html#fig:06-rbc" data-reference-type="ref" data-reference="fig:06-rbc" title="Printed PDF page 91">6.1</a>，并在第<a href="ch15.html#ch:15" data-reference-type="ref" data-reference="ch:15" title="Printed PDF page 247">15</a>章中进一步展开；它将生产率创新与购买创新区分开来，并对二者给出各自的反应。</p>
+<figure id="fig:06-rbc" data-latex-placement="htbp">
+<img src="../../../results/figures/rbc_irf.svg" alt="在劳动内生调整、政府购买由总额税融资的 RBC 模型中，按给定校准计算脉冲响应。左图施加技术创新，右图施加政府购买创新。冲击尺度和参数随计算输出记录，图中展示这组校准下的模拟响应。">
+<figcaption><strong>图 6.1。</strong> 内生劳动、总额税融资购买下的校准 RBC 脉冲反应。左图：技术创新。右图：购买创新。冲击尺度与参数同计算输出一起记录。图中路径为该校准下的模拟反应。</figcaption>
+</figure>
+<p>小型 RBC 经济可由系数匹配直接计算。定义正劳动系数<span class="math inline">\(D=\alpha+\frac{\bar n}{1-\bar n}\)</span>，则工时与产出满足<span class="equation-wrap"><span class="math-anchor" id="eq:06-rev-output-reduction"></span><span class="math display">\[\begin{align}
+ \widehat n_t&amp;=\frac{\alpha\widehat k_t+z_t-\sigma\widehat c_t}{D},\notag\\
+ \widehat y_t&amp;=\left[\alpha+\frac{(1-\alpha)\alpha}{D}\right]\widehat k_t
+ +\left[1+\frac{1-\alpha}{D}\right]z_t
+ -\frac{(1-\alpha)\sigma}{D}\widehat c_t.
+ \tag{6.13}
+\end{align}\]</span></span>。将该产出表达式代入资源约束，并定义<span class="math inline">\(a_k\)</span>、<span class="math inline">\(a_z\)</span>与<span class="math inline">\(b\)</span>，定义式为<span class="math display">\[\begin{align*}
+ a_k&amp;=1-\delta+\frac{\bar y}{\bar k}
+ \left[\alpha+\frac{(1-\alpha)\alpha}{D}\right],\\
+ a_z&amp;=\frac{\bar y}{\bar k}\left[1+\frac{1-\alpha}{D}\right],\\
+ b&amp;=\frac{\bar c}{\bar k}
+ +\frac{\bar y}{\bar k}\frac{(1-\alpha)\sigma}{D}.
+\end{align*}\]</span>。资本规律为<span class="math inline">\(\widehat k_{t+1}=a_k\widehat k_t+a_zz_t-b\widehat c_t\)</span>。系数<span class="math inline">\(b\)</span>同时包含消费直接资源用途与通过劳动产生的产出反应。遗漏第二部分，会在内生工时模型中施加固定工时反应。</p>
+<p>消费系数为<span class="math inline">\(p_k,p_z\)</span>时，定义<span class="math inline">\(g_k=a_k-bp_k\)</span>与<span class="math inline">\(g_z=a_z-bp_z\)</span>。租金回报系数为<span class="math inline">\(r_k=\alpha-1+\frac{(1-\alpha)(\alpha-\sigma p_k)}{D}\)</span>与<span class="math inline">\(r_z=1+\frac{(1-\alpha)(1-\sigma p_z)}{D}\)</span>。下期消费条件均值为<span class="math inline">\(p_k(g_k\widehat k_t+g_zz_t)+p_z\rho z_t\)</span>，下期租金回报条件均值为<span class="math inline">\(r_k(g_k\widehat k_t+g_zz_t)+r_z\rho z_t\)</span>。在欧拉方程中匹配资本与生产率系数，得到<span class="equation-wrap"><span class="math-anchor" id="eq:06-rev-coefficient-system"></span><span class="math display">\[\begin{align}
+ \sigma p_k(g_k-1)&amp;=\beta\bar r\,r_kg_k,\notag\\
+ \sigma[p_kg_z+p_z(\rho-1)]
+ &amp;=\beta\bar r(r_kg_z+r_z\rho).
+ \tag{6.14}
+\end{align}\]</span></span>。这两条非线性代数方程确定候选政策系数。稳定分支满足<span class="math inline">\(|g_k|&lt;1\)</span>及<span class="math inline">\(|\rho|&lt;1\)</span>。选择该分支并验证残差，完成求解。</p>
+<p>财政状态通过资源方程增加一个坐标。对数购买服从自身平稳自回归、由总额税融资时，资本规律的直接载荷为<span class="math inline">\(-\frac{\bar G}{\bar k}\widehat G_t\)</span>。消费可对全部三个状态反应，同样的系数匹配过程产生三条欧拉系数方程。每个稳态份额均须用<span class="math inline">\(\bar c=\bar y-\delta\bar k-\bar G\)</span>重算。在零购买边界<span class="math inline">\(\bar G=0\)</span>，使用水平购买冲击，或省去对数购买测量，配套实现采用这一处理。正基准购买为对数偏离提供参考。</p>
+<p>脉冲反应是采用明确冲击归一化的条件导数。归一化创新方差为一、状态载荷为<span class="math inline">\(Q\)</span>时，对第<span class="math inline">\(j\)</span>列施加单位创新，状态当期影响为<span class="math inline">\(Qe_j\)</span>。期限<span class="math inline">\(h\)</span>的确定性传播为<span class="math inline">\(P^hQe_j\)</span>，可观测反应为<span class="math inline">\(HP^hQe_j\)</span>。若<span class="math inline">\(Q\)</span>已包含创新标准差，这就是一个标准差反应。研究百分之一对数生产率创新时，除以该标准差，再乘以<span class="math inline">\(0.01\)</span>。计算要求尺度为正、线性系数相同；非线性状态依赖反应需要另行定义实验。</p>
+<h2 id="observable-moments-and-approximation-order"><span class="section-number">6.5</span> 可观测矩与近似阶数</h2>
+<p>在参数固定且加性新息均值为零的确定性稳态附近，一阶摄动给出局部边际政策反应，其斜率系数不受冲击方差影响。尽管新息尺度决定了该线性规则下已实现配置的协方差，平均选择与随机均值的偏移仅在二阶及更高阶才会进入。</p>
+<p>对于由风险驱动的福利比较，应采用一致的高阶近似或经过验证的非线性解。<span class="citation" data-cites="SchmittGroheUribe2004">Schmitt-Grohé and Uribe (<a href="ch06.html#ref-SchmittGroheUribe2004" role="doc-biblioref">2004</a>)</span>的二阶方法将所需的均衡项同效用曲率一并保留下来。对于触及借贷边界或离开内点区域的干预，则应求解相应的受约束均衡或全局均衡。如此一来，求解阶数与定义域便同所评估的福利量相匹配。</p>
+<p>在每个候选参数值处，家庭的可行机会与平稳配置都会改变。在评估其似然之前，须重新计算稳态、导数、可容许根以及观测映射。在该均衡设定下，不具备唯一可容许解的候选参数没有定义似然值。追踪解向确定性边界靠近的过程，可以揭示经济运动规律本身的敏感性，这与正则解下似然函数平坦的情形是截然不同的。</p>
+<p>由唯一线性均衡规律识别参数，须规定可观测系统并比较不同参数值下的分布。设解为<span class="math inline">\(s_{t+1}=Ps_t+Q\epsilon_{t+1}\)</span>，研究者观测<span class="math inline">\(d_t=Hs_t+v_t\)</span>。<span class="math inline">\(P,Q,H\)</span>的联合变化可能使两个参数向量具有相同可观测概率规律。均衡确定性在给定参数的模型内选择一条规律；识别询问实测序列分布能否区分不同参数。</p>
+<p><span class="math inline">\(P\)</span>的全部特征值严格位于单位圆内、归一化创新协方差为单位矩阵时，平稳状态协方差满足<span class="math inline">\(\Sigma=P\Sigma P'+QQ'\)</span>。迭代该方程得到<span class="math inline">\(\Sigma=\sum_{j\geq0}P^jQQ'(P')^j\)</span>，明确展示脉冲传播与创新尺度的不同作用。测量误差跨期独立，且独立于状态过程时，观测当期协方差为<span class="math inline">\(H\Sigma H'+\Var(v)\)</span>。相同独立性条件下，正滞后<span class="math inline">\(h\)</span>处为<span class="math inline">\(HP^h\Sigma H'\)</span>。这些公式为估计或模拟恢复提供可复现的总体矩目标。</p>
+<p>在确定性线性系统中，将<span class="math inline">\(H,HP,\ldots,HP^{n_s-1}\)</span>堆叠为可观测性矩阵。若其列满秩，则足够长的无噪声产出历史便能区分不同初始状态。若秩亏缺，则会留下一个在整个历史中都不可见的状态方向。这一重构针对的是给定系数下的状态。结构识别还需要跨不同参数值比较系数系统，因此需要对可观测概率规律作进一步论证。</p>
+<p>冲击识别增加另一层要求。正交创新通过<span class="math inline">\(Q\)</span>进入时，将<span class="math inline">\(Q\)</span>替换为<span class="math inline">\(QU\)</span>，其中<span class="math inline">\(U\)</span>为正交矩阵，会保留<span class="math inline">\(QQ'\)</span>与高斯状态分布。将一列称为技术冲击、另一列称为政策冲击，需要能够区分载荷模式或信息的经济限制。这些限制确立数值协方差分解中各列的因果解释。因此，模型个别脉冲反应所需结构多于无条件协方差。</p>
+<p>形式摄动可用记账参数<span class="math inline">\(\eta\)</span>缩放创新，并在<span class="math inline">\(\eta=0\)</span>附近展开政策。均值为零的光滑模型中，风险在一阶进入实际状态变化，方差通过二阶及更高阶项影响政策常数。在二阶，创新与状态变化的乘积可改变条件均值与随机稳态。因此，一阶协方差带有创新尺度信息，预防性均值调整需要相应高阶方程。</p>
+<p>在小的确定性状态偏离上，将一阶规则代回非线性模型，可以检查导数一致性。长期模拟二阶政策还检验其他性质：一阶状态矩阵稳定后，二次传播项仍须另行评估。这些项可产生爆炸数值路径。高阶模拟须按各项摄动阶数一致传播。在将长期模拟矩用于估计目标前，应检查这些问题。</p>
+<p>当两条政策规则具有几乎相同的一阶反应，而其福利差异主要由风险驱动时，二者比较便取决于高阶项。此时应采用一致的高阶解或全局解重新计算，并直接评估该近似。增加观测值或收紧线性容差改进的是计算的其他环节。唯有让支配目标福利待估量的各项进入解中，才能评估其福利排序。</p>
+<p>在将局部规则用于数据或反事实之前，须在整个访问状态区域内检查可容许性。大冲击可能把局部唯一规则推离正消费定义域，线性工时规则也可能超出时间禀赋。此类违背标定了近似的有效边界，促使改用全局求解器或缩小实验幅度，而非事后强行截断——截断会同时破坏资源平衡与边际条件。</p>
+<p>平稳协方差公式可用有限迭代证明。从<span class="math inline">\(\Sigma=P\Sigma P'+QQ'\)</span>出发，反复将方程代入右侧协方差，得到<span class="math display">\[\Sigma=\sum_{j=0}^{H-1}P^jQQ'(P')^j+P^H\Sigma(P')^H.\]</span>。<span class="math inline">\(P\)</span>的每个特征值均位于单位圆内时，其幂趋零，求和收敛。终端项消失，无穷级数成立。各项半正定，可解释为不同年龄创新的贡献。正滞后<span class="math inline">\(h\)</span>处，未来创新独立性给出<span class="math inline">\(\Cov(s_{t+h},s_t)=P^h\Sigma\)</span>。乘以观测载荷，得到正文可观测协方差。</p>
+<p>对归一化创新作旋转变换，可以保持高斯可观测分布规律不变。对于正交矩阵<span class="math inline">\(U\)</span>，有<span class="math inline">\((QU)(QU)'=QUU'Q'=QQ'\)</span>。多维标准高斯创新在该旋转下分布不变，因此状态与观测的分布均保持不变，而各列脉冲反应则会发生旋转。因此，将其解释为技术扰动或政府扰动，必须依赖结构载荷限制与信息限制。</p>
+<p>一阶确定性等价是关于摄动阶数的陈述。在确定性参考点附近，将非线性期望方程对状态偏离与创新尺度参数<span class="math inline">\(\eta\)</span>联合展开。零均值创新的一阶项期望为零，因此不会线性改变常数政策项。创新实际取值线性改变状态。二次项包含创新方差及其与未来边际效用的协方差，在二阶产生政策常数与随机均值调整。因此，一阶模型协方差提供冲击尺度信息，平均决策效应由上述高阶项产生。</p>
+<p>残差缩放实验须遵循该联合展开。令确定性状态扰动为固定向量的<span class="math inline">\(h\)</span>倍，将未来创新设为零。将正确一阶政策代入二次可微的确定性残差，误差为<span class="math inline">\(h^2\)</span>阶。舍入与求解器误差较小时，将<span class="math inline">\(h\)</span>减半应使主导项约降为四分之一。对预期随机欧拉残差，固定创新方差可能在<span class="math inline">\(h=0\)</span>留下方差阶项。同时使状态与创新幅度趋零，得到相应联合摄动检验。设置须明确实际运行的是哪种实验。</p>
+<p>福利精度可能需要一阶政策没有的项。两个制度具有相同确定性配置与类似线性反应时，效用差可由方差与二阶均值效应决定。仅将一阶配置代入非线性效用，计算部分曲率效应，并遗漏同阶其他项。一致二阶方法或经验证全局解，在目标阶数上评价完整比较。收紧线性代数残差改变算术精度，无法产生缺失经济近似项。</p>
+<p>估计在候选参数间重复这些检查。耐心变化改变稳态回报、份额、导数与稳定根。变化后复用旧线性化，会使似然仍依据前一参数的均衡系数。候选值缺少可容许的选定均衡时，记录经济不可行。有效均衡附近求解或缩放失败时，另行记录数值失败。这些状态区分经济参数域与计算失败。</p>
+<h2 id="numerical-workshop-solve-then-challenge-the-approximation"><span class="section-number">6.6</span> 数值工作坊：先求解，再检验近似</h2>
+<p>为方程<a href="ch06.html#eq:06-production" data-reference-type="eqref" data-reference="eq:06-production" title="Printed PDF page 84">(6.1)</a>至<a href="ch06.html#eq:06-euler" data-reference-type="eqref" data-reference="eq:06-euler" title="Printed PDF page 84">(6.4)</a>建立 Python 残差函数，明确表示期望。求解并验证稳态。解析计算导数或采用受控微分方法，在几个步长上用中心有限差分核对部分元素。通过系数匹配或有序舒尔分解恢复政策，在任意测试状态验证线性均衡残差。</p>
+<p>在确定性导数检验中，将未来创新设为零，并沿微小状态偏离评估非线性的资源、劳动与欧拉残差。将偏离幅度减半，检验在残差二阶可微时正确的一阶规则所隐含的二次方缩放性质。在随机预期欧拉检验中，在控制积分误差与舍入误差的前提下，同步缩放状态偏离与未来创新标准差，并逐步增大扰动幅度，直至二次方缩放在近似容差范围内不再成立。</p>
+<p>将均衡确定性分类、根、投影条件数、非线性残差与冲击约定，同政策系数一起保存。这些诊断说明失败估计候选是经济上不可容许、病态，还是求解不精确，信息多于单一成功标记。</p>
+<p>一份实用的验证文件可以同时保留非线性残差函数、坐标变换、计算出的导数矩阵以及选定的政策规则。在稳态处计算变换后残差的导数，并将选定元素同独立的中心差分作比较。随后在完整状态基上计算线性均衡残差。最后重构正水平值，并在一小组受控状态上评估原始非线性限制。</p>
+<p>验证域应匹配预定用途。内点稳态附近的小波动可以保持在对数与闲暇定义域内。大幅财政收缩、极端生产率抽样，或改变借贷上限的反事实，可能接近局部模型没有的边界。记录这些偏离幅度，在边界重要处比较全局或受约束解。每条测试路径均须验证资源平衡、正消费与时间禀赋。</p>
+<figure id="fig:round2-06" data-latex-placement="tbp">
+<img src="../../../results/figures/local_euler_scaling.svg" alt="解析基准：确定性生产率扰动后，沿线性 RBC 策略计算的精确非线性欧拉残差。虚线为二次缩放参考。">
+<figcaption><strong>图 6.2。</strong> 解析基准：确定性生产率扰动后，沿线性 RBC 政策评估的精确非线性欧拉残差。虚线为二次方缩放参考线。</figcaption>
+</figure>
+<h2 id="further-reading"><span class="section-number">6.7</span> 延伸阅读</h2>
+<p><span class="citation" data-cites="BlanchardKahn1980">Blanchard and Kahn (<a href="ch06.html#ref-BlanchardKahn1980" role="doc-biblioref">1980</a>)</span>发展鞍点路径论证，<span class="citation" data-cites="Klein2000">Klein (<a href="ch06.html#ref-Klein2000" role="doc-biblioref">2000</a>)</span>使用广义舒尔方法，<span class="citation" data-cites="Sims2002">Sims (<a href="ch06.html#ref-Sims2002" role="doc-biblioref">2002</a>)</span>讨论一般线性理性预期系统。<span class="citation" data-cites="SchmittGroheUribe2004">Schmitt-Grohé and Uribe (<a href="ch06.html#ref-SchmittGroheUribe2004" role="doc-biblioref">2004</a>)</span>提高近似阶数。</p>
+<h2 id="exercises:ch06"><span class="section-number">6.8</span> 习题</h2>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 6.1（份额与时序）。</strong></p>
+</div>
+<p><span id="ex:06-1" data-label="ex:06-1"></span><span class="sans-serif">[D] 难度 2</span> 推导方程<a href="ch06.html#eq:06-ll-resource" data-reference-type="eqref" data-reference="eq:06-ll-resource" title="Printed PDF page 84">(6.7)</a>、<a href="ch06.html#eq:06-ll-labor" data-reference-type="eqref" data-reference="eq:06-ll-labor" title="Printed PDF page 84">(6.8)</a>及<a href="ch06.html#eq:06-ll-euler" data-reference-type="eqref" data-reference="eq:06-ll-euler" title="Printed PDF page 84">(6.9)</a>。解释下期回报为何使用<span class="math inline">\(k_{t+1}\)</span>，其系数为何是<span class="math inline">\(\beta\bar r\)</span>。</p>
+<p><a href="../answers/ch06.html#answer:06-1" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 6.2（稳定根）。</strong></p>
+</div>
+<p><span id="ex:06-2" data-label="ex:06-2"></span><span class="sans-serif">[D] 难度 3</span> 对方程<a href="ch06.html#eq:06-saddle" data-reference-type="eqref" data-reference="eq:06-saddle" title="Printed PDF page 86">(6.10)</a>，证明恰有一个根位于<span class="math inline">\((0,1)\)</span>。推导政策斜率，解释偏离该斜率的扰动为何最终在线性近似中发散。</p>
+<p><a href="../answers/ch06.html#answer:06-2" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 6.3（失效的秩条件）。</strong></p>
+</div>
+<p><span id="ex:06-3" data-label="ex:06-3"></span><span class="sans-serif">[I] 难度 2</span> 存在一个预定状态与一个跳跃变量，唯一稳定特征向量为<span class="math inline">\((0,1)'\)</span>。一个稳定根与一个不稳定根，是否意味着每个初始状态均有唯一有界路径？刻画<span class="math inline">\(x_0=0\)</span>与<span class="math inline">\(x_0\neq0\)</span>两种情况。</p>
+<p><a href="../answers/ch06.html#answer:06-3" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 6.4（脉冲反应缩放）。</strong></p>
+</div>
+<p><span id="ex:06-4" data-label="ex:06-4"></span><span class="sans-serif">[D] 难度 2</span> 对<span class="math inline">\(s_{t+1}=Ps_t+Q\epsilon_{t+1}\)</span>与<span class="math inline">\(d_t=Hs_t\)</span>，推导日期零单位创新的当期反应及期限<span class="math inline">\(h\)</span>反应。解释单位归一化创新，与使对数生产率提高<span class="math inline">\(0.01\)</span>的创新有何差别。给出适当的非线性残差核对。</p>
+<p><a href="../answers/ch06.html#answer:06-4" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 6.5（系数匹配）。</strong></p>
+</div>
+<p><span id="ex:06-5" data-label="ex:06-5"></span><span class="sans-serif">[D] 难度 3</span> 从内生工时的线性化方程出发，推导<span class="math inline">\(D,a_k,a_z,b\)</span>及方程<a href="ch06.html#eq:06-rev-coefficient-system" data-reference-type="eqref" data-reference="eq:06-rev-coefficient-system" title="Printed PDF page 91">(6.14)</a>中的两项消费系数限制。解释<span class="math inline">\(b\)</span>中的劳动成分，以及选择稳定分支的条件。</p>
+<p><a href="../answers/ch06.html#answer:06-5" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 6.6（平稳协方差）。</strong></p>
+</div>
+<p><span id="ex:06-6" data-label="ex:06-6"></span><span class="sans-serif">[D] 难度 3</span> 对创新独立、协方差为单位矩阵的稳定状态规律，推导平稳协方差的有限迭代与无穷级数表达式。测量噪声独立时，推导正滞后可观测协方差。解释高斯冲击旋转如何保留可观测规律，并改变个别脉冲反应。</p>
+<p><a href="../answers/ch06.html#answer:06-6" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 6.7（矩阵束约定）。</strong></p>
+</div>
+<p><span id="ex:06-7" data-label="ex:06-7"></span><span class="sans-serif">[D] 难度 2</span> 将确定性模态<span class="math inline">\(y_t=v\lambda^t\)</span>代入<span class="math inline">\(Ay_{t+1}=By_t\)</span>。推导广义特征值方程，以及<span class="math inline">\(Q^*AZ=S\)</span>、<span class="math inline">\(Q^*BZ=T\)</span>约定下的根比率。解释交换矩阵对顺序时，为何须将稳定性分类使用的比率取倒数。</p>
+<p><a href="../answers/ch06.html#answer:06-7" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 6.8（近似与风险尺度）。</strong></p>
+</div>
+<p><span id="ex:06-8" data-label="ex:06-8"></span><span class="sans-serif">[I] 难度 2</span> 光滑均衡残差在一阶政策上评价时，展开为<span class="math inline">\(R(h,\eta)=a h^2+b\eta^2+o(h^2+\eta^2)\)</span>，其中<span class="math inline">\(h\)</span>缩放状态偏离，<span class="math inline">\(\eta\)</span>缩放未来创新标准差。比较仅将<span class="math inline">\(h\)</span>减半与同时将两个尺度减半。解释对验证随机欧拉方程及风险驱动福利比较的含义。</p>
+<p><a href="../answers/ch06.html#answer:06-8" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<p><a href="../answers/ch06.html#answers:ch06">阅读参考答案。</a></p>
+<h2 class="unnumbered" id="bibliography">参考文献</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-BlanchardKahn1980" class="csl-entry" role="listitem">
+Blanchard, Olivier Jean, and Charles M. Kahn. 1980. <span>“The Solution of Linear Difference Models Under Rational Expectations.”</span> <em>Econometrica</em> 48 (5): 1305–11.
+</div>
+<div id="ref-Klein2000" class="csl-entry" role="listitem">
+Klein, Paul. 2000. <span>“Using the Generalized <span>S</span>chur Form to Solve a Multivariate Linear Rational Expectations Model.”</span> <em>Journal of Economic Dynamics and Control</em> 24 (10): 1405–23.
+</div>
+<div id="ref-SchmittGroheUribe2004" class="csl-entry" role="listitem">
+Schmitt-Grohé, Stephanie, and Martín Uribe. 2004. <span>“Solving Dynamic General Equilibrium Models Using a Second-Order Approximation to the Policy Function.”</span> <em>Journal of Economic Dynamics and Control</em> 28 (4): 755–75. <a href="https://doi.org/10.1016/s0165-1889(03)00043-5">https://doi.org/10.1016/s0165-1889(03)00043-5</a>.
+</div>
+<div id="ref-Sims2002" class="csl-entry" role="listitem">
+Sims, Christopher A. 2002. <span>“Solving Linear Rational Expectations Models.”</span> <em>Computational Economics</em> 20 (1–2): 1–20.
+</div>
+</div>
+</article>
+<nav class="page-turns" aria-label="继续阅读"><a rel="prev" href="ch05.html"><span>上一章</span>不确定性与递归宏观经济学</a><a rel="next" href="ch07.html"><span>下一章</span>全局方法与内生网格</a></nav><footer class="reader-footer"><a href="../index.html">全部章节</a><a href="ch06.html#main">返回顶部</a><p>支持中英文与离线阅读。</p><div class="creator-credit"><span class="credit-lead">由</span> <strong>Jiacheng Zheng</strong><span class="credit-suffix"> 制作</span> <a href="https://karcen.github.io/zhengjiacheng.github.io/" target="_blank" rel="noopener"><strong>联系我</strong></a></div></footer></main>
+<aside class="on-this-page" aria-label="本页目录"><h2>本页目录</h2><nav><ol><li class="toc-level-2"><a href="ch06.html#timing-the-steady-state-and-derivative-units">时序、稳态与导数单位</a></li><li class="toc-level-2"><a href="ch06.html#stable-paths-and-the-projection-condition">稳定路径与投影条件</a></li><li class="toc-level-2"><a href="ch06.html#the-generalized-matrix-pencil">广义矩阵束</a></li><li class="toc-level-2"><a href="ch06.html#rbc-policies-and-normalized-impulse-responses">RBC 政策与归一化脉冲反应</a></li><li class="toc-level-2"><a href="ch06.html#observable-moments-and-approximation-order">可观测矩与近似阶数</a></li><li class="toc-level-2"><a href="ch06.html#numerical-workshop-solve-then-challenge-the-approximation">数值工作坊：先求解，再检验近似</a></li><li class="toc-level-2"><a href="ch06.html#further-reading">延伸阅读</a></li><li class="toc-level-2"><a href="ch06.html#exercises:ch06">习题</a></li><li class="toc-level-2"><a href="ch06.html#bibliography">参考文献</a></li></ol></nav></aside></div><p class="visually-hidden" id="reader-status" role="status" aria-live="polite"></p></body></html>

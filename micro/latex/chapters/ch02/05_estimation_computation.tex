@@ -1,0 +1,32 @@
+The canonical run initializes parameters at zero and minimizes the summed negative log likelihood using BFGS with the analytic gradient, an absolute gradient tolerance of \(10^{-6}\), and a limit of 2,000 iterations. BFGS terminates successfully after 12 iterations at a negative log likelihood of 16,597.281940 (0.829864 per person) and a maximum absolute score component of \(8.86\times10^{-7}\).
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Simulated data.} MNL estimates, \(N=20{,}000\), seed 20260831}
+\label{tab:ch02-parameter-estimates}
+\resizebox{\textwidth}{!}{\input{../results/ch02/mnl_parameter_table.tex}}
+\end{table}
+
+The standard errors in \cref{tab:ch02-parameter-estimates} use the inverse observed information. They rely on independent simulated people and a correctly specified MNL likelihood. Chapter~\ref{ch:computation-uncertainty} develops sandwich and resampling alternatives when those conditions are not maintained.
+
+The estimates are close to the known data-generating values in this draw. Recovery checks can expose incorrect signs, indexes, omitted alternatives, and probability denominators. In an observed market, where the true coefficients are unknown, the researcher needs evidence about the specification as well as checks on its implementation.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{../results/ch02/mnl_parameter_recovery.pdf}
+\caption{\textbf{Simulated data.} Parameter recovery, \(N=20{,}000\), seed 20260831. Intervals use the inverse observed information under the maintained MNL specification.}
+\label{fig:ch02-parameter-recovery}
+\end{figure}
+
+To check sensitivity to initialization, the same objective was optimized from four starting values.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Simulated data.} Starting-value audit, \(N=20{,}000\), seed 20260831, gradient tolerance \(10^{-6}\)}
+\label{tab:ch02-multistart}
+\resizebox{\textwidth}{!}{\input{../results/ch02/mnl_multistart_table.tex}}
+\end{table}
+
+All four starts—\((0,0,0,0)\), the data-generating value (available only in a simulation), \((1,-1,0.5,-0.5)\), and \((-2,2,-1,2)\)—converge to the same objective and parameter vector to the reported precision, with equally small score residuals. Although the report records raw optimizer status, iteration counts, objectives, and gradient norms, later chapters introduce inner fixed points and equilibrium constraints where agreement in the outer parameter vector alone no longer suffices.
+
+The retained numerical record binds each result to its seed, sample size, optimizer, tolerance, objective, score residual, and counterfactual settings.\footnote{The canonical MNL-output generator writes the tables, figures, and retained MNL manifest.}

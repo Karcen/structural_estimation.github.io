@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Learn structural macroeconomics through 28 bilingual lessons with model experiments, guided derivations, and calculation feedback.">
+  <title>Structural Estimation in Macroeconomics · Interactive course</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316395A'/%3E%3Cpath d='M6 23V10l6 8 5-12 9 14' fill='none' stroke='%2350B9BD' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../companion/assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="course.css">
+  <script src="../portal/course-preferences.js" data-course="macro"></script>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('macro-course-theme')||'light'}catch(_){}</script>
+  <script defer src="../companion/assets/vendor/katex/katex.min.js"></script>
+  <script defer src="data/book.js"></script>
+  <script defer src="data/book.zh.js"></script>
+  <script defer src="data/experiments.js"></script>
+  <script defer src="data/learning.js"></script>
+  <script defer src="../companion/assets/locale.js"></script>
+  <script defer src="learning.js"></script>
+  <script defer src="course.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#reading-stage">Skip to the text</a>
+  <header class="topbar" id="topbar">
+    <div class="tb-left">
+      <button class="icon-btn icon-button" id="menu-button" type="button" aria-label="Open chapter contents" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <a class="brand" href="#/" aria-label="Structural Estimation in Macroeconomics"><span class="brand-mark" aria-hidden="true"><img src="assets/logow.svg" alt="" width="61" height="20"></span><span class="brand-name">Structural Estimation</span></a>
+      <nav class="top-nav tb-nav" aria-label="Main navigation"><a href="#/">Home</a><a href="#/map">Course map</a><a href="#/labs/persistence">Model laboratory</a><a href="#/reference/notation">Notation</a></nav>
+    </div>
+    <div class="top-actions tb-right"><button class="icon-btn icon-button search-button" id="search-button" type="button" aria-label="Search the course"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg></button><span class="tb-sep" aria-hidden="true"></span><button class="icon-btn icon-button" id="theme-button" type="button" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/></svg></button><a class="language-switch lang-btn" id="language-switch" href="?lang=zh" lang="zh-Hans" hreflang="zh-Hans">EN / ZH</a></div>
+    <div class="read-progress" aria-hidden="true"><span id="read-progress-fill"></span></div>
+  </header>
+  <div class="course-shell" id="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Chapter contents"><div class="sidebar-heading side-head"><h2>Contents</h2><button class="icon-btn icon-button mobile-close" id="menu-close" type="button" aria-label="Close contents">×</button></div><label class="sr-only" for="chapter-filter">Find a chapter</label><input id="chapter-filter" class="chapter-filter" type="search" placeholder="Find a chapter or topic" autocomplete="off"><nav id="chapter-tree" aria-label="Chapters"></nav><div class="sidebar-progress side-foot"><div class="sf-top"><span>Your study progress</span><strong id="progress-count">0 / 28</strong></div><progress id="course-progress" value="0" max="28">0 / 28</progress><a href="#/study">Study notes and progress</a></div><nav class="sidebar-resources" aria-label="Course resources"><a href="#/resources">Python, proofs, and resources</a><a href="../companion/index.html">Manuscript reader</a><a href="../book/Structural_Estimation_in_Macroeconomics.pdf">Book PDF</a><a href="../companion/appendices/credits.html">Credits and source notes</a><button id="top-button" type="button">Back to top</button></nav></aside>
+    <button class="sidebar-backdrop" id="sidebar-backdrop" type="button" aria-label="Close contents" tabindex="-1" hidden></button>
+    <main id="reading-stage" tabindex="-1"><div id="page"><p class="loading">Opening the course…</p></div><footer class="site-footer" id="siteFoot"><div class="creator-credit"><span class="credit-lead">Created by</span> <strong>Jiacheng Zheng</strong><span class="credit-suffix"></span> <span class="sf-dot" aria-hidden="true">·</span> <a href="https://karcen.github.io/zhengjiacheng.github.io/" target="_blank" rel="noopener noreferrer"><strong>Contact me</strong></a></div></footer></main>
+    <aside class="outline" id="course-outline" aria-label="On this page"><div id="outline"></div></aside>
+  </div>
+  <dialog id="search-dialog" class="search-dialog"><form method="dialog" class="search-dialog-head"><label class="sr-only" for="global-search">Search the course</label><input id="global-search" type="search" placeholder="Search a topic, equation, or chapter" autocomplete="off"><button class="icon-button" aria-label="Close search">×</button></form><div id="search-results" class="search-results"></div></dialog>
+  <dialog id="symbols-dialog" class="search-dialog" aria-labelledby="symbols-title"><form method="dialog" class="search-dialog-head"><h2 id="symbols-title">A guide to the notation</h2><button class="icon-button" aria-label="Close symbol guide">×</button></form><div class="symbol-content"><p>These entries give the book's default notation. Each model defines its own objects before use.</p><dl class="symbol-list"><dt><span class="math inline">\beta</span></dt><dd><strong>Discount factor.</strong> The weight on next period's utility or continuation value. Its period matches the decision dates in the model.</dd><dt><span class="math inline">\theta</span></dt><dd><strong>Parameter vector.</strong> The preferences, technology, policy, and statistical coefficients specified for the estimation problem.</dd><dt><span class="math inline">\E_t</span></dt><dd><strong>Conditional expectation.</strong> An expectation using the agent's information at date <span class="math inline">t</span>.</dd><dt><span class="math inline">\mu_t</span></dt><dd><strong>Population distribution.</strong> The measure of households or firms over their states at the declared decision date.</dd><dt><span class="math inline">P_{ij}</span></dt><dd><strong>Transition probability.</strong> The probability of next state <span class="math inline">j</span> conditional on current state <span class="math inline">i</span>. Rows sum to one.</dd><dt><span class="math inline">J_{t,s}</span></dt><dd><strong>Sequence derivative.</strong> The response of an outcome dated <span class="math inline">t</span> to an input dated <span class="math inline">s</span>.</dd></dl><a href="#/reference/notation" id="full-notation-link">Open the complete notation table</a></div></dialog>
+  <div id="course-status" class="sr-only" aria-live="polite" role="status"></div>
+  <noscript><p class="no-script">Open the <a href="../companion/index.html">complete manuscript reader</a> for chapters and worked answers.</p></noscript>
+</body>
+</html>

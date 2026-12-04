@@ -1,0 +1,94 @@
+\section{Chapter 15: An estimated real business cycle model}\label{answers:ch15}
+\begin{referenceanswer}{15.1}
+For a stationary interior allocation with positive consumption and hours in $(0,1)$, constant consumption in the Euler equation implies $\bar r=\beta^{-1}-1+\delta$. Since $\bar r=\alpha(\frac{\bar k}{\bar l})^{\alpha-1}$, inversion gives the capital-hours ratio. Production then gives $\bar y$ and accumulation gives $\bar i=\delta\bar k$. Resources yield $\bar c=(1-s_G)\bar y-\delta\bar k$. Labor optimality gives $\psi=\frac{\bar w(1-\bar l)}{\bar c^\sigma}$, with $\bar w=\frac{(1-\alpha)\bar y}{\bar l}$. Since $\frac{\bar k}{\bar y}=\frac{\alpha}{\bar r}$, positive consumption requires $s_G<1-\frac{\delta\alpha}{\bar r}$. For every admissible $\sigma$, the displayed formula chooses a corresponding $\psi$ that matches the same hours. Additional dynamic or external evidence is needed to distinguish them.
+
+The sequence of inversions avoids an unnecessary nonlinear steady-state solver. The Euler equation determines the required rental payment, the production marginal product determines capital per hour, and the target hours scales the levels. Replacement investment and government purchases then determine the consumption share. The leisure weight is the final residual parameter needed to match the chosen hours target.
+
+The consumption feasibility bound is strict because logarithmic deviations and marginal utility require positive reference consumption. A candidate spending share at or above the bound cannot be used in this interior local solution. The condition also depends on depreciation and the required rental return through replacement investment. A share below one can still be infeasible when investment absorbs the remaining private resources.
+
+Matching hours is a conditional calibration relationship. A different curvature can be accompanied by a different leisure weight to preserve the same steady hours. The dynamic labor and Euler equations then change because curvature affects marginal utility across dates and the response of hours to consumption. Joint fluctuations or external behavioral evidence can discipline those differences. 
+
+\end{referenceanswer}
+\begin{referenceanswer}{15.2}
+Log differentiating $\frac{\psi c^\sigma}{1-l}=w$ gives $\sigma\widehat c+[\frac{\bar l}{1-\bar l}]\widehat l=\widehat w$. Marginal-product wages imply $\widehat w=z+\alpha\widehat k-\alpha\widehat l$. Rearranging yields the hours formula and substituting in production gives the output formula. Linearizing the Euler condition around $\beta(\bar r+1-\delta)=1$ gives $\sigma(\E_t\widehat c_{t+1}-\widehat c_t)=\beta\bar r\E_t\widehat r_{t+1}$. Since $\widehat r_{t+1}=z_{t+1}+(\alpha-1)\widehat k_{t+1}+(1-\alpha)\widehat l_{t+1}$ and $\beta\bar r=\chi$, the result follows. The marginal rental payment is only one part of the gross return, explaining its coefficient. Capital chosen at $t$ becomes the predetermined input available in production at $t+1$.
+
+The log differential of leisure is scaled by the reference time allocation because the positive quantity is one minus hours. Its derivative with respect to hours is negative, and its movement in the marginal-disutility condition appears with the positive coefficient shown in the equation. Replacing that coefficient by a freely chosen Frisch inverse would change the preference specification unless the relationship were derived explicitly.
+
+The Euler return includes the constant undepreciated-capital payoff. Only the rental payment varies to first order, so its log change is weighted by the steady rental contribution to the gross return. A one-percent change in a small rental payment is a smaller percentage change in the total payoff. This accounts for the coefficient without relying on a software timing convention.
+
+Current saving determines the capital stock used by firms next period. When expectations of the next rental payment are formed, the next productivity innovation is unknown and next capital is already a choice made at the current date. Keeping those information roles explicit gives the correct consumption-growth restriction and transition matrix. A contemporaneous capital shock loading would describe a different timing experiment.
+
+\end{referenceanswer}
+\begin{referenceanswer}{15.3}
+Use the zero-purchases, full-depreciation, log-utility benchmark with exogenous Markov productivity. There is no log fiscal measurement or fiscal shock parameter in this experiment. The saving and consumption shares sum to one, satisfying resources. Substituting $c=(1-\alpha\beta)y$ into $\frac{\psi c}{1-l}=\frac{(1-\alpha)y}{l}$ gives the stated hours. For the Euler equation, $\frac1{c_t}=\beta\E_t\left[\frac{\alpha y_{t+1}}{k_{t+1}c_{t+1}}\right]=\frac{\beta\alpha}{k_{t+1}(1-\alpha\beta)}$, since $\frac{y_{t+1}}{c_{t+1}}=\frac{1}{1-\alpha\beta}$ in every state. Using $k_{t+1}=\alpha\beta y_t$ gives $\frac1{c_t}$ exactly. The log-capital law is $\log k_{t+1}=\log(\alpha\beta)+(1-\alpha)\log\bar l+z_t+\alpha\log k_t$. With $z_{t+1}=\rho_z z_t+s_z\varepsilon_{t+1}$, the state transition has eigenvalues $\alpha$ and $\rho_z$. Capital persistence and exogenous productivity persistence are therefore distinct.
+
+The exact saving share is valid state by state and does not require Gaussian productivity. The expectation in the Euler equation disappears because the future output-consumption ratio is constant at every admissible future state. This feature makes the benchmark particularly useful for checking numerical integration and policy coefficients independently of the shock quadrature used by a general solver.
+
+The capital transition has one endogenous propagation root from the production elasticity and one exogenous persistence root from technology. Their separate values can generate similar observed output persistence in a restricted sample, illustrating the need to distinguish propagation from shock dynamics in estimation. Constant hours in this special case is an exact implication of its preference and depreciation combination. Partial depreciation changes the resource and return terms and gives a different hours problem.
+
+
+
+\end{referenceanswer}
+\begin{referenceanswer}{15.4}
+Let $s_t=(x_t',x_{t-1}')'$. Then $s_{t+1}=\left(\begin{smallmatrix}A&0\\I&0\end{smallmatrix}\right)s_t+\left(\begin{smallmatrix}B\\0\end{smallmatrix}\right)\varepsilon_{t+1}$ and growth is $\mu+(H,-H)s_t$. If observed log levels additionally contain iid errors $\nu_t$ with covariance $R$, their growth errors are $\nu_t-\nu_{t-1}$. They have variance $2R$, lag-one covariance $-R$, and zero covariance at more distant lags. Treating these growth errors as iid changes the observation law. One can augment the state with the level-error component or use a formulation that handles the induced dependence explicitly.
+
+The augmented initial covariance needs both contemporaneous and lagged state covariance. Under stationarity, the diagonal blocks equal the stationary state covariance and the off-diagonal block is its one-period cross-covariance. Drawing the two blocks independently would give a wrong initial growth variance. The mean growth term is a deterministic measurement component and should be estimated or fixed under the declared sample construction.
+
+An independent growth-error teaching specification defines its own observation law. The differenced-level specification uses the augmented current and lagged level errors just derived.
+
+The observation type also affects identification. Growth removes a fixed level intercept and emphasizes changes in the state. A likelihood fitted to growth therefore has a different information boundary from one fitted to exact log levels. Its coefficients and initial conditions must be constructed for that measurement before the resulting shock estimates are interpreted.
+
+\end{referenceanswer}
+
+\begin{referenceanswer}{15.5}
+At fixed preferences and capital technology, the stationary Euler condition fixes the rental payment and hence $Q=\frac{\bar k}{\bar l}$. Let $p=Q^\alpha$ be output per hour. Then $\bar y=p\bar l$, the wage is $(1-\alpha)p$, and consumption is $\bar c=\chi_c p\bar l$. The labor condition becomes
+\[
+ \frac{\psi(\chi_c p\bar l)^\sigma}{1-\bar l}=(1-\alpha)p.
+\]
+For positive curvature and a feasible consumption share, its left side is strictly increasing in hours on $(0,1)$. It therefore defines a locally unique interior hours choice when the equation has an admissible solution.
+
+Take logs and differentiate with respect to the spending share. Since $d\chi_c=-ds_G$ and $p$ is fixed,
+\[
+ -\frac{\sigma}{\chi_c}ds_G+
+ \left(\frac{\sigma}{\bar l}+\frac{1}{1-\bar l}\right)d\bar l=0.
+\]
+Thus $\frac{d\bar l}{ds_G}=\frac{\frac{\sigma}{\chi_c}}{\frac{\sigma}{\bar l}+\frac1{1-\bar l}}>0$. Higher absorption lowers private resources and induces more hours under these preferences and lump-sum finance. Consumption still falls, since its share decline outweighs the proportional hours increase.
+
+Retargeting hours would select a new leisure weight to force the same reference time allocation after the spending change. That calculation changes household preferences across regimes. The fixed-preference counterfactual holds the original leisure weight and solves the equation above for new hours. Both exercises can be computed, and their economic questions differ. The derivative here is a steady-state comparison, so a transitional multiplier additionally needs the announcement path and capital adjustment dynamics.
+\end{referenceanswer}
+\begin{referenceanswer}{15.6}
+The labor equation gives $D_l\widehat l_t=(\alpha e_k+e_z-\sigma f)x_t$, hence the stated row $h(f)$. Production gives $j(f)=\alpha e_k+e_z+(1-\alpha)h(f)$. Divide linearized resources by reference capital to get $a_k(f)=(1-\delta)e_k+\frac{\bar y}{\bar k}j(f)-\frac{\bar c}{\bar k}f-\frac{\bar G}{\bar k}e_g$. Stacking this row with the two exogenous persistence rows gives the three-by-three transition matrix.
+
+The rental-rate row is $r_f=(\alpha-1)e_k+e_z+(1-\alpha)h(f)$. Conditional expectations of next consumption and the next rental rate are $fAx_t$ and $r_fAx_t$. Substitution in the Euler equation gives $\sigma(fA-f)-\chi r_fA=0$, a row with three entries. Setting every coefficient to zero enforces the equation for every current state in the linear approximation.
+
+For two independent standardized shocks the loading matrix is
+\[
+ B=\begin{pmatrix}0&0\\s_z&0\\0&s_g\end{pmatrix}.
+\]
+A persistence change alters the exogenous transition rows and the expected future incentives in the coefficient equation. The policy row must be resolved, followed by its hours, output, capital, measurement, and stationary-covariance objects. At fixed economic structure and persistence, changing only innovation scales leaves first-order policy coefficients unchanged under certainty equivalence and changes the loading and covariance. A program may resolve the system for uniformity, and the resulting coefficients should reflect this analytic independence. Numerical residuals, stability, and density checks then refer to the complete candidate observation law.
+\end{referenceanswer}
+\begin{referenceanswer}{15.7}
+For stable $A$ and independent structural shocks, each shock column gives a unique solution $P_j=\sum_{h\geq0}A^hb_jb_j'(A^h)'$. Sum the Lyapunov equations over shocks. The resulting matrix satisfies $\sum_jP_j=A(\sum_jP_j)A'+\sum_jb_jb_j'$. Since $BB'=\sum_jb_jb_j'$ and the complete equation has a unique solution, $P=\sum_jP_j$.
+
+For scalar latent output loading $z_y$, shock contribution $j$ is $v_j=z_yP_jz_y'$. The latent variance is $\sum_jv_j$, so its structural shares are $\frac{v_j}{\sum_kv_k}$ when the denominator is positive. Recorded output adds independent measurement variance $r_y$, and its shares are $\frac{v_j}{\sum_kv_k+r_y}$. Measurement noise has the remaining share $\frac{r_y}{\sum_kv_k+r_y}$. The structural shares then sum to less than one when measurement variance is positive.
+
+From a known initial state, forecast covariance is the accumulated contribution of future innovation loadings over the stated horizon. With an imperfectly observed current state, the filtered covariance contributes an additional propagated term. It represents uncertainty about inherited capital and shocks already realized, and has a different information origin from future innovations. A complete forecast decomposition should retain this term separately.
+
+For correlated structural shocks, retain cross terms and specify an allocation convention for named shock shares. Reordering already independent columns only relabels their contributions, and rotating correlated disturbances can change their economic interpretation. This premise belongs with the variance-share definition.
+\end{referenceanswer}
+\begin{referenceanswer}{15.8}
+For a first-order response with a nonzero purchases response and common price and time units, log responses give level changes $\Delta y_h\simeq\bar y a_h$ and $\Delta G_h\simeq\bar Gg_h$. The horizon-specific goods-unit multiplier is therefore $M_h=\frac{\bar y}{\bar G}\frac{a_h}{g_h}$ when the purchases response is nonzero. The log-response ratio alone is an elasticity. Multiplying by the reference output-purchases ratio converts it to goods units under the common price and time convention.
+
+For nonnegative declared discount weights $d_h$ over horizons zero through $H$, a nonzero cumulative denominator and the same valuation convention for output and purchases define the cumulative multiplier as
+\[
+ M_{0:H}=\frac{\sum_{h=0}^Hd_h\bar y a_h}
+ {\sum_{h=0}^Hd_h\bar G g_h}.
+\]
+ Equal weights define an undiscounted cumulative ratio; a present-value comparison uses its declared discount factors. It is a ratio of cumulative level changes and generally differs from an average of the separate horizon multipliers.
+
+Multiplying the same linear structural shock by a common nonzero constant scales every output and purchases response by that constant and cancels in either ratio. Changing the shock type, expected duration, or policy rule need not preserve the ratio because it changes the response paths. A one-standard-deviation normalization can change with the estimated innovation scale, so its comparison should keep the economic shock definition explicit.
+
+If purchases are close to zero at one horizon, a small absolute denominator error can produce a large ratio error. Accurately computed paths can therefore produce an imprecise ratio at that horizon. Report the paths and denominator alongside the ratio and choose a cumulative target when it matches the intended policy question. For a large permanent reform, recompute the reference equilibrium and the associated policy path.
+\end{referenceanswer}
+
+\answerexerciseslink{15}

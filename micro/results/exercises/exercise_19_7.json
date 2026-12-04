@@ -1,0 +1,104 @@
+{
+  "adaptation": "Deterministic five-state productivity chain; the AR(1) is mapped to the nearest grid value and exit is probabilistic by state. No random draw is sampled, so the seed is recorded but unused.",
+  "entry_distribution": [
+    0.4,
+    0.3,
+    0.2,
+    0.1,
+    0.0
+  ],
+  "entry_mass": 1.0,
+  "entry_minus_exit_mass": 2.220446049250313e-16,
+  "eta_probability": [
+    0.25,
+    0.5,
+    0.25
+  ],
+  "eta_support": [
+    -1.0,
+    0.0,
+    1.0
+  ],
+  "exercise": "19.7",
+  "exit_probability": [
+    0.3,
+    0.15,
+    0.05,
+    0.01,
+    0.005
+  ],
+  "high_exit_increment": 0.1,
+  "high_exit_states": [
+    -2,
+    -1
+  ],
+  "mass_balance_residual": 4.440892098500626e-16,
+  "mean_productivity_pre_exit": -0.03579266274252857,
+  "mean_productivity_survivors": 0.06529905722560068,
+  "mean_productivity_survivors_high_exit": 0.13997038192174735,
+  "omega_grid": [
+    -2.0,
+    -1.0,
+    0.0,
+    1.0,
+    2.0
+  ],
+  "persistence": 0.7,
+  "runtime_seconds": 0.0001214159419760108,
+  "seed": 20261901,
+  "stationary_mass_high_exit": [
+    0.8961438485202585,
+    1.9291854466251723,
+    2.681674735093284,
+    2.1603685243920863,
+    0.7117353874037158
+  ],
+  "stationary_mass_pre_exit": [
+    1.2042194757143982,
+    2.79285208218531,
+    3.7238447610800587,
+    2.88601117846178,
+    0.950799023852633
+  ],
+  "survivor_mass": 10.557726521294178,
+  "survivor_mass_high_exit": 7.3791079420345165,
+  "survivor_mean_productivity_change": 0.07467132469614667,
+  "total_pre_exit_mass": 11.55772652129418,
+  "transition": [
+    [
+      0.25,
+      0.5,
+      0.25,
+      0.0,
+      0.0
+    ],
+    [
+      0.25,
+      0.5,
+      0.25,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.25,
+      0.5,
+      0.25,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.25,
+      0.5,
+      0.25
+    ],
+    [
+      0.0,
+      0.0,
+      0.25,
+      0.5,
+      0.25
+    ]
+  ]
+}

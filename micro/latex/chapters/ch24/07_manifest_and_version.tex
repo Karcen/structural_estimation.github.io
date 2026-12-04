@@ -1,0 +1,73 @@
+\section{Versioned delivery and independent verification}
+\label{sec:ch27-manifest-version}
+\label{sec:ch27-journal-standards}
+\label{sec:ch27-what-established}
+
+A saved FRED CSV fixes one input vintage, and a code version fixes its transformation and likelihood. A manifest connects those versions to the resulting estimates and figure data. File hashes check identity; version control explains changes. Both are needed when a later run differs from the archived output.
+
+A manifest\idx{manifest} is a machine-readable record of the SHA-256 hash of each output file alongside
+the code version and configuration that produced it. When the build system runs, it computes
+the hash of each output file after producing it and compares the hash to the stored value
+in the manifest. A mismatch can reflect changed code, inputs, settings, random draws, metadata, or platform-dependent output. Record which form of reproducibility is being checked. Investigate the differing fields before accepting or rejecting the run.
+
+The manifest generator computes complete digests from the declared output files. This method schematic takes the output paths as command-line arguments; the executed build additionally supplies the source, configuration, and input records.
+
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small,breaklines=true,frame=none]
+import datetime, hashlib, json, pathlib, sys
+
+outputs = {}
+for name in sys.argv[1:]:
+    path = pathlib.Path(name)
+    outputs[name] = {
+        "sha256": hashlib.sha256(path.read_bytes()).hexdigest()
+    }
+manifest = {
+    "generated_at": datetime.datetime.now(
+        datetime.timezone.utc).isoformat(),
+    "outputs": outputs
+}
+pathlib.Path("manifest.json").write_text(
+    json.dumps(manifest, indent=2))
+\end{lstlisting}
+
+The manifest should be generated automatically at the end of each build run, archived with
+the replication package, and checked against the submitted outputs as the last step before
+submission. A build system rule that verifies the manifest halts with an error if any output hash
+does not match the stored value. That prevents the common failure of submitting
+a replication package whose outputs were produced by a different version of the code than
+the one submitted.
+
+Track every code change in a Git repository with a commit message that explains it.
+Messages such as ``fix'' or ``update'' do not explain what changed. The message
+``fix sign error in Bellman operator (was subtracting instead of adding EV)'' identifies
+the correction and its reason. A replicator who obtains different results can then
+search the commit history for changes that might explain the discrepancy.
+
+Separate logical changes let a replicator distinguish cleaning, model and figure revisions. Submission and replication-release tags recover the code associated with each manuscript version. A \texttt{.gitignore} keeps raw data, regenerable intermediates and caches outside the code history; expensive checkpoints belong in DVC or a dedicated archive with their own recorded versions.
+
+Code that runs correctly on one machine may fail on another if the software environment
+differs. Pinning the environment is a technical requirement for reproducibility across
+machines.
+
+For Python projects, a conda environment file or a pip requirements file
+with exact package versions is the minimum. An exact pin such as \codepath{numpy==1.24.3} selects one version. A range such as \codepath{numpy>=1.20} admits several versions. A version range is a reproducibility risk: a replicator who
+installs the package six months later may get a different version with different behavior.
+
+For projects that use compiled code (Fortran, C, Julia), the environment file should also
+specify the compiler version and the relevant library versions (LAPACK, BLAS, MKL). Results
+from numerical codes can differ across compiler versions due to differences in floating-point
+optimization.
+
+A Docker image provides a reproducible software environment across operating systems. A
+\texttt{Dockerfile} that specifies the base operating system, the language runtime version,
+and the exact package versions improves environment portability when image digests, dependencies, and architecture are recorded. Record immutable image digests, external dependencies, and hardware-sensitive numerical settings. Section~\ref{sec:ch27-exercises-notes} explains why acceptance should declare byte identity or numerical tolerances.
+
+For most projects, provide a conda environment file
+with exact versions as the baseline, and provide a \texttt{Dockerfile} if the project uses
+compiled numerical code or if the journal or data editor requires it.
+
+The manifest records output hashes. Data provenance records raw data hashes (Section
+\ref{sec:ch27-data-provenance}). Together, these two records let a replicator
+verify that the raw data they obtained matches the data used in the analysis, by
+comparing the SHA-256 hash of the raw file to the stored hash. They also verify that the
+outputs they produce match the published outputs, by comparing to the manifest. Matching hashes verify file identity for the recorded inputs and outputs. The dependency graph and executed run record establish how those files enter the calculation. When the raw-data hashes differ and the output hashes match, different input files have produced identical recorded outputs. Check file content, dependency use, and metadata before drawing a robustness conclusion. Identical outputs alone do not establish robustness to the revised input.

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Structural Estimation in Microeconomics — Interactive Course</title>
+<meta name="description" content="An interactive, bilingual learning companion to the graduate textbook Structural Estimation in Microeconomics, covering identification, computation, and counterfactual analysis.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2333638f'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='17' fill='white' text-anchor='middle'%3E%E2%84%AC%3C/text%3E%3C/svg%3E">
+<script src="js/portal-preferences.js" data-course="micro"></script>
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/calculator.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<!-- ===== top bar ===== -->
+<header id="topbar">
+  <div class="tb-left">
+    <button id="btnSidebar" class="icon-btn" aria-label="Toggle contents" title="Contents"></button>
+    <a href="#/" class="brand" id="brand" aria-label="Structural Estimation in Microeconomics">
+      <span class="brand-mark"><img src="assets/logow.svg" alt="" width="61" height="20"></span>
+      <span class="brand-name" id="brandName">Structural Estimation in Microeconomics</span>
+    </a>
+    <nav class="tb-nav" id="topNav" aria-label="Main"></nav>
+  </div>
+  <div class="tb-right">
+    <button id="btnSearch" class="icon-btn" aria-label="Search"></button>
+    <span class="tb-sep" aria-hidden="true"></span>
+    <button id="btnTheme" class="icon-btn" aria-label="Theme"></button>
+    <button id="btnLang" class="lang-btn" aria-label="Language">EN / ZH</button>
+  </div>
+  <div id="readbar" class="readbar" aria-hidden="true"><i id="readbarFill"></i></div>
+</header>
+
+<div id="shell">
+  <!-- ===== left chapter navigation ===== -->
+  <aside id="sidebar" aria-label="Chapter navigation">
+    <div id="sideHead" class="side-head"></div>
+    <nav id="sideTree" class="side-tree"></nav>
+    <div id="sideFoot" class="side-foot"></div>
+  </aside>
+  <div id="backdrop" class="backdrop"></div>
+
+  <!-- ===== main stage ===== -->
+  <main id="stage" tabindex="-1">
+    <div id="page"></div>
+    <!-- text is filled by refreshChrome() in js/app.js so the credit follows the
+         language toggle like the rest of the chrome (keys: foot.by, foot.contact) -->
+    <footer id="siteFoot">
+      <span id="sfBy">Created by <b>Jiacheng Zheng</b></span>
+      <span class="sf-dot" aria-hidden="true">·</span>
+      <a id="sfContact" href="https://karcen.github.io/zhengjiacheng.github.io/" target="_blank" rel="noopener noreferrer">Contact</a>
+    </footer>
+  </main>
+
+  <!-- ===== right in-article outline ===== -->
+  <aside id="outline" aria-label="Section outline"><div id="outlineBox"></div></aside>
+</div>
+
+<!-- overlays -->
+<div id="searchOverlay" class="overlay" hidden>
+  <div class="overlay-card" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="ov-head">
+      <input id="searchInput" aria-label="Search course" type="search" autocomplete="off" placeholder="">
+      <button id="searchClose" class="icon-btn"></button>
+    </div>
+    <div id="searchResults" class="search-results"></div>
+  </div>
+</div>
+<div id="termPop" class="term-pop" hidden></div>
+
+<script src="assets/vendor/katex/katex.min.js"></script>
+<script src="js/i18n.js"></script>
+<script src="data/translations.js"></script>
+<script src="data/credits.js"></script>
+<script src="data/resources.js"></script>
+<script src="data/chapters.js"></script>
+<script src="data/reproducibility.js"></script>
+<script src="data/symbols.js"></script>
+<!-- content data: parts load in dependency order.
+     p4 defines SE_P['06'], p4_2 appends its continuation; p7 defines SE_P['25'],
+     p7b appends. Swapping either pair loses the continuation sections. -->
+<script src="data/p1.js"></script>
+<script src="data/p2.js"></script>
+<script src="data/p3a.js"></script>
+<script src="data/c07.js"></script>
+<script src="data/c08.js"></script>
+<script src="data/c09.js"></script>
+<script src="data/c10.js"></script>
+<script src="data/c11.js"></script>
+<script src="data/c12.js"></script>
+<script src="data/c13.js"></script>
+<script src="data/c14.js"></script>
+<script src="data/c17.js"></script>
+<script src="data/c18.js"></script>
+<script src="data/c19.js"></script>
+<script src="data/c22.js"></script>
+<script src="data/c24.js"></script>
+<script src="data/c26.js"></script>
+<script src="data/c27.js"></script>
+<script src="data/p4.js"></script>
+<script src="data/p4_2.js"></script>
+<script src="data/p5b.js"></script>
+<script src="data/p5c.js"></script>
+<script src="data/p7.js"></script>
+<script src="data/p7b.js"></script>
+<script src="data/p20.js"></script>
+<script src="data/p21.js"></script>
+<script src="data/p23.js"></script>
+<script src="data/revision.js"></script>
+<script src="data/science.js"></script>
+<script src="data/narrative.js"></script>
+<script src="data/revision_01_09.js"></script>
+<script src="data/revision_10_18.js"></script>
+<script src="data/revision_19_27.js"></script>
+<script src="data/exercises.js"></script>
+<script src="data/figure_lessons.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/visualizations.js"></script>
+<script src="js/interactions.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/search.js"></script>
+<script src="js/calculator.js"></script>
+<script src="js/scenarios.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

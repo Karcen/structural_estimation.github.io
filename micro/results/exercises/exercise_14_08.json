@@ -1,0 +1,39 @@
+{
+  "baseline_multiplier": 1.0,
+  "exercise": "14.8",
+  "replacement_rate_elasticity": -0.8981795876491772,
+  "scenarios": {
+    "0.75": {
+      "log_replacement_rate_change": 0.27626448381858687,
+      "mean_mileage": 117607.76992928139,
+      "mileage_change": -29351.068844224836,
+      "replacement_rate": 0.016275975128940287,
+      "replacement_rate_ratio": 1.3181964595596045
+    },
+    "0.90": {
+      "log_replacement_rate_change": 0.09463266450805022,
+      "mean_mileage": 135840.6588129458,
+      "mileage_change": -11118.179960560432,
+      "replacement_rate": 0.01357267095958703,
+      "replacement_rate_ratio": 1.0992549855819285
+    }
+  },
+  "source": "retained results/ch14 tables; no simulation",
+  "state0": {
+    "absolute_difference": 1.457725016251743e-07,
+    "empirical_frequency": 0.0,
+    "fitted_probability": 5.795887707804592e-05,
+    "observations": 202,
+    "recorded_replacement_cost": 9.755719,
+    "replacement_cost_from_log_odds": 9.755718854227498
+  },
+  "support": {
+    "empirical_replacement_rate": 0.007356547327121138,
+    "fitted_replacement_rate": 0.0074891605059123675,
+    "observations_in_those_states": 14,
+    "states_with_fewer_than_five_observations": 18,
+    "total_observations": 8156,
+    "unvisited_states": 12,
+    "zero_frequency_states": 40
+  }
+}

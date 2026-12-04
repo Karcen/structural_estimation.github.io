@@ -1,0 +1,132 @@
+\documentclass[
+  11pt,
+  paper=155mm:235mm,
+  twoside,
+  open=right,
+  cleardoublepage=empty,
+  headings=normal,
+  bibliography=totoc,
+  numbers=noenddot,
+  DIV=12,
+  BCOR=4mm
+]{scrbook}
+
+\usepackage{structest}
+\input{metadata.tex}
+
+\graphicspath{
+  {figures/}
+  {../results/ch01/}
+  {../results/ch02/}
+  {../results/ch14/}
+  {../results/ch15/}
+  {../results/ch16/}
+  {../results/ch17/}
+  {../results/ch22/}
+  {../results/shared/}
+}
+
+\hypersetup{
+  pdftitle={\SEBookTitle},
+  pdfauthor={\SEBookAuthor},
+  pdfsubject={Structural estimation in microeconomics},
+  pdfkeywords={microeconomics, structural econometrics, identification, computation,
+    counterfactual analysis, discrete choice}
+}
+
+\begin{document}
+
+\frontmatter
+\pagestyle{plain}
+
+\input{frontmatter/half_title.tex}
+\cleardoublepage
+
+\input{frontmatter/title_page.tex}
+\clearpage
+\input{frontmatter/copyright.tex}
+\cleardoublepage
+
+\input{frontmatter/partridge_methodological_note.tex}
+
+\tableofcontents
+\cleardoublepage
+
+\input{frontmatter/preface.tex}
+\cleardoublepage
+
+\input{frontmatter/acknowledgments.tex}
+\cleardoublepage
+
+\input{frontmatter/how_to_use.tex}
+\cleardoublepage
+
+\input{frontmatter/companion_repository_generated.tex}
+\cleardoublepage
+
+\input{frontmatter/what_is_structural_model.tex}
+
+\input{frontmatter/how_estimation_fits_together.tex}
+
+\input{frontmatter/notation_and_conventions.tex}
+\cleardoublepage
+
+\mainmatter
+\pagestyle{scrheadings}
+
+\part{Foundations of structural modeling}
+\input{chapters/ch01/main.tex}
+\input{chapters/ch02/main.tex}
+
+\part{Identification, estimation, computation, and assessment}
+\input{chapters/ch03/main.tex}
+\input{chapters/ch04/main.tex}
+\input{chapters/ch05/main.tex}
+\input{chapters/ch06/main.tex}
+
+\part{Static markets and strategic behavior}
+\input{chapters/ch07/main.tex}
+\input{chapters/ch08/main.tex}
+\input{chapters/ch09/main.tex}
+
+\part{Single-agent dynamic models}
+\input{chapters/ch10/main.tex}
+\input{chapters/ch11/main.tex}
+\input{chapters/ch12/main.tex}
+\input{chapters/ch13/main.tex}
+\input{chapters/ch14/main.tex}
+
+\part{Industry dynamics, dynamic games, and multiplicity}
+\input{chapters/ch15/main.tex}
+\input{chapters/ch16/main.tex}
+\input{chapters/ch17/main.tex}
+
+\part{Optional bridges to aggregate structural estimation}
+\input{chapters/ch18/main.tex}
+\input{chapters/ch19/main.tex}
+\input{chapters/ch20/main.tex}
+\input{chapters/ch21/main.tex}
+
+\part{Computational frontiers and reproducible research}
+\input{chapters/ch22/main.tex}
+\input{chapters/ch23/main.tex}
+\input{chapters/ch24/main.tex}
+
+\appendix
+\part{Reference material}
+\input{appendices/appA_mathematical_tools.tex}
+\input{appendices/appB_numerical_methods.tex}
+\input{appendices/appC_reproducibility.tex}
+\input{appendices/appD_glossary.tex}
+\input{appendices/appE_reference_answers.tex}
+
+\backmatter
+\input{backmatter/credits_and_permissions.tex}
+\renewcommand{\bibname}{Bibliography}
+\setlength{\bibhang}{1.2em}
+\setlength{\bibsep}{0.55\baselineskip}
+\bibliographystyle{structest-authoryear}
+\bibliography{backmatter/references,shared/references}
+\printindex
+
+\end{document}

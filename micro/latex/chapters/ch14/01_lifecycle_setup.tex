@@ -1,0 +1,76 @@
+\section{Schooling and work over a finite horizon}
+\label{sec:ch17-setup}
+\label{sec:ch17-finite-horizon}
+\label{sec:ch17-human-capital}
+
+Schooling changes the wage offers available in later years, whereas working builds sector-specific experience in the chosen occupation. To isolate these dynamic human-capital mechanisms from \citet{KeaneWolpin1997}, our finite-horizon teaching specification follows an agent at each age $t\in\{16,17,\ldots,26\}$ who chooses one action
+$a_t$ from five alternatives:
+\[
+  \mathcal{A} = \{\text{school},\; \text{white-collar},\; \text{blue-collar},\; \text{military},\; \text{home}\}.
+\]
+
+The state vector $x_t$ records the stocks of human capital\idx{human capital} accumulated through age $t-1$:
+\[
+  x_t = \bigl(s_t,\; e^{wc}_t,\; e^{bc}_t,\; e^{m}_t,\; t\bigr),
+\]
+where $s_t$ is years of completed schooling, $e^{wc}_t$ and $e^{bc}_t$ are years of
+white-collar and blue-collar work experience, $e^{m}_t$ is years of military experience,
+and $t$ is age. The state evolves deterministically given the current choice:
+\[
+  s_{t+1} = s_t + \mathbf{1}[a_t = \text{school}], \quad
+  e^{j}_{t+1} = e^{j}_t + \mathbf{1}[a_t = j], \quad j \in \{wc, bc, m\}.
+\]
+
+For each market sector $j \in \{wc, bc, m\}$, the log wage offer at age $t$ is a Mincer-style
+human capital earnings function. For the white-collar sector:
+\begin{equation}
+  \log w^{wc}_t = \alpha^{wc}_0 + \underbrace{\alpha^{wc}_1 s_t}_{\text{schooling return}} + \underbrace{\alpha^{wc}_2 e^{wc}_t}_{\text{experience return}}
+    \underbrace{- \alpha^{wc}_3 \bigl(e^{wc}_t\bigr)^2}_{\text{experience curvature}} + \varepsilon^{wc}_t,
+  \label{eq:ch17-wage-wc}
+\end{equation}
+where $\alpha^{wc}_1$ captures the return to a year of schooling in the white-collar sector,
+$\alpha^{wc}_2$ and $\alpha^{wc}_3$ give the concave experience profile, and $\varepsilon^{wc}_t$
+is a log-wage shock drawn each period and observed by the agent before choosing an occupation. Market wage shocks enter utility through the realized wage; they are not added a second time in dollar units. The blue-collar and military wage equations have the same
+functional form with their own parameters and own experience stocks; schooling enters both
+with sector-specific coefficients.
+
+When $a_t = wc$, the agent receives the realized wage $w^{wc}_t$ plus an occupation-specific
+non-pecuniary term:
+\[
+  u^{wc}(x_t,\varepsilon_t)=w^{wc}_t+\delta^{wc}.
+\]
+The non-pecuniary constant $\delta^{wc}$ captures amenities and disamenities of the sector
+that are not reflected in the wage. The school alternative gives
+a direct consumption value net of tuition and forgoes current wage earnings:
+\[
+  u^{sc}(x_t, \varepsilon_t) = \delta^{sc}_0 + \delta^{sc}_1 \mathbf{1}[s_t \geq 12]
+    - \tau + \varepsilon^{sc}_t,
+\]
+where $\tau$ is tuition net of grants, and $\delta^{sc}_1$ shifts the utility of attending
+college relative to high school. The home alternative yields a fixed consumption value
+$\delta^{h} + \varepsilon^{h}_t$ with no human capital investment.
+
+The shocks $\varepsilon_t = (\varepsilon^{wc}_t, \varepsilon^{bc}_t, \varepsilon^{m}_t,
+\varepsilon^{sc}_t, \varepsilon^{h}_t)$ are drawn each period from a multivariate normal
+distribution with unrestricted covariance matrix $\Sigma$.
+
+Let $V_t(x_t, \varepsilon_t)$ be the value function at age $t$ with state $(x_t, \varepsilon_t)$.
+It satisfies:
+\begin{equation}
+  V_t(x_t, \varepsilon_t) = \max_{a \in \mathcal{A}}
+    \bigl\{ \underbrace{u^a(x_t, \varepsilon_t)}_{\text{current utility}} + \underbrace{\beta \, \E[V_{t+1}(x_{t+1}, \varepsilon_{t+1})
+    \mid x_t, \varepsilon_t, a_t = a]}_{\text{future career value}} \bigr\},
+  \label{eq:ch17-bellman}
+\end{equation}
+where $\beta$ is the discount factor and the expectation is over next-period shocks
+$\varepsilon_{t+1}$. Because $x_{t+1}$ is deterministic given $(x_t, a_t)$, the only source
+of uncertainty on the right-hand side is $\varepsilon_{t+1}$.
+
+The ex-ante value function integrates out $\varepsilon_t$:
+\begin{equation}
+  \bar{V}_t(x_t) = \underbrace{\E_{\varepsilon_t}[V_t(x_t, \varepsilon_t)]}_{\text{value before current shocks}},
+  \label{eq:ch17-exante-vf}
+\end{equation}
+and the transition satisfies $\E[V_{t+1}(x_{t+1}, \varepsilon_{t+1}) \mid x_t, a_t]
+= \bar{V}_{t+1}(x_{t+1}(x_t, a_t))$. Section~\ref{sec:ch17-finite-horizon} describes how to
+compute this recursion from the terminal period backward.

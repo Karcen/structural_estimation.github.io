@@ -1,0 +1,633 @@
+\chapter{Identification in structural models}
+\label{ch:identification}
+\chaptercode{03}
+
+\section{Observational equivalence and the fare response}
+\label{sec:ch03-opening}
+\label{sec:ch03-equivalence}
+\label{sec:ch03-equivalence-class}
+\label{sec:ch03-worked-fare}
+\label{sec:ch03-one-fare-class}
+\label{sec:ch03-two-fare-inverse}
+
+
+\lettrine{B}{y} 1975, Bay Area Rapid Transit had moved from a proposed alternative to an observed choice.
+The pre-BART model came close to the observed BART share and missed transit as a whole more widely \citep{McFadden2000BART}.
+That comparison poses an identification question: which features of travel behavior were pinned down by the pre-BART record, and which entered through restrictions imposed by the analyst?
+
+Multiple structural mechanisms can reproduce the same aggregate travel share: commuters may be deterred by high fares, long walk-access times, infrequent service, or residential distance from the corridor, and an aggregate share can easily mask offsetting responses across heterogeneous traveler groups. Yet a model that attributes low transit use to fare sensitivity will predict a steep ridership loss after a fare increase, whereas a model that attributes it to station-access costs or unmeasured service quality will predict a very different counterfactual trajectory.
+
+To separate these accounts, the researcher needs fare variation that is not driven by the same demand shocks as ridership, records of travel time and access, variation across commuters or routes, and observations near the contemplated policy.
+If those traces are absent, a precise coefficient can still emerge from a normalization, a functional form, or a narrow parameter bound.
+The identifying restriction must then be reported alongside the coefficient.
+
+The population record constrains the structures that could have generated those choices. The historical BART percentages retain their cited source. The one-fare analytical example and the multinomial logit (MNL) estimates reused from Chapter~\ref{ch:multinomial-logit} use artificial data to isolate identification and implementation questions.
+
+To distinguish restrictions supplied by the data from restrictions imposed on behavior, begin with the complete set of structures that produce the same observable law. Let \(e^0\) denote the observed policy environment, \(P_0\) the population distribution of its observables, and \(\mathcal A\) the maintained assumptions.
+A structure \(\theta\in\ThetaSpace\) and the assumptions induce a distribution \(P_{\theta,e^0}^{\mathcal A}\).
+
+
+\begin{definition}[Observational equivalence]\label{def:ch03-observational-equivalence}
+Two structures \(\theta_1\) and \(\theta_2\) are observationally equivalent under \(\mathcal A\) in environment \(e^0\) when
+\begin{equation}
+  \underbrace{P_{\theta_1,e^0}^{\mathcal A}}_{\text{law under first structure}}
+  =\underbrace{P_{\theta_2,e^0}^{\mathcal A}}_{\text{law under second structure}}.
+  \label{eq:ch03-observational-equivalence}
+\end{equation}
+\end{definition}
+
+For a fixed model class and environment, the equivalence class\idx{equivalence class} of \(\theta\) is
+\begin{equation}
+  [\theta]_{\mathcal A,e^0}
+  :=\underbrace{\left\{\vartheta\in\ThetaSpace:
+  P_{\vartheta,e^0}^{\mathcal A}=P_{\theta,e^0}^{\mathcal A}\right\}}_{\text{structures with the same law}}.
+  \label{eq:ch03-equivalence-class}
+\end{equation}
+Equality of probability laws is reflexive, symmetric, and transitive, so these classes partition \(\ThetaSpace\).
+Within a class, even the full population distribution leaves the structures indistinguishable.
+
+\begin{definition}[Identified set]\label{def:ch03-identified-set}
+The identified set under \(P_0\) and \(\mathcal A\) is
+\begin{equation}
+  \Theta_I(P_0;\mathcal A)
+  :=
+  \underbrace{\left\{\theta\in\ThetaSpace:
+  P_{\theta,e^0}^{\mathcal A}=P_0\right\}}_{\text{structures consistent with the data}}.
+  \label{eq:ch03-identified-set}
+\end{equation}
+The parameter is point identified when this set has one element.
+\end{definition}
+
+If a compatible structure \(\theta_0\) generates \(P_0\), then
+\(\Theta_I(P_0;\mathcal A)=[\theta_0]_{\mathcal A,e^0}\).
+Both sets contain precisely the structures with the same law as \(\theta_0\).
+If no structure generates \(P_0\), the identified set is empty and the maintained model is incompatible with that population law.
+Point identification requires a singleton, so an empty set does not identify a parameter.
+
+Changing an assumption changes the set.
+If a new restriction \(A_1\) is added, then
+\[
+  \Theta_I(P_0;\mathcal A,A_1)
+  \subseteq \Theta_I(P_0;\mathcal A).
+\]
+The inclusion records the identifying force of \(A_1\); its credibility needs a separate economic or empirical argument.
+
+Point identification can be local or global\idx{local and global identification}.
+Local identification rules out observationally equivalent values in a neighborhood of \(\theta_0\).
+Global identification rules them out throughout \(\ThetaSpace\).
+Symmetry or a nonlinear mapping can create distant solutions.
+
+The policy target may require less than the full parameter vector.
+Let \(\tau(\theta,e^1)\) be an outcome in a proposed environment \(e^1\).
+Its identified set is
+\begin{equation}
+  \mathcal T_I(e^1;P_0,\mathcal A)
+  :=
+  \left\{\underbrace{\tau(\theta,e^1)}_{\text{policy outcome}}:
+  \theta\in\Theta_I(P_0;\mathcal A)\right\}.
+  \label{eq:ch03-target-set}
+\end{equation}
+
+\begin{proposition}[Identification of a target]
+\label{prop:ch03-target-identification}
+Suppose \(\Theta_I(P_0;\mathcal A)\) is nonempty and \(\tau(\theta,e^1)\) is defined for every member of that set.
+The target \(\tau(\theta,e^1)\) is point identified under \((P_0,\mathcal A)\) if and only if it is constant on \(\Theta_I(P_0;\mathcal A)\).
+\end{proposition}
+
+\begin{proof}
+By \cref{eq:ch03-target-set}, the target identified set\idx{target identified set} contains the image of every observationally admissible structure.
+It has one element exactly when all those images coincide.
+\end{proof}
+
+Before seeking a unique value for every taste coefficient, use the proposition to ask whether ridership, receipts, or welfare differ across the structures that fit the observed distribution.
+Chapter~\ref{ch:structural-questions} introduced this target image in \cref{eq:ch01-target-identified-set}; we now derive it for the fare record.
+
+
+
+
+Consider the artificial binary transit model
+\begin{equation}
+  s(p)=\Lambda(\alpha-\beta p),
+  \qquad
+  \Lambda(v)=\frac{\exp(v)}{1+\exp(v)},
+  \qquad \beta>0.
+  \label{eq:ch03-binary-logit}
+\end{equation}
+The unit logistic shock scale and the outside utility normalization\idx{utility normalization} are fixed, as in the binary specialization of \cref{thm:ch02-mnl-probabilities}.
+The record contains a Bernoulli transit choice at one fixed fare, with a common population and choice set across candidate structures.
+Its law is therefore fully determined by the transit share at that fare.
+
+\begin{proposition}[The one-fare class and its target image]
+\label{prop:ch03-one-fare-class}
+Maintain \cref{eq:ch03-binary-logit}, let \(\ThetaSpace=\R\times B\) with nonempty \(B\subset(0,\infty)\), and observe an interior population share \(s^0\) at fare \(p^0\).
+Write \(\ell^0=\log\{\frac{s^0}{1-s^0}\}\).
+Then
+\begin{equation}
+  \Theta_I
+  =\left\{(\ell^0+\beta p^0,\beta):\beta\in B\right\},
+  \qquad
+  s(p^1;\beta)=\Lambda\{\ell^0-\beta(p^1-p^0)\}.
+  \label{eq:ch03-general-fare-class}
+\end{equation}
+For a raised positive fare \(p^1>p^0\), \(p^1>0\), and \(B=[\underline b,\overline b]\) with \(0<\underline b\leq\overline b<\infty\), the sharp share and receipt sets are
+\begin{align}
+  \mathcal S_I(p^1)
+  &=\left[\Lambda(\ell^0-\overline b\Delta p),
+           \Lambda(\ell^0-\underline b\Delta p)\right],\nonumber\\
+  \mathcal R_I(p^1)&=p^1\mathcal S_I(p^1),
+  \qquad \Delta p=p^1-p^0.
+  \label{eq:ch03-sharp-fare-targets}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Inverting the interior share gives \(\alpha-\beta p^0=\ell^0\).
+Every pair on the displayed line generates that same Bernoulli law, and every compatible pair must lie on it.
+Substitution at \(p^1\) gives the target map in \cref{eq:ch03-general-fare-class}.
+
+The algebra is
+\[
+ \alpha-\beta p^1=(\ell^0+\beta p^0)-\beta p^1
+ =\underbrace{\ell^0}_{\text{observed log odds}}
+  -\underbrace{\beta\Delta p}_{\text{fare-induced index change}}.
+\]
+Writing \(v_1=\ell^0-\beta\Delta p\), the derivative is
+\[
+ \frac{\partial s(p^1;\beta)}{\partial\beta}
+ =-\Delta p\,\Lambda(v_1)\{1-\Lambda(v_1)\}<0
+ \qquad(\Delta p>0).
+\]
+The share is interior for finite \(v_1\), so its logistic slope is positive.
+For \(\Delta p>0\), that map is continuous and strictly decreasing in \(\beta\).
+It reaches its endpoints at \(\overline b\) and \(\underline b\), and every intervening share is attained by an admissible slope.
+Multiplication by the positive fare gives the receipt image.
+\end{proof}
+
+The parameter domain supplies part of this conclusion.
+With additional restrictions on \(\alpha\) or \(\beta\), first intersect the equivalence line with that domain, then take its target image.
+The interval formulas above use unrestricted admissible intercepts and the stated closed slope interval.
+For \(B=(0,\infty)\), the raised-fare share image is \((0,s^0)\); its endpoints are limits that no finite admissible slope attains.
+At \(p^1=p^0\), all structures give the singleton share \(s^0\).
+A finite plotting grid samples this image, while the proposition establishes the complete set.
+
+Taking \(B=(0,\infty)\), normalize the baseline fare to \(p^0=1\) and set the population transit share to \(s(1)=0.5\). Because \(\Lambda(0)=0.5\), the baseline record restricts the coefficients only to
+\begin{equation}
+  \alpha=\beta.
+  \label{eq:ch03-fare-equivalence-line}
+\end{equation}
+
+Compare two admissible structures along that line: Structure~L sets \((\alpha,\beta)=(0.5,0.5)\) and Structure~H sets \((\alpha,\beta)=(2,2)\). Both reproduce the baseline share of one half exactly, yet at a doubled fare they predict
+\begin{align}
+  s_L(2)&=\Lambda(-0.5)\approx0.3775, \\
+  s_H(2)&=\Lambda(-2)\approx0.1192.
+  \label{eq:ch03-two-fare-predictions}
+\end{align}
+With one potential rider as the market-size unit, expected payment receipts \(R(p)=p s(p)\) at \(p=2\) are roughly 0.7551 under Structure~L and 0.2384 under Structure~H. One baseline point identifies only the index \(\alpha-\beta\), not the separate coefficients, so the fare counterfactual varies across the equivalence line in \cref{eq:ch03-fare-equivalence-line}; no larger sample collected at the same single fare can resolve this population ambiguity.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../results/ch03/identification_geometry.pdf}
+\caption{Exact model calculation. At fare 1, a share of one half admits every positive slope on the line $\alpha=\beta$. The lower panel shows the full open target intervals at fare 2: ridership lies between 0 and one half, and per-person receipts between 0 and 1. The finite parameter window in the upper panel does not impose an upper slope bound.}
+\label{fig:ch03-identification-geometry}
+\end{figure}
+
+
+\begin{proposition}[Two-fare inversion]
+\label{prop:ch03-two-fare-inverse}
+Fix common included demand-shifter values.
+Suppose two distinct fares \(p^a,p^b\) each have positive conditional design probability at those values, or comparable separate population records identify both shares there.
+Take \(\ThetaSpace=\R\times(0,\infty)\).
+At the same included demand-shifter values, maintain a common \(\alpha\), \(\beta>0\), population, choice set, and unit logistic shock law.
+Fare is exogenous conditional on those shifters, and both population shares \(s^a,s^b\) are interior and compatible with this model.
+Writing \(\ell^r=\log\{\frac{s^r}{1-s^r}\}\) for \(r\in\{a,b\}\), the unique coefficients are
+\begin{equation}
+  \beta=\underbrace{\frac{\ell^a-\ell^b}{p^b-p^a}}_{\text{log-odds response per fare unit}},
+  \qquad \alpha=\ell^a+\beta p^a.
+  \label{eq:ch03-two-fare-inverse}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The inverted shares satisfy \(\ell^a=\alpha-\beta p^a\) and \(\ell^b=\alpha-\beta p^b\).
+Subtracting gives \(\ell^a-\ell^b=\beta(p^b-p^a)\).
+Distinct fares make the denominator nonzero, and either index then gives \(\alpha\).
+Compatibility ensures the implied slope belongs to the maintained positive-slope domain.
+\end{proof}
+
+If the model maintains additional intercept or slope bounds, the inverse must belong to that full parameter domain.
+An inverse outside it rejects those restrictions at the population shares, even when its slope is positive.
+
+The second fare supplies another index restriction only when demand is stable across the two records.
+An unrecorded change in service quality can instead supply the second index difference.
+If utility is
+\[
+  U_i^*=\alpha-\beta p_i+\gamma q_i+\varepsilon_i
+\]
+and omitted quality \(q_i\) moves with fare, the two price points combine price and quality responses and leave \(\beta\) unresolved.
+The missing object is a source of variation that moves fare without entering the unobserved utility component.
+Two population shares implying \(\beta\leq0\) are incompatible with the maintained positive-slope class.
+Finite-sample shares can imply such an inverse even when the data were drawn from a positive-slope Bernoulli model.
+The sample then lacks an admissible interior share-matching fit; it does not establish population incompatibility.
+
+\section{Utility units and economically distinct restrictions}
+\label{sec:ch03-normalization}
+
+
+Discrete choices reveal relative utility comparisons rather than an absolute utility origin or scale.
+Consider
+\begin{equation}
+  U_i^*=\underbrace{X_i^{\top}\beta}_{\text{observed utility index}}+\varepsilon_i,
+  \qquad
+  Y_i=\underbrace{\ind\{U_i^*\geq0\}}_{\text{recorded binary choice}}.
+  \label{eq:ch03-latent-choice}
+\end{equation}
+For any \(c>0\), multiplication of both terms in latent utility by \(c\) leaves every choice unchanged.
+
+\begin{proposition}[Positive scale invariance]
+\label{prop:ch03-scale-invariance}
+Take a fixed joint law of \((X,\varepsilon)\) and represent the scaled model by its image \((X,c\varepsilon)\) under that same law.
+The representations \((\beta,F_\varepsilon)\) and \((c\beta,F_{c\varepsilon})\), for \(c>0\), induce the same conditional choice probability wherever the corresponding conditional laws are defined.
+\end{proposition}
+
+\begin{proof}
+The events \(X^{\top}\beta+\varepsilon\geq0\) and \(cX^{\top}\beta+c\varepsilon\geq0\) are identical because \(c\) is positive.
+Their conditional probabilities are therefore identical.
+\end{proof}
+
+Here \(F_\varepsilon\) and \(F_{c\varepsilon}\) abbreviate the shock laws within those joint representations.
+The statement compares corresponding conditional probabilities wherever they are defined; it permits dependence between \(X\) and \(\varepsilon\).
+
+Fixing the scale within a specified shock family selects a unit for latent utility.
+For example, setting the scale parameter to one within the logistic family is a normalization\idx{normalization}.
+Choosing the logistic family itself restricts the shape of the unobserved preferences and is a substantive distributional assumption \citep{Train2009}.
+The scale normalization does not add observed variation.
+By contrast, assuming that an instrument\idx{instrument} is independent of the utility shock changes the class of admissible data-generating processes.
+That is an identifying assumption.
+
+Multinomial choice has a location invariance as well.
+If the utilities are \(U_{ij}=V_{ij}+\varepsilon_{ij}\), adding the same person-specific constant to every alternative does not change \(\argmax_j U_{ij}\).
+A reference alternative or an equivalent difference representation removes this redundancy.
+\Cref{prop:ch02-location-invariance} gives the probability calculation for that common shift.
+
+To check a proposed normalization, change the coordinate convention and map the estimates back to the original economic units.
+Choice probabilities and properly defined policy targets should stay fixed.
+If an elasticity or welfare result changes, the supposedly harmless normalization has carried economic content.
+
+\section{Recovering parameters from variation and restrictions}
+\label{sec:ch03-rank}
+\label{sec:ch03-rank-local}
+\label{sec:ch03-inversion-object}
+\label{sec:ch03-exclusion-support}
+\label{sec:ch03-exclusion-channel}
+\label{sec:ch03-relevance-denominator}
+\label{sec:ch03-support-extension}
+
+
+Many identification arguments reduce the observable distribution to a population object\idx{population object} \(q_0\in\R^m\).
+The fare share is one such object. Local identification asks whether small changes in each parameter produce distinguishable changes in the observables. The resulting local argument still has to be related to the full observational equivalence class.
+The model supplies a map
+\begin{equation}
+  \underbrace{q_0}_{\text{observable population object}}=\underbrace{Q(\theta)}_{\text{model implication}},
+  \qquad
+  Q:\ThetaSpace\subseteq\R^k\rightarrow\R^m.
+  \label{eq:ch03-population-map}
+\end{equation}
+Identification asks how many solutions satisfy \(Q(\theta)=q_0\).
+
+
+Let
+\[
+  J_Q(\theta_0)
+  :=\left.\frac{\partial Q(\theta)}{\partial\theta^{\top}}\right|_{\theta=\theta_0}
+\]
+be the \(m\) by \(k\) Jacobian\idx{jacobian}.
+
+\begin{proposition}[Full column rank and local identification]
+\label{prop:ch03-full-rank}
+Suppose \(\ThetaSpace\) is open in \(\R^k\), \(Q\) is continuously differentiable near \(\theta_0\), and
+\begin{equation}
+  \operatorname{rank}J_Q(\theta_0)=\underbrace{k}_{\text{parameter dimension}}.
+  \label{eq:ch03-rank-condition}
+\end{equation}
+Then a neighborhood \(\mathcal N\) of \(\theta_0\) exists in which \(Q(\theta)=Q(\theta_0)\) has the unique solution \(\theta_0\).
+\end{proposition}
+
+\begin{proof}
+Full column rank supplies a nonsingular \(k\) by \(k\) minor of the Jacobian.
+The corresponding submap has a local inverse by the inverse function theorem.
+Equality of the full map implies equality of that submap, so no second solution lies in \(\mathcal N\).
+\end{proof}
+
+Proposition~\ref{prop:ch03-full-rank} provides a local sufficient condition rather than a global characterization. For \(Q(\theta)=\theta^2\) on a domain containing both \(\theta\) and \(-\theta\), the Jacobian is nonzero everywhere away from the origin, yet \(\theta\) and \(-\theta\) remain globally observationally equivalent; conversely, for the globally injective map \(Q(\theta)=\theta^3\), the derivative vanishes at \(\theta=0\). Together, these examples illustrate why full Jacobian rank guarantees local separation while global identification still requires inspecting the entire equivalence class.
+
+At zero, \(Q(\theta)=\theta^2\) has the singleton equivalent set \(\{0\}\).
+The singleton gives pointwise identification there. Every two-sided neighborhood also contains distinct points with equal images.
+Pointwise local identification asks whether another point shares \(Q(\theta_0)\); a regular local inverse requires injectivity throughout a neighborhood.
+Exercise~\ref{ex:ch03:07} also checks what the parameter-space boundary permits.
+
+The Jacobian of the two-fare map \(Q(\alpha,\beta)=(s^a,s^b)^\top\) is
+\begin{equation}
+  J_Q
+  =\underbrace{\operatorname{diag}\{s^a(1-s^a),s^b(1-s^b)\}}_{\text{logistic slopes}}
+    \underbrace{\begin{pmatrix}1&-p^a\\1&-p^b\end{pmatrix}}_{\text{fare design}}.
+  \label{eq:ch03-two-fare-jacobian}
+\end{equation}
+For each fare record \(r\in\{a,b\}\), the chain rule first yields
+\[
+ \frac{\partial s^r}{\partial\alpha}=s^r(1-s^r),
+ \qquad
+ \frac{\partial s^r}{\partial\beta}=-p^r s^r(1-s^r).
+\]
+Factoring the positive logistic slope out of each row leaves the two-fare design matrix, whose determinant is \(1(-p^b)-1(-p^a)=p^a-p^b\). Consequently,
+\(\det J_Q = s^a(1-s^a)s^b(1-s^b)(p^a-p^b)\), so interior shares and distinct fares separate both coefficients locally, matching the explicit inversion in \cref{eq:ch03-two-fare-inverse}. With only one fare, the Jacobian row has null direction \((p^0,1)^\top\), tracing the equivalence line.
+
+If \(Q\) summarizes the full probability law, equal laws imply equal values of \(Q\).
+Identification through that summary is sufficient for identification through the full law.
+A rank failure for selected moments alone leaves open whether other features of the law separate the parameters.
+
+
+An explicit inversion gives a more direct argument.
+If the observable object determines
+\begin{equation}
+  \theta=\underbrace{R(q_0)}_{\text{recovered parameter}},
+  \label{eq:ch03-inversion}
+\end{equation}
+then any two structures that generate \(q_0\) must give the same \(R(q_0)\).
+\begin{proposition}[A global left inverse]
+\label{prop:ch03-left-inverse}
+Suppose \(R\) is defined on \(Q(\ThetaSpace)\) and \(R(Q(\theta))=\theta\) for every \(\theta\in\ThetaSpace\).
+Then \(Q\) is one-to-one on \(\ThetaSpace\).
+\end{proposition}
+
+\begin{proof}
+If \(Q(\theta_1)=Q(\theta_2)\), applying \(R\) gives \(\theta_1=\theta_2\).
+\end{proof}
+
+A global left inverse rules out distant equivalents as well as nearby ones.
+The inverse-function argument in \cref{prop:ch03-full-rank} establishes an inverse only on a local image.
+Both arguments require us to state the object recovered.
+Under common utilities, a genuine outside option normalized to zero, and strictly positive shares summing to one, \cref{prop:ch02-share-inversion} recovers normalized mean utilities \(\delta_j\).
+
+Suppose those utilities satisfy \(\delta_j=\alpha_j-\beta p_j+\xi_j\), with \(\alpha_j\) fixed and product qualities \(\xi_j\) unrestricted.
+For any candidate slope, setting
+\begin{equation}
+  \xi_j(\beta)=\underbrace{\delta_j}_{\text{recovered utility}}-\alpha_j+\underbrace{\beta p_j}_{\text{candidate price correction}}
+  \label{eq:ch03-utility-inversion-counterexample}
+\end{equation}
+preserves every mean utility and market share.
+Thus the utility inverse recovers \(\delta\), while \(\beta\) remains unresolved in this parameter class.
+Restrictions on quality would have to separate the price coefficient.
+The homogeneous-market inverse also keeps its original common-utility conditions; it does not directly invert the individual-level MNL sample from Chapter~\ref{ch:multinomial-logit}.
+
+Rank or inversion establishes separation within the specified map. An empirical design must explain which observed variation and economic restrictions make that separation interpretable.
+The linear instrumental variables (IV) model separates a direct-channel restriction from a nonzero denominator.
+
+
+In this linear example, structural exclusion means that \(Z\) has no direct term in the specified outcome equation.
+The stochastic restriction \(\E[ZU]=0\) is a separate condition on the outcome shock.
+An excluded variable can still be correlated with that shock, so absence from the equation alone does not establish orthogonality.
+Under the combined restrictions, write
+\begin{equation}
+  Y=\underbrace{\beta X}_{\text{structural response}}+U,
+  \qquad
+  \E[ZU]=0.
+  \label{eq:ch03-linear-iv}
+\end{equation}
+Assume the variables have mean zero and the needed second moments exist.
+Multiplication by \(Z\) gives \(\E[ZY]=\beta\E[ZX]\).
+
+A counterexample with strong relevance takes centered \(Z\) and \(e\), finite second moments, \(\E[Z^2]>0\), and \(\E[Ze]=0\).
+Let \(X=Z\) and \(Y=bZ+e\).
+The model allowing a direct instrument effect is
+\begin{equation}
+  Y=\underbrace{\beta X}_{\text{regressor channel}}+\underbrace{\delta Z}_{\text{direct instrument channel}}+e,
+  \qquad \beta+\delta=b.
+  \label{eq:ch03-exclusion-counterexample}
+\end{equation}
+Relevance holds because \(\E[ZX]=\E[Z^2]>0\). Every pair on that line produces the same joint law of \((Y,X,Z)\).
+Imposing \(\delta=0\) selects \(\beta=b\) through an exclusion.
+Relevance by itself leaves the two channels entangled.
+
+A valid transit-price instrument must affect ridership through the specified channel. A fare set in response to unexpectedly high demand is endogenous with respect to the demand shock. Bundling a fare change with more frequent service violates an exclusion that removes service from utility. State the institutional rule and its exclusion alongside the moment condition\idx{moment condition}.
+
+
+\begin{proposition}[Population identification in the linear IV model]
+\label{prop:ch03-linear-iv}
+If \(\E[ZU]=0\) and \(\E[ZX]\neq0\), then the observed joint distribution of \((Y,X,Z)\) identifies
+\begin{equation}
+  \beta=\underbrace{\frac{\E[ZY]}{\E[ZX]}}_{\text{IV covariance ratio}}.
+  \label{eq:ch03-iv-ratio}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Multiplying \(Y=\beta X+U\) by \(Z\) and taking expectations gives
+\(\E[ZY]=\beta\E[ZX]+\E[ZU]\).
+Orthogonality removes the last term, and relevance permits division by \(\E[ZX]\).
+\end{proof}
+
+Additional residual restrictions can shrink an identified set; the following calculation uses only the displayed moment model. For a fixed observed centered law with \(\E[ZX]=\E[ZY]=0\), define \(U_\beta=Y-\beta X\). Then \(\E[ZU_\beta]=0\) for every admissible \(\beta\), leaving the entire coefficient domain unresolved. If \(\E[ZX]=0\) and \(\E[ZY]\ne0\), no coefficient satisfies the moment and the model is incompatible with that law.
+
+With a small nonzero denominator, the population ratio remains unique under the maintained restrictions.
+The ratio is sensitive to errors in its numerator and denominator, which motivates examining sample information along the weak direction.
+The calculation does not require every realized standard error to move monotonically with instrument strength.
+
+The same issue appears in a demand and supply system:
+\begin{align}
+  Q^d&=\alpha_d-\beta P+\gamma Z_d+U_d, \\
+  Q^s&=\alpha_s+\delta P+\lambda Z_s+U_s, \\
+  Q^d&=Q^s=Q.
+  \label{eq:ch03-supply-demand}
+\end{align}
+Here \(Q^d\) and \(Q^s\) are demanded and supplied quantities, \(P\) is the common market price, and \(Q\) is the traded quantity. The intercepts are \(\alpha_d,\alpha_s\); the price slopes are \(-\beta\) in demand and \(\delta\) in supply. The shifters \(Z_d,Z_s\) enter with coefficients \(\gamma,\lambda\), while \(U_d,U_s\) are the omitted demand and supply shocks. Equating the two quantities determines the observed price-quantity pair jointly.
+
+Observed equilibrium correlation between \(P\) and \(Q\) does not identify either slope.
+A cost shifter excluded from demand can move supply and trace demand, while a demand shifter excluded from supply can trace supply \citep{Koopmans1949,Fisher1966}.
+
+
+Support\idx{support} imposes another boundary.
+Let \(\mathcal X_0\) be the support of states and policy variables in the observed environment.
+Let \(\mathcal X_1(\theta)\) be the states that the proposed policy can reach under structure \(\theta\).
+
+\begin{definition}[Counterfactual support gap]
+A counterfactual support gap\idx{counterfactual support gap} occurs when a consequential part of \(\mathcal X_1(\theta)\) lies outside \(\mathcal X_0\).
+The resulting calculation uses behavior, payoffs, or transitions outside the region disciplined by the observed data.
+\end{definition}
+
+The doubled fare in the worked example lies outside a record containing only \(p=1\).
+Evaluating logit there extrapolates using the maintained functional form; the baseline data leave the slope unresolved.
+
+With more than one observed fare, consider a broader model of smooth, strictly decreasing utility indices.
+Keep a known logistic shock independent of fare and a common fare marginal distribution with closed support \(S_0\).
+Let the proposed fare \(p^1\) lie outside \(S_0\).
+An open interval around \(p^1\) is disjoint from \(S_0\); choose a smooth compactly supported bump \(h\) inside it, with \(h(p^1)=1\).
+The family
+\begin{equation}
+  g_c(p)=\Lambda\{\alpha-\beta p+\underbrace{c h(p)}_{\text{off-support index change}}\},
+  \qquad \beta>0,\quad |c|\sup_p|h'(p)|<\beta
+  \label{eq:ch03-support-bump}
+\end{equation}
+has a strictly decreasing index because its derivative is \(-\beta+c h'(p)<0\).
+The derivative of a smooth compactly supported bump is bounded, so a sufficiently small nonzero \(c\) satisfies the condition.
+On \(S_0\), the bump is zero and every conditional choice law agrees with \(g_0\).
+The common fare marginal then gives the same full joint fare--choice law.
+At \(p^1\), the index changes by \(c\), and strict monotonicity of \(\Lambda\) gives a different policy share.
+
+This counterexample allows a broader class than the globally affine logit in \cref{prop:ch03-two-fare-inverse}.
+Within that affine class, two compatible shares identify the coefficients and the maintained shape extends the response to other fares.
+Within the smooth-index class, the off-support bump remains admissible.
+Observed support and a global shape restriction therefore supply different parts of the counterfactual argument.
+
+\section{Diagnosing a flat criterion}
+\label{sec:ch03-flatness}
+\label{sec:ch03-three-diagnostics}
+\label{sec:ch03-return}
+\label{sec:ch03-established}
+
+
+An empirical likelihood or moment criterion can appear flat for three fundamentally different reasons. Under population nonidentification, distinct parameter values induce the exact same probability law; under weak identification\idx{weak identification}, the population mapping separates parameter values only faintly along the available variation; and under numerical flatness\idx{numerical flatness}, finite-precision arithmetic, coarse tolerances, or inaccurate derivatives obscure curvature that is present in the exact mathematical objective.
+
+Because these three pathologies arise at different stages, each requires its own remedy: population nonidentification demands stronger exclusion restrictions or new identifying variation, weak sample information calls for larger samples or wider design support, and numerical flatness calls for rescaling, tighter inner-loop tolerances, or exact derivatives. None of these remedies can substitute for the others.
+
+The observation map and maintained restrictions govern population identification, whereas the sample Hessian measures local curvature for one realized sample, parameterization, and numerical evaluation. Multistart solutions returning identical objective values may reflect global observational equivalence, a coding bug, or a nonconvex sample criterion, so establishing population identification requires examining the population map directly.
+
+
+\input{../results/ch03/identification_diagnostics_values.tex}
+
+The binary fare model gives a controlled record for each source of flatness.
+The diagnostic driver uses \(N=\SEChThreeDiagnosticN\) artificial choices and master seed \(\SEChThreeDiagnosticSeed\), with separate named streams for the three experiments.
+The settings are fixed before evaluation, and the retained output includes every person record, criterion evaluation, and fit flag.
+
+In the first record, every fare is one and the population share is one half.
+The population Bernoulli criterion is constant on \(\alpha=\beta\).
+In this sample the empirical share is \(\SEChThreeEmpiricalShare\), so the maximum-likelihood ridge obeys
+\(\alpha-\beta=\log\{\frac{\widehat s}{1-\widehat s}\}\).
+The two flat paths generally have different intercepts.
+The full same-law class is supplied by \cref{prop:ch03-one-fare-class}; its policy target varies along that class.
+
+In the second record, each fare \(p_i=1+h z_i\) appears equally often, with \(z_i\in\{-1,1\}\), \(\alpha=\beta=1\), and positive \(h\).
+The two designs use the same underlying uniform choice draws and widths \(h=\SEChThreeWideWidth\) and \(h=\SEChThreeNarrowWidth\).
+Both population share maps have rank two.
+Their per-person minimum expected-information eigenvalues are \(\SEChThreeWideInfo\) and \(\SEChThreeNarrowInfo\), respectively.
+The smaller width leaves much less information about the slope.
+The retained profiles optimize the intercept at each displayed positive slope; they also preserve any failed root check.
+The empirical-share inverse is recorded separately from this population calculation: \(\SEChThreeAcceptedFits\) of \(\SEChThreeAttemptedFits\) inversions satisfy the positive-slope interior and mean-score checks.
+\SEChThreeWeakFitNote{}
+The original Bernoulli model still assigns positive likelihood to that finite sample.
+
+The third record keeps the well-separated fares and deliberately rounds the mean negative log likelihood to \(\SEChThreeRoundingDigits\) decimal places.
+Along \((\alpha,\beta)=(1,1)+t(1,1)\), the evaluation grid uses increments of \(\SEChThreeNumericalStep\).
+The exact criterion has range \(\SEChThreeExactRange\), while the rounded evaluations form a plateau.
+The analytic directional derivative is \(\SEChThreeExactDerivative\); the unrounded centered difference is \(\SEChThreeExactFD\), and the rounded difference is \(\SEChThreeRoundedFD\).
+Keeping eight decimal places resolves distinct criterion values on the same grid, and the finite differences retain the quantization error induced by rounding.
+The rounding is an intentional demonstration; the canonical likelihood remains unchanged.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Simulated data.} Flat criterion, wrong diagnosis. The population row also uses an exact Bernoulli calculation; the sample rows use the declared fixed-seed designs.}
+\label{tab:ch03-flat-criterion}
+\small
+\input{../results/ch03/identification_diagnostics_table.tex}
+\end{table}
+
+% SE_CONTINUATION_BEGIN_CH03
+
+
+The agency needs to know whether the structures consistent with its record agree on the proposed fare. The disagreement in \cref{eq:ch03-two-fare-predictions} concerns admissible demand responses. A sampling interval describes variation around an estimator under chosen restrictions. More passengers observed at the same fare cannot settle that disagreement. A second fare helps only when it separates price from omitted service and demand shocks; welfare also needs a stable money coefficient in the normalized utility scale.
+
+The researcher must determine whether the unresolved direction belongs to the population model, the available sample, or the numerical evaluation before choosing a remedy.
+
+% SE_CONTINUATION_END_CH03
+
+Figure~\ref{fig:ch03-flatness-comparison} contrasts the three mechanisms using the retained diagnostic calculations.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../results/ch03/flatness_comparison.pdf}
+\caption{Computed identification examples. The first panel uses the exact population equivalence path. The second profiles the same binary model under two fare ranges; shrinking identifying variation flattens its criterion. The final panel uses the retained exact and eight-decimal criterion evaluations; the visible steps are numerical rounding, not a flat population law.}
+\label{fig:ch03-flatness-comparison}
+\end{figure}
+
+\FloatBarrier
+\section{Exercises}\label{exercises:ch03}
+\label{sec:ch03-exercises}
+
+
+\subsection*{Interpretation}
+
+
+  \begin{exercise}\label{ex:ch03:01}
+ A transit agency observes that ridership and fares rose in the same year. Give a demand-side explanation and a supply-side explanation. State one additional trace that would help separate them.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch03:02}
+ Explain why setting one alternative-specific constant to zero is a location normalization. Contrast it with assuming that fare is independent of the unobserved utility shock.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch03:03}
+ A model is point identified for fares between 1.00 and 1.20, while the policy sets the fare to 2.00. Explain why point identification in the baseline environment does not settle the credibility of the counterfactual.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch03:04}
+ Give an example in which a parameter is not point identified but a policy target is. Use \cref{prop:ch03-target-identification} to state the required property.
+
+\end{exercise}
+
+
+\subsection*{Derivation}
+
+
+  \begin{exercise}\label{ex:ch03:05}
+ Derive the identified set for \((\alpha,\beta)\) in \cref{eq:ch03-binary-logit} when \(s(1)=0.5\) and \(\beta\in[0.25,2.5]\). Derive the corresponding identified sets for \(s(2)\) and \(R(2)\).
+
+\end{exercise}
+\begin{exercise}\label{ex:ch03:06}
+ Prove \cref{prop:ch03-scale-invariance}. Then explain why the sign of a coefficient survives a positive scale normalization while its magnitude does not.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch03:07}
+ For \(Q(\theta)=\theta^2\) and parameter space \([-2,2]\), characterize local and global identification at every \(\theta\). Repeat for \(Q(\theta)=\theta^3\).
+
+\end{exercise}
+\begin{exercise}\label{ex:ch03:08}
+ Derive \cref{eq:ch03-iv-ratio}. Show what happens to the identified set when \(\E[ZX]=0\).
+
+\end{exercise}
+\begin{exercise}\label{ex:ch03:09}
+ In \cref{eq:ch03-supply-demand}, state exclusion and relevance conditions that identify the demand slope. Explain why adding a variable that shifts both equations need not help.
+
+\end{exercise}
+
+
+\subsection*{Computation and reproducibility}
+
+
+  \begin{exercise}\label{ex:ch03:10}
+ Run the canonical fare-output generator. Reproduce the observational-equivalence figure and verify the two calculations in \cref{eq:ch03-two-fare-predictions}. 
+
+\end{exercise}
+\begin{exercise}\label{ex:ch03:11}
+ Trace \(s(2)\) and \(R(2)\) along \(\alpha=\beta\) for \(\beta\in[0.25,2.5]\). Report the target ranges rather than selecting one parameter value.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch03:12}
+ Create sample criteria for \(Q(\theta)=\theta^2\) and \(Q(\theta)=\theta^3\) after adding small sampling noise. Compare profile plots, numerical curvature, and the population identification conclusions.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch03:13}
+ Using the simulated MNL data from Chapter~\ref{ch:multinomial-logit}, restrict the sample to a narrow price band and reestimate the model. Compare standard errors and the 10\% price counterfactual. Explain why this is an information exercise, not a test of BART fare identification.
+
+\end{exercise}
+
+
+\chapteranswers{03}
+
+\section{Notes and further reading}
+\label{sec:ch03-reading}
+
+
+\citet{Rothenberg1971} connects local identification in regular parametric models to the rank of an information matrix.
+\citet{Matzkin2007} surveys nonparametric identification arguments, including the roles of monotonicity, support, and exclusion.
+\citet{Manski2003}, \citet{Tamer2010}, and \citet{KlineTamer2023} develop partial identification and inference when maintained assumptions do not reduce the admissible set to one value.
+The demand and supply example follows the identification logic associated with \citet{Koopmans1949} and the treatment in \citet{Fisher1966}.
+For the documented BART forecast comparison used at the opening and return, see \citet{McFadden2000BART}.

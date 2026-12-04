@@ -1,0 +1,320 @@
+\chapter{Structural questions and policy experiments}\label{ch:01}\chaptercode{01}
+
+\lettrine[lines=2]{A}{} government considers increasing purchases during a recession. By the time an analyst opens the national accounts, households may already have heard the announcement, firms may have revised investment plans, and tax receipts may have fallen with activity. The recorded movement of purchases and output contains all of these events. To evaluate the proposed program, the analyst has to reconstruct their order and specify its financing. The target is the response of output, consumption, investment, hours, and welfare to that defined intervention.
+
+Structural macroeconomics reconstructs this sequence through the decisions of households, firms, and policymakers. Preferences and technology determine their opportunities; information and policy rules determine what they know and face at each date. Equilibrium joins their choices into a common allocation. Estimation then uses the recorded outcomes to distinguish the unknown mechanisms. Solving the economy under the proposed rule turns that empirical account into a policy comparison.
+
+\begin{learningobjectives}
+After studying this chapter, the reader should be able to define a policy estimand before selecting an estimator; separate primitives, equilibrium rules, and measurement assumptions; derive an elementary fiscal multiplier; explain observational equivalence; and design a simulated recovery exercise that tests an estimation procedure.
+\end{learningobjectives}
+
+\section{The object of a structural investigation}
+
+Let $\theta$ collect preference, technology, friction, and shock parameters. Let $\pi$ describe a policy regime, including how policy reacts to information. A useful representation is
+\begin{align}
+ s_{t+1}&=G(s_t,\varepsilon_{t+1};\theta,\pi),\label{eq:01-transition}\\
+ x_t&=H(s_t;\theta,\pi),\\
+ d_t&=M(x_t,s_t;\theta_m)+v_t.\label{eq:01-measurement}
+\end{align}
+The state $s_t$ summarizes information relevant for decisions. It can include physical capital, productivity, beliefs, and a wealth distribution. The vector $x_t$ contains equilibrium allocations and prices. The data vector $d_t$ records the quantities the researcher observes, which can differ from theoretical variables because of aggregation, seasonal adjustment, units, or measurement error $v_t$. The subvector $\theta_m$ governs this observation system.
+
+With preferences and technology held fixed, an announced tax reform changes the household's future budget. The household revises its saving and consumption plans under the same utility curvature. Solving $G$ and $H$ under each regime traces those revisions through the economy. Stability of the primitives across the two regimes is the economic premise that makes the comparison possible.
+
+Fix an inherited state $s_0$, two comparison regimes, and horizon $h$. Integrating over future shocks under each regime gives the output estimand
+\begin{equation}
+ \Delta_h(\theta;s_0)=\E_{\pi_1}[Y_h\mid s_0,\theta]
+ -\E_{\pi_0}[Y_h\mid s_0,\theta].\label{eq:01-estimand}
+\end{equation}
+Both expectations use the same inherited state. A reform introduced in a high-debt economy can have a different effect from the same reform at the stationary mean.
+
+For a spending intervention, choose discount weights $q_h$, common goods units, and a horizon $H$. With nonzero discounted additional purchases, define the cumulative multiplier as
+\begin{equation}
+ \mathcal M_H=
+ \frac{\sum_{h=0}^{H}q_h\Delta Y_h}{\sum_{h=0}^{H}q_h\Delta G_h},\label{eq:01-multiplier}
+\end{equation}
+converting a ratio of percentage deviations into goods units through the baseline output--spending ratio. The impact ratio ($H=0$) captures the initial response, whereas larger horizons accumulate the discounted output and purchase paths over time.
+
+Suppose the household enters the period with capital chosen yesterday, observes current productivity, supplies labor, consumes, and chooses tomorrow's capital stock while firms rent today's inputs and the government announces purchases and financing. Under this timing, current capital stays fixed when the shock arrives, whereas hours adjust immediately; shifting either decision to an earlier or later date alters both the response to news and the likelihood implied by the model.
+
+At the market-clearing wage, the hours households offer must match firm labor demand, aggregate saving must supply the closed economy's capital, and government debt must sit in household portfolios backed by a coherent financing plan. Equilibrium enforces those cross-market restrictions on individual choices, after which identification asks whether the resulting observable distribution can distinguish the parameters behind the allocation.
+
+For a counterfactual with stable primitives and expectation formation, households and firms evaluate future prices and returns under the newly specified policy rule. An aggressive inflation rule and an announced inflation peg generate different forecasts of future real returns, so solving household and firm decisions under each rule implements the policy-invariance argument of \citet{Lucas1976}. The empirical credibility of that comparison rests on evidence that the primitives remain stable across the two regimes.
+
+A fiscal intervention likewise depends on both its information arrival and its policy rule. A one-time surprise shifts an innovation under the existing rule, an announced future purchase alters expectations before goods are bought, and a permanent change in fiscal feedback replaces the rule agents expect to face. Evidence on the first identifies a shock response, whereas evaluating a permanent reform requires evidence on the primitives and institutions carried across the rule change. For fiscal observations, \citet{BlanchardPerotti2002} use institutional lags to separate automatic tax and spending responses from innovations, while \citet{Ramey2011} dates expenditure news to account for anticipation before purchases occur.
+
+A policy regime maps information into instruments. Make that statement operational by letting $\mathcal I_t^g$ denote the government's information at date $t$ and writing $G_t=\pi(\mathcal I_t^g,\eta_t)$, where $\eta_t$ is the policy innovation. That information set may include lagged output, current tax receipts, or a previously announced expenditure commitment, while households may observe a different signal about the same series. Holding the rule $\pi$ and information sets fixed, a change in $\eta_t$ defines a shock experiment; changing $\pi$ itself requires specifying what agents learn about the new rule and when, because that information fixes the conditional expectations inside household and firm decisions.
+
+Under a policy-rate rule, the central bank chooses its nominal instrument from current information, and private decisions together with expected inflation determine the equilibrium real rate. A fiscal simulation that fixes that real rate imposes an additional restriction on the monetary block. The same distinction governs tax experiments: the statutory rate is the policy instrument, whereas revenue is the joint product of that rate and an endogenous tax base.
+
+An intervention also requires specifying the population over which effects are averaged. For a representative household, aggregate capital and exogenous states summarize the initial condition; with heterogeneous households, $s_0$ must specify the initial joint distribution of wealth, employment, and individual characteristics. An average under the pre-reform distribution follows the same initial population across two regimes, whereas averages taken under each regime's stationary distribution compare different long-run populations.
+
+For a distribution $\mu_0$ of initial states, a population-average output effect can be written as
+\begin{equation}\label{eq:01-rev-average-effect}
+ \overline\Delta_h(\theta;\mu_0)
+ =\underbrace{\int\Delta_h(\theta;s)\,d\mu_0(s)}_
+ {\text{effect for a common initial population}}.
+\end{equation}
+The integration is over inherited states, and the expectations inside $\Delta_h$ integrate over future uncertainty. These are different averages. If the same future exogenous disturbances can be coupled across the two regimes, the analyst can compare their state-contingent outcomes before averaging. Such a coupling is a computational device for reducing simulation variation. The marginal outcome distributions remain the economically specified objects, including any change in the shock law that the reform itself implies.
+
+Consider a tax reform announced at date zero and implemented at date four. Begin both policy paths with the same inherited capital and the same statutory rates from date four onward. In the announced path, households learn the future rates at date zero and can change saving during dates zero through three. In the surprise path, that information arrives at implementation. Solving the two paths isolates the effect of anticipation. An empirical application needs evidence for the announcement date and the information available to agents before assigning that interpretation.
+
+A useful causal interpretation treats an intervention as a replacement of one structural restriction together with a complete equilibrium closure. Let the equilibrium restrictions be $F(x,\theta,\pi)=0$, where $x$ includes all dated allocations and prices. For a differentiable local reform indexed by $\tau$, suppose a selected equilibrium exists nearby, $F_x$ is invertible, and the comparison remains within that smooth equilibrium region. At folds or binding-regime boundaries a smooth derivative can fail; a finite reform crossing such a boundary requires the relevant paths to be solved directly. Multiple admissible equilibria require an explicit selection rule. Within the stated smooth region, differentiating every restriction gives
+\begin{align}
+ F_x\frac{dx}{d\tau}+F_\pi\frac{d\pi}{d\tau}&=0,\notag\\
+ \underbrace{\frac{dx}{d\tau}}_{\text{equilibrium adjustment}}
+ &=-\underbrace{F_x^{-1}}_{\text{feedback through all restrictions}}
+ \underbrace{F_\pi\frac{d\pi}{d\tau}}_{\text{direct change in policy}}.
+ \label{eq:01-rev-equilibrium-derivative}
+\end{align}
+The inverse collects the simultaneous adjustment of markets, prices, and intertemporal decisions. A fixed-price household derivative evaluates the corresponding partial-equilibrium experiment. Chapter~\ref{ch:26} develops the numerical calculation of this derivative and the conditioning that governs its accuracy.
+
+
+\section{A worked fiscal experiment}
+
+Consider a static closed economy with one household and a competitive firm, fixed prices from linear production, no saving, and lump-sum financing. Labor $n\geq0$ is measured in unbounded effort units; a finite time endowment would require its own upper constraint and normalization. Productivity is $A>0$, and output is $y=An$. The household has utility
+\begin{equation}
+ \log c-\frac{n^{1+\varphi}}{1+\varphi},\qquad \varphi>0.
+\end{equation}
+The government purchases $g\geq0$ units, financed with a lump-sum tax. Purchases provide no direct utility in this example. There is no saving, and feasibility is $c+g=An$. The wage is $A$. At an interior solution the household's labor condition is
+\begin{equation}
+ n^{\varphi}=\frac{A}{c}.
+\end{equation}
+Combining optimality and feasibility gives the scalar equilibrium equation
+\begin{equation}
+ (y-g)y^{\varphi}=A^{1+\varphi},\qquad y>g.\label{eq:01-fiscal-equilibrium}
+\end{equation}
+Its left side is strictly increasing in $y$ on the feasible domain, starts at zero, and grows without bound. A unique equilibrium exists for each $A>0$ and finite $g\geq0$.
+
+For the policy derivative, define $F(y,g)=(y-g)y^\varphi-A^{1+\varphi}$. On the domain $y>g\geq0$,
+\[
+ F_y=y^\varphi+\varphi(y-g)y^{\varphi-1}>0,
+ \qquad F_g=-y^\varphi.
+\]
+The implicit-function theorem therefore applies at every equilibrium. Multiplying the equation $F_y y_g+F_g=0$ by $y^{1-\varphi}$ yields
+\[
+ [y+\varphi(y-g)]y_g=y,
+\]
+and solving for the output derivative gives
+\begin{equation}
+ \frac{\partial y}{\partial g}
+ =\frac{y}{(1+\varphi)y-\varphi g}
+ =\frac{1}{1+\varphi(1-\frac{g}{y})}.\label{eq:01-static-multiplier}
+\end{equation}
+On the positive-consumption domain $y>g\geq0$, this multiplier lies strictly between zero and one. Feasibility gives $c_g=y_g-1<0$ and $n_g=\frac{y_g}{A}>0$: public purchases drain private resources, inducing extra labor supply that offsets the fraction of purchases given by the multiplier while private consumption absorbs the rest. At $g=0$, the multiplier equals $\frac{1}{1+\varphi}$ and $n=1$.
+
+In this economy, an additional hour of labor produces $A$ units of goods at utility cost $n^\varphi$, so interior optimality sets $A u_c=n^\varphi$. When higher public purchases reduce consumption, marginal utility $u_c$ rises and induces more work until rising marginal disutility ($\varphi>0$) restores equality. This wealth-effect channel predicts a joint rise in hours and fall in consumption that empirical data can confront.
+
+Under private log utility and lump-sum taxation, substituting feasibility yields $U(g)=\log[An(g)-g]-\frac{n(g)^{1+\varphi}}{1+\varphi}$. Differentiating along the equilibrium path gives
+\[
+ \frac{dU}{dg}
+ =\frac{An_g-1}{c}-n^\varphi n_g
+ =\left(\frac{A}{c}-n^\varphi\right)n_g-\frac{1}{c}
+ =-\frac{1}{c},
+\]
+where the second equality collects the endogenous labor response and the third applies the household's first-order condition. If public purchases provide a separable, differentiable utility benefit $v(g)$ under unchanged production and financing, the marginal welfare effect becomes $v'(g)-\frac{1}{c}$, so an interior optimal spending level satisfies $v'(g)=\frac{1}{c}$ by balancing public benefits against the marginal utility cost of forgone private consumption.
+
+
+\begin{example}[An analytic illustration]
+Set $A=1$ and $\varphi=1$. These are illustrative parameter choices. Equation~\eqref{eq:01-fiscal-equilibrium} has the positive solution
+\[
+ y(g)=\frac{g+\sqrt{g^2+4}}{2},\qquad
+ c(g)=\frac{\sqrt{g^2+4}-g}{2}.
+\]
+At zero purchases, an infinitesimal increase in $g$ raises output by one half of the increase and reduces consumption by one half. With purchases providing no utility benefit, the envelope theorem gives $\frac{dU}{dg}=-\frac{1}{c}<0$. The calculated output increase accompanies a private welfare loss in this allocation.
+\end{example}
+
+The resource and labor conditions determine its output and consumption responses.
+
+
+Policy units require their own calculation. Suppose $\widehat Y_h=\frac{\Delta Y_h}{\bar Y}$ and $\widehat G_h=\frac{\Delta G_h}{\bar G}$ are proportional deviations around positive baselines. Then, provided $\widehat G_h\ne0$,
+\begin{equation}\label{eq:01-rev-unit-conversion}
+ \frac{\Delta Y_h}{\Delta G_h}
+ =\underbrace{\frac{\widehat Y_h}{\widehat G_h}}_
+ {\text{ratio of proportional responses}}
+ \underbrace{\frac{\bar Y}{\bar G}}_
+ {\text{baseline conversion to goods units}}.
+\end{equation}
+Multiplying both proportional deviations by one hundred leaves their ratio unchanged, whereas replacing either baseline with a different price deflator alters the estimand. A present-value multiplier additionally requires a common discount factor and a nonzero discounted purchase denominator; a budget-neutral package with offsetting increases and cuts can shrink that denominator and produce a large ratio from modest output changes, so both numerator and denominator should be reported together.
+
+The policy question also sets the evaluation horizon. A target defined as cumulative activity over eight quarters is completely determined by an eight-quarter sum, whereas an infinite-horizon present value includes capital and debt dynamics continuing after purchases stop and therefore requires either a tail calculation or a bounded truncation error.
+
+\section{Why equilibrium observations need identifying restrictions}
+
+Suppose a local approximation to a fiscal economy is
+\begin{equation}
+ y_t=a_t+b g_t,\qquad g_t=d y_t+\eta_t,\label{eq:01-simultaneous}
+\end{equation}
+where the variables are deviations from their means. The coefficient $b$ is the output response to purchases holding productivity $a_t$ fixed. The fiscal feedback coefficient is $d$, and $\eta_t$ is an autonomous fiscal innovation. Assume $1-bd\neq0$ and independent shocks with variances $\sigma_a^2$ and $\sigma_\eta^2$. Solving gives
+\[
+ y_t=\frac{a_t+b\eta_t}{1-bd},\qquad
+ g_t=\frac{d a_t+\eta_t}{1-bd}.
+\]
+For positive purchase variance, $d^2\sigma_a^2+\sigma_\eta^2>0$, the population regression coefficient of $y$ on $g$ is
+\begin{equation}
+ \frac{\Cov(y_t,g_t)}{\Var(g_t)}
+ =\frac{d\sigma_a^2+b\sigma_\eta^2}{d^2\sigma_a^2+\sigma_\eta^2}.\label{eq:01-ols}
+\end{equation}
+This ratio generally differs from $b$. A large sample estimates this mixture precisely, yet cannot separate the two shocks because policy feedback creates endogeneity in the population; extra observations shrink sampling variance around that same mixture.
+
+An external variable correlated with $\eta_t$ and orthogonal to $a_t$ identifies $b$ through an instrumental-variable ratio, provided its effect on output passes solely through the fiscal innovation. Timing restrictions, shock-process assumptions, or additional observables offer alternative routes to identification, although a multiplier identified from regional spending variation still requires an aggregation argument before it becomes a national multiplier, since common federal taxes and interest rates need not cancel at the aggregate level.
+
+More generally, let $P_{\theta,\pi_0}$ be the probability law of observables under the historical regime. The observationally equivalent set at $\theta_0$ is
+\begin{equation}
+ \mathcal I(\theta_0)=\{\theta:P_{\theta,\pi_0}=P_{\theta_0,\pi_0}\}.
+\end{equation}
+A parameter is point identified when this set reduces to a singleton, while a policy effect $\Delta_h(\theta;s_0)$ is identified whenever it takes the same value across all observationally equivalent parameters. Models can thus fit historical data identically while disagreeing sharply on a proposed reform. Identification is a property of the model and its observable probability law, prior to finite-sample estimation \citep{Koopmans1949,Lewbel2019}.
+
+
+The simultaneous model makes an instrumental-variable argument transparent. Let $z_t$ have finite second moments, $\Cov(z_t,a_t)=0$, and $\Cov(z_t,\eta_t)\ne0$. With $1-bd\ne0$, the reduced system gives
+\[
+ \Cov(z_t,y_t)=\frac{b\Cov(z_t,\eta_t)}{1-bd},\qquad
+ \Cov(z_t,g_t)=\frac{\Cov(z_t,\eta_t)}{1-bd}.
+\]
+Dividing the first covariance by the second identifies $b$. Orthogonality removes the productivity component, relevance supplies a nonzero denominator, and the solved equilibrium preserves the feedback amplification in both covariances. No observation of $a_t$ is required for this population calculation. The information supplied by $z_t$ is an identifying restriction beyond the unconditional covariance of output and purchases.
+
+The ratio also reveals the effect of an exclusion error. Suppose $\Cov(z_t,a_t)=\kappa$ and $\Cov(z_t,\eta_t)=\lambda$, with $d\kappa+\lambda\ne0$. The same solution implies
+\begin{equation}\label{eq:01-rev-invalid-proxy}
+ \frac{\Cov(z_t,y_t)}{\Cov(z_t,g_t)}
+ =\frac{\kappa+b\lambda}{d\kappa+\lambda}
+ =b+\frac{(1-bd)\kappa}{d\kappa+\lambda}.
+\end{equation}
+The additional term is a population discrepancy. When the instrument is nearly irrelevant, the denominator is small and even a modest exclusion error can have a large effect. At fixed underlying economic parameters, a simulated study can vary $\kappa$ and recover this exact probability limit. An empirical application needs evidence supporting the orthogonality restriction; a first-stage correlation alone addresses relevance.
+
+Identification of a policy functional can be simpler than identification of every primitive. Consider positive parameters $\theta_1,\theta_2$ whose observable law depends only on $m=\theta_1\theta_2$. If $m$ is identified, all pairs $(a,\frac{m}{a})$ for $a>0$ remain observationally equivalent. A policy functional $q(\theta)=3\theta_1\theta_2$ equals $3m$ on that set. The sum $r(\theta)=\theta_1+\theta_2$ varies with $a$. The appropriate identification question therefore starts from the policy quantity being reported. Chapter~\ref{ch:09} formalizes this distinction for dynamic observable laws and explains how local derivative calculations complement global equivalence arguments.
+
+If $\theta_1$ converts the units of an unobserved object, changing it together with those units leaves the represented economy unchanged. Setting the conversion to one then selects a normalization. If both parameters have independently meaningful economic units, changing one while fixing the other defines a substantive intervention. The model and the policy experiment establish which case applies; the label attached to an assigned value supplies no additional economic restriction.
+
+Finite-sample information begins after the population object is specified. Suppose the moment $m(\theta)$ is differentiable and a scalar estimate $\widehat m$ has sampling variance $\frac{V}{T}$. When $m'(\theta_0)\ne0$, a first-order expansion of $m(\widehat\theta)=\widehat m$ gives
+\[
+ \widehat\theta-\theta_0
+ \simeq\frac{\widehat m-m(\theta_0)}{m'(\theta_0)},\qquad
+ \Var(\widehat\theta)\simeq\frac{V}{T[m'(\theta_0)]^2}.
+\]
+Under the remaining regularity conditions, a nonzero derivative $m'(\theta_0)$ provides local identification in the population, while its magnitude governs precision by determining how sampling variation is amplified. Drawing more simulated observations lowers simulation noise in a computed moment, whereas the observed sample size $T$ governs the sampling variance above.
+
+\section{From evidence to an estimated experiment}
+
+A labor elasticity imported from another study carries both empirical evidence about behavior and an implicit assumption that behavior transfers across populations; a calibrated target carries the model restrictions tying that moment to the parameter; and a likelihood estimate carries a sampling model together with the information in measured series. The terms calibration and estimation record how a value was assigned, whereas tracing these underlying links determines what the assignment actually identifies.
+
+Before running an optimizer, solve the economy at known parameter values, verify its equilibrium conditions, and perturb parameters to trace how distinct mechanisms move the observables. Carrying the same logic into estimation, likelihood profiles and moment derivatives expose directions in parameter space where disparate combinations fit historical series almost identically. Numerical convergence shows only that the optimizer stopped; the observable responses determine how much information backs the answer.
+
+Even within a fixed specification, a new sample brings sampling uncertainty, and equilibrium approximation adds solution error, while altering preferences, constraints, information, or institutions shifts the specification itself. Standard errors quantify sampling variation, equilibrium residuals check numerical accuracy, and explicit cross-model comparisons evaluate economic premises. Later chapters isolate these three sources of variation in transparent computations.
+
+
+A two-date consumption problem isolates the announcement channel without requiring an aggregate simulation. A household lives at dates zero and one, has positive endowments $e_0,e_1$, log utility with weight $\beta>0$, and trades a risk-free asset at gross return $R>0$. Lump-sum tax liabilities $T_0,T_1$ are known at date zero. Assume lifetime resources are positive and the asset choice is unrestricted at the optimum. Its budgets are $c_0+a_1=e_0-T_0$ and $c_1=e_1-T_1+Ra_1$. Substitution eliminates the asset and gives
+\[
+ c_0+\frac{c_1}{R}
+ =\underbrace{e_0-T_0+\frac{e_1-T_1}{R}}_{W>0}.
+\]
+The household maximizes $\log c_0+\beta\log c_1$ within that lifetime budget. The first-order condition gives $c_1=\beta Rc_0$, and feasibility yields $c_0=\frac{W}{1+\beta}$ and $c_1=\frac{\beta RW}{1+\beta}$. Every term in the present-value resource account therefore has an immediate consumption implication.
+
+An announcement that raises $T_1$ by a known amount $dT_1$ reduces current consumption by $\frac{dT_1}{R(1+\beta)}$ at fixed endowments and return, even though the date-one tax has not yet been collected. That immediate reaction operates through date-zero information and the household's ability to shift resources across periods. If the tax is revealed only at date one, initial choices condition on a different expected liability, so the deterministic announcement formula no longer applies. Pre-implementation observations therefore isolate announcement effects only after controlling for other expected resource shifts.
+
+The same model yields a sharp financing comparison. Suppose the government cuts current taxes by $d$ and raises date-one taxes by $Rd$: lifetime wealth changes by $d-\frac{Rd}{R}=0$, leaving the optimal consumption path unchanged because the household saves the entire tax cut to pay the later liability. This equivalence depends on a common household across both tax dates, unconstrained asset trade, known future liabilities, and unchanged public purchases and endowments. If the cut reaches a borrowing-constrained household, $a_1\geq0$ blocks that smoothing; if the future liability falls on an unborn cohort, it lies outside the current household's horizon. Each departure alters an explicit premise of Ricardian equivalence.
+
+The constrained case follows from the same objects. Let $w_0=e_0-T_0>0$ and $w_1=e_1-T_1>0$, and impose $a_1\geq0$. Unconstrained saving equals $a_1^u=w_0-\frac{w_0+\frac{w_1}{R}}{1+\beta}$, which is positive precisely when $\beta Rw_0>w_1$. Whenever that inequality fails, the constrained household chooses $a_1=0$ and $c_0=w_0$, so a marginal tax cut raises current consumption one for one as long as the constraint binds, whereas an unconstrained household raises consumption by only $\frac{1}{1+\beta}$ of the same resource gain. Both responses reflect identical preferences acting over different feasible opportunity sets.
+
+Aggregate transfer multipliers therefore depend on the distribution of recipients. Let households differ in inherited wealth and let $m_i$ denote household $i$'s marginal propensity to consume out of a small transfer at fixed prices and future tax incidence. Under weights $\omega_i\geq0$ summing to one, an equal-per-person transfer produces aggregate partial-equilibrium derivative $\sum_i\omega_i m_i$, whereas a transfer targeted by rule $dT_i$ produces $\sum_i\omega_i m_i dT_i$. Both targeting and financing determine which marginal propensities receive weight, so importing a single average propensity estimated on another population can bias the policy derivative.
+
+General equilibrium adds price and income feedbacks to that aggregation. Higher private demand can bid up wages so consumption responds to both the transfer and new earnings, changing real rates introduce intertemporal substitution and asset-income channels, and distortionary tax financing shifts marginal labor or saving incentives. Equation~\eqref{eq:01-rev-equilibrium-derivative} gathers these general-equilibrium channels. This progression gives a practical modeling discipline: establish the direct household resource experiment first, then add the market-clearing and fiscal equations that close its aggregate consequences.
+
+For a policy decision under uncertainty, specify a probability distribution for $b$ with finite second moments, using either a posterior under a maintained likelihood and prior or a justified decision distribution. An analyst selects a scalar program scale $p$ before learning $b$. For a given mechanism, let the loss be $L(p,b)=(bp-y^*)^2+\lambda p^2$, with target $y^*>0$ and resource penalty $\lambda>0$. Expected loss is $p^2[\E b^2+\lambda]-2py^*\E b+(y^*)^2$. Differentiation gives
+\begin{equation}\label{eq:01-rev-policy-decision}
+ p^*=\frac{y^*\E b}{\E b^2+\lambda}.
+\end{equation}
+The resulting decision depends on both the mean and the second moment of effectiveness.
+
+For the stated quadratic loss and a positive fixed mean effectiveness, increasing its variance raises $\E b^2$ in the denominator and lowers the optimal program scale. The calculation demonstrates why reporting parameter uncertainty and using it in a policy decision are connected tasks with a specified loss function between them. Chapter~\ref{ch:27} develops this link for model assessment and policy rankings.
+
+Partial identification can enter the same decision problem without assigning a probability distribution. If the observable law restricts $b$ to a set $\mathcal B$, one possible decision criterion minimizes $\sup_{b\in\mathcal B}L(p,b)$. The criterion expresses protection against the worst loss over the identified set. A different criterion can report the range of policy effects at a prespecified $p$. These are decisions and summaries conditional on the same available information. The population evidence determines $\mathcal B$, and the decision objective determines how the remaining ambiguity is used. Treating an optimizer's chosen point in $\mathcal B$ as extra evidence would mix those roles.
+
+For a stated policy decision, an additional observation is valuable when it distinguishes mechanisms that imply different outcomes for that decision. A moment that identifies a primitive while leaving the policy effect unchanged contributes little to this comparison. A moment that separates mechanisms with opposite policy effects directly changes the decision evidence.
+
+\section{Closing the policy budget and choosing evidence}
+
+A policy budget can be derived directly in present-value form. Let $B_{t+1}$ be debt issued at date $t$, let $R_t>0$ be the gross payoff on debt inherited from date $t-1$, and let $T_t$ be lump-sum revenue. The period government budget is
+\begin{equation}\label{eq:01-rev-government-budget}
+ \underbrace{B_{t+1}}_{\text{new liabilities}}
+ =\underbrace{R_tB_t}_{\text{inherited repayment}}
+ +\underbrace{G_t-T_t}_{\text{primary deficit}}.
+\end{equation}
+For deterministic returns, discount date-$t$ flows using $Q_t=\left(\prod_{j=0}^{t}R_j\right)^{-1}$. Multiplying the budget by $Q_t$ then gives $Q_tB_{t+1}-Q_{t-1}B_t=Q_t(G_t-T_t)$, where $Q_{-1}=1$. Summing dates zero through $H$ telescopes:
+\[
+ \sum_{t=0}^H Q_t(T_t-G_t)=B_0-Q_HB_{H+1}.
+\]
+Under the terminal restriction $\lim_{H\to\infty}Q_HB_{H+1}=0$, the discounted primary surpluses equal inherited debt.
+
+For the same representative household at both tax dates, with lump-sum taxes, access to the government debt market, consistent expectations, and government solvency, the two present-value budgets can be combined. Substituting the government's restriction into household resources removes the timing of taxes. Purchases, initial net wealth, prices, and feasible consumption remain in the resource account. Borrowing constraints, finite lives, and taxes on marginal choices each replace a premise of that substitution and define a separate financing experiment.
+
+A labor-income tax changes the reward to an additional hour of work. Debt in an economy with finite lives can shift resources between generations. Current lump-sum taxation and debt backed by future lump-sum taxes, under the representative-household conditions just derived, leave the same present-value resources. These financing arrangements reach private decisions through different restrictions. A spending path becomes a complete equilibrium experiment when its financing arrangement is specified.
+
+For a debt-financed purchase path, specify the future fiscal adjustment, another source of backing, or an economically justified terminal debt valuation. The financing rule then determines the fiscal response and its present-value restriction. In a finite horizon, a zero remaining-debt valuation supplies a terminal transfer if the intended continuation requires repayment.
+
+With a wealth-effect mechanism, public purchases reduce private resources and induce a consumption and labor response. Public investment enters the productive-capital account through construction and depreciation. Transfers to constrained households reach consumption through asset positions and eligibility. To distinguish these mechanisms when each raises output, the investigation follows their other implications into consumption, hours, capital formation, and recipient records. The evidence has to resolve the mechanism used in the policy calculation.
+
+An additional observable contributes identifying information when competing parameter changes move it differently. Investment records whether purchases displace capital formation. Given a wage-setting model, wages and hours help separate labor supply from labor demand. Survey expectations can locate the arrival of policy news.
+
+For an external comparison to assess a mechanism, its population and intervention have to match the model's stated interpretation. Select an implication left free by fitting, such as an unused impulse response, a held-out episode, or a microeconomic elasticity. Compare the model's prediction with that evidence and trace any discrepancy through behavior, measurement, and the assumptions used to carry evidence across populations. Reproducing a moment that defined the objective checks the fit calculation. The unused implication supplies a separate assessment of the mechanism.
+
+The source of the observations determines what a calculation establishes. Assigned primitives produce a calibrated illustration. A known model generating artificial observations permits an estimator-recovery experiment. Measured outcomes support an observed-data application through its measurement and identification design. A historical estimate carries the design and findings of its cited source.
+
+\section{Numerical workshop: recovery before application}
+
+Construct a simulated recovery study for equation~\eqref{eq:01-simultaneous}. Choose an illustrative parameter vector with $|bd|<1$, draw independent mean-zero Gaussian shocks, and solve the two equations analytically for every observation. Estimate the regression coefficient and compare it with both $b$ and equation~\eqref{eq:01-ols}. Across repeated samples the regression should approach the mixture in that equation.
+
+Next give the researcher the fiscal innovation as an ideal instrument and estimate $b$ from sample covariances. This controlled exercise verifies the algebra and instrument implementation. Replace the ideal instrument with a noisy proxy independent of productivity to study imprecision. Finally, deliberately correlate the proxy with productivity. The resulting failure illustrates an exclusion violation, which extra simulation draws cannot repair.
+
+In Python, the shock generator feeds an equilibrium map; the resulting observations feed an estimator; the estimate feeds a policy calculation. Keeping these operations separate makes a discrepancy traceable. At the assigned sample size and parameters, inspect the original equilibrium residuals and evaluate the regression objective independently. Repeated samples then reveal the estimator's bias and dispersion. Common exogenous draws across policy paths hold the simulated circumstances fixed while the intervention changes.
+
+
+Hold the data generator fixed and follow one simulated record through three calculations. Its exact reduced solution first has to satisfy both structural equations. The repeated-sample regression is then compared with equation~\eqref{eq:01-ols}. The instrumental-variable estimate is compared with the formula implied by its valid or invalid proxy. The resulting discrepancies locate an equilibrium error, a regression error, or a failure of the identifying restriction at the stage where each enters.
+
+A reproducible design uses a parameter grid and an independent stream of exogenous shocks for each replication. For a sample of length $T$ in replication $r$, let the estimate be $\widehat b_{r,T}$ and let there be $R$ replications. Simulation summaries can include
+\[
+ \operatorname{Bias}_{R,T}=\frac{1}{R}\sum_{r=1}^R(\widehat b_{r,T}-b),\qquad
+ \operatorname{RMSE}_{R,T}
+ =\left[\frac{1}{R}\sum_{r=1}^R(\widehat b_{r,T}-b)^2\right]^{\frac{1}{2}}.
+\]
+These summaries describe the chosen simulation design. An assessment of interval coverage additionally counts the fraction of simulated intervals containing the generating value. Their Monte Carlo uncertainty depends on $R$, so an apparent difference based on a small number of replications needs an uncertainty assessment. Appendix~\ref{app:record} describes the sample sizes and simulation designs. The formulas above define the summaries to retain when this recovery design is executed.
+
+For two policy paths, evaluate each regime using its specified rule, shock law, and equilibrium solution. Pair their outcomes with common exogenous draws. If the resulting welfare values are $W_{1r}$ and $W_{0r}$, then
+\[
+ \Var(W_{1r}-W_{0r})
+ =\Var(W_{1r})+\Var(W_{0r})-2\Cov(W_{1r},W_{0r}).
+\]
+When the common disturbances induce positive covariance, the difference has lower simulation variance than a difference using independent runs.
+
+Once the population, information set, intervention, financing, identifying restrictions, and numerical approximation are specified, the estimated policy quantity carries a clear empirical meaning. Reproducing a targeted moment verifies the fit calculation, whereas testing an unused implication—such as an unmodeled impulse response, a held-out episode, or an external micro elasticity—evaluates the economic mechanism itself. The next chapter turns to the empirical records behind that evaluation: the output, investment, capital, hours, and growth measures that tie structural models to observed national accounts.
+
+\section{Further reading}
+
+\citet{Marschak1953} and \citet{Lucas1976} develop the connection between economic measurement and policy evaluation. \citet{Heckman2010} discusses how structural and program-evaluation evidence can inform each other. Identification and its several meanings are treated by \citet{Lewbel2019}. The argument throughout this chapter is that an empirical design and an equilibrium model should be chosen for a specified policy object.
+
+\section{Exercises}\label{exercises:ch01}
+\begin{exercise}[A multiplier with units]\label{ex:01-1}\exercisetag{D}{1}
+A spending shock raises output by $0.4$ percent and purchases by $2$ percent on impact. Baseline purchases are $0.2$ of output. Derive the impact multiplier in goods units. Explain why dividing $0.4$ by $2$ is insufficient.
+\end{exercise}
+\begin{exercise}[Fiscal optimality]\label{ex:01-2}\exercisetag{D}{2}
+Derive equation~\eqref{eq:01-static-multiplier} from the household problem. Add public utility $v(g)$ and obtain the condition for an interior optimal purchase level. Does a positive output multiplier imply that an increase in purchases improves welfare?
+\end{exercise}
+\begin{exercise}[Endogenous purchases]\label{ex:01-3}\exercisetag{I}{2}
+In equation~\eqref{eq:01-simultaneous}, set $b=0.5$, $d=0.25$, and both shock variances to one. Calculate the population regression coefficient. If an instrument $z$ satisfies $\Cov(z,a)=0$ and $\Cov(z,\eta)\neq0$, derive the instrumental-variable coefficient.
+\end{exercise}
+\begin{exercise}[Identification of an effect]\label{ex:01-4}\exercisetag{I}{2}
+Suppose the observable law identifies only $q=\theta_1\theta_2$, with both parameters positive. Characterize the identified set when $q=2$. Determine whether $\theta_1+\theta_2$ and $3\theta_1\theta_2$ are point identified, and derive a bound for the former.
+\end{exercise}
+
+\begin{exercise}[An imperfect fiscal proxy]\label{ex:01-5}\exercisetag{I}{2}
+In equation~\eqref{eq:01-simultaneous}, assume $\Cov(z,a)=\kappa$ and $\Cov(z,\eta)=\lambda$. Derive the instrumental-variable probability limit and its deviation from $b$. State the relevance condition. Explain which property of the proxy must change for a larger sample to remove the population discrepancy.
+\end{exercise}
+\begin{exercise}[Debt and the evaluation horizon]\label{ex:01-6}\exercisetag{I}{2}
+Take $B_{t+1}=RB_t+G_t-T_t$ with constant $R>1$ and inherited $B_0$. Derive the finite-horizon present-value government budget. A numerical reform fixes all taxes at baseline and discards positive terminal debt. Identify the implied resource transfer and formulate a terminal condition consistent with unchanged lifetime financing.
+\end{exercise}
+\begin{exercise}[A local equilibrium response]\label{ex:01-7}\exercisetag{D}{2}
+Let a scalar allocation solve $F(x,\tau)=x^2+x-\tau=0$ on $x\geq0$, $\tau\geq0$. Derive the equilibrium and its policy derivative. Compare that derivative with changing $\tau$ while keeping the feedback term $x^2$ fixed. State the condition that makes the implicit derivative well defined.
+\end{exercise}
+\begin{exercise}[A common simulation design]\label{ex:01-8}\exercisetag{D}{1}
+Two simulated policy outcomes have variances $v_1,v_0$ and covariance $c$ when evaluated with common exogenous disturbances. Derive the variance of their average difference over $R$ independent replications. Compare it with independent simulation of the two regimes and state when sharing disturbances improves precision. Explain why this calculation concerns numerical precision within a specified policy experiment.
+\end{exercise}
+
+\chapteranswers{01}

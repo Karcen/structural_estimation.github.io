@@ -1,0 +1,36 @@
+\section{Solving, assessing, and changing the game}
+\label{sec:ch18-computation}
+\label{sec:ch18-validation}
+\label{sec:ch18-counterfactuals}
+\label{sec:ch18-what-established}
+
+A dynamic-game solver coordinates the policy updates of several firms. The main choices are how to evaluate continuations, represent the public state, and check the equilibrium residual.
+
+The basic algorithm iterates on the profile of CCPs $\mathbf{p}=(p_1,\ldots,p_N)$:
+
+\begin{algorithm}[H]
+\caption{\textbf{Method schematic.} Policy iteration for Markov-perfect equilibrium}
+\label{alg:ch18-policy-iteration}
+\begin{algorithmic}[1]
+\State Initialize $\mathbf{p}^{(0)}$ (e.g., uniform probabilities, or from data).
+\For{$k=0,1,2,\ldots$ until convergence}
+    \For{each firm $i=1,\ldots,N$}
+        \State Evaluate fixed-profile values $V_i(\omega_i,\mathbf{s};\mathbf{p}^{(k)})$ via \eqref{eq:ch18-V-given-p}.
+        \State Compute continuation values $W_i(a,\omega_i,\mathbf{s};\mathbf{p}^{(k)})$ from those values via \eqref{eq:ch18-continuation-given-p}.
+        \State Update CCPs: $p_i^{(k+1)}(a\mid\omega_i,\mathbf{s})=\Psi_i(\mathbf{p}^{(k)})$ via \eqref{eq:ch18-best-response-operator}.
+    \EndFor
+    \State Evaluate the fixed-point residual at the proposed returned profile; stop only if it is below $\epsilon$.
+\EndFor
+\State \Return $\mathbf{p}^{(k+1)}$.
+\end{algorithmic}
+\end{algorithm}
+
+At each iteration the continuation value averages $V_i$ over rivals' actions drawn from $\prod_{j\ne i}p_j(\cdot\mid\omega_j,\mathbf{s})$ and over the joint transition. For small $N$ and $|\mathcal{A}|$, direct summation evaluates the expression; with large $N$, average $M$ simulated rival-action draws instead, $\hat{W}_i(a,\omega_i,\mathbf{s})=\frac{\beta}{M}\sum_{m=1}^M V_i(\omega'_{i,m},\mathbf{s}'_m)$.
+
+With identical payoff and transition primitives, a symmetric equilibrium uses one shared policy function, and an exact count-state representation additionally requires that rival identities have no payoff or transition role. Symmetry is a maintained equilibrium selection: the same symmetric game can also admit asymmetric profiles (Section~\ref{sec:ch18-identification-selection}). If the transition depends only on own action (as in \eqref{eq:ch18-sim-transition}), the integral over $\mathbf{a}_{-i}$ affects only $\mathbf{s}'$; precompute those distributions once per iteration.
+
+Policy iteration can be slow when the local derivative of $\Psi$ has spectral radius close to one. Anderson acceleration extrapolates from recent iterates, and Newton--Krylov methods solve the root condition $F(\mathbf{p})=\mathbf{p}-\Psi(\mathbf{p})=0$ with an approximate Jacobian; report measured iteration counts and equilibrium residuals.
+
+Initialize $\mathbf{p}^{(0)}$ from empirical stage-1 CCPs when estimating on real data, verify $\|p-\Psi(p)\|_\infty$ at the returned profile together with the fixed-policy value residual. Successive changes alone are not a convergence test. Cap the iteration count at $K_{\max}=1000$ or $10{,}000$. For supermodular games, monotone iteration from upper or lower bounds converges to the greatest or least fixed point.
+
+For a state space of size $n_x=|\Omega|^N\times|\mathcal S|$ and action space $A=|\mathcal{A}|^N$, the operation counts are \emph{totals summed over all $N$ firms}; per firm, divide by $N$. Full-solution MLE (NFXP) requires $O(K_{\text{iter}}\cdot n_x\cdot A\cdot N\cdot K_{\text{opt}})$, which for $n_x=10^4$, $A=10^2$, $N=5$, $K_{\text{iter}}=50$, $K_{\text{opt}}=100$ gives $2.5\times 10^{10}$ operation units in this stylized count. Two-step NPL replaces the inner solve with fixed-policy evaluation, and BBL adds $O(M\cdot T\cdot N\cdot K_{\text{alt}}\cdot K_{\text{opt}})$ for simulated paths and deviations. Measured runtimes also depend on sparsity, linear algebra, and path reuse, so comparisons should hold tolerances fixed.

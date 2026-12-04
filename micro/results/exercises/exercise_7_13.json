@@ -1,0 +1,71 @@
+{
+  "adaptation": "Standalone deterministic midpoint integration of the stated artificial four-share diversion design.",
+  "R": 8000,
+  "records": [
+    {
+      "sigma": 0,
+      "delta": [
+        -0.18232155679395468,
+        -0.18232155679395468,
+        -0.4054651081081644
+      ],
+      "iterations": 1,
+      "residual": 0.0,
+      "baseline": [
+        0.2999999999999999,
+        0.25,
+        0.25,
+        0.20000000000000004
+      ],
+      "counterfactual": [
+        0.33814136196892414,
+        0.2817844683074368,
+        0.15464659507768969,
+        0.22542757464594934
+      ],
+      "change": [
+        0.03814136196892426,
+        0.03178446830743681,
+        -0.09535340492231031,
+        0.025427574645949302
+      ],
+      "adding_up_error": 5.551115123125783e-17
+    },
+    {
+      "sigma": 1.5,
+      "delta": [
+        -0.18232155679156126,
+        -0.1892180698882613,
+        -0.6471971062051303
+      ],
+      "iterations": 83,
+      "residual": 8.901768211444505e-13,
+      "baseline": [
+        0.2999999999994628,
+        0.2500000000001507,
+        0.25000000000020833,
+        0.20000000000017806
+      ],
+      "counterfactual": [
+        0.32818477582181116,
+        0.27348731318549724,
+        0.16080912386417362,
+        0.23751878712851807
+      ],
+      "change": [
+        0.02818477582234835,
+        0.023487313185346526,
+        -0.08919087613603471,
+        0.03751878712834
+      ],
+      "adding_up_error": 1.6653345369377348e-16
+    }
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"640\" height=\"420\"><rect width=\"640\" height=\"420\" fill=\"white\"/><polyline points=\"60.00,80.00 233.33,92.38 406.67,340.00 580.00,104.76\" fill=\"none\" stroke=\"#155e75\"/><text x=\"70\" y=\"24\">0</text><polyline points=\"60.00,99.39 233.33,108.54 406.67,328.00 580.00,81.21\" fill=\"none\" stroke=\"#b45309\"/><text x=\"70\" y=\"42\">1.5</text><text x=\"240\" y=\"390\">Outside, products1-3</text><text x=\"8\" y=\"75\">Share change</text><text x=\"60\" y=\"360\">0</text><text x=\"540\" y=\"360\">3</text><text x=\"5\" y=\"340\">-0.0954</text><text x=\"5\" y=\"85\">0.0381</text></svg>",
+  "exercise": "7.13",
+  "seed": 20261718,
+  "evidence": "Deterministic artificial example",
+  "canonical": "Retained repository version and original outputs are separate.",
+  "source_sha256": "1d444fdb5261ed6834e526e49bad9b4d4c089964fc352ca479a0c421a2eb949c",
+  "runtime_seconds": 0.06794762497884221
+}

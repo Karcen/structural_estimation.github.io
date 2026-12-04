@@ -1,0 +1,140 @@
+\Needspace{10\baselineskip}
+\section{Chapter 2: Multinomial logit and random utility}
+\label{answers:ch02}
+
+\begin{referenceanswer}{2.1}
+The realized choice maximizes \(V_{ij}+\varepsilon_{ij}\), so alternative 2 can win when its private shock offsets its lower systematic utility. Its logit probability remains positive. A probability draw from the softmax implements the same conditional choice law as direct maximization with independent mean-zero unit-scale extreme-value shocks.
+\end{referenceanswer}
+
+\begin{referenceanswer}{2.2}
+For any \(c_i\),
+\[
+\frac{\exp(V_{ij}+c_i)}{\sum_k\exp(V_{ik}+c_i)}
+=\frac{\exp(V_{ij})}{\sum_k\exp(V_{ik})}.
+\]
+The common factor cancels. This also explains why computing softmax after subtracting the largest utility improves numerical stability without changing probabilities.
+\end{referenceanswer}
+
+\begin{referenceanswer}{2.3}
+With systematic coefficients \(b\) and shock scale \(\sigma>0\), probabilities depend on \(\frac{b}{\sigma}\). Multiplying both by the same positive constant preserves the choice distribution. Fixing \(\sigma=1\) chooses utility units and estimates normalized coefficients; separate shock-variance identification requires additional restrictions.
+\end{referenceanswer}
+
+\begin{referenceanswer}{2.4}
+Profit requires the payments actually received by the supplier, variable and fixed costs, ownership, operating quantity, and any taxes or subsidies. A welfare account additionally records the government budget, resource costs, external effects, and welfare weights. Endogenous prices require a supply model and equilibrium calculation. Expected ticket payments alone are receipts.
+\end{referenceanswer}
+
+\begin{referenceanswer}{2.5}
+Alternative 0 has simulated price and match quality like the other alternatives. Its constant is fixed to zero for location normalization. A genuine outside option would require an economic definition, such as buying none of the inside goods, with its utility and price treatment specified accordingly.
+\end{referenceanswer}
+
+\begin{referenceanswer}{2.6}
+Condition on \(\varepsilon_j=e\). Independence gives
+\[
+P_j=\int f(e)\prod_{k\ne j}F(e+V_j-V_k)\,de.
+\]
+Differentiate the mean-zero distribution to obtain its density:
+\[
+F(e)=\exp\{-\exp(-e-\gamma_E)\},\qquad
+f(e)=e^{-e-\gamma_E}\exp\{-e^{-e-\gamma_E}\}.
+\] Set \(z=\exp(-e-\gamma_E)\); then \(dz=-z\,de\), and \(e=-\infty,\infty\) correspond to \(z=\infty,0\). Reversing those limits cancels the minus sign. The integral becomes
+\[
+\int_0^\infty
+\exp\left[-z\sum_k\exp(V_k-V_j)\right]\,dz
+=\frac{\exp(V_j)}{\sum_k\exp(V_k)}.
+\]
+The derivation uses the conditional independence, common distribution, and fixed scale of the shocks.
+\end{referenceanswer}
+
+\begin{referenceanswer}{2.7}
+Writing \(X_i\) with alternative rows and \(d_i\) for the chosen-alternative indicator vector,
+\[
+S(\beta)=\sum_iX_i^\top(d_i-P_i),\qquad
+H(\beta)=-\sum_iX_i^\top
+\{\operatorname{diag}(P_i)-P_iP_i^\top\}X_i.
+\]
+The bracketed matrix is a categorical covariance matrix. Strict concavity on the normalized parameter space requires that the only direction \(h\) satisfying \(X_{ij}^\top h=c_i\) for every alternative and person is \(h=0\). A finite optimum additionally requires absence of a separation direction that drives the likelihood toward an unattained limit.
+\end{referenceanswer}
+
+\begin{referenceanswer}{2.8}
+If only \(p_j\) enters \(V_j\) with coefficient \(\beta_p\),
+\[
+\frac{\partial P_k}{\partial p_j}
+=\beta_pP_k(\mathbf1\{k=j\}-P_j).
+\]
+With \(\beta_p<0\), the own derivative is negative and every cross derivative is positive. The derivatives sum to zero across \(k\), as required by adding-up.
+\end{referenceanswer}
+
+\begin{referenceanswer}{2.9}
+For retained alternatives \(j,k\), \(\frac{P_j}{P_k}=\exp(V_j-V_k)\). Removing a third alternative changes their common denominator and probability levels while preserving this ratio. This is the IIA restriction under the maintained utility and shock structure.
+\end{referenceanswer}
+
+\begin{referenceanswer}{2.10}
+With outside utility normalized to zero, \(s_j=\frac{\exp(\delta_j)}{1+\sum_k\exp(\delta_k)}\) and \(s_0=\frac{1}{1+\sum_k\exp(\delta_k)}\). Therefore
+\(\delta_j=\log s_j-\log s_0\).
+Strict positivity of every inside share and the outside share makes all logarithms finite. A zero share lies at an infinite-utility limit, requiring a separate treatment in finite data.
+\end{referenceanswer}
+
+\begin{referenceanswer}{2.11}
+For \(\alpha=-\beta_p>0\), the welfare change is
+\[
+\Delta CS_i=\frac{\log\sum_j e^{V^1_{ij}}-\log\sum_j e^{V^0_{ij}}}{\alpha}.
+\]
+Lowering one price increases its utility and leaves the others fixed, so the logsum weakly increases. The money conversion assumes the common stable marginal utility of money, fixed choice set, and stated payment interpretation.
+\end{referenceanswer}
+
+\begin{referenceanswer}{2.12}
+The probability test checks positivity and adding-up. The gradient test checks the score against a perturbed likelihood. Share inversion checks the homogeneous logit inverse. Parameter recovery compares an estimate with the artificial truth. The information test checks symmetry, positive curvature, covariance inversion, and the sandwich calculation. Price-derivative tests check the softmax derivative formula. The welfare test checks the direction implied by the positive money scale. Run the module with the project's Python dependencies; these tests assess the stated numerical objects under their simulated designs.
+\end{referenceanswer}
+
+\begin{referenceanswer}{2.13}
+Keeping all numerators while dropping alternative \(q\) from the denominator gives
+\[
+\sum_j\widetilde P_j=
+\frac{\sum_j e^{V_j}}{\sum_{k\ne q}e^{V_k}}>1.
+\]
+The adding-up test fails immediately. If the corrupted probabilities feed the score while the likelihood retains its full denominator, the score check also fails. Price derivatives and estimation diagnostics using that same probability routine become inconsistent. Share inversion and logsum welfare may still pass when they use separate unchanged routines. The exact failed-test set depends on which function is changed; record that mutation explicitly and restore the original implementation afterward.
+\end{referenceanswer}
+
+\begin{referenceanswer}{2.14}
+One retained check uses \(N=1200\), data seed 2, and twenty parameter vectors equal to the true coefficient plus independent uniform perturbations in \([-0.25,0.25]\), seed 20261002. With centered step \(10^{-6}\), the largest absolute discrepancy is approximately \(1.14\times10^{-7}\). Scaling each discrepancy by \(\max(1,|g_k|,|g_k^{FD}|)\) gives a maximum of \(3.71\times10^{-8}\). The vectors and errors are reproduced by \codepath{scripts/check_reference_answers.py}. Compare multiple step sizes when using another dataset or parameter scale.
+\end{referenceanswer}
+
+\begin{referenceanswer}{2.15}
+For the chapter's fixed sample, the four starts reach negative log likelihood \(16597.281940\). Their iteration counts are \(12,7,13,13\); all four raw success flags are true. The reported gradient norms are approximately \(8.86\times10^{-7}\), \(3.79\times10^{-7}\), \(1.49\times10^{-7}\), and \(7.19\times10^{-8}\). Parameter differences from the zero-start checkpoint are below \(2.5\times10^{-10}\). Retain the complete termination messages and compare these residuals to the acceptance rule. Strict concavity explains agreement under this normalized linear specification.
+\end{referenceanswer}
+
+\begin{referenceanswer}{2.16}
+Declare sample sizes and repeated seeds, simulate complete independent person records, and apply the same estimator and acceptance rule to every sample. Plot the distribution of \(\|\widehat\beta_N-\beta_0\|_\infty\), including optimizer failures, against \(N\). In the regular correctly specified design, \(\sqrt N(\widehat\beta_N-\beta_0)\) has a nondegenerate limiting distribution, so typical error shrinks at the root-\(N\) scale. Individual realizations need not decrease monotonically.
+\end{referenceanswer}
+
+\begin{referenceanswer}{2.17}
+For example, add a declared mean-zero common shock \(\eta_i\) to utilities 1 and 2, together with their separate extreme-value shocks, and maximize the resulting utilities. Conditional on \(\eta_i\) the probabilities are logit, but integrating over it generally changes substitution relative to iid MNL. The two alternative constants can still balance fitted aggregate shares through the score conditions. Compare a held-out price or removal response from the shared-shock simulator with the fitted iid model, using common persons and shock draws for the two policies. Declare the variance and seed rather than inferring a numeric discrepancy from baseline share agreement.
+\end{referenceanswer}
+
+\begin{referenceanswer}{2.18}
+Multiply alternative 1's price by the stated multiplier and recompute all three probabilities. At multipliers \(1,1.1,2\), the reported shares are approximately
+\[
+\begin{aligned}
+&(0.3979,0.4459,0.1562),\\
+&(0.4178,0.4173,0.1649),\quad\text{and}\\
+&(0.5693,0.1974,0.2332).
+\end{aligned}
+\]
+{\raggedright
+Expected receipts per person are \(0.6213,0.6391,0.5451\); mean welfare changes are \(0,-0.0601,-0.4352\). Adding-up is checked on the unrounded person probabilities; rounded table entries can differ from one by a last displayed digit. Use the fixed money coefficient and all payment components in the receipt calculation.\par}
+
+\end{referenceanswer}
+
+\begin{referenceanswer}{2.19}
+Change and record the bootstrap seed, resample complete person records, reestimate every draw, and recompute the policy. Keep both the raw optimizer flag and the acceptance diagnostics. The chapter's reference seed has 185 raw successes among 199 draws, while all 199 meet its numerical rule: finite outputs, negative price coefficient, probability sums within \(10^{-10}\), and maximum absolute score below \(10^{-4}\). Another seed produces its own count and percentile endpoints. Report all failed draws and their handling before comparing intervals.
+\end{referenceanswer}
+
+\begin{referenceanswer}{2.20}
+The simulator imposes the coefficient vector, independent person records, exogenous artificial prices and match quality, and the MNL choice law. Estimation recovers coefficients, fitted shares, covariance estimates, and residual diagnostics from the realized sample. The policy calculation additionally holds tastes, utility scale, choice set, and externally assigned prices invariant while changing the specified price. Its welfare and receipt definitions belong in that last column.
+\end{referenceanswer}
+
+\begin{referenceanswer}{2.21}
+Add ownership, cost functions, supplier objectives, and price-setting conditions; determine any entry, service, or capacity response relevant to the horizon. Solve those conditions jointly with demand under the policy. Compute profit as receipts minus costs and include government, consumer, resource, and externality accounts in social welfare. The demand estimate supplies one block of this calculation.
+\end{referenceanswer}
+
+\answerexerciseslink{02}

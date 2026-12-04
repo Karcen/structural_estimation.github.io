@@ -1,0 +1,24 @@
+\section{Monetary-rule interventions and welfare}
+\label{sec:dsge-counterfactuals}
+\label{sec:dsge-what-established}
+
+Changing the inflation coefficient changes household expectations as well as the mechanical rate response, so a policy experiment changes the rule and resolves equilibrium under explicit stability assumptions. The conditional FRED fit does not estimate rule coefficients and supplies no historical monetary-policy counterfactual.
+
+For example, compare an inflation response $\phi_\pi=1.5$ with $\phi_\pi'=1.2$, holding other parameters fixed. At each parameter vector, check the full solution's root count and rank conditions; the inequality $\phi_\pi'>1$ alone is insufficient to establish determinacy with interest-rate smoothing and the remaining feedback coefficients. If the counterfactual is indeterminate, an additional equilibrium-selection model is needed before outcomes can be compared.
+
+Recompute $(T',R',Z')$ for the alternative rule and simulate both policies from a common initial state with common structural innovations. Historical innovations are latent: the disturbance smoother supplies their conditional distribution, not a known sequence. Draw states and disturbances jointly from it when reporting historical uncertainty, and use common draws from the shock law for prospective experiments. Repeat across posterior parameter draws after an actual estimation.
+
+Household welfare\idx{welfare} is expected discounted utility,
+\begin{equation}
+ W=\E\sum_{t=0}^\infty\beta^t
+ \left[\frac{c_t^{1-\gamma}}{1-\gamma}-\chi\frac{n_t^{1+\varphi}}{1+\varphi}\right],
+ \label{eq:dsge-welfare}
+\end{equation}
+with $\log c_t$ at $\gamma=1$. A correct second-order welfare comparison generally requires more than a first-order solution for quantities: precautionary terms, mean shifts, price dispersion and steady-state distortions matter. Under the additional efficient-steady-state assumptions of the basic NK welfare derivation, a loss index can be written
+\begin{equation}
+ \mathcal L=\frac{1}{2}\E\left[\underbrace{\pi_t^2}_{\text{inflation loss}}+\underbrace{\lambda_x x_t^2}_{\text{gap loss}}\right],
+ \label{eq:dsge-loss-function}
+\end{equation}
+where $x_t$ is the welfare-relevant output gap and $\lambda_x$ must be derived using the same marginal-cost slope, technology and utility normalization; it is not generally the variance of detrended GDP. Annualizing inflation multiplies its variance by sixteen, so the weights must also change in those units. Consumption-equivalent welfare requires solving an indifference equation in utility units; a difference between arbitrarily normalized quadratic losses is not automatically a percentage of consumption.
+
+The empirical fit estimates disturbance scales conditional on a fixed rule; a historical path or welfare ranking would require the additional solution, disturbance extraction and welfare calculation specified here.

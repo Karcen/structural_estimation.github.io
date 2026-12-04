@@ -1,0 +1,34 @@
+Interpreting that tuition experiment requires the observed histories to separate the payoff and heterogeneity parameters used in its solution.
+
+The Keane--Wolpin model contains dozens of parameters: wage equation coefficients for three
+market alternatives, non-pecuniary utility shifters, covariance parameters for the shock
+distribution, discount factor, and type probabilities. Each parameter group needs supported variation that distinguishes its effects from the others. Otherwise, functional form can determine the estimate where the observed histories supply little separation.
+
+Age variation changes the remaining horizon and can help separate current from continuation incentives when comparable schooling and experience states are supported at different ages. It also changes wage profiles, feasible choices, and terminal proximity. Separating these effects requires the corresponding payoff restrictions. A nonzero terminal function can keep continuation values large even at $T$, so the observation date alone does not isolate current payoffs. Identification of discounting requires more than a falling school-attendance profile: tastes, earnings technology, heterogeneity, and the terminal approximation can produce similar profiles.
+
+Maintain the wage equations, endogenous sector-choice rule and joint shock distribution. The wage equation parameters $(\alpha^j_0, \alpha^j_1, \alpha^j_2, \alpha^j_3)$ are estimated jointly with selection. For workers observed in the same sector at different ages and experience levels, within-worker wage growth supplies restrictions on the experience slope $\alpha^j_2$. Comparisons across schooling at the same experience supply restrictions on $\alpha^j_1$. Their identifying content depends on the joint selection-adjusted likelihood.
+
+Wages are observed only for workers who choose market employment, so all of this
+identification is conditional on the selection rule. The model extrapolates from working
+to non-working states through the structural choice equation: the estimated wage at a
+given state for a non-worker is the model's prediction based on the wage equation and the
+correlation structure of $\varepsilon_t$. The parametric assumption on $\Sigma$ determines this extrapolation. Wages for non-workers are absent, so their predicted offers have no direct wage comparison in these data.
+
+Possible extensions could provide identifying exclusions; none is a variable in the simplified equations above, and each requires economic justification.
+
+Parental education and family income at age 16
+are excluded from wage offers conditional on schooling and experience and
+enter school utility through the non-pecuniary taste for school. Variation
+in family background across individuals with similar schooling outcomes is therefore
+informative about the taste parameters.
+
+Local unemployment rates and regional wage premia
+shift the attractiveness of market work relative to school and home without entering the
+human capital production function. These variables provide variation in choice incentives
+that is independent of the wage equation parameters.
+
+Observed tuition differences change school utility through $-\tau$. Its coefficient is fixed at one in the stated dollar-equivalent scale; $\tau$ is a cost, not a tuition-sensitivity coefficient. A constant $\tau$ is inseparable from the school intercept $\delta^{sc}_0$. Estimating tuition sensitivity would require a coefficient on observed tuition and supported variation that separates its effect from schooling tastes and wage returns.
+
+An observed decision to stay in school restricts the comparison between current and future values. A bound on $\beta$ is conditional on the competing flow payoffs, tastes, wage process, and terminal values. Calibrations such as 0.95 and 0.90 supply sensitivity cases. Use a profile likelihood and joint sensitivity matrix to assess how well the histories separate discounting from those other parameters.
+
+Repeated histories can separate persistent types from transitory shocks when types produce sufficiently distinct distributions and the panel supplies enough independent conditional variation. Mixture weights lie on a simplex and labels are arbitrary. Common location and scale normalizations, supported state histories, and rank or mixture-identification conditions remain necessary. Equal type probabilities do not destroy identification; identical type-specific outcome distributions, zero weights, or insufficient histories can do so.

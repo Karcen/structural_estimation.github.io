@@ -1,0 +1,119 @@
+\chapter{Computational experiments}
+\label{app:record}
+\section{What each numerical experiment establishes}
+The laboratories in this appendix report computations from the maintained
+Python package. Analytical benchmarks check known solutions; calibrated
+illustrations explain mechanisms; simulated recovery evaluates an estimator
+under its generating model; and the GDP experiment uses observed data. These
+evidence types connect each reported result to its data-generating design and
+the economic question it answers.
+
+\section{Likelihood and equilibrium validation}
+The package checks the likelihood against direct Gaussian densities and the equilibrium policies against independently solved and analytical benchmarks. Table entries report the acceptance thresholds used by the executed tests.
+\begin{center}\small
+\input{../results/round2_validation_mle}
+\end{center}
+
+\section{Bayesian and simulation validation}
+Prior support, chain-separation diagnostics, and a particle-likelihood benchmark test distinct parts of the posterior computation. Recovery and prior-predictive results appear in Section~\ref{sec:15-repeated-recovery}.
+\begin{center}\small
+\input{../results/round2_validation_bayes}
+\end{center}
+
+\section{Observed GDP and an out-of-sample comparison}
+The revised historical BEA/FRED snapshot contains 93 GDP levels from 1984Q4 through 2007Q4.
+It was downloaded on October 2, 2026. The series is real GDP at a seasonally adjusted annual
+rate. Quarterly log differences produce 92 observations in unannualized
+log-growth units for the likelihood.
+
+The first 68 growth observations estimate the training mean and two RBC shock
+parameters. The last 24 are held out. The measurement equation observes
+$\log Y_t-\log Y_{t-1}$ by augmenting the state with its lag. All other
+structural coefficients, government-shock parameters, and observation noise
+are fixed. The noise standard deviation is $.002$. The training mean is used
+throughout estimation and forecast evaluation. Both models forecast the same
+held-out observations in the same log-growth units.
+\input{../results/tables/observed_gdp.tex}
+For this GDP-only fit, the paired-loss tests in
+Section~\ref{sec:15-forecast-inference} do not reject equal accuracy for squared
+loss or negative log score. Its observed ranking is descriptive.
+The aggregate three-series specification and the extended window are reported in
+Table~\ref{tab:15-multiseries}; their paired forecast inference appears in
+Table~\ref{tab:referee-primary-forecast}. The baseline multiseries squared-loss
+comparison supports the AR forecast. The extended squared-loss interval spans
+zero. The density-score comparisons favor AR in both multiseries holdouts.
+The population and consumption-flow revision is reported in
+Table~\ref{tab:15-measurement-audit}. Its GDP-per-person forecast comparison in
+Table~\ref{tab:15-measurement-forecast} compares wider bounds and separate
+structural relaxations. The labor wedge reduces the baseline forecast gap;
+its paired tests leave equal squared-loss accuracy unrejected in both windows.
+All frictionless measurement designs select interior capital shares under the
+wider support.
+
+\section{Incomplete markets and distributional computation}
+The Aiyagari illustration has $\beta=.96$, relative risk aversion two, income
+states $.5$ and $1.5$, symmetric switching probability $.1$, and a zero borrowing
+limit. The firm has capital share $.36$ and depreciation $.08$. Household assets
+use 220 curved grid points from zero to 70. Prices clear the stationary capital
+market with aggregate effective labor normalized to one.
+The relative Euler error is checked away from the borrowing boundary; a
+complementarity inequality applies at that boundary. The stationary distribution
+residual, top-grid mass, household policy change, and capital-market discrepancy
+answer separate approximation questions. Grid refinement is checked against a
+380-point calculation in the numerical tests. The table reports the stationary
+equilibrium and the diagnostics for the 220-point baseline.
+\input{../results/tables/aiyagari.tex}
+
+The transition illustration in Chapter 22 imposes a temporary return increase
+while holding wages fixed. Its asset path measures desired saving at the imposed
+price sequence. The sequence-space laboratory differentiates the household
+saving/distribution block and then closes a linear capital-market system with
+firm price derivatives. Chapter 24 develops the nominal, labor, and fiscal
+blocks that complete a monetary HANK model.
+
+\section{Aggregate risk and policy laboratories}
+The coarse Krusell--Smith example uses two aggregate productivity states,
+two independent earnings states, seven aggregate capital points, and 90
+individual asset points. A common 900-period aggregate shock sequence is used
+across forecasting-rule iterations, with 200 burn-in periods for regressions.
+Cross-sectional distributions propagate deterministically conditional on that
+aggregate sequence. The coefficient iteration and realized prediction
+errors are distinct diagnostics.
+\begin{center}\small
+\begin{tabular}{lr}
+\toprule
+Diagnostic & Computed value\\\midrule
+Forecasting-rule iterations & 10\\
+Maximum coefficient change & 1.819e-04\\
+Coefficient tolerance & 3.000e-04\\
+Used-law error, post burn-in & 5.450e-05\\
+Used-law error, all dates & 8.599e-05\\
+Refitted OLS residual, post burn-in & 3.020e-05\\
+Terminal mass error & 4.707e-14\\
+\bottomrule
+\end{tabular}\end{center}
+
+
+The coefficient change meets the specified convergence tolerance.
+The used-law errors measure forecasts under the rule used by households, and
+the refitted residuals measure the separate regression fitted after simulation.
+
+The fiscal composition laboratory evaluates utility over its finite solution
+horizon with a zero terminal utility contribution. It fixes total government purchases and raises
+the share used for productive public investment from $.2$ to $.4$. A public
+capital elasticity of $.08$ and public depreciation of $.06$ govern its
+independent deterministic mechanism. Its productive-public-capital mechanism is separate from the CES
+private/public-consumption mechanism in Chapter~\ref{ch:17}. The Japan laboratory computes productivity
+and employment-flow responses under its stated calibration. Chapter~\ref{ch:18} uses the published Japan calibration as its numerical benchmark.
+
+\section{Reading the validation record}
+\input{../results/round2_release_tag}
+
+The numerical tests compare the RBC solution with the full-depreciation
+analytical benchmark, the Kalman likelihood with a direct joint Gaussian
+density, and probability transport with independent mass and first-moment
+identities. They also check household constraints, market clearing, grid
+refinement, firm entry, and chain diagnostics on deliberately separated chains.
+
+
+The implementation and validation procedures are documented in \codepath{docs/REPRODUCE.md}.

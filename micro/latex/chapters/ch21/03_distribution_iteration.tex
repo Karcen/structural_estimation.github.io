@@ -1,0 +1,41 @@
+\section{Distribution dynamics and market-clearing prices}
+\label{sec:ha-distribution}
+\label{sec:ha-equilibrium}
+
+With the saving rule known, the next step follows the mass of families from current assets and productivity to next-period states. Forward propagation with grid weights and simulation of a finite cross-section both approximate the stationary distribution; Young's histogram method is the former.
+
+Discretize assets on $\mathcal{A} = \{a_1, \ldots, a_M\}$ and productivity on $\mathcal{E} = \{e_1, \ldots, e_N\}$. Represent the distribution as a matrix $\mu^{(n)} \in \R^{M \times N}$, where $\mu^{(n)}_{ij} = \mu^{(n)}(a_i, e_j)$ is the mass of households at $(a_i, e_j)$ after $n$ iterations. The iteration is
+\begin{equation}
+\mu^{(n+1)}(a', e') = \sum_{j=1}^N \sum_{i=1}^M \underbrace{\mathbb{I}[g(a_i, e_j) = a']}_{\text{asset destination}} \cdot \underbrace{\mu^{(n)}(a_i, e_j)}_{\text{current mass}} \cdot \underbrace{\Pi_{je'}}_{\text{income transition}},
+\label{eq:forward-iteration}
+\end{equation}
+where $\mathbb{I}[g(a_i, e_j) = a']$ is 1 if the policy from state $(a_i, e_j)$ leads to $a'$, and 0 otherwise. Initialize with uniform mass $\mu^{(0)}(a_i,e_j)=\frac{1}{MN}$. When the policy lies between grid points $a_k$ and $a_{k+1}$, split the mass in proportion to distance, with nonnegative weights that sum to one and reproduce the chosen asset level. Check nonnegativity and total mass before any normalization: floating-point drift justifies renormalization, and a material discrepancy points to a broken transition or interpolation weight. Continue until $\|\mu^{(n+1)}-\mu^{(n)}\|_1<\epsilon$.
+
+Convergence holds for a finite irreducible, aperiodic induced chain, which has a unique stationary distribution and transition powers that converge; the one-step operator is generally only nonexpansive in $L^1$, not a strict contraction\idx{contraction}. Positive productivity-transition probabilities do not by themselves make the joint asset-income chain irreducible, because deterministic policies can create several recurrent asset classes, so inspect the induced chain, mixing rate and stationary residual. Sparse storage reduces each iteration to $O(MN^2)$.
+
+Monte Carlo simulation follows a finite cross-section of households instead. Draw $H$ initial states uniformly over $\mathcal A\times\mathcal E$, update assets by $a_h^{(t)}=g(a_h^{(t-1)},e_h^{(t-1)})$ and productivity by $e_h^{(t)}\sim\Pi(e_h^{(t-1)},\cdot)$ over $t=1,\ldots,T$, discard a burn-in, and histogram the terminal cross-section. The values $H=100{,}000$, $T=1{,}000$ and a burn-in of $200$ are illustrative planning values. Sampling noise scales as $O(\frac{1}{\sqrt{H}})$, and smooth tails require large $H$. Simulation avoids storing the full distribution matrix, handles off-grid policies directly, and scales to high-dimensional state spaces. For $M\approx500$ and $N\approx7$, sparse forward propagation avoids Monte Carlo noise, while higher-dimensional models can favor simulation; choose by measured cost and error on the chosen state space.
+
+The stationary measure supplies wealth levels and concentration statistics. Mean assets are $\bar A=\sum_{i,j}a_i\mu^*(a_i,e_j)$, and the pairwise wealth-distance calculation gives the Gini coefficient\idx{gini coefficient}:
+\begin{equation}
+ G = \underbrace{\frac{1}{2\bar{A}} \sum_{i,j} \sum_{i',j'} |a_i - a_{i'}| \mu^*(a_i, e_j) \mu^*(a_{i'}, e_{j'})}_{\text{normalized pairwise wealth distance}}.
+ \label{eq:gini}
+\end{equation}
+For the top wealth share, sort the asset values in descending order and allocate exactly 10 percent of population mass, splitting the probability mass at the threshold if necessary:
+\begin{equation}
+ \text{Top 10\%}=\underbrace{\frac{\sum_{i,j}a_i\,q_{ij}}{\bar A}}_{\text{top-decile wealth share}},\quad
+ 0\le q_{ij}\le\mu^*_{ij},\quad \sum_{i,j}q_{ij}=0.1,
+ \label{eq:top-10}
+\end{equation}
+with $q$ chosen from the highest assets first. The policy-based fraction choosing the borrowing limit is
+\begin{equation}
+ \text{Constrained}=\underbrace{\sum_{i,j}\mathbf1\{g(a_i,e_j)=\underline a\}\mu^*(a_i,e_j)}_{\text{mass choosing the limit}}.
+ \label{eq:constrained-fraction}
+\end{equation}
+Current wealth at the lower bound and next-period savings at the bound are distinct statistics. These moments enter the SCF comparison in Section~\ref{sec:ha-real-data}.
+
+Each state reaches at most two asset states and $N$ productivity states, giving a sparse transition matrix $T \in \R^{(M \cdot N) \times (M \cdot N)}$. Store $T$ in compressed sparse row (CSR) format (SciPy: \codepath{scipy.sparse.csr_matrix}), which reduces memory and matrix-vector cost from $O(M^2N^2)$ to $O(MN^2)$. The distribution iteration becomes
+\begin{equation}
+ \mu^{(n+1)} = \underbrace{T^\top \mu^{(n)}}_{\text{forward mass propagation}},
+ \label{eq:sparse-iteration}
+\end{equation}
+so the stationary distribution is the eigenvector of $T^\top$ with eigenvalue 1, computed with a sparse eigensolver (SciPy: \codepath{scipy.sparse.linalg.eigs}). Choose its sign so the total is positive, normalize by $\sum_i v_i$, and verify nonnegative mass and the stationary residual. A periodic chain can produce other unit-modulus eigenvalues, and multiplicity at eigenvalue 1 requires examining recurrent classes; several eigenvalues close to one instead indicate slow mixing. Chapter~\ref{ch:computation-uncertainty} studies numerical solution error, and Appendix~\ref{app:numerical-methods} develops the fixed-point tools used here. General equilibrium repeats these solves at candidate prices, while aggregate dynamics add policy and distribution Jacobians.

@@ -1,0 +1,235 @@
+\chapter{Transition paths and occasionally binding constraints}\label{ch:08}\chaptercode{08}
+
+\lettrine[lines=2]{A}{n} announced tax change alters household plans well before the new rate takes effect: installed capital stays in place on impact, while consumption and saving adjust immediately to the news. Along the subsequent path, a severe enough downturn can push investment against its irreversibility floor, switching the governing marginal condition. Computing the transition tracks prices and allocations across both regimes between the initial announcement and the eventual stationary economy.
+
+Inherited states, future exogenous paths, and the information agents receive about them define a deterministic transition experiment. The solution follows prices and allocations conditional on that account. \citet{EstebanPretelMengTanaka2022} use a perfect-foresight transition for fiscal counterfactuals in Japan. The methods below construct such paths from resource equations, marginal decisions, and the inequalities restricting investment.
+
+\begin{learningobjectives}
+The reader should be able to state announcement and implementation timing; formulate a finite boundary-value approximation to an infinite transition; derive the optimality conditions for irreversible investment; solve and verify complementary regimes; and explain how terminal assumptions and future uncertainty affect policy interpretation.
+\end{learningobjectives}
+
+\section{Announcements, inherited states, and the experiment}
+
+
+At date zero, let the economy inherit capital $k_0$ and the expectations formed under its previous policy. A reform announcement supplies a path of productivity, purchases, or tax rates. Under perfect foresight, households learn the entire continuation at that date, including any implementation delay. Prices and choices adjust with the news; installed capital adjusts through subsequent investment.
+
+Under sequential surprise, date-$t$ information contains current and past realizations and a continuation forecast from the maintained process. A spending rise revealed at implementation leaves earlier forecasts unchanged by that event. Re-solving after each surprise creates a sequence of conditional problems with updated inherited states. Under stochastic information, agents assign probabilities to possible future paths and integrate continuation marginal values across them. Precautionary motives and future constraint probabilities can then affect current choices.
+
+To isolate a reform conditional on a productivity slowdown, put the same known slowdown in both paths. Start them with the same capital, debt, and relevant household distribution, then change the policy. Removing the slowdown as well changes the intervention being compared.
+
+For a historical conditional calculation, observed productivity and spending supply path inputs, and the specified information experiment determines what agents know at each date. A causal decomposition additionally requires restrictions identifying exogenous components and contemporary information. A productivity residual can contain utilization or measurement effects, and spending can respond to output. With these input and information definitions, the model computes the equilibrium allocation conditional on the supplied sequences. Chapter~\ref{ch:18} applies this distinction to the Japan application.
+
+
+A useful controlled comparison fixes the date-zero state and the realized reform sequence, then varies only the announcement date. Let regime A announce the change at zero and regime B reveal it at implementation date $J$. For dates before $J$, the baseline forecasts in B remain unchanged by the future event. In A, any response arises through forward-looking marginal conditions. The difference between the two consumption paths measures anticipation conditional on the model and specified signals. A change in both announcement and tax financing would combine two mechanisms and require a broader comparison.
+
+An announcement can arrive as a surprise at date zero and reveal the entire continuation once it occurs. Perfect foresight describes decisions after that revelation. A stochastic continuation assigns probabilities to paths on which a constraint can bind or remain slack. Expected marginal values then integrate over those possibilities. Evaluating the deterministic model at mean shocks defines a conditional-path calculation; integrating the stochastic continuation defines the corresponding risk experiment.
+
+The economy arrives at an announcement carrying commitments from past decisions. Growth models carry capital; government-debt models carry liabilities and payments due; richer household and firm models carry distributions, contracts, and adjustment positions. A transition moves these commitments forward from the announcement. A stationary comparison starts with the stationary population and positions. The initial account determines whose remaining opportunities and welfare each calculation measures.
+
+\section{A finite boundary problem and its tail}
+
+
+Consider an interior path of the fixed-labor growth model with known productivity $A_t>0$, purchases $G_t\geq0$, positive consumption and capital, and discount factor $0<\beta<1$. The inherited stock is given. Assume the exogenous paths eventually become constant and the feasible, transversal equilibrium converges to a positive final steady state $\bar k^1$. Resources and the interior marginal condition are:
+\begin{align}
+ c_t+k_{t+1}&=A_tf(k_t)+(1-\delta)k_t-G_t,\label{eq:08-resource}\\
+ u'(c_t)&=\beta u'(c_{t+1})[A_{t+1}f'(k_{t+1})+1-\delta].\label{eq:08-euler}
+\end{align}
+Consumption is the initial jump variable; installed capital is predetermined.
+
+With fixed $k_T=\bar k^1$, the unknowns are $T$ consumption values $c_0,\ldots,c_{T-1}$ and $T-1$ interior capital values $k_1,\ldots,k_{T-1}$. Resource equations apply for $t=0,\ldots,T-1$, and Euler equations link adjacent consumption values for $t=0,\ldots,T-2$. The fixed terminal stock closes this system of $2T-1$ equations for $2T-1$ unknowns. The last resource equation determines consumption compatible with the imposed terminal stock.
+
+Adding a date-$T-1$ Euler equation requires terminal consumption or a marginal continuation value and a corresponding change in the unknowns or closure. Retaining the fixed-stock closure and adding that equation overconstrains the system. A terminal policy function or local stable-manifold relation supplies an alternative closure when the tail lies sufficiently close to the final steady state. Its marginal restriction approximates the remaining infinite continuation.
+
+Use a positive reference goods flow to scale resource residuals and positive current marginal utility to scale Euler residuals. For CRRA utility and a positive gross marginal return, the log of the marginal-utility ratio gives the residual
+\[
+ -\sigma\log c_t-\log\beta+\sigma\log c_{t+1}
+ -\log[A_{t+1}f'(k_{t+1})+1-\delta].
+\]
+For the interior path, write $k_t=e^{\xi_t}$ and $c_t=e^{\chi_t}$ for free positive variables. The transformed Jacobian multiplies each level derivative by that variable's level. Line search maintains a usable distance from zero, where CRRA marginal utility grows sharply. Investment and multipliers that can equal zero use active-set or complementarity coordinates.
+
+
+Before scaling residuals, assign them their economic units. A resource discrepancy is measured in goods and can be divided by positive reference output. A marginal-utility discrepancy can be divided by current marginal utility or expressed as a log ratio when both sides are positive. These transformations change the weights assigned to imperfect equations in least squares. Reporting the original discrepancies alongside the scaled criterion shows how the numerical fit translates into resource and decision accuracy.
+
+A terminal continuation value provides an alternative closure. Let the finite problem choose free $k_T$ and add $\beta^T\Phi(k_T)$ to utility through date $T-1$. Its last asset condition is $u'(c_{T-1})=\beta\Phi'(k_T)$ in the interior. If $\Phi$ is the correct infinite-horizon value under the eventual policy, this terminal marginal condition matches the desired continuation. A local quadratic or stable-policy approximation can be used when the final state is sufficiently close to the target steady state, with its approximation error checked through horizon extension.
+
+The infinite tail of a welfare calculation can be bounded under a stated decay condition. Suppose from date $T$ onward $|u(c_{T+j})-\bar u|\leq Mq^j$ for $0<q<1$. Then the absolute omitted deviation from the steady-state utility tail is no greater than $\frac{\beta^TM}{1-\beta q}$. The steady component itself contributes $\frac{\beta^T\bar u}{1-\beta}$. A comparison across regimes with different stationary utility must retain their different steady components. Under slow discounting, this bound can require a longer horizon for welfare accuracy than for early capital responses.
+
+\section{Shooting, sparse systems, and continuation}
+
+
+Shooting guesses $c_0$, advances $k_1$ through the resource constraint, and steps $c_1$ forward via the Euler equation until a terminal discrepancy appears, adjusting $c_0$ via scalar root-finding to hit the boundary condition. In a saddle-path economy, however, tiny errors in the initial jump excite the unstable root, making the terminal mismatch sensitive over long horizons and producing infeasible trajectories before a valid bracket is even found.
+
+Stacked methods solve all dated unknowns jointly. A resource row at date $t$ depends on $k_t,c_t,k_{t+1}$, and an Euler row depends on $c_t,c_{t+1},k_{t+1}$ and known next productivity. Ordering unknowns by date produces a sparse block-banded Jacobian. A Newton step solves $J\Delta x=-F(x)$ with that structure. A line search selects a step maintaining feasibility and reducing a residual merit function. Joint imposition of the two boundary conditions avoids the sequential amplification encountered in long-horizon shooting.
+
+On a connected equilibrium branch, begin with a solved stationary path and introduce a small part of the reform. Solve that economy, then use its path to initialize the next increment. This continuation follows the branch through a sequence of nearby problems. If the policy comparison admits several branches, distinct starting paths and a specified selection rule determine which equilibrium is reported.
+
+With the early exogenous sequence held fixed, extend $T$ and compare early consumption, capital, and welfare. Also inspect the tail's distance from the final steady state and its terminal policy relation. The finite-system residual measures how accurately the dated equations were solved. Movement under horizon extension measures the influence of the terminal closure. These comparisons separate solver accuracy from the treatment of the remaining future.
+
+
+The sensitivity of shooting can be seen in the local eigenbasis. Near a saddle steady state, write deviations as $v_s a_s\lambda_s^t+v_u a_u\lambda_u^t$ with $|\lambda_s|<1<|\lambda_u|$. An error in initial consumption generally changes the unstable coefficient $a_u$. Its terminal contribution is multiplied by $\lambda_u^T$, so a long horizon can turn a tiny initial error into a large terminal discrepancy. An exact mathematical shooting solution can therefore be difficult to locate at floating-point precision. A stacked system imposes the boundary conditions jointly and solves the same economic restrictions with a different numerical representation.
+
+Continuation changes the size of the exogenous reform through a known parameter. For $\lambda\in[0,1]$, define a path interpolating baseline and reform inputs and let $F(x,\lambda)=0$ be its finite equilibrium system. If $F_x$ is nonsingular at a solved point, the implicit-function theorem supplies a locally smooth branch with derivative $\frac{dx}{d\lambda}=-F_x^{-1}F_\lambda$. This derivative or the previous solution can initialize a nearby step. At a fold, binding-regime change, or feasibility boundary, a failed continuation step calls for a diagnosis of Jacobian rank, active regime, and the feasible domain. These checks distinguish loss of the local branch representation from economic nonexistence.
+
+Initial guesses can use economic structure. A monotone capital interpolation between inherited and final stocks gives a first proposed path. Resource feasibility then implies consumption, which must be checked for positivity before taking logs. An alternative initializes consumption near its final value and uses a local stable-path adjustment at the start. A large purchase increase can make either guess infeasible if it absorbs too many resources. Gradual reform continuation provides a sequence of feasible nearby problems when the branch exists. The choice of guess affects solving reliability and must leave the final residual and branch selection independently verified.
+
+For an interior path, choose a scaled residual merit function and keep the line search within positive consumption and capital. For a constrained path, include the stated complementarity representation and scales. After the algorithm stops, evaluate the original resource equations, marginal conditions, and inequality signs. The merit function guides the search; those economic restrictions establish whether its endpoint is an equilibrium.
+
+\section{Irreversibility and the marginal value of capital}
+
+
+Suppose gross investment must satisfy $I_t\geq0$:
+\begin{equation}
+ c_t+I_t=A_tf(k_t)-G_t,\qquad
+ k_{t+1}=(1-\delta)k_t+I_t.\label{eq:08-investment}
+\end{equation}
+This is stronger than nonnegative capital. Capital can decline only through depreciation. The lower bound on next capital depends on current capital, so it also affects the next period's envelope condition.
+
+For a known exogenous path and positive current resources $A_tf(k)-G_t$, use investment as the control. The time-dependent Bellman problem is
+\begin{equation}\label{eq:08-rev-investment-bellman}
+ V_t(k)=\max_{0\leq I<A_tf(k)-G_t}
+ \left\{u(A_tf(k)-G_t-I)
+ +\beta V_{t+1}((1-\delta)k+I)\right\}.
+\end{equation}
+The upper bound enforces positive consumption, and the lower investment bound is independent of $k$ in these control coordinates. At a differentiable concave optimum, let $\mu_t\geq0$ be the current marginal-utility multiplier. Differentiating with respect to investment gives $-u'(c_t)+\beta V_{k,t+1}+\mu_t=0$. Differentiating with respect to inherited capital holds investment fixed and accounts for current production and surviving continuation stock. The choice and envelope equations are
+\begin{align}
+ u'(c_t)&=\beta V_{k,t+1}(k_{t+1})+\mu_t,\label{eq:08-choice}\\
+ V_{k,t}(k_t)&=u'(c_t)A_tf'(k_t)
+ +\beta(1-\delta)V_{k,t+1}(k_{t+1}).
+\end{align}
+Substitute $\beta V_{k,t+1}=u'(c_t)-\mu_t$ from the choice condition into the envelope to obtain
+\[
+ V_{k,t}(k_t)=u'(c_t)[A_tf'(k_t)+1-\delta]-(1-\delta)\mu_t.
+\]
+Updating and substituting again yields the constrained Euler condition
+\begin{equation}
+ u'(c_t)=\beta\{u'(c_{t+1})[A_{t+1}f'(k_{t+1})+1-\delta]
+ -(1-\delta)\mu_{t+1}\}+\mu_t.\label{eq:08-constrained-euler}
+\end{equation}
+It is accompanied by
+\begin{equation}
+ I_t\geq0,\qquad\mu_t\geq0,\qquad I_t\mu_t=0.\label{eq:08-complementarity}
+\end{equation}
+The future multiplier has a negative coefficient because surviving inherited capital raises the minimum stock retained tomorrow. Extra capital provides production and surviving stock and reduces disinvestment flexibility at a future binding constraint. The envelope values these effects together. Under full depreciation the surviving-capital coefficient is zero, and $I_t\geq0$ coincides with $k_{t+1}\geq0$. Under partial depreciation the state-dependent lower bound $k_{t+1}\geq(1-\delta)k_t$ generates the future retention-cost term.
+
+At positive current investment, $\mu_t=0$. A positive $\mu_{t+1}$ changes today's marginal continuation value, so the known future regime enters current investment incentives.
+
+\begin{example}[An exact irreversibility threshold]
+Consider two dates with positive $k_0,A_0,A_1$, $0<\alpha,\beta<1$, and $0\leq\delta<1$. Let $B=A_0k_0^\alpha$, $L=(1-\delta)k_0>0$, $W=B+L$, and $q=\alpha\beta$. At date zero choose $L\leq k_1<W$ with $c_0=W-k_1$. At date one consume $c_1=A_1k_1^\alpha$; terminal capital has zero scrap value. The log-utility objective is $\log(W-k_1)+q\log k_1+\beta\log A_1$. It is strictly concave. Its interior derivative condition $\frac{1}{W-k_1}=\frac{q}{k_1}$ gives $k_1^u=\frac{qW}{1+q}$. When this candidate lies below $L$, the derivative at $L$ is nonpositive and the boundary is optimal. Thus
+\[
+ k_1^*=\max\left\{L,\frac{\alpha\beta W}{1+\alpha\beta}\right\}.
+\]
+Rearranging $L\geq\frac{q(B+L)}{1+q}$ gives the binding condition $L\geq qB=\alpha\beta B$. In that regime $I_0=0$, $c_0=B$, and
+\[
+ \mu_0=\frac{1}{B}-\frac{\alpha\beta}{L}\geq0.
+\]
+At equality, investment and the multiplier both equal zero. The exact formula supplies a regime-switch test for a numerical implementation.
+\end{example}
+
+
+
+For log utility, full depreciation, Cobb--Douglas production, and a known productivity path satisfying the value problem's integrability conditions, the saving-share derivation of Chapter~\ref{ch:03} gives
+\[
+ k_{t+1}=\alpha\beta A_tk_t^\alpha
+\]
+Future productivity enters only the time-dependent additive value term after production is logged, leaving the log-capital coefficient and current saving share unchanged; consequently, news of a future productivity step does not alter current saving before implementation. By contrast, partial depreciation, adjustment costs, taxes, and nonlog utility alter the marginal conditions linking current saving to future opportunities.
+
+For a permanent productivity step in the special benchmark, let $x_t=\log k_t$ and suppose the new level applies from date $J$. Then $x_{t+1}=\log(\alpha\beta)+\log A_t+\alpha x_t$. After implementation, the log-capital gap from the new steady state shrinks by factor $\alpha$ each period. This exact path provides a second transition benchmark, separate from the finite-horizon constrained example.
+
+
+A finite problem with terminal continuation can retain the same logic. Choose $c_0,\ldots,c_{T-1}$, $k_1,\ldots,k_T$, and $\mu_0,\ldots,\mu_{T-1}$. Resources provide $T$ equations, the constrained Euler relations provide $T-1$, and the terminal choice condition is $u'(c_{T-1})=\beta\Phi'(k_T)+\mu_{T-1}$. The $T$ complementarity pairs close a system of $3T$ restrictions for $3T$ unknowns. The tail value must describe the intended continuation regime. A final steady state with strictly positive gross investment gives a zero tail multiplier; an expected binding tail needs its own consistent continuation problem.
+
+The threshold also gives one-sided comparative statics. Fix $L>0$ and vary current output resources $B$. In the binding region, $k_1=L$ and $c_0=B$, so the derivatives with respect to $B$ are zero and one. In the slack region, $k_1=\frac{q(B+L)}{1+q}$ and $c_0=\frac{B+L}{1+q}$, so the derivatives are $\frac{q}{1+q}$ and $\frac{1}{1+q}$. Levels are continuous at $B=\frac{L}{q}$ and their derivatives change there. A finite-difference step crossing the threshold averages different regimes. The local derivative must identify the side or direction used.
+
+\section{Complementary regimes, identification, and prices}
+
+
+Given the exogenous path, inherited state, and terminal closure, an active-set method proposes the dates at which investment binds. At slack dates impose the relevant unconstrained choice condition and $\mu_t=0$. At binding dates impose $I_t=0$ and solve for the multiplier with all other dated variables. Accept the proposed set when slack investment and binding multipliers are nonnegative. If either sign fails, update the dates and solve the linked path again.
+
+Changing investment at one date changes next capital, later production, and future marginal products. An updated active set therefore requires the linked path to be solved again, including consumption. If proposed binding dates cycle across iterations, damping, reform continuation, or a direct complementarity formulation changes the numerical search. The final resource and Euler checks establish whether the recovered dates belong to a consistent path.
+
+For real arguments representing positively scaled investment and its multiplier, a nonlinear complementarity function encodes the two nonnegative quantities and their zero product. The Fischer--Burmeister function is
+\begin{equation}
+ \phi(a,b)=\sqrt{a^2+b^2}-a-b=0\label{eq:08-fb}
+\end{equation}
+If the function is zero, $\sqrt{a^2+b^2}=a+b\geq0$. Squaring gives $2ab=0$. One argument is zero and the nonnegative sum makes the other nonnegative. Conversely, two nonnegative arguments with zero product have square root equal to their sum. Thus equation~\eqref{eq:08-fb} is equivalent to $a\geq0$, $b\geq0$, and $ab=0$. Positive rescaling preserves these conditions and changes their numerical derivatives. Combine this equation with the resource and Euler residuals using a method suitable for its nonsmooth origin. \citet{DirkseFerris1995} develop mixed-complementarity algorithms.
+
+For a proposed sequence of slack and binding dates, piecewise linear methods solve a linearized equilibrium within each regime. They then inspect the inequalities determining the switches and revise the sequence until the dates agree with the choices. \citet{GuerrieriIacoviello2015} develop this approach. Verification of the switching conditions ties the piecewise path to the constrained economic problem.
+
+
+
+A parameter can affect both behavior inside a regime and the dates at which the regime changes. The likelihood or simulated-moment map can therefore have kinks. Finite differences that straddle a switch estimate a different object from derivatives computed holding the active set fixed. Report which derivative is used and check step-size sensitivity near thresholds. An economically defined kink can violate a smooth optimizer's differentiability assumptions.
+
+Interpreting a recorded investment zero begins by mapping individual choices through reporting categories, rounding, and aggregation: some firms may face binding limits while aggregate investment remains positive, so individual records and an explicit aggregation model are needed to connect measured zeros to latent regime conditions.
+
+When announcement dates or expectations are uncertain, compare specified information scenarios or estimate the information process. For the population alive at announcement, evaluate welfare from the inherited state using transition consumption and labor and the appropriate continuation.
+
+
+
+A borrowing limit requires derivatives of its exact economic definition. A fixed lower bound on next assets produces a current Euler multiplier. A collateral limit tied to the future resale value of a durable asset makes the constraint depend on a price and another state. Differentiating the Bellman problem then adds the corresponding collateral terms to optimality conditions. These price and state derivatives determine the collateral terms and their signs.
+
+With endogenous prices, specify market-clearing equations and the distribution of inherited positions. Distressed sales can lower collateral prices, and aggregate saving can change the interest rate. The household active-set solution supplies conditional demands at a proposed price path. The outer equilibrium algorithm updates that path and resolves choices until aggregate supply equals demand at every date. A fixed interest rate or price bound is a separate maintained market or policy restriction.
+
+The tail policy determines what households expect after the numerical endpoint. An artificial jump from an unusually low rate to its stationary value becomes an anticipated event and can move today's decisions. Specify a tail consistent with the intended regime, then extend that continuation while preserving the event dates. The resulting comparison measures the terminal approximation's influence on regime duration and the early response.
+
+At a weakly active date, investment and its multiplier are both close to zero. Report these quantities, their product, and allocations alongside the regime label so tolerance sensitivity can be evaluated in economic units. A sizable negative multiplier violates the proposed binding regime. The original sign and product checks therefore determine the admissible classification, and allocation changes measure the practical importance of a sensitive switching date.
+
+Given a common announced path, inherited state, price adjustment, and risk treatment, compare the constrained and relaxed paths. Their differences in consumption, investment, and multipliers measure the modeled effect of irreversibility through the derived marginal conditions.
+
+
+Smoothing the square root changes the exact boundary relation. Replacing it by $\sqrt{a^2+b^2+2\epsilon}$ with $\epsilon>0$ and setting the result equal to $a+b$ gives $ab=\epsilon$, provided the required sign branch holds. Both arguments are positive in the regularized interior, and their product equals $\epsilon$. A continuation in $\epsilon$ can aid computation, and the final solution must be assessed as $\epsilon$ decreases. The difference in policy quantities across that continuation measures the regularization's influence. A small smooth-system residual at a single positive $\epsilon$ is a solution of the regularized problem.
+
+For exact observations of $B>0$ and $L>0$ in the two-date model, regime observations restrict $q=\alpha\beta$. Zero investment requires $q\leq\frac{L}{B}$. Every positive $q$ satisfying that inequality supports the same boundary capital and current consumption. Positive investment gives an interior equation $q=\frac{k_1}{W-k_1}=\frac{k_1}{c_0}$. Thus an interior observation can point identify the product $\alpha\beta$ under the maintained model, and a boundary observation supplies an inequality. The earlier observation model determines how this latent-variable inequality contributes to a likelihood for noisy, rounded, or aggregated records.
+
+A sequence of regimes can be informative about thresholds and adjustment duration. It also creates a nonregular estimation map when parameters change which dates bind. Derivatives holding the active set fixed describe the within-regime response. Directional derivatives across a switch include the change in active equations. A profile likelihood or direct finite policy comparison can remain interpretable when a smooth Hessian approximation is unreliable. The researcher should report which statistical and numerical object was used, keeping uncertainty about the regime separate from a solver's classification tolerance.
+
+\section{Numerical workshop: solve the path and its inequalities}
+
+
+Begin the Python workshop with the unconstrained Ramsey transition in positive log variables. Specify an illustrative productivity or spending path that becomes constant in the tail. Compare shooting and sparse stacked solutions, checking the original resources and Euler conditions independently. Extend the horizon while preserving the early experiment. Stability of early allocations then supplies evidence about the terminal approximation at the required accuracy.
+
+Then add irreversible investment. Test the implementation on the exact two-date threshold, including cases on both sides and close to equality. For a longer path, solve a negative productivity disturbance that can make desired investment negative. Record investment, multipliers, active dates, and the constrained Euler residual, including its future-multiplier term. Check every sign and complementary product after convergence.
+
+Keep the same inherited economy and compare an immediate announcement, unanticipated revisions, and an available stochastic solution under their specified information. For each path, follow resources, marginal values, and investment into the dates at which the constraint binds. Record the information assumptions with those paths. Their differences then describe the economic effects of the defined information experiments.
+
+
+A horizon-extension comparison should preserve the early information experiment. Keep the same announced reform at its original dates and append more of the intended tail. Define the limiting permanent or temporary policy before extending the horizon. Keep any anticipated reversal at the date specified by that policy, so the appended tail preserves the experiment. Compare early consumption, capital, constraint multipliers, and welfare with the relevant tail adjustment. A stable early output path can coexist with a sensitive welfare number if utility differences persist for many dates.
+
+With the baseline, inherited capital, exogenous sequence, announcement date, and terminal closure fixed, solving the path and verifying its resource residuals, marginal conditions, investment levels, multipliers, and complementary products establishes conditional equilibrium. Even then, the data must still distinguish the model's parameters from its maintained information assumptions, an identification question developed in Chapter~\ref{ch:09}.
+
+\input{chapters/ch08/teaching_figure.tex}
+
+\section{Further reading}
+
+
+\citet{Judd1998} treats nonlinear transition methods and numerical diagnostics. \citet{GuerrieriIacoviello2015} develop piecewise solutions with occasionally binding constraints, and \citet{DirkseFerris1995} study complementarity computation. The Japan application of \citet{EstebanPretelMengTanaka2022} specifies its initial calibration and perfect-foresight forcing paths; Chapter~\ref{ch:18} examines the resulting historical comparison.
+
+
+\section{Exercises}
+\label{exercises:ch08}
+\begin{exercise}[Counting a transition system]\label{ex:08-1}\exercisetag{I}{2}
+For the fixed-$k_T$ approximation in the text, list the unknowns and equations. Explain why adding another terminal consumption condition without changing the formulation overconstrains the system. Describe a horizon-extension check.
+\end{exercise}
+\begin{exercise}[Investment multipliers]\label{ex:08-2}\exercisetag{D}{2}
+Derive equation~\eqref{eq:08-constrained-euler} using the Bellman choice and envelope conditions. Explain the economic source and sign of the $\mu_{t+1}$ term. What changes when $\delta=1$?
+\end{exercise}
+\begin{exercise}[A threshold solution]\label{ex:08-3}\exercisetag{D}{2}
+Solve the two-date irreversibility example. For $B=1$, $L=1$, and $\alpha\beta=\frac{1}{4}$, compute capital, investment, consumption at date zero, and the multiplier. Compare with the infeasible unconstrained candidate.
+\end{exercise}
+\begin{exercise}[Complementarity and news]\label{ex:08-4}\exercisetag{D}{3}
+Prove the equivalence represented by equation~\eqref{eq:08-fb}. Explain why clipping a negative investment path is insufficient. For the full-depreciation log-growth benchmark, derive why news of a future productivity step does not alter current saving before implementation.
+\end{exercise}
+
+\begin{exercise}[The two-date derivative at a switch]\label{ex:08-5}\exercisetag{D}{2}
+Fix $L>0$ and $q=\alpha\beta>0$ in the two-date example. Derive capital, consumption, and the multiplier as functions of $B>0$. Compute the one-sided derivatives at $B=\frac{L}{q}$ and explain why a centered difference crossing the threshold need not equal either within-regime derivative.
+\end{exercise}
+\begin{exercise}[A continuation tail]\label{ex:08-6}\exercisetag{D}{3}
+A finite transition ends with continuation value $\Phi(k_T)$. Derive its last marginal condition with irreversible investment and count the unknowns and restrictions in the formulation described in the text. If utility deviations in the tail are bounded by $Mq^j$, derive an upper bound on the omitted discounted deviation and identify the steady component that must also be included.
+\end{exercise}
+\begin{exercise}[A smoothed complementarity pair]\label{ex:08-7}\exercisetag{D}{2}
+For positive $\epsilon$, solve the implication of $\sqrt{a^2+b^2+2\epsilon}-a-b=0$. State the required sign condition and compare the complementary product with the exact pair. Explain how to assess a policy computed from a sequence of regularized problems.
+\end{exercise}
+\begin{exercise}[Information in zero investment]\label{ex:08-8}\exercisetag{I}{2}
+In the exact two-date model, suppose $B,L$, capital, and consumption are observed without error. Derive the restriction on $q=\alpha\beta$ implied by zero investment and the value implied by positive investment. Explain which extra observation or restriction could separate $\alpha$ and $\beta$, and why rounded aggregate zeros need an observation model.
+\end{exercise}
+
+\chapteranswers{08}

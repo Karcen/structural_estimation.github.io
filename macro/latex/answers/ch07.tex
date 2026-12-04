@@ -1,0 +1,90 @@
+\section{Chapter 07: Global methods and endogenous grids}\label{answers:ch07}
+\begin{referenceanswer}{07.1}
+The household maximizes $\log(m-a)+\beta\log(Ra+y)$ over $0\leq a<m$, with positive $m,y,R,\beta$. Its derivative is $-\frac{1}{m-a}+\frac{\beta R}{Ra+y}$, and its second derivative is strictly negative. An interior optimum therefore solves $Ra+y=\beta R(m-a)$, giving $a^u=\frac{\beta Rm-y}{R(1+\beta)}$. It is nonnegative exactly when $m\geq\frac{y}{\beta R}$. The correct consumption rule is
+\[
+ c(m)=\min\left\{m,\frac{m+\frac yR}{1+\beta}\right\}.
+\]
+Below the threshold the choice is $a=0$ and consumption has slope one. Above it, consumption has slope $\frac{1}{1+\beta}$ and saving has slope $\frac{\beta}{1+\beta}$. The two consumption levels agree at the threshold, so the policy is continuous with a kink.
+
+Endogenous grids fix $a_j$ and recover $c_j=\frac{Ra_j+y}{\beta R}$ from the Euler equation, then define $m_j=a_j+c_j$. Inverting that linear node relationship yields the same interior rule. Its zero-asset node supplies the threshold, and the explicit constrained segment supplies the lower rule. On that segment the Euler gap is $\frac{1}{m}-\frac{\beta R}{y}\geq0$, with equality at the threshold. The sign is exactly the one-sided condition: saving an additional unit would lower utility there. Below the threshold the one-sided condition selects the feasible boundary optimum.
+\end{referenceanswer}
+\begin{referenceanswer}{07.2}
+Let the interpolator satisfy $I[V](x)=\sum_iw_i(x)V_i$, with nonnegative weights summing to one. For every point in the interpolation domain,
+\[
+ |I[V](x)-I[W](x)|
+ \leq\sum_iw_i(x)|V_i-W_i|
+ \leq\|V-W\|_\infty.
+\]
+A conditional expectation with nonnegative probabilities also preserves this bound. Adding a common current reward and multiplying continuation by $\beta$ gives an action-value difference bounded by $\beta\|V-W\|_\infty$. Taking maxima over the same nonempty feasible action sets preserves the bound, as can be shown by evaluating one maximand at the other's maximizing action and reversing roles. Thus the bounded finite-grid Bellman operator is a contraction when $\beta<1$.
+
+With negative interpolation weights, the triangle inequality gives an upper bound involving $\sum_i|w_i(x)|$. Unit signed weight sum permits an absolute weight sum above one. For example, weights two and minus one have absolute sum three. The proof then gives a possible modulus $3\beta$, which is not below one for many discount factors. A higher-order scheme with signed weights requires an operator-norm bound appropriate to its interpolation and boundary rule. Extrapolation can also create signed weights. The convex-weight proof therefore establishes contraction on the stated interpolation domain; refinement separately assesses the converged solution's approximation accuracy.
+\end{referenceanswer}
+\begin{referenceanswer}{07.3}
+At an interior point with positive consumption, define $c_E$ by $c_E^{-\sigma}=\beta R\E u'(c')$. The normalized Euler gap is
+\[
+ e=1-\frac{\beta R\E u'(c')}{u'(c)}
+ =1-\left(\frac{c}{c_E}\right)^\sigma.
+\]
+Let $d=\frac{c_E}{c}-1$. Then $e=1-(1+d)^{-\sigma}$. Its derivative at zero is $\sigma$, so $e=\sigma d+O(d^2)$. A given normalized marginal gap therefore corresponds to a consumption discrepancy inversely related to curvature near an interior optimum. Reporting the consumption ratio makes its scale interpretable across calibrations.
+
+At a borrowing limit, optimality permits a strictly positive $e$. It values the unavailable transfer of resources toward current consumption. Requiring $d=0$ at every state would reject a correct constrained policy and can lead a numerical procedure to move consumption away from the boundary optimum. The appropriate checks are nonnegative saving, nonnegative normalized gap, and their zero complementary product, with tolerances in declared units. The expectation entering the gap should be evaluated with an independently accurate integration rule when the purpose is verification. Reusing exactly the approximation that generated the policy can make a small residual reflect agreement of two copies of the same approximation, leaving its underlying expectation error unmeasured.
+\end{referenceanswer}
+\begin{referenceanswer}{07.4}
+Assume the exact target is $m(\theta_0)$, the moment map is locally differentiable with full-column-rank derivative $J$, and the weight matrix is positive definite on its column space. For a small parameter displacement, expand the numerical residual as $J\Delta\theta+e$, with the approximation error evaluated at the reference point to this order. The quadratic criterion has derivative $2J'W(J\Delta\theta+e)$. Setting it to zero gives
+\[
+ \Delta\theta=-(J'WJ)^{-1}J'We.
+\]
+The displacement gives the direction in which an optimizer compensates for deterministic numerical moment error by changing economic parameters.
+
+For $m(\theta)=a\theta$ with $a\ne0$, exact fitting of the numerical moment gives $a\widetilde\theta+e=a\theta_0$, so $\widetilde\theta-\theta_0=-\frac{e}{a}$. The sign is opposite to the numerical moment error when $a>0$. Small $|a|$ amplifies any fixed error magnitude because the exact moment changes slowly with the parameter. At $a=0$, the moment supplies no local parameter information and the inverse formula is undefined.
+
+With the numerical approximation held fixed, the parameter displacement can persist in an infinite observed sample. It is therefore a numerical-error component separate from sampling variation. Tightening the inner solution and re-evaluating the final objective measures its practical influence. Compare the resulting policy and parameter movement with their relevant uncertainty scales. This expresses inner-solution accuracy in the units of the estimation decision and its identification strength.
+\end{referenceanswer}
+\begin{referenceanswer}{07.5}
+For stochastic $P_g$ and $0<\beta<1$, the sup operator norm of $P_g$ is one and the series $\sum_{j=0}^{\infty}\beta^jP_g^j$ converges. Multiplying its finite partial sum by $I-\beta P_g$ gives $I-\beta^{H+1}P_g^{H+1}$, whose final term converges to zero. The series is therefore $(I-\beta P_g)^{-1}$. Every term has nonnegative entries, so the inverse is entrywise nonnegative.
+
+Let $g^+$ maximize one-step reward plus continuation $v_g$. Then $d=T_{g^+}v_g-v_g\geq0$ because $T_gv_g=v_g$. The new policy value satisfies $v_{g^+}=T_{g^+}v_{g^+}$. Subtract the equations to obtain
+\[
+ v_{g^+}-v_g=d+\beta P_{g^+}(v_{g^+}-v_g)
+ =(I-\beta P_{g^+})^{-1}d\geq0.
+\]
+Thus policy improvement weakly raises value at every state in the finite problem. If $d=0$, the old value satisfies the Bellman equation and equals the unique optimal value. Its greedy action is then an optimal policy.
+
+A finite number of action combinations and a consistent rule retaining old actions at exact ties prevent cycling among equal-value policies. Strict improvements cannot continue indefinitely through a finite policy set. For approximate evaluation, rounding or an incomplete policy solve can obscure whether a proposed improvement is real. The final stopping check should therefore evaluate the Bellman improvement residual to the required numerical accuracy, keeping it separate from the linear-system residual used to value a fixed policy.
+\end{referenceanswer}
+\begin{referenceanswer}{07.6}
+Under the stated differentiability, positivity, and increasing-consumption conditions, fix a current income state and define $H_z(a)=\beta R\sum_{z'}P_{zz'}c^{old}(Ra+y(z'),z')^{-\sigma}$. Differentiating through the finite sum gives
+\[
+ H_z'(a)=-\beta R^2\sigma\sum_{z'}P_{zz'}
+ c^{old}(m',z')^{-\sigma-1}c_m^{old}(m',z')<0.
+\]
+Inverse marginal utility gives $c_z(a)=H_z(a)^{-\frac{1}{\sigma}}$. Differentiating gives
+\[
+ c_z'(a)=-\frac{1}{\sigma}H_z(a)^{-\frac{1}{\sigma}-1}H_z'(a)>0.
+\]
+Current cash is $m_z(a)=a+c_z(a)$ and has derivative greater than one. Consequently its nodes are strictly increasing and the mapping has a local inverse.
+
+The chain rule for that inverse gives $\frac{dc}{dm}=\frac{c_z'(a)}{1+c_z'(a)}\in(0,1)$ and $\frac{da}{dm}=\frac{1}{1+c_z'(a)}\in(0,1)$. Below the zero-asset threshold the constrained policy is $c=m$, with derivative one and zero saving derivative. The change in slope at the join reflects the feasible-set boundary.
+
+Nonmonotone numerical nodes violate a conclusion of these premises and call for diagnosis: interpolation can create a decreasing future policy, a probability row can be misspecified, or the economic problem can include a genuine nonconcavity outside the assumptions. Sorting nodes without retaining actions and values does not establish optimality in that case. The derivative argument identifies a property that a solver for the concave benchmark should reproduce and a condition whose failure can motivate a different algorithm.
+\end{referenceanswer}
+\begin{referenceanswer}{07.7}
+Let $V^*$ and $V_h^*$ be fixed points of $T$ and $T_h$ on a common complete domain. Add and subtract $T_hV^*$ and apply the assumed contraction and perturbation bounds:
+\[
+ \|V_h^*-V^*\|_\infty
+ \leq\beta\|V_h^*-V^*\|_\infty+\delta_h.
+\]
+Hence $\|V_h^*-V^*\|_\infty\leq\frac{\delta_h}{1-\beta}$. If a computed $\widetilde V_h$ has residual at most $\epsilon$ for $T_h$, its distance from $V_h^*$ is at most $\frac{\epsilon}{1-\beta}$. The triangle inequality gives total bound $\frac{\delta_h+\epsilon}{1-\beta}$ relative to the exact fixed point.
+
+To use a linear-interpolation contribution of order $h^2$, the exact function must have a bounded second derivative on every relevant interval, next states must remain inside the interpolation domain, and the embedding must place both operators on the common function space. The expectation and maximization steps must preserve the uniform error comparison under their stated stochastic and feasible-set assumptions. A borrowing kink can violate the global second-derivative premise and require a separate local treatment.
+
+The operator perturbation can also contain action-grid error, shock discretization, and a boundary or tail approximation. Adding a valid bound for one component does not supply bounds for the others. A small stopping residual controls only $\epsilon$ in this decomposition. At fixed action, shock, and boundary approximations, interpolation refinement assesses that component's contribution. The explicit error decomposition gives each refinement a defined target.
+\end{referenceanswer}
+\begin{referenceanswer}{07.8}
+For a standard normal $Z$, write its expectation as $\frac{1}{\sqrt{2\pi}}\int e^{-\frac{z^2}{2}}f(z)\,dz$. Set $z=\sqrt2x$, giving $dz=\sqrt2\,dx$. The expression becomes $\frac{1}{\sqrt\pi}\int e^{-x^2}f(\sqrt2x)\,dx$. The stated quadrature therefore uses normalized weights $\frac{w_j}{\sqrt\pi}$ and arguments $\sqrt2x_j$. For conditional log income with mean $\mu(z)$ and innovation standard deviation $\sigma_z$, the nodes are $\mu(z)+\sqrt2\sigma_zx_j$.
+
+Normalize weights to sum to one and check the first two implied innovation moments. These tests verify the distributional scaling. For the nonlinear Euler expectation, evaluate marginal utility on the relevant tail and refine integration independently of the asset grid. Rare low-consumption states receive high marginal-utility weight near a borrowing limit, so this test assesses the integrand used in the decision.
+
+Additive normal income has unbounded negative support. With a fixed borrowing limit and no compensating insurance or transfer, some realizations can make resources negative, violating the positive-consumption domain. Specify a feasible income support, a tail treatment, or an institutional arrangement covering those states before constructing the finite rule. Positive lognormal income keeps resources positive at zero saving. Its quantitative Euler expectation is then assessed by the separate tail and integration checks.
+\end{referenceanswer}
+\answerexerciseslink{07}

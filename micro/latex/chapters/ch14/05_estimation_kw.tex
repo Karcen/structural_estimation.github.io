@@ -1,0 +1,69 @@
+The approximation then enters a likelihood for selected wages and complete career histories.
+
+The Keane--Wolpin model is estimated by simulated maximum likelihood\idx{simulated maximum likelihood}. The data are annual
+observations on choices and, when applicable, wages for each individual from age 16 to
+age 26. The likelihood integrates over the unobserved shocks $\varepsilon_t$ that drive
+both choices and wages.
+
+\citet{KeaneWolpin1997} use the NLSY79 cohort, a panel of young men drawn from the NLSY79, whose full cohort contained women and men aged 14--22 in 1979. Annual interviews record the allocation of time across
+school, work, and home. Wages are recorded in market work periods; school and home choices contribute no observed wage. Each history therefore combines choices $(a_{16}, a_{17}, \ldots, a_{26})$ with the selected wage sequence $(w_t)_{a_t \in \{wc, bc, m\}}$. Initial stocks $(s_{16}, e^{wc}_{16}, e^{bc}_{16})$ carry schooling and work before the panel begins into its likelihood.
+
+At state $x_t$, the agent draws $\varepsilon_t$ and chooses the action with the highest
+value. The choice probability for action $a$ is:
+\begin{equation}
+  p(a_t = a \mid x_t;\; \theta)
+    = \Prb\Bigl(\underbrace{v^a_t(x_t, \varepsilon_t) \geq v^{a'}_t(x_t, \varepsilon_t)
+      \;\forall\; a' \neq a}_{\text{action a is optimal}} \Bigr),
+  \label{eq:ch17-choice-prob}
+\end{equation}
+where $v^a_t$ is the choice-specific value\idx{choice-specific value} function \eqref{eq:ch17-csv}. Because the shocks
+are multivariate normal, the probability in
+\eqref{eq:ch17-choice-prob} does not have a closed form. It must be approximated by
+simulation.
+
+When a wage is observed in market sector $j$, write $\ell_t=\log w_t^j$ and $e_j=\ell_t-\mu^j(x_t)$. The \emph{marginal offer} density is Gaussian. Conditioning on selection into $j$ truncates the joint shock law and changes the observed wage distribution. Let $\mathcal R_j(x_t;\theta)$ be the shock region in which $j$ maximizes the choice-specific value. The joint contribution for observed choice and log wage is
+\[
+ L_t(j,\ell_t\mid x_t;\theta)
+ =f_j(e_j)\Prb\{\varepsilon_{-j,t}:(e_j,\varepsilon_{-j,t})\in\mathcal R_j(x_t;\theta)\mid\varepsilon_{j,t}=e_j\}.
+\]
+To evaluate the conditional probability, partition the covariance into the observed sector's shock and the remaining four shocks. With $\Sigma_{jj}>0$, their conditional Gaussian mean and covariance are
+\[
+ \mu_{-j\mid j}=\Sigma_{-j,j}\Sigma_{jj}^{-1}e_j,
+ \qquad
+ \Sigma_{-j\mid j}=\Sigma_{-j,-j}
+       -\Sigma_{-j,j}\Sigma_{jj}^{-1}\Sigma_{j,-j}.
+\]
+The mean is $4\times1$ and the covariance is $4\times4$. Integrating this conditional law over $\{\varepsilon_{-j}:(e_j,\varepsilon_{-j})\in\mathcal R_j\}$ gives the probability multiplying $f_j(e_j)$; integrating the joint density first over all remaining shocks is the density factorization used above. The remaining shocks have the conditional Gaussian distribution implied by $\Sigma$. For an observation in wage \emph{levels}, transform the log-wage density using the Jacobian $\frac{1}{w_t^j}$. In nonmarket periods the contribution is the choice probability, integrating over the entire shock vector.
+
+Conditional on a permanent type and the initial stocks, current shocks are independent over time. Evaluate each period at the observed state history and multiply its choice or joint choice--wage contribution:
+\begin{equation}
+ \hat L(A_i,W_i\mid x_{i,16};\theta)=\prod_{t=16}^{26}\underbrace{\hat L_{it}(\theta)}_{\text{choice or joint wage contribution}}.
+ \label{eq:ch17-sim-lik}
+\end{equation}
+Approximate nonmarket choice probabilities by Gaussian integration over the maximizing region. In market periods, draw the remaining shocks \emph{conditional on the observed wage shock} and estimate the conditional choice probability in the preceding display. Averaging indicators that an unconditional simulated path matches the entire eleven-period history is an inefficient rare-event estimator and gives no valid replacement rule for continuous wage observations. Common random numbers\idx{common random numbers}, smoothing or importance sampling, and simulation-size sensitivity make the objective more reliable.
+
+The simulated log-likelihood is
+\begin{equation}
+ \hat\ell(\theta)=\sum_{i=1}^N\underbrace{\log\hat L(A_i,W_i\mid x_{i,16};\theta)}_{\text{whole-history log likelihood}}.
+ \label{eq:ch17-sml}
+\end{equation}
+Simulation error must shrink sufficiently with the sample size for the claimed asymptotic approximation. Fixed draws alone do not make simulated likelihood equal to the exact likelihood.
+
+The model allows for permanent unobserved heterogeneity by introducing a finite mixture
+of types. Each individual is drawn from type $k \in \{1, \ldots, K\}$ with probability
+$\pi_k(x_{i,16})$ conditional on the initial state. Unconditional mixing weights require type to be independent of initial stocks, an additional restriction. Types differ in the intercepts of the wage equations and utility functions; the
+dynamics are the same for all types. The likelihood for individual $i$ integrates over
+types:
+\[
+  \hat L(A_i, W_i \mid X_i;\; \theta)
+    = \sum_{k=1}^{K}\pi_k(x_{i,16})\,\hat L_k(A_i, W_i \mid X_i;\; \theta_k).
+\]
+With $K = 4$ types, the mixture absorbs permanent differences in academic ability and
+sector-specific talent that would otherwise be confounded with the returns to schooling\idx{returns to schooling}
+and experience.
+
+Maximizing \eqref{eq:ch17-sml} requires evaluating backward induction at each candidate
+$\theta$. The number of state queries, quadrature or simulation draws, and interpolation accuracy determine the inner-loop budget. The optimizer's evaluation count then determines total cost. A coarse derivative-free search can locate candidate regions; a safeguarded gradient-based method can refine them when the simulated objective is smooth enough. Report measured solve times, sensitivity to simulation size, multi-start results, and objective and score diagnostics.
+
+Standard errors are computed from the
+outer product of the gradient of the simulated log-likelihood, under the relevant correctly specified likelihood and simulation-asymptotic conditions. Misspecification requires an appropriate sandwich variance, and serial or cluster dependence changes the sampling covariance.

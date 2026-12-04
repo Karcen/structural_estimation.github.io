@@ -1,0 +1,250 @@
+<!doctype html>
+
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="宏观经济学结构估计教材：正文、习题、参考答案与 Python 交互实验。"><title>结构问题与政策实验 | 宏观经济学中的结构估计</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="../../assets/vendor/katex/katex.min.js"></script><script defer src="../../assets/locale.js"></script><script defer src="../../assets/reader.js"></script>
+</head><body class="reader-page" data-chapter="01"><a class="skip-link" href="ch01.html#main">跳至正文</a>
+<header class="mobile-bar"><button class="icon-button" data-open-nav aria-controls="reading-sidebar" aria-expanded="false">目录</button><a href="../index.html">宏观经济学</a><a href="../../../interactive_html/index.html?lang=zh">课程</a><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch01.html">English</a></header>
+<aside class="reading-sidebar" id="reading-sidebar" aria-label="教材导航">
+  <div class="sidebar-top"><a class="book-home" href="../index.html">宏观经济学中的 <br><span>结构估计</span></a><button class="nav-close icon-button" type="button" data-close-nav aria-label="关闭教材导航">×</button></div>
+  <div class="sidebar-language"><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch01.html">English</a></div><label class="nav-search-label" for="nav-search">查找章节</label><input class="nav-search" id="nav-search" type="search" placeholder="章名或篇名" autocomplete="off" data-nav-search>
+  <p class="visually-hidden" role="status" data-nav-status></p><nav class="chapter-navigation" aria-label="章节"><details class="nav-part" open><summary>问题、测量与均衡</summary><ol><li data-nav-item data-search="Structural questions and policy experiments Questions, measurement, and equilibrium 结构问题与政策实验 问题、测量与均衡 结构研究的对象 一个财政实验的完整推导 为什么均衡观测需要识别限制 从证据到估计后的实验 闭合政策预算与选择证据 数值工作坊：先恢复参数，再进行应用 延伸阅读 习题 参考文献"><a href="ch01.html" aria-current="page"><span class="nav-number">01</span><span>结构问题与政策实验</span></a></li><li data-nav-item data-search="Macroeconomic data and measurement Questions, measurement, and equilibrium 宏观数据与测量 问题、测量与均衡 模型的核算边界 存量、流量与时间单位 构造的状态：资本与生产率 观测方程是一种统计模型 趋势、周期与信息日期 数值工作坊：测量审计 延伸阅读 习题 参考文献"><a href="ch02.html"><span class="nav-number">02</span><span>宏观数据与测量</span></a></li><li data-nav-item data-search="Growth and dynamic optimization Questions, measurement, and equilibrium 增长与动态优化 问题、测量与均衡 资源、增长与收敛 最优储蓄与无穷远处的边界 递归选择与精确解 增长、税收与平稳数量的识别内容 连续时间与数值步长 数值工作坊：三项独立求解核对 延伸阅读 习题 参考文献"><a href="ch03.html"><span class="nav-number">03</span><span>增长与动态优化</span></a></li><li data-nav-item data-search="Competitive equilibrium, welfare, and generations Questions, measurement, and equilibrium 竞争均衡、福利与世代 问题、测量与均衡 竞争交易与资源核算 私人状态与递归一致性 效率、社会权重与福利单位 有限寿命、储蓄与代际政策 分配归宿与政策总体 数值工作坊：均衡与世代核算 延伸阅读 习题 参考文献"><a href="ch04.html"><span class="nav-number">04</span><span>竞争均衡、福利与世代</span></a></li><li data-nav-item data-search="Uncertainty and recursive macroeconomics Questions, measurement, and equilibrium 不确定性与递归宏观经济学 问题、测量与均衡 信息、可容许计划与充分状态 概率转移与平稳风险 状态依存选择、资产价格与保险 贝尔曼迭代与数值证书 精确增长、预防性储蓄与可观测风险 数值工作坊：已知答案的期望计算 延伸阅读 习题 参考文献"><a href="ch05.html"><span class="nav-number">05</span><span>不确定性与递归宏观经济学</span></a></li></ol></details><details class="nav-part"><summary>宏观经济模型求解</summary><ol><li data-nav-item data-search="Local solutions and determinacy Solving macroeconomic models 局部解与均衡确定性 宏观经济模型求解 时序、稳态与导数单位 稳定路径与投影条件 广义矩阵束 RBC 政策与归一化脉冲反应 可观测矩与近似阶数 数值工作坊：先求解，再检验近似 延伸阅读 习题 参考文献"><a href="ch06.html"><span class="nav-number">06</span><span>局部解与均衡确定性</span></a></li><li data-nav-item data-search="Global methods and endogenous grids Solving macroeconomic models 全局方法与内生网格 宏观经济模型求解 储蓄问题与数值定义域 近似、政策评价与政策改进 内生节点与借贷约束分支 条件风险与期望精度 决策误差与估计误差 数值工作坊：控制精度的方法比较 延伸阅读 习题 参考文献"><a href="ch07.html"><span class="nav-number">07</span><span>全局方法与内生网格</span></a></li><li data-nav-item data-search="Transition paths and occasionally binding constraints Solving macroeconomic models 转移路径与偶尔绑定约束 宏观经济模型求解 宣布、继承状态与实验 有限边值问题与尾部 打靶法、稀疏系统与延续法 不可逆性与资本边际价值 互补区域、识别与价格 数值工作坊：求解路径与不等式 延伸阅读 习题 参考文献"><a href="ch08.html"><span class="nav-number">08</span><span>转移路径与偶尔绑定约束</span></a></li></ol></details><details class="nav-part"><summary>识别与统计推断</summary><ol><li data-nav-item data-search="Identification in structural macroeconomics Identification and statistical inference 结构宏观经济学中的识别 识别与统计推断 识别的对象是观测规律 联立决定的财政例子 完整的观测等价 局部导数与弱信息 弱识别与矩反演置信集合 测量、冲击与政策不变性 Python 工作坊：诊断脊线 延伸阅读 习题 参考文献"><a href="ch09.html"><span class="nav-number">09</span><span>结构宏观经济学中的识别</span></a></li><li data-nav-item data-search="Calibration, GMM, and simulated moments Identification and statistical inference 校准、广义矩估计与模拟矩 识别与统计推断 校准是一个经济逆问题 从经济限制到 GMM 模拟矩方法 间接推断与目标选择 Python 实践：受控的矩实验 用最小距离法匹配脉冲响应 RBC与新凯恩斯模型的受控比较 延伸阅读 习题 参考文献"><a href="ch10.html"><span class="nav-number">10</span><span>校准、广义矩估计与模拟矩</span></a></li><li data-nav-item data-search="State-space models and the Kalman likelihood Identification and statistical inference 状态空间模型与卡尔曼似然 识别与统计推断 从均衡动态到测量 预测与高斯条件分布 新息似然 预测及预测不确定性的来源 平滑使用完整样本 Python实践：似然与学习检验 延伸阅读 习题 参考文献"><a href="ch11.html"><span class="nav-number">11</span><span>状态空间模型与卡尔曼似然</span></a></li><li data-nav-item data-search="Maximum likelihood and frequentist uncertainty Identification and statistical inference 最大似然与频率学派不确定性 识别与统计推断 最大化的是哪个概率模型？ 结构模型的求逆需要雅可比 寻找并核对最大值 剖面、边界与自助法推断 嵌套求解与约束估计 Python实践：可复现的恢复研究 延伸阅读 习题 参考文献"><a href="ch12.html"><span class="nav-number">12</span><span>最大似然与频率学派不确定性</span></a></li><li data-nav-item data-search="Bayesian estimation and posterior diagnostics Identification and statistical inference 贝叶斯估计与后验诊断 识别与统计推断 后验及其经济支撑集 先验、单位与变换 从后验比率得到Metropolis–Hastings 预测检验与识别 后验政策分析与模型证据 边际似然的精确先验宽度实验 Python实践：从精确后验到RBC后验 延伸阅读 习题 参考文献"><a href="ch13.html"><span class="nav-number">13</span><span>贝叶斯估计与后验诊断</span></a></li><li data-nav-item data-search="Nonlinear filtering and particle methods Identification and statistical inference 非线性滤波与粒子方法 识别与统计推断 超出高斯分布的滤波问题 重要性采样与序贯权重 无偏似然与有偏对数似然 非线性详例：随机波动率 固定样本下的粒子对数似然方差测量 粒子参数估计与平滑 Python实践：非线性估计之前的精确基准 延伸阅读 习题 参考文献"><a href="ch14.html"><span class="nav-number">14</span><span>非线性滤波与粒子方法</span></a></li></ol></details><details class="nav-part"><summary>结构宏观经济应用</summary><ol><li data-nav-item data-search="An estimated real business cycle model Structural macroeconomic applications 一个估计的真实经济周期模型 结构宏观经济应用 经济实验及其来源 稳态与增长约定 推导局部解 测量、恢复与识别 Python实践：求解、模拟、估计与评估 恢复与历史预测的数值证据 使用模拟测量的最大似然 独立模拟样本的后验 观测测量与留出预测 延伸阅读 习题 参考文献"><a href="ch15.html"><span class="nav-number">15</span><span>一个估计的真实经济周期模型</span></a></li><li data-nav-item data-search="New Keynesian models and monetary policy Structural macroeconomic applications 新凯恩斯模型与货币政策 结构宏观经济应用 RBC均衡框架的扩展 价格设定与菲利普斯曲线 政策规则与局部均衡确定性 什么识别货币政策参数？ 政策比较、福利与利率下限 Python实践：系数、根与干预 实践：估计简化三方程系统 延伸阅读 习题 参考文献"><a href="ch16.html"><span class="nav-number">16</span><span>新凯恩斯模型与货币政策</span></a></li><li data-nav-item data-search="Fiscal policy and the composition of public spending Structural macroeconomic applications 财政政策与公共支出构成 结构宏观经济应用 财政实验及其核算 偏好与公共服务价值 搜寻、工资支出与匹配剩余 可比乘数与再配置 教学经济中的生产性投资 识别与Python执行 延伸阅读 习题 参考文献"><a href="ch17.html"><span class="nav-number">17</span><span>财政政策与公共支出构成</span></a></li><li data-nav-item data-search="Deterministic policy experiments and Japan Structural macroeconomic applications 确定性政策实验与日本 结构宏观经济应用 历史实验、信息与继承状态 家庭价值、工时与税收日期 匹配流量、职位销毁与议价 作为双边界均衡的转移 定义并解释政策比较 Python执行与转移检验 延伸阅读 习题 参考文献"><a href="ch18.html"><span class="nav-number">18</span><span>确定性政策实验与日本</span></a></li><li data-nav-item data-search="Growth, development, and business cycle accounting Structural macroeconomic applications 增长、发展与经济周期核算 结构宏观经济应用 生产边界与残差生产率 增长与发展分解 投资价格与安装资本 原型楔子与条件实验 测量与机制评估 Python 执行与独立核算检查 延伸阅读 习题 参考文献"><a href="ch19.html"><span class="nav-number">19</span><span>增长、发展与经济周期核算</span></a></li><li data-nav-item data-search="Search, matching, and labor market estimation Structural macroeconomic applications 搜寻、匹配与劳动市场估计 结构宏观经济应用 劳动市场对象、风险率与匹配 价值、议价与稳态进入 比较静态与招聘效率 转移证据与结构识别 动态价值与财政干预 Python执行与闭式基准 延伸阅读 习题 参考文献"><a href="ch20.html"><span class="nav-number">20</span><span>搜寻、匹配与劳动市场估计</span></a></li></ol></details><details class="nav-part"><summary>异质性与分布动态</summary><ol><li data-nav-item data-search="Incomplete markets and household heterogeneity Heterogeneity and distributional dynamics 不完全市场与家庭异质性 异质性与分布动态 家庭风险、资产与市场机会 最优储蓄、约束与预防性动机 内生网格与经济误差检查 稳态债券与资本市场均衡 家庭证据与结构识别 Python执行与精确储蓄比较 延伸阅读 习题 参考文献"><a href="ch21.html"><span class="nav-number">21</span><span>不完全市场与家庭异质性</span></a></li><li data-nav-item data-search="Stationary distributions and aggregate transitions Heterogeneity and distributional dynamics 稳态分布与总量转移 异质性与分布动态 人口输运与矩保持 稳态、混合与残差证书 分布统计量与比较静态 已宣布改革与均衡转移路径 原始人群的转移福利 Python执行与分布检查 延伸阅读 习题 参考文献"><a href="ch22.html"><span class="nav-number">22</span><span>稳态分布与总量转移</span></a></li><li data-nav-item data-search="Aggregate risk and the Krusell--Smith method Heterogeneity and distributional dynamics"><a href="ch23.html"><span class="nav-number">23</span><span>总量风险与Krusell–Smith方法</span></a></li><li data-nav-item data-search="Sequence-space methods and HANK Heterogeneity and distributional dynamics 序列空间方法与HANK 异质性与分布动态 逐期家庭反应与消息 分布导数与假消息构造 均衡组合与资本时序 单资产货币经济及财政账户 传导渠道与结构推断 Python执行与局部均衡精度 延伸阅读 习题 参考文献"><a href="ch24.html"><span class="nav-number">24</span><span>序列空间方法与HANK</span></a></li><li data-nav-item data-search="Firm dynamics, misallocation, and environmental policy Heterogeneity and distributional dynamics 企业动态、资源错配与环境政策 异质性与分布动态 给定价格的生产与继续经营决策 进入、占用测度与行业规模 再配置基准与生产率计量 环境收费、技术采用与财政归宿 调度约束与可再生能源进入价值 估计、实现与政策比较 不可逆采用、选择与企业面板信息 延伸阅读 习题 参考文献"><a href="ch25.html"><span class="nav-number">25</span><span>企业动态、资源错配与环境政策</span></a></li></ol></details><details class="nav-part"><summary>敏感性、政策评估与可复现性</summary><ol><li data-nav-item data-search="Derivatives, sensitivity, and surrogate models Sensitivity, policy assessment, and reproducibility 导数、敏感性与代理模型 敏感性、政策评估与可复现性 均衡映射与求导对象 残差、近似与经济精度预算 有限扰动与受控求导 自动导数、不动点与有效约束 近似误差如何进入估计与政策 代理与最终决策精度 均衡曲率与政策决策精度 延伸阅读 习题 参考文献"><a href="ch26.html"><span class="nav-number">26</span><span>导数、敏感性与代理模型</span></a></li><li data-nav-item data-search="Model assessment and policy uncertainty Sensitivity, policy assessment, and reproducibility 模型评估与政策不确定性 敏感性、政策评估与可复现性 哪些观测能评估拟合模型？ 预测分布与诊断比较 政策不变性与报告效应的识别 状态、冲击、参数与模型不确定性 预期损失、遗憾与信息价值 遵循证据的政策评估 明确有界模型模糊性下的政策选择 延伸阅读 习题 参考文献"><a href="ch27.html"><span class="nav-number">27</span><span>模型评估与政策不确定性</span></a></li><li data-nav-item data-search="Reproducible structural macroeconomics Sensitivity, policy assessment, and reproducibility 可复现的结构宏观经济学 敏感性、政策评估与可复现性 结果及其依赖结构 快照、日期与观测定义 移植时序、单位与频率 嵌套计算与可复现随机设计 独立检查与比较容差 重建与扩展研究记录 从投资决策到政策报告的完整解析基准 延伸阅读 习题 参考文献"><a href="ch28.html"><span class="nav-number">28</span><span>可复现的结构宏观经济学</span></a></li></ol></details></nav>
+  <nav class="reference-navigation" aria-label="参考资料"><h2>参考资料</h2><ul><li><a href="../appendices/mathematical-certificates.html">数学误差界及其适用范围</a></li><li><a href="../appendices/computational-record.html">计算实验</a></li><li><a href="../appendices/python-guide.html">使用与修改 Python 配套程序</a></li><li><a href="../appendices/references.html">参考文献</a></li><li><a href="../../../interactive_html/index.html?lang=zh">交互课程</a></li></ul></nav>
+</aside><button class="nav-scrim" data-close-nav aria-label="关闭教材导航" tabindex="-1"></button>
+<div class="reader-layout"><main class="reading-main" id="main"><header class="chapter-heading" id="ch:01"><p class="chapter-identity">第 1 章</p><h1>结构问题与政策实验</h1><nav class="page-resources" aria-label="本页资源"><a href="../../../book/Structural_Estimation_in_Macroeconomics.pdf#page=35" title="在教材 PDF 中打开本节">PDF 第 3 页</a> <a href="../answers/ch01.html">参考答案</a> <a href="../../../notebooks/01_growth.ipynb" download>Python 笔记本</a> <a href="../../../latex/chapters/ch01/main.tex">LaTeX 源文件</a></nav></header>
+<article class="manuscript"><p>政府考虑在衰退期间增加购买。待分析人员打开国民账户时，家庭可能早已得知这一宣布，企业可能已修正投资计划，税收收入也可能已随经济活动下降。记录在册的购买与产出变动包含了上述全部事件。为评估拟议项目，分析人员必须重构这些事件的先后顺序并明确其融资方式。研究目标是产出、消费、投资、工时和福利对该项明确干预的反应。</p>
+<p>结构宏观经济学通过家庭、企业与政策制定者的决策来重构这一序列。偏好与技术决定其可行机会；信息与政策规则决定其在各日期所掌握的情况和面对的约束。均衡将各方选择联结为共同的配置。估计进而利用记录在册的结果来区分未知机制。在拟议规则下求解该经济体，便将这一实证描述转化为政策比较。</p>
+<div class="learningobjectives">
+<div class="block-title">
+<p><strong>学习目标</strong></p>
+</div>
+<p>学完本章，读者应能在选择估计量之前定义政策待估对象；区分原始设定、均衡规则与观测假设；推导一个基本财政乘数；解释观测等价；设计检验估计程序的模拟参数恢复实验。</p>
+</div>
+<h2 id="the-object-of-a-structural-investigation"><span class="section-number">1.1</span> 结构研究的对象</h2>
+<p>以<span class="math inline">\(\theta\)</span>汇集偏好、技术、摩擦与冲击参数。以<span class="math inline">\(\pi\)</span>描述政策制度，包括政策对信息的反应。一种有用表示为<span class="equation-wrap"><span class="math-anchor" id="eq:01-transition"></span><span class="math-anchor" id="eq:01-measurement"></span><span class="math display">\[\begin{align}
+ s_{t+1}&amp;=G(s_t,\varepsilon_{t+1};\theta,\pi),\tag{1.1}\\
+ x_t&amp;=H(s_t;\theta,\pi),\\
+ d_t&amp;=M(x_t,s_t;\theta_m)+v_t.\tag{1.3}
+\end{align}\]</span></span>状态<span class="math inline">\(s_t\)</span>概括与决策相关的信息，可以包括实物资本、生产率、信念和财富分布。向量<span class="math inline">\(x_t\)</span>包含均衡配置与价格。数据向量<span class="math inline">\(d_t\)</span>记录研究者观测的量；总量加总、季节调整、单位或测量误差<span class="math inline">\(v_t\)</span>会使其区别于理论变量。子向量<span class="math inline">\(\theta_m\)</span>控制这一观测系统。</p>
+<p>在偏好与技术保持固定时，已宣布的税制改革会改变家庭的未来预算。家庭在相同的效用曲率下修正其储蓄与消费计划。在各制度下分别求解<span class="math inline">\(G\)</span>和<span class="math inline">\(H\)</span>，便可追踪这些修正如何在整个经济中传导。原始设定在两种制度间保持稳定，是使这一比较得以成立的经济前提。</p>
+<p>给定继承状态<span class="math inline">\(s_0\)</span>、两个比较制度及期限<span class="math inline">\(h\)</span>，分别对各制度下的未来冲击积分，得到产出待估对象<span class="equation-wrap"><span class="math-anchor" id="eq:01-estimand"></span><span class="math display">\[\begin{equation}
+ \Delta_h(\theta;s_0)=\E_{\pi_1}[Y_h\mid s_0,\theta]
+ -\E_{\pi_0}[Y_h\mid s_0,\theta].\tag{1.4}
+\end{equation}\]</span></span>。两个期望采用相同的继承状态。高债务经济中实施的改革，可以产生不同于平稳均值处同一改革的效应。</p>
+<p>对支出干预，选择贴现权重<span class="math inline">\(q_h\)</span>、共同的商品单位及期限<span class="math inline">\(H\)</span>。当贴现后的新增购买非零时，将累计乘数定义为<span class="equation-wrap"><span class="math-anchor" id="eq:01-multiplier"></span><span class="math display">\[\begin{equation}
+ \mathcal M_H=
+ \frac{\sum_{h=0}^{H}q_h\Delta Y_h}{\sum_{h=0}^{H}q_h\Delta G_h},\tag{1.5}
+\end{equation}\]</span></span>从而通过基准产出与购买之比，把比例偏离之比换算为商品单位。当期冲击比（<span class="math inline">\(H=0\)</span>）反映初始反应，而更长期限则累计贴现后的产出与购买路径。</p>
+<p>设家庭带着昨日选定的资本进入本期，观测当期生产率、供给劳动、进行消费并决定明日资本；与此同时，企业租用今日投入，政府宣布购买及其融资方式。在这一时序下，冲击到来时当期资本保持固定而工时即时调整；若将任一决策移至更早或更晚的日期，都会改变模型对消息的反应及所蕴涵的似然。</p>
+<p>在市场出清工资下，家庭供给的工时必须匹配企业劳动需求，总储蓄必须提供封闭经济使用的资本，政府债务也必须由家庭组合持有并有连贯的融资安排作为支撑。均衡在个体选择之间施加这些跨市场约束，随后识别所要追问的便是由此生成的观测分布能否区分背后的结构参数。</p>
+<p>在原始参数与预期形成机制保持稳定的反事实分析中，家庭与企业会在新设定的政策规则下重新评估未来价格与回报。积极回应通胀的规则与宣布通胀钉住的规则会产生不同的未来实际回报预测，因此在各规则下分别求解家庭和企业决策，正是落实<span class="citation" data-cites="Lucas1976">Lucas (<a href="ch01.html#ref-Lucas1976" role="doc-biblioref">1976</a>)</span>政策不变性论证的方式；这一比较的实证可信度取决于原始参数在两个制度间确能保持稳定。</p>
+<p>财政干预同样同时取决于信息到达方式与政策规则本身。一次性意外冲击改变既有规则下的新息，提前宣布的未来购买在商品购入前便改变预期，而财政反馈系数的永久变动则替换了主体预期面对的规则。第一类证据识别的是冲击响应，而评估永久性改革需要跨规则仍维持稳定的原始设定与制度证据。在财政实证中，<span class="citation" data-cites="BlanchardPerotti2002">Blanchard and Perotti (<a href="ch01.html#ref-BlanchardPerotti2002" role="doc-biblioref">2002</a>)</span>利用制度滞后从新息中分离税收与支出的自动反应，而<span class="citation" data-cites="Ramey2011">Ramey (<a href="ch01.html#ref-Ramey2011" role="doc-biblioref">2011</a>)</span>通过确定支出消息日期来刻画购买发生前的预期效应。</p>
+<p>政策制度是从信息到政策工具的映射。令<span class="math inline">\(\mathcal I_t^g\)</span>表示政府在日期<span class="math inline">\(t\)</span>掌握的信息，写作<span class="math inline">\(G_t=\pi(\mathcal I_t^g,\eta_t)\)</span>，其中<span class="math inline">\(\eta_t\)</span>为政策新息。该信息集可包含滞后产出、当期税收或此前宣布的支出承诺，而家庭对同一组序列可能观测到不同信号。当规则<span class="math inline">\(\pi\)</span>与信息集固定时，改变<span class="math inline">\(\eta_t\)</span>即定义冲击实验；若要改变规则<span class="math inline">\(\pi\)</span>本身，则还须指明主体何时以何种方式获知新规则，因为这一信息决定了家庭与企业决策中的条件期望。</p>
+<p>在政策利率规则下，中央银行根据当期信息设定名义利率工具，随后私人决策与预期通胀共同决定均衡实际利率；若财政模拟人为固定该实际利率，便对货币模块施加了额外限制。同样的区分也适用于税收实验：法定税率才是政策工具，而税收收入则是该税率与内生税基共同作用的结果。</p>
+<p>干预分析还必须界定对哪个总体求平均效应。对代表性家庭，总量资本与外生状态即可概括初始条件；若存在异质性家庭，<span class="math inline">\(s_0\)</span>则须明确财富、就业及个体特征的初始联合分布。按改革前分布求平均，追踪的是同一初始总体在两个制度下的结果；若改按各自制度的平稳分布求平均，比较的则是不同的长期总体。</p>
+<p>对初始状态分布<span class="math inline">\(\mu_0\)</span>，总体平均产出效应可写成<span class="equation-wrap"><span class="math-anchor" id="eq:01-rev-average-effect"></span><span class="math display">\[\begin{equation}
+\tag{1.6}
+ \overline\Delta_h(\theta;\mu_0)
+ =\underbrace{\int\Delta_h(\theta;s)\,d\mu_0(s)}_
+ {\text{effect for a common initial population}}.
+\end{equation}\]</span></span>。外层积分针对继承状态，<span class="math inline">\(\Delta_h\)</span>内部的期望针对未来不确定性，两者是不同平均。若两个制度可耦合相同的未来外生扰动，分析人员可先比较依状态而定的结果，再求平均。这样的耦合是降低模拟变异的计算手段。经济上指定的对象仍是各自的边际结果分布，包括改革本身引起的冲击规律变化。</p>
+<p>考虑一项在日期零宣布、日期四实施的税制改革。令两条政策路径均从相同的继承资本出发，且从日期四起采用相同的法定税率。在已宣布路径中，家庭于日期零获知未来税率，并可在日期零至日期三期间调整储蓄。在意外实施路径中，该信息直到实施时才到达。求解这两条路径便可分离出预期效应。实证应用在赋予这一解释之前，需要先有证据确立宣布日期以及主体当时可获得的信息。</p>
+<p>干预的因果解释可以表述为：替换一条结构限制，并提供完整的均衡闭合。令均衡限制为<span class="math inline">\(F(x,\theta,\pi)=0\)</span>，其中<span class="math inline">\(x\)</span>包含所有带日期的配置与价格。对由<span class="math inline">\(\tau\)</span>索引的可微局部改革，假定附近存在一个选定均衡、<span class="math inline">\(F_x\)</span>可逆，且比较始终位于该光滑均衡区域。折叠点或约束状态边界可能使光滑导数失效；跨越这种边界的有限改革须直接求解相关路径。存在多个可接受均衡时，须明确选择规则。在上述光滑区域内，对每条限制求导得到<span class="equation-wrap"><span class="math-anchor" id="eq:01-rev-equilibrium-derivative"></span><span class="math display">\[\begin{align}
+ F_x\frac{dx}{d\tau}+F_\pi\frac{d\pi}{d\tau}&amp;=0,\notag\\
+ \underbrace{\frac{dx}{d\tau}}_{\text{equilibrium adjustment}}
+ &amp;=-\underbrace{F_x^{-1}}_{\text{feedback through all restrictions}}
+ \underbrace{F_\pi\frac{d\pi}{d\tau}}_{\text{direct change in policy}}.
+ \tag{1.7}
+\end{align}\]</span></span>。逆矩阵汇集市场、价格与跨期决策的同时调整。固定价格的家庭导数对应相应的局部均衡实验。第<a href="ch26.html#ch:26" data-reference-type="ref" data-reference="ch:26" title="Printed PDF page 459">26</a>章讨论该导数的数值计算及决定精度的条件性。</p>
+<h2 id="a-worked-fiscal-experiment"><span class="section-number">1.2</span> 一个财政实验的完整推导</h2>
+<p>考虑一个静态封闭经济：一个家庭、一家竞争企业，线性生产使价格固定，无储蓄，并采用总额税融资。劳动<span class="math inline">\(n\geq0\)</span>以无上限的努力单位计量；有限时间禀赋需要另设上界约束并作归一化。生产率为<span class="math inline">\(A&gt;0\)</span>，产出为<span class="math inline">\(y=An\)</span>。家庭效用为<span class="math display">\[\begin{equation}
+ \log c-\frac{n^{1+\varphi}}{1+\varphi},\qquad \varphi&gt;0.
+\end{equation}\]</span>。政府购买<span class="math inline">\(g\geq0\)</span>单位商品，以总额税融资。例中购买不提供直接效用。不存在储蓄，可行性为<span class="math inline">\(c+g=An\)</span>，工资为<span class="math inline">\(A\)</span>。内点解处，家庭劳动条件为<span class="math display">\[\begin{equation}
+ n^{\varphi}=\frac{A}{c}.
+\end{equation}\]</span>。结合最优性与可行性，得到标量均衡方程<span class="equation-wrap"><span class="math-anchor" id="eq:01-fiscal-equilibrium"></span><span class="math display">\[\begin{equation}
+ (y-g)y^{\varphi}=A^{1+\varphi},\qquad y&gt;g.\tag{1.10}
+\end{equation}\]</span></span>。在可行域上，左端随<span class="math inline">\(y\)</span>严格递增，从零出发且无上界。因此，对每个<span class="math inline">\(A&gt;0\)</span>及有限的<span class="math inline">\(g\geq0\)</span>均存在唯一均衡。</p>
+<p>为求政策导数，定义<span class="math inline">\(F(y,g)=(y-g)y^\varphi-A^{1+\varphi}\)</span>。在定义域<span class="math inline">\(y&gt;g\geq0\)</span>上，有<span class="math display">\[F_y=y^\varphi+\varphi(y-g)y^{\varphi-1}&gt;0,
+ \qquad F_g=-y^\varphi.\]</span>因此隐函数定理在每个均衡处均适用。将方程<span class="math inline">\(F_y y_g+F_g=0\)</span>乘以<span class="math inline">\(y^{1-\varphi}\)</span>得到<span class="math display">\[[y+\varphi(y-g)]y_g=y,\]</span>求解该产出导数即得<span class="equation-wrap"><span class="math-anchor" id="eq:01-static-multiplier"></span><span class="math display">\[\begin{equation}
+ \frac{\partial y}{\partial g}
+ =\frac{y}{(1+\varphi)y-\varphi g}
+ =\frac{1}{1+\varphi(1-\frac{g}{y})}.\tag{1.11}
+\end{equation}\]</span></span>在正消费定义域<span class="math inline">\(y&gt;g\geq0\)</span>上，该乘数严格介于零与一之间。可行性给出<span class="math inline">\(c_g=y_g-1&lt;0\)</span>与<span class="math inline">\(n_g=\frac{y_g}{A}&gt;0\)</span>：公共购买消耗私人资源，诱发额外劳动供给抵消乘数所给出的购买比例，其余部分则由私人消费吸收。在<span class="math inline">\(g=0\)</span>处，乘数为<span class="math inline">\(\frac{1}{1+\varphi}\)</span>且<span class="math inline">\(n=1\)</span>。</p>
+<p>在该经济中，每多工作一小时可生产<span class="math inline">\(A\)</span>单位商品并付出<span class="math inline">\(n^\varphi\)</span>单位效用成本，故内点最优满足<span class="math inline">\(A u_c=n^\varphi\)</span>。当公共购买压低消费时，边际效用<span class="math inline">\(u_c\)</span>上升并促使家庭增加工时，直至不断攀升的边际劳动负效用（<span class="math inline">\(\varphi&gt;0\)</span>）重新恢复等式。这一财富效应渠道预测工时与消费将呈现相反方向的联动，经验数据可直接检验这一含义。</p>
+<p>在私人对数效用与总额税融资下，代入可行性可得<span class="math inline">\(U(g)=\log[An(g)-g]-\frac{n(g)^{1+\varphi}}{1+\varphi}\)</span>。沿均衡路径求导给出<span class="math display">\[\frac{dU}{dg}
+ =\frac{An_g-1}{c}-n^\varphi n_g
+ =\left(\frac{A}{c}-n^\varphi\right)n_g-\frac{1}{c}
+ =-\frac{1}{c},\]</span>其中第二个等号归并了内生劳动反应，第三个等号运用了家庭的一阶条件。若在生产与融资假设不变的前提下加入可微的公共服务收益<span class="math inline">\(v(g)\)</span>，边际福利效应变为<span class="math inline">\(v'(g)-\frac{1}{c}\)</span>，从而使内点最优支出水平满足<span class="math inline">\(v'(g)=\frac{1}{c}\)</span>，即权衡公共收益与私人消费减少的边际效用成本。</p>
+<div class="example">
+<div class="block-title">
+<p><strong>例 1.1（解析示例）。</strong></p>
+</div>
+<p>令<span class="math inline">\(A=1\)</span>和<span class="math inline">\(\varphi=1\)</span>。这些参数用于说明机制。方程<a href="ch01.html#eq:01-fiscal-equilibrium" data-reference-type="eqref" data-reference="eq:01-fiscal-equilibrium" title="Printed PDF page 7">(1.10)</a>的正解为<span class="math display">\[y(g)=\frac{g+\sqrt{g^2+4}}{2},\qquad
+ c(g)=\frac{\sqrt{g^2+4}-g}{2}.\]</span>。在购买为零处，<span class="math inline">\(g\)</span>的无穷小增加使产出增加该增量的一半，并使消费减少一半。购买不提供效用收益时，包络定理给出<span class="math inline">\(\frac{dU}{dg}=-\frac{1}{c}&lt;0\)</span>。该配置中，计算所得的产出增加伴随私人福利损失。</p>
+</div>
+<p>资源条件与劳动条件决定其产出和消费反应。</p>
+<p>政策单位须单独换算。设<span class="math inline">\(\widehat Y_h=\frac{\Delta Y_h}{\bar Y}\)</span>与<span class="math inline">\(\widehat G_h=\frac{\Delta G_h}{\bar G}\)</span>为围绕正基准的比例偏离。当<span class="math inline">\(\widehat G_h\ne0\)</span>时，有<span class="equation-wrap"><span class="math-anchor" id="eq:01-rev-unit-conversion"></span><span class="math display">\[\begin{equation}
+\tag{1.12}
+ \frac{\Delta Y_h}{\Delta G_h}
+ =\underbrace{\frac{\widehat Y_h}{\widehat G_h}}_
+ {\text{ratio of proportional responses}}
+ \underbrace{\frac{\bar Y}{\bar G}}_
+ {\text{baseline conversion to goods units}}.
+\end{equation}\]</span></span>将两个比例偏离同时乘以一百不改变其比值，但若用不同的物价平减指数替换任一基准，就会改变待估对象。现值乘数还要求统一的贴现率与非零的贴现购买分母；若预算中性方案中支出的增减相互抵消，分母可能变得很小，从而让微小的产出变动呈现很大的比值，因此应同时报告分子与分母。</p>
+<p>政策问题同时确定评估期限。若目标界定为未来八个季度的累计经济活动，八季度总和即已完全刻画该目标；相反，无限期现值囊括了购买结束之后仍在演进的资本与债务动态，因而需要尾部计算或有界的截断误差。</p>
+<h2 id="why-equilibrium-observations-need-identifying-restrictions"><span class="section-number">1.3</span> 为什么均衡观测需要识别限制</h2>
+<p>设财政经济的局部近似为<span class="equation-wrap"><span class="math-anchor" id="eq:01-simultaneous"></span><span class="math display">\[\begin{equation}
+ y_t=a_t+b g_t,\qquad g_t=d y_t+\eta_t,\tag{1.13}
+\end{equation}\]</span></span>，变量均以均值偏离计量。系数<span class="math inline">\(b\)</span>为固定生产率<span class="math inline">\(a_t\)</span>时产出对购买的反应，财政反馈系数为<span class="math inline">\(d\)</span>，<span class="math inline">\(\eta_t\)</span>为自主财政新息。假定<span class="math inline">\(1-bd\neq0\)</span>且两冲击相互独立、方差分别为<span class="math inline">\(\sigma_a^2\)</span>与<span class="math inline">\(\sigma_\eta^2\)</span>。求解可得<span class="math display">\[y_t=\frac{a_t+b\eta_t}{1-bd},\qquad
+ g_t=\frac{d a_t+\eta_t}{1-bd}.\]</span>当购买方差为正即<span class="math inline">\(d^2\sigma_a^2+\sigma_\eta^2&gt;0\)</span>时，<span class="math inline">\(y\)</span>对<span class="math inline">\(g\)</span>的总体回归系数为<span class="equation-wrap"><span class="math-anchor" id="eq:01-ols"></span><span class="math display">\[\begin{equation}
+ \frac{\Cov(y_t,g_t)}{\Var(g_t)}
+ =\frac{d\sigma_a^2+b\sigma_\eta^2}{d^2\sigma_a^2+\sigma_\eta^2}.\tag{1.14}
+\end{equation}\]</span></span>该比值通常不同于<span class="math inline">\(b\)</span>。大样本可以精确估计这一混合比值，却无法据此拆解两种冲击，因为财政反馈在总体中制造了政策内生性；样本扩大只能缩小围绕同一混合量的抽样方差。</p>
+<p>只要某个与<span class="math inline">\(\eta_t\)</span>相关且与<span class="math inline">\(a_t\)</span>正交的外部变量仅通过财政新息影响产出，即可借助工具变量比值识别<span class="math inline">\(b\)</span>。时序约束、冲击过程假设或其他可观测量亦提供了替代识别路径；不过，利用地区支出差异识别的乘数要推及全国乘数，仍须补足加总论证，因为统一联邦税制与利率在总量层面未必相互抵消。</p>
+<p>更一般地，令<span class="math inline">\(P_{\theta,\pi_0}\)</span>为历史制度下可观测量的概率规律。在<span class="math inline">\(\theta_0\)</span>处，观测等价集为<span class="math display">\[\begin{equation}
+ \mathcal I(\theta_0)=\{\theta:P_{\theta,\pi_0}=P_{\theta_0,\pi_0}\}.
+\end{equation}\]</span>当该集合缩为单点时，参数获得点识别；若政策效应<span class="math inline">\(\Delta_h(\theta;s_0)\)</span>在所有观测等价参数上取值相同，则该政策效应亦得识别。因此，不同模型可以完全拟合同一段历史数据，却对拟议改革给出截然相反的预测。识别是模型及其可观测概率规律的性质，先于有限样本估计而存在<span class="citation" data-cites="Koopmans1949 Lewbel2019">(<a href="ch01.html#ref-Koopmans1949" role="doc-biblioref">Koopmans 1949</a>; <a href="ch01.html#ref-Lewbel2019" role="doc-biblioref">Lewbel 2019</a>)</span>。</p>
+<p>联立模型使工具变量论证更清楚。设<span class="math inline">\(z_t\)</span>具有有限二阶矩，且<span class="math inline">\(\Cov(z_t,a_t)=0\)</span>与<span class="math inline">\(\Cov(z_t,\eta_t)\ne0\)</span>成立。在<span class="math inline">\(1-bd\ne0\)</span>下，约化系统给出<span class="math display">\[\Cov(z_t,y_t)=\frac{b\Cov(z_t,\eta_t)}{1-bd},\qquad
+ \Cov(z_t,g_t)=\frac{\Cov(z_t,\eta_t)}{1-bd}.\]</span>。以第一个协方差除以第二个，便识别<span class="math inline">\(b\)</span>。正交性消除生产率部分，相关性保证非零分母，求解后的均衡在两个协方差中保留相同的反馈放大。本总体计算无须观测<span class="math inline">\(a_t\)</span>。<span class="math inline">\(z_t\)</span>提供的信息，是超出产出与购买无条件协方差的识别限制。</p>
+<p>该比值也揭示排除误差的作用。设<span class="math inline">\(\Cov(z_t,a_t)=\kappa\)</span>和<span class="math inline">\(\Cov(z_t,\eta_t)=\lambda\)</span>，并有<span class="math inline">\(d\kappa+\lambda\ne0\)</span>。相同解意味着<span class="equation-wrap"><span class="math-anchor" id="eq:01-rev-invalid-proxy"></span><span class="math display">\[\begin{equation}
+\tag{1.16}
+ \frac{\Cov(z_t,y_t)}{\Cov(z_t,g_t)}
+ =\frac{\kappa+b\lambda}{d\kappa+\lambda}
+ =b+\frac{(1-bd)\kappa}{d\kappa+\lambda}.
+\end{equation}\]</span></span>。附加项是总体偏差。工具几乎不相关时，分母很小，即使温和的排除误差也会造成很大影响。在基础经济参数固定时，模拟研究可以改变<span class="math inline">\(\kappa\)</span>并恢复这一精确概率极限。实证应用需要支持正交限制的证据；第一阶段相关性仅检验相关性。</p>
+<p>识别政策泛函可能比识别每个原始参数更简单。考虑正参数<span class="math inline">\(\theta_1,\theta_2\)</span>，其可观测规律仅取决于<span class="math inline">\(m=\theta_1\theta_2\)</span>。若<span class="math inline">\(m\)</span>得到识别，全部参数对<span class="math inline">\((a,\frac{m}{a})\)</span>（其中<span class="math inline">\(a&gt;0\)</span>）仍然观测等价。政策泛函<span class="math inline">\(q(\theta)=3\theta_1\theta_2\)</span>在该集合上等于<span class="math inline">\(3m\)</span>。总和<span class="math inline">\(r(\theta)=\theta_1+\theta_2\)</span>随<span class="math inline">\(a\)</span>变化。因此，识别问题应从所报告的政策量出发。第<a href="ch09.html#ch:09" data-reference-type="ref" data-reference="ch:09" title="Printed PDF page 131">9</a>章针对动态可观测规律形式化这一区分，并说明局部导数计算如何补充全局等价论证。</p>
+<p>若<span class="math inline">\(\theta_1\)</span>用于转换某个未观测对象的单位，将其与这些单位一同改变，并不会改变所表示的经济。此时将该转换系数设为一，只是选定了一种归一化。若两个参数各自具有独立的经济单位，在固定其中一个的同时改变另一个，便定义了一项实质性干预。模型与政策实验决定适用哪一种情形；附加在赋值上的名称标签并不提供额外的经济限制。</p>
+<p>有限样本信息的讨论建立在总体对象已经明确之后。设矩<span class="math inline">\(m(\theta)\)</span>可微，标量估计<span class="math inline">\(\widehat m\)</span>的抽样方差为<span class="math inline">\(\frac{V}{T}\)</span>。当<span class="math inline">\(m'(\theta_0)\ne0\)</span>时，对<span class="math inline">\(m(\widehat\theta)=\widehat m\)</span>作一阶展开得<span class="math display">\[\widehat\theta-\theta_0
+ \simeq\frac{\widehat m-m(\theta_0)}{m'(\theta_0)},\qquad
+ \Var(\widehat\theta)\simeq\frac{V}{T[m'(\theta_0)]^2}.\]</span>在其余正则条件下，非零导数<span class="math inline">\(m'(\theta_0)\)</span>确立了总体的局部识别，而其数值大小决定了抽样变动被放大的程度，从而支配估计精度。增加模拟抽样可以压低计算矩的模拟噪声，而上述抽样方差部分则由实测样本量<span class="math inline">\(T\)</span>控制。</p>
+<h2 id="from-evidence-to-an-estimated-experiment"><span class="section-number">1.4</span> 从证据到估计后的实验</h2>
+<p>从另一研究引入的劳动弹性同时带有行为经验证据与“跨总体可迁移”的隐含假设；为匹配目标而设定的校准参数携带着将该矩锚定于模型的约束；似然估计则结合了抽样模型与实测序列所含信息。校准与估计这两个名称记录的是赋值方式，而顺藤摸瓜梳理上述联系，才能真正判定该赋值究竟识别了什么。</p>
+<p>启动优化器之前，应先在已知参数下求解经济、核查均衡条件并微调参数，观察不同机制如何拉开可观测量的响应。将同一逻辑带入估计阶段，似然剖面与矩导数会暴露参数空间中哪些方向上的迥异组合竟能几乎同等拟合历史序列。数值收敛仅说明优化器已经停下，而可观测量的响应才决定了答案背后的信息厚度。</p>
+<p>即便在固定模型设定内部，新样本也会带来抽样不确定性，均衡近似会引入求解误差，而改变偏好、约束、信息或制度则会动摇模型设定本身。标准误度量抽样变动，均衡残差检验数值精度，显式的跨模型比较则检验经济前提。后续各章将通过清晰透明的计算把这三类误差源逐一剥离。</p>
+<p>两期消费问题无须总量模拟便能分离宣布渠道。家庭在日期零和一生活，拥有正禀赋<span class="math inline">\(e_0,e_1\)</span>、权重为<span class="math inline">\(\beta&gt;0\)</span>的对数效用，并以总回报<span class="math inline">\(R&gt;0\)</span>交易无风险资产。总额税负<span class="math inline">\(T_0,T_1\)</span>在日期零已知。假定终身资源为正，且最优点的资产选择不受限制。预算分别为<span class="math inline">\(c_0+a_1=e_0-T_0\)</span>和<span class="math inline">\(c_1=e_1-T_1+Ra_1\)</span>。代入消去资产，得到<span class="math display">\[c_0+\frac{c_1}{R}
+ =\underbrace{e_0-T_0+\frac{e_1-T_1}{R}}_{W&gt;0}.\]</span>。家庭在该终身预算内最大化<span class="math inline">\(\log c_0+\beta\log c_1\)</span>。一阶条件给出<span class="math inline">\(c_1=\beta Rc_0\)</span>，可行性给出<span class="math inline">\(c_0=\frac{W}{1+\beta}\)</span>及<span class="math inline">\(c_1=\frac{\beta RW}{1+\beta}\)</span>。因此，现值资源账户中的每一项都立即影响消费。</p>
+<p>在禀赋与回报固定时，宣布将<span class="math inline">\(T_1\)</span>提高已知数量<span class="math inline">\(dT_1\)</span>会立刻使当期消费下降<span class="math inline">\(\frac{dT_1}{R(1+\beta)}\)</span>——尽管日期一的税款此时尚未征收。这一即时反应源于日期零的信息与家庭跨期调配资源的能力。若税款到日期一才公布，期初选择便条件于另一项预期税负，前述确定性公告公式也就不再适用。因此，只有在控制了其他预期资源变动之后，政策实施前的观测变化才能反映公告效应。</p>
+<p>同一模型还给出了清晰的融资比较。设政府将当期税收削减<span class="math inline">\(d\)</span>并在日期一加税<span class="math inline">\(Rd\)</span>：终身财富变动为<span class="math inline">\(d-\frac{Rd}{R}=0\)</span>，由于家庭把全部减税储蓄起来以备日后缴税，最优消费路径维持不变。这一等价性依赖于跨越两个纳税日期的同一家庭、无约束资产交易、已知未来税负，以及不变的政府购买与禀赋路径。若减税流向借贷受限家庭，<span class="math inline">\(a_1\geq0\)</span>会阻断上述平滑调整；若未来税负落于尚未出生的世代，它又处于当代家庭视界之外。每项偏离都直接改写了李嘉图等价的一条明确前提。</p>
+<p>受约束情形可用相同对象直接求解。令<span class="math inline">\(w_0=e_0-T_0&gt;0\)</span>与<span class="math inline">\(w_1=e_1-T_1&gt;0\)</span>并施加<span class="math inline">\(a_1\geq0\)</span>。无约束储蓄等于<span class="math inline">\(a_1^u=w_0-\frac{w_0+\frac{w_1}{R}}{1+\beta}\)</span>，其为正当且仅当<span class="math inline">\(\beta Rw_0&gt;w_1\)</span>。每当该不等式不成立时，受约束家庭选择<span class="math inline">\(a_1=0\)</span>与<span class="math inline">\(c_0=w_0\)</span>，只要约束保持绑定，边际减税便一比一推高当期消费；相比之下，无约束家庭仅将同一资源增量的<span class="math inline">\(\frac{1}{1+\beta}\)</span>用于当期消费。两种反应来自同一偏好在不同可行机会集上的选择。</p>
+<p>总量转移支付乘数因此取决于受助者的分布。设家庭在继承财富上存在差异，以<span class="math inline">\(m_i\)</span>表示给定价格与未来税收归属下家庭<span class="math inline">\(i\)</span>对小额转移的边际消费倾向。在权重<span class="math inline">\(\omega_i\geq0\)</span>之和为一的设定下，人均等额转移的总量局部均衡导数为<span class="math inline">\(\sum_i\omega_i m_i\)</span>，而按规则<span class="math inline">\(dT_i\)</span>定向发放的转移导数为<span class="math inline">\(\sum_i\omega_i m_i dT_i\)</span>。定向规则与融资安排共同决定了哪些边际消费倾向获得权重，因此直接套用另一总体估算的单一平均消费倾向可能会给政策导数带来偏差。</p>
+<p>一般均衡在上述加总之上叠加价格与收入反馈。更高的私人需求会推升工资，使家庭消费同时响应转移支付与新的劳动收入；实际利率变动会引入跨期替代与资产收入渠道；扭曲税融资则会改变边际劳动或储蓄激励。方程<a href="ch01.html#eq:01-rev-equilibrium-derivative" data-reference-type="eqref" data-reference="eq:01-rev-equilibrium-derivative" title="Printed PDF page 7">(1.7)</a>概括了这些一般均衡渠道。这一递进确立了务实的建模秩序：先界定直接的家庭资源实验，再补齐闭合其总量后果的市场出清与财政方程。</p>
+<p>对不确定性下的政策决策，须为<span class="math inline">\(b\)</span>规定有限二阶矩的概率分布，可采用维持的似然与先验下的后验，或有依据的决策分布。分析人员选择标量项目规模<span class="math inline">\(p\)</span>时尚未获知<span class="math inline">\(b\)</span>。给定机制，损失为<span class="math inline">\(L(p,b)=(bp-y^*)^2+\lambda p^2\)</span>，目标为<span class="math inline">\(y^*&gt;0\)</span>，资源惩罚为<span class="math inline">\(\lambda&gt;0\)</span>。期望损失为<span class="math inline">\(p^2[\E b^2+\lambda]-2py^*\E b+(y^*)^2\)</span>，求导得到<span class="equation-wrap"><span class="math-anchor" id="eq:01-rev-policy-decision"></span><span class="math display">\[\begin{equation}
+\tag{1.17}
+ p^*=\frac{y^*\E b}{\E b^2+\lambda}.
+\end{equation}\]</span></span>。所得决策同时取决于有效性的均值与二阶矩。</p>
+<p>在给定二次损失及固定正平均有效性下，方差增加会提高分母中的<span class="math inline">\(\E b^2\)</span>，从而降低最优项目规模。该计算说明，报告参数不确定性与在政策决策中使用它，是由明确损失函数连接的任务。第<a href="ch27.html#ch:27" data-reference-type="ref" data-reference="ch:27" title="Printed PDF page 475">27</a>章将这一联系用于模型评估与政策排序。</p>
+<p>部分识别无需赋予概率分布，也可进入同一决策问题。若可观测规律将<span class="math inline">\(b\)</span>限制在集合<span class="math inline">\(\mathcal B\)</span>，一种决策准则是最小化<span class="math inline">\(\sup_{b\in\mathcal B}L(p,b)\)</span>，体现对识别集合上最坏损失的防护。另一种准则可报告预先指定<span class="math inline">\(p\)</span>时的政策效应范围。这些是同一可用信息条件下的决策与汇总。总体证据决定<span class="math inline">\(\mathcal B\)</span>，决策目标决定如何利用剩余歧义。将优化器在<span class="math inline">\(\mathcal B\)</span>中选中的点视为额外证据，会混淆二者的作用。</p>
+<p>对于一项给定的政策决策，当新增观测能够区分对该决策意味着不同结果的机制时，它便具有价值。若某个矩识别了某个原始参数，却使政策效应保持不变，则它对这一比较贡献甚微。若某个矩能够分离具有相反政策效应的机制，则会直接改变决策所依据的证据。</p>
+<h2 id="closing-the-policy-budget-and-choosing-evidence"><span class="section-number">1.5</span> 闭合政策预算与选择证据</h2>
+<p>政策预算可直接推导为现值形式。令<span class="math inline">\(B_{t+1}\)</span>为日期<span class="math inline">\(t\)</span>发行的债务，<span class="math inline">\(R_t&gt;0\)</span>为从日期<span class="math inline">\(t-1\)</span>继承的债务的总偿付，<span class="math inline">\(T_t\)</span>为定额税收收入。当期政府预算为<span class="equation-wrap"><span class="math-anchor" id="eq:01-rev-government-budget"></span><span class="math display">\[\begin{equation}
+\tag{1.18}
+ \underbrace{B_{t+1}}_{\text{new liabilities}}
+ =\underbrace{R_tB_t}_{\text{inherited repayment}}
+ +\underbrace{G_t-T_t}_{\text{primary deficit}}.
+\end{equation}\]</span></span>。在回报确定时，对日期<span class="math inline">\(t\)</span>的流量采用<span class="math inline">\(Q_t=\left(\prod_{j=0}^{t}R_j\right)^{-1}\)</span>贴现。将预算乘以<span class="math inline">\(Q_t\)</span>可得<span class="math inline">\(Q_tB_{t+1}-Q_{t-1}B_t=Q_t(G_t-T_t)\)</span>，其中<span class="math inline">\(Q_{-1}=1\)</span>。对日期零至<span class="math inline">\(H\)</span>求和并逐项抵消：<span class="math display">\[\sum_{t=0}^H Q_t(T_t-G_t)=B_0-Q_HB_{H+1}.\]</span>。在终端限制<span class="math inline">\(\lim_{H\to\infty}Q_HB_{H+1}=0\)</span>下，贴现后的基本盈余等于继承债务。</p>
+<p>对于两个征税日期上的同一代表性家庭，在定额税、可进入政府债务市场、预期一致以及政府具备偿付能力的条件下，可以将两个现值预算合并。将政府的预算限制代入家庭资源，便消去了征税时序。购买、初始净财富、价格与可行消费仍保留在资源账户中。借贷约束、有限寿命以及对边际选择征税，各自替换了这一代入过程中的某项前提，并分别定义了独立的融资实验。</p>
+<p>劳动收入税改变额外工作一小时的报酬。在有限寿命经济中，债务可以在世代之间转移资源。而在刚刚推导的代表性家庭条件下，当期定额税与由未来定额税支撑的债务留下相同的现值资源。这些融资安排通过不同的限制传导至私人决策。唯有明确其融资安排，一条支出路径才构成完整的均衡实验。</p>
+<p>对于债务融资的购买路径，须明确未来的财政调整、其他偿付支撑来源，或具有经济依据的终端债务估值。融资规则随后决定财政反应及其现值限制。在有限期限内，若预定的后续安排要求偿还债务，将剩余债务估值设为零便提供了一项终端转移。</p>
+<p>在财富效应机制下，公共购买减少私人资源，并诱发消费与劳动反应。公共投资通过建设与折旧进入生产性资本账户。面向受约束家庭的转移支付则通过资产头寸与资格条件传导至消费。当这几种机制都能提高产出时，为加以区分，研究需要追踪它们在消费、工时、资本形成与受助记录中的其他含义。证据必须能够分辨政策计算所采用的机制。</p>
+<p>当相互竞争的参数变动使新增可观测量发生不同方向的变动时，该可观测量便提供了识别信息。投资记录了购买是否挤出资本形成。在给定工资决定模型下，工资与工时有助于分离劳动供给与劳动需求。调查预期则可以定位政策消息到达的时点。</p>
+<p>若要用外部比较来评估某项机制，其总体与干预必须同模型所陈述的解释相匹配。选定一项未被拟合束缚的推论，例如未使用的脉冲反应、留出样本期或微观经济弹性。将模型预测与该证据作比较，并沿着行为、测量以及跨总体迁移证据所用的假设追踪任何偏差。重现定义目标函数的矩，检验的是拟合计算本身；而未使用的推论则提供了对该机制的独立评估。</p>
+<p>观测数据的来源决定了一项计算能够确立什么结论。赋定的原始参数生成校准示例。由已知模型生成人工观测数据，可开展估计量恢复实验。实测结果通过其测量与识别设计支撑观测数据应用。历史估计则承载其所引文献的设计与结论。</p>
+<h2 id="numerical-workshop-recovery-before-application"><span class="section-number">1.6</span> 数值工作坊：先恢复参数，再进行应用</h2>
+<p>针对方程<a href="ch01.html#eq:01-simultaneous" data-reference-type="eqref" data-reference="eq:01-simultaneous" title="Printed PDF page 9">(1.13)</a>开展模拟参数恢复研究。选择满足<span class="math inline">\(|bd|&lt;1\)</span>的说明性参数向量，抽取相互独立、均值为零的高斯冲击，并对每个观测解析求解两条方程。估计回归系数，将其同时与<span class="math inline">\(b\)</span>和方程<a href="ch01.html#eq:01-ols" data-reference-type="eqref" data-reference="eq:01-ols" title="Printed PDF page 9">(1.14)</a>比较。重复抽样时，回归应趋近该方程中的混合系数。</p>
+<p>随后将财政创新作为理想工具提供给研究者，用样本协方差估计<span class="math inline">\(b\)</span>。这一受控实验核对代数与工具变量实现。将理想工具替换为独立于生产率的含噪代理，研究精度不足。最后故意使代理与生产率相关。所得失败展示排除限制违反，增加模拟抽样无法修复。</p>
+<p>在 Python 中，冲击生成器输入至均衡映射；所得观测数据输入至估计量；估计结果再输入至政策计算。保持这些环节彼此分离，可使任何偏差均可回溯。在给定的样本量与参数下，检查原始均衡残差并独立评估回归目标。重复抽样随后可揭示估计量的偏误与离散度。跨政策路径使用共同的外生抽样，可在干预变化时保持模拟环境固定。</p>
+<p>保持数据生成器固定，追踪一条模拟记录通过三项计算。其精确约化解首先必须满足两条结构方程。随后将重复样本回归与方程<a href="ch01.html#eq:01-ols" data-reference-type="eqref" data-reference="eq:01-ols" title="Printed PDF page 9">(1.14)</a>作比较。再将工具变量估计同有效或无效代理变量所隐含的公式作比较。由此得到的差异，可将均衡误差、回归误差或识别限制失效分别定位到各自进入的环节。</p>
+<p>可复现设计采用参数网格，并为每次重复配置独立的外生冲击流。对长度为<span class="math inline">\(T\)</span>的样本，重复索引为<span class="math inline">\(r\)</span>，令估计为<span class="math inline">\(\widehat b_{r,T}\)</span>，重复次数为<span class="math inline">\(R\)</span>。模拟汇总可包括<span class="math display">\[\operatorname{Bias}_{R,T}=\frac{1}{R}\sum_{r=1}^R(\widehat b_{r,T}-b),\qquad
+ \operatorname{RMSE}_{R,T}
+ =\left[\frac{1}{R}\sum_{r=1}^R(\widehat b_{r,T}-b)^2\right]^{\frac{1}{2}}.\]</span>。这些量描述所选模拟设计。区间覆盖率评估还统计模拟区间包含生成值的比例。这些汇总量的蒙特卡洛不确定性取决于<span class="math inline">\(R\)</span>，因此，少量重复中出现的差异需要不确定性评估。附录<a href="../appendices/computational-record.html#app:record" data-reference-type="ref" data-reference="app:record" title="Printed PDF page 511">B</a>说明样本量与模拟设计。上述公式定义了执行此恢复设计时应保存的汇总量。</p>
+<p>评价两条政策路径时，分别使用各制度规定的规则、冲击规律与均衡解，以共同外生抽样配对结果。若所得福利值为<span class="math inline">\(W_{1r}\)</span>与<span class="math inline">\(W_{0r}\)</span>，则<span class="math display">\[\Var(W_{1r}-W_{0r})
+ =\Var(W_{1r})+\Var(W_{0r})-2\Cov(W_{1r},W_{0r}).\]</span>。共同扰动诱发正协方差时，配对之差的模拟方差低于两个独立运行结果之差。</p>
+<p>当总体、信息集、干预措施、融资安排、识别限制与数值近似皆已明晰，估计出的政策量便具备明确的实证含义。复现拟合目标矩只能检验计算无误，而检验未参与拟合的推论——例如未建模的脉冲响应、样本外保留时段或外部微观弹性——才是在评估经济机制本身。下一章转向支持这一评估的经验记录：将结构模型与实测国民账户连接起来的产出、投资、资本、工时与增长度量。</p>
+<h2 id="further-reading"><span class="section-number">1.7</span> 延伸阅读</h2>
+<p><span class="citation" data-cites="Marschak1953">Marschak (<a href="ch01.html#ref-Marschak1953" role="doc-biblioref">1953</a>)</span>与<span class="citation" data-cites="Lucas1976">Lucas (<a href="ch01.html#ref-Lucas1976" role="doc-biblioref">1976</a>)</span>阐述经济测量与政策评价的联系。<span class="citation" data-cites="Heckman2010">Heckman (<a href="ch01.html#ref-Heckman2010" role="doc-biblioref">2010</a>)</span>讨论结构证据与项目评价证据如何相互提供信息。<span class="citation" data-cites="Lewbel2019">Lewbel (<a href="ch01.html#ref-Lewbel2019" role="doc-biblioref">2019</a>)</span>讨论识别及其不同含义。本章的论点是：实证设计与均衡模型都应围绕明确的政策对象选择。</p>
+<h2 id="exercises:ch01"><span class="section-number">1.8</span> 习题</h2>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 1.1（带单位的乘数）。</strong></p>
+</div>
+<p><span id="ex:01-1" data-label="ex:01-1"></span><span class="sans-serif">[D] 难度 1</span> 一项支出冲击使当期产出增加<span class="math inline">\(0.4\)</span>%、购买增加<span class="math inline">\(2\)</span>%。基准购买占产出的<span class="math inline">\(0.2\)</span>。推导以商品单位表示的当期乘数。解释为何将<span class="math inline">\(0.4\)</span>除以<span class="math inline">\(2\)</span>还不够。</p>
+<p><a href="../answers/ch01.html#answer:01-1" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 1.2（财政最优性）。</strong></p>
+</div>
+<p><span id="ex:01-2" data-label="ex:01-2"></span><span class="sans-serif">[D] 难度 2</span> 从家庭问题推导方程<a href="ch01.html#eq:01-static-multiplier" data-reference-type="eqref" data-reference="eq:01-static-multiplier" title="Printed PDF page 8">(1.11)</a>。加入公共效用<span class="math inline">\(v(g)\)</span>，求购买水平的内点最优条件。正产出乘数是否意味着增加购买会改善福利？</p>
+<p><a href="../answers/ch01.html#answer:01-2" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 1.3（内生购买）。</strong></p>
+</div>
+<p><span id="ex:01-3" data-label="ex:01-3"></span><span class="sans-serif">[I] 难度 2</span> 在方程<a href="ch01.html#eq:01-simultaneous" data-reference-type="eqref" data-reference="eq:01-simultaneous" title="Printed PDF page 9">(1.13)</a>中，令<span class="math inline">\(b=0.5\)</span>、<span class="math inline">\(d=0.25\)</span>，两个冲击方差均为一。计算总体回归系数。若工具变量<span class="math inline">\(z\)</span>满足<span class="math inline">\(\Cov(z,a)=0\)</span>与<span class="math inline">\(\Cov(z,\eta)\neq0\)</span>，推导工具变量系数。</p>
+<p><a href="../answers/ch01.html#answer:01-3" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 1.4（效应的识别）。</strong></p>
+</div>
+<p><span id="ex:01-4" data-label="ex:01-4"></span><span class="sans-serif">[I] 难度 2</span> 假定可观测规律仅识别<span class="math inline">\(q=\theta_1\theta_2\)</span>，且两个参数均为正。刻画<span class="math inline">\(q=2\)</span>时的识别集合。判断<span class="math inline">\(\theta_1+\theta_2\)</span>与<span class="math inline">\(3\theta_1\theta_2\)</span>是否得到点识别，并推导前者的界。</p>
+<p><a href="../answers/ch01.html#answer:01-4" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 1.5（不完美财政代理）。</strong></p>
+</div>
+<p><span id="ex:01-5" data-label="ex:01-5"></span><span class="sans-serif">[I] 难度 2</span> 在方程<a href="ch01.html#eq:01-simultaneous" data-reference-type="eqref" data-reference="eq:01-simultaneous" title="Printed PDF page 9">(1.13)</a>中，假定<span class="math inline">\(\Cov(z,a)=\kappa\)</span>与<span class="math inline">\(\Cov(z,\eta)=\lambda\)</span>。推导工具变量估计的概率极限及其相对<span class="math inline">\(b\)</span>的偏差。给出相关性条件。解释要使更大样本消除总体偏差，代理变量的哪一性质必须改变。</p>
+<p><a href="../answers/ch01.html#answer:01-5" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 1.6（债务与评价期限）。</strong></p>
+</div>
+<p><span id="ex:01-6" data-label="ex:01-6"></span><span class="sans-serif">[I] 难度 2</span> 给定<span class="math inline">\(B_{t+1}=RB_t+G_t-T_t\)</span>，其中<span class="math inline">\(R&gt;1\)</span>固定，继承债务为<span class="math inline">\(B_0\)</span>。推导有限期政府现值预算。某项数值改革将全部税收固定在基准水平，并舍弃正的终端债务。识别其隐含的资源转移，提出与终身融资不变相容的终端条件。</p>
+<p><a href="../answers/ch01.html#answer:01-6" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 1.7（均衡的局部反应）。</strong></p>
+</div>
+<p><span id="ex:01-7" data-label="ex:01-7"></span><span class="sans-serif">[D] 难度 2</span> 令标量配置满足<span class="math inline">\(F(x,\tau)=x^2+x-\tau=0\)</span>，定义域为<span class="math inline">\(x\geq0\)</span>、<span class="math inline">\(\tau\geq0\)</span>。推导均衡及其政策导数。将该导数与改变<span class="math inline">\(\tau\)</span>且固定反馈项<span class="math inline">\(x^2\)</span>时的结果比较。给出使隐式导数有定义的条件。</p>
+<p><a href="../answers/ch01.html#answer:01-7" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 1.8（共同模拟设计）。</strong></p>
+</div>
+<p><span id="ex:01-8" data-label="ex:01-8"></span><span class="sans-serif">[D] 难度 1</span> 两个模拟政策结果在使用共同外生扰动时，方差为<span class="math inline">\(v_1,v_0\)</span>，协方差为<span class="math inline">\(c\)</span>。推导<span class="math inline">\(R\)</span>次独立重复所得平均差的方差。与两个制度独立模拟的情形比较，并说明何时共享扰动会提高精度。解释为何该计算考察的是给定政策实验内部的数值精度。</p>
+<p><a href="../answers/ch01.html#answer:01-8" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<p><a href="../answers/ch01.html#answers:ch01">阅读参考答案。</a></p>
+<h2 class="unnumbered" id="bibliography">参考文献</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-BlanchardPerotti2002" class="csl-entry" role="listitem">
+Blanchard, O., and R. Perotti. 2002. <span>“An Empirical Characterization of the Dynamic Effects of Changes in Government Spending and Taxes on Output.”</span> <em>The Quarterly Journal of Economics</em> 117 (4): 1329–68. <a href="https://doi.org/10.1162/003355302320935043">https://doi.org/10.1162/003355302320935043</a>.
+</div>
+<div id="ref-Heckman2010" class="csl-entry" role="listitem">
+Heckman, James J. 2010. <span>“Building Bridges Between Structural and Program Evaluation Approaches to Evaluating Policy.”</span> <em>Journal of Economic Literature</em> 48 (2): 356–98. <a href="https://doi.org/10.1257/jel.48.2.356">https://doi.org/10.1257/jel.48.2.356</a>.
+</div>
+<div id="ref-Koopmans1949" class="csl-entry" role="listitem">
+Koopmans, Tjalling C. 1949. <span>“Identification Problems in Economic Model Construction.”</span> <em>Econometrica</em> 17 (2): 125–44. <a href="https://doi.org/10.2307/1905689">https://doi.org/10.2307/1905689</a>.
+</div>
+<div id="ref-Lewbel2019" class="csl-entry" role="listitem">
+Lewbel, Arthur. 2019. <span>“The Identification Zoo: Meanings of Identification in Econometrics.”</span> <em>Journal of Economic Literature</em> 57 (4): 835–903. <a href="https://doi.org/10.1257/jel.20181361">https://doi.org/10.1257/jel.20181361</a>.
+</div>
+<div id="ref-Lucas1976" class="csl-entry" role="listitem">
+Lucas, Robert E., Jr. 1976. <span>“Econometric Policy Evaluation: A Critique.”</span> <em>Carnegie-Rochester Conference Series on Public Policy</em> 1: 19–46. <a href="https://doi.org/10.1016/S0167-2231(76)80003-6">https://doi.org/10.1016/S0167-2231(76)80003-6</a>.
+</div>
+<div id="ref-Marschak1953" class="csl-entry" role="listitem">
+Marschak, Jacob. 1953. <span>“Economic Measurements for Policy and Prediction.”</span> In <em>Studies in Econometric Method</em>, edited by William C. Hood and Tjalling C. Koopmans. John Wiley &amp; Sons.
+</div>
+<div id="ref-Ramey2011" class="csl-entry" role="listitem">
+Ramey, Valerie A. 2011. <span>“Identifying Government Spending Shocks: It’s All in the Timing.”</span> <em>The Quarterly Journal of Economics</em> 126 (1): 1–50. <a href="https://doi.org/10.1093/qje/qjq008">https://doi.org/10.1093/qje/qjq008</a>.
+</div>
+</div>
+</article>
+<nav class="page-turns" aria-label="继续阅读"><a rel="next" href="ch02.html"><span>下一章</span>宏观数据与测量</a></nav><footer class="reader-footer"><a href="../index.html">全部章节</a><a href="ch01.html#main">返回顶部</a><p>支持中英文与离线阅读。</p><div class="creator-credit"><span class="credit-lead">由</span> <strong>Jiacheng Zheng</strong><span class="credit-suffix"> 制作</span> <a href="https://karcen.github.io/zhengjiacheng.github.io/" target="_blank" rel="noopener"><strong>联系我</strong></a></div></footer></main>
+<aside class="on-this-page" aria-label="本页目录"><h2>本页目录</h2><nav><ol><li class="toc-level-2"><a href="ch01.html#the-object-of-a-structural-investigation">结构研究的对象</a></li><li class="toc-level-2"><a href="ch01.html#a-worked-fiscal-experiment">一个财政实验的完整推导</a></li><li class="toc-level-2"><a href="ch01.html#why-equilibrium-observations-need-identifying-restrictions">为什么均衡观测需要识别限制</a></li><li class="toc-level-2"><a href="ch01.html#from-evidence-to-an-estimated-experiment">从证据到估计后的实验</a></li><li class="toc-level-2"><a href="ch01.html#closing-the-policy-budget-and-choosing-evidence">闭合政策预算与选择证据</a></li><li class="toc-level-2"><a href="ch01.html#numerical-workshop-recovery-before-application">数值工作坊：先恢复参数，再进行应用</a></li><li class="toc-level-2"><a href="ch01.html#further-reading">延伸阅读</a></li><li class="toc-level-2"><a href="ch01.html#exercises:ch01">习题</a></li><li class="toc-level-2"><a href="ch01.html#bibliography">参考文献</a></li></ol></nav></aside></div><p class="visually-hidden" id="reader-status" role="status" aria-live="polite"></p></body></html>

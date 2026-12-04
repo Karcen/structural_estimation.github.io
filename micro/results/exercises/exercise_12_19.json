@@ -1,0 +1,7253 @@
+{
+  "adaptation": "Two-state reset-plus-increment model; half-count strengths are the declared first-stage sensitivity grid.",
+  "columns": [
+    "RC",
+    "maintenance_slope"
+  ],
+  "discount": 0.92,
+  "exercise": "12.19",
+  "known_target": [
+    1.3,
+    0.8
+  ],
+  "replications": [
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.0074549172324587,
+          1.58179703336435
+        ],
+        [
+          0.5263826888074915,
+          0.9971191145304772
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.21662763466042154,
+          0.4333333333333333
+        ],
+        "policy_value": [
+          -2.114951337924421,
+          -2.8082786824340475
+        ],
+        "q": 0.648014440433213,
+        "raw_success": true,
+        "state_counts": [
+          213,
+          787
+        ],
+        "target": [
+          0.4435006955447834,
+          0.7892538864886705
+        ],
+        "theta": [
+          1.2854282350499036,
+          0.7926463322006627
+        ]
+      },
+      "replication": 0,
+      "smoothing": 0.25
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.2201600639609185,
+          1.928335392490591
+        ],
+        [
+          0.5434786544214533,
+          1.2406298033371772
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.18557919621749408,
+          0.415769474350855
+        ],
+        "policy_value": [
+          -3.4404927230865505,
+          -4.247141956831674
+        ],
+        "q": 0.647495361781076,
+        "raw_success": true,
+        "state_counts": [
+          211,
+          789
+        ],
+        "target": [
+          0.43049719022926575,
+          0.7921628839266138
+        ],
+        "theta": [
+          1.4789954656653506,
+          0.8772309948874937
+        ]
+      },
+      "replication": 1,
+      "smoothing": 0.25
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.1463091626005038,
+          1.6558067663481815
+        ],
+        [
+          0.6989823971104442,
+          1.0834885896727096
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 8.881784197001252e-16,
+        "policy": [
+          0.1937901498929336,
+          0.4485342019543974
+        ],
+        "policy_value": [
+          -3.2952692648888036,
+          -4.134478329999232
+        ],
+        "q": 0.6204506065857885,
+        "raw_success": true,
+        "state_counts": [
+          233,
+          767
+        ],
+        "target": [
+          0.44742004799371604,
+          0.7616226294903392
+        ],
+        "theta": [
+          1.4255681965340679,
+          0.9259337248480464
+        ]
+      },
+      "replication": 2,
+      "smoothing": 0.25
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          0.7206876428861837,
+          1.4356541291710907
+        ],
+        [
+          0.38909645224008166,
+          0.9248154488794316
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 2.220446049250313e-16,
+        "policy": [
+          0.2443037974683544,
+          0.4296826384567517
+        ],
+        "policy_value": [
+          -0.7874813892202421,
+          -1.3521157528882581
+        ],
+        "q": 0.6605166051660517,
+        "raw_success": true,
+        "state_counts": [
+          197,
+          803
+        ],
+        "target": [
+          0.4432973627233032,
+          0.8015686106958709
+        ],
+        "theta": [
+          1.1292269244877167,
+          0.6697315586888135
+        ]
+      },
+      "replication": 3,
+      "smoothing": 0.25
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.1945107943896223,
+          1.8282795803999354
+        ],
+        [
+          0.7460318060117248,
+          1.2718095677557875
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.1945169712793734,
+          0.4413218035824583
+        ],
+        "policy_value": [
+          -3.6400787426126295,
+          -4.4593336501000485
+        ],
+        "q": 0.6733576642335767,
+        "raw_success": true,
+        "state_counts": [
+          191,
+          809
+        ],
+        "target": [
+          0.4538776083548012,
+          0.8030363333441577
+        ],
+        "theta": [
+          1.4209227179599286,
+          0.938928340850289
+        ]
+      },
+      "replication": 4,
+      "smoothing": 0.25
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          0.9699816734254236,
+          1.7569333003740433
+        ],
+        [
+          0.5861640427971135,
+          1.1796427843341404
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.21988795518207285,
+          0.4355623100303951
+        ],
+        "policy_value": [
+          -2.307438957137737,
+          -2.990958698197767
+        ],
+        "q": 0.6884328358208955,
+        "raw_success": true,
+        "state_counts": [
+          178,
+          822
+        ],
+        "target": [
+          0.4522297409666341,
+          0.8173519897091862
+        ],
+        "theta": [
+          1.2663194345789759,
+          0.8112019782625332
+        ]
+      },
+      "replication": 5,
+      "smoothing": 0.25
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.1453106793324646,
+          1.9332353425907627
+        ],
+        [
+          0.5749895347388473,
+          1.2356093227209513
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.19784172661870503,
+          0.4205047318611988
+        ],
+        "policy_value": [
+          -2.677698760589855,
+          -3.431687142355403
+        ],
+        "q": 0.6266173752310537,
+        "raw_success": true,
+        "state_counts": [
+          208,
+          792
+        ],
+        "target": [
+          0.4300421871506386,
+          0.7765147441344044
+        ],
+        "theta": [
+          1.399838586227648,
+          0.820132753044633
+        ]
+      },
+      "replication": 6,
+      "smoothing": 0.25
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          0.894544014157278,
+          1.338134328150827
+        ],
+        [
+          0.4896639864533263,
+          0.989205694280475
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.23892773892773891,
+          0.45677050222504767
+        ],
+        "policy_value": [
+          -1.5293043430037734,
+          -2.177324265814129
+        ],
+        "q": 0.6631762652705061,
+        "raw_success": true,
+        "state_counts": [
+          214,
+          786
+        ],
+        "target": [
+          0.46329505121285286,
+          0.7943173739129553
+        ],
+        "theta": [
+          1.158567150138023,
+          0.7844093417677628
+        ]
+      },
+      "replication": 7,
+      "smoothing": 0.25
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.1658706610566973,
+          2.126048856542636
+        ],
+        [
+          0.6908178994383812,
+          1.3599602598770901
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 8.881784197001252e-16,
+        "policy": [
+          0.16490765171503957,
+          0.43530499075785584
+        ],
+        "policy_value": [
+          -5.161614176592219,
+          -6.132275459542281
+        ],
+        "q": 0.6642066420664207,
+        "raw_success": true,
+        "state_counts": [
+          189,
+          811
+        ],
+        "target": [
+          0.4477466641453176,
+          0.7957891191366703
+        ],
+        "theta": [
+          1.6221566848418751,
+          1.0620515369982138
+        ]
+      },
+      "replication": 8,
+      "smoothing": 0.25
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.1544239959872504,
+          1.6316066629485817
+        ],
+        [
+          0.7554565381246926,
+          1.0752911149848359
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.1976127320954907,
+          0.43969230769230766
+        ],
+        "policy_value": [
+          -3.3907407181350253,
+          -4.190506682803607
+        ],
+        "q": 0.6678899082568808,
+        "raw_success": true,
+        "state_counts": [
+          188,
+          812
+        ],
+        "target": [
+          0.45159709683624943,
+          0.7999012182583359
+        ],
+        "theta": [
+          1.4012821520853824,
+          0.9145097302204637
+        ]
+      },
+      "replication": 9,
+      "smoothing": 0.25
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          0.9884029660851331,
+          1.6592729044271184
+        ],
+        [
+          0.64610123843533,
+          1.2069044451829163
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.21325301204819277,
+          0.4489603024574669
+        ],
+        "policy_value": [
+          -2.552249043283539,
+          -3.29670420311675
+        ],
+        "q": 0.6483126110124334,
+        "raw_success": true,
+        "state_counts": [
+          207,
+          793
+        ],
+        "target": [
+          0.45442050183836785,
+          0.7839947442335323
+        ],
+        "theta": [
+          1.3054273967026018,
+          0.8596847623170922
+        ]
+      },
+      "replication": 10,
+      "smoothing": 0.25
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.04787521608006,
+          1.687742658420025
+        ],
+        [
+          0.6705074429395946,
+          1.2373527818223962
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 8.881784197001252e-16,
+        "policy": [
+          0.2044917257683215,
+          0.4626345788473716
+        ],
+        "policy_value": [
+          -3.26906900457217,
+          -4.085478986615726
+        ],
+        "q": 0.6527777777777778,
+        "raw_success": true,
+        "state_counts": [
+          211,
+          789
+        ],
+        "target": [
+          0.4644848582456544,
+          0.7821598868407316
+        ],
+        "theta": [
+          1.358453735146949,
+          0.9479152485106193
+        ]
+      },
+      "replication": 11,
+      "smoothing": 0.25
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        false,
+        true
+      ],
+      "interval": [
+        [
+          1.3334894282151486,
+          1.9287969788043184
+        ],
+        [
+          0.7967391802205771,
+          1.3252345331507056
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.16835443037974684,
+          0.4458618543870566
+        ],
+        "policy_value": [
+          -5.061590648086527,
+          -6.035528346856554
+        ],
+        "q": 0.6576576576576577,
+        "raw_success": true,
+        "state_counts": [
+          197,
+          803
+        ],
+        "target": [
+          0.4534537922257117,
+          0.7880032727237857
+        ],
+        "theta": [
+          1.5973348902628566,
+          1.0731835307563204
+        ]
+      },
+      "replication": 12,
+      "smoothing": 0.25
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          0.9460182492082705,
+          1.5907462731736264
+        ],
+        [
+          0.4031853745098056,
+          0.9398809117624183
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 2.220446049250313e-16,
+        "policy": [
+          0.22934472934472938,
+          0.40975166565717747
+        ],
+        "policy_value": [
+          -1.1927320962041923,
+          -1.7730571389362548
+        ],
+        "q": 0.6666666666666666,
+        "raw_success": true,
+        "state_counts": [
+          175,
+          825
+        ],
+        "target": [
+          0.4293290959996991,
+          0.8112804181236004
+        ],
+        "theta": [
+          1.2120149138620184,
+          0.669056496087413
+        ]
+      },
+      "replication": 13,
+      "smoothing": 0.25
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.189442842381295,
+          1.6100542530581334
+        ],
+        [
+          0.6956896151802813,
+          0.9858233220032434
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.19976905311778287,
+          0.4235181644359465
+        ],
+        "policy_value": [
+          -2.6546715500996223,
+          -3.406105989584546
+        ],
+        "q": 0.6295620437956204,
+        "raw_success": true,
+        "state_counts": [
+          216,
+          784
+        ],
+        "target": [
+          0.43275197911527913,
+          0.7777730781097951
+        ],
+        "theta": [
+          1.3877384046921244,
+          0.8232999270644463
+        ]
+      },
+      "replication": 14,
+      "smoothing": 0.25
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        false
+      ],
+      "interval": [
+        [
+          1.2896473993164304,
+          2.342148811828782
+        ],
+        [
+          0.8371875187490753,
+          1.626101641166505
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 8.881784197001252e-16,
+        "policy": [
+          0.1504297994269341,
+          0.43708408953418026
+        ],
+        "policy_value": [
+          -6.53709148441396,
+          -7.603720559184373
+        ],
+        "q": 0.6990654205607477,
+        "raw_success": true,
+        "state_counts": [
+          174,
+          826
+        ],
+        "target": [
+          0.4577699572730428,
+          0.8185749584474594
+        ],
+        "theta": [
+          1.731234048840202,
+          1.182922666473468
+        ]
+      },
+      "replication": 15,
+      "smoothing": 0.25
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          0.7992374294463508,
+          1.4125589606425257
+        ],
+        [
+          0.5066649375858631,
+          0.9714818602899062
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.2321867321867322,
+          0.441692789968652
+        ],
+        "policy_value": [
+          -1.5210153943885274,
+          -2.1640880614512152
+        ],
+        "q": 0.6522522522522523,
+        "raw_success": true,
+        "state_counts": [
+          203,
+          797
+        ],
+        "target": [
+          0.4505101989423826,
+          0.7907685044412002
+        ],
+        "theta": [
+          1.1960046346767592,
+          0.7559729574053258
+        ]
+      },
+      "replication": 16,
+      "smoothing": 0.25
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        false,
+        true
+      ],
+      "interval": [
+        [
+          0.8133922233859289,
+          1.2899231153263737
+        ],
+        [
+          0.4412181233836352,
+          0.9436235891496959
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 1.1102230246251565e-16,
+        "policy": [
+          0.26346604215456676,
+          0.4587301587301587
+        ],
+        "policy_value": [
+          -0.29933863956370876,
+          -0.8538762998747123
+        ],
+        "q": 0.6463414634146342,
+        "raw_success": true,
+        "state_counts": [
+          213,
+          787
+        ],
+        "target": [
+          0.4625054712361275,
+          0.7831499478572996
+        ],
+        "theta": [
+          1.0280308544960204,
+          0.6821474460920385
+        ]
+      },
+      "replication": 17,
+      "smoothing": 0.25
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        false,
+        false
+      ],
+      "interval": [
+        [
+          0.787146171085531,
+          1.189111257586731
+        ],
+        [
+          0.4210353174295458,
+          0.7318067128312532
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 1.1102230246251565e-16,
+        "policy": [
+          0.26122931442080377,
+          0.4373020899303357
+        ],
+        "policy_value": [
+          -0.073109098296105,
+          -0.5883347149782803
+        ],
+        "q": 0.6510791366906474,
+        "raw_success": true,
+        "state_counts": [
+          211,
+          789
+        ],
+        "target": [
+          0.44776041522338594,
+          0.7935894722727737
+        ],
+        "theta": [
+          1.0395889482186487,
+          0.6220791438591984
+        ]
+      },
+      "replication": 18,
+      "smoothing": 0.25
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          0.9325393685216153,
+          1.525174710289059
+        ],
+        [
+          0.45609329847416424,
+          0.9966958366711752
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 2.220446049250313e-16,
+        "policy": [
+          0.24149659863945575,
+          0.42696989109545164
+        ],
+        "policy_value": [
+          -0.6689003296763603,
+          -1.238758439077058
+        ],
+        "q": 0.6292947558770343,
+        "raw_success": true,
+        "state_counts": [
+          220,
+          780
+        ],
+        "target": [
+          0.436586551615097,
+          0.7798816760221687
+        ],
+        "theta": [
+          1.1444918944188034,
+          0.6559176926928226
+        ]
+      },
+      "replication": 19,
+      "smoothing": 0.25
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.1095944962714497,
+          1.7023744484587782
+        ],
+        [
+          0.5040725068383494,
+          1.054525645752838
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.20438799076212472,
+          0.4120458891013384
+        ],
+        "policy_value": [
+          -2.15316803565604,
+          -2.8542826571235254
+        ],
+        "q": 0.62152133580705,
+        "raw_success": true,
+        "state_counts": [
+          216,
+          784
+        ],
+        "target": [
+          0.42347030450283535,
+          0.7764489399132998
+        ],
+        "theta": [
+          1.3590915384398294,
+          0.7594489893882324
+        ]
+      },
+      "replication": 20,
+      "smoothing": 0.25
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.0374583759353933,
+          1.5270501141884307
+        ],
+        [
+          0.5555274939639715,
+          0.9932128538839758
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.22289156626506026,
+          0.427536231884058
+        ],
+        "policy_value": [
+          -1.7043290295330744,
+          -2.355682663993908
+        ],
+        "q": 0.6483516483516484,
+        "raw_success": true,
+        "state_counts": [
+          207,
+          793
+        ],
+        "target": [
+          0.4395467959758874,
+          0.7919664886914626
+        ],
+        "theta": [
+          1.2488944917174476,
+          0.7462604458096957
+        ]
+      },
+      "replication": 21,
+      "smoothing": 0.25
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          0.796700954226967,
+          1.380049666305607
+        ],
+        [
+          0.4620653476149672,
+          0.8917997739114013
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 5.551115123125783e-17,
+        "policy": [
+          0.2612732095490716,
+          0.4421538461538462
+        ],
+        "policy_value": [
+          -0.39549940696159086,
+          -0.9215906569868002
+        ],
+        "q": 0.6910420475319927,
+        "raw_success": true,
+        "state_counts": [
+          188,
+          812
+        ],
+        "target": [
+          0.4569529560064693,
+          0.8200984419241875
+        ],
+        "theta": [
+          1.0393615111892955,
+          0.6573993171278761
+        ]
+      },
+      "replication": 22,
+      "smoothing": 0.25
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        false,
+        false
+      ],
+      "interval": [
+        [
+          1.698409392280921,
+          2.2750724558441817
+        ],
+        [
+          1.0620355685162746,
+          1.5912814054179014
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 8.881784197001252e-16,
+        "policy": [
+          0.12278481012658228,
+          0.4296826384567517
+        ],
+        "policy_value": [
+          -7.744353953778736,
+          -8.996967527848254
+        ],
+        "q": 0.6512915129151291,
+        "raw_success": true,
+        "state_counts": [
+          197,
+          803
+        ],
+        "target": [
+          0.44091230039441454,
+          0.7838141844595459
+        ],
+        "theta": [
+          1.9663190206865204,
+          1.2813197006856132
+        ]
+      },
+      "replication": 23,
+      "smoothing": 0.25
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.0806058477929614,
+          1.5728682719792846
+        ],
+        [
+          0.6030950964511141,
+          1.0221235164352196
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.21728971962616825,
+          0.43337563451776645
+        ],
+        "policy_value": [
+          -2.082368118734461,
+          -2.7727414103159678
+        ],
+        "q": 0.648014440433213,
+        "raw_success": true,
+        "state_counts": [
+          213,
+          787
+        ],
+        "target": [
+          0.44354432004428995,
+          0.7892937686314581
+        ],
+        "theta": [
+          1.2815310386718104,
+          0.7898780023666027
+        ]
+      },
+      "replication": 0,
+      "smoothing": 0.5
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.229640216699971,
+          1.831444735549381
+        ],
+        [
+          0.715943381434262,
+          1.1674158814753763
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.18632075471698112,
+          0.41582278481012647
+        ],
+        "policy_value": [
+          -3.4003654809335706,
+          -4.2031549761621045
+        ],
+        "q": 0.647495361781076,
+        "raw_success": true,
+        "state_counts": [
+          211,
+          789
+        ],
+        "target": [
+          0.43054134280618517,
+          0.7922122113712581
+        ],
+        "theta": [
+          1.4740965645643382,
+          0.8738032896111283
+        ]
+      },
+      "replication": 1,
+      "smoothing": 0.5
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.212433012616881,
+          1.7348035011206993
+        ],
+        [
+          0.7289564223154932,
+          1.1328270203071573
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 8.881784197001252e-16,
+        "policy": [
+          0.19444444444444448,
+          0.44856770833333326
+        ],
+        "policy_value": [
+          -3.261603561793411,
+          -4.0975167085002475
+        ],
+        "q": 0.6204506065857885,
+        "raw_success": true,
+        "state_counts": [
+          233,
+          767
+        ],
+        "target": [
+          0.44747924167850156,
+          0.7616691480156805
+        ],
+        "theta": [
+          1.4213856809311607,
+          0.9230375557355834
+        ]
+      },
+      "replication": 2,
+      "smoothing": 0.5
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          0.756775124429704,
+          1.4414193574729064
+        ],
+        [
+          0.36323701526169266,
+          0.9333989583626212
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 2.220446049250313e-16,
+        "policy": [
+          0.24494949494949497,
+          0.42972636815920395
+        ],
+        "policy_value": [
+          -0.7575196652868283,
+          -1.3196162720666842
+        ],
+        "q": 0.6605166051660517,
+        "raw_success": true,
+        "state_counts": [
+          197,
+          803
+        ],
+        "target": [
+          0.44333456125326626,
+          0.8016029341640649
+        ],
+        "theta": [
+          1.1257325948873036,
+          0.6672082792477816
+        ]
+      },
+      "replication": 3,
+      "smoothing": 0.5
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.1307131386672058,
+          1.8556793911365252
+        ],
+        [
+          0.6599832500155307,
+          1.1616812338267306
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.1953125,
+          0.441358024691358
+        ],
+        "policy_value": [
+          -3.5967576694917534,
+          -4.412013223010748
+        ],
+        "q": 0.6733576642335767,
+        "raw_success": true,
+        "state_counts": [
+          191,
+          809
+        ],
+        "target": [
+          0.4539003042398166,
+          0.8030902858765964
+        ],
+        "theta": [
+          1.415853163361435,
+          0.9352075423673634
+        ]
+      },
+      "replication": 4,
+      "smoothing": 0.5
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.0601943452300329,
+          1.50966163378689
+        ],
+        [
+          0.6146176096824136,
+          1.0272925504346826
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.22067039106145248,
+          0.43560145808019446
+        ],
+        "policy_value": [
+          -2.267485683715003,
+          -2.9475432770112873
+        ],
+        "q": 0.6884328358208955,
+        "raw_success": true,
+        "state_counts": [
+          178,
+          822
+        ],
+        "target": [
+          0.45224487585871675,
+          0.8173984461875368
+        ],
+        "theta": [
+          1.2617639293543443,
+          0.8077981045840795
+        ]
+      },
+      "replication": 5,
+      "smoothing": 0.5
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.1725673938225252,
+          1.8423471393270925
+        ],
+        [
+          0.5856996351500059,
+          1.0697621848126666
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.19856459330143542,
+          0.4205548549810844
+        ],
+        "policy_value": [
+          -2.6410067842268568,
+          -3.391467252675845
+        ],
+        "q": 0.6266173752310537,
+        "raw_success": true,
+        "state_counts": [
+          208,
+          792
+        ],
+        "target": [
+          0.4301019945173076,
+          0.7765621177868298
+        ],
+        "theta": [
+          1.3952899240284684,
+          0.8170016600531738
+        ]
+      },
+      "replication": 6,
+      "smoothing": 0.5
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          0.9020681483622232,
+          1.4011233245210302
+        ],
+        [
+          0.5352462422274582,
+          0.9992842981526058
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 2.220446049250313e-16,
+        "policy": [
+          0.23953488372093024,
+          0.4567979669631513
+        ],
+        "policy_value": [
+          -1.500431690816554,
+          -2.1459738400182244
+        ],
+        "q": 0.6631762652705061,
+        "raw_success": true,
+        "state_counts": [
+          214,
+          786
+        ],
+        "target": [
+          0.46332557991775764,
+          0.7943533486545136
+        ],
+        "theta": [
+          1.1552311826676176,
+          0.7819518672420461
+        ]
+      },
+      "replication": 7,
+      "smoothing": 0.5
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        false,
+        false
+      ],
+      "interval": [
+        [
+          1.4145612450686873,
+          1.9955359743375185
+        ],
+        [
+          0.865010074551664,
+          1.3763566198484274
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.16578947368421054,
+          0.43534482758620685
+        ],
+        "policy_value": [
+          -5.108370333696652,
+          -6.0737900052005
+        ],
+        "q": 0.6642066420664207,
+        "raw_success": true,
+        "state_counts": [
+          189,
+          811
+        ],
+        "target": [
+          0.44777039723640666,
+          0.7958586143562933
+        ],
+        "theta": [
+          1.615767047485748,
+          1.0574432488811982
+        ]
+      },
+      "replication": 8,
+      "smoothing": 0.5
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.1219442342631492,
+          1.6429527588721728
+        ],
+        [
+          0.6511044635753606,
+          1.1000583127929011
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.19841269841269837,
+          0.4397293972939729
+        ],
+        "policy_value": [
+          -3.34789007486383,
+          -4.143700409533359
+        ],
+        "q": 0.6678899082568808,
+        "raw_success": true,
+        "state_counts": [
+          188,
+          812
+        ],
+        "target": [
+          0.4516246833457759,
+          0.7999552867414554
+        ],
+        "theta": [
+          1.396244691973059,
+          0.910831425610466
+        ]
+      },
+      "replication": 9,
+      "smoothing": 0.5
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          0.9378618367410051,
+          1.7725590621231129
+        ],
+        [
+          0.6167284390742105,
+          1.1979873068183906
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.21394230769230765,
+          0.4489924433249371
+        ],
+        "policy_value": [
+          -2.517766509414856,
+          -3.259066178551195
+        ],
+        "q": 0.6483126110124334,
+        "raw_success": true,
+        "state_counts": [
+          207,
+          793
+        ],
+        "target": [
+          0.4544621999415523,
+          0.7840398645089124
+        ],
+        "theta": [
+          1.3013238011651136,
+          0.8567320497335619
+        ]
+      },
+      "replication": 10,
+      "smoothing": 0.5
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.063441804624078,
+          1.6732777192111767
+        ],
+        [
+          0.7056539225104063,
+          1.154299529291765
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.20518867924528306,
+          0.46265822784810123
+        ],
+        "policy_value": [
+          -3.232954707067116,
+          -4.046013377373256
+        ],
+        "q": 0.6527777777777778,
+        "raw_success": true,
+        "state_counts": [
+          211,
+          789
+        ],
+        "target": [
+          0.4645219904720665,
+          0.7822084749429765
+        ],
+        "theta": [
+          1.3541748116977779,
+          0.9448020098995256
+        ]
+      },
+      "replication": 11,
+      "smoothing": 0.5
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        false
+      ],
+      "interval": [
+        [
+          1.2892268848042021,
+          1.909670915446599
+        ],
+        [
+          0.8492014704170938,
+          1.3323073168478268
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.1691919191919192,
+          0.4458955223880597
+        ],
+        "policy_value": [
+          -5.012037937552677,
+          -5.9810889202769
+        ],
+        "q": 0.6576576576576577,
+        "raw_success": true,
+        "state_counts": [
+          197,
+          803
+        ],
+        "target": [
+          0.4534851010671372,
+          0.7880693885946135
+        ],
+        "theta": [
+          1.5913651313744057,
+          1.0688891358902541
+        ]
+      },
+      "replication": 12,
+      "smoothing": 0.5
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          0.9115829847912068,
+          1.693184654789025
+        ],
+        [
+          0.34695602014421856,
+          1.023687795129064
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.23011363636363638,
+          0.40980629539951574
+        ],
+        "policy_value": [
+          -1.1556158374904575,
+          -1.7327271772474675
+        ],
+        "q": 0.6666666666666666,
+        "raw_success": true,
+        "state_counts": [
+          175,
+          825
+        ],
+        "target": [
+          0.4293641007148812,
+          0.8113225512975235
+        ],
+        "theta": [
+          1.2076696662072621,
+          0.6659226572628736
+        ]
+      },
+      "replication": 13,
+      "smoothing": 0.5
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.138951203692033,
+          1.72205389520281
+        ],
+        [
+          0.6440479985931011,
+          1.0725874699319675
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.20046082949308755,
+          0.42356687898089174
+        ],
+        "policy_value": [
+          -2.619665888610074,
+          -3.367758446369395
+        ],
+        "q": 0.6295620437956204,
+        "raw_success": true,
+        "state_counts": [
+          216,
+          784
+        ],
+        "target": [
+          0.4328088394881157,
+          0.7778174779964859
+        ],
+        "theta": [
+          1.3834166612922756,
+          0.8203166303519793
+        ]
+      },
+      "replication": 14,
+      "smoothing": 0.5
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.2464350531874404,
+          2.0284095377723363
+        ],
+        [
+          0.7575465254583538,
+          1.4392031110659071
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 8.881784197001252e-16,
+        "policy": [
+          0.15142857142857144,
+          0.4371221281741234
+        ],
+        "policy_value": [
+          -6.4698873504677215,
+          -7.529985937974187
+        ],
+        "q": 0.6990654205607477,
+        "raw_success": true,
+        "state_counts": [
+          174,
+          826
+        ],
+        "target": [
+          0.4577463760575508,
+          0.8186561936364467
+        ],
+        "theta": [
+          1.7234402252505776,
+          1.177091473344504
+        ]
+      },
+      "replication": 15,
+      "smoothing": 0.5
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          0.7470112225989249,
+          1.4624967535666338
+        ],
+        [
+          0.44619437708418463,
+          1.0089739748330584
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.232843137254902,
+          0.44172932330827064
+        ],
+        "policy_value": [
+          -1.4897693846987075,
+          -2.1301016923048426
+        ],
+        "q": 0.6522522522522523,
+        "raw_success": true,
+        "state_counts": [
+          203,
+          797
+        ],
+        "target": [
+          0.4505501201386138,
+          0.7908073242750445
+        ],
+        "theta": [
+          1.1923262989396122,
+          0.753319485923332
+        ]
+      },
+      "replication": 16,
+      "smoothing": 0.5
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          0.9045831860043135,
+          1.44655811767088
+        ],
+        [
+          0.5529038789855777,
+          1.0783760214779008
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 1.1102230246251565e-16,
+        "policy": [
+          0.26401869158878505,
+          0.45875634517766495
+        ],
+        "policy_value": [
+          -0.27480512332888907,
+          -0.8273044519392856
+        ],
+        "q": 0.6463414634146342,
+        "raw_success": true,
+        "state_counts": [
+          213,
+          787
+        ],
+        "target": [
+          0.462543047542593,
+          0.7831814370629185
+        ],
+        "theta": [
+          1.0251848201132925,
+          0.680070079081288
+        ]
+      },
+      "replication": 17,
+      "smoothing": 0.5
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        false,
+        true
+      ],
+      "interval": [
+        [
+          0.85745208713343,
+          1.2978955205260625
+        ],
+        [
+          0.4871402693501441,
+          0.8524001429977401
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.26179245283018865,
+          0.43734177215189873
+        ],
+        "policy_value": [
+          -0.048133144206273536,
+          -0.5612960958725549
+        ],
+        "q": 0.6510791366906474,
+        "raw_success": true,
+        "state_counts": [
+          211,
+          789
+        ],
+        "target": [
+          0.44780055793032625,
+          0.7936178852077809
+        ],
+        "theta": [
+          1.036672989227819,
+          0.6199865781769119
+        ]
+      },
+      "replication": 18,
+      "smoothing": 0.5
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          0.8187337665758155,
+          1.4342538501708773
+        ],
+        [
+          0.35136215689610106,
+          0.8647600778580887
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 1.1102230246251565e-16,
+        "policy": [
+          0.2420814479638009,
+          0.4270166453265044
+        ],
+        "policy_value": [
+          -0.6425459157903854,
+          -1.2100946789221694
+        ],
+        "q": 0.6292947558770343,
+        "raw_success": true,
+        "state_counts": [
+          220,
+          780
+        ],
+        "target": [
+          0.43664073811360143,
+          0.7799122005014913
+        ],
+        "theta": [
+          1.1413016973631602,
+          0.6537061864385496
+        ]
+      },
+      "replication": 19,
+      "smoothing": 0.5
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.045754703038858,
+          1.6127177765583909
+        ],
+        [
+          0.48106854026233525,
+          0.9750574560616103
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.20506912442396313,
+          0.4121019108280255
+        ],
+        "policy_value": [
+          -2.1196539483800603,
+          -2.817577508906872
+        ],
+        "q": 0.62152133580705,
+        "raw_success": true,
+        "state_counts": [
+          216,
+          784
+        ],
+        "target": [
+          0.4235338662798255,
+          0.776489908911137
+        ],
+        "theta": [
+          1.3549080472992199,
+          0.7566078645520512
+        ]
+      },
+      "replication": 20,
+      "smoothing": 0.5
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.0062540027412603,
+          1.4817647187969814
+        ],
+        [
+          0.5674008594828656,
+          0.9405473322442967
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.22355769230769232,
+          0.42758186397984893
+        ],
+        "policy_value": [
+          -1.6721557327894363,
+          -2.320631985649059
+        ],
+        "q": 0.6483516483516484,
+        "raw_success": true,
+        "state_counts": [
+          207,
+          793
+        ],
+        "target": [
+          0.43959129728634294,
+          0.7920049771316122
+        ],
+        "theta": [
+          1.2450528300694006,
+          0.743536106481527
+        ]
+      },
+      "replication": 21,
+      "smoothing": 0.5
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        false,
+        false
+      ],
+      "interval": [
+        [
+          0.8753499493371909,
+          1.1911387359816374
+        ],
+        [
+          0.5305861035556261,
+          0.7993784198142871
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 5.551115123125783e-17,
+        "policy": [
+          0.2619047619047619,
+          0.44218942189421895
+        ],
+        "policy_value": [
+          -0.36626137183348606,
+          -0.8900187849317746
+        ],
+        "q": 0.6910420475319927,
+        "raw_success": true,
+        "state_counts": [
+          188,
+          812
+        ],
+        "target": [
+          0.4569711695335671,
+          0.8201304336579041
+        ],
+        "theta": [
+          1.0360919316867756,
+          0.6549373427871612
+        ]
+      },
+      "replication": 22,
+      "smoothing": 0.5
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        false,
+        false
+      ],
+      "interval": [
+        [
+          1.6624895758248983,
+          2.4299323204472603
+        ],
+        [
+          1.0075685867679276,
+          1.6359227343670935
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 1.7763568394002505e-15,
+        "policy": [
+          0.12373737373737374,
+          0.42972636815920395
+        ],
+        "policy_value": [
+          -7.67365312761639,
+          -8.918640414789001
+        ],
+        "q": 0.6512915129151291,
+        "raw_success": true,
+        "state_counts": [
+          197,
+          803
+        ],
+        "target": [
+          0.44092906857964176,
+          0.7839125044670971
+        ],
+        "theta": [
+          1.9575044818362326,
+          1.275130210665567
+        ]
+      },
+      "replication": 23,
+      "smoothing": 0.5
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          0.906075363112778,
+          1.501740958221579
+        ],
+        [
+          0.4907857889705973,
+          0.991031396750092
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.2186046511627907,
+          0.4334600760456274
+        ],
+        "policy_value": [
+          -2.0178417155223047,
+          -2.70237655815664
+        ],
+        "q": 0.648014440433213,
+        "raw_success": true,
+        "state_counts": [
+          213,
+          787
+        ],
+        "target": [
+          0.4436314108593635,
+          0.7893725635349209
+        ],
+        "theta": [
+          1.2738163776932003,
+          0.7843978508848364
+        ]
+      },
+      "replication": 0,
+      "smoothing": 1.0
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.1582188826195217,
+          1.836302903767925
+        ],
+        [
+          0.6519140743241039,
+          1.158894895173107
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 8.881784197001252e-16,
+        "policy": [
+          0.18779342723004694,
+          0.415929203539823
+        ],
+        "policy_value": [
+          -3.3210036336018005,
+          -4.116176128195008
+        ],
+        "q": 0.647495361781076,
+        "raw_success": true,
+        "state_counts": [
+          211,
+          789
+        ],
+        "target": [
+          0.43062981988598026,
+          0.7923094814917934
+        ],
+        "theta": [
+          1.4644121403838426,
+          0.8670271669415154
+        ]
+      },
+      "replication": 1,
+      "smoothing": 1.0
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.1540229560392181,
+          1.7215705460367485
+        ],
+        [
+          0.727774131281872,
+          1.1012457734327326
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 8.881784197001252e-16,
+        "policy": [
+          0.19574468085106383,
+          0.44863459037711306
+        ],
+        "policy_value": [
+          -3.1949213192412342,
+          -4.024318884422013
+        ],
+        "q": 0.6204506065857885,
+        "raw_success": true,
+        "state_counts": [
+          233,
+          767
+        ],
+        "target": [
+          0.44759717230342605,
+          0.7617611491770032
+        ],
+        "theta": [
+          1.4131056185705473,
+          0.9173030250274474
+        ]
+      },
+      "replication": 2,
+      "smoothing": 1.0
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          0.7852071188488203,
+          1.4286571091632985
+        ],
+        [
+          0.41771151924465827,
+          0.9993355093909594
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 1.1102230246251565e-16,
+        "policy": [
+          0.24623115577889446,
+          0.42981366459627335
+        ],
+        "policy_value": [
+          -0.6981854369804582,
+          -1.255266461233485
+        ],
+        "q": 0.6605166051660517,
+        "raw_success": true,
+        "state_counts": [
+          197,
+          803
+        ],
+        "target": [
+          0.44340885987615686,
+          0.8016707140315322
+        ],
+        "theta": [
+          1.118814995985629,
+          0.662213384256697
+        ]
+      },
+      "replication": 3,
+      "smoothing": 1.0
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.1463381811607503,
+          1.7060048909020022
+        ],
+        [
+          0.673151496592601,
+          1.1461704721474761
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 8.881784197001252e-16,
+        "policy": [
+          0.19689119170984454,
+          0.4414303329223182
+        ],
+        "policy_value": [
+          -3.511139497937878,
+          -4.318508459401666
+        ],
+        "q": 0.6733576642335767,
+        "raw_success": true,
+        "state_counts": [
+          191,
+          809
+        ],
+        "target": [
+          0.4539460776374662,
+          0.8031967406913303
+        ],
+        "theta": [
+          1.405838957192861,
+          0.9278566053845116
+        ]
+      },
+      "replication": 4,
+      "smoothing": 1.0
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          0.9971906497974466,
+          1.7681674831292105
+        ],
+        [
+          0.5345386681078506,
+          1.0853743271266845
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.2222222222222222,
+          0.43567961165048547
+        ],
+        "policy_value": [
+          -2.188510588838094,
+          -2.8617398441931754
+        ],
+        "q": 0.6884328358208955,
+        "raw_success": true,
+        "state_counts": [
+          178,
+          822
+        ],
+        "target": [
+          0.4522756019305182,
+          0.8174900887395659
+        ],
+        "theta": [
+          1.252762968495368,
+          0.8010723118575691
+        ]
+      },
+      "replication": 5,
+      "smoothing": 1.0
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.097659878919575,
+          1.7298418108391904
+        ],
+        [
+          0.5569384683434329,
+          1.0389791481185808
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.2,
+          0.42065491183879083
+        ],
+        "policy_value": [
+          -2.5684079913303215,
+          -3.3119034354939862
+        ],
+        "q": 0.6266173752310537,
+        "raw_success": true,
+        "state_counts": [
+          208,
+          792
+        ],
+        "target": [
+          0.4302213253215702,
+          0.7766555856743464
+        ],
+        "theta": [
+          1.3862943611198906,
+          0.810809246603514
+        ]
+      },
+      "replication": 6,
+      "smoothing": 1.0
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          0.9354000110326403,
+          1.3628363791590377
+        ],
+        [
+          0.5271996965261669,
+          0.9822131815423287
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.24074074074074073,
+          0.45685279187817257
+        ],
+        "policy_value": [
+          -1.4432133514663215,
+          -2.0838539821613358
+        ],
+        "q": 0.6631762652705061,
+        "raw_success": true,
+        "state_counts": [
+          214,
+          786
+        ],
+        "target": [
+          0.4633864726805649,
+          0.7944245464029137
+        ],
+        "theta": [
+          1.1486227092427712,
+          0.7770832128489891
+        ]
+      },
+      "replication": 7,
+      "smoothing": 1.0
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        false,
+        false
+      ],
+      "interval": [
+        [
+          1.3339096182102694,
+          1.9404660080817775
+        ],
+        [
+          0.8062704140690005,
+          1.375416126349925
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.16753926701570682,
+          0.4354243542435425
+        ],
+        "policy_value": [
+          -5.003323388181223,
+          -5.95842671701409
+        ],
+        "q": 0.6642066420664207,
+        "raw_success": true,
+        "state_counts": [
+          189,
+          811
+        ],
+        "target": [
+          0.44781867400431424,
+          0.7959954909428163
+        ],
+        "theta": [
+          1.603168299420505,
+          1.0483550368483925
+        ]
+      },
+      "replication": 8,
+      "smoothing": 1.0
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.0697415042492817,
+          1.6672412078358134
+        ],
+        [
+          0.6588515598168797,
+          1.1606388355751986
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.2,
+          0.4398034398034398
+        ],
+        "policy_value": [
+          -3.2632048570785113,
+          -4.051215389910771
+        ],
+        "q": 0.6678899082568808,
+        "raw_success": true,
+        "state_counts": [
+          188,
+          812
+        ],
+        "target": [
+          0.45168012474492397,
+          0.8000619580235595
+        ],
+        "theta": [
+          1.3862943611198906,
+          0.9035647876810158
+        ]
+      },
+      "replication": 9,
+      "smoothing": 1.0
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.039041876780161,
+          1.6411290292404181
+        ],
+        [
+          0.6468422539467101,
+          1.1205145420048264
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.215311004784689,
+          0.44905660377358486
+        ],
+        "policy_value": [
+          -2.449502357336224,
+          -3.1845677866560225
+        ],
+        "q": 0.6483126110124334,
+        "raw_success": true,
+        "state_counts": [
+          207,
+          793
+        ],
+        "target": [
+          0.45454536331605455,
+          0.7841290542371779
+        ],
+        "theta": [
+          1.2932039380538787,
+          0.8508886272103675
+        ]
+      },
+      "replication": 10,
+      "smoothing": 1.0
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.1231393231437807,
+          1.5821875043136726
+        ],
+        [
+          0.7091889521465636,
+          1.1168176896881372
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.20657276995305165,
+          0.46270543615676357
+        ],
+        "policy_value": [
+          -3.1614663590337386,
+          -3.9679042564586147
+        ],
+        "q": 0.6527777777777778,
+        "raw_success": true,
+        "state_counts": [
+          211,
+          789
+        ],
+        "target": [
+          0.4645960454322529,
+          0.7823045708129042
+        ],
+        "theta": [
+          1.3457090810048122,
+          0.9386411393599261
+        ]
+      },
+      "replication": 11,
+      "smoothing": 1.0
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        false
+      ],
+      "interval": [
+        [
+          1.2861588917577957,
+          1.9754500331170608
+        ],
+        [
+          0.8191822386590608,
+          1.3377396599453195
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 8.881784197001252e-16,
+        "policy": [
+          0.1708542713567839,
+          0.4459627329192547
+        ],
+        "policy_value": [
+          -4.914195440682819,
+          -5.873619851860866
+        ],
+        "q": 0.6576576576576577,
+        "raw_success": true,
+        "state_counts": [
+          197,
+          803
+        ],
+        "target": [
+          0.4535481333678355,
+          0.7881997603219253
+        ],
+        "theta": [
+          1.5795849492844194,
+          1.0604129135473683
+        ]
+      },
+      "replication": 12,
+      "smoothing": 1.0
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          0.8898207926403828,
+          1.47427625487284
+        ],
+        [
+          0.4258592655677904,
+          0.8986703484232752
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 2.220446049250313e-16,
+        "policy": [
+          0.23163841807909608,
+          0.40991535671100365
+        ],
+        "policy_value": [
+          -1.082241347595933,
+          -1.653014425822213
+        ],
+        "q": 0.6666666666666666,
+        "raw_success": true,
+        "state_counts": [
+          175,
+          825
+        ],
+        "target": [
+          0.4294343153381983,
+          0.8114055438940684
+        ],
+        "theta": [
+          1.1990828190317442,
+          0.6597304432363214
+        ]
+      },
+      "replication": 13,
+      "smoothing": 1.0
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.17170912911491,
+          1.6324456660599167
+        ],
+        [
+          0.6235785497293191,
+          1.0217495733064643
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.20183486238532108,
+          0.4236641221374046
+        ],
+        "policy_value": [
+          -2.5503716488938113,
+          -3.2918627753158765
+        ],
+        "q": 0.6295620437956204,
+        "raw_success": true,
+        "state_counts": [
+          216,
+          784
+        ],
+        "target": [
+          0.4329223013997799,
+          0.7779051263646988
+        ],
+        "theta": [
+          1.3748656652962679,
+          0.8144136889714425
+        ]
+      },
+      "replication": 14,
+      "smoothing": 1.0
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        false
+      ],
+      "interval": [
+        [
+          1.27057614262107,
+          2.0141618124867278
+        ],
+        [
+          0.8085051928964717,
+          1.4146869720434676
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 8.881784197001252e-16,
+        "policy": [
+          0.1534090909090909,
+          0.4371980676328503
+        ],
+        "policy_value": [
+          -6.337612493866787,
+          -7.384890680341121
+        ],
+        "q": 0.6990654205607477,
+        "raw_success": true,
+        "state_counts": [
+          174,
+          826
+        ],
+        "target": [
+          0.45770183781653984,
+          0.8188158494321248
+        ],
+        "theta": [
+          1.70810943994113,
+          1.1656187746869033
+        ]
+      },
+      "replication": 15,
+      "smoothing": 1.0
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          0.8137427801016276,
+          1.4825692010709495
+        ],
+        [
+          0.4811501236398544,
+          1.010307932040683
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.2341463414634146,
+          0.44180225281602004
+        ],
+        "policy_value": [
+          -1.4278904195732225,
+          -2.062806498970762
+        ],
+        "q": 0.6522522522522523,
+        "raw_success": true,
+        "state_counts": [
+          203,
+          797
+        ],
+        "target": [
+          0.4506297501030277,
+          0.7908840486280065
+        ],
+        "theta": [
+          1.1850447944404172,
+          0.7480665136638714
+        ]
+      },
+      "replication": 16,
+      "smoothing": 1.0
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        false,
+        true
+      ],
+      "interval": [
+        [
+          0.7395544254078109,
+          1.276583559858548
+        ],
+        [
+          0.46070546049459055,
+          0.988029758479702
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 2.220446049250313e-16,
+        "policy": [
+          0.2651162790697675,
+          0.45880861850443594
+        ],
+        "policy_value": [
+          -0.226160182593728,
+          -0.7746248338667372
+        ],
+        "q": 0.6463414634146342,
+        "raw_success": true,
+        "state_counts": [
+          213,
+          787
+        ],
+        "target": [
+          0.4626178510437561,
+          0.7832437851614633
+        ],
+        "theta": [
+          1.0195437651924166,
+          0.6759522943265888
+        ]
+      },
+      "replication": 17,
+      "smoothing": 1.0
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          0.8203573455067822,
+          1.3817893840928153
+        ],
+        [
+          0.47180162014473725,
+          0.8866383838316548
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 1.1102230246251565e-16,
+        "policy": [
+          0.26291079812206575,
+          0.43742098609355246
+        ],
+        "policy_value": [
+          0.0013791842505231362,
+          -0.5077020980138229
+        ],
+        "q": 0.6510791366906474,
+        "raw_success": true,
+        "state_counts": [
+          211,
+          789
+        ],
+        "target": [
+          0.44788060269093444,
+          0.7936740573281064
+        ],
+        "theta": [
+          1.0308941146131587,
+          0.6158398534425195
+        ]
+      },
+      "replication": 18,
+      "smoothing": 1.0
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        false
+      ],
+      "interval": [
+        [
+          0.9128905190116375,
+          1.3654716860647917
+        ],
+        [
+          0.5048748873226228,
+          0.788370936892644
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 2.220446049250313e-16,
+        "policy": [
+          0.24324324324324326,
+          0.42710997442455245
+        ],
+        "policy_value": [
+          -0.5903036447847221,
+          -1.1532832325241165
+        ],
+        "q": 0.6292947558770343,
+        "raw_success": true,
+        "state_counts": [
+          220,
+          780
+        ],
+        "target": [
+          0.43674873812406545,
+          0.7799725134844498
+        ],
+        "theta": [
+          1.1349799328389845,
+          0.6493241667322553
+        ]
+      },
+      "replication": 19,
+      "smoothing": 1.0
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.1370628437527348,
+          1.6591822359916548
+        ],
+        [
+          0.5036351552785556,
+          0.9811781304114948
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.2064220183486239,
+          0.41221374045801523
+        ],
+        "policy_value": [
+          -2.0533023593664876,
+          -2.7449216557483793
+        ],
+        "q": 0.62152133580705,
+        "raw_success": true,
+        "state_counts": [
+          216,
+          784
+        ],
+        "target": [
+          0.4236606694709204,
+          0.7765707310241237
+        ],
+        "theta": [
+          1.346629104727459,
+          0.7509856338073381
+        ]
+      },
+      "replication": 20,
+      "smoothing": 1.0
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          0.9424364469548268,
+          1.4519459587748553
+        ],
+        [
+          0.5318808075048409,
+          0.8795750415770677
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 2.220446049250313e-16,
+        "policy": [
+          0.22488038277511962,
+          0.42767295597484284
+        ],
+        "policy_value": [
+          -1.6084476776953316,
+          -2.251237830905959
+        ],
+        "q": 0.6483516483516484,
+        "raw_success": true,
+        "state_counts": [
+          207,
+          793
+        ],
+        "target": [
+          0.4396801463349983,
+          0.7920809822804336
+        ],
+        "theta": [
+          1.2374487335223254,
+          0.7381437221758583
+        ]
+      },
+      "replication": 21,
+      "smoothing": 1.0
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        false,
+        true
+      ],
+      "interval": [
+        [
+          0.7697632469195049,
+          1.2451063905586182
+        ],
+        [
+          0.47651110031999755,
+          0.8458138980764776
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 1.1102230246251565e-16,
+        "policy": [
+          0.2631578947368421,
+          0.44226044226044225
+        ],
+        "policy_value": [
+          -0.3083640255577004,
+          -0.8275087577376561
+        ],
+        "q": 0.6910420475319927,
+        "raw_success": true,
+        "state_counts": [
+          188,
+          812
+        ],
+        "target": [
+          0.4570077328498528,
+          0.8201936426647501
+        ],
+        "theta": [
+          1.0296194171811583,
+          0.6500638685802047
+        ]
+      },
+      "replication": 22,
+      "smoothing": 1.0
+    },
+    {
+      "M": 40,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        false,
+        false
+      ],
+      "interval": [
+        [
+          1.7208452288844092,
+          2.355101909756606
+        ],
+        [
+          1.0467727062216912,
+          1.5812558610382772
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 8.881784197001252e-16,
+        "policy": [
+          0.12562814070351758,
+          0.42981366459627324
+        ],
+        "policy_value": [
+          -7.534590353787433,
+          -8.764615851282885
+        ],
+        "q": 0.6512915129151291,
+        "raw_success": true,
+        "state_counts": [
+          197,
+          803
+        ],
+        "target": [
+          0.440964789617405,
+          0.7841055513503432
+        ],
+        "theta": [
+          1.9401794743463283,
+          1.2629613354606488
+        ]
+      },
+      "replication": 23,
+      "smoothing": 1.0
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.0975191638167547,
+          1.4029361531359503
+        ],
+        [
+          0.6697508926990291,
+          0.9157229346345527
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.223885155772755,
+          0.4418695993715633
+        ],
+        "policy_value": [
+          -1.929398743333128,
+          -2.6092803348987257
+        ],
+        "q": 0.6519784172661871,
+        "raw_success": true,
+        "state_counts": [
+          818,
+          3182
+        ],
+        "target": [
+          0.45041149020683585,
+          0.7898614520759772
+        ],
+        "theta": [
+          1.2431672814335128,
+          0.7919050778121491
+        ]
+      },
+      "replication": 0,
+      "smoothing": 0.25
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.0689478204626972,
+          1.3533161192720102
+        ],
+        [
+          0.6213230082880667,
+          0.9067575901921049
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.23194534808067668,
+          0.4381283836040216
+        ],
+        "policy_value": [
+          -1.5974921326033933,
+          -2.233502337983842
+        ],
+        "q": 0.6694139194139194,
+        "raw_success": true,
+        "state_counts": [
+          768,
+          3232
+        ],
+        "target": [
+          0.450827892906107,
+          0.8041779172319804
+        ],
+        "theta": [
+          1.197359116671217,
+          0.7551620828002273
+        ]
+      },
+      "replication": 1,
+      "smoothing": 0.25
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.0295174192850018,
+          1.3543395492465131
+        ],
+        [
+          0.5330826464239017,
+          0.8091672099868282
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 2.220446049250313e-16,
+        "policy": [
+          0.23289036544850494,
+          0.41472987532707406
+        ],
+        "policy_value": [
+          -1.0742228273876406,
+          -1.6512824245889928
+        ],
+        "q": 0.6612672701286327,
+        "raw_success": true,
+        "state_counts": [
+          752,
+          3248
+        ],
+        "target": [
+          0.4322757659003604,
+          0.8061831760834612
+        ],
+        "theta": [
+          1.1920619223199054,
+          0.6677843807142023
+        ]
+      },
+      "replication": 2,
+      "smoothing": 0.25
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.1828734596709738,
+          1.50787922885384
+        ],
+        [
+          0.7500187596814663,
+          0.9743176833469498
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.2121861604409063,
+          0.44598838122154183
+        ],
+        "policy_value": [
+          -2.5852313615668647,
+          -3.328060257533188
+        ],
+        "q": 0.6516100178890877,
+        "raw_success": true,
+        "state_counts": [
+          816,
+          3184
+        ],
+        "target": [
+          0.4529773800446171,
+          0.7873025673682164
+        ],
+        "theta": [
+          1.311797813091841,
+          0.8568144405331356
+        ]
+      },
+      "replication": 3,
+      "smoothing": 0.25
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.0930071482292818,
+          1.3517410292917302
+        ],
+        [
+          0.6131398006659066,
+          0.8731744921252275
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.229595015576324,
+          0.4309051117711427
+        ],
+        "policy_value": [
+          -1.4621616683691205,
+          -2.0917326208834464
+        ],
+        "q": 0.6522935779816513,
+        "raw_success": true,
+        "state_counts": [
+          802,
+          3198
+        ],
+        "target": [
+          0.4427363443517035,
+          0.7941884173336738
+        ],
+        "theta": [
+          1.2105993753320796,
+          0.7310467052860474
+        ]
+      },
+      "replication": 4,
+      "smoothing": 0.25
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          0.9863970749670593,
+          1.3037349918663856
+        ],
+        [
+          0.6274635419210421,
+          0.8687600680086321
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.2338660110633067,
+          0.4430588235294118
+        ],
+        "policy_value": [
+          -1.5378483288366878,
+          -2.176802525492675
+        ],
+        "q": 0.6624719101123595,
+        "raw_success": true,
+        "state_counts": [
+          813,
+          3187
+        ],
+        "target": [
+          0.45326178418365104,
+          0.7978084654232926
+        ],
+        "theta": [
+          1.186608725661872,
+          0.7594398544438925
+        ]
+      },
+      "replication": 5,
+      "smoothing": 0.25
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.1947853492583456,
+          1.462778208410735
+        ],
+        [
+          0.7305129429869788,
+          0.931146192494915
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.2103244837758112,
+          0.44022514666243856
+        ],
+        "policy_value": [
+          -2.502170298887158,
+          -3.240805092865369
+        ],
+        "q": 0.6420581655480985,
+        "raw_success": true,
+        "state_counts": [
+          847,
+          3153
+        ],
+        "target": [
+          0.4470560837917059,
+          0.7820694848792934
+        ],
+        "theta": [
+          1.3229706231060567,
+          0.8394850311364791
+        ]
+      },
+      "replication": 6,
+      "smoothing": 0.25
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.1064902810204484,
+          1.4175684912617916
+        ],
+        [
+          0.6835136831455105,
+          0.9186778922472585
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.21695680206318507,
+          0.4316385056580375
+        ],
+        "policy_value": [
+          -2.2471532653162005,
+          -2.9350434459054386
+        ],
+        "q": 0.6705122288878634,
+        "raw_success": true,
+        "state_counts": [
+          775,
+          3225
+        ],
+        "target": [
+          0.44626450942226553,
+          0.805863960643063
+        ],
+        "theta": [
+          1.2834895993574447,
+          0.7998011046708227
+        ]
+      },
+      "replication": 7,
+      "smoothing": 0.25
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        false,
+        true
+      ],
+      "interval": [
+        [
+          1.0594022607124365,
+          1.2891613417089476
+        ],
+        [
+          0.617164068376879,
+          0.8008880977555641
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.23645179691956647,
+          0.4327892462794047
+        ],
+        "policy_value": [
+          -1.0366170559783323,
+          -1.6411235677066172
+        ],
+        "q": 0.6342010771992819,
+        "raw_success": true,
+        "state_counts": [
+          876,
+          3124
+        ],
+        "target": [
+          0.4412994439296554,
+          0.7810026358519231
+        ],
+        "theta": [
+          1.1722318883850573,
+          0.6983142300505385
+        ]
+      },
+      "replication": 8,
+      "smoothing": 0.25
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.1492162452629675,
+          1.4467365063614879
+        ],
+        [
+          0.6341092912952667,
+          0.8851795526585123
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.22016183412002693,
+          0.4219205399601166
+        ],
+        "policy_value": [
+          -1.9255884960221652,
+          -2.576042612834585
+        ],
+        "q": 0.6729678638941399,
+        "raw_success": true,
+        "state_counts": [
+          741,
+          3259
+        ],
+        "target": [
+          0.4394847993711593,
+          0.8109283613828875
+        ],
+        "theta": [
+          1.2647235329550082,
+          0.7541273546677814
+        ]
+      },
+      "replication": 9,
+      "smoothing": 0.25
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.1992469376285344,
+          1.4499353910840698
+        ],
+        [
+          0.7337902049811355,
+          0.9382606506070883
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.20703363914373085,
+          0.4291660122506675
+        ],
+        "policy_value": [
+          -2.5879075471138653,
+          -3.316870078126558
+        ],
+        "q": 0.6546037562986715,
+        "raw_success": true,
+        "state_counts": [
+          817,
+          3183
+        ],
+        "target": [
+          0.4415862277929194,
+          0.7945927083573318
+        ],
+        "theta": [
+          1.3428995126263896,
+          0.8260064573424598
+        ]
+      },
+      "replication": 10,
+      "smoothing": 0.25
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.2326242609749662,
+          1.4936185674123892
+        ],
+        [
+          0.7544790858409085,
+          0.9672326089273254
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.2031539888682746,
+          0.4235708692247455
+        ],
+        "policy_value": [
+          -2.684927788416824,
+          -3.4196843729141073
+        ],
+        "q": 0.6537037037037037,
+        "raw_success": true,
+        "state_counts": [
+          808,
+          3192
+        ],
+        "target": [
+          0.43738219321172234,
+          0.7954903255003442
+        ],
+        "theta": [
+          1.3666971921677546,
+          0.8244776268010077
+        ]
+      },
+      "replication": 11,
+      "smoothing": 0.25
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        false
+      ],
+      "interval": [
+        [
+          1.2879637815968332,
+          1.5824235380722036
+        ],
+        [
+          0.8134381796168323,
+          1.0447187220172205
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.1932294787297783,
+          0.4444181272698562
+        ],
+        "policy_value": [
+          -3.513460235861245,
+          -4.3463475916749035
+        ],
+        "q": 0.6470325747434181,
+        "raw_success": true,
+        "state_counts": [
+          834,
+          3166
+        ],
+        "target": [
+          0.4504874210744575,
+          0.7828800888853648
+        ],
+        "theta": [
+          1.4291607760158265,
+          0.9354471024438191
+        ]
+      },
+      "replication": 12,
+      "smoothing": 0.25
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.2301711916193625,
+          1.5280679139968643
+        ],
+        [
+          0.7412118093933142,
+          1.0196982555558365
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.2023882424984691,
+          0.43593970796043335
+        ],
+        "policy_value": [
+          -2.9666745374461008,
+          -3.7339906414351205
+        ],
+        "q": 0.6565335753176044,
+        "raw_success": true,
+        "state_counts": [
+          816,
+          3184
+        ],
+        "target": [
+          0.4467105918671317,
+          0.7933586348616206
+        ],
+        "theta": [
+          1.3714341143357809,
+          0.8713133837329955
+        ]
+      },
+      "replication": 13,
+      "smoothing": 0.25
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.2435381838668846,
+          1.5176440213009168
+        ],
+        [
+          0.7200400883748885,
+          0.910207707417003
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.20771224886584572,
+          0.42119523145997834
+        ],
+        "policy_value": [
+          -2.426852461094748,
+          -3.1337952169906917
+        ],
+        "q": 0.6564992961051149,
+        "raw_success": true,
+        "state_counts": [
+          771,
+          3229
+        ],
+        "target": [
+          0.43620538638170336,
+          0.798650766982299
+        ],
+        "theta": [
+          1.3387709449883025,
+          0.7974936629517576
+        ]
+      },
+      "replication": 14,
+      "smoothing": 0.25
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.1493094174024265,
+          1.3834567795757013
+        ],
+        [
+          0.6173353110528419,
+          0.8558209942911665
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.22105578884223157,
+          0.41775848460931336
+        ],
+        "policy_value": [
+          -1.6201144252907895,
+          -2.256602794954995
+        ],
+        "q": 0.6479591836734694,
+        "raw_success": true,
+        "state_counts": [
+          833,
+          3167
+        ],
+        "target": [
+          0.4324014858832253,
+          0.7948784558087578
+        ],
+        "theta": [
+          1.2595243194734118,
+          0.721398166027282
+        ]
+      },
+      "replication": 15,
+      "smoothing": 0.25
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          0.9994436019963618,
+          1.359781364919416
+        ],
+        [
+          0.6093214339283861,
+          0.889369706072162
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.2340231284236154,
+          0.43631074068249714
+        ],
+        "policy_value": [
+          -1.2745802774448554,
+          -1.8975150250349726
+        ],
+        "q": 0.6431159420289855,
+        "raw_success": true,
+        "state_counts": [
+          821,
+          3179
+        ],
+        "target": [
+          0.4451824707730453,
+          0.7860933542087349
+        ],
+        "theta": [
+          1.1857320256296717,
+          0.7250533399772787
+        ]
+      },
+      "replication": 16,
+      "smoothing": 0.25
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.130067937572948,
+          1.4344040606851174
+        ],
+        [
+          0.7333191528130452,
+          0.9639293687243805
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.2205447010065127,
+          0.4524790115634405
+        ],
+        "policy_value": [
+          -2.21441974231198,
+          -2.9330607210970574
+        ],
+        "q": 0.644806338028169,
+        "raw_success": true,
+        "state_counts": [
+          844,
+          3156
+        ],
+        "target": [
+          0.45638883817025966,
+          0.78082950883058
+        ],
+        "theta": [
+          1.26249494111675,
+          0.8369993406700704
+        ]
+      },
+      "replication": 17,
+      "smoothing": 0.25
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.062565367144383,
+          1.332929209521005
+        ],
+        [
+          0.6391314090019318,
+          0.8409681066279401
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.23121563836285886,
+          0.4311861743912019
+        ],
+        "policy_value": [
+          -1.363348460191139,
+          -1.9865376416832077
+        ],
+        "q": 0.6488584474885845,
+        "raw_success": true,
+        "state_counts": [
+          818,
+          3182
+        ],
+        "target": [
+          0.44240457961342716,
+          0.7917604945109779
+        ],
+        "theta": [
+          1.2014597416978672,
+          0.7231251054972878
+        ]
+      },
+      "replication": 18,
+      "smoothing": 0.25
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.1772585475183115,
+          1.4187057886256957
+        ],
+        [
+          0.6755595074418201,
+          0.9002510842570361
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.21523982999392835,
+          0.43406766325727775
+        ],
+        "policy_value": [
+          -2.1758739931295854,
+          -2.877321526423975
+        ],
+        "q": 0.6453224341507721,
+        "raw_success": true,
+        "state_counts": [
+          823,
+          3177
+        ],
+        "target": [
+          0.44350065813752504,
+          0.7869421569360615
+        ],
+        "theta": [
+          1.293625260410402,
+          0.7994664764300612
+        ]
+      },
+      "replication": 19,
+      "smoothing": 0.25
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.2176362051756127,
+          1.4769822425698416
+        ],
+        [
+          0.7278973937962687,
+          0.932397788844571
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.2121836374337846,
+          0.4290813898143741
+        ],
+        "policy_value": [
+          -2.2141059326348707,
+          -2.9183004393801704
+        ],
+        "q": 0.6415265788278055,
+        "raw_success": true,
+        "state_counts": [
+          849,
+          3151
+        ],
+        "target": [
+          0.43922458455372915,
+          0.7856330279806762
+        ],
+        "theta": [
+          1.3118129062354034,
+          0.7939726537156646
+        ]
+      },
+      "replication": 20,
+      "smoothing": 0.25
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.261942971367909,
+          1.5134560339231586
+        ],
+        [
+          0.7617551599808438,
+          0.9870438731827169
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.19970326409495545,
+          0.4376286211809403
+        ],
+        "policy_value": [
+          -3.057045571023015,
+          -3.841583639603982
+        ],
+        "q": 0.6474820143884892,
+        "raw_success": true,
+        "state_counts": [
+          842,
+          3158
+        ],
+        "target": [
+          0.4460510172231998,
+          0.7860162313139499
+        ],
+        "theta": [
+          1.3881499934950023,
+          0.8829195220957631
+        ]
+      },
+      "replication": 21,
+      "smoothing": 0.25
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.2248747729911889,
+          1.51148851245611
+        ],
+        [
+          0.7198877634579158,
+          0.9559365255076864
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.2041593438781488,
+          0.43057982525814137
+        ],
+        "policy_value": [
+          -2.64123366949094,
+          -3.3874656143067474
+        ],
+        "q": 0.6403985507246377,
+        "raw_success": true,
+        "state_counts": [
+          853,
+          3147
+        ],
+        "target": [
+          0.4398592632538811,
+          0.7836165025980321
+        ],
+        "theta": [
+          1.3604981986658238,
+          0.83413392233006
+        ]
+      },
+      "replication": 22,
+      "smoothing": 0.25
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.0454872864576246,
+          1.3289700430392068
+        ],
+        [
+          0.6319616276963499,
+          0.8762240505254065
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.2294716740929344,
+          0.43391385476597727
+        ],
+        "policy_value": [
+          -1.5808812028327395,
+          -2.217947628456982
+        ],
+        "q": 0.6605504587155964,
+        "raw_success": true,
+        "state_counts": [
+          785,
+          3215
+        ],
+        "target": [
+          0.4462731001588072,
+          0.7990682512279461
+        ],
+        "theta": [
+          1.2112968196531095,
+          0.7464448225766558
+        ]
+      },
+      "replication": 23,
+      "smoothing": 0.25
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.0530668896504454,
+          1.3882693654568
+        ],
+        [
+          0.6301041869977236,
+          0.9158805981542251
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.22405372405372406,
+          0.4418787307571473
+        ],
+        "policy_value": [
+          -1.9211953471063195,
+          -2.6003449641125824
+        ],
+        "q": 0.6519784172661871,
+        "raw_success": true,
+        "state_counts": [
+          818,
+          3182
+        ],
+        "target": [
+          0.450421541260614,
+          0.789871758272436
+        ],
+        "theta": [
+          1.2421974231348838,
+          0.7912066089500175
+        ]
+      },
+      "replication": 0,
+      "smoothing": 0.5
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.0597630134781382,
+          1.4042991027223164
+        ],
+        [
+          0.6460960505062682,
+          0.9325324708455963
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.2321196358907672,
+          0.4381379523662233
+        ],
+        "policy_value": [
+          -1.5890409901041667,
+          -2.2243218999352554
+        ],
+        "q": 0.6694139194139194,
+        "raw_success": true,
+        "state_counts": [
+          768,
+          3232
+        ],
+        "target": [
+          0.45083537448802824,
+          0.804188007052383
+        ],
+        "theta": [
+          1.1963810344177233,
+          0.7544446780589965
+        ]
+      },
+      "replication": 1,
+      "smoothing": 0.5
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        false
+      ],
+      "interval": [
+        [
+          1.0674458552978936,
+          1.318548003307876
+        ],
+        [
+          0.5397708340608214,
+          0.7631934367111936
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.23306772908366535,
+          0.41474299784549085
+        ],
+        "policy_value": [
+          -1.0657837241143844,
+          -1.6421136761224093
+        ],
+        "q": 0.6612672701286327,
+        "raw_success": true,
+        "state_counts": [
+          752,
+          3248
+        ],
+        "target": [
+          0.4322854733554819,
+          0.8061926795252065
+        ],
+        "theta": [
+          1.191069399490028,
+          0.6670733023905785
+        ]
+      },
+      "replication": 2,
+      "smoothing": 0.5
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.1464565479891284,
+          1.4777405632699423
+        ],
+        [
+          0.7242803369094818,
+          0.9914851561222094
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.21236230110159116,
+          0.4459968602825746
+        ],
+        "policy_value": [
+          -2.576360782996542,
+          -3.31837891175761
+        ],
+        "q": 0.6516100178890877,
+        "raw_success": true,
+        "state_counts": [
+          816,
+          3184
+        ],
+        "target": [
+          0.4529873800615446,
+          0.7873140403536056
+        ],
+        "theta": [
+          1.3107444276492675,
+          0.8560552378315476
+        ]
+      },
+      "replication": 3,
+      "smoothing": 0.5
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.0965797226303524,
+          1.4116048330057696
+        ],
+        [
+          0.6404606452043446,
+          0.8754549893130606
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.22976338729763388,
+          0.4309159112222569
+        ],
+        "policy_value": [
+          -1.4541184386430552,
+          -2.0829813796235683
+        ],
+        "q": 0.6522935779816513,
+        "raw_success": true,
+        "state_counts": [
+          802,
+          3198
+        ],
+        "target": [
+          0.4427467775140361,
+          0.7941980973202265
+        ],
+        "theta": [
+          1.2096477283519607,
+          0.7303655827039154
+        ]
+      },
+      "replication": 4,
+      "smoothing": 0.5
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.0448987448551725,
+          1.3365240483154373
+        ],
+        [
+          0.6414095185222136,
+          0.8711851500841589
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 2.220446049250313e-16,
+        "policy": [
+          0.23402948402948404,
+          0.44306775407779175
+        ],
+        "policy_value": [
+          -1.530010990386873,
+          -2.1682865849331483
+        ],
+        "q": 0.6624719101123595,
+        "raw_success": true,
+        "state_counts": [
+          813,
+          3187
+        ],
+        "target": [
+          0.45327017713649936,
+          0.7978179634230219
+        ],
+        "theta": [
+          1.1856965705533353,
+          0.7587746143216146
+        ]
+      },
+      "replication": 5,
+      "smoothing": 0.5
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.1772192236789911,
+          1.4875869982100223
+        ],
+        [
+          0.7267308548576513,
+          0.9519203961383081
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.2104952830188679,
+          0.44023462270133157
+        ],
+        "policy_value": [
+          -2.493631652119542,
+          -3.2314762259156216
+        ],
+        "q": 0.6420581655480985,
+        "raw_success": true,
+        "state_counts": [
+          847,
+          3153
+        ],
+        "target": [
+          0.44706776286695976,
+          0.7820805044978102
+        ],
+        "theta": [
+          1.3219425639115334,
+          0.8387556502277922
+        ]
+      },
+      "replication": 6,
+      "smoothing": 0.5
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.1481738863861406,
+          1.4341486065365396
+        ],
+        [
+          0.6996498561056248,
+          0.9159659986321275
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.217139175257732,
+          0.4316491010539368
+        ],
+        "policy_value": [
+          -2.2379518863991765,
+          -2.9250263699062637
+        ],
+        "q": 0.6705122288878634,
+        "raw_success": true,
+        "state_counts": [
+          775,
+          3225
+        ],
+        "target": [
+          0.4462717712117425,
+          0.8058748820063492
+        ],
+        "theta": [
+          1.282416425422287,
+          0.7990183807662745
+        ]
+      },
+      "replication": 7,
+      "smoothing": 0.5
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.0524602330605908,
+          1.3179074619528615
+        ],
+        [
+          0.577092685899139,
+          0.8318903918477885
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 2.220446049250313e-16,
+        "policy": [
+          0.2366020524515393,
+          0.4328
+        ],
+        "policy_value": [
+          -1.0297050756852268,
+          -1.6336011769367915
+        ],
+        "q": 0.6342010771992819,
+        "raw_success": true,
+        "state_counts": [
+          876,
+          3124
+        ],
+        "target": [
+          0.4413121859961131,
+          0.7810109410234166
+        ],
+        "theta": [
+          1.1713998254604743,
+          0.6977313979191626
+        ]
+      },
+      "replication": 8,
+      "smoothing": 0.5
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.0999603709088979,
+          1.3976654843972105
+        ],
+        [
+          0.6402660848368118,
+          0.8897748572298033
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 2.220446049250313e-16,
+        "policy": [
+          0.22035040431266847,
+          0.42193251533742326
+        ],
+        "policy_value": [
+          -1.9161594182182036,
+          -2.565785777052152
+        ],
+        "q": 0.6729678638941399,
+        "raw_success": true,
+        "state_counts": [
+          741,
+          3259
+        ],
+        "target": [
+          0.4394919483262003,
+          0.8109392588302314
+        ],
+        "theta": [
+          1.2636255562964231,
+          0.7533275238177352
+        ]
+      },
+      "replication": 9,
+      "smoothing": 0.5
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.1815279263516134,
+          1.468309442428736
+        ],
+        [
+          0.6986053011968356,
+          0.9582782205128203
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.20721271393643031,
+          0.4291771356783919
+        ],
+        "policy_value": [
+          -2.5787709598232373,
+          -3.3068948280093284
+        ],
+        "q": 0.6546037562986715,
+        "raw_success": true,
+        "state_counts": [
+          817,
+          3183
+        ],
+        "target": [
+          0.4415961451074285,
+          0.7946039151364434
+        ],
+        "theta": [
+          1.3418090769359936,
+          0.8252279237973453
+        ]
+      },
+      "replication": 10,
+      "smoothing": 0.5
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.2221696781930074,
+          1.5106684136901578
+        ],
+        [
+          0.6944652469057728,
+          0.9293527550502343
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.20333745364647712,
+          0.4235828374569371
+        ],
+        "policy_value": [
+          -2.6754759428886135,
+          -3.4093581077475332
+        ],
+        "q": 0.6537037037037037,
+        "raw_success": true,
+        "state_counts": [
+          808,
+          3192
+        ],
+        "target": [
+          0.4373923584001391,
+          0.7955018683465516
+        ],
+        "theta": [
+          1.3655642521738156,
+          0.8236722885155087
+        ]
+      },
+      "replication": 11,
+      "smoothing": 0.5
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.2809642998391744,
+          1.579418061166579
+        ],
+        [
+          0.799584502339418,
+          1.0663137155235833
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.19341317365269461,
+          0.44442690243132305
+        ],
+        "policy_value": [
+          -3.5036903286754244,
+          -4.335647224338774
+        ],
+        "q": 0.6470325747434181,
+        "raw_success": true,
+        "state_counts": [
+          834,
+          3166
+        ],
+        "target": [
+          0.4504981248650858,
+          0.7828930072894551
+        ],
+        "theta": [
+          1.4279828531877075,
+          0.934606867724102
+        ]
+      },
+      "replication": 12,
+      "smoothing": 0.5
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.2244693094002812,
+          1.5700842996319262
+        ],
+        [
+          0.7516543214102391,
+          1.0288167129099033
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.20257037943696451,
+          0.43594976452119305
+        ],
+        "policy_value": [
+          -2.9572023689411715,
+          -3.7236420077246475
+        ],
+        "q": 0.6565335753176044,
+        "raw_success": true,
+        "state_counts": [
+          816,
+          3184
+        ],
+        "target": [
+          0.446719890353641,
+          0.7933705205048424
+        ],
+        "theta": [
+          1.370306201747782,
+          0.870503322070662
+        ]
+      },
+      "replication": 13,
+      "smoothing": 0.5
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.19810158680441,
+          1.554995158101118
+        ],
+        [
+          0.7034600848134873,
+          0.9148660026986097
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.20790155440414507,
+          0.42120743034055724
+        ],
+        "policy_value": [
+          -2.417206491611793,
+          -3.123267241073097
+        ],
+        "q": 0.6564992961051149,
+        "raw_success": true,
+        "state_counts": [
+          771,
+          3229
+        ],
+        "target": [
+          0.43621518910679047,
+          0.7986624966673902
+        ],
+        "theta": [
+          1.3376210125571566,
+          0.7966725010853817
+        ]
+      },
+      "replication": 14,
+      "smoothing": 0.5
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.1101890283648315,
+          1.416228785536587
+        ],
+        [
+          0.6095227710907742,
+          0.8762994425767353
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.2212230215827338,
+          0.4177714646464647
+        ],
+        "policy_value": [
+          -1.6120269255512543,
+          -2.2477901331622587
+        ],
+        "q": 0.6479591836734694,
+        "raw_success": true,
+        "state_counts": [
+          833,
+          3167
+        ],
+        "target": [
+          0.43241308579534243,
+          0.7948877630788822
+        ],
+        "theta": [
+          1.2585533726300724,
+          0.7207154465505666
+        ]
+      },
+      "replication": 15,
+      "smoothing": 0.5
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.0098569322920778,
+          1.3519716044022496
+        ],
+        [
+          0.5497286960643929,
+          0.8957665237969442
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 2.220446049250313e-16,
+        "policy": [
+          0.23418491484184908,
+          0.4363207547169811
+        ],
+        "policy_value": [
+          -1.266998375499056,
+          -1.8892649866737643
+        ],
+        "q": 0.6431159420289855,
+        "raw_success": true,
+        "state_counts": [
+          821,
+          3179
+        ],
+        "target": [
+          0.44519401126690744,
+          0.7861027409918545
+        ],
+        "theta": [
+          1.184829699756563,
+          0.7244111022343479
+        ]
+      },
+      "replication": 16,
+      "smoothing": 0.5
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.170773169433201,
+          1.3708576505678038
+        ],
+        [
+          0.756370775433221,
+          0.9273090838446897
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.22071005917159764,
+          0.4524865378523915
+        ],
+        "policy_value": [
+          -2.2063333009313335,
+          -2.9242414223174733
+        ],
+        "q": 0.644806338028169,
+        "raw_success": true,
+        "state_counts": [
+          844,
+          3156
+        ],
+        "target": [
+          0.4563996255604918,
+          0.7808401770745134
+        ],
+        "theta": [
+          1.2615332820994656,
+          0.8363075429817102
+        ]
+      },
+      "replication": 17,
+      "smoothing": 0.5
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.0776992970786208,
+          1.3103133473909683
+        ],
+        [
+          0.5980476282575848,
+          0.8425569559056187
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.23137973137973145,
+          0.4311969839773798
+        ],
+        "policy_value": [
+          -1.3555733888711008,
+          -1.978078194303282
+        ],
+        "q": 0.6488584474885845,
+        "raw_success": true,
+        "state_counts": [
+          818,
+          3182
+        ],
+        "target": [
+          0.44241550175139116,
+          0.7917698372899699
+        ],
+        "theta": [
+          1.2005368289619207,
+          0.7224673536206595
+        ]
+      },
+      "replication": 18,
+      "smoothing": 0.5
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.1776825761205512,
+          1.5376501881286657
+        ],
+        [
+          0.6747837794870153,
+          0.9750545845360399
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.2154126213592233,
+          0.434078036500944
+        ],
+        "policy_value": [
+          -2.167343496057899,
+          -2.8680124636125797
+        ],
+        "q": 0.6453224341507721,
+        "raw_success": true,
+        "state_counts": [
+          823,
+          3177
+        ],
+        "target": [
+          0.4435120480487782,
+          0.7869528843433785
+        ],
+        "theta": [
+          1.2926025892964417,
+          0.798740081049989
+        ]
+      },
+      "replication": 19,
+      "smoothing": 0.5
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.1772533642400782,
+          1.4460932807968467
+        ],
+        [
+          0.6530122885398197,
+          0.8789534828387726
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.21235294117647058,
+          0.4290926395939087
+        ],
+        "policy_value": [
+          -2.205728497973283,
+          -2.9091516294275768
+        ],
+        "q": 0.6415265788278055,
+        "raw_success": true,
+        "state_counts": [
+          849,
+          3151
+        ],
+        "target": [
+          0.4392366947207872,
+          0.7856433978832011
+        ],
+        "theta": [
+          1.3108003873582916,
+          0.7932604538128902
+        ]
+      },
+      "replication": 20,
+      "smoothing": 0.5
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.2337062175204327,
+          1.5288881429757206
+        ],
+        [
+          0.7450107110696039,
+          1.0048847921647255
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.19988137603795966,
+          0.43763849319404874
+        ],
+        "policy_value": [
+          -3.0477932204447864,
+          -3.83146236124863
+        ],
+        "q": 0.6474820143884892,
+        "raw_success": true,
+        "state_counts": [
+          842,
+          3158
+        ],
+        "target": [
+          0.44606181828129166,
+          0.7860281049054988
+        ],
+        "theta": [
+          1.3870359258553941,
+          0.8821273742408936
+        ]
+      },
+      "replication": 21,
+      "smoothing": 0.5
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.2251952350890927,
+          1.463921825194967
+        ],
+        [
+          0.7488644008726613,
+          0.9292256744384253
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.20433255269320844,
+          0.4305908513341804
+        ],
+        "policy_value": [
+          -2.632455962783821,
+          -3.377865474331335
+        ],
+        "q": 0.6403985507246377,
+        "raw_success": true,
+        "state_counts": [
+          853,
+          3147
+        ],
+        "target": [
+          0.43987148892364947,
+          0.7836275940888672
+        ],
+        "theta": [
+          1.3594324919487164,
+          0.8333852750100252
+        ]
+      },
+      "replication": 22,
+      "smoothing": 0.5
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.0850857106883107,
+          1.357253823609692
+        ],
+        [
+          0.6541659794438323,
+          0.8615223544191676
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.22964376590330793,
+          0.4339241293532338
+        ],
+        "policy_value": [
+          -1.5725742615206193,
+          -2.20891469885441
+        ],
+        "q": 0.6605504587155964,
+        "raw_success": true,
+        "state_counts": [
+          785,
+          3215
+        ],
+        "target": [
+          0.44628213600465694,
+          0.7990782275370472
+        ],
+        "theta": [
+          1.2103237852202111,
+          0.7457403385917215
+        ]
+      },
+      "replication": 23,
+      "smoothing": 0.5
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.1467602322398116,
+          1.407961911769905
+        ],
+        [
+          0.711955237272191,
+          0.9150037770500995
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.22439024390243903,
+          0.4418969849246231
+        ],
+        "policy_value": [
+          -1.904829900676783,
+          -2.582519993476212
+        ],
+        "q": 0.6519784172661871,
+        "raw_success": true,
+        "state_counts": [
+          818,
+          3182
+        ],
+        "target": [
+          0.45044163164174855,
+          0.7898923088765246
+        ],
+        "theta": [
+          1.2402628057311365,
+          0.7898133182877191
+        ]
+      },
+      "replication": 0,
+      "smoothing": 1.0
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.0492746421225383,
+          1.3271854570449177
+        ],
+        [
+          0.6272566861588179,
+          0.8860687679575233
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.23246753246753252,
+          0.43815708101422385
+        ],
+        "policy_value": [
+          -1.5721831655095575,
+          -2.20601007407016
+        ],
+        "q": 0.6694139194139194,
+        "raw_success": true,
+        "state_counts": [
+          768,
+          3232
+        ],
+        "target": [
+          0.45085033916817496,
+          0.8042081229519765
+        ],
+        "theta": [
+          1.1944302115653431,
+          0.7530137776664938
+        ]
+      },
+      "replication": 1,
+      "smoothing": 1.0
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        false
+      ],
+      "interval": [
+        [
+          1.065048316017615,
+          1.3178615893883217
+        ],
+        [
+          0.5765665636117794,
+          0.7707845678584453
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 2.220446049250313e-16,
+        "policy": [
+          0.23342175066312998,
+          0.4147692307692308
+        ],
+        "policy_value": [
+          -1.0489509694085948,
+          -1.6238263585268684
+        ],
+        "q": 0.6612672701286327,
+        "raw_success": true,
+        "state_counts": [
+          752,
+          3248
+        ],
+        "target": [
+          0.4323048911079426,
+          0.8062116185872882
+        ],
+        "theta": [
+          1.1890898736342257,
+          0.665655140900597
+        ]
+      },
+      "replication": 2,
+      "smoothing": 1.0
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.1355921647914333,
+          1.4511959561939378
+        ],
+        [
+          0.7378482803227151,
+          0.9732009613795054
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.21271393643031783,
+          0.4460138104205901
+        ],
+        "policy_value": [
+          -2.558666078841316,
+          -3.2990677538566406
+        ],
+        "q": 0.6516100178890877,
+        "raw_success": true,
+        "state_counts": [
+          816,
+          3184
+        ],
+        "target": [
+          0.4530073696874941,
+          0.7873369170096379
+        ],
+        "theta": [
+          1.3086434268898246,
+          0.8545409414111277
+        ]
+      },
+      "replication": 3,
+      "smoothing": 1.0
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.090432788560181,
+          1.3191609866912601
+        ],
+        [
+          0.6107153746869115,
+          0.8311083220541277
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.2300995024875622,
+          0.43093750000000003
+        ],
+        "policy_value": [
+          -1.4380727571159997,
+          -2.065523990222125
+        ],
+        "q": 0.6522935779816513,
+        "raw_success": true,
+        "state_counts": [
+          802,
+          3198
+        ],
+        "target": [
+          0.44276763449655665,
+          0.7942173958582686
+        ],
+        "theta": [
+          1.2077494476062713,
+          0.7290069282779801
+        ]
+      },
+      "replication": 4,
+      "smoothing": 1.0
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.060822145716446,
+          1.4226471903358155
+        ],
+        [
+          0.6367771711874683,
+          0.9639619911368816
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.2343558282208589,
+          0.44308560677328324
+        ],
+        "policy_value": [
+          -1.5143749833207154,
+          -2.151297384189418
+        ],
+        "q": 0.6624719101123595,
+        "raw_success": true,
+        "state_counts": [
+          813,
+          3187
+        ],
+        "target": [
+          0.4532869566732033,
+          0.7978369033558762
+        ],
+        "theta": [
+          1.1838769403227978,
+          0.7574475341930959
+        ]
+      },
+      "replication": 5,
+      "smoothing": 1.0
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.1407079138003164,
+          1.4786156629678324
+        ],
+        [
+          0.7032056293402938,
+          0.9661117068357012
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.2108362779740871,
+          0.44025356576862135
+        ],
+        "policy_value": [
+          -2.4765977139473865,
+          -3.2128666621970092
+        ],
+        "q": 0.6420581655480985,
+        "raw_success": true,
+        "state_counts": [
+          847,
+          3153
+        ],
+        "target": [
+          0.4470911057677353,
+          0.7821024772324676
+        ],
+        "theta": [
+          1.319891906544257,
+          0.8373007267871688
+        ]
+      },
+      "replication": 6,
+      "smoothing": 1.0
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.1018951390191443,
+          1.3932923761644138
+        ],
+        [
+          0.6102716814573139,
+          0.9029757539236923
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.21750321750321747,
+          0.4316702819956616
+        ],
+        "policy_value": [
+          -2.219599423819759,
+          -2.905047840992177
+        ],
+        "q": 0.6705122288878634,
+        "raw_success": true,
+        "state_counts": [
+          775,
+          3225
+        ],
+        "target": [
+          0.4462863055540927,
+          0.8058966524716404
+        ],
+        "theta": [
+          1.2802761670430938,
+          0.7974573665149258
+        ]
+      },
+      "replication": 7,
+      "smoothing": 1.0
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.0424971738111073,
+          1.3002268338844303
+        ],
+        [
+          0.5616102417411714,
+          0.8361080665369303
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 2.220446049250313e-16,
+        "policy": [
+          0.23690205011389517,
+          0.4328214971209214
+        ],
+        "policy_value": [
+          -1.0159125106016387,
+          -1.6185911417248038
+        ],
+        "q": 0.6342010771992819,
+        "raw_success": true,
+        "state_counts": [
+          876,
+          3124
+        ],
+        "target": [
+          0.44133764836177325,
+          0.7810275024236278
+        ],
+        "theta": [
+          1.1697396326836937,
+          0.6965684962451981
+        ]
+      },
+      "replication": 8,
+      "smoothing": 1.0
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.1005241204886627,
+          1.4494210302398796
+        ],
+        [
+          0.5953757466436078,
+          0.8585982300548004
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.22072678331090181,
+          0.4219564550751303
+        ],
+        "policy_value": [
+          -1.8973547501843813,
+          -2.5453312097819114
+        ],
+        "q": 0.6729678638941399,
+        "raw_success": true,
+        "state_counts": [
+          741,
+          3259
+        ],
+        "target": [
+          0.43950626324074593,
+          0.8109609766496958
+        ],
+        "theta": [
+          1.2614360497487966,
+          0.751732572689761
+        ]
+      },
+      "replication": 9,
+      "smoothing": 1.0
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.210845520794277,
+          1.4713893887367666
+        ],
+        [
+          0.7430782051271289,
+          0.9353041475036239
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.20757020757020755,
+          0.42919937205651487
+        ],
+        "policy_value": [
+          -2.5605466663436802,
+          -3.2869985818641734
+        ],
+        "q": 0.6546037562986715,
+        "raw_success": true,
+        "state_counts": [
+          817,
+          3183
+        ],
+        "target": [
+          0.44161598050816786,
+          0.7946262552749035
+        ],
+        "theta": [
+          1.3396342796538283,
+          0.8236751798179734
+        ]
+      },
+      "replication": 10,
+      "smoothing": 1.0
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.1546408463614284,
+          1.4909880504201563
+        ],
+        [
+          0.6655534976529227,
+          0.9380412476553587
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.2037037037037037,
+          0.4236067626800251
+        ],
+        "policy_value": [
+          -2.656624137264362,
+          -3.388763210426096
+        ],
+        "q": 0.6537037037037037,
+        "raw_success": true,
+        "state_counts": [
+          808,
+          3192
+        ],
+        "target": [
+          0.4374126930581075,
+          0.7955248754230217
+        ],
+        "theta": [
+          1.363304842895192,
+          0.8220662043759674
+        ]
+      },
+      "replication": 11,
+      "smoothing": 1.0
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        false,
+        false
+      ],
+      "interval": [
+        [
+          1.3267747456035333,
+          1.5388499121757766
+        ],
+        [
+          0.8460032476962002,
+          1.0172797246537648
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.1937799043062201,
+          0.4444444444444444
+        ],
+        "policy_value": [
+          -3.4842040766068316,
+          -4.31430613824282
+        ],
+        "q": 0.6470325747434181,
+        "raw_success": true,
+        "state_counts": [
+          834,
+          3166
+        ],
+        "target": [
+          0.45051952616147295,
+          0.7829187630939677
+        ],
+        "theta": [
+          1.4256337756799229,
+          0.9329311559615445
+        ]
+      },
+      "replication": 12,
+      "smoothing": 1.0
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.2378030213642495,
+          1.5048714938432057
+        ],
+        [
+          0.730348901348431,
+          0.976593800249972
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.2029339853300733,
+          0.435969868173258
+        ],
+        "policy_value": [
+          -2.938309527541876,
+          -3.7030019280724296
+        ],
+        "q": 0.6565335753176044,
+        "raw_success": true,
+        "state_counts": [
+          816,
+          3184
+        ],
+        "target": [
+          0.44673848942351496,
+          0.7933942152257649
+        ],
+        "theta": [
+          1.36805677357011,
+          0.8688877579322292
+        ]
+      },
+      "replication": 13,
+      "smoothing": 1.0
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.148091510545292,
+          1.4807835492848054
+        ],
+        [
+          0.6752596868380765,
+          0.8915947940942957
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.20827943078913327,
+          0.4212318167749922
+        ],
+        "policy_value": [
+          -2.397969186443691,
+          -3.102271906873617
+        ],
+        "q": 0.6564992961051149,
+        "raw_success": true,
+        "state_counts": [
+          771,
+          3229
+        ],
+        "target": [
+          0.4362348011777399,
+          0.7986858734774137
+        ],
+        "theta": [
+          1.335327917527863,
+          0.7950350085257553
+        ]
+      },
+      "replication": 14,
+      "smoothing": 1.0
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.13132190776378,
+          1.3870200632641032
+        ],
+        [
+          0.6075650794615,
+          0.8539868368021111
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.22155688622754488,
+          0.4177974124329442
+        ],
+        "policy_value": [
+          -1.5958925797863226,
+          -2.230209856364886
+        ],
+        "q": 0.6479591836734694,
+        "raw_success": true,
+        "state_counts": [
+          833,
+          3167
+        ],
+        "target": [
+          0.4324362794678685,
+          0.79490631533326
+        ],
+        "theta": [
+          1.256616537811358,
+          0.7193535917254841
+        ]
+      },
+      "replication": 15,
+      "smoothing": 1.0
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.0686378060991337,
+          1.3311215222917532
+        ],
+        [
+          0.6350475299270086,
+          0.8303137145169608
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.23450789793438645,
+          0.4363407733417165
+        ],
+        "policy_value": [
+          -1.2518715398329272,
+          -1.872805800922717
+        ],
+        "q": 0.6431159420289855,
+        "raw_success": true,
+        "state_counts": [
+          821,
+          3179
+        ],
+        "target": [
+          0.4452170739045416,
+          0.7861214578415664
+        ],
+        "theta": [
+          1.1830296304806927,
+          0.7231298822178286
+        ]
+      },
+      "replication": 16,
+      "smoothing": 1.0
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.1353249926930875,
+          1.3980599029712641
+        ],
+        [
+          0.7049772483821769,
+          0.9462655796532725
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.22104018912529555,
+          0.45250158328055734
+        ],
+        "policy_value": [
+          -2.1902001677290914,
+          -2.906646893595008
+        ],
+        "q": 0.644806338028169,
+        "raw_success": true,
+        "state_counts": [
+          844,
+          3156
+        ],
+        "target": [
+          0.45642118074333343,
+          0.7808614536907277
+        ],
+        "theta": [
+          1.2596149176479206,
+          0.8349274606198975
+        ]
+      },
+      "replication": 17,
+      "smoothing": 1.0
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.0502644027377055,
+          1.3711703411709784
+        ],
+        [
+          0.605377274718931,
+          0.8811689448774439
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 2.220446049250313e-16,
+        "policy": [
+          0.23170731707317072,
+          0.43121859296482407
+        ],
+        "policy_value": [
+          -1.3400617008540199,
+          -1.9612018277555299
+        ],
+        "q": 0.6488584474885845,
+        "raw_success": true,
+        "state_counts": [
+          818,
+          3182
+        ],
+        "target": [
+          0.4424373338264619,
+          0.7917884645242381
+        ],
+        "theta": [
+          1.1986957472250923,
+          0.7211552353013028
+        ]
+      },
+      "replication": 18,
+      "smoothing": 1.0
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.1244126459120916,
+          1.45417267549724
+        ],
+        [
+          0.6825209317761258,
+          0.9447944865630539
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.21575757575757573,
+          0.4340987731991192
+        ],
+        "policy_value": [
+          -2.15032644727523,
+          -2.8494431005582737
+        ],
+        "q": 0.6453224341507721,
+        "raw_success": true,
+        "state_counts": [
+          823,
+          3177
+        ],
+        "target": [
+          0.4435348157427566,
+          0.7869742718574532
+        ],
+        "theta": [
+          1.2905627442088154,
+          0.7972911750049312
+        ]
+      },
+      "replication": 19,
+      "smoothing": 1.0
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.175286600852443,
+          1.4411736134737019
+        ],
+        [
+          0.6797985858645549,
+          0.8875313894121006
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.2126909518213866,
+          0.42911512844909605
+        ],
+        "policy_value": [
+          -2.189015936048254,
+          -2.890901001981529
+        ],
+        "q": 0.6415265788278055,
+        "raw_success": true,
+        "state_counts": [
+          849,
+          3151
+        ],
+        "target": [
+          0.43926090283468433,
+          0.7856640721714897
+        ],
+        "theta": [
+          1.308780681119186,
+          0.7918397958193271
+        ]
+      },
+      "replication": 20,
+      "smoothing": 1.0
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        false
+      ],
+      "interval": [
+        [
+          1.2833465425941175,
+          1.5484592338856493
+        ],
+        [
+          0.8032243628190584,
+          0.9919816768594206
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.20023696682464456,
+          0.43765822784810127
+        ],
+        "policy_value": [
+          -3.0293376543432595,
+          -3.8112744590999434
+        ],
+        "q": 0.6474820143884892,
+        "raw_success": true,
+        "state_counts": [
+          842,
+          3158
+        ],
+        "target": [
+          0.4460834144592633,
+          0.786051777479132
+        ],
+        "theta": [
+          1.3848139759494562,
+          0.8805474351543019
+        ]
+      },
+      "replication": 21,
+      "smoothing": 1.0
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.2567452274536288,
+          1.4876341161331772
+        ],
+        [
+          0.7502476852060627,
+          0.9376883324370672
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 0.0,
+        "policy": [
+          0.2046783625730994,
+          0.43061289298189903
+        ],
+        "policy_value": [
+          -2.6149458642265904,
+          -3.3587156066391533
+        ],
+        "q": 0.6403985507246377,
+        "raw_success": true,
+        "state_counts": [
+          853,
+          3147
+        ],
+        "target": [
+          0.43989592915615744,
+          0.7836497066711415
+        ],
+        "theta": [
+          1.3573068242466384,
+          0.8318919960270238
+        ]
+      },
+      "replication": 22,
+      "smoothing": 1.0
+    },
+    {
+      "M": 160,
+      "accepted": true,
+      "bootstrap_accepted": 39,
+      "bootstrap_attempted": 39,
+      "bootstrap_rejected_ids": [],
+      "covered": [
+        true,
+        true
+      ],
+      "interval": [
+        [
+          1.0656501497463269,
+          1.3341913429633812
+        ],
+        [
+          0.6374770234983111,
+          0.8428032850702927
+        ]
+      ],
+      "method": "CCP",
+      "point": {
+        "bellman_residual": 4.440892098500626e-16,
+        "policy": [
+          0.22998729351969507,
+          0.4339446689462232
+        ],
+        "policy_value": [
+          -1.5560034347633056,
+          -2.1908964079981743
+        ],
+        "q": 0.6605504587155964,
+        "raw_success": true,
+        "state_counts": [
+          785,
+          3215
+        ],
+        "target": [
+          0.4463002039251817,
+          0.7990981167564442
+        ],
+        "theta": [
+          1.2083829548034888,
+          0.7443351601512727
+        ]
+      },
+      "replication": 23,
+      "smoothing": 1.0
+    }
+  ],
+  "seed": 20262224,
+  "summary": [
+    {
+      "M": 40,
+      "RMSE": [
+        0.2259245571405663,
+        0.17438877706897263
+      ],
+      "accepted": 24,
+      "attempted": 24,
+      "bias": [
+        0.04176215962162266,
+        0.04639102566829478
+      ],
+      "bootstrap_rejections": 0,
+      "coverage": [
+        0.8333333333333334,
+        0.875
+      ],
+      "coverage_MCSE": [
+        0.07607257743127306,
+        0.06750771560841522
+      ],
+      "method": "CCP",
+      "operational_coverage": [
+        0.8333333333333334,
+        0.875
+      ],
+      "rejected_ids": [],
+      "smoothing": 0.25
+    },
+    {
+      "M": 40,
+      "RMSE": [
+        0.22378379250375055,
+        0.17262018475737448
+      ],
+      "accepted": 24,
+      "attempted": 24,
+      "bias": [
+        0.03722205047700888,
+        0.043133699428688055
+      ],
+      "bootstrap_rejections": 0,
+      "coverage": [
+        0.8333333333333334,
+        0.8333333333333334
+      ],
+      "coverage_MCSE": [
+        0.07607257743127306,
+        0.07607257743127306
+      ],
+      "method": "CCP",
+      "operational_coverage": [
+        0.8333333333333334,
+        0.8333333333333334
+      ],
+      "rejected_ids": [],
+      "smoothing": 0.5
+    },
+    {
+      "M": 40,
+      "RMSE": [
+        0.21981797782821935,
+        0.1692889073329283
+      ],
+      "accepted": 24,
+      "attempted": 24,
+      "bias": [
+        0.028251084112458802,
+        0.03669690014733773
+      ],
+      "bootstrap_rejections": 0,
+      "coverage": [
+        0.8333333333333334,
+        0.7916666666666666
+      ],
+      "coverage_MCSE": [
+        0.07607257743127306,
+        0.08289816934939807
+      ],
+      "method": "CCP",
+      "operational_coverage": [
+        0.8333333333333334,
+        0.7916666666666666
+      ],
+      "rejected_ids": [],
+      "smoothing": 1.0
+    },
+    {
+      "M": 160,
+      "RMSE": [
+        0.07627879286763982,
+        0.06387510055127253
+      ],
+      "accepted": 24,
+      "attempted": 24,
+      "bias": [
+        -0.020476390632271357,
+        -0.009494506470523523
+      ],
+      "bootstrap_rejections": 0,
+      "coverage": [
+        0.9583333333333334,
+        0.9583333333333334
+      ],
+      "coverage_MCSE": [
+        0.04078937543219002,
+        0.04078937543219002
+      ],
+      "method": "CCP",
+      "operational_coverage": [
+        0.9583333333333334,
+        0.9583333333333334
+      ],
+      "rejected_ids": [],
+      "smoothing": 0.25
+    },
+    {
+      "M": 160,
+      "RMSE": [
+        0.07648523789327742,
+        0.06394347791836773
+      ],
+      "accepted": 24,
+      "attempted": 24,
+      "bias": [
+        -0.021497803565939888,
+        -0.010225381321940064
+      ],
+      "bootstrap_rejections": 0,
+      "coverage": [
+        1.0,
+        0.9583333333333334
+      ],
+      "coverage_MCSE": [
+        0.0,
+        0.04078937543219002
+      ],
+      "method": "CCP",
+      "operational_coverage": [
+        1.0,
+        0.9583333333333334
+      ],
+      "rejected_ids": [],
+      "smoothing": 0.5
+    },
+    {
+      "M": 160,
+      "RMSE": [
+        0.07693631118424227,
+        0.06410478329021425
+      ],
+      "accepted": 24,
+      "attempted": 24,
+      "bias": [
+        -0.02353508064212484,
+        -0.011683173266295421
+      ],
+      "bootstrap_rejections": 0,
+      "coverage": [
+        0.9583333333333334,
+        0.875
+      ],
+      "coverage_MCSE": [
+        0.04078937543219002,
+        0.06750771560841522
+      ],
+      "method": "CCP",
+      "operational_coverage": [
+        0.9583333333333334,
+        0.875
+      ],
+      "rejected_ids": [],
+      "smoothing": 1.0
+    }
+  ],
+  "transition_probability": 0.65,
+  "truth": [
+    1.3,
+    0.8
+  ]
+}

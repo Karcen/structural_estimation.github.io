@@ -1,0 +1,52 @@
+The resulting continuation values price the human-capital increments created by each action.
+
+Under the stated positive coefficients, an additional year at school raises later market wage offers. A year at work builds experience in the sector where it is accumulated. The structural model\idx{structural model} takes these wage-offer coefficients as given and traces the returns through a lifecycle investment problem.
+
+\citet{BenPorath1967} proposed treating human capital as a stock that individuals invest
+in during the early part of their careers. Investment requires time, which is the
+opportunity cost of market work. The optimal investment trajectory front-loads schooling
+when the horizon over which returns can be collected is long, and tapers off as the agent
+approaches retirement. Whether it generates a concave earnings profile or a steeper profile for more educated workers depends on the technology and optimal investment path; those features are empirical and model restrictions, not automatic implications.
+
+The Keane--Wolpin wage equation \eqref{eq:ch17-wage-wc} implements the Ben--Porath logic
+directly. The concavity of experience $\bigl(\alpha^{wc}_2 > 0$, $\alpha^{wc}_3 > 0\bigr)$
+produces a hump-shaped log-wage profile. The schooling coefficient $\alpha^{wc}_1$ measures
+the return to a year of schooling for a worker employed in the white-collar sector.
+
+Estimating $\alpha^{wc}_1$ by regressing observed log wages on schooling faces a classic self-selection problem: wages are recorded only for individuals who chose the white-collar sector, and those workers are not a random draw from the population. Because individuals sort across sectors on comparative advantage and non-pecuniary tastes, the selection effect on the OLS schooling coefficient depends on the joint wage and taste distribution, sector-specific returns, permanent unobserved types, and dynamic continuation incentives. The structural model accounts for these mechanisms by placing the endogenous sorting rule directly inside the joint likelihood.
+
+\citet{Roy1951} analyzed a two-sector model in which workers choose the sector where they
+have the highest earnings. If potential wages in the two sectors are correlated imperfectly,
+workers with high earnings in one sector may or may not have high earnings in the other.
+The observed wage in a sector reflects both the population distribution of wages and the
+selection rule.
+
+In the Keane--Wolpin setting, the Roy logic extends to five alternatives. The observed wage
+for a white-collar worker at state $x_t$ satisfies:
+\begin{equation}
+ \begin{aligned}
+  &\E[\log w^{wc}_t \mid a_t = wc,\; x_t]\\
+  &=\alpha^{wc}_0 + \alpha^{wc}_1 s_t + \alpha^{wc}_2 e^{wc}_t
+      - \alpha^{wc}_3 (e^{wc}_t)^2\\
+  &\quad+\underbrace{\E[\varepsilon^{wc}_t \mid a_t = wc,\; x_t]}_{\text{selected wage shock}}.
+ \end{aligned}
+  \label{eq:ch17-selection-bias}
+\end{equation}
+where $\E[\varepsilon^{wc}_t \mid a_t = wc,\; x_t] \neq 0$ because the choice
+$a_t = wc$ depends on $\varepsilon^{wc}_t$. A reduced-form regression on white-collar
+workers recovers $\alpha^{wc}_1$ only if the selection term is appropriately controlled or orthogonal to residualized schooling under the stated covariates.
+
+The model estimates $\alpha^{wc}_1$ jointly with the parameters governing the selection rule. The likelihood of observing a white-collar wage
+$w^{wc}_t$ at state $x_t$ integrates over the joint distribution of
+$(\varepsilon^{wc}_t, \varepsilon^{bc}_t, \varepsilon^{m}_t, \varepsilon^{sc}_t,
+\varepsilon^{h}_t)$ conditional on white-collar being the optimal choice:
+\[
+  f(\log w^{wc}_t \mid a_t = wc,\; x_t;\; \theta)
+    = \frac{f(\log w^{wc}_t,\; a_t = wc \mid x_t;\; \theta)}
+           {p(a_t = wc \mid x_t;\; \theta)}.
+\]
+Because the model parameterizes both the wage equation and the choice probabilities, the
+selection term in \eqref{eq:ch17-selection-bias} is accounted for in the joint likelihood.
+Under the maintained wage technology, type distribution, selection rule, and initial-state assumptions, $\hat\alpha^{wc}_1$ estimates the sector-specific effect of an extra year of schooling on the log wage offer. The joint likelihood uses those restrictions to account for selection; observed wage and choice histories supply model-fit checks.
+
+Offers to non-workers are predictions obtained by extrapolating the maintained wage technology and choice rule. Their interpretation rests on those restrictions, while the observed selected wages supply the direct empirical fit.

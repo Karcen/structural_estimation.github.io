@@ -1,0 +1,87 @@
+\section{Chapter 24: Sequence-space methods and HANK}\label{answers:ch24}
+\begin{referenceanswer}{24.1}
+For an announced transfer path, positive lifetime resources, and interior unrestricted saving and borrowing at the stated unit return, the lifetime resource constraint is $c_0+c_1=x+y+T_0+T_1$. Eliminate saving from the two dated budgets. Since transfers are announced before the initial decision, both enter the same lifetime resource total. Differentiating the log objective with respect to the interior saving choice gives $-\frac1{c_0}+\frac\beta{c_1}=0$. Multiplying by the positive product of the consumptions yields the intertemporal allocation rule.
+
+Interior optimality gives $c_1=\beta c_0$. Therefore
+\[
+\begin{pmatrix}c_0\\c_1\end{pmatrix}
+=\frac{x+y+T_0+T_1}{1+\beta}
+\begin{pmatrix}1\\\beta\end{pmatrix},\qquad
+J=\frac1{1+\beta}\begin{pmatrix}1&1\\\beta&\beta\end{pmatrix}.
+\]
+Each transfer column sums to one because the unit return makes a unit transferred at either date worth one lifetime resource unit. The two columns are identical, so a reallocation $(dT_0,dT_1)=(a,-a)$ leaves both consumptions unchanged under the stated unrestricted credit market and announcement convention. The Jacobian therefore describes an announced resource experiment.
+
+The upper-right element is positive because the transfer at date one is announced before date-zero saving; the household borrows more or saves less today. If the transfer is an unanticipated innovation revealed only at date one, its effect on date-zero consumption is zero. A binding borrowing limit can also change this derivative.
+\end{referenceanswer}
+\begin{referenceanswer}{24.2}
+For two dates define the shift matrix $L=\left(\begin{smallmatrix}0&0\\1&0\end{smallmatrix}\right)$. The recursion is equivalently $J=F+LJL^{\mathsf T}$. Since $L^2=0$, substitute once to obtain $J=F+LFL^{\mathsf T}$. Direct multiplication places $a$ only in the lower-right entry of the shifted term. This matrix calculation makes the boundary convention explicit.
+
+Using zero values for negative indices gives $J_{00}=a$, $J_{01}=b$, $J_{10}=c$, and $J_{11}=d+a$. Thus $J=\left(\begin{smallmatrix}a&b\\c&d+a\end{smallmatrix}\right)$. The lower-right entry includes the shifted date-zero response $a$. The auxiliary matrix isolates the first decision's immediate and distributional legacy; repeated dated decisions add shifted copies. The complete aggregate response adds the shifted contributions through the stated recursion.
+\end{referenceanswer}
+\begin{referenceanswer}{24.3}
+For $\det(I-\lambda M)\ne0$, the finite linear response and derivative are defined by the solve. For the worked matrix, the unscaled equilibrium system is
+\[
+ \begin{pmatrix}0.6&-0.1\\-0.2&0.7\end{pmatrix}
+ \begin{pmatrix}\delta Y_0\\\delta Y_1\end{pmatrix}
+ =\begin{pmatrix}0\\1\end{pmatrix}.
+\]
+Its determinant is $0.6(0.7)-0.1(0.2)$. The inverse has second column proportional to $(0.1,0.6)^{\mathsf T}$. These entries determine the response to the second-date autonomous input.
+
+At $\lambda=1$, the determinant is $0.4$. Multiplication by the second column of $(I-M)^{-1}$ gives $\delta Y=(0.25,1.5)^{\mathsf T}$. If $Y(\lambda)=[I-\lambda M]^{-1}d$, differentiation of $(I-\lambda M)Y=d$ gives
+\[
+Y_\lambda=[I-\lambda M]^{-1}MY.
+\]
+The differentiated equation before inversion is $(I-\lambda M)Y_\lambda-MY=0$, with the autonomous input held fixed. Thus the same equilibrium matrix solves both the level response and its parameter sensitivity. A residual in either solve is amplified by the inverse's norm; this numerical sensitivity is distinct from whether the successive-feedback expansion converges.
+
+The solve therefore determines a locally smooth response on the nonsingular domain. A spectral radius below one additionally guarantees convergence of the successive-feedback series.
+\end{referenceanswer}
+\begin{referenceanswer}{24.4}
+Since $R_0=\frac{1+i_{-1}}{\Pi_0}$, $dR_0=-\overline R_0\,\frac{d\Pi_0}{\overline\Pi_0}$. At fixed inherited nominal interest, differentiate the reciprocal inflation term:
+\[
+ dR_0=-\frac{1+i_{-1}}{\overline\Pi_0^{,2}}d\Pi_0.
+\]
+Replace the numerator divided by one inflation factor with the baseline gross real return. In the public budget, all prescribed quantities other than debt service and the residual transfer have zero differential.
+
+Differentiating $B_1=R_0B_0+G_0+\mathcal T_0-\mathrm{Tax}_0$ under the stated fixed quantities gives $0=B_0dR_0+d\mathcal T_0$. Therefore $d\mathcal T_0=\overline R_0B_0\,\frac{d\Pi_0}{\overline\Pi_0}$. Positive surprise inflation reduces real debt service and permits higher transfers in this closure. Households also receive lower returns on their inherited nominal claims. A return-only derivative fixes transfers and omits the required fiscal response; the complete response includes both return and transfer Jacobians, with an explicit incidence rule for the transfer.
+\end{referenceanswer}
+
+\begin{referenceanswer}{24.5}
+The matrix is $L=\left(\begin{smallmatrix}0&0&0\\1&0&0\\0&1&0\end{smallmatrix}\right)$. Its first row gives the fixed date-zero perturbation and its later rows shift future unknown stocks to the dates at which production uses them. Firm prices obey $\delta r=r_KLk+(\bar r+\delta)z$ and $\delta w=w_KLk+\bar wz$ for the stated log productivity input. Household next assets obey $k=J^r\delta r+J^w\delta w$. The desired-asset vector has rows for dates $1,2,3$, and each price vector has rows for dates $0,1,2$. Thus $J^r$ and $J^w$ multiply price changes, while $L$ first converts future capital unknowns into the inherited capital used by firms. The intermediate equation is
+\[
+ k=(r_KJ^r+w_KJ^w)Lk
+    +[J^r(\bar r+\delta)+J^w\bar w]z.
+\]
+The order of multiplication follows these row and column dates.
+
+Substitute both price equations, collect the terms multiplying $k$ on the left, and obtain \eqref{eq:24-rev-capital-closure}.
+
+Replacing $L$ by the identity makes date-zero prices respond to $\delta K_1$, which is an asset choice made during date zero and installed for next production. It lets current saving affect the current productive stock and shifts every price feedback one date. It can also obscure the fact that the complete capital response begins with a separate zero for $K_0$. The correct Jacobian rows and price columns should therefore be labeled by economic dates before matrices are multiplied. A small residual of the wrongly shifted system would solve that different timing convention accurately.
+\end{referenceanswer}
+\begin{referenceanswer}{24.6}
+Substitute $J_{t-1,s-1}=F_{t-1,s-1}+J_{t-2,s-2}$ repeatedly until one index becomes negative. The terminal shifted term is zero by convention, leaving $J_{ts}=\sum_{k=0}^{\min(t,s)}F_{t-k,s-k}$. For example, $J_{11}=F_{11}+F_{00}$, and $J_{02}=F_{02}$. These cases check that a routine adds shifted earlier responses only where both indices permit them.
+
+An entrywise derivative of a stochastic transition follows from $Q(\epsilon)\boldsymbol1=\boldsymbol1$ for every nearby feasible perturbation. Subtract the baseline equality, divide by $\epsilon$, and take the derivative. This gives the zero-row-sum restriction on the transition derivative before any population is propagated. Holding the initial population fixed makes the initial mass derivative zero.
+
+For mass, row stochasticity gives $\delta Q_t\boldsymbol1=0$. The initial derivative mass is zero. If date-$t$ mass sums to zero, then $\boldsymbol1^{\mathsf T}\overline Q^{\mathsf T}\delta d_t=\boldsymbol1^{\mathsf T}\delta d_t=0$, and the new forcing has sum $\boldsymbol1^{\mathsf T}(\delta Q_t)^{\mathsf T}\overline d=0$. Induction proves zero mass at every date. A direct-column implementation and a fake-news implementation using identical timing and continuation should satisfy these identities and produce matching Jacobians within their stated approximation error. The first identity checks response reconstruction and the second checks population accounting.
+\end{referenceanswer}
+\begin{referenceanswer}{24.7}
+The aggregate household budget is $C+B'=RB+(1-\tau)wN+D+\mathcal T$. The public budget is $B'=RB+G+\mathcal T-\tau wN$. Substitute the second into the first and cancel inherited debt service, transfers, and the common tax term. The remainder is $C+G=wN+D$. With $D=Y-wN-\mathcal A$, this becomes $C+G+\mathcal A=Y$. Every cancellation uses the same bond and tax convention in the two budgets.
+
+Since $R_0=\frac{1+i_{-1}}{\Pi_0}$ and the nominal rate is fixed, $dR_0=-\bar R_0\frac{d\Pi_0}{\bar\Pi_0}$. Fixed next debt, purchases, and tax revenue imply $0=B_0dR_0+d\mathcal T_0$, so $d\mathcal T_0=\bar R_0B_0\frac{d\Pi_0}{\bar\Pi_0}$. The lower real debt payoff permits higher transfers under this closure. Households holding inherited nominal assets lose real resources through the return change and receive transfers according to the incidence rule. For fixed initial household weights $\mu_i$ and inherited assets $a_i$, the direct date-zero cash-flow change for household $i$ is $a_i\,dR_0+d\mathcal T_{i,0}$. Summing gives $B_0dR_0+d\mathcal T_0=0$ under this fiscal closure. Weighting these household changes by their local consumption responses generally gives a different sum when asset positions, transfer allocations, and marginal propensities differ. Incidence determines that direct consumption component.
+
+The aggregate consumption effect depends on which households receive the transfer and their marginal propensities, in addition to the return and substitution responses.
+\end{referenceanswer}
+\begin{referenceanswer}{24.8}
+For independent scalar innovations with variance $v>0$ and response bound $|\psi_h|\leq C\rho^h$, $0<\rho<1$, the innovation contribution to contemporaneous variance is $v\sum_{h\geq0}\psi_h^2$. Write the observable's innovation component as $\sum_{h\geq0}\psi_h\varepsilon_{t-h}$. Independence makes all cross-date covariance terms zero. The geometric response restriction makes the sum of squared coefficients finite, so the partial sums converge in mean square and their variances converge to $v\sum_{h\geq0}\psi_h^2$. This supplies the variance formula to which the truncation bound is applied.
+
+Omitting responses after $H$ loses the nonnegative amount $v\sum_{h=H+1}^\infty\psi_h^2$. The assumed bound gives
+\[
+ 0\leq v\sum_{h>H}\psi_h^2\leq vC^2\sum_{h>H}\rho^{2h}
+ =\frac{vC^2\rho^{2(H+1)}}{1-\rho^2}.
+\]
+The geometric denominator can be important when persistence is high. The result bounds a variance component under the stated scalar independent-innovation model; covariances and equilibrium Jacobian truncation have their own corresponding errors.
+
+A late response can be small in each plotted period and contribute over many future dates. An estimator using covariances or a likelihood can adjust a shock's persistence or variance to compensate for the missing propagation. A small policy effect can also be comparable to the accumulated truncation error. Extend the household and equilibrium response horizons, recompute the inference criterion and policy statistic, and compare them with the required accuracy. The recomputed criterion and policy statistic assess accuracy over the full response tail.
+\end{referenceanswer}
+
+\answerexerciseslink{24}

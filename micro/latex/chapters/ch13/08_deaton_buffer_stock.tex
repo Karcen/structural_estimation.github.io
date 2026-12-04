@@ -1,0 +1,102 @@
+\section{The Deaton buffer-stock calculation}
+\label{sec:ch16-deaton}
+\label{sec:ch16-investigation-established}
+
+Income arrives, consumption uses part of the household's resources, and saving protects later consumption when borrowing is constrained. The model of \citet{Deaton1991} isolates this continuous-control problem. With the discrete participation action removed, DC-EGM reduces to EGM with one continuous control.\footnote{The computation follows the course implementation supplied by \citet{IskhakovEtAl2017}; Appendix~\ref{app:reproducibility} records the original filename.}
+
+A household lives for $T = 25$ periods and enters period $t$ with wealth $w_t$. It chooses consumption $c_t$ and carries savings $w_t - c_t$ into the next period. Assets earn interest at rate $r$, and labor income arrives at the start of each period. Income is lognormal:
+
+\begin{equation}
+y_t = \exp\left( \underbrace{\iota_0 + \iota_1 \, \mathrm{age}_t - \iota_2 \, \mathrm{age}_t^2}_{\text{deterministic log income}} + \underbrace{\varepsilon_t}_{\text{income innovation}} \right),
+\qquad \varepsilon_t \sim \mathcal{N}(0, \sigma^2),
+\label{eq:deaton-income}
+\end{equation}
+
+with $\iota_0 = 0.75$, $\iota_1 = 0.04$, $\iota_2 = 0.0004$, and $\sigma = 0.25$, so that income follows a hump-shaped age profile around a multiplicative shock. Wealth evolves as
+
+\begin{equation}
+w_{t+1} = \underbrace{(1+r)(w_t - c_t)}_{\text{accumulated saving}} + \underbrace{y_{t+1}}_{\text{new income}},
+\label{eq:deaton-budget}
+\end{equation}
+
+subject to the borrowing constraint $c_t \le w_t$, which forces savings to stay nonnegative. Utility is CRRA with coefficient $\theta$ (the calibration uses $\theta = 1$, log utility):
+
+\begin{equation}
+u(c)=\begin{cases}\frac{c^{1-\theta}-1}{1-\theta},&\theta\ne1,\\ \log c,&\theta=1,\end{cases}
+\label{eq:deaton-utility}
+\end{equation}
+
+and the household discounts the future at $\beta = 0.95$. The terminal condition is $c_T = w_T$: nothing is left after the last period.
+
+The Bellman equation is
+
+\begin{equation}
+V_t(w_t) = \max_{0 \le c_t \le w_t} \left\{
+ \begin{aligned}
+ &\underbrace{u(c_t)}_{\text{current consumption utility}}\\
+ &\quad+\underbrace{\beta \, \E_t\left[ V_{t+1}\bigl( (1+r)(w_t - c_t) + y_{t+1} \bigr) \right]}_{\text{continuation}}
+ \end{aligned}\right\},
+\label{eq:deaton-bellman}
+\end{equation}
+
+with $V_{T+1}\equiv0$. The finite-horizon solution is obtained by backward induction. The numerical implementation represents the finite-horizon problem with a positive consumption floor, finite quadrature, and interpolation. Check quadrature and extrapolation accuracy, especially near zero consumption and beyond the wealth grid.
+
+When income is low, the borrowing constraint prevents the household from borrowing against future income, so it must cut consumption to the available cash on hand.
+
+The DC-EGM loop carries one Euler equation per discrete action, with the discrete choice integrated out through the choice probabilities. With a single action the loop collapses to the endogenous grid method. For an interior optimum the first-order condition of \eqref{eq:deaton-bellman} is
+
+\begin{equation}
+\underbrace{u'(c_t)}_{\text{current marginal utility}} = \underbrace{\beta (1+r) \, \E_t\left[ u'\bigl( c_{t+1}(w_{t+1}) \bigr) \right]}_{\text{discounted marginal return}}.
+\label{eq:deaton-euler}
+\end{equation}
+
+The Euler equation follows from two derivatives of the same Bellman problem. At a smooth interior saving optimum, the consumption first-order condition and the envelope condition are
+\[
+\begin{aligned}
+ 0&=u'(c_t)-\beta(1+r)\E_t[V_{t+1,w}(w_{t+1})],\\
+ V_{t,w}(w_t)&=\beta(1+r)\E_t[V_{t+1,w}(w_{t+1})]
+             =u'(c_t).
+\end{aligned}
+\]
+For a binding zero-saving constraint, the value is $u(w_t)+\beta\E_t[V_{t+1}(y_{t+1})]$, whose wealth derivative is also $u'(w_t)$ at a differentiable point. Substituting the next-period envelope derivative into the first line gives \eqref{eq:deaton-euler}. Equivalently, write the objective as a function of saving $s\geq0$:
+\[
+ F_t(s;w)=u(w-s)+\beta\E_t[V_{t+1}((1+r)s+y_{t+1})].
+\]
+The lower-bound condition $F_{t,s}(0;w)\leq0$ gives
+\[
+ \underbrace{u'(w)}_{\text{current marginal utility}}
+ \geq\underbrace{\beta(1+r)\E_t[u'(c_{t+1}(y_{t+1}))]}_{\text{marginal saving return}}.
+\]
+Saving is zero when this inequality holds; an interior saving choice uses equality. For CRRA utility, $u'(c)=c^{-\theta}$, including $u'(c)=\frac{1}{c}$ at $\theta=1$. At a fixed saving point $s$, Euler inversion is therefore
+\[
+ c_t(s)=\left[\beta(1+r)\E_t\left\{
+ c_{t+1}((1+r)s+y_{t+1})^{-\theta}\right\}\right]^{-\frac{1}{\theta}},
+ \qquad w_t(s)=s+c_t(s).
+\]
+The second identity is the current resource constraint, so the endogenous grid is recovered after marginal utility is inverted.
+
+The EGM inverts this condition. Fix a grid of savings $s = w_t - c_t$; wealth will be recovered on the endogenous grid. For each savings point, compute next-period wealth from \eqref{eq:deaton-budget}, evaluate next period's policy $c_{t+1}(\cdot)$ at those points, form the right-hand side of \eqref{eq:deaton-euler} by Gauss-Legendre quadrature over $\varepsilon_{t+1}$, and invert marginal utility to obtain $c_t$. Each savings point then yields a point on the endogenous wealth grid, $w_t = s + c_t$. The corner $c_t = w_t$ (zero savings) is added at the origin, which makes the borrowing constraint exact at low wealth. Proceeding backward from $c_T(w) = w$ delivers all policy functions in one pass, without a root finder and without a fixed-point iteration in the value space.
+
+Under the Deaton specification's concave utility, affine resource law, and convex saving set, the conditional value is concave and its endogenous grid is monotone. The retirement model of Chapter~\ref{ch:lifecycle-career}, which has a work-or-retire choice, restores the envelope step.
+
+Figure~\ref{fig:ch16-deaton-policy} shows the consumption rules by age from the Python implementation. Young households consume a small share of wealth and save against the hump in income; the policy flattens toward the $45^\circ$ line as the horizon shortens. Panel (b) shows the value functions, which inherit the concavity of the utility function. The Euler equation \eqref{eq:deaton-euler} is re-evaluated on the endogenous grid, where it holds to quadrature accuracy. An independent value-function-iteration solver on a log-spaced wealth grid, with each consumption optimum found by a scalar root of \eqref{eq:deaton-euler}, reproduces the EGM policy to within grid interpolation error. With $\sigma = 0$ and $\beta(1+r) = 1$, the code also recovers the closed-form annuity. Consumption equals the present value of wealth and future income divided by the annuity factor, and simulated paths are flat.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../results/ch16/deaton_policy.pdf}
+\caption{\textbf{Simulated data.} Deaton model solved by EGM. Panel (a): consumption rules. Panel (b): value functions. All 25 model periods are shown, progressing from light (period 1, age 20) to dark (period 25, age 44); line styles identify periods 1, 10, 20 and 25. In the terminal period all resources are consumed.}
+\label{fig:ch16-deaton-policy}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../results/ch16/deaton_sims.pdf}
+\caption{\textbf{Simulated data.} Ten simulated histories from the Deaton model. Panel (a): consumption paths. Panel (b): wealth paths. Consumption tracks income late in life, when the remaining horizon no longer rewards large asset positions.}
+\label{fig:ch16-deaton-sims}
+\end{figure}
+
+The finite-state bus problem in Chapters~\ref{ch:rust-bus} and~\ref{ch:rust-full} and the continuous-control saving problem use different numerical representations. The Rust model has a discrete state (mileage on a ninety-point grid) and a discrete action (keep or replace), so its Bellman operator is a finite matrix map. Its fixed point can be found by successive approximation, Newton--Kantorovich steps, or the constrained formulations of Chapter~\ref{ch:rust-full}. The Deaton model has a continuous state and a continuous action, so its solution is a pair of functions, and the numerical work moves from matrix algebra to interpolation and quadrature. The two problems share a Bellman equation and a policy function; the finite-horizon Deaton example uses backward induction and stationary Rust uses a contraction argument, and they use distinct timing, state representations, and numerical operations.
+
+\subsection*{Connection to the literature}
+
+\citet{Deaton1991} states the buffer-stock problem and its precautionary logic. \citet{Carroll2006} introduces the endogenous grid method in the form used here. \citet{IskhakovEtAl2017} place the method inside the DC-EGM framework and supply the implementation translated for this section.

@@ -1,0 +1,231 @@
+\chapter{Reproducible structural macroeconomics}\label{ch:28}\chaptercode{28}
+
+\lettrine{T}{wo} researchers can begin from the exact same model label and parameter table yet obtain starkly different fiscal multipliers simply because one fixes capital prior to a spending shock while the other lets productive capital adjust on impact. Reconstructing the decision calendar pinpoints such timing disagreements long before checking optimizers or simulations, ensuring that a reproducible study keeps an unbroken chain from economic premises to reported numbers.
+
+Calibrated allocations, simulated-data estimates, historical forecasts, and policy counterfactuals each begin from different inputs and support different conclusions. For every exhibit, the research record tracks those inputs through the exact computational pipeline producing the reported statistic, enabling another researcher to reconstruct the calculation and trace any discrepancy to the underlying premise or numerical tolerance that changed.
+
+\begin{learningobjectives}
+Define a reconstructible policy result; retain data and measurement choices; translate timing, frequency, and shock units when porting a model to Python; organize nested numerical calculations and random streams; compare results with economically justified tolerances; and trace a discrepancy to its earliest economic or computational source.
+\end{learningobjectives}
+
+\section{The result and its dependency structure}
+
+Evaluating a twelve-quarter cumulative multiplier after an unanticipated innovation requires fixing the initial state, shock normalization, announcement date, financing rule, and equilibrium selection, then expressing output and purchases in common goods units before taking their summed ratio. Moving to a different spending rule alters agents' expectations and defines a distinct intervention requiring a fresh equilibrium solution.
+
+For likelihood estimation, the result includes the observation law and sample. A statement that two parameters are estimated from output growth needs the dates, transformation, mean treatment, measurement noise, fixed coefficients, initial state law, and parameter support. The likelihood is a function of all these objects.
+
+A dependency graph records how the objects fit together. An observed-data branch begins with a source snapshot, transforms it into measurements, solves a candidate equilibrium, evaluates a criterion, estimates parameters, calculates diagnostics, and evaluates the policy report. A simulated-recovery branch begins with generating parameters and random inputs. A calibration branch begins with maintained parameter values. A source-reported historical finding begins with the cited paper and its actual sample and design.
+
+Retain intermediate objects with economic content. A state-space calculation benefits from transformed observations, measurement matrices, candidate parameters, initial covariance, innovation sequence, and likelihood. An incomplete-market calculation benefits from asset grids, policies, transition operators, distributions, prices, and market residuals. A transition calculation needs initial and terminal equilibria, announced exogenous paths, chosen endogenous paths, and equation residuals.
+
+The dependency graph determines which results a changed input requires the researcher to recompute. Changing household patience alters saving policies at trial prices, stationary distributions, market-clearing capital, and the figures using those equilibria. The raw GDP file is an independent input and stays available. Changing the GDP snapshot alters measured growth and its dependent estimates; it does not alter a separately calibrated analytic Bellman benchmark, and changing a figure's color alters only presentation.
+
+A useful result record states the status of every stage. A completed estimate needs a valid economic solve, a finite criterion, an admissible parameter vector, and the declared optimizer diagnostics. A policy figure also needs completed baseline and reform calculations under the same design. A failed new solve retains its failed status and diagnostics. Each existing figure remains linked to the configuration that successfully produced it.
+
+Link each printed number to the unrounded stored quantity and generate its table from that same result. Link sample and unit descriptions to the experiment's metadata. When a calculation changes, follow those links into prose, figures, answers, notebooks, and readers.
+
+\section{Snapshots, dates, and observation definitions}
+
+Record an observed series with its provider, identifier, units, frequency, seasonal adjustment, and saved values. For a revision-sensitive macroeconomic record, rerun the original snapshot first and analyze a new vintage as a separate input. Compare the resulting estimates. Preserving both records identifies the movement due to new measurements separately from movement due to changed code.
+
+The GDP laboratory uses revised historical observations in a BEA/FRED snapshot downloaded on October 2, 2026, defining a retrospective teaching extract. It contains ninety-three quarterly levels from 1984Q4 through 2007Q4. Taking consecutive log differences produces ninety-two growth observations. The first sixty-eight define the training sample, including its mean. The final twenty-four are held out. The sample dates and split identify the observations entering the retained retrospective estimate and forecast assessment.
+
+Date alignment is an economic operation. If a stock recorded at the end of quarter $t-1$ enters production during $t$, joining it to output by an identical date label can create a one-period timing shift. The script should define the economic event associated with each date before merging arrays. A missing observation must retain its date so another series is not shifted upward to fill its row. A state-space filter can process a missing entry through a reduced measurement equation when that is the maintained observation model.
+
+Growth transformations also change the sample. If output levels are $Y_t>0$, quarterly log growth is $g_t=\log Y_t-\log Y_{t-1}$. The first available level contributes to the first growth observation and has no growth of its own. Multiplication by four annualizes that quarterly log rate. A four-quarter difference sums four consecutive quarterly rates and creates overlapping observations. These transformations have different serial dependence and likelihood implications. Their definitions belong before interpretation of a persistence estimate.
+
+A training-only centering operation preserves the information split. Let $\bar g_{\mathrm{train}}$ be the mean of the training growth observations and let the structural measurement be $g_t-\bar g_{\mathrm{train}}$. Apply that same mean to holdout observations. Recomputing the mean using the holdout would let future outcomes affect the estimator's preprocessing. For a simulated-recovery experiment, centering likewise needs to match the declared generating and estimating specifications.
+
+A simple Python audit can verify transformation logic without estimating a model. Construct a positive deterministic sequence whose log grows by a known constant. Its log differences should equal that constant to floating-point precision and have one fewer entry. Insert a missing level and verify the chosen missing-data rule. This calculation checks the transform's algebra and date mapping. The measurement equation and source metadata establish the mapping from the series to the economic variable.
+
+Checksums identify exact file contents. The source's units, coverage, and revision meaning come from metadata and documentation. The checksum records file identity, and metadata establish its conceptual match to the model variable. Mapping a preserved total-hours series into hours per person requires the population denominator. The measurement equation supplies the conceptual mapping.
+
+The optional data-refresh command saves a newly retrieved snapshot and changes the evidence version. A routine reproduction uses the retained snapshot and requires no refresh. Source availability and network conditions should not silently select a different sample. If acquisition fails, the record should identify that failure and the retained input actually used. The reproducible statement concerns the declared input, so the report can distinguish a successful frozen-data run from an unsuccessful attempt to obtain a newer revision.
+
+When an extracted equation determines the calculation, compare it with the rendered source page before implementing it. Subscripts, transposes, and inequality signs can disappear during extraction. Record the inspected page in the source map and link it to the mechanism or method it supports. The rendered comparison establishes the formula being reproduced.
+
+\section{Porting timing, units, and frequency}
+
+In the RBC implementation, capital used at $t$ is installed before the current shock. Households observe technology and public purchases, choose consumption and labor, and use investment to determine $k_{t+1}$. A source program can express the same events with another lead-lag convention.
+
+An observable can load on a different combination of states from a control. Output production uses beginning-of-period capital. A growth observation uses current and lagged output. The GDP likelihood therefore augments the state to represent its growth measurement. Replacing that difference with current output's log deviation changes the observation law. The port should compare measurement coefficients and covariance implications before comparing an optimizer's final vector.
+
+A small covariance calculation can expose a timing error. Let productivity follow $z_t=\rho z_{t-1}+\varepsilon_t$ with independent mean-zero innovations. Suppose predetermined capital obeys $k_{t+1}=ak_t+bz_t$. Conditional on information before the current shock, $\Cov(k_t,\varepsilon_t)=0$ and $\Cov(k_{t+1},\varepsilon_t)=b\sigma_\varepsilon^2$. If current output is $y_t=ck_t+dz_t$, its impact covariance with the innovation is $d\sigma_\varepsilon^2$. Substituting $k_{t+1}$ into current production adds $cb\sigma_\varepsilon^2$. This observable consequence isolates the timing difference without relying on a plot's visual similarity.
+
+Frequency conversion needs the intervening law. Under constant geometric discounting, annual and quarterly factors satisfy $\beta_a=\beta_q^4$, so $\beta_q=\beta_a^{\frac14}$. With constant geometric capital survival, $1-\delta_a=(1-\delta_q)^4$, giving $\delta_q=1-(1-\delta_a)^{\frac14}$. These equalities preserve the specified four-quarter discount and survival factors. A continuous-time hazard or a time-varying depreciation process requires its own conversion.
+
+\begin{example}\label{ex:28-worked}
+Consider constructed annual coefficients $\beta_a=0.96$, $\delta_a=0.08$, and $\rho_a=0.81$. Under constant quarterly geometric dynamics, the quarterly port uses
+\[
+ \beta_q=0.96^{\frac14},\qquad
+ \delta_q=1-0.92^{\frac14},\qquad
+ \rho_q=0.81^{\frac14}.
+\]
+For a quarterly autoregression sampled every fourth date, the annual innovation combines four quarterly shocks. With independent quarterly innovation variance $\sigma_q^2$, annual variance is $\sigma_a^2=\sigma_q^2(1+\rho_q^2+\rho_q^4+\rho_q^6)$. Matching the annual shock law therefore requires converting its scale as well as its persistence.
+\end{example}
+
+To derive the innovation expression, iterate $z_{t+1}=\rho_qz_t+\varepsilon_{t+1}$ four times. The inherited state becomes $\rho_q^4z_t$. The four innovations have coefficients $\rho_q^3,\rho_q^2,\rho_q,1$. Independence makes their variance the sum of squared coefficients times $\sigma_q^2$. Sampling the end-of-year state thus gives another autoregression. The argument applies to sampled stocks; annual averaging is another observation operation.
+
+For annual average $\bar z_k=\frac14\sum_{j=1}^4z_{4k-4+j}$, let $x=z_{4k-4}$ be the previous year-end state. Define $h=\frac14\sum_{j=1}^4\rho_q^j$ and $v_j=\frac14\sum_{\ell=0}^{4-j}\rho_q^\ell$. Direct substitution gives
+\begin{align}\label{eq:28-rev-annual-average}
+ z_{4k}&=\rho_q^4x+\sum_{j=1}^4\rho_q^{4-j}\varepsilon_{4k-4+j},\\
+ \bar z_k&=hx+\sum_{j=1}^4v_j\varepsilon_{4k-4+j}.\nonumber
+\end{align}
+The state innovation and annual measurement disturbance share quarterly shocks and are correlated. Their covariance is $\sigma_q^2\sum_j\rho_q^{4-j}v_j$. This construction supplies the correct aggregated state-space representation and explains why simply copying a sampled-stock autoregression into an averaged-flow measurement can change the likelihood.
+
+Shock units need the same discipline. A standard deviation of $0.01$ in a log process describes one percent in the first-order percentage convention. If a source stores percentage deviations directly, its innovation scale is one in those units. A one-standard-deviation impulse depends on that scale. A fixed one-percent technology impulse permits persistence comparisons at the same impact shock magnitude. The plotted experiment and its source array should identify which normalization is used.
+
+Fiscal multipliers require level conversion. If local responses are $\widehat Y_t$ and $\widehat G_t$ in log deviations, goods-unit responses are approximately $\bar Y\widehat Y_t$ and $\bar G\widehat G_t$. Their cumulative ratio is $\frac{\bar Y\sum_t\widehat Y_t}{\bar G\sum_t\widehat G_t}$. Omitting the steady-state ratio changes an output-per-purchases multiplier into a ratio of percentage responses. The conversion belongs in both the port and the caption.
+
+If a source uses another utility normalization or entrant production date, document that definition and its effect before comparing values or allocations. The Python implementations here derive the equations under their stated timing and credit the economic and methodological sources. Program text also carries its own license terms.
+
+\section{Nested computations and reproducible random designs}
+
+At a parameter proposal, a nested estimator can solve a household policy, transport a population, clear a market, and evaluate a density before computing a policy effect. Assign domains and stopping conditions to each inner operation. Evaluate the outer criterion only after its required inner calculations satisfy those conditions.
+
+Residuals have units. A probability-mass error, a capital-market discrepancy, and a utility error are different quantities. Chapter~\ref{ch:26} translates residuals into the report's units through local sensitivities or conditional contraction bounds. A practical configuration records the relevant norm, tolerance, iteration limit, grid, interpolation, and initialization for each operation. It also retains achieved diagnostics, because a requested tolerance and an achieved residual are different parts of the record.
+
+For stationary heterogeneous households, array dimensions encode economic timing. A household policy indexed by asset and earnings state generates a row-stochastic transition on those origin states. A distribution column propagates through its transpose. The implied next-period mean assets can be checked two ways: average the saving policy over the current distribution, or average asset-grid values over the transported distribution. Equality of these means follows from lottery interpolation when choices lie within the grid. This independent consequence detects orientation and weighting mistakes that row sums alone can miss.
+
+Sparse structure matters for a feasible implementation. With two-neighbor asset lotteries and a small earnings-state transition, each origin state reaches a limited set of destination states. Retaining those nonzero probabilities avoids storing a dense square matrix with many zeros. The economic transition remains the same. A sparse multiplication should be compared with a dense reference on a small grid before large-grid use. Runtime improvements can then be evaluated under identical transition and accuracy conditions.
+
+Starting values and brackets are part of root selection. A capital bracket defines the region searched by its root calculation. A monetary solution selected by a stable-root condition has a stated equilibrium interpretation. A transition following a continuous branch from the baseline uses a branch rule. Record the selection before evaluating a large reform whose solution can move outside the original neighborhood.
+
+A recovery sample is defined by its simulated observations and generating law. Using the same observations across estimators makes their finite-sample comparison a common experiment.
+
+Common random inputs have a specific purpose in policy comparisons. For two reports $Q_A$ and $Q_B$, paired simulation estimates their difference with variance $\Var(Q_A)+\Var(Q_B)-2\Cov(Q_A,Q_B)$ per draw. Positive common-shock covariance can reduce the simulation variance of the difference. The resulting estimate remains conditional on the model and the chosen shock distribution. Common inputs improve precision of a comparison; independent repetitions assess its finite-simulation error.
+
+Posterior reproducibility fixes the target law and assesses the precision of its simulated summaries. Retain parameter support, prior densities, transformed-coordinate Jacobians, latent-state initialization, proposal configuration, warmup, draws, and diagnostics. A new correctly implemented chain can produce different draws and compatible summaries within Monte Carlo uncertainty. Agreement of two chains using an incorrect target would reproduce a computational error. An independent scalar posterior or direct Gaussian likelihood can test components of that target.
+
+Fix generating parameters and a synthetic observation law before a recovery experiment. The four-observable RBC estimate, the Bayesian RBC experiment, and the scalar shock-process exercise use distinct samples and estimands. In the scalar case the generated shock is observed directly, so its posterior describes shock-process uncertainty under that measurement. The full RBC experiments also pass shocks through latent equilibrium states. Their separate records establish which recovery claim each supports.
+
+\section{Independent checks and comparison tolerances}
+
+Choose a check derived independently of the operation being tested. Compare a growth policy with an analytic saving rule, a Kalman innovation likelihood with a direct joint density, and a distribution transition with mass and moment identities. Each comparison evaluates the result through a different mathematical route. A disagreement then points to the corresponding solution, probability, or transport operation.
+
+For the Gaussian likelihood check, stack observations from a small linear model into vector $Y$. Its mean and covariance can be constructed by propagating each independent initial-state and shock contribution. Evaluating one multivariate Gaussian density at $Y$ gives the joint likelihood. The innovation filter factors that same joint law into conditional Gaussian densities. Agreement of the two calculations checks timing, initial covariance, normalization constants, and innovation variances for the constructed case. Their agreement checks the specified Gaussian computation. Observational assessment examines the model's economic adequacy.
+
+A smoothing check can use conditional variance ordering. In an exact Gaussian system, conditioning on additional observations reduces conditional covariance in the positive-semidefinite order. A smoothed state mean also satisfies the backward conditioning equations. Testing these properties on a well-conditioned small system supplies evidence about the smoother separate from the forecast loop. Near singularities, the test design needs the support and numerical scaling used by the maintained calculation.
+
+A mathematical verification fixes its objects and hypotheses before establishing an identity or bound. Numerical assessment evaluates the corresponding economic equations at computed values and measures their residuals. An empirical application specifies the observation law and policy objective.
+
+Comparison tolerances should be tied to the report. For a scalar equation $ax-\theta=0$ with $a\ne0$, an approximate residual $r$ implies exact error $\widehat x-x=\frac{r}{a}$. If the allowed report error is $\eta$, require $|r|\leq|a|\eta$. This formula exposes why the same raw tolerance can be adequate for one equation and inadequate for another. With nonlinear systems, adjoint or direct sensitivity gives a local guide, followed by recomputation under stricter settings.
+
+Suppose an estimated report has sampling standard error $0.01$, and a numerical budget permits error at most one percent of that amount. The report allowance is $10^{-4}$. For $a=0.02$, the equation residual must be at most $2\times10^{-6}$. A generic residual threshold $10^{-5}$ permits report error $5\times10^{-4}$, five times the budget. These are exact arithmetic consequences of the constructed coefficient and stipulated standard error.
+
+Across hardware, bitwise equality and economic equivalence serve different purposes. A retained raw snapshot can be compared byte for byte. A deterministic simulated dataset can be compared exactly when the generator and environment are fixed. Floating-point equilibria and new Monte Carlo summaries generally need absolute and relative tolerances related to their quantities. A welfare ranking uses the sign of its unrounded difference. Comparing that retained difference detects sign changes hidden by table rounding.
+
+A complete report of a discrepancy identifies its earliest changed dependency. If raw inputs agree and transformations differ, inspect dates and units before the equilibrium. If measurements agree and likelihoods differ, inspect the transition, initial law, and normalization. If estimates agree and policy reports differ, inspect intervention timing, financing, and welfare aggregation.
+
+In the saved source array, identify dates, units, and shock normalization before rendering a figure. Compare them with its axes, legend, caption, and displayed values. A sequence-space response labeled $K_0$ when its first entry is $K_1$ conveys another capital date.
+
+\section{Rebuilding and extending the research record}
+
+For environment setup and the complete reconstruction commands, see \codepath{docs/REPRODUCE.md}.
+
+Generate each plotted line from a saved series carrying its dates and units, and each posterior table from stored draws and named quantiles. The computational appendix identifies the supplying experiment. Save extensions separately until their dependent descriptions and captions refer to the new calculation.
+
+A deliberate-discrepancy workshop can teach this workflow. Start with one small successful example, preserve its unrounded outputs, and change one feature: capital timing, shock units, initial filter covariance, or asset-grid ceiling. Predict which covariance, residual, or policy quantity should change. Rebuild the affected branch and locate its first difference.
+
+A second workshop changes numerical accuracy. At a fixed grid, tighten the household stopping criterion. Using that tighter tolerance, refine the grid. Compare market capital, consumption, constrained mass, and the intended welfare report. The first comparison addresses iteration; the second addresses discretization and support. If a tiny policy ranking moves materially under refinement, the economic conclusion awaits a more accurate calculation. The report can state the unresolved numerical range directly in policy units.
+
+A new policy extension changes the economic question and its affected dependencies. State the new intervention, revise any affected budgets or expectations, identify which equilibrium blocks change, and specify the observations constraining their new margins. Reuse the numerical components whose assumptions continue to apply. Add independent checks for the new operations.
+
+With observations, assumptions, and numerical operations linked to the final claim, another reader can reconstruct the calculation and assess its policy interpretation. A revised input, a changed economic restriction, and a finer approximation then leave distinguishable traces in the record. The exact investment example below follows that chain within a single solved problem, from the firm's decision to identification and a policy report.
+
+\section{A complete analytic benchmark from an investment decision to a policy report}\label{sec:28-short-core}\label{t7:section7:28:start}
+
+For the analytic benchmark, consider a firm's investment around a reference allocation. Capital $k_t$, investment $i_t$, and productivity revenue $a_t$ are real-valued deviations; negative values denote positions below the reference. Use stationary prices, unrestricted quadratic deviation choices, and no borrowing or investment bounds. Under those premises, solve investment, covariance, likelihood, and policy in one model. The exact objects provide independent checks of timing, identification, and numerical reproduction.
+
+Let $r=1-\delta\in(0,1)$, where $\delta$ is depreciation. Capital is inherited before date-$t$ decisions, and investment becomes productive at date $t+1$. The firm observes $(k_t,a_t)$ and chooses $i_t$ to maximize
+\begin{equation}\label{eq:28-investment-objective}
+ \mathbb E_0\sum_{t=0}^\infty\beta^t
+ \left\{\underbrace{a_tk_t-\frac{\gamma k_t^2}{2}}_{\text{operating return}}
+ -\underbrace{\frac{\chi i_t^2}{2}}_{\text{adjustment resources}}\right\},
+ \quad k_{t+1}=rk_t+i_t,
+\end{equation}
+with $0<\beta<1$, $\gamma>0$, and $\chi>0$. Productivity satisfies $a_{t+1}=\rho a_t+\sigma\varepsilon_{t+1}$, with $0<\rho<1$, $\sigma>0$, and independent standard normal innovations. The coefficient on $a_tk_t$ fixes the payoff scale. Choices are adapted to current information. The admissible comparison class has finite expected discounted quadratic costs and a vanishing discounted terminal value for the candidate value function.
+
+Seek a value function
+\[
+ V(k,a)=-\frac{P k^2}{2}+Ska+\frac{T a^2}{2}+C.
+\]
+The letter $P$ here denotes a scalar value coefficient. The transition matrix introduced below is called $M$. Conditional expectation of the future value uses $k'=rk+i$, $\mathbb E[a'\mid a]=\rho a$, and $\mathbb E[(a')^2\mid a]=\rho^2a^2+\sigma^2$. Differentiation with respect to investment gives
+\[
+ -\chi i+\beta\{-P(rk+i)+S\rho a\}=0.
+\]
+If $P>0$, the objective's second derivative is $-(\chi+\beta P)<0$, so this first-order condition is sufficient for the unique maximum. Define $D=\chi+\beta P$. Then the decision and the capital transition are
+\begin{equation}\label{eq:28-investment-rule}
+ i=-\frac{\beta Pr}{D}k+\frac{\beta S\rho}{D}a,
+ \qquad
+ k'=Ak+Ba,
+ \quad A=\frac{r\chi}{D},\quad B=\frac{\beta S\rho}{D}.
+\end{equation}
+Current productivity changes next period's capital. A shock to $a_{t+1}$ is unavailable when $i_t$ is chosen and cannot enter the date-$t$ decision rule.
+
+The value coefficients follow from the Bellman equation. Its envelope derivative with respect to inherited capital is
+\[
+ -Pk+Sa=a-\gamma k+\beta r\{-P(Ak+Ba)+S\rho a\}.
+\]
+Equating the coefficients of $k$ gives $P=\gamma+\beta rPA$. Equating the coefficients of $a$ and using the formulas for $A$ and $B$ gives $S=1+\beta\rho AS$. Thus
+\[
+ P=\gamma+\frac{\beta r^2\chi P}{\chi+\beta P},
+ \qquad S=\frac{1}{1-\beta\rho A}.
+\]
+Multiplying the first equation by $\chi+\beta P$ produces the scalar Riccati equation
+\begin{equation}\label{eq:28-riccati-check}
+ \beta P^2+\{\chi(1-\beta r^2)-\beta\gamma\}P-\chi\gamma=0.
+\end{equation}
+The constant term is negative and the leading coefficient is positive. Its two real roots have opposite signs, because its discriminant is the squared middle coefficient plus $4\beta\chi\gamma>0$. The unique positive root is the required concave value coefficient. It yields $0<A<r<1$, so $1-\beta\rho A>0$ and $S$ is finite and positive.
+
+For completeness, the coefficient on $a^2$ can be obtained by completing the square in investment. The maximization contributes $\frac{\beta^2S^2\rho^2}{2D}a^2$ to the productivity-only term. Therefore
+\[
+ T=\beta\rho^2T+\frac{\beta^2S^2\rho^2}{D},
+ \qquad
+ T=\frac{\beta^2S^2\rho^2}{D(1-\beta\rho^2)},
+ \qquad C=\frac{\beta T\sigma^2}{2(1-\beta)}.
+\]
+The constant equation follows from $C=\beta C+\frac{\beta T\sigma^2}{2}$. These terms verify the entire Bellman identity, including shock variance and its constant contribution. Matching only the investment first-order condition would leave that variance accounting unchecked.
+
+The positive Riccati root also provides the relevant infinite-horizon verification. The closed-loop transition for $z_t=(k_t,a_t)^{\mathsf T}$ is
+\begin{equation}\label{eq:28-investment-state}
+ z_{t+1}=Mz_t+L\varepsilon_{t+1},
+ \quad M=\begin{pmatrix}A&B\\0&\rho\end{pmatrix},
+ \quad L=\begin{pmatrix}0\\\sigma\end{pmatrix}.
+\end{equation}
+Both eigenvalues lie inside the unit circle. Starting from a finite second moment, the chosen policy has bounded second moments, and $\beta^t\mathbb E|V(z_t)|$ tends to zero. Iterating the Bellman equality along that policy therefore gives its infinite discounted payoff. For any policy in the declared admissible comparison class, the maximization gives a Bellman inequality at every date. Discounted iteration and the vanishing terminal term bound that policy's payoff by $V$. The constructed policy attains the bound. This checks optimization, stability, and the terminal argument together.
+
+
+Supplement~\ref{supp:28-details} derives stationary and lead covariances, the observation likelihood, the structural inverse, and subsidy responses under distinct announcement dates.
+\label{t7:section7:28:end}
+
+\section{Further reading}
+
+\citet{SandveEtAl2013} discuss reproducible computational research, and \citet{WilsonEtAl2017} develop practical scientific-computing habits. \citet{Judd1998} treats approximation and accuracy as parts of economic analysis. For the growth, RBC, fiscal, Japan, and sectoral applications, the record identifies each source, implemented model, numerical input, and retained output.
+
+\section{Exercises}\label{exercises:ch28}
+\begin{exercise}\label{ex:28-1}\exercisetag{D}{2}
+An annual autoregression is obtained by observing a quarterly autoregression every fourth date. Derive its persistence and innovation variance. Explain how this measurement differs from averaging four quarterly observations.
+\end{exercise}
+\begin{exercise}\label{ex:28-2}\exercisetag{D}{1}
+A scalar equilibrium is $0.02x-\theta=0$. The report's sampling standard error is $0.01$, and allowed numerical error is one percent of that standard error. Derive the maximum absolute equation residual and evaluate a threshold of $10^{-5}$.
+\end{exercise}
+\begin{exercise}\label{ex:28-3}\exercisetag{I}{1}
+A port reproduces a posterior table generated from simulated course data. Its caption reads ``Estimated responses of the US economy.'' Identify the evidence error, supply an accurate caption, and state what an observed-data estimation claim would additionally require.
+\end{exercise}
+\begin{exercise}\label{ex:28-4}\exercisetag{C}{2}
+An Aiyagari policy figure depends on patience, a household grid, a stationary distribution, and capital clearing. A GDP growth table is independently computed from a saved snapshot. Identify dependencies after patience changes and design a status rule preventing an old figure from being attributed to a failed new run.
+\end{exercise}
+\begin{exercise}\label{ex:28-5}\exercisetag{D}{3}
+For a quarterly autoregression, derive the annual-average measurement coefficients $h$ and $v_j$ in \eqref{eq:28-rev-annual-average}. Derive covariance between its year-end state innovation and average-measurement disturbance. Evaluate the coefficients at zero quarterly persistence.
+\end{exercise}
+\begin{exercise}\label{ex:28-6}\exercisetag{D}{2}
+Predetermined capital satisfies $k_{t+1}=ak_t+bz_t$, productivity has current innovation variance $\sigma^2$, and output is $y_t=ck_t+dz_t$. Derive the current innovation-output covariance under this timing and under the mistaken substitution of $k_{t+1}$ into production. State the conditions giving no difference in this diagnostic.
+\end{exercise}
+\begin{exercise}\label{ex:28-7}\exercisetag{D}{1}
+Two policy reports have per-draw variances four and nine. Shared shocks produce covariance five. Derive the variance and Monte Carlo standard error of their mean difference over one hundred independent paired draws. Compare independent-policy draws and explain which uncertainty is reduced.
+\end{exercise}
+\begin{exercise}\label{ex:28-8}\exercisetag{C}{2}
+A lottery maps saving $a'=1.4$ to asset-grid points one and two. Derive its probabilities, mass, and first moment. A second program clips saving $a'=2.4$ to the upper point two. State which identities hold and which economic quantity is changed. Design two independent diagnostics for the transport operation.
+\end{exercise}
+\chapteranswers{28}

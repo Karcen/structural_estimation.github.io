@@ -1,0 +1,63 @@
+{
+  "adaptation": "Separate1200-person four-coefficient teaching record, not canonical manifest verification.",
+  "N": 1200,
+  "truth": [
+    0.6,
+    -0.25,
+    0.9,
+    -1.1
+  ],
+  "estimate": [
+    0.5121399995005635,
+    -0.5824827621386119,
+    0.9495168175639135,
+    -0.8702823468223176
+  ],
+  "raw_success": true,
+  "message": "Optimization terminated successfully.",
+  "score": 1.407735226166551e-07,
+  "NLL": 967.8321670290694,
+  "information_eigenvalues": [
+    4.19225613418248,
+    156.48178872561473,
+    242.95813425417956,
+    420.4773942048047
+  ],
+  "observed_shares": [
+    0.3983333333333333,
+    0.46166666666666667,
+    0.14
+  ],
+  "fitted_shares": [
+    0.39833333342789357,
+    0.4616666666776515,
+    0.13999999989445544
+  ],
+  "policy_shares": [
+    0.41506201795858017,
+    0.4384096888781477,
+    0.14652829316327193
+  ],
+  "baseline_receipts": 0.6429530137021605,
+  "policy_receipts": 0.6712152887336699,
+  "mean_CV": -0.0626548853201243,
+  "CV_quantiles": [
+    -0.11809462564052386,
+    -0.06024954785057346,
+    -0.012934045938864028
+  ],
+  "oracle_policy": [
+    0.413001467804597,
+    0.4239902470640718,
+    0.1630082851313303
+  ],
+  "oracle_receipts": 0.6482940882205703,
+  "oracle_CV": -0.06103020117877115,
+  "share_score_identity_error": 2.7533531010703882e-14,
+  "exercise": "4.10",
+  "seed": 20261415,
+  "evidence": "Simulated data",
+  "canonical": "Retained repository version and original outputs are separate.",
+  "source_sha256": "af04b4a6bb365ff46b9e25f73431f1faeeb26b420ef4296c9ad7d3ee120d869f",
+  "runtime_seconds": 0.008883290982339531
+}

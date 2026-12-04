@@ -1,0 +1,66 @@
+\input{../results/ch01/fare_values.tex}
+Hold the population and service fixed, and draw the observation at \((p,s)=(1,0.5)\). Several demand curves can pass through it, each with a different slope. Suppose transit utility relative to the outside option has index
+\begin{equation}
+  \underbrace{\alpha}_{\text{nonprice utility}}-\underbrace{\beta p}_{\text{fare disutility}},
+  \qquad \beta>0,
+  \label{eq:ch01-binary-index}
+\end{equation}
+and suppose, for now, that the transit share is
+\begin{equation}
+  s(p)=\underbrace{\Lambda(\alpha-\beta p)}_{\text{transit choice probability}},
+  \qquad
+  \Lambda(v)=\frac{e^v}{1+e^v}.
+  \label{eq:ch01-binary-logit}
+\end{equation}
+Chapter~\ref{ch:multinomial-logit} derives the logit probability. Here it gives a transparent way to draw the missing curves.
+
+Here \(p\) is the fare in artificial price units, \(\alpha\) is the nonprice utility index relative to the outside option, and \(\beta>0\) is fare sensitivity in the normalized utility scale, while \(\Lambda\) converts its scalar argument \(v\) into a choice probability\idx{choice probability}. An interior share can therefore be inverted without fixing a slope:
+\[
+ \begin{aligned}
+ s&=\frac{e^{\alpha-\beta p}}{1+e^{\alpha-\beta p}}
+ \quad\Longrightarrow\quad
+ s=(1-s)e^{\alpha-\beta p},\\
+ \frac{s}{1-s}&=e^{\alpha-\beta p}
+ \quad\Longrightarrow\quad
+ \log\frac{s}{1-s}=\alpha-\beta p.
+ \end{aligned}
+\]
+Thus the observed share identifies one utility difference at the observed fare. The intercept and slope enter that difference together.
+
+At \(p^0=1\), the observed share is \(s(p^0)=0.5\). Since \(\Lambda(0)=0.5\), the baseline observation implies
+\begin{equation}
+  \alpha-\beta=0,
+  \qquad\text{or}\qquad
+  \alpha=\beta.
+  \label{eq:ch01-equivalent-line}
+\end{equation}
+The baseline observation leaves every positive pair with \(\alpha=\beta\) observationally equivalent. Consider two such pairs:
+\[
+  (\alpha,\beta)=(0.5,0.5)
+  \qquad\text{and}\qquad
+  (\alpha,\beta)=(2,2).
+\]
+Both give a baseline share of 0.5. At the proposed fare \(p^1=2\), their predictions differ:
+\begin{align*}
+  \Lambda(0.5-0.5\times2)&=\Lambda(-0.5)\approx\SEFarePolicyShareA,\\
+  \Lambda(2-2\times2)&=\Lambda(-2)\approx\SEFarePolicyShareB.
+\end{align*}
+With the potential-rider population normalized to one, the unrounded shares imply expected receipts of \(\SEFarePolicyReceiptsA\) and \(\SEFarePolicyReceiptsB\), compared with baseline receipts of \(\SEFareBaselineReceipts\). Whereas the low-sensitivity structure predicts that doubling the fare raises total revenue, the high-sensitivity structure predicts a sharp revenue decline.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Method schematic.} Same baseline fit, different fare counterfactuals}
+\label{tab:ch01-fare-counterfactual}
+\input{../results/ch01/fare_counterfactual_table.tex}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../results/ch01/fare_observational_equivalence.pdf}
+\caption{\textbf{Method schematic.} Two fare responses consistent with the same baseline observation. Both curves pass through that point. At the proposed fare they predict different ridership and receipts.}
+\label{fig:ch01-fare-equivalence}
+\end{figure}
+
+Although both demand curves fit the baseline observation exactly, they diverge sharply wherever the single-fare record is silent. Observing ridership at two distinct fares under a correctly specified logit index would provide two equations to separate \(\alpha\) and \(\beta\); however, that identification still requires service quality to remain constant or be conditioned on directly. Whenever historical fare adjustments respond to unobserved demand shifts or service upgrades, additional price points cannot identify the causal price slope without an explicit exogeneity restriction.
+
+Money-metric welfare depends on the fare coefficient \(\beta\). The observationally equivalent values imply different utility-to-money conversions.

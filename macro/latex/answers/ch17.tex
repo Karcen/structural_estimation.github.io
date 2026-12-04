@@ -1,0 +1,77 @@
+\section{Chapter 17: Fiscal policy and the composition of public spending}\label{answers:ch17}
+\begin{referenceanswer}{17.1}
+Assume $C^p,C^g>0$, $0<\phi<1$, $\zeta>0$, and $\sigma>0$. For $\zeta\ne1$, differentiate the CES power form; its unit-elasticity limit is treated by continuity. The CES derivative is $\frac{\partial C}{\partial C^p}=\phi(C^p)^{-\frac1\zeta}C^{\frac1\zeta}$. Multiplication by $u'(C)=C^{-\sigma}$ gives $\lambda=\phi(C^p)^{-\frac1\zeta}C^{\frac1\zeta-\sigma}$. Holding $C^p$ fixed, $\frac{\partial\log C}{\partial\log C^g}=s^{g,C}$, so the elasticity of $\lambda$ is $(\frac1\zeta-\sigma)s^{g,C}$. Since the share is positive, the sign is positive exactly when $\sigma\zeta<1$. With $\sigma=1,\zeta=2$, it is $-\frac{s^{g,C}}2<0$. For $\zeta<1$ and curvature $\sigma>\frac1\zeta$, the derivative is negative. Substitution properties of the aggregator and marginal-utility complementarity of the full utility function must therefore be distinguished.
+
+To verify the chain rule explicitly, write $S=\phi(C^p)^\rho+(1-\phi)(C^g)^\rho$ with $\rho=\frac{\zeta-1}{\zeta}$. Then $C=S^{\frac1\rho}$ and $C_{C^p}=\phi S^{\frac1\rho-1}(C^p)^{\rho-1}$. The identities $\frac1\rho-1=\frac1{\zeta-1}$ and $\rho-1=-\frac1\zeta$ convert the expression into $\phi C^{\frac1\zeta}(C^p)^{-\frac1\zeta}$. Multiplying by the aggregate marginal utility $C^{-\sigma}$ completes the first requested derivative.
+
+For the second derivative, take logs of $\lambda$ before differentiating. Its public-consumption term is $(\frac1\zeta-\sigma)\log C$. The derivative of $\log C$ with respect to $\log C^g$ is the positive contribution share $s^{g,C}$. Thus the sign condition comes from the exponent on the aggregate, which contains both the substitution elasticity and utility curvature. For a numerical counterexample to an elasticity-only argument, take $\zeta=\frac12$ and $\sigma=3$. These values give $\frac1\zeta-\sigma=-1$ and a negative cross derivative. The sign uses the joint curvature-elasticity restriction. At fixed private consumption, this derivative gives the service contribution to marginal utility. The remaining wage, tax, and consumption equations determine the joint equilibrium response.
+
+
+\end{referenceanswer}
+\begin{referenceanswer}{17.2}
+Take positive vacancies and unemployment, interior search shares, $0<\mu_i<1$, and admissible period arrival probabilities no greater than one. Writing $U_i=s_i u$, job finding is $p_i=\eta_i(\frac{v_i}{U_i})^{1-\mu_i}$ and vacancy filling is $q_i=\eta_i(\frac{U_i}{v_i})^{\mu_i}$. For fixed $v_g,u$, a rise in $s_g$ lowers public job finding with elasticity $-(1-\mu_g)$ and raises public vacancy filling with elasticity $\mu_g$. It also changes private search congestion because $s_p=1-s_g$. An interior allocation equates job-finding probabilities times expected employment surplus in the two sectors. A higher public surplus can attract search, which reduces the probability per public searcher until expected search gains equalize, subject to equilibrium changes in vacancies, wages, and unemployment.
+
+The two probability expressions can also be checked by multiplying back by their bases. With $U_g=s_gu$, $p_gU_g=\eta_gU_g^{\mu_g}v_g^{1-\mu_g}=m_g$, and $q_gv_g$ is the same match flow. Differentiating at fixed $v_g$ and $u$ gives $\frac{dp_g}{ds_g}=-\frac{1-\mu_g}{s_g}p_g$ and $\frac{dq_g}{ds_g}=\frac{\mu_g}{s_g}q_g$. The private queue has base $(1-s_g)u$ and moves in the opposite direction as the public share changes. Its finding probability rises at fixed private vacancies because fewer searchers compete for them.
+
+Let $A_i$ be discounted surplus conditional on entering sector $i$. An interior allocation requires $p_pA_p=p_gA_g$. Holding arrival probabilities and the private value initially fixed, a policy increase in $A_g$ raises the public expected gain. More search then enters the public queue, lowering $p_g$ and raising the private finding probability under the fixed-vacancy comparison. In the full equilibrium vacancies and wages also respond, so the final share must be solved together with those conditions. At a corner the relevant expected-gain inequality replaces equality. A parameter combination with an arrival probability above one lies outside this period-transition specification.
+
+
+\end{referenceanswer}
+\begin{referenceanswer}{17.3}
+Hold inherited public capital $K_0^g$ and all other production inputs fixed. The extra investment gives $\Delta K_1^g=1$, followed by $\Delta K_h^g=(1-\delta_g)^{h-1}$ for $h\geq1$. Holding other inputs fixed, $\Delta Y_h^p\approx\alpha_g(\frac{\bar Y^p}{\bar K^g})(1-\delta_g)^{h-1}$. The installed-capital contribution begins at the next production date. A full equilibrium combines this contribution with financing, consumption, private investment, public-service utility, labor, search, and wage responses.
+
+The horizon statement follows directly from installation timing. At date zero, the public-capital law is $K_1^g=(1-\delta_g)K_0^g+I_0^g$. The policy changes $I_0^g$ and leaves inherited $K_0^g$ fixed, so $\Delta K_1^g=1$. For every later date the investment difference is zero and the stock difference obeys the homogeneous recursion $\Delta K_{h+1}^g=(1-\delta_g)\Delta K_h^g$. Induction gives the stated geometric path. A contemporaneous production response through other channels is possible; the installed-capital contribution itself starts one date later.
+
+For private production, the partial derivative at the baseline is $Y^p_{K^g}=\alpha_g\frac{\bar Y^p}{\bar K^g}$. Multiplying by the stock perturbation gives the first-order output contribution. If $0<\delta_g<1$ and all other inputs remain fixed forever, its undiscounted cumulative sum from horizon one is $\alpha_g\frac{\bar Y^p}{\bar K^g}\frac1{\delta_g}$. With constant output discount factor $d\in(0,1)$, the weighted sum is $\alpha_g\frac{\bar Y^p}{\bar K^g}\frac d{1-d(1-\delta_g)}$. These are productive partial sums under fixed private inputs, with the initial unit of investment as the spending denominator. The optimizing household can reduce current consumption or private investment to finance the installation and can alter labor and saving later. Those responses determine the full equilibrium multiplier and welfare effect.
+
+
+\end{referenceanswer}
+\begin{referenceanswer}{17.4}
+With the same dated spending profile, financing, output statistic, common scaling, and positive expansion denominator $G$, the aggregate multiplier is $s_Wm_W+s_Im_I+(1-s_W-s_I)m_C$. Raising payroll share by $\frac aG$ and lowering purchases share by the same amount changes it by $(\frac aG)(m_W-m_C)$. For a pure shift with no aggregate expansion, the spending changes sum to zero. Its output gain is $a(m_W-m_C)$ and gain per unit reallocated is $m_W-m_C$; dividing by zero net spending has no interpretation. With different profiles or large reforms, the calculation needs dated impulse-response convolution or a new nonlinear equilibrium path.
+
+The aggregate-expansion calculation requires each category effect to use the same dated input profile and the same output statistic. For a profile normalized to cumulative expenditure $G$, the category amounts are $s_WG$, $s_IG$, and $(1-s_W-s_I)G$. Linearity gives total output $G[s_Wm_W+s_Im_I+(1-s_W-s_I)m_C]$. Dividing by positive $G$ gives the weighted multiplier. Shifting $a$ from purchases to payroll changes output by $a(m_W-m_C)$ and changes the expansion's multiplier by $\frac aG(m_W-m_C)$. The profile and financing premises are needed for each use of linearity.
+
+A pure reallocation compares two compositions at the same aggregate spending path. The gross positive payroll change is $a$ and the gross negative purchases change is $-a$. Their net is zero, so a net-spending multiplier has a zero denominator. Gain per unit shifted uses the positive gross reallocation amount $a$ and equals $m_W-m_C$. This statistic describes the opportunity cost of exchanging one category for the other. For large reforms or distinct profiles, compute the full dated response and use the declared spending or reallocation denominator directly. A welfare comparison evaluates service utility, work costs, and the resulting consumption allocation alongside output.
+
+
+\end{referenceanswer}
+
+\begin{referenceanswer}{17.5}
+The household budget is $C^p+I^p+T=Y^p-\iota_pv^p+W^g+\mathcal B$. Insert the government budget on the left and cancel the identical wage and transfer receipts on the right. The result is
+\[
+ C^p+I^p+I^g+G^c+\iota_pv^p=Y^p.
+\]
+Every term is a flow of private goods in the same date and numeraire. Public compensation is paid by the government and received by households. It cancels upon consolidation because the transaction itself produces no additional private goods. Public services and public labor have their own technology and time-allocation costs.
+
+Under pooling and lump-sum financing, hold employment, hours, and output fixed and raise $W^g$ by $a$. The lump-sum tax rises by $a$. The household receives $a$ more wages and pays $a$ more tax. Its consolidated private resources are unchanged. An employment response can arise when the higher public wage changes the value of searching publicly, the private bargaining outside option, or an endogenous hours choice. Those effects require their corresponding behavioral equations and can coexist with the unchanged aggregate accounting identity. If the tax is paid by different households from the wage recipients, the incidence specification also matters for individual resources and consumption.
+
+The consolidation also provides a direct code check: calculate household spending minus receipts and government spending minus taxes separately, then sum the two residuals. Public wages and government transfers should cancel symbolically and numerically. A discrepancy that changes with a pure wage-payment increase identifies a double-counted fiscal flow. This check applies before the search and hours equations determine any behavioral response. It therefore isolates accounting from the channels by which the instrument changes allocations.
+\end{referenceanswer}
+\begin{referenceanswer}{17.6}
+The original stock is $K_0^g=\frac{s_0\bar G}{\delta_g}$. Iterate $K_{t+1}^g=(1-\delta_g)K_t^g+s_1\bar G$. The inherited stock contributes $(1-\delta_g)^tK_0^g$, and the new investment stream contributes $s_1\bar G\sum_{j=0}^{t-1}(1-\delta_g)^j$. Evaluating the geometric sum gives
+\[
+ K_t^g=\frac{s_1\bar G}{\delta_g}
+ +\frac{(s_0-s_1)\bar G}{\delta_g}(1-\delta_g)^t.
+\]
+At $t=0$ this is the old stock. Its first new installed increment appears at $t=1$.
+
+For a feasible steady state with $s>0$, positive public capital, and fixed $A,\bar G,\beta,\alpha,\delta,\delta_g,\omega$, $\bar r^K=\frac1\beta-1+\delta$ is fixed by the private Euler equation and $\bar K=[\frac{\alpha A(\bar K^g)^\omega}{\bar r^K}]^{\frac1{1-\alpha}}$. Since public steady capital is proportional to $s$, logarithmic differentiation gives $\frac{d\log\bar K}{d\log s}=\frac{\omega}{1-\alpha}$. Positive consumption requires $A\bar K^\alpha(\bar K^g)^\omega-\delta\bar K-\bar G>0$. The initial private stock was chosen before the announcement; current consumption and next capital adjust around that inherited stock. Replacing $K_0$ immediately by the new steady value changes the initial condition of the experiment.
+
+The stationary derivative compares the long-run endpoints. During the transition, the public stock approaches its target gradually and private saving responds to the announced return sequence. Starting from the same inherited private capital, the household can change current consumption and next capital. To compare a numerical transition with the derivative, first shrink the permanent share change and then compare its long-run endpoint, checking that the terminal horizon is long enough for both capital stocks to approach their new stationary values.
+\end{referenceanswer}
+\begin{referenceanswer}{17.7}
+At the common constructed allocation the two CES contribution shares equal $\frac12$. The requested elasticity is therefore $\epsilon_{\lambda,g}=\frac12(\frac1\zeta-1)$. Its values are $\frac12$ at $\zeta=\frac12$, zero at $\zeta=1$, and $-\frac14$ at $\zeta=2$. For the unit-elasticity aggregate, $C=(C^p)^{\frac12}(C^g)^{\frac12}$ and log utility gives $\lambda=\frac1{2C^p}$, which independently verifies the zero derivative.
+
+At fixed private consumption, work-disutility parameters, allocation, and utility work cost $d$, the consumption-equivalent work cost is $\frac d\lambda$. Its log differential is $d\log(\frac d\lambda)=-d\log\lambda$ when the utility cost $d$ stays fixed. The three service elasticities are consequently $-\frac12$, zero, and $\frac14$. Public services can lower the goods-equivalent work cost in the first case and raise it in the third. The full policy experiment also changes private consumption, taxes, wages, and employment probabilities; their contributions enter their own equilibrium equations.
+
+The derivative of the work cost uses a fixed utility cost. If public services also change hours or the disutility coefficient, the log derivative of $\frac d\lambda$ contains $d\log d-d\log\lambda$. An observed decline in the work-cost ratio can therefore reflect either the marginal-utility channel or a direct change in disutility. The stated exercise fixes the latter input so that its three numerical cases isolate the CES and curvature mechanism exactly.
+\end{referenceanswer}
+\begin{referenceanswer}{17.8}
+With zero initial debt and the no-Ponzi restriction, multiply the date-$t$ debt equation by $R^{-(t+1)}$ and sum. The resulting present values satisfy $\sum_{t\geq0}R^{-(t+1)}\Delta T_t=\sum_{t\geq0}R^{-(t+1)}\Delta E_t$. The single spending increase contributes $\frac1R$. A tax change only at date $H$ contributes $R^{-(H+1)}\Delta T_H$, so $\Delta T_H=R^H$. For $H=0$ the tax rises by one immediately. For $H>0$ the larger future tax includes the interest accumulated over the deficit-carrying interval.
+
+A balanced reallocation has $\Delta E_t=0$ at every date. At the fixed return and inherited debt of this exercise, its change in the present-value primary financing requirement is zero. The output response can be nonzero because the three spending categories have different service, search, and productive-capital consequences. In a local common-profile experiment the response is $a(m_W-m_C)$ for a shift from purchases to payroll. For a sequence of shifts the dated response follows the corresponding convolution. A full equilibrium can also change interest rates and tax bases; its financing effect is obtained from that equilibrium's budget, using the changed returns consistently.
+
+The tax calculation also verifies debt timing. Immediately after the initial spending increase, $B_1=1$ when no current tax changes. Carrying that debt through date $H$ gives $B_H=R^{H-1}$ for positive $H$. Its date-$H$ service is $R^H$, which the computed tax repays. This forward accounting agrees with the present-value formula. A different convention for when interest is paid must translate the discount dates consistently before comparing fiscal costs.
+\end{referenceanswer}
+
+\answerexerciseslink{17}

@@ -1,0 +1,35 @@
+A transfer changes current consumption and next-period savings, so its later aggregate effects pass through the household distribution. The sequence-space method\idx{sequence space} of \citet{AuclertEtAl2021} differentiates policies and mass propagation around a specified steady state, then combines those household responses with firm, fiscal and policy conditions to solve local equilibrium paths.
+
+Let $\mu_t$ be a column vector of household-state masses, $c_t$ the consumption policy vector, and $Q_t$ the row-stochastic transition matrix induced by savings and income transitions. Then
+\begin{equation}
+ C_t=\underbrace{c_t^\top\mu_t}_{\text{policy-mass aggregation}},\qquad\mu_{t+1}=\underbrace{Q_t^\top\mu_t}_{\text{mass propagation}}.
+ \label{eq:ssj-aggregate-consumption}
+\end{equation}
+At the steady state $(c^*,Q^*,\mu^*)$, first-order changes satisfy
+\begin{align}
+ dC_t&=\underbrace{(dc_t)^\top\mu^*}_{\text{policy response at fixed mass}}+\underbrace{(c^*)^\top d\mu_t}_{\text{redistribution response}},\label{eq:ssj-consumption-linearized}\\
+ d\mu_{t+1}&=\underbrace{(Q^*)^\top d\mu_t}_{\text{inherited mass change}}+\underbrace{(dQ_t)^\top\mu^*}_{\text{policy-induced mass change}}.
+ \label{eq:ssj-household-consumption}
+\end{align}
+The second term in $dC_t$ captures distribution changes: integrating changed policies against $\mu^*$ alone would omit wealth redistribution and the propagation of earlier saving decisions. Starting from an unchanged initial distribution, repeated substitution gives the date-$t$ mass change as accumulated policy-induced changes, where a date-$j$ saving change first alters the distribution at $j+1$. Since $Q_t\mathbf1=\mathbf1$, each propagated mass change sums to zero.
+
+For a price or transfer sequence $q$, define the complete household Jacobian
+\begin{equation}
+ \mathcal M^C_q(t,s)=\underbrace{\frac{\partial C_t}{\partial q_s}}_{\text{dated consumption response}},\qquad
+ dC_t=\sum_{s=0}^{T-1}\sum_q\mathcal M^C_q(t,s)dq_s.
+ \label{eq:ssj-consumption-jacobian}
+\end{equation}
+Entries with $t>s$ need not vanish: a temporary price change alters savings and hence the future distribution. Individual steady-state consumption is $c^*(a,e)$, not one common $c^*$ for all households.
+
+An independent benchmark perturbs one input $q_s$ at a time, solves household policies backward from a distant terminal steady state, propagates the distribution forward from the common initial distribution, and differences the aggregate paths. This computes a Jacobian column directly. The fake-news algorithm reuses time-invariant steady-state propagation and converts its news matrix into the complete Jacobian by diagonal accumulation; \citet{AuclertEtAl2021} give the full construction. A period-$s$ perturbation is information about a price change at that date, not necessarily an innovation first revealed in period $s$. Validate an implementation against direct perturbed paths and refine the difference step and terminal horizon.
+
+In the production economy, wages and interest rates respond to capital and productivity as in the production block above. Household asset holdings and chosen next-period savings are $K_t=\sum_{a,e}a\,\mu_t(a,e)$ and $K_{t+1}=\sum_{a,e}g_t(a,e)\mu_t(a,e)$, with predetermined $K_0$ and the resource requirement $C_t+K_{t+1}-(1-\delta)K_t=Y_t$ when government is absent.
+
+Collect the independent equilibrium conditions as $H(U,Z)=0$, with endogenous sequences $U$ and exogenous sequences $Z$. Linearization gives
+\begin{equation}
+ \underbrace{H_U\,dU}_{\text{endogenous adjustment}}=-\underbrace{H_Z\,dZ}_{\text{exogenous forcing}}.
+ \label{eq:ssj-matrix-system}
+\end{equation}
+If $U$ stacks $n_U$ endogenous variables over $T$ dates, $H_U$ is $n_UT\times n_UT$ and $H_Z$ has one column per exogenous sequence coordinate. Solve the system subject to the initial and terminal conditions when $H_U$ is nonsingular. Household Jacobians enter its blocks along with firm, resource, fiscal and policy derivatives. Check equilibrium residuals after reconstructing all sequences.
+
+The sequence-space Jacobian (SSJ) reuses a factorization for multiple shock paths at fixed structural parameters, while changing parameters generally changes the steady state, the household Jacobians and the equilibrium matrix. The approach is locally accurate where the underlying mappings are differentiable; large changes in active constraints or an aggregate zero lower bound can require nonlinear transition methods. Validate the horizon, asset grid, household derivatives and comparison with nonlinear paths before interpreting a policy response.

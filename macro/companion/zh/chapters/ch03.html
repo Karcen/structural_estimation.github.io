@@ -1,0 +1,235 @@
+<!doctype html>
+
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="宏观经济学结构估计教材：正文、习题、参考答案与 Python 交互实验。"><title>增长与动态优化 | 宏观经济学中的结构估计</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="../../assets/vendor/katex/katex.min.js"></script><script defer src="../../assets/locale.js"></script><script defer src="../../assets/reader.js"></script>
+</head><body class="reader-page" data-chapter="03"><a class="skip-link" href="ch03.html#main">跳至正文</a>
+<header class="mobile-bar"><button class="icon-button" data-open-nav aria-controls="reading-sidebar" aria-expanded="false">目录</button><a href="../index.html">宏观经济学</a><a href="../../../interactive_html/index.html?lang=zh">课程</a><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch03.html">English</a></header>
+<aside class="reading-sidebar" id="reading-sidebar" aria-label="教材导航">
+  <div class="sidebar-top"><a class="book-home" href="../index.html">宏观经济学中的 <br><span>结构估计</span></a><button class="nav-close icon-button" type="button" data-close-nav aria-label="关闭教材导航">×</button></div>
+  <div class="sidebar-language"><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch03.html">English</a></div><label class="nav-search-label" for="nav-search">查找章节</label><input class="nav-search" id="nav-search" type="search" placeholder="章名或篇名" autocomplete="off" data-nav-search>
+  <p class="visually-hidden" role="status" data-nav-status></p><nav class="chapter-navigation" aria-label="章节"><details class="nav-part" open><summary>问题、测量与均衡</summary><ol><li data-nav-item data-search="Structural questions and policy experiments Questions, measurement, and equilibrium 结构问题与政策实验 问题、测量与均衡 结构研究的对象 一个财政实验的完整推导 为什么均衡观测需要识别限制 从证据到估计后的实验 闭合政策预算与选择证据 数值工作坊：先恢复参数，再进行应用 延伸阅读 习题 参考文献"><a href="ch01.html"><span class="nav-number">01</span><span>结构问题与政策实验</span></a></li><li data-nav-item data-search="Macroeconomic data and measurement Questions, measurement, and equilibrium 宏观数据与测量 问题、测量与均衡 模型的核算边界 存量、流量与时间单位 构造的状态：资本与生产率 观测方程是一种统计模型 趋势、周期与信息日期 数值工作坊：测量审计 延伸阅读 习题 参考文献"><a href="ch02.html"><span class="nav-number">02</span><span>宏观数据与测量</span></a></li><li data-nav-item data-search="Growth and dynamic optimization Questions, measurement, and equilibrium 增长与动态优化 问题、测量与均衡 资源、增长与收敛 最优储蓄与无穷远处的边界 递归选择与精确解 增长、税收与平稳数量的识别内容 连续时间与数值步长 数值工作坊：三项独立求解核对 延伸阅读 习题 参考文献"><a href="ch03.html" aria-current="page"><span class="nav-number">03</span><span>增长与动态优化</span></a></li><li data-nav-item data-search="Competitive equilibrium, welfare, and generations Questions, measurement, and equilibrium 竞争均衡、福利与世代 问题、测量与均衡 竞争交易与资源核算 私人状态与递归一致性 效率、社会权重与福利单位 有限寿命、储蓄与代际政策 分配归宿与政策总体 数值工作坊：均衡与世代核算 延伸阅读 习题 参考文献"><a href="ch04.html"><span class="nav-number">04</span><span>竞争均衡、福利与世代</span></a></li><li data-nav-item data-search="Uncertainty and recursive macroeconomics Questions, measurement, and equilibrium 不确定性与递归宏观经济学 问题、测量与均衡 信息、可容许计划与充分状态 概率转移与平稳风险 状态依存选择、资产价格与保险 贝尔曼迭代与数值证书 精确增长、预防性储蓄与可观测风险 数值工作坊：已知答案的期望计算 延伸阅读 习题 参考文献"><a href="ch05.html"><span class="nav-number">05</span><span>不确定性与递归宏观经济学</span></a></li></ol></details><details class="nav-part"><summary>宏观经济模型求解</summary><ol><li data-nav-item data-search="Local solutions and determinacy Solving macroeconomic models 局部解与均衡确定性 宏观经济模型求解 时序、稳态与导数单位 稳定路径与投影条件 广义矩阵束 RBC 政策与归一化脉冲反应 可观测矩与近似阶数 数值工作坊：先求解，再检验近似 延伸阅读 习题 参考文献"><a href="ch06.html"><span class="nav-number">06</span><span>局部解与均衡确定性</span></a></li><li data-nav-item data-search="Global methods and endogenous grids Solving macroeconomic models 全局方法与内生网格 宏观经济模型求解 储蓄问题与数值定义域 近似、政策评价与政策改进 内生节点与借贷约束分支 条件风险与期望精度 决策误差与估计误差 数值工作坊：控制精度的方法比较 延伸阅读 习题 参考文献"><a href="ch07.html"><span class="nav-number">07</span><span>全局方法与内生网格</span></a></li><li data-nav-item data-search="Transition paths and occasionally binding constraints Solving macroeconomic models 转移路径与偶尔绑定约束 宏观经济模型求解 宣布、继承状态与实验 有限边值问题与尾部 打靶法、稀疏系统与延续法 不可逆性与资本边际价值 互补区域、识别与价格 数值工作坊：求解路径与不等式 延伸阅读 习题 参考文献"><a href="ch08.html"><span class="nav-number">08</span><span>转移路径与偶尔绑定约束</span></a></li></ol></details><details class="nav-part"><summary>识别与统计推断</summary><ol><li data-nav-item data-search="Identification in structural macroeconomics Identification and statistical inference 结构宏观经济学中的识别 识别与统计推断 识别的对象是观测规律 联立决定的财政例子 完整的观测等价 局部导数与弱信息 弱识别与矩反演置信集合 测量、冲击与政策不变性 Python 工作坊：诊断脊线 延伸阅读 习题 参考文献"><a href="ch09.html"><span class="nav-number">09</span><span>结构宏观经济学中的识别</span></a></li><li data-nav-item data-search="Calibration, GMM, and simulated moments Identification and statistical inference 校准、广义矩估计与模拟矩 识别与统计推断 校准是一个经济逆问题 从经济限制到 GMM 模拟矩方法 间接推断与目标选择 Python 实践：受控的矩实验 用最小距离法匹配脉冲响应 RBC与新凯恩斯模型的受控比较 延伸阅读 习题 参考文献"><a href="ch10.html"><span class="nav-number">10</span><span>校准、广义矩估计与模拟矩</span></a></li><li data-nav-item data-search="State-space models and the Kalman likelihood Identification and statistical inference 状态空间模型与卡尔曼似然 识别与统计推断 从均衡动态到测量 预测与高斯条件分布 新息似然 预测及预测不确定性的来源 平滑使用完整样本 Python实践：似然与学习检验 延伸阅读 习题 参考文献"><a href="ch11.html"><span class="nav-number">11</span><span>状态空间模型与卡尔曼似然</span></a></li><li data-nav-item data-search="Maximum likelihood and frequentist uncertainty Identification and statistical inference 最大似然与频率学派不确定性 识别与统计推断 最大化的是哪个概率模型？ 结构模型的求逆需要雅可比 寻找并核对最大值 剖面、边界与自助法推断 嵌套求解与约束估计 Python实践：可复现的恢复研究 延伸阅读 习题 参考文献"><a href="ch12.html"><span class="nav-number">12</span><span>最大似然与频率学派不确定性</span></a></li><li data-nav-item data-search="Bayesian estimation and posterior diagnostics Identification and statistical inference 贝叶斯估计与后验诊断 识别与统计推断 后验及其经济支撑集 先验、单位与变换 从后验比率得到Metropolis–Hastings 预测检验与识别 后验政策分析与模型证据 边际似然的精确先验宽度实验 Python实践：从精确后验到RBC后验 延伸阅读 习题 参考文献"><a href="ch13.html"><span class="nav-number">13</span><span>贝叶斯估计与后验诊断</span></a></li><li data-nav-item data-search="Nonlinear filtering and particle methods Identification and statistical inference 非线性滤波与粒子方法 识别与统计推断 超出高斯分布的滤波问题 重要性采样与序贯权重 无偏似然与有偏对数似然 非线性详例：随机波动率 固定样本下的粒子对数似然方差测量 粒子参数估计与平滑 Python实践：非线性估计之前的精确基准 延伸阅读 习题 参考文献"><a href="ch14.html"><span class="nav-number">14</span><span>非线性滤波与粒子方法</span></a></li></ol></details><details class="nav-part"><summary>结构宏观经济应用</summary><ol><li data-nav-item data-search="An estimated real business cycle model Structural macroeconomic applications 一个估计的真实经济周期模型 结构宏观经济应用 经济实验及其来源 稳态与增长约定 推导局部解 测量、恢复与识别 Python实践：求解、模拟、估计与评估 恢复与历史预测的数值证据 使用模拟测量的最大似然 独立模拟样本的后验 观测测量与留出预测 延伸阅读 习题 参考文献"><a href="ch15.html"><span class="nav-number">15</span><span>一个估计的真实经济周期模型</span></a></li><li data-nav-item data-search="New Keynesian models and monetary policy Structural macroeconomic applications 新凯恩斯模型与货币政策 结构宏观经济应用 RBC均衡框架的扩展 价格设定与菲利普斯曲线 政策规则与局部均衡确定性 什么识别货币政策参数？ 政策比较、福利与利率下限 Python实践：系数、根与干预 实践：估计简化三方程系统 延伸阅读 习题 参考文献"><a href="ch16.html"><span class="nav-number">16</span><span>新凯恩斯模型与货币政策</span></a></li><li data-nav-item data-search="Fiscal policy and the composition of public spending Structural macroeconomic applications 财政政策与公共支出构成 结构宏观经济应用 财政实验及其核算 偏好与公共服务价值 搜寻、工资支出与匹配剩余 可比乘数与再配置 教学经济中的生产性投资 识别与Python执行 延伸阅读 习题 参考文献"><a href="ch17.html"><span class="nav-number">17</span><span>财政政策与公共支出构成</span></a></li><li data-nav-item data-search="Deterministic policy experiments and Japan Structural macroeconomic applications 确定性政策实验与日本 结构宏观经济应用 历史实验、信息与继承状态 家庭价值、工时与税收日期 匹配流量、职位销毁与议价 作为双边界均衡的转移 定义并解释政策比较 Python执行与转移检验 延伸阅读 习题 参考文献"><a href="ch18.html"><span class="nav-number">18</span><span>确定性政策实验与日本</span></a></li><li data-nav-item data-search="Growth, development, and business cycle accounting Structural macroeconomic applications 增长、发展与经济周期核算 结构宏观经济应用 生产边界与残差生产率 增长与发展分解 投资价格与安装资本 原型楔子与条件实验 测量与机制评估 Python 执行与独立核算检查 延伸阅读 习题 参考文献"><a href="ch19.html"><span class="nav-number">19</span><span>增长、发展与经济周期核算</span></a></li><li data-nav-item data-search="Search, matching, and labor market estimation Structural macroeconomic applications 搜寻、匹配与劳动市场估计 结构宏观经济应用 劳动市场对象、风险率与匹配 价值、议价与稳态进入 比较静态与招聘效率 转移证据与结构识别 动态价值与财政干预 Python执行与闭式基准 延伸阅读 习题 参考文献"><a href="ch20.html"><span class="nav-number">20</span><span>搜寻、匹配与劳动市场估计</span></a></li></ol></details><details class="nav-part"><summary>异质性与分布动态</summary><ol><li data-nav-item data-search="Incomplete markets and household heterogeneity Heterogeneity and distributional dynamics 不完全市场与家庭异质性 异质性与分布动态 家庭风险、资产与市场机会 最优储蓄、约束与预防性动机 内生网格与经济误差检查 稳态债券与资本市场均衡 家庭证据与结构识别 Python执行与精确储蓄比较 延伸阅读 习题 参考文献"><a href="ch21.html"><span class="nav-number">21</span><span>不完全市场与家庭异质性</span></a></li><li data-nav-item data-search="Stationary distributions and aggregate transitions Heterogeneity and distributional dynamics 稳态分布与总量转移 异质性与分布动态 人口输运与矩保持 稳态、混合与残差证书 分布统计量与比较静态 已宣布改革与均衡转移路径 原始人群的转移福利 Python执行与分布检查 延伸阅读 习题 参考文献"><a href="ch22.html"><span class="nav-number">22</span><span>稳态分布与总量转移</span></a></li><li data-nav-item data-search="Aggregate risk and the Krusell--Smith method Heterogeneity and distributional dynamics"><a href="ch23.html"><span class="nav-number">23</span><span>总量风险与Krusell–Smith方法</span></a></li><li data-nav-item data-search="Sequence-space methods and HANK Heterogeneity and distributional dynamics 序列空间方法与HANK 异质性与分布动态 逐期家庭反应与消息 分布导数与假消息构造 均衡组合与资本时序 单资产货币经济及财政账户 传导渠道与结构推断 Python执行与局部均衡精度 延伸阅读 习题 参考文献"><a href="ch24.html"><span class="nav-number">24</span><span>序列空间方法与HANK</span></a></li><li data-nav-item data-search="Firm dynamics, misallocation, and environmental policy Heterogeneity and distributional dynamics 企业动态、资源错配与环境政策 异质性与分布动态 给定价格的生产与继续经营决策 进入、占用测度与行业规模 再配置基准与生产率计量 环境收费、技术采用与财政归宿 调度约束与可再生能源进入价值 估计、实现与政策比较 不可逆采用、选择与企业面板信息 延伸阅读 习题 参考文献"><a href="ch25.html"><span class="nav-number">25</span><span>企业动态、资源错配与环境政策</span></a></li></ol></details><details class="nav-part"><summary>敏感性、政策评估与可复现性</summary><ol><li data-nav-item data-search="Derivatives, sensitivity, and surrogate models Sensitivity, policy assessment, and reproducibility 导数、敏感性与代理模型 敏感性、政策评估与可复现性 均衡映射与求导对象 残差、近似与经济精度预算 有限扰动与受控求导 自动导数、不动点与有效约束 近似误差如何进入估计与政策 代理与最终决策精度 均衡曲率与政策决策精度 延伸阅读 习题 参考文献"><a href="ch26.html"><span class="nav-number">26</span><span>导数、敏感性与代理模型</span></a></li><li data-nav-item data-search="Model assessment and policy uncertainty Sensitivity, policy assessment, and reproducibility 模型评估与政策不确定性 敏感性、政策评估与可复现性 哪些观测能评估拟合模型？ 预测分布与诊断比较 政策不变性与报告效应的识别 状态、冲击、参数与模型不确定性 预期损失、遗憾与信息价值 遵循证据的政策评估 明确有界模型模糊性下的政策选择 延伸阅读 习题 参考文献"><a href="ch27.html"><span class="nav-number">27</span><span>模型评估与政策不确定性</span></a></li><li data-nav-item data-search="Reproducible structural macroeconomics Sensitivity, policy assessment, and reproducibility 可复现的结构宏观经济学 敏感性、政策评估与可复现性 结果及其依赖结构 快照、日期与观测定义 移植时序、单位与频率 嵌套计算与可复现随机设计 独立检查与比较容差 重建与扩展研究记录 从投资决策到政策报告的完整解析基准 延伸阅读 习题 参考文献"><a href="ch28.html"><span class="nav-number">28</span><span>可复现的结构宏观经济学</span></a></li></ol></details></nav>
+  <nav class="reference-navigation" aria-label="参考资料"><h2>参考资料</h2><ul><li><a href="../appendices/mathematical-certificates.html">数学误差界及其适用范围</a></li><li><a href="../appendices/computational-record.html">计算实验</a></li><li><a href="../appendices/python-guide.html">使用与修改 Python 配套程序</a></li><li><a href="../appendices/references.html">参考文献</a></li><li><a href="../../../interactive_html/index.html?lang=zh">交互课程</a></li></ul></nav>
+</aside><button class="nav-scrim" data-close-nav aria-label="关闭教材导航" tabindex="-1"></button>
+<div class="reader-layout"><main class="reading-main" id="main"><header class="chapter-heading" id="ch:03"><p class="chapter-identity">第 3 章</p><h1>增长与动态优化</h1><nav class="page-resources" aria-label="本页资源"><a href="../../../book/Structural_Estimation_in_Macroeconomics.pdf#page=65" title="在教材 PDF 中打开本节">PDF 第 33 页</a> <a href="../answers/ch03.html">参考答案</a> <a href="../../../notebooks/01_growth.ipynb" download>Python 笔记本</a> <a href="../../../latex/chapters/ch03/main.tex">LaTeX 源文件</a></nav></header>
+<article class="manuscript"><p>家庭可以通过放弃今日消费把商品带入未来。在固定储蓄率下，积累方程追踪这一牺牲能换来多少资本与收入；在最优化经济体中，则由偏好决定这一牺牲是否值得。在两类环境中沿着同一套资源核算追踪下去，既能看清共同技术提供的解析检验，也能明确不同储蓄规则如何决定投资数据所能揭示的行为信息。</p>
+<p>给定生产函数、人口与机械储蓄率，索洛模型追踪增长经济中的资本积累；引入偏好则将这一储蓄率转化为受可行性与期末边界条件约束的跨期选择<span class="citation" data-cites="Solow1956 Ramsey1928">(<a href="ch03.html#ref-Solow1956" role="doc-biblioref">Solow 1956</a>; <a href="ch03.html#ref-Ramsey1928" role="doc-biblioref">Ramsey 1928</a>)</span>。将两种框架并置，有助于看清各项增长预测背后精确的行为限制。</p>
+<div class="learningobjectives">
+<div class="block-title">
+<p><strong>学习目标</strong></p>
+</div>
+<p>读者应能归一化增长经济；证明基本索洛递推的收敛性；推导欧拉条件与横截条件；联系序贯表述与贝尔曼表述；解析求解对数效用增长模型；识别相对于平稳参数组合，转移过程观测额外提供的偏好信息。</p>
+</div>
+<h2 id="resources-growth-and-convergence"><span class="section-number">3.1</span> 资源、增长与收敛</h2>
+<p>在一个分析性人口模型中，保持某种生产性资源固定，令人口对收入作出反应。设土地为<span class="math inline">\(Q&gt;0\)</span>，人口为<span class="math inline">\(N\)</span>，产出为<span class="math inline">\(Y=AQ^\xi N^{1-\xi}\)</span>，其中<span class="math inline">\(0&lt;\xi&lt;1\)</span>。人均产出为<span class="math inline">\(y=A(\frac{Q}{N})^\xi\)</span>。人口增加会提高总产出并降低平均产出：<span class="math inline">\(\frac{\partial y}{\partial N}=-\xi \frac{y}{N}&lt;0\)</span>。</p>
+<p>设人口服从<span class="math inline">\(\frac{\dot N}{N}=\chi(y-\bar y)\)</span>，其中<span class="math inline">\(\chi&gt;0\)</span>，<span class="math inline">\(\bar y&gt;0\)</span>为生存收入参考值。技术固定时，正的人口稳态满足<span class="math inline">\(y=\bar y\)</span>与<span class="math inline">\(N^*=Q(\frac{A}{\bar y})^{\frac{1}{\xi}}\)</span>。永久性生产率提高先增加人均收入，随后增加人口，直至收入回到参考水平。</p>
+<p>固定系数积累模型采用另一假设。若<span class="math inline">\(Y=\frac{K}{v}\)</span>，资本产出系数<span class="math inline">\(v&gt;0\)</span>固定，且<span class="math inline">\(\dot K=sY-\delta K\)</span>，则产出增长率为<span class="math inline">\(\frac{s}{v}-\delta\)</span>。由于可积累资本不存在边际报酬递减，储蓄改变增长率。技术与调整边际共同决定储蓄对增长的影响。因此，需要核对具体政策实验究竟依赖哪些稀缺要素与内生反应。</p>
+<p>时间为离散形式。资本<span class="math inline">\(K_t\)</span>在第<span class="math inline">\(t\)</span>期期初可用；本期投资到<span class="math inline">\(t+1\)</span>才可用。劳动为<span class="math inline">\(L_t\)</span>，每名工人的效率为<span class="math inline">\(A_t\)</span>，生产为<span class="math display">\[Y_t=F(K_t,A_tL_t),\qquad
+ K_{t+1}=(1-\delta)K_t+sY_t.\]</span>。假定<span class="math inline">\(0&lt;s&lt;1\)</span>、<span class="math inline">\(0&lt;\delta\leq1\)</span>及规模报酬不变。令<span class="math inline">\(f(k)=F(k,1)\)</span>严格递增且严格凹，满足<span class="math inline">\(f(0)=0\)</span>、<span class="math inline">\(f'(0)=\infty\)</span>，并满足<span class="math inline">\(f'(k)\to0\)</span>（当<span class="math inline">\(k\to\infty\)</span>时）。人口与效率分别以固定总增长率<span class="math inline">\(g_L\geq1\)</span>和<span class="math inline">\(g_A\geq1\)</span>增长。</p>
+<p>定义每有效劳动者资本<span class="math inline">\(k_t=\frac{K_t}{A_tL_t}\)</span>并令<span class="math inline">\(G=g_Ag_L\)</span>。齐次性给出<span class="equation-wrap"><span class="math-anchor" id="eq:03-solow"></span><span class="math display">\[\begin{equation}
+ k_{t+1}=T(k_t)=\frac{(1-\delta)k_t+sf(k_t)}{G}.\tag{3.1}
+\end{equation}\]</span></span>人口增长与效率增长都会稀释每有效劳动者资本，其精确净稀释率为<span class="math inline">\(G-1\)</span>，而简单相加净增长率会漏掉二者的交叉乘积项。沿平衡增长路径，归一化资本保持不变，总资本与总产出则以总增长率<span class="math inline">\(G\)</span>增长。</p>
+<p>平均产出递减直接源自凹性与<span class="math inline">\(f(0)=0\)</span>。对<span class="math inline">\(0&lt;k_1&lt;k_2\)</span>，写作<span class="math inline">\(k_1=\omega k_2+(1-\omega)0\)</span>且<span class="math inline">\(\omega=\frac{k_1}{k_2}\in(0,1)\)</span>；严格凹性给出<span class="math inline">\(f(k_1)&gt;\omega f(k_2)\)</span>，两边除以<span class="math inline">\(k_1=\omega k_2\)</span>即得<span class="math inline">\(\frac{f(k_1)}{k_1}&gt;\frac{f(k_2)}{k_2}\)</span>。由于稻田条件使这一严格递减的比值从无穷大降至零，正稳态条件<span class="equation-wrap"><span class="math-anchor" id="eq:03-solow-steady"></span><span class="math display">\[\begin{equation}
+ \frac{f(k^*)}{k^*}=\frac{G-1+\delta}{s}\tag{3.2}
+\end{equation}\]</span></span>在排除下文正初始资本定义域外的零资本退化不动点之后，存在唯一正解<span class="math inline">\(k^*&gt;0\)</span>。</p>
+<div class="proposition">
+<div class="block-title">
+<p><strong>命题 3.1（单调收敛）。</strong></p>
+</div>
+<p><span id="prop:03-solow" data-label="prop:03-solow"></span> 对任意<span class="math inline">\(k_0&gt;0\)</span>，方程<a href="ch03.html#eq:03-solow" data-reference-type="eqref" data-reference="eq:03-solow" title="Printed PDF page 34">(3.1)</a>单调收敛至<span class="math inline">\(k^*\)</span>。</p>
+</div>
+<div class="proof">
+<div class="block-title">
+<p><em>证明。</em> <strong>证明</strong></p>
+</div>
+<p>对<span class="math inline">\(0&lt;k&lt;k^*\)</span>，<span class="math inline">\(\frac{f(k)}{k}\)</span>递减意味着<span class="math inline">\(T(k)&gt;k\)</span>。由于<span class="math inline">\(T\)</span>严格递增，<span class="math inline">\(T(k)&lt;T(k^*)=k^*\)</span>。因此，从<span class="math inline">\(k^*\)</span>下方出发的路径递增且有上界。其极限存在、为正，由连续性可知它是不动点，因此必等于<span class="math inline">\(k^*\)</span>。对<span class="math inline">\(k&gt;k^*\)</span>，同样论证给出<span class="math inline">\(k^*&lt;T(k)&lt;k\)</span>，因此从稳态上方出发的路径递减至稳态。◻</p>
+</div>
+<p>证明同时利用平均生产率递减与<span class="math inline">\(T\)</span>递增。前者给出调整方向，后者使每次迭代位于当前值与平稳存量之间。两者共同确立离散时间下的单调收敛。</p>
+<p>对<span class="math inline">\(f(k)=k^\alpha\)</span>，有<span class="math inline">\(0&lt;\alpha&lt;1\)</span>、<span class="equation-wrap"><span class="math-anchor" id="eq:03-solow-cd"></span><span class="math display">\[\begin{equation}
+ k^*=\left(\frac{s}{G-1+\delta}\right)^{\frac{1}{1-\alpha}},\qquad
+ \frac{K}{Y}=\frac{s}{G-1+\delta}.\tag{3.3}
+\end{equation}\]</span></span>。平衡增长路径上的人均收入为<span class="math inline">\(A_t(k^*)^\alpha\)</span>。效率增长固定时，永久提高储蓄使平衡增长收入水平提高，其弹性为<span class="math inline">\(\frac{\alpha}{1-\alpha}\)</span>，渐近收入增长率仍为<span class="math inline">\(g_A-1\)</span>。转移期间较快的增长，是向更高归一化存量调整的暂时结果。</p>
+<p>局部持续性公式是在归一化资本单位下求得的导数。对转移规律求导得到<span class="math inline">\(T'(k)=\frac{1-\delta+sf'(k)}{G}\)</span>。柯布—道格拉斯生产满足<span class="math inline">\(f'(k)=\alpha\frac{f(k)}{k}\)</span>，平稳状态满足<span class="math inline">\(s\frac{f(k^*)}{k^*}=G-1+\delta\)</span>。代入得到方程<a href="ch03.html#eq:03-convergence" data-reference-type="eqref" data-reference="eq:03-convergence" title="Printed PDF page 35">(3.4)</a>。由于<span class="math inline">\(0&lt;\alpha&lt;1\)</span>、<span class="math inline">\(G\geq1\)</span>与<span class="math inline">\(\delta&gt;0\)</span>，分子为正且严格小于<span class="math inline">\(G\)</span>。这些不等式确立了位于<span class="math inline">\((0,1)\)</span>的局部稳定根，并解释本经济中归一化收敛为何单调。</p>
+<p>在稳态附近，归一化资本偏离近似按<span class="equation-wrap"><span class="math-anchor" id="eq:03-convergence"></span><span class="math display">\[\begin{equation}
+ k_{t+1}-k^*\simeq\lambda(k_t-k^*),\qquad
+ \lambda=\frac{1-\delta+\alpha(G-1+\delta)}{G}\in(0,1).\tag{3.4}
+\end{equation}\]</span></span>演化。局部半衰期为<span class="math inline">\(\frac{\log(\frac12)}{\log\lambda}\)</span>，其中<span class="math inline">\(\lambda\)</span>是离散时间持续性系数；<span class="math inline">\(1-\lambda\)</span>与<span class="math inline">\(-\log\lambda\)</span>是两个相关的收敛速度度量，仅在调整缓慢时近似一致。</p>
+<div class="example">
+<div class="block-title">
+<p><strong>例 3.2（储蓄实验）。</strong></p>
+</div>
+<p>取<span class="math inline">\(\alpha=\frac{1}{3}\)</span>，固定折旧与增长，并要求<span class="math inline">\(2s&lt;1\)</span>，使两种储蓄政策均保留正消费。将<span class="math inline">\(s\)</span>翻倍，归一化资本变为原来的<span class="math inline">\(2^{\frac{3}{2}}\)</span>，归一化产出变为原来的<span class="math inline">\(\sqrt2\)</span>。消费为<span class="math inline">\((1-s)Y\)</span>，因此最终消费之比还包含因子<span class="math inline">\(\frac{1-2s}{1-s}\)</span>。储蓄提高当期的资本已经预定，投资增加最初会减少消费。这一明确的储蓄实验产生上述精确比较静态结果。</p>
+</div>
+<p>开展跨经济体收敛比较时，首先须明确共同的原始参数，或刻画储蓄、人口增长、技术与制度方面的差异。随后追踪各经济体从其继承存量向这些条件所隐含的平稳存量演化的路径。模型预测的是沿这些路径的条件调整。若要将该调整归因于某项储蓄政策，则需要有在相同控制条件下能够识别储蓄的变异。</p>
+<figure id="fig:03-solow" data-latex-placement="htbp">
+<img src="../../../results/figures/solow_transition.svg" alt="给定校准下的增长模型示例。左图固定储蓄率，展示资本从较低初始存量开始收敛。右图将有限网格的储蓄策略与对数效用、完全折旧模型的精确连续选择策略比较。">
+<figcaption><strong>图 3.1。</strong> 校准增长示例。左图：储蓄率固定时，资本从较低初始存量收敛。右图：有限网格储蓄政策与对数效用、完全折旧模型的精确连续选择政策比较。</figcaption>
+</figure>
+<p>半衰期由初始局部偏离的一个比例定义。对线性化路径<span class="math inline">\(\widetilde k_h=\lambda^h\widetilde k_0\)</span>，令<span class="math inline">\(\lambda^h=\frac{1}{2}\)</span>并取对数，得到<span class="math inline">\(h=\frac{\log(\frac12)}{\log\lambda}\)</span>。分子与分母均为负，因此期限为正，单位是模型期。年度模型与季度模型的半衰期须先换算频率，才能比较。因此，数学上无量纲的根具有依赖期间长度的经济解释。</p>
+<p>当有效稀释率为<span class="math inline">\(d=G-1+\delta\)</span>时，柯布—道格拉斯归一化产出为<span class="math inline">\(y^*(s)=\left(\frac{s}{d}\right)^{\frac{\alpha}{1-\alpha}}\)</span>，可持续私人消费为<span class="math inline">\(c^*(s)=(1-s)y^*(s)\)</span>。其对数导数<span class="equation-wrap"><span class="math-anchor" id="eq:03-rev-golden-saving"></span><span class="math display">\[\begin{equation}
+\tag{3.5}
+ \frac{d\log c^*}{ds}
+ =\underbrace{-\frac{1}{1-s}}_{\text{current output share consumed}}
+ +\underbrace{\frac{\alpha}{(1-\alpha)s}}_{\text{eventual output gain}},
+\end{equation}\]</span></span>在黄金律储蓄率<span class="math inline">\(s=\alpha\)</span>处改变符号：在技术、人口增长与折旧固定时，储蓄超过<span class="math inline">\(\alpha\)</span>会提高稳态产出却降低可持续消费。终身福利排序还必须权衡转移路径以及承担转型成本的家庭。</p>
+<p>在人口经济中，技术改变收入并引起人口内生调整；而在索洛经济中，人口增长外生给定，劳动增进型效率支撑人均收入增长。选择哪一个边际内生化决定了联合系统的状态向量与动态机制；在单纯的跨国收入回归无法分辨之处，关于人口、投资与技术的观测能够区分这两类调整路径。</p>
+<p>在改革日期，令两个经济体均继承<span class="math inline">\(k_0\)</span>，基准储蓄率为<span class="math inline">\(s_0\)</span>，改革储蓄率为<span class="math inline">\(s_1\)</span>。资本积累恒等式立即给出<span class="math inline">\(\Delta k_1=\frac{(s_1-s_0)f(k_0)}{G}\)</span>：由于当期产出使用已安装资本，每个有效工人的当期消费变动<span class="math inline">\(-(s_1-s_0)f(k_0)\)</span>，而新增储蓄仅在后续日期提升产出。</p>
+<h2 id="optimal-saving-and-the-boundary-at-infinity"><span class="section-number">3.2</span> 最优储蓄与无穷远处的边界</h2>
+<p>在最优化模型中，固定人口与效率，将劳动归一化为一，写成<span class="math inline">\(f(k)=Ak^\alpha\)</span>。令<span class="math inline">\(0&lt;\beta&lt;1\)</span>，效用递增且严格凹，并将可行路径限制为终身效用有定义的路径。规划者选择非负资本与正消费，最大化<span class="equation-wrap"><span class="math-anchor" id="eq:03-planner"></span><span class="math display">\[\begin{equation}
+ \sum_{t=0}^{\infty}\beta^t u(c_t),\qquad
+ c_t+k_{t+1}=f(k_t)+(1-\delta)k_t,\quad k_0&gt;0,\tag{3.6}
+\end{equation}\]</span></span>。金融资产表述还需施加可容许性限制，防止永久借新还旧。</p>
+<p>一个内点扰动将<span class="math inline">\(k_{t+1}\)</span>增加一单位，使<span class="math inline">\(c_t\)</span>减少一单位，并使<span class="math inline">\(t+1\)</span>的资源增加<span class="math inline">\(f'(k_{t+1})+1-\delta\)</span>。一阶条件为<span class="equation-wrap"><span class="math-anchor" id="eq:03-euler"></span><span class="math display">\[\begin{equation}
+ u'(c_t)=\beta u'(c_{t+1})[f'(k_{t+1})+1-\delta].\tag{3.7}
+\end{equation}\]</span></span>。回报取决于下期资本，因为那是今日购入的资本。净租金率<span class="math inline">\(f'\)</span>与储蓄总回报<span class="math inline">\(f'+1-\delta\)</span>是不同对象。</p>
+<p>对 CRRA 效用<span class="math inline">\(u'(c)=c^{-\sigma}\)</span>，方程<a href="ch03.html#eq:03-euler" data-reference-type="eqref" data-reference="eq:03-euler" title="Printed PDF page 37">(3.7)</a>变为<span class="math display">\[\frac{c_{t+1}}{c_t}
+ =\{\beta[f'(k_{t+1})+1-\delta]\}^{\frac{1}{\sigma}}.\]</span>。消费增长比对给定总回报的弹性为<span class="math inline">\(\frac{1}{\sigma}\)</span>。对均衡回报变化的储蓄反应还包含相应的财富与未来价格效应。</p>
+<p>在平稳内点配置上，<span class="equation-wrap"><span class="math-anchor" id="eq:03-modified-golden"></span><span class="math display">\[\begin{equation}
+ f'(k^*)=\beta^{-1}-1+\delta.\tag{3.8}
+\end{equation}\]</span></span>黄金律存量最大化可持续消费<span class="math inline">\(f(k)-\delta k\)</span>（满足<span class="math inline">\(f'(k)=\delta\)</span>）。而贴现规划者因<span class="math inline">\(\beta^{-1}-1&gt;0\)</span>会选择更小的平稳存量，在放弃当期消费的转移成本与更高的长期产出之间权衡，而非单纯最大化稳态消费。</p>
+<p>对于没有遗赠动机或终端生产收益的有限寿命家庭，剩余资源会被全部消费，从而<span class="math inline">\(k_{T+1}=0\)</span>。无限寿命家庭则仍对数值终点之后的生产赋予价值。为其赋予终端延续价值可以刻画这些后续机会。在人为设定的终点强加零资本，会给家庭带来清算激励，从而同时改变早期路径与尾部轨迹。</p>
+<p>非负资本问题常用的横截条件为<span class="equation-wrap"><span class="math-anchor" id="eq:03-tvc"></span><span class="math display">\[\begin{equation}
+ \lim_{T\to\infty}\beta^T u'(c_T)k_{T+1}=0.\tag{3.9}
+\end{equation}\]</span></span>。横截性阻止可行计划在极限中闲置具有正贴现边际价值的资源；相比之下，无庞氏约束界定可行借贷行为而非最优性本身。借贷限制确立可容许性，而横截性提供最优边界条件；即便在极限表达式具有相同数值的储蓄问题中，二者在概念上依然截然有别。</p>
+<p>对满足欧拉方程与横截条件的正可行候选路径，假定生产凹、效用凹，比较路径具有相同初始资本、非负未来资本，且效用比较允许取无限期极限。将候选路径<span class="math inline">\(\{c_t^*,k_{t+1}^*\}\)</span>与另一可行路径比较。凹性给出<span class="math display">\[u(c_t)-u(c_t^*)\leq u'(c_t^*)
+ \{[f'(k_t^*)+1-\delta](k_t-k_t^*)-(k_{t+1}-k_{t+1}^*)\}.\]</span>。贴现并求和至<span class="math inline">\(T\)</span>后，欧拉方程消去所有内部资本项。共同初始存量使余式为<span class="math display">\[\sum_{t=0}^{T}\beta^t[u(c_t)-u(c_t^*)]
+ \leq-\beta^Tu'(c_T^*)(k_{T+1}-k_{T+1}^*)
+ \leq\beta^Tu'(c_T^*)k_{T+1}^*.\]</span>。最后一个不等式利用替代路径资本非负。取允许的极限，并应用方程<a href="ch03.html#eq:03-tvc" data-reference-type="eqref" data-reference="eq:03-tvc" title="Printed PDF page 38">(3.9)</a>，上界变为零。不存在能够提高终身效用的可行替代路径，因此在给定假设下充分性成立。</p>
+<p>无需假定价值函数，也能得到欧拉方程。固定一条内点可行路径，选择日期<span class="math inline">\(t\)</span>。将<span class="math inline">\(k_{t+1}\)</span>增加小量<span class="math inline">\(h\)</span>，使当期消费减少<span class="math inline">\(h\)</span>、下期消费增加<span class="math inline">\(f(k_{t+1}+h)-f(k_{t+1})+(1-\delta)h\)</span>，保持之后所有存量不变。贴现效用在<span class="math inline">\(h=0\)</span>处的导数为<span class="math display">\[-\beta^tu'(c_t)
+ +\beta^{t+1}u'(c_{t+1})[f'(k_{t+1})+1-\delta].\]</span>。内点路径允许正、负两个方向的小扰动，因此最优性要求该式为零。资本边界处可能无法沿一个方向扰动，由此产生不等式与互补乘子。时序与内点假设决定边际限制的形式。</p>
+<p>乘子推导明确展示充分性证明中的抵消。令<span class="math inline">\(R_t^*=f'(k_t^*)+1-\delta\)</span>与<span class="math inline">\(\lambda_t=\beta^tu'(c_t^*)\)</span>。候选路径的欧拉方程给出<span class="math inline">\(\lambda_{t-1}=\lambda_tR_t^*\)</span>，适用于<span class="math inline">\(t\geq1\)</span>。在凹性界的求和中，内部日期<span class="math inline">\(t\)</span>的资本系数为<span class="math inline">\(\lambda_tR_t^*-\lambda_{t-1}=0\)</span>。所有比较路径从相同资本出发，日期零的项为零，最终仅剩末端项。这种望远镜消去说明具有经济含义的终端限制为何必要：它控制有限日期一阶条件始终无法消去的边界项。</p>
+<p>两条路径在某个正消费日期上不同时，严格凹性加强上述结论。生产凹、可行集凸时，考虑可自由处置的剩余资源后，可行资本与消费路径的平均仍可行。若声称两条不同消费路径均最优，严格凹效用会使其平均严格优于二者。在给定存在性与极限条件下，最优消费因此唯一。分散化表示可独立选择价格单位，消费配置的唯一性不受影响。</p>
+<p>按贴现效用衡量，终端表达式评价家庭留而未消费的资源：<span class="math inline">\(k_{T+1}\)</span>记录实物商品，<span class="math inline">\(u'(c_T)\)</span>提供其边际效用，<span class="math inline">\(\beta^T\)</span>则将该价值折现回日期零。在证明所用的凹性与可容许性条件下，正的极限值意味着尚有未利用的资源足以支撑可行的福利改进。由于相邻期欧拉方程只约束相邻期权衡，这一终端选择须由横截条件闭合。</p>
+<p>带有终端价值的有限期计算可以在不强加清算的前提下近似无限期经济。设数值问题在日期<span class="math inline">\(T\)</span>结束，延续价值为<span class="math inline">\(\Phi(k_T)\)</span>。截至日期<span class="math inline">\(T-1\)</span>的目标加上<span class="math inline">\(\beta^T\Phi(k_T)\)</span>，给出最末一条边际条件<span class="math inline">\(u'(c_{T-1})=\beta\Phi'(k_T)\)</span>。若<span class="math inline">\(\Phi\)</span>是精确的无限期价值，该条件便能重现无限期选择。对<span class="math inline">\(\Phi\)</span>作局部近似会引入尾部误差，其影响可通过延长期限并比较早期路径来评估，这就将经济边界条件同第<a href="ch08.html#ch:08" data-reference-type="ref" data-reference="ch:08" title="Printed PDF page 115">8</a>章中的转移动态求解器联系了起来。</p>
+<h2 id="recursive-choice-and-an-exact-solution"><span class="section-number">3.3</span> 递归选择与精确解</h2>
+<p>当期资本概括相关历史时，价值函数求解<span class="equation-wrap"><span class="math-anchor" id="eq:03-bellman"></span><span class="math display">\[\begin{equation}
+ V(k)=\max_{0\leq k'\leq f(k)+(1-\delta)k}
+ \{u(f(k)+(1-\delta)k-k')+\beta V(k')\}.\tag{3.10}
+\end{equation}\]</span></span>，最大化选择构成政策<span class="math inline">\(k'=g(k)\)</span>。包络条件与选择的一阶条件恢复方程<a href="ch03.html#eq:03-euler" data-reference-type="eqref" data-reference="eq:03-euler" title="Printed PDF page 37">(3.7)</a>。递归表述计算相关初始状态上的选择，转移计算则从给定初始条件出发评价一个序列。</p>
+<p>在对数效用、完全折旧、<span class="math inline">\(A&gt;0\)</span>及正资本条件下，利用凹性、可行性与横截条件直接验证贝尔曼方程。对数价值在不受限制的正定义域上无界，因此有界函数收缩定理需要另行限定定义域。逐项追踪系数可以验证这一递归基准。采用<span class="math inline">\(V(k)=a+b\log k\)</span>时，资本<span class="math inline">\(k\)</span>处的目标为<span class="math inline">\(\log(Ak^\alpha-k')+\beta a+\beta b\log k'\)</span>，对<span class="math inline">\(k'\)</span>的导数为<span class="math inline">\(-\frac{1}{Ak^\alpha-k'}+\frac{\beta b}{k'}\)</span>。在<span class="math inline">\(b&gt;0\)</span>上，二阶导数严格为负。唯一内点最优解满足<span class="math inline">\(k'=\beta b(Ak^\alpha-k')\)</span>，给出储蓄份额<span class="math inline">\(q=\frac{\beta b}{1+\beta b}\)</span>。由于<span class="math inline">\(q\in(0,1)\)</span>，当期与下期消费机会均为正。</p>
+<p>将该政策代入目标得到<span class="math display">\[\log[(1-q)A]+\alpha\log k
+ +\beta a+\beta b\log(qA)+\alpha\beta b\log k.\]</span>。令<span class="math inline">\(\log k\)</span>的系数与左端相等，得到<span class="math inline">\(b=\alpha+\alpha\beta b\)</span>。由于<span class="math inline">\(1-\alpha\beta&gt;0\)</span>，有<span class="math inline">\(b=\frac{\alpha}{1-\alpha\beta}\)</span>与<span class="math inline">\(q=\alpha\beta\)</span>。令常数项相等，得到所列的<span class="math inline">\(a\)</span>值。系数匹配在每个正资本存量上证明了函数方程；横截计算验证相应的无限期资源选择。所得系数与配置为<span class="equation-wrap"><span class="math-anchor" id="eq:03-exact"></span><span class="math display">\[\begin{equation}
+ b=\frac{\alpha}{1-\alpha\beta},\qquad
+ g(k)=\alpha\beta Ak^\alpha,\qquad
+ c(k)=(1-\alpha\beta)Ak^\alpha.\tag{3.11}
+\end{equation}\]</span></span>，常数为<span class="math display">\[a=\frac{\log[(1-\alpha\beta)A]+\beta b\log(\alpha\beta A)}{1-\beta}.\]</span>。代入可验证贝尔曼与欧拉方程。横截表达式为<span class="math inline">\(\beta^t\frac{k_{t+1}}{c_t}=\beta^t\frac{\alpha\beta}{1-\alpha\beta}\to0\)</span>，由此完成最优路径验证。</p>
+<p>在这个对数效用经济中，观测到的储蓄份额为<span class="math inline">\(\alpha\beta\)</span>。该记录首先识别出一个乘积。竞争性要素份额提供了关于<span class="math inline">\(\alpha\)</span>的独立证据，此后储蓄份额便识别出<span class="math inline">\(\beta\)</span>。部分折旧或非对数效用会使储蓄依赖于状态。因此，来自此类经济的平均储蓄率代表沿其历史轨迹的一系列决策的平均；将其等同于精确的常值政策，会增加额外的行为限制。</p>
+<p>精确政策也能解析求解转移动态。取对数得到<span class="math inline">\(\log k_{t+1}=\log(\alpha\beta A)+\alpha\log k_t\)</span>，平稳对数存量为<span class="math inline">\(\log k^*=\frac{\log(\alpha\beta A)}{1-\alpha}\)</span>。动态方程减去该平稳方程，得到<span class="equation-wrap"><span class="math-anchor" id="eq:03-rev-exact-transition"></span><span class="math display">\[\begin{equation}
+\tag{3.12}
+ \log\left(\frac{k_t}{k^*}\right)
+ =\alpha^t\log\left(\frac{k_0}{k^*}\right).
+\end{equation}\]</span></span>。在此基准中，<span class="math inline">\(\alpha\)</span>是在正资本定义域上对数资本的精确转移根。消费占产出的份额固定，因此消费的对数偏离为<span class="math inline">\(\alpha^{t+1}\log\left(\frac{k_0}{k^*}\right)\)</span>。数值程序可利用这两个公式，独立核对政策评价与时间索引。</p>
+<p>在有限数值域上，严格为正的可行消费为当期回报提供了界。贝尔曼迭代求解这一有限选择问题，其残差用于控制迭代误差。将所得政策与精确解析政策作比较，便可揭示限制状态域与可选行动集所带来的影响。这两项比较分别定位了数值偏差的不同组成部分。</p>
+<p>比较价值水平既需要政策规则，也需要效用归一化。每期效用增加常数<span class="math inline">\(d\)</span>，选择不变，无限期价值提高<span class="math inline">\(\frac{d}{1-\beta}\)</span>。效用乘以正常数，会同比缩放价值与边际效用，并保留选择。当比较采用一致偏好与总体时，以消费等价单位计算福利差可以消除这些任意单位。因此，解释原始价值差须使用生成该差值的精确流量效用与贴现约定。</p>
+<h2 id="growth-taxes-and-what-stationary-quantities-identify"><span class="section-number">3.4</span> 增长、税收与平稳数量的识别内容</h2>
+<p>人口固定、劳动增进型效率为<span class="math inline">\(A_{t+1}=g_AA_t\)</span>时，定义<span class="math inline">\(\widetilde c_t=\frac{c_t}{A_t}\)</span>与<span class="math inline">\(\widetilde k_t=\frac{k_t}{A_t}\)</span>。柯布—道格拉斯可行性变为<span class="math display">\[\widetilde c_t+g_A\widetilde k_{t+1}
+ =\widetilde k_t^\alpha+(1-\delta)\widetilde k_t.\]</span>。CRRA 效用下，除去与选择无关的加性项，变换目标的贴现因子为<span class="math inline">\(\widetilde\beta=\beta g_A^{1-\sigma}\)</span>。归一化目标有限需要适当有界性及<span class="math inline">\(\widetilde\beta&lt;1\)</span>。在平衡增长路径上，原始欧拉条件要求<span class="equation-wrap"><span class="math-anchor" id="eq:03-growth-euler"></span><span class="math display">\[\begin{equation}
+ f'(\widetilde k^*)+1-\delta=\frac{g_A^\sigma}{\beta}.\tag{3.13}
+\end{equation}\]</span></span>。可行性中的增长项与变换后的偏好权重都须保留。纳入人口增长时，还须说明福利加权的是人数，还是各世代的平均成员；缺少该约定，不能直接将人口增长放入贴现。</p>
+<p>在明确预期、税收、风险与测量方式后，平稳回报约束了<a href="ch03.html#eq:03-growth-euler" data-reference-type="eqref" data-reference="eq:03-growth-euler" title="Printed PDF page 42">(3.13)</a>中的参数组合，而转移动态路径提供了能够将<span class="math inline">\(\sigma\)</span>与<span class="math inline">\(\beta\)</span>分离开来的消费增长和回报变异。仅凭平稳配置无法识别效用曲率：要估计支配跨期调整的参数，证据必须来自真正发生调整的数据。</p>
+<p>在相同贴现因子下，不同的<span class="math inline">\(\sigma\)</span>值在确定性基准中给出相同的内点平稳资本。曲率在调整过程中进入欧拉增长方程。因此，追踪可预测回报变动之后的消费轨迹，能够提供平稳资本产出比所不具备的信息。当明确了信息与测量假设后，转移动态测量值或独立的偏好证据便可提供相应的限制。</p>
+<p>在索洛经济中，平稳资本产出比记录的是相对于折旧和增长的储蓄。同时提高储蓄与有效稀释率，可以保持该比率不变而改变调整速度。投资观测数据与转移路径能够将这两种变动分别揭示出来。因此，平衡增长事实是作为资源限制与均衡限制的联合集合进入估计的，其中每项限制都同其能够区分的参数相联系。</p>
+<p>设政府以税率<span class="math inline">\(\tau_k\in[0,1)\)</span>对资本租金收入征税，并将税收作为定额转移返还。企业支付边际产出。给定税制下，家庭总回报为<span class="math inline">\(1-\delta+(1-\tau_k)f'(k')\)</span>。这一约定对租金收入征税且不扣除折旧；对净资本收入征税会产生不同回报。税收返还在总量资源中抵消，税后边际回报进入私人储蓄激励。</p>
+<p>在平稳内点均衡上，<span class="math inline">\(1=\beta[1-\delta+(1-\tau_k)f'(k^*)]\)</span>。采用柯布—道格拉斯技术时，<span class="math display">\[k^*=\left[\frac{(1-\tau_k)\alpha A}{\beta^{-1}-1+\delta}\right]^{\frac{1}{1-\alpha}}.\]</span>。在这一环境中，提高税收降低平稳资本。福利计算须在给定偏好下评价返还与转移消费路径。提供公共服务的政策还须明确服务收益及其融资。</p>
+<p>若拟合模型遗漏了资本税，观测到的低资本存量就可能被归因于耐心程度、生产率或折旧。税收记录可以定位家庭回报中的楔子，要素价格度量边际生产，而转移动态则揭示储蓄如何作出反应。</p>
+<p>平衡增长归一化既可在约束中推导，也可在目标函数中推导。对于<span class="math inline">\(\sigma\ne1\)</span>，使用<span class="math inline">\(u(c)=\frac{c^{1-\sigma}-1}{1-\sigma}\)</span>与<span class="math inline">\(c_t=A_0g_A^t\widetilde c_t\)</span>。日期<span class="math inline">\(t\)</span>效用中取决于选择的部分为<span class="math display">\[\frac{A_0^{1-\sigma}}{1-\sigma}
+ \bigl(\beta g_A^{1-\sigma}\bigr)^t\widetilde c_t^{1-\sigma}.\]</span>。正常数<span class="math inline">\(A_0^{1-\sigma}\)</span>不会改变最优选择。变换后的贴现因子为<span class="math inline">\(\widetilde\beta=\beta g_A^{1-\sigma}\)</span>。对于对数效用，有<span class="math inline">\(\log c_t=\log A_0+t\log g_A+\log\widetilde c_t\)</span>；前两项与选择无关，归一化消费上的有效贴现因子仍为<span class="math inline">\(\beta\)</span>。</p>
+<p>平稳回报限制使用原始消费增长。在<span class="math inline">\(c_{t+1}=g_Ac_t\)</span>下，欧拉方程变为<span class="math inline">\(c_t^{-\sigma}=\beta g_A^{-\sigma}c_t^{-\sigma}R^*\)</span>。消去正边际效用，得到<span class="math inline">\(R^*=\frac{g_A^\sigma}{\beta}\)</span>。在归一化可行性中，一单位下期归一化资本耗费<span class="math inline">\(g_A\)</span>单位今日归一化商品。在该问题中使用变换后的贴现因子，得到相同条件。仅保留两项调整中的一项，会改变未来资本的机会成本，进而改变推断的贴现因子。</p>
+<p>资本税楔子带来另一项方程层面的区分。对租金收入征税、不允许扣除折旧时，私人总回报为<span class="math inline">\(1-\delta+(1-\tau_k)\alpha A(k')^{\alpha-1}\)</span>。观测税前租金率确定企业边际产出，税收记录确定私人回报。二者均未观测时，用资本作匹配会混淆贴现因子与楔子。对净收入征税的模型给出<span class="math inline">\(1+(1-\tau_k)[f'(k')-\delta]\)</span>。差异来自税基内的折旧处理。跨这两种约定比较税收参数，需要共同法定定义或明确映射。</p>
+<p>对于确定性 CRRA 偏好，在消费、回报、税收与信息测量无误的条件下，对欧拉方程取对数可得<span class="math inline">\(\log\beta+\log R_{t+1}=\sigma\Delta\log c_{t+1}\)</span>。回报与消费增长观测值之间的变异可以分离其截距与斜率。在平稳配置处，消费增长为零，仅留下截距中的参数组合。在不确定性下，由边际效用加权的预期回报提供相关限制。第<a href="ch10.html#ch:10" data-reference-type="ref" data-reference="ch:10" title="Printed PDF page 151">10</a>章将推导这些用于估计的条件矩。</p>
+<h2 id="continuous-time-and-the-numerical-step"><span class="section-number">3.5</span> 连续时间与数值步长</h2>
+<p>同一配置问题可写为连续时间形式，使比率、水平与边界条件的联系更清楚。固定人口与技术，采用凹技术与凹效用，将路径限制为非负资本且效用比较收敛的路径。规划者最大化<span class="math inline">\(\int_0^\infty e^{-\rho t}u(c(t))\,dt\)</span>，约束为<span class="math inline">\(\dot k=f(k)-\delta k-c\)</span>，其中<span class="math inline">\(\rho&gt;0\)</span>，给定<span class="math inline">\(k(0)\)</span>。上方圆点表示对日历时间求导。消费与产出是单位时间流量，资本仍是存量。数值微分方程求解器改变步长时，须保留这些单位。</p>
+<p>协态方程来自现值表述。令<span class="math inline">\(p(t)\)</span>乘资本积累方程，构成现值哈密顿函数<span class="math inline">\(e^{-\rho t}u(c)+p[f(k)-\delta k-c]\)</span>。控制变量最优性给出<span class="math inline">\(p=e^{-\rho t}u'(c)\)</span>，协态方程给出<span class="math inline">\(\dot p=-p[f'(k)-\delta]\)</span>。定义当期值乘子<span class="math inline">\(\lambda=e^{\rho t}p\)</span>。乘积求导法则给出<span class="math inline">\(\dot\lambda=\rho\lambda+e^{\rho t}\dot p=[\rho+\delta-f'(k)]\lambda\)</span>。因此，不耐心项来自乘子单位的改变，是贴现目标与当期值方程一致所必需的项。</p>
+<p>当期值哈密顿函数为<span class="math inline">\(\mathcal H=u(c)+\lambda[f(k)-\delta k-c]\)</span>。内点控制变量最优性给出<span class="math inline">\(\lambda=u'(c)\)</span>，当期值协态方程为<span class="math inline">\(\dot\lambda=[\rho+\delta-f'(k)]\lambda\)</span>。CRRA 偏好下，对<span class="math inline">\(u'(c)=c^{-\sigma}\)</span>作对数微分得到<span class="equation-wrap"><span class="math-anchor" id="eq:03-continuous"></span><span class="math display">\[\begin{equation}
+ \dot k=f(k)-\delta k-c,\qquad
+ \frac{\dot c}{c}=\frac{f'(k)-\delta-\rho}{\sigma}.
+ \tag{3.14}
+\end{equation}\]</span></span>。可容许路径上相应的最优终端限制为<span class="math inline">\(e^{-\rho t}u'(c(t))k(t)\to0\)</span>。</p>
+<p>在稳态处，有<span class="math inline">\(f'(k^*)=\delta+\rho\)</span>与<span class="math inline">\(c^*=f(k^*)-\delta k^*\)</span>。在相平面中，可持续消费曲线标示资本零增长，穿过<span class="math inline">\(k^*\)</span>的垂线标示消费零增长。在该存量下方，扣除折旧后的净回报高于不耐心程度，消费增长；在其上方，消费下降。继承资本固定了起始存量。选择初始消费以满足终端条件，便可从该起点选出经济上可容许的路径。</p>
+<p>在<span class="math inline">\(c^*&gt;0\)</span>与<span class="math inline">\(f''(k^*)&lt;0\)</span>下，局部雅可比矩阵精确刻画鞍点结构。稳态处矩阵为<span class="math display">\[\begin{pmatrix}\rho&amp;-1\\\frac{c^*f''(k^*)}{\sigma}&amp;0\end{pmatrix}.\]</span>，行列式为<span class="math inline">\(\frac{c^*f''(k^*)}{\sigma}&lt;0\)</span>，因此两个特征值异号。时间向前演进时，仅一个方向收敛。这一连续时间刻画对应离散经济的稳定根论证，连续时间的稳定性标准是实部为负，离散时间则要求根位于单位圆内。</p>
+<p>为联系两种时间表述，采用长度为<span class="math inline">\(h\)</span>的数值区间、贴现<span class="math inline">\(\beta_h=e^{-\rho h}\)</span>及流量资源更新<span class="math inline">\(k(t+h)\simeq k(t)+h[f(k(t))-\delta k(t)-c(t)]\)</span>。储蓄总回报近似为<span class="math inline">\(1+h[f'(k)-\delta]\)</span>。离散欧拉方程随之给出<span class="math inline">\(\log[\frac{c(t+h)}{c(t)}]\simeq \frac{h[f'(k)-\delta-\rho]}{\sigma}\)</span>，极限为<span class="math inline">\(h\)</span>趋于零。数值区间缩短时，离散欧拉关系收敛到连续时间的边际权衡。</p>
+<p>即使连续系统对所有<span class="math inline">\(a&gt;0\)</span>均稳定，显式数值步自身也可能诱发不稳定。对于标量常微分方程<span class="math inline">\(\dot x=-ax\)</span>，步长<span class="math inline">\(h\)</span>上的精确转移为<span class="math inline">\(x(t+h)=e^{-ah}x(t)\)</span>，其收缩因子<span class="math inline">\(e^{-ah}\in(0,1)\)</span>对所有<span class="math inline">\(h&gt;0\)</span>均成立。相比之下，显式向前步给出<span class="math inline">\(x_{j+1}=(1-ah)x_j\)</span>，一旦<span class="math inline">\(ah&gt;1\)</span>即转为负值并在<span class="math inline">\(ah\geq2\)</span>时振荡或发散，而隐式步<span class="math inline">\(x_{j+1}=x_j-ahx_{j+1}\)</span>的因子始终为<span class="math inline">\(\frac{1}{1+ah}\in(0,1)\)</span>。对比这些积分器能在经济稳定性已知的问题中单独分离数值稳定性，说明为何经济参数不变仍需细化步长或改用隐式求解器。</p>
+<p>经济转移动态问题提供了继承资本与终端条件，初始消费则有待确定。打靶法改变这一初始选择，对所得资本与消费路径积分，并将其尾部与终端条件作比较。堆叠法则同时施加两端边界条件。数值积分精度与远期尾部近似在不同阶段进入，因此可在保持经济参数固定的情况下分别加以评估。</p>
+<h2 id="numerical-workshop-three-independent-solution-checks"><span class="section-number">3.6</span> 数值工作坊：三项独立求解核对</h2>
+<p>使用精确的总增长因子在 Python 中实现索洛递推。分别从解析平稳存量的两侧出发，追踪资本序列。对照证明检验其变化方向与极限。随后将起点移近稳态，并将所得调整过程同局部半衰期公式作比较。</p>
+<p>在最优化经济中，从对数效用、完全折旧的精确基准开始。在求解网格以外的点，将插值得到的数值政策与方程<a href="ch03.html#eq:03-exact" data-reference-type="eqref" data-reference="eq:03-exact" title="Printed PDF page 40">(3.11)</a>比较。随后将部分折旧转移作为边值问题求解，施加初始资本与远期平稳闭合。通过对数变换保持消费与资本为正，并在水平值上验证资源与欧拉残差。延长期限，直至早期路径对终端闭合不敏感。这样可分别检查截断与方程求解器的收敛。</p>
+<p>以精确政策为基准，报告测试状态上的政策距离误差、最优性残差与可行性。每份输出均保存说明性参数选择及所得诊断。</p>
+<h2 id="further-reading"><span class="section-number">3.7</span> 延伸阅读</h2>
+<p><span class="citation" data-cites="Solow1956">Solow (<a href="ch03.html#ref-Solow1956" role="doc-biblioref">1956</a>)</span>发展资本积累基准。<span class="citation" data-cites="Ramsey1928">Ramsey (<a href="ch03.html#ref-Ramsey1928" role="doc-biblioref">1928</a>)</span>将跨期配置表述为最优化问题。<span class="citation" data-cites="StokeyLucasPrescott1989">Stokey et al. (<a href="ch03.html#ref-StokeyLucasPrescott1989" role="doc-biblioref">1989</a>)</span>提供严格的递归方法，<span class="citation" data-cites="Judd1998">Judd (<a href="ch03.html#ref-Judd1998" role="doc-biblioref">1998</a>)</span>发展数值技术。</p>
+<h2 id="exercises:ch03"><span class="section-number">3.8</span> 习题</h2>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 3.1（索洛比较静态）。</strong></p>
+</div>
+<p><span id="ex:03-1" data-label="ex:03-1"></span><span class="sans-serif">[D] 难度 2</span> 对柯布—道格拉斯生产，推导包含人口与效率增长的稳态、产出的储蓄弹性及局部持续性系数。解释更高储蓄率为何未必提高稳态消费。</p>
+<p><a href="../answers/ch03.html#answer:03-1" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 3.2（有限与无限期限）。</strong></p>
+</div>
+<p><span id="ex:03-2" data-label="ex:03-2"></span><span class="sans-serif">[D] 难度 2</span> 在对数效用与完全折旧下，推导无遗赠有限期问题倒数第二期的储蓄份额。将其与无限期份额比较，并解释差异。</p>
+<p><a href="../answers/ch03.html#answer:03-2" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 3.3（递归基准）。</strong></p>
+</div>
+<p><span id="ex:03-3" data-label="ex:03-3"></span><span class="sans-serif">[D] 难度 2</span> 验证<span class="math inline">\(V(k)=a+b\log k\)</span>中用于方程<a href="ch03.html#eq:03-exact" data-reference-type="eqref" data-reference="eq:03-exact" title="Printed PDF page 40">(3.11)</a>的每个系数。推导稳态与精确的对数资本收敛系数。解释单独的储蓄数据识别什么。</p>
+<p><a href="../answers/ch03.html#answer:03-3" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 3.4（增长与贴现）。</strong></p>
+</div>
+<p><span id="ex:03-4" data-label="ex:03-4"></span><span class="sans-serif">[D] 难度 2</span> 人口固定、效率增长为<span class="math inline">\(g_A\)</span>时，推导归一化资源约束、变换后的 CRRA 贴现因子及平衡增长欧拉条件。若<span class="math inline">\(g_A=1\)</span>，固定平稳总回报约束<span class="math inline">\(\beta\)</span>与<span class="math inline">\(\sigma\)</span>的哪个组合？</p>
+<p><a href="../answers/ch03.html#answer:03-4" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 3.5（精确转移）。</strong></p>
+</div>
+<p><span id="ex:03-5" data-label="ex:03-5"></span><span class="sans-serif">[D] 难度 3</span> 在对数效用、完全折旧且<span class="math inline">\(A\)</span>固定的经济中，从<span class="math inline">\(k_0&gt;0\)</span>出发推导完整资本与消费路径。求初始对数资本偏离减半所需的精确时间。证明相应横截表达式趋于零。</p>
+<p><a href="../answers/ch03.html#answer:03-5" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 3.6（租金收入税）。</strong></p>
+</div>
+<p><span id="ex:03-6" data-label="ex:03-6"></span><span class="sans-serif">[D] 难度 2</span> 令政府以<span class="math inline">\(\tau_k\in[0,1)\)</span>对租金收入征税并返还税收。推导柯布—道格拉斯生产下的平稳资本及其对<span class="math inline">\(1-\tau_k\)</span>的弹性。将该回报与允许扣除折旧的净资本收入税比较。解释由此对拟合贴现因子产生的识别含义。</p>
+<p><a href="../answers/ch03.html#answer:03-6" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 3.7（连续时间乘子的单位）。</strong></p>
+</div>
+<p><span id="ex:03-7" data-label="ex:03-7"></span><span class="sans-serif">[D] 难度 3</span> 利用<span class="math inline">\(\lambda=e^{\rho t}p\)</span>，从现值哈密顿函数推导当期值协态方程。推导 CRRA 消费增长与稳态雅可比矩阵。说明在<span class="math inline">\(f''(k^*)&lt;0\)</span>与<span class="math inline">\(c^*&gt;0\)</span>时为何存在一个稳定方向。</p>
+<p><a href="../answers/ch03.html#answer:03-7" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 3.8（经济稳定性与数值稳定性）。</strong></p>
+</div>
+<p><span id="ex:03-8" data-label="ex:03-8"></span><span class="sans-serif">[D] 难度 2</span> 对<span class="math inline">\(\dot x=-ax\)</span>，将精确区间转移与向前数值步、隐式数值步比较。推导各自稳定性条件。解释缺少终端经济限制时，对拉姆齐系统作稳定积分为何无法确定初始消费。</p>
+<p><a href="../answers/ch03.html#answer:03-8" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<p><a href="../answers/ch03.html#answers:ch03">阅读参考答案。</a></p>
+<h2 class="unnumbered" id="bibliography">参考文献</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-Judd1998" class="csl-entry" role="listitem">
+Judd, Kenneth L. 1998. <em>Numerical Methods in Economics</em>. MIT Press.
+</div>
+<div id="ref-Ramsey1928" class="csl-entry" role="listitem">
+Ramsey, Frank P. 1928. <span>“A Mathematical Theory of Saving.”</span> <em>The Economic Journal</em> 38 (152): 543–59. <a href="https://doi.org/10.2307/2224098">https://doi.org/10.2307/2224098</a>.
+</div>
+<div id="ref-Solow1956" class="csl-entry" role="listitem">
+Solow, Robert M. 1956. <span>“A Contribution to the Theory of Economic Growth.”</span> <em>The Quarterly Journal of Economics</em> 70 (1): 65–94. <a href="https://doi.org/10.2307/1884513">https://doi.org/10.2307/1884513</a>.
+</div>
+<div id="ref-StokeyLucasPrescott1989" class="csl-entry" role="listitem">
+Stokey, Nancy L., Robert E. Lucas Jr., and Edward C. Prescott. 1989. <em>Recursive Methods in Economic Dynamics</em>. Harvard University Press. <a href="https://doi.org/10.2307/j.ctvjnrt76">https://doi.org/10.2307/j.ctvjnrt76</a>.
+</div>
+</div>
+</article>
+<nav class="page-turns" aria-label="继续阅读"><a rel="prev" href="ch02.html"><span>上一章</span>宏观数据与测量</a><a rel="next" href="ch04.html"><span>下一章</span>竞争均衡、福利与世代</a></nav><footer class="reader-footer"><a href="../index.html">全部章节</a><a href="ch03.html#main">返回顶部</a><p>支持中英文与离线阅读。</p><div class="creator-credit"><span class="credit-lead">由</span> <strong>Jiacheng Zheng</strong><span class="credit-suffix"> 制作</span> <a href="https://karcen.github.io/zhengjiacheng.github.io/" target="_blank" rel="noopener"><strong>联系我</strong></a></div></footer></main>
+<aside class="on-this-page" aria-label="本页目录"><h2>本页目录</h2><nav><ol><li class="toc-level-2"><a href="ch03.html#resources-growth-and-convergence">资源、增长与收敛</a></li><li class="toc-level-2"><a href="ch03.html#optimal-saving-and-the-boundary-at-infinity">最优储蓄与无穷远处的边界</a></li><li class="toc-level-2"><a href="ch03.html#recursive-choice-and-an-exact-solution">递归选择与精确解</a></li><li class="toc-level-2"><a href="ch03.html#growth-taxes-and-what-stationary-quantities-identify">增长、税收与平稳数量的识别内容</a></li><li class="toc-level-2"><a href="ch03.html#continuous-time-and-the-numerical-step">连续时间与数值步长</a></li><li class="toc-level-2"><a href="ch03.html#numerical-workshop-three-independent-solution-checks">数值工作坊：三项独立求解核对</a></li><li class="toc-level-2"><a href="ch03.html#further-reading">延伸阅读</a></li><li class="toc-level-2"><a href="ch03.html#exercises:ch03">习题</a></li><li class="toc-level-2"><a href="ch03.html#bibliography">参考文献</a></li></ol></nav></aside></div><p class="visually-hidden" id="reader-status" role="status" aria-live="polite"></p></body></html>

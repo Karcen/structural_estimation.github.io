@@ -1,0 +1,44 @@
+The inversion must be supplemented by value comparisons when an action has several continuous candidates.
+
+Although the basic endogenous grid method of \citet{Carroll2006} works cleanly when the value function is concave and the optimal policy is monotone, neither condition holds globally in dynamic discrete-continuous (DDCC) models. Without taste shocks, the ex-ante value is the pointwise maximum of the choice-specific values and exhibits a kink wherever those branches cross. Even with a positive Type I extreme-value scale—where the log-sum formula smooths the crossing of differentiable branches—the integrated value function need not be globally concave, and that nonconcavity can generate multiple local solutions to the conditional Euler equation.
+
+When the standard EGM is applied in the presence of these kinks, the endogenous grid becomes non-monotone in a neighborhood of the switching threshold. The mapping from $c^j$ to $x^j$ is no longer injective, and interpolation on the non-monotone grid produces spurious oscillations in the policy function. \citet{IskhakovEtAl2017} developed the DC-EGM\idx{dc-egm} algorithm to handle this problem by explicitly tracking the upper envelope and pruning dominated segments of the endogenous grid.
+
+DC-EGM maintains candidate continuous-policy segments for every discrete action. It compares their values within each action before integrating the optimized action values across the private shocks.
+
+The calculation starts from the terminal-period or iteration-zero value function $V^0(x)$. For a finite-horizon model, $V^0(x) = u_T(x; \theta)$ (terminal bequest utility). For infinite-horizon value iteration, $V^0(x) = 0$ or any bounded initial guess.
+
+Each update uses a grid $\{c^1 < c^2 < \cdots < c^n\}$ on the continuous action space. For each discrete action $d \in \mathcal{D}$ and grid point $c^j$, the continuation approximation gives
+    \begin{equation}
+      \text{RHS}^j(d) = \underbrace{\beta \E\left[\frac{\partial V^k}{\partial x}(c^j, z') \,\bigg|\, z\right]}_{\text{discounted marginal value}},
+      \label{eq:ch16-dcegm-rhs}
+    \end{equation}
+    where $V^k$ is the current iterate, and the expectation is over the exogenous shock $z'$ given current exogenous state $z$. This is a matrix-vector multiplication over the transition density of $z'$.
+
+Inverting the first-order condition yields the current state $x^j(d)$ at which the continuous choice $c^j$ is optimal conditional on $d$ and $x^j(d)$:
+    \begin{equation}
+      x^j(d) = \left(-u_c(d,c^j,\cdot\,;\theta)\right)^{-1}\!\left(\underbrace{\text{RHS}^j(d)}_{\text{continuation marginal value}}\right).
+      \label{eq:ch16-dcegm-inverse}
+    \end{equation}
+    For the savings representation $c=a\prime$, the marginal cost $-u_c$ is assumed invertible in the current asset state, so this inversion is a simple evaluation of the inverse marginal utility function.
+
+The budget and state transition then give the value at $(x^j(d), d)$:
+    \begin{equation}
+      W^j(d) = \underbrace{u(d, c^j, x^j(d); \theta)}_{\text{current utility}} + \underbrace{\beta \E[V^k(c^j, z') \mid z]}_{\text{continuation}}.
+      \label{eq:ch16-dcegm-value}
+    \end{equation}
+
+If $x^j(d) \leq x^{j-1}(d)$ for some $j$, the endogenous grid folds back and the corresponding segment needs a dominance comparison. Non-monotonicity can signal nonconcavity or multiple conditional Euler solutions; a literal kink is not necessary.
+
+For each fixed $d$, interpolate every feasible candidate continuous-policy segment onto a common current-state grid and retain the largest candidate value at each point. This removes local continuous solutions dominated by another solution for the \emph{same} discrete action. Denote the resulting value by $\hat W(d,x)$. Only after resolving these within-action optima form
+\begin{equation}
+  V^{k+1}(x)=\log\sum_{d\in\mathcal D}\exp\{\underbrace{\hat W(d,x)}_{\text{best continuous candidate}}\}.
+  \label{eq:ch16-dcegm-envelope}
+\end{equation}
+With positive taste-shock scale, every feasible discrete action has positive probability. Retain every feasible optimized action value when computing the logsum and its choice probabilities. Without taste shocks, the final aggregation is instead $\max_d\hat W(d,x)$.
+
+A folded endogenous grid can contain several feasible continuous choices for the same current state and action. Sort the candidate segments, locate their intersections, and compare their values over overlaps; retain the globally best segment and the associated continuous policy. Also compare borrowing-constrained or other boundary choices. Sorting the grid and interpolating a single policy through all raw points can connect locally dominated optima. Crossings between different discrete actions determine deterministic switching thresholds, while crossings between continuous candidates within one action are the secondary-envelope problem addressed by DC-EGM \citep{IskhakovEtAl2017}.
+
+The exact discounted Bellman operator is a contraction\idx{contraction} on bounded values under the usual feasibility assumptions. A numerical DC-EGM implementation also uses interpolation, quadrature, and envelope selection; check the accuracy of these approximations against Bellman and Euler residuals. Finite-horizon models use backward induction. The per-iteration cost is $O(D \cdot n)$ function evaluations plus the upper envelope step, which is $O(D \cdot n \log n)$ with a sort-based implementation. Avoiding a continuous root solve at every grid point can reduce cost. The gain depends on quadrature, envelope construction, interpolation and the comparison solver; record matched accuracy and measured costs.
+
+During maximum likelihood or moment estimation, the continuous policy is evaluated at the observed states for every candidate parameter vector. Savings in that repeated calculation can reduce the outer optimizer's cost, provided interpolation and envelope accuracy remain adequate for the objective and its derivatives.

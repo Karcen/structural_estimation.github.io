@@ -1,0 +1,21 @@
+The fitted price path depends on the coefficient estimated from one simulated sample. Reestimating after resampling carries that sampling variation into the same policy calculation. To measure sampling variation under the maintained data-generating process, the chapter script runs an individual-level nonparametric bootstrap with 199 replications and seed 20260902. Each replication resamples complete person records and reestimates the model. It records the optimizer status, message, iterations, function evaluations, objective, and score residual before recomputing the \(m=1.1\) policy results.
+
+Although 185 of the 199 replications return the raw SciPy convergence flag, all 199 satisfy the prespecified numerical acceptance rule—which requires finite parameters, objective values, choice probabilities, and policy outputs, a negative price slope, choice probabilities summing to one within \(10^{-10}\), and a maximum absolute score component below \(10^{-4}\). Consequently, the bootstrap interval retains all 199 draws while reporting both counts explicitly rather than silently dropping optimizer warnings.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Simulated data.} Bootstrap intervals for the 10\% price increase, \(N=20{,}000\), 199 replications, seeds 20260831 and 20260902}
+\label{tab:ch02-bootstrap}
+\resizebox{\textwidth}{!}{\input{../results/ch02/mnl_bootstrap_table.tex}}
+\end{table}
+
+The intervals are narrow because the artificial sample contains 20,000 independent records. They describe sampling dispersion under this resampling procedure. Correlated utility shocks, endogenous prices, an incorrect choice set, changing service quality, and a supply response require changes to the model or policy calculation; resampling the same maintained specification does not account for them.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../results/ch02/mnl_bootstrap_policy.pdf}
+\caption{\textbf{Simulated data.} Bootstrap distributions for the 10\% price increase, \(N=20{,}000\), 199 replications, seeds 20260831 and 20260902. Each bar counts bootstrap draws within its interval; point estimates and percentile endpoints are reported in the preceding table.}
+\label{fig:ch02-bootstrap}
+\end{figure}
+
+For observed prices, identification must separate price from demand shocks. Likelihood, moment, and simulation criteria use that evidence differently. Score residuals diagnose stationarity; curvature determines what they imply for parameter accuracy. Substitution predictions need evidence that does not impose IIA. Uncertainty about the model and policy invariance remains part of the counterfactual interpretation. Chapters~\ref{ch:identification} through~\ref{ch:assessment-counterfactuals} examine these questions using the MNL project as a reference.

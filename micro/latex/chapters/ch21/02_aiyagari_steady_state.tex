@@ -1,0 +1,109 @@
+In the production economy of \citet{Aiyagari1994}\idx{aiyagari economy}, households receive uncertain labor income and choose how much to carry forward. At given wages and interest rates, their saving policies induce a wealth distribution that supplies capital and feeds back into prices.
+
+Households live over infinite discrete time $t = 0, 1, 2, \ldots$. A unit mass continuum of households is indexed by $i \in [0,1]$, with preferences
+\begin{equation}
+\E_0 \sum_{t=0}^\infty \underbrace{\beta^t u(c_{it})}_{\text{discounted period utility}},
+\label{eq:aiyagari-utility}
+\end{equation}
+where $u(c) = \frac{c^{1-\gamma}}{1-\gamma}$ for $\gamma\ne1$, with $u(c)=\log c$ at $\gamma=1$ (constant relative risk aversion), and $\beta < 1$ is the discount factor.
+
+Each household draws productivity $e_{it}$ from a finite state space $\mathcal{E} = \{e_1, e_2, \ldots, e_N\}$ with Markov transition matrix $\Pi$, where $\Pi_{jk} = \Prb(e_{t+1} = e_k \mid e_t = e_j)$. A common specification uses employment states, $e_1 = 0$ when unemployed and $e_2 = 1$ when employed; a richer process discretizes the AR(1) $\log e_t = \rho \log e_{t-1} + \varepsilon_t$ by Rouwenhorst's method with $N = 7$ or $N = 15$ grid points.
+
+Households hold a risk-free bond $a_{it}$ that pays gross return $1+r$, and borrowing is limited: $a_{it} \ge \underline{a}$ with $\underline{a} \le 0$. The natural borrowing limit is $\underline{a} = -\frac{w\,e_{\min}}{r}$ for $r>0$, the debt that can be repaid from the minimum income $w\,e_{\min}$ forever; an imposed limit can instead set $\underline{a} = 0$ or a debt ceiling such as $\underline{a} = -2$. State-contingent claims on $e_{it}$ are unavailable.
+
+Consumption and next-period assets exhaust current resources:
+\begin{equation}
+\underbrace{c_{it}}_{\text{consumption}} + \underbrace{a_{it+1}}_{\text{next-period assets}} = \underbrace{(1+r)a_{it}}_{\text{assets and return}} + \underbrace{w e_{it}}_{\text{labor income}},
+\label{eq:aiyagari-budget}
+\end{equation}
+where $w$ is the wage per efficiency unit of labor, taken as exogenous in partial equilibrium and endogenous in general equilibrium.
+
+At given wages and interest rates, the household solves the Bellman problem
+\begin{equation}
+V(a, e; r, w) = \max_{c, a'} \left\{ \underbrace{u(c)}_{\text{current utility}} + \underbrace{\beta \E_{e' \mid e}[V(a', e'; r, w)]}_{\text{continuation value}} \right\}
+\label{eq:aiyagari-bellman}
+\end{equation}
+subject to \eqref{eq:aiyagari-budget}, $a' \ge \underline{a}$ and $c>0$.
+
+An interior saving choice, $a' > \underline{a}$, satisfies
+\begin{equation}
+\underbrace{u'(c)}_{\text{current marginal cost}} = \underbrace{\beta(1+r)\E_{e' \mid e}[u'(c')]}_{\text{saving payoff}},
+\label{eq:aiyagari-euler}
+\end{equation}
+where $c' = (1+r)a' + we' - g(a',e')$ is next-period consumption under the savings policy $a'=g(a,e)$. To include the boundary, attach a multiplier $\nu\geq0$ to $a'-\underline a\geq0$. The first-order condition and the envelope condition $V_a(a',e')=(1+r)u'(c')$ then give
+\begin{equation}
+u'(c) \ge \beta(1+r)\E_{e' \mid e}[u'(c')],
+\label{eq:aiyagari-euler-constrained}
+\end{equation}
+with equality when the borrowing constraint is slack.
+
+On a full product grid with $1+r>0$, $w>0$ and smallest allowed current and next-period asset holding $a_{\min}$, positive consumption must be feasible even at the lowest-resource cell:
+\[
+\begin{aligned}
+c_{\max}(a_{\min},e_{\min})
+&=(1+r)a_{\min}+we_{\min}-a_{\min}\\
+&=r a_{\min}+we_{\min}>0.
+\end{aligned}
+\]
+At the natural debt limit this expression is zero, so the computational lower bound must lie strictly above it when $r>0$, as in \cref{ex:ch24:07}. A zero employment indicator specifies labor earnings, not total disposable income: retaining the zero-asset unemployment cell requires benefits or other resources explicitly in the budget and its financing, or a separately specified feasible state domain.
+
+To solve by value function\idx{value function} iteration, discretize the asset space: $\mathcal{A} = \{a_1, a_2, \ldots, a_M\}$ with $a_1 = a_{\min}\ge\underline{a}$ and $a_M$ large enough that no household chooses $a' > a_M$ in equilibrium, for example $50$ times mean annual income. Start from $V^{(0)}(a,e)$, such as zero or a complete-markets solution. Maximize the right side of \eqref{eq:aiyagari-bellman} at every $(a,e)\in\mathcal A\times\mathcal E$ over feasible $a'$ until successive values differ by less than $\epsilon$, recording the norm and stopping reason. Grid search suits a coarse grid; on a fine grid, interpolate $V$ with cubic splines and optimize numerically.
+
+\begin{proposition}[Monotonicity]
+At fixed prices with $1+r>0$, a common borrowing limit and continuously differentiable, strictly concave period utility, suppose the Bellman problem has finite continuation values and an attained optimum at each feasible state. Then the saving policy $g(a,e)$ is weakly increasing in $a$ for each fixed $e$. It can be constant where the borrowing constraint binds.
+\end{proposition}
+
+\begin{proof}
+Fix $e$ and write cash resources as $m=(1+r)a+we$. For a next-asset choice $b$, write the objective as $F(m,b)=u(m-b)+C_e(b)$, where $C_e(b)=\beta\E_{e'\mid e}V(b,e')$. Suppose $m_2>m_1$ but optimal choices satisfy $b_2<b_1$. Both choices are feasible at both resource levels: $b_1<m_1<m_2$ and $b_2<b_1$, and both satisfy the common lower bound. Strict concavity of $u$ makes the advantage of the higher saving choice strictly increase with resources:
+\[
+ \frac{\partial}{\partial m}\bigl[F(m,b_1)-F(m,b_2)\bigr]
+ =u'(m-b_1)-u'(m-b_2)>0.
+\]
+Optimality at $m_1$ implies $F(m_1,b_1)-F(m_1,b_2)\ge0$. The displayed inequality then gives $F(m_2,b_1)-F(m_2,b_2)>0$, contradicting optimality of $b_2$ at $m_2$. Thus saving cannot decrease with resources. Since $1+r>0$, resources increase with $a$, proving the claim.
+\end{proof}
+
+For CRRA utility with $\gamma>0$, $u'''(c)=\gamma(\gamma+1)c^{-\gamma-2}>0$, so a mean-preserving spread in future income raises expected marginal utility at fixed mean consumption; this is the local precautionary-saving mechanism. A strict ordering of policy functions in every state also depends on prices, the income comparison and binding constraints.
+
+\begin{proposition}[Binding constraint at low wealth]
+Under the preceding monotonicity conditions, states choosing $g(a,e)=\underline a$ form a lower interval of feasible wealth for each $e$. This interval may be empty or may cover the entire feasible domain. If the saving rule is continuous and crosses from the constraint to an interior choice, its upper endpoint $a^*(e)$ satisfies $g(a,e)=\underline a$ for $a\le a^*(e)$ and $g(a,e)>\underline a$ for $a>a^*(e)$. A change of regime can create a kink; monotonicity alone does not require one. When the constraint binds, consumption equals current cash resources less $\underline a$.
+\end{proposition}
+
+\begin{proof}
+If $g(a_2,e)=\underline a$ and $a_1<a_2$ is feasible, monotonicity and the lower bound imply
+\[
+ \underline a\le g(a_1,e)\le g(a_2,e)=\underline a.
+\]
+Thus every lower feasible wealth also chooses the constraint. If binding and interior states both exist, continuity places the boundary of this lower interval at a binding state, giving the stated threshold description. To characterize that boundary when the objective is strictly concave, let $C_e(b)=\beta\E_{e'\mid e}V(b,e')$ be concave with a finite right derivative at $b=\underline a$. Its right derivative in the saving choice at the bound is
+\[
+ d_e(a)=-u'((1+r)a+we-\underline a)+C'_{e,+}(\underline a).
+\]
+Concavity makes the bound optimal exactly when $d_e(a)\le0$, while $d_e(a)>0$ requires an interior attained optimum. Strict concavity of $u$ makes $d_e(a)$ increase with wealth, but a finite crossing is an additional condition, not a consequence of concavity alone. Finally, substitution into \eqref{eq:aiyagari-budget} gives $c=(1+r)a+we-\underline a$, including credit when $\underline a<0$.
+\end{proof}
+
+Let $\mu_t(da,e)$ be a probability measure, allowing an atom at the borrowing limit. For any asset set $B$,
+\begin{equation}
+ \mu_{t+1}(B,e')=\sum_e\int\underbrace{\mathbf1\{g(a,e)\in B\}}_{\text{savings allocation}}\underbrace{\Pi(e,e')}_{\text{income transition}}\,\underbrace{\mu_t(da,e)}_{\text{current household mass}}.
+ \label{eq:aiyagari-distribution-evolution}
+\end{equation}
+A stationary distribution\idx{stationary distribution} satisfies
+\begin{equation}
+ \mu^*(B,e')=\sum_e\int\mathbf1\{g(a,e)\in B\}\Pi(e,e')\,\mu^*(da,e).
+ \label{eq:aiyagari-stationary-distribution}
+\end{equation}
+This fixed point\idx{fixed point} maps an individual policy into an economy-wide mass; Section~\ref{sec:ha-distribution} computes it. A representative firm produces $Y = K^\alpha L^{1-\alpha}$ with Cobb-Douglas technology, rents capital at rate $r + \delta$ and hires labor at wage $w$, so profit maximization gives
+\begin{align}
+r + \delta &= \underbrace{\alpha \left(\frac{K}{L}\right)^{\alpha - 1}}_{\text{marginal capital product}}, \label{eq:aiyagari-r-foc}\\
+w &= \underbrace{(1-\alpha) \left(\frac{K}{L}\right)^\alpha}_{\text{marginal labor product}}. \label{eq:aiyagari-w-foc}
+\end{align}
+
+Aggregating household productivity gives labor supply $L = \int e \, d\mu(a, e) = \sum_{e} e \, \mu^*(e)$, where $\mu^*(e) = \int \mu^*(a, e) \, da$ is the marginal distribution of productivity; the integrals use the asset measure, including any atom at the borrowing limit. Normalizing $L=1$ fixes the productivity units. Households hold all capital (bonds are in zero net supply if no government), so aggregate assets equal aggregate capital:
+\begin{equation}
+K = \underbrace{\int a \, d\mu(a, e)}_{\text{household asset supply}} = \sum_{e} \int a \, \mu^*(a, e) \, da.
+\label{eq:aiyagari-capital-market-clearing}
+\end{equation}
+
+A steady-state equilibrium $(r,w,K,\{V,g\},\mu^*)$ satisfies the household, distribution and price restrictions jointly: $V$ and $g$ solve \eqref{eq:aiyagari-bellman}, the distribution is invariant under $(g,\Pi)$, and the $K$ from \eqref{eq:aiyagari-capital-market-clearing} supports firm prices in \eqref{eq:aiyagari-r-foc} and \eqref{eq:aiyagari-w-foc} with $L=1$.
+
+A constant consumption path in the Euler equation \eqref{eq:ha-rep-agent-euler} gives the complete-markets benchmark $r = \frac{1}{\beta} - 1$, or $4.17\%$ at $\beta = 0.96$ annually. In the stationary precautionary-saving equilibrium under the stated existence and income-risk conditions, the return lies below that benchmark. Households save more than under complete markets to self-insure, and the interest rate falls to induce firms to hold the higher capital stock. The gap is the \textit{precautionary savings premium}\idx{precautionary savings premium}; a premium of 1--2 percentage points is an illustrative magnitude for a specified income process, and the fixed-price checkpoint measures no general-equilibrium gap.
+
+A household conditions on its own state and prices. The distribution $\mu(a, e)$ enters the economy-wide equilibrium state. Equilibrium couples policy, stationary mass and prices through the distribution transition in Section~\ref{sec:ha-distribution} and the market residual in Section~\ref{sec:ha-equilibrium}.

@@ -1,0 +1,128 @@
+\Needspace{10\baselineskip}
+\section{Chapter 4: Extremum estimation: likelihood, moments, and simulation}
+\label{answers:ch04}
+
+\begin{referenceanswer}{4.1}[The observation determines the likelihood]
+With independent person records and observed attributes \(X_i\), the conditional choice likelihood is \(\prod_i P_{i,Y_i}(\theta\mid X_i)\). A report of shares instead observes a transformation of those records. Its likelihood is the probability of the reported counts, rounding intervals, or survey estimates under the sampling and reporting process. If every person has the same probability vector and integer counts \(n_j\) are observed, this is the multinomial likelihood \(\frac{N!\prod_j P_j^{n_j}}{\prod_j n_j!}\). With heterogeneous \(P_{ij}\), the count distribution sums over the person-level assignments consistent with the counts; the simple multinomial expression generally fails. Survey weights, common shocks, and rounding require further changes. Aggregation also discards the association between a person's attributes and choice, which the individual likelihood uses.
+\end{referenceanswer}
+
+\begin{referenceanswer}{4.2}[Three objects for the BART investigation]
+One likelihood object is the joint distribution of each commuter's observed mode before and after BART, conditional on access distance, fares, travel times, and the available alternatives. It requires linked person records, the sampling design, and a model of persistent unobserved tastes. One moment object is the difference between the observed BART share and the model's predicted share in the forecast population. It requires the population definition, choice counts or weighted share estimates, and attributes needed to aggregate predicted probabilities. An untargeted fact could be diversion from each access mode after BART opens, provided that diversion was omitted from estimation. It requires a comparable pre/post record or a credible intervention design. These choices answer different questions: an aggregate moment can match the BART total while a diversion record assesses where its riders came from.
+\end{referenceanswer}
+
+\begin{referenceanswer}{4.3}[Weighting and the estimand]
+Under correct specification, the population moments satisfy \(g(\theta_0)=0\). Any positive definite \(W\) assigns criterion zero to that solution; with identification, the population minimizer stays \(\theta_0\). The weight affects sampling efficiency because it changes how noisy sample moments enter the estimating equations; the usual efficient weight is the inverse moment covariance under the stated sampling design. Under misspecification, no parameter need make every moment zero. The first-order condition becomes \(G(\theta)^{\top}Wg(\theta)=0\), where \(G=\frac{\partial g}{\partial\theta^{\top}}\). Changing \(W\) then changes the trade-off among nonzero discrepancies and can move the pseudo-true parameter. Efficiency at a common target and choice among different targets are separate comparisons.
+\end{referenceanswer}
+
+\begin{referenceanswer}{4.4}[Where simulation is averaged]
+An observation-level simulator uses draws \(\nu_{ir}\) for person \(i\), computes that person's simulated prediction, and then averages over \(i\). Independent, conditionally mean-zero simulation errors can be reduced by this outer average; their variance is typically of order \(\frac{1}{NR}\) for a simple average of \(R\) independent draws per person. Nonlinear transformations can introduce a simulation bias that remains when \(R\) is fixed. A single global simulated economy uses one common set of \(R\) simulated records to approximate an aggregate prediction. Its error is of order \(R^{-\frac{1}{2}}\) and persists as the observed sample grows. Reusing common draws across parameter values improves comparison of objective values; it does not create additional independent simulations.
+\end{referenceanswer}
+
+\begin{referenceanswer}{4.5}[The separation proof]
+For \(\epsilon>0\), define \(C_\epsilon=\{\theta\in\ThetaSpace:\norm{\theta-\theta_0}\geq\epsilon\}\). If this set is nonempty, compactness, continuity, and the unique minimizer imply
+\[
+\delta_\epsilon:=\min_{\theta\in C_\epsilon}\{Q(\theta)-Q(\theta_0)\}>0.
+\]
+Let \(u_N=\sup_\theta|Q_N(\theta)-Q(\theta)|\), and write the approximate minimization error as \(a_N\geq0\), with \(a_N=o_p(1)\). Then
+\[
+Q(\widehat\theta_N)
+\leq Q_N(\widehat\theta_N)+u_N
+\leq Q_N(\theta_0)+a_N+u_N
+\leq Q(\theta_0)+a_N+2u_N.
+\]
+On the event \(a_N+2u_N<\delta_\epsilon\), the estimate cannot belong to \(C_\epsilon\). Uniform convergence and the optimization condition make that event's probability tend to one. Thus \(\Prb(\norm{\widehat\theta_N-\theta_0}\geq\epsilon)\to0\). An empty \(C_\epsilon\) makes the conclusion immediate.
+\end{referenceanswer}
+
+\begin{referenceanswer}{4.6}[Likelihood loss and identification]
+Under the correct density \(f_0=f_{\theta_0}\), subtract expected log likelihoods to obtain
+\[
+\ell(\theta_0)-\ell(\theta)
+=\int f_0(z)\log\frac{f_0(z)}{f_\theta(z)}\,dz
+=D_{\mathrm{KL}}(P_0\Vert P_\theta)\geq0.
+\]
+The inequality follows from the information inequality, with an infinite loss allowed when the candidate assigns zero density to a set of positive true probability. For mutually admissible densities, equality holds exactly when the induced distributions agree almost everywhere. These statements concern distributions and hold without point identification. Identification enters when equality of the observation laws implies \(\theta=\theta_0\), making the maximizer unique after the maintained normalizations and restrictions. Observationally equivalent parameters all attain the same maximum.
+\end{referenceanswer}
+
+\begin{referenceanswer}{4.7}[A zero set rather than a moment count]
+For positive definite \(W\), \(g(\theta)^{\top}Wg(\theta)\geq0\), with equality exactly when \(g(\theta)=0\). If the zero set is nonempty, its members achieve the smallest possible criterion and every minimizer belongs to it. For a rank-one example, let
+\[
+g(\theta_1,\theta_2)
+=(\theta_1+\theta_2-1)(1,2,3)^{\top}.
+\]
+Its Jacobian has identical columns \((1,2,3)^{\top}\) and rank one everywhere. All parameters on \(\theta_1+\theta_2=1\) fit the three moments exactly. Counting three moments against two parameters misses their redundancy; rank and global separation of the observation map supply the identifying content.
+\end{referenceanswer}
+
+\begin{referenceanswer}{4.8}[The alternative-constant score]
+Write \(d_{ij}=\ind\{Y_i=j\}\) and
+\[
+\ell_N(\beta)=\frac{1}{N}\sum_i\left\{\sum_jd_{ij}V_{ij}(\beta)
+-\log\sum_k\exp V_{ik}(\beta)\right\}.
+\]
+An alternative constant \(\alpha_j\) enters only \(V_{ij}\), so differentiation gives \(\frac{\partial\ell_N}{\partial\alpha_j}=N^{-1}\sum_i(d_{ij}-P_{ij})\). At an interior optimum, this derivative vanishes: \(N^{-1}\sum_iP_{ij}=N^{-1}\sum_i d_{ij}\). One constant is normalized, and its share equation follows because both share vectors add to one. The conclusion requires finite interior estimates and an accurately solved score; a penalized or boundary optimum has a different first-order condition. It matches aggregate shares while leaving the conditional substitution mechanism to the other restrictions.
+\end{referenceanswer}
+
+\begin{referenceanswer}{4.9}[A random-price-coefficient simulator]
+For a declared distribution \(F_\nu\), take \(V_{ij}(\theta,\nu)=a_{ij}(\theta)+(\bar\beta_p+\sigma_p\nu)p_{ij}\). An observation-level probability simulator is
+\[
+\widetilde P_{ij,R}(\theta)=\frac{1}{R}\sum_{r=1}^R
+\frac{\exp V_{ij}(\theta,\nu_{ir})}{\sum_k\exp V_{ik}(\theta,\nu_{ir})},
+\qquad \nu_{ir}\sim F_\nu.
+\]
+Keep these draws fixed during optimization. A global simulator instead draws complete records \((X_r,\nu_r)\) from a declared population distribution and computes \(\widetilde s_{j,R}=R^{-1}\sum_rP_j(X_r,\nu_r;\theta)\). Integrating the conditional choice probabilities avoids the additional noise from drawing categorical choices. With \(J=3\), use two independent share differences \(g_{N,R}=(\widehat s_1-\widetilde s_{1,R},\widehat s_2-\widetilde s_{2,R})^{\top}\) and criterion \(g_{N,R}^{\top}Wg_{N,R}\). The global and observation-level constructions have different simulation-error rates. Two aggregate moments identify at most two regular parameter directions, so the richer coefficient vector requires additional moments or fixed parameters.
+\end{referenceanswer}
+
+\begin{referenceanswer}{4.10}[The retained simulated record]
+The manifest declares \(N=20{,}000\), seed 20260831, and simulated choices. Its observed shares are \((0.3979,0.4459,0.1562)\), and its coefficient vector is
+\[
+(0.5702178514,-0.2955345734,0.9110896912,-1.0632594885)^{\top}.
+\]
+The fitted shares differ from observed shares by less than \(4\times10^{-11}\). Multiplying alternative 1's positive price feature by 1.1 gives shares \((0.4178285079,0.4173003147,0.1648711774)\), expected payment receipts \(0.6390951197\) per person versus \(0.6212640791\) at baseline, and mean consumer surplus change \(-0.0601079106\). Verify the numerical fields and the listed CSV hashes against the manifest recorded in the \hyperref[repo:ch04]{Chapter~4 repository entry}. The generator imports the MNL module recorded there; the Chapter~\ref{ch:estimation} exposition reuses the Chapter~\ref{ch:multinomial-logit} numerical record.
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Simulated data).} A separate 1200-person MNL sample gives policy shares \((0.415062, 0.43841, 0.146528)\), receipts \(0.671215\) per person, and mean surplus change \(-0.0626549\) artificial money units. Its achieved summed-score residual is \(1.40774\times10^{-7}\). Seed \(20261415\). The fallback script and its retained output are listed in the \hyperref[repo:ch04]{Chapter~4 repository entry}, alongside the canonical calculation.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{4.11}[Likelihood and full-score GMM]
+Use the same simulated \(X,y\), normalization, and four regressors for both estimators. Minimize the summed negative log likelihood with its analytic gradient. For the GMM calculation, define \(g_N(\beta)=N^{-1}\sum_i\frac{\partial\log P_{i,Y_i}}{\partial\beta}\) and solve \(g_N=0\), checking the Jacobian and the absence of a boundary solution. Any positive definite weight gives criterion zero at that root. Solving the canonical sample's full score gives
+\[
+\widehat\beta_{\mathrm{score}}
+=(0.5702178513,-0.2955345733,0.9110896913,-1.0632594883)^{\top}.
+\]
+Its maximum difference from the retained MLE is \(2.33\times10^{-10}\); both negative log likelihoods are 16,597.2819402443. The summed score residual falls from \(8.86\times10^{-7}\) at the BFGS endpoint to \(8.64\times10^{-14}\) at the refined score root. With \(W=I\), the latter GMM criterion is approximately \(3.51\times10^{-35}\). Compare each criterion on its own scale: the likelihood level and the squared average-score level are different objects. Equivalence here follows from the common identified score root, rather than from a general equivalence between likelihood and arbitrary moment choices.
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Simulated data).} On the same separate synthetic record, the MLE and full-score root differ by at most \(7.16397\times10^{-9}\). Their summed negative log likelihoods are \((1013.51, 1013.51)\), and the root's summed-score residual is \(1.73941\times10^{-11}\). Both objective scales and the independently checked moment Jacobian are recorded. Seed \(20261416\). The fallback script and its retained output are listed in the \hyperref[repo:ch04]{Chapter~4 repository entry}, alongside the canonical calculation.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{4.12}[Profiling unidentified directions]
+Let \(b=(\beta_{\mathrm{match}},\beta_p)\). For each feasible \(b\) on a declared grid, solve the two alternative-constant equations to match the two independent aggregate shares. Record the minimized share criterion and the constants. Where those equations admit an interior solution, all such \(b\) have criterion zero up to numerical error, forming a two-dimensional set of fits in the four-dimensional parameter space. Plot separate profiles in the match and price directions, always reoptimizing the constants. Holding the constants fixed would conceal their ability to absorb changes in the slopes. Compare price counterfactuals along this set to display the target's remaining variation. Restricting the admissible slopes can restrict the set, but the two share equations alone supply no regular four-parameter identification.
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Simulated data).} The separate share-only experiment reoptimizes both constants on refining slope grids. Maximum accepted share residual is \(1.25011\times10^{-13}\), while alternative 1's policy share spans \([0.383294, 0.44121]\). The JSON includes both profiles and the two-row moment Jacobian; this is a finite-grid fit set. Seed \(20261417\). The fallback script and its retained output are listed in the \hyperref[repo:ch04]{Chapter~4 repository entry}, alongside the canonical calculation.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{4.13}[An identified simulation exercise]
+A reproducible implementation records \(F_\nu\), the data seed, the integration seed, \(R\), the moments, weight, parameter bounds, and utility normalization. For example, keep the nonprice coefficients fixed and use conditional choice moments involving both price and match quality to estimate \((\bar\beta_p,\sigma_p)\). Check the moment Jacobian's rank and the profile's separation; two aggregate shares with freely estimated constants would instead produce the ridge in Answer 4.12. Generate normal draws once, evaluate the probability simulator in Answer 4.9 on a declared \(\sigma_p\) grid, and profile any remaining free coefficients using those same draws. Then repeat the grid with an independently recorded fresh seed at every point. The fixed-draw curve compares parameters with common simulation noise; the fresh-draw curve contains additional point-to-point Monte Carlo variation. Each plot should state \textbf{Simulated data}, the draw count, and the simulation design. A normal price coefficient has positive support when \(\sigma_p>0\); welfare calculations requiring a positive marginal utility of money need a different, explicitly stated restriction.
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Simulated data).} The separate normal random-price design fixes nonprice coefficients and uses three conditional moments with 400 common draws. It estimates \((\bar\beta_p,\sigma_p)=(-0.919962, 5.99544\times10^{-6})\), with criterion \(0.000162274\). The very small fitted dispersion and smallest moment singular value \(7.45648\times10^{-8}\) expose a near-boundary, weak local experiment. Fixed/fresh-seed profiles and independent Gaussian-quadrature checks are retained; no money-metric welfare is reported for this normal coefficient law. Seed \(20261418\). The fallback script and its retained output are listed in the \hyperref[repo:ch04]{Chapter~4 repository entry}, alongside the canonical calculation.
+\par\endgroup
+\end{referenceanswer}
+
+\begin{referenceanswer}{4.14}[Increasing the integration budget]
+Use the identified moment design declared in Answer 4.13 and, for example, nested draw counts \(R=100,400,1600\). Fix the observed data and reuse the first \(R\) draws from one recorded sequence at each budget; retain the same starts, bounds, and stopping rules. Save each estimate, objective, moment residual, and the alternative 1 share under the 10\% price intervention. Compare adjacent estimates and compare each target with a separately refined integration calculation. To distinguish integration variation from optimizer failures, also evaluate all three criteria at a common parameter vector and inspect their profiles. Independent repeated integration seeds quantify Monte Carlo dispersion. Higher \(R\) improves the probability approximation under the stated law of large numbers, while a single realized sequence need not give monotone parameter or policy convergence. Numerical changes depend on the declared moments and simulation design; the question specifies no unique SMM estimate to report.
+
+\par\smallskip
+\begingroup\raggedright
+\noindent\textbf{Self-contained fallback (Simulated data).} On exactly the preceding synthetic data, nested budgets 100, 400 and 1600 give first-integration-seed estimates \((0, 5.89022\times10^{-6}, 5.17762\times10^{-6})\) for the dispersion and refined policy shares \((0.402951, 0.402951, 0.402951)\). All five integration seeds, common-vector criteria, profiles and near-boundary outcomes remain recorded. The maximum 128/256-node target difference is \(4.44089\times10^{-16}\); realized convergence is not assumed monotone. Seed \(20261419\). The fallback script and its retained output are listed in the \hyperref[repo:ch04]{Chapter~4 repository entry}, alongside the canonical calculation.
+\par\endgroup
+\end{referenceanswer}
+
+\answerexerciseslink{04}

@@ -1,0 +1,241 @@
+\chapter{Incomplete markets and household heterogeneity}\label{ch:21}\chaptercode{21}
+
+\lettrine[lines=2]{A}{ temporary} earnings loss hits two households carrying very different balance sheets: one draws down liquid savings to smooth spending, whereas the other sits against its borrowing limit and must cut consumption directly. In an economy offering only a noncontingent bond, those individual asset positions govern how aggregate consumption adjusts as households accumulate precautionary buffers before bad shocks and spend them down afterward, tracing out both the wealth distribution and aggregate asset supply.
+
+\begin{learningobjectives}
+Formulate an uninsured household's recursive problem with a borrowing limit; derive Euler inequalities and endogenous-grid updates; distinguish Huggett bond clearing from Aiyagari capital clearing; construct a stationary equilibrium; and identify which household evidence disciplines risk, patience, and liquidity.
+\end{learningobjectives}
+
+\section{Household risk, assets, and market opportunities}
+
+
+The incomplete-market economies of \citet{Huggett1993} and \citet{Aiyagari1994} connect uninsured earnings risk to the price of assets. Solve household saving at proposed prices, transport the population using those choices, and compare the resulting asset demand with supply. Market clearing completes the stationary equilibrium. Transitions, aggregate risk, and nominal rigidities later change this joint calculation by making the distribution part of the economy's dated state.
+
+The central question is how uninsured earnings risk and borrowing constraints jointly determine asset demand and equilibrium prices, and whether observed wealth can identify impatience separately from income risk or credit access. Answering that identification question turns on what other evidence accompanies the wealth distribution, because a stationary wealth histogram alone combines multiple mechanisms with similar implications for aggregate saving.
+
+
+A unit continuum of infinitely lived households enters each date $t$ holding assets $a_t$ chosen at $t-1$ and then observes labor efficiency $e_t$. Earnings are $we_t$ at a constant wage per efficiency unit. Efficiency takes finitely many positive values and follows a row-stochastic transition matrix $P$, with $P_{ij}=\Pr(e_{t+1}=e_j\mid e_t=e_i)$. A noncontingent asset pays gross return $R=1+r$. The household chooses consumption and next-period asset holdings:
+\begin{equation}\label{eq:21-budget}
+c_t+a_{t+1}=Ra_t+we_t+T,\qquad a_{t+1}\geq\underline a,\quad c_t>0.
+\end{equation}
+$T$ is a constant net transfer. Assets are investment goods in current expenditure units. In a bond-price convention $c+qb'=b+y$, $b$ denotes a promised payoff and $q=\frac1R$; rescaling the asset transforms the problem. Confusing the payoff convention with \eqref{eq:21-budget} introduces a spurious factor $R$ into the Euler equation and market clearing.
+
+Preferences are expected discounted utility with $0<\beta<1$ and increasing, strictly concave utility $u$. For $\sigma>0$, the benchmark uses constant relative risk aversion (CRRA) utility, including its logarithmic limit. The household trades the noncontingent claim specified in its budget and faces its own next earnings realization. A borrowing limit is a restriction on feasible portfolios; it is separate from the earnings transition and the utility curvature. A household with high expected lifetime earnings can face a binding limit in a temporary low-earnings state because only feasible current portfolios finance consumption.
+
+A feasible state requires $Ra+we+T>\underline a$ so some positive consumption is possible. An imposed debt limit is often tighter than the natural debt limit associated with the worst income history. Numerical grids also impose an upper asset boundary. That upper boundary is a computational truncation unless it belongs to the economic specification. Accumulation against it signals that the approximation may be changing the saving problem.
+
+
+The household asset convention fixes both the timing and the market-clearing equation. In \eqref{eq:21-budget}, $a_t$ is an asset amount carried into the period and its payoff is $Ra_t$. The household spends current resources on consumption and an asset amount $a_{t+1}$ whose payoff arrives next period. In a bond-payoff convention $b_t=Ra_t$ and $b_{t+1}=Ra_{t+1}$ at constant return, expenditure is $qb_{t+1}$ with $q=\frac1R$. Substitution recovers the same budget. Market supply must be translated in the same way; a stock measured as promised payoff differs from an amount invested at the preceding date.
+
+The natural debt limit follows from a worst-income history under $R>1$ and a positive lower income bound $y_{\min}$. Rolling over a constant asset level $a$ leaves consumption $(R-1)a+y_{\min}$. Setting this consumption to zero gives $\underline a^{nat}=-\frac{y_{\min}}{R-1}$. Solvency on every possible history excludes assets below this level. Strictly positive consumption on the worst history requires an appropriate interior domain or a tighter imposed limit. A zero-borrowing restriction is a separate portfolio rule that can exclude solvent borrowing well above the natural boundary.
+
+The interest-rate domain matters for this construction. The geometric present value of a perpetual positive minimum income is finite at $R>1$. At $R=1$, the same sum diverges, so the displayed finite natural limit is unavailable. At lower returns the infinite sum also fails to provide that bound. A finite lifetime or an imposed debt limit can define a feasible problem in those cases. An equilibrium algorithm must solve the household problem on a domain whose feasibility has actually been established at each candidate return.
+
+A no-change income normalization is useful for comparing calibrations. Let $\pi$ solve $P^{\mathsf T}\pi=\pi$ and $\boldsymbol1^{\mathsf T}\pi=1$. Normalize positive efficiency states by their mean $\sum_j\pi_je_j$ when aggregate effective labor is intended to be one. Then the wage is payment per normalized efficiency unit and household labor receipts are $we_j$. Changing the efficiency normalization without translating wages changes earnings and asset demand. The production and household blocks should therefore share the same normalized states and invariant earnings marginal.
+
+Income pooling and population averaging are different assumptions. In the model here, each household consumes its own realized resources and chooses its own buffer stock. A continuum of households makes aggregate idiosyncratic flows deterministic conditional on their transition law. Each household continues to bear its own earnings risk. A representative household with complete pooling would assign a common marginal utility to those receipts and solve a different saving problem. The distribution of individual asset positions is an economic state precisely because that insurance is absent.
+
+The asset specified in the budget determines which wealth records represent the household's opportunities. A liquid risk-free claim can finance next-period spending directly; housing, business equity, and pensions bring different access and payoff rules. A broad one-asset measure treats that wealth as a common tradable claim.
+
+
+\section{Optimal saving, constraints, and precautionary motives}
+At fixed prices the recursive problem is
+\begin{equation}\label{eq:21-bellman}
+V(a,e)=\max_{a'\geq\underline a}
+\left\{u(Ra+we+T-a')+\beta\sum_{e'}P(e,e')V(a',e')\right\}.
+\end{equation}
+Write the asset policy $g(a,e)$ and consumption $c(a,e)$. Under differentiability at an interior state, the envelope condition is $V_a=Ru'(c)$. Let $\lambda(a,e)$ be the multiplier on $a'-\underline a\geq0$. The first-order condition and complementary slackness imply
+\begin{align}
+u'(c(a,e))&=\beta R\sum_{e'}P(e,e')u'(c(g(a,e),e'))+\lambda(a,e),\label{eq:21-euler}\\
+\lambda&\geq0,\quad g-\underline a\geq0,\quad
+\lambda(g-\underline a)=0.\label{eq:21-complementarity}
+\end{align}
+For CRRA utility, marginal utility is $c^{-\sigma}$. At a binding limit, current marginal utility can exceed the discounted expected marginal utility of future consumption because the household would like to transfer resources toward today. Imposing equality there would force an infeasible borrowing choice.
+
+
+For a differentiable continuation value, choose next assets $a'$ subject to lower bound $\underline a$. Attach $\lambda\geq0$ to $a'-\underline a$ and differentiate to obtain $-u'(c)+\beta\E[V_a(a',e')]+\lambda=0$. Under the same asset timing, the continuation envelope is $V_a(a',e')=Ru'(c')$. Rearrangement gives \eqref{eq:21-euler}, and complementary slackness gives \eqref{eq:21-complementarity}. The lower-bound direction fixes the multiplier sign and the admissible Euler inequality at the constrained decision.
+
+The economic meaning can be checked with a feasible perturbation. At the borrowing boundary, an increase in $a'$ is feasible. It reduces current consumption and raises future resources. Optimality requires the directional derivative in that direction to be nonpositive: $-u'(c)+\beta R\E[u'(c')]\leq0$. Thus current marginal utility is at least the discounted expected future marginal utility. A negative Euler gap at a binding lower bound means the household could gain by saving more, so the boundary choice is not optimal. A positive gap means the desired transfer of resources toward today is blocked by the constraint.
+
+An infinite-horizon optimum satisfies the Euler conditions together with feasibility and the appropriate no-Ponzi or transversality restrictions. A common numerical sufficient structure uses positive bounded earnings, an effective lower debt limit, and parameters that prevent assets drifting without bound. At fixed prices, $\beta R<1$ restricts patience relative to the asset return. The earnings support, debt domain, and asset-tail conditions determine the economic problem's feasibility and stationary behavior. The finite-grid contraction argument below establishes iteration convergence on its finite state and feasible-action grids; grid and tail comparisons assess approximation to the continuous-asset problem.
+
+The assumption $u''<0$ specifies risk aversion, gives a negative derivative of the saving first-order condition, and makes the objective concave. The additional assumption $u'''>0$ gives convex marginal utility and the expectation inequality under increased risk. For constant relative risk aversion (CRRA), $u'(c)=c^{-\sigma}$, $u''(c)=-\sigma c^{-\sigma-1}$, and $u'''(c)=\sigma(\sigma+1)c^{-\sigma-2}>0$ when $\sigma>0$. These derivatives are defined on the positive-consumption domain.
+
+For the two-period fixed-price prudence comparison, take finite terminal-income support, convex marginal utility, and feasible interior choices before and after the mean-preserving spread. Let initial resources be $x$, terminal income $Y>0$, return $R>0$, and the interior asset choice $a$. Its first-order condition is $F(a)=-u'(x-a)+\beta R\E[u'(Ra+Y)]=0$. Strict concavity gives
+\[
+ F_a=u''(x-a)+\beta R^2\E[u''(Ra+Y)]<0.
+\]
+Convex marginal utility makes the mean-preserving income spread raise expected terminal marginal utility at every relevant fixed $a$. The new $F$ is weakly larger at the old optimum. Its strict decrease in $a$ then gives a weakly larger new interior optimum, establishing increased saving under the stated comparison.
+
+
+Risk aversion compares consumption lotteries. Precautionary saving concerns how future risk changes today's saving. The latter depends on the convexity of marginal utility, called prudence. Concavity of utility specifies risk aversion; the third derivative specifies the precautionary margin. For CRRA utility $u'''(c)>0$. At a fixed saving choice, a mean-preserving increase in future consumption risk raises expected future marginal utility when the relevant convex-order comparison applies. The household can restore its Euler condition by reducing current consumption and increasing assets, provided the choice is interior and the rest of the environment is held fixed.
+
+In general equilibrium, increased capital lowers its marginal return and raises the wage under the stated production technology. Households then choose saving at these changed prices and under their borrowing constraints. The aggregate response is the market-clearing outcome of those decisions; the fixed-price precautionary comparison isolates one input to that outcome.
+
+The marginal propensity to consume out of a small current transfer is a derivative of the policy with respect to cash on hand, holding the relevant expectations and prices fixed. It is often high near a binding limit and lower for households able to spread resources over many dates. This derivative differs from the consumption effect of a permanent wage increase, which changes expected future income. It also differs from a fiscal program that changes future taxes and equilibrium wages.
+
+Liquid assets and total wealth are separate measurements. A homeowner with little liquid wealth can respond strongly to a cash transfer if borrowing against housing is costly. The one-asset model identifies liquid resources with its traded claim. Its empirical moments therefore use the corresponding spendable-asset concept. Separating housing or other illiquid wealth adds the access and portfolio opportunities governing those assets.
+
+On a finite invariant state space and finite nonempty feasible action sets, bounded rewards make the Bellman operator a contraction in the sup norm with modulus $\beta$. For any two value vectors $V,W$, the difference between their continuation values under a fixed action is at most $\beta\|V-W\|_\infty$ because the transition probabilities are nonnegative and sum to one. The absolute difference of the maxima is bounded by the largest action-specific absolute difference. Thus $\|TV-TW\|_\infty\leq\beta\|V-W\|_\infty$. Completeness of the finite-dimensional value space then gives a unique fixed point and convergence of value iteration.
+
+The continuous-asset problem needs its own existence and regularity restrictions. With positive consumption bounded away from zero on a compact feasible domain, continuous payoffs and a continuous feasible correspondence support a well-defined maximization. An economic unbounded-asset problem also needs conditions controlling tail behavior. The finite-grid proof establishes the recursion on those finite grids. Grid expansion, interpolation checks, and off-grid Euler tests assess how that recursion approximates the intended continuous economic object.
+
+For a strictly concave two-date problem with positive discounting, let a current transfer increase $x$. At an interior choice, the saving first-order condition changes by $F_x=-u''(x-a)>0$; implicit differentiation gives $a_x=-\frac{F_x}{F_a}>0$ and $c_x=1-a_x$, with $a_x$ strictly between zero and one. At a lower bound that remains binding, saving stays fixed and consumption absorbs the transfer one for one. Preserving the join between these regions keeps the economically implied kink in the computed policy.
+
+
+\section{Endogenous grids and economic error checks}
+A direct asset-grid search evaluates every feasible $a'$ at every current state. It provides a small benchmark whose cost grows with the number of current and chosen asset nodes inside every equilibrium iteration. Endogenous-grid methods use the inverse marginal utility to avoid a root solve at each state \citep{Carroll2006}. Start from an approximation to next-period consumption and a grid of chosen future assets $a'_j$. At each current earnings state compute
+\begin{align}
+\widetilde c_j(e)&=\left[\beta R\sum_{e'}P(e,e')
+c_{\mathrm{old}}(a'_j,e')^{-\sigma}\right]^{-\frac1\sigma},\label{eq:21-egmcons}\\
+\widetilde a_j(e)&=\frac{\widetilde c_j(e)+a'_j-we-T}{R}.\label{eq:21-egmassets}
+\end{align}
+These equations generate the current asset grid endogenously. Interpolate the mapping from $\widetilde a_j$ to $\widetilde c_j$ onto the desired evaluation grid. Below the first interior point, impose $a'=\underline a$ and consume $Ra+we+T-\underline a$.
+
+At the borrowing threshold, the constrained consumption segment joins the interior segment continuously. Use interpolation that preserves that connection and the policy's monotonicity. At the upper end, extend the domain or apply a justified asymptotic rule. Check desired saving beyond the computed nodes before constructing the distribution. A stated endpoint treatment keeps the numerical domain separate from the economic asset constraint.
+
+A useful residual separates equality and inequality regions. At interior choices compare $u'(c)$ with $\beta R\E u'(c')$, preferably after converting the discrepancy to consumption units. At constrained choices check the sign of the Euler inequality and the exact borrowing constraint. At a constrained optimum, the equality gap is the nonnegative multiplier. A negative multiplier signals a violation of the Euler inequality. Check points between grid nodes, because interpolation errors can vanish at the nodes used to construct the policy.
+
+
+The endogenous-grid step is obtained by choosing future assets first and inverting the Euler condition. Given an old continuation consumption rule, define $M_j(e)=\beta R\sum_{e'}P(e,e')c_{old}(a'_j,e')^{-\sigma}$. Positive consumption and a row-stochastic earnings matrix imply $M_j(e)>0$. CRRA inverse marginal utility gives $\widetilde c_j=M_j^{-\frac1\sigma}$. Insert this consumption and the chosen future asset into the current budget to solve $\widetilde a_j=\frac{\widetilde c_j+a'_j-we-T}{R}$. The resulting pair belongs to the current state at which that particular future choice satisfies the interior Euler condition.
+
+Interpolation should preserve the budget by construction. After interpolating consumption onto a current asset grid, compute saving as $g=Ra+we+T-c$. Alternatively interpolate the saving rule and compute consumption from the same budget. Independently interpolating both can create small budget discrepancies that accumulate in aggregate resources. If the implied saving falls below the lower limit, impose the constrained choice and recompute consumption as all available resources net of that choice. The Euler inequality then checks whether the constrained branch is optimal.
+
+The endogenous coordinates should be monotone for a simple linear interpolation routine to be valid. A failure of monotonicity can reflect an indexing error, a nonconcavity, a discrete choice, or an inaccurate continuation rule. The standard smooth one-asset problem is a benchmark in which these problems can be diagnosed against direct grid search. A high-order interpolation that overshoots consumption below zero also violates the domain of marginal utility. Monotone piecewise-linear interpolation supplies an inspectable approximation near the borrowing threshold.
+
+An Euler residual in consumption units is often easier to interpret than a raw difference of marginal utilities. At an interior evaluation point, compute the consumption satisfying the Euler equation from the next-policy values, call it $c^{Euler}$, and compare $\frac{c^{Euler}-c}{c}$. At a constrained point record the sign of $u'(c)-\beta R\E[u'(c')]$ and the asset slack separately. The first check concerns the equality region and the second concerns complementarity. A maximum across raw equalities at all states can misclassify a correct constrained policy as inaccurate.
+
+Choose verification assets between the endogenous-grid knots, near the constraint, and in the upper tail reached by the experiment. Evaluate current and future policies in the original budget and Euler conditions. Refine the grid and its ceiling, then compare the mean assets, constrained share, or transfer response the application reports.
+
+
+\section{Stationary bond and capital-market equilibrium}
+In continuous time, \citet{AchdouEtAl2022} couple household value equations to a forward equation for the wealth distribution.
+
+In a pure-exchange Huggett economy, households receive stochastic endowments and trade a risk-free bond in zero net supply. Let $\mu$ denote a probability distribution over $(a,e)$. The household policy and earnings transitions induce a law of motion $\mathcal T_g$ for distributions. A stationary equilibrium comprises a price or return, household policies, and a distribution satisfying optimality, invariance, and bond clearing:
+\begin{equation}\label{eq:21-huggett}
+\mu=\mathcal T_g\mu,\qquad
+\int a\,d\mu(a,e)=0.
+\end{equation}
+A positive demand for precautionary assets at a trial return requires some households to hold negative assets in equilibrium. With a zero borrowing limit, zero net supply would force everyone to hold zero, which need not be an equilibrium of the intended economy. Bond supply and debt limits therefore need to be mutually consistent.
+
+On a feasible return bracket with a sign change in net asset demand, solve the household and invariant-distribution problems at each trial return. Update the return until aggregate asset demand clears. Household residuals, distribution residuals, and excess demand test successive parts of that calculation. The root establishes a stationary equilibrium on the stated bracket; a broader existence or uniqueness claim needs the corresponding economic argument.
+
+
+In the production economy, firms use aggregate capital and efficiency labor with
+\begin{equation}\label{eq:21-firm}
+Y=AK^\alpha L^{1-\alpha},\quad
+r=\alpha A(\frac K L)^{\alpha-1}-\delta,\quad
+w=(1-\alpha)A(\frac K L)^\alpha.
+\end{equation}
+With idiosyncratic risk, no aggregate risk, and a continuum of households, individual movements between earnings and asset positions can preserve a stationary cross-sectional law. Under the continuum aggregation assumption, aggregate labor is $L=\sum_e\pi_e e$, where $\pi$ is the invariant earnings distribution. If assets are claims to physical capital, market clearing requires
+\begin{equation}\label{eq:21-aiyagari}
+K=\int a\,d\mu(a,e).
+\end{equation}
+An equilibrium iteration guesses $K$, obtains prices, solves households, constructs $\mu$, and compares implied assets with the guess. The stability of a damped update depends on the slope of the equilibrium map. A positive damping weight stabilizes some oscillatory maps, with convergence assessed by the market residual. A bracketing root for excess capital is preferable when a valid sign-changing bracket is available.
+
+For the simplest closed economy without taxes or government debt, aggregation of household budgets and firm payments yields $C+\delta K=Y$ in the stationary equilibrium. This resource check is independent of the household Euler check. In a government bond extension, household assets equal capital plus government debt, and transfers must satisfy the public budget. Treating all household wealth as productive capital after introducing public debt overstates capital and changes prices.
+
+The aggregate capital response is an equilibrium result conditional on the production function, earnings process, and saving model. The fitted mean summarizes the joint mechanism at those inputs. \citet{Aiyagari1994} supplies the canonical production-economy construction and source-reported quantitative findings under its calibration.
+
+
+The equilibrium root contains several nested objects. At a trial capital stock, competitive firm prices are calculated first. Household policies are solved at those prices. The policy and earnings process generate a transition matrix for the cross-sectional distribution. Its invariant mass determines implied aggregate household assets. Excess capital is the difference between implied assets and the trial productive stock. A scalar bracketing method can solve that final residual on a domain of feasible prices and household solutions. The existence of a sign-changing bracket is a condition for that numerical root strategy.
+
+The price derivatives explain the feedback in this iteration. At fixed productivity and effective labor, $r_K=\alpha(\alpha-1)A K^{\alpha-2}L^{1-\alpha}<0$ and $w_K=\alpha(1-\alpha)A K^{\alpha-1}L^{-\alpha}>0$. More productive capital lowers its net return and raises the wage. The market-clearing response to earnings risk incorporates these price changes, which affect every household's saving and the invariant wealth distribution.
+
+Aggregated household budgets provide an independent equilibrium identity. Under stationarity, the mean next asset equals the mean current asset. With assets equal to productive capital, no transfers, and normalized effective labor, aggregate consumption satisfies $C=rK+wL$. Competitive factor exhaustion gives $rK+wL=Y-\delta K$, yielding $C+\delta K=Y$. The identity tests the joint timing, return, and distribution convention. A small market residual with a large resource discrepancy can indicate that an asset payoff, wage normalization, or budget term has been used inconsistently.
+
+Government debt separates household wealth from productive capital. If households hold both physical capital and government claims with the same risk-free return, mean assets clear as $A=K+B$. A stationary government with purchases $G$ must finance interest $rB$ and purchases through net taxes, giving transfer $T=-rB-G$ in the household budget. Summing budgets cancels debt-service transfers and produces $C+\delta K+G=Y$. Using $A$ in the firm's production function after introducing debt would turn a financial claim into productive capital and alter both prices and resources.
+
+For the teaching calibration, use two earnings states, CRRA coefficient two, patience $0.96$, and a zero borrowing limit. On a bounded asset grid, solve policies, invariant mass, and capital clearing in Python. Compare household, distribution, and market diagnostics as the ceiling and grid density change. Appendix~\ref{app:record} records those numerical choices with the quantities generated by this stationary experiment.
+
+
+\section{Household evidence and structural identification}
+A household model can match average assets through several parameter combinations. A higher discount factor raises the reward to postponing consumption; more persistent earnings risk can increase desired buffers; a tighter debt limit changes both current constrained choices and precautionary behavior above the limit. These changes need not produce the same joint distribution of income, assets, and consumption. Estimation becomes more informative when it uses that joint structure.
+
+An income panel follows the persistence of adverse earnings. Consumption changes conditional on those histories show how households smooth the loss. Wealth mobility tracks the rebuilding of assets, and a transfer experiment measures the response to an increase in current resources. Bringing these records into the same budget and information structure distinguishes risk, preferences, and liquidity through their separate predictions. The transfer MPC is the derivative produced by their joint household problem.
+
+A moment-based estimate solves an equilibrium at each trial parameter vector and compares model-implied moments with their data counterparts. The implied earnings units, survey population, and asset concept have to agree. Financial assets net of unsecured debt can be negative even for households with positive total net worth. A zero-borrowing specification has nonnegative financial-asset support. Negative observed net financial positions require an asset concept and debt opportunity consistent with those observations.
+
+Welfare comparisons require the same insurance distinction. A reform relaxing borrowing changes smoothing opportunities, equilibrium returns, and the fiscal resources required by any supporting debt policy. A reform reducing earnings risk can lower precautionary capital and raise expected utility. Evaluate the reform by integrating utility over the relevant risks and original household states. Capital and saving enter that welfare calculation through the resulting allocation.
+
+These observations guide a concrete specification decision. For a one-asset model fitted to mean wealth, assess the association between liquid resources and transfer spending using the corresponding empirical liquidity definition. A discrepancy on that margin calls for examining the asset's liquidity properties. Patience heterogeneity changes the accumulation of wealth across household types. A liquidity mechanism additionally requires the relevant portfolio opportunities and costs. A richer portfolio model is justified when its additional states address an observed restriction and can be disciplined by corresponding evidence.
+
+
+A structural moment map makes the identification question explicit. Let $m(\theta)$ contain the model's mean assets, asset dispersion, earnings persistence, consumption-income comovement, and transfer responses under a stated observation scheme. A locally regular parameter vector is distinguished by these moments when the Jacobian $D_\theta m$ has the appropriate column rank, after normalizations and maintained parameters are handled. Two columns that move the selected moments in nearly the same direction generate weak finite-sample separation. The capital root supplies the equilibrium underlying each moment evaluation; the moment Jacobian supplies the rank assessment for identification.
+
+Income panels can contribute moments independent of wealth accumulation. Under a specified earnings observation model, repeated observations discipline persistent states, transitory shocks, and measurement error. Consumption observations then describe how households respond to those risks conditional on assets. Wealth transition records describe rebuilding buffers after shocks. A transfer experiment contributes an imposed current-resource change whose incidence and anticipation must be stated.
+
+An estimated transfer response also has a time horizon. Expenditure in the first month after receipt includes consumption timing, durable purchases, and bill or debt payments. A one-period nondurable consumption model predicts its own consumption object. The observation equation must connect that object to the empirical expenditure measure before the response is included in a criterion. An annual response after a known transfer can include advance saving adjustments and differs from the impact derivative to an unanticipated receipt.
+
+Heterogeneity in patience and heterogeneity in earnings risk can both change wealth dispersion, with different dynamic implications. Persistent patience types generate persistent saving propensities conditional on resources. Persistent earnings states generate correlations between future income risk, current assets, and consumption. Repeated household behavior can distinguish these implications under a specified type and earnings process. A wealth histogram contains the resulting masses and omits much of this conditional information. Adding types increases the model's flexibility and also increases the observations needed to identify their distribution.
+
+Within a fixed opportunity set, draws of $\theta$ from a sampling distribution or posterior measure parameter uncertainty. Changing the borrowing bound, asset definition, or traded menu changes the opportunities themselves. Conduct and label these comparisons separately before interpreting the consumption response. Its stability across parameter draws and its sensitivity to a different insurance arrangement answer different economic questions.
+
+
+\section{Python execution and an exact saving comparison}
+\begin{example}\label{ex:21-worked}
+Consider two dates, logarithmic utility, $\beta=R=1$, initial resources $x=2$, and no borrowing. Saving $a'$ produces terminal consumption $a'+y'$. With certain terminal income $y'=1$, the Euler equation $\frac1{2-a'}=\frac1{a'+1}$ gives $a'=\frac12$.
+
+Now terminal income is $\frac12$ or $\frac32$, each with probability one half. Its mean remains one. The Euler equation is
+\[
+\frac1{2-a'}=\frac12\frac1{a'+\frac12}+\frac12\frac1{a'+\frac32}.
+\]
+Clearing denominators gives $2(a')^2+a'-\frac54=0$, so the feasible root is $a'=\frac{\sqrt{11}-1}4>\frac12$. At the fixed return in this constructed comparison, both choices are interior and the income spread increases optimal household saving.
+\end{example}
+
+
+Begin with two positive earnings states and a specified transition matrix normalized to unit invariant mean efficiency. Fix CRRA preferences and the borrowing bound, then solve saving by endogenous grids. Compare a small version with exhaustive value iteration before transporting population mass. Insert the verified policy into the distribution operator and solve Aiyagari capital clearing. The Python sequence follows uninsured risk into choices, assets, and a stationary price.
+
+Record the Euler inequality violations, maximum borrowing violation, distribution mass error, excess capital, and stationary resource residual separately. Expand the asset ceiling and refine the lower part of the grid. Compare changes in the asset mean and constrained share against the economic accuracy needed for the intended policy statistic. Near a borrowing kink, a nonuniform grid can be more informative than doubling every interval equally.
+
+For estimation, use earnings panels to distinguish persistence from transitory income variation and measurement error. Use asset and consumption observations with the same household unit and price deflation. Saving depends jointly on discounting, earnings risk, borrowing limits, and utility curvature. Transfer-response evidence disciplines liquidity-related behavior. The wealth distribution constrains accumulated saving. Jointly fitting these objects is more discriminating than targeting the asset mean alone. Under a known generating model and observation design, simulated recovery assesses the estimation procedure's bias and dispersion. Household observations assess the model's empirical implications.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{../results/figures/aiyagari_policy.pdf}
+\caption{Calibrated Aiyagari household policies. The Aiyagari calibration generates earnings-specific saving and consumption rules under self-insurance and the borrowing constraint.}\label{fig:21-policy}
+\end{figure}
+
+
+The two-period exact example can also verify the direction of the Euler residual. At the certain-income optimum $a'=\frac12$, the risky terminal consumptions are one and two. Expected terminal marginal utility is $\frac34$. Current marginal utility at consumption $\frac32$ is $\frac23$. The derivative of the risky objective with respect to saving is therefore $-\frac23+\frac34=\frac1{12}>0$. The household gains by increasing saving from the old optimum. Strict concavity makes the unique risky optimum lie to its right, in agreement with the exact root already calculated.
+
+A constrained current transfer illustrates a different margin in the same example. If initial resources are sufficiently small that the optimum is at zero saving, a small transfer that leaves the constraint binding is entirely consumed. A larger transfer can cross the threshold and partly finance saving. Its total response is obtained by integrating the piecewise marginal propensity over the transfer range or directly evaluating the two optimal policies. Treating the original local derivative as constant over a transfer that crosses the threshold changes the predicted amount spent.
+
+A reproducible household calculation retains the earnings matrix orientation, asset convention, normalized income states, borrowing limit, grid, interpolation rule, and policy tolerance. A reproducible equilibrium additionally retains prices, distribution convergence, market clearing, and the resource residual. These settings define the computed object. The learning interface can vary one primitive at a time, resolve the equilibrium in Python, and show how household saving and prices jointly move. The displayed mechanism then follows from the actual solved calibration.
+
+With individual risk, portfolio limits, saving policies, and market clearing solved together, the stationary economy has an asset distribution and an equilibrium price. The next chapter follows the same households after an announced reform. It develops the population transport that carries their changed saving into dated aggregate quantities and welfare.
+
+
+\input{chapters/ch21/teaching_figure.tex}
+
+\section{Further reading}
+\citet{Huggett1993} studies bond-market equilibrium with uninsured idiosyncratic endowments. \citet{Aiyagari1994} introduces production and aggregate capital supply. \citet{Carroll2006} develops the endogenous-grid method. The two-asset framework of \citet{KaplanViolante2014} explains why liquid resources and total wealth need separate treatment.
+
+\section{Exercises}\label{exercises:ch21}
+\begin{exercise}\label{ex:21-1}\exercisetag{D}{2}
+For a two-period log-utility household with initial resources $x>0$, certain terminal income $y>0$, $R=1$, $\beta>0$, and $a'\geq0$, derive the saving policy and the marginal propensity to consume out of current resources in each region.
+\end{exercise}
+\begin{exercise}\label{ex:21-2}\exercisetag{D}{2}
+In the infinite-horizon budget $c_t+a_{t+1}=Ra_t+y_t$, suppose $R>1$ and every history can deliver income $y_{\min}>0$ forever. Derive the natural debt limit and explain why positive consumption requires care at its boundary. Distinguish this limit from an imposed zero-borrowing limit.
+\end{exercise}
+\begin{exercise}\label{ex:21-3}\exercisetag{D}{1}
+With CRRA coefficient $2$, $\beta R=0.96$, and equally likely next consumptions $1$ and $2$, compute the interior current consumption implied by an EGM step. Let $R=1.04$, current labor income be $0.8$, transfers zero, and chosen future assets $0.5$. Compute the implied current asset coordinate.
+\end{exercise}
+\begin{exercise}\label{ex:21-4}\exercisetag{D}{2}
+Derive the stationary resource identity $C+\delta K=Y$ by aggregating household budgets in the closed Aiyagari economy. Then introduce one-period government debt $B$ in fixed real supply and a net transfer $T$. Derive the asset-clearing and government-budget equations and show that the aggregate resource identity remains unchanged.
+\end{exercise}
+
+\begin{exercise}[A finite-state Bellman certificate]\label{ex:21-5}\exercisetag{D}{3}
+On a finite invariant state grid with finite nonempty feasible action sets, bounded flow utilities, row-stochastic transitions, and $0<\beta<1$, prove the Bellman sup-norm contraction. If an approximate value has Bellman residual $\epsilon$, derive its error bound relative to the fixed point. State which household discretization errors are outside that bound.
+\end{exercise}
+\begin{exercise}[Precautionary saving under a spread]\label{ex:21-6}\exercisetag{D}{3}
+A two-period household chooses interior saving $a$ to maximize $u(x-a)+\beta\E u(Ra+Y)$. Suppose $u''<0$, marginal utility is convex, and a mean-preserving spread of terminal income raises expected terminal marginal utility at every relevant saving choice. Prove the weak saving response. Derive the current-resource saving and consumption derivatives under the smooth interior problem.
+\end{exercise}
+\begin{exercise}[A constrained transfer]\label{ex:21-7}\exercisetag{D}{1}
+Take a two-period log household with $\beta=R=1$, certain terminal income one, current resources $x=0.5$, and no borrowing. Find consumption and saving before a transfer of one unit and after it. Compute the finite-transfer consumption response and compare it with the original local marginal propensity to consume. State the threshold where the derivative changes.
+\end{exercise}
+\begin{exercise}[Wealth, debt, and productive capital]\label{ex:21-8}\exercisetag{D}{2}
+In a stationary production economy, households hold mean assets $A=K+B$ and receive common net transfer $T$. The government has constant real debt $B$, net interest rate $r$, and purchases $G$. Derive its stationary transfer requirement and aggregate resource identity. Explain what changes if a program treats all $A$ as the firm's productive capital.
+\end{exercise}
+
+\chapteranswers{21}

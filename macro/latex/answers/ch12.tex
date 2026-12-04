@@ -1,0 +1,94 @@
+\section{Chapter 12: Maximum likelihood and frequentist uncertainty}\label{answers:ch12}
+\begin{referenceanswer}{12.1}
+Condition on the stated initial observation and included transitions. For the interior maximum, require positive residual sum of squares, a nonzero lagged regressor sum of squares, and a permissible unconstrained persistence estimate. Let $S(\rho)=\sum_t(y_t-\rho y_{t-1})^2$. Differentiating with respect to $q$ gives $-\frac{T}{2q}+\frac{S}{2q^2}=0$, so $\widehat q(\rho)=\frac{S(\rho)}{T}$. Differentiating $S$ with respect to $\rho$ gives the least-squares formula when $\sum y_{t-1}^2>0$. Substitution gives $\ell_p(\rho)=-\frac T2[\log(2\pi)+1+\log\frac{S(\rho)}{T}]$. If $|\rho|<1$ is imposed and the unconstrained minimizer falls outside it, the constrained supremum occurs toward a boundary unless the parameter space includes a compact interior bound. Adding the stationary density of $y_0$ changes the objective and generally the formulas.
+
+The persistence normal equation follows because $S'(\rho)=-2\sum_ty_{t-1}(y_t-\rho y_{t-1})$. The second derivative $2\sum_ty_{t-1}^2$ is strictly positive when the lagged regressor is nonzero somewhere. This proves that its zero is the unique residual-sum-of-squares minimum. For $S>0$, the variance log likelihood tends to negative infinity as $q$ tends to zero or infinity, so its interior stationary point is the unique variance maximum. If a candidate persistence achieves exactly zero residual sum of squares, the density can grow without bound as variance tends to zero; there is then no finite interior maximum under the positive-variance model. A compact positive lower variance bound defines a different constrained optimization problem and must be included in its reported parameter domain.
+
+Omitting a date, estimating an intercept, or changing the observation normalization changes the sufficient sums and the objective. A comparison with a numerical optimizer must align those choices before attributing disagreement to a computational error. Saving the sufficient sums makes that finite-sample comparison reproducible.
+\end{referenceanswer}
+\begin{referenceanswer}{12.2}
+Use the exact, noiseless fiscal observation map on $y>G>0$ at fixed parameters, where observations and primitive shocks have a one-to-one relationship. Set $c=y-G$ and $a=\frac{1}{1+\psi}$. The determinant is
+\[
+ \frac{A}{\gamma c^2}
+ \left[(1-a)+a\frac{y}{c}-a\frac{G}{c}\right]
+ =\frac{A}{\gamma c^2}.
+\]
+For log shocks $u=\log A$ and $v=\log\eta$, the determinant gains $\frac{1}{A\eta}$ and becomes $\frac{1}{\gamma c^2\eta}=\frac{1}{Gc}$. Thus $p(y,G)=\frac{f_{u,v}(\log A,\log\eta)}{G(y-G)}$. This Jacobian is parameter independent in these coordinates; the density arguments still depend on $\psi$ and $\gamma$. For densities specified for level shocks, the determinant itself depends on those parameters. The observation density follows by transforming the specified shock density in its original coordinates.
+
+The determinant can be reconstructed in either coordinate system as an implementation check. A log-shock density $f_{u,v}$ implies the level-shock density $f_{A,\eta}(A,\eta)=\frac{f_{u,v}(\log A,\log\eta)}{A\eta}$. Multiplying this by the level inverse-map determinant gives exactly the observation density derived above. Use the same observations and shock-law parameters in this coordinate check. An observation outside that support receives zero probability under the exact fiscal model. Adding measurement error can change the support and requires integration over the latent allocation, so the simple invertible formula then belongs to a different measurement experiment.
+
+A noisy observation system integrates over latent shocks that can produce the same recorded values. Its measurement density weights each latent allocation by the specified observation-error law.
+\end{referenceanswer}
+\begin{referenceanswer}{12.3}
+For $q=e^v>0$, use the stated regular normal approximation in log coordinates. The derivative is $\frac{dq}{dv}=e^v=q$, giving $V_q\approx\widehat q^{\,2}V_v$. A transformed normal interval is $[\exp(\widehat v-z\sqrt{V_v}),\exp(\widehat v+z\sqrt{V_v})]$. The delta-method symmetric interval is $\widehat q\pm z\widehat q\sqrt{V_v}$. Exponentiation maps the endpoints to an asymmetric positive interval. Its tangent approximation can extend below zero. For small uncertainty, the two endpoint calculations agree to first order.
+
+The transformed interval contains exactly the parameter values corresponding to the original interval in $v$, since exponentiation is monotone and one-to-one. Its endpoints therefore preserve the coverage statement attached to that original procedure. The delta interval approximates the exponential map by its tangent at the estimate. Its local slope is positive, and its neglected curvature makes the upper and lower displacements asymmetric on the true scale. If uncertainty is small, a Taylor expansion makes the two intervals close. With larger uncertainty or a scale near zero, support preservation becomes practically important. A one-to-one parameter change preserves likelihood values at corresponding parameters. Transforming a Bayesian parameter density additionally changes its volume element through a Jacobian.
+
+On the original variance scale, equal log distances become multiplicative changes. 
+\end{referenceanswer}
+\begin{referenceanswer}{12.4}
+For the fitted stationary model and the original estimator, preserve the initial law, observation transformation, constraints, and numerical failure rule in every replication. For each replication, draw the initial state from the fitted stationary distribution, simulate all structural and measurement disturbances, apply the original measurement transformation and missing-data pattern, and reestimate using the original constraints and initialization rule. Use the same multiple-start strategy and convergence checks as in the main estimation. Retain the failure count and diagnose failures, including tighter tolerances or additional starts where appropriate. Summarize the resulting statistic only with the replication count and numerical reliability visible. The resulting distribution quantifies uncertainty under that fitted sampling law.
+
+For a likelihood-ratio bootstrap under a scalar null, each replication must fit both the constrained null model and the unrestricted model using the original admissible domains. The resulting difference in maximized log likelihoods, multiplied by two, supplies the simulated statistic. For a parameter-distribution bootstrap, the retained object is the reestimated parameter or a declared standardized version. These are distinct reference distributions. If $B$ independent replications estimate a coverage probability, its Monte Carlo standard error is approximately $\sqrt{\frac{\widehat p(1-\widehat p)}{B}}$. A report needs that replication count and numerical failure count before it can distinguish a coverage departure from simulation fluctuation.
+
+A corrected bootstrap retains the same rule for treating numerical failures across the observation sample and replications. Additional starts or tighter solves address computation within the stated estimator. Replacing failed samples with newly generated easy samples changes the simulation design. The record should retain the original replication identifier and its final reliability outcome.
+\end{referenceanswer}
+
+\begin{referenceanswer}{12.5}
+For a fully observed stationary Gaussian autoregression with stable interior persistence and positive innovation variance, condition on the included transitions. Write $\varepsilon_t=y_t-\rho y_{t-1}$. Differentiating the one-transition Gaussian density gives $s_{\rho,t}=\frac{y_{t-1}\varepsilon_t}{q}$ and $s_{q,t}=\frac{\varepsilon_t^2-q}{2q^2}$. Both have conditional mean zero given the past. The first uses independence and the zero innovation mean. The second uses $\E\varepsilon_t^2=q$.
+
+For stationary $y_{t-1}$, its variance is $\frac{q}{1-\rho^2}$. Independence then gives
+\[
+ \E s_{\rho,t}^2
+ =\frac{\E y_{t-1}^2\E\varepsilon_t^2}{q^2}
+ =\frac{1}{1-\rho^2}.
+\]
+The normal fourth moment is $3q^2$, so $\E(\varepsilon_t^2-q)^2=2q^2$ and $\E s_{q,t}^2=\frac1{2q^2}$. The cross term contains $\E[\varepsilon_t(\varepsilon_t^2-q)]=0$, using the zero first and third moments. Thus the one-period information matrix is the diagonal matrix in the chapter.
+
+The martingale-difference property makes scores at distinct dates uncorrelated under the maintained model. Total information over $T$ transitions is asymptotically $T\mathcal I$, and the estimator covariance is approximately $\frac1T\operatorname{diag}(1-\rho^2,2q^2)$. An exact stationary initial density adds a finite-sample contribution. A unit-root boundary defines a different asymptotic experiment. A noisy state measurement also changes the score because latent states must be integrated out through the filter. The formula supplies a benchmark for the fully observed autoregressive experiment specified in the exercise.
+
+The information matrix treats the lagged state as randomly distributed under the stationary law when taking unconditional expectations. Conditional on a particular realized regressor history, observed curvature has the corresponding sample sum of squares. Its inverse need not equal the population approximation exactly in a finite sample. Comparing the two is an uncertainty approximation check, distinct from verifying the closed-form maximum.
+\end{referenceanswer}
+\begin{referenceanswer}{12.6}
+Require the uniform criterion error bound over the relevant parameter domain, and let both objectives attain their maxima there. Let $\widehat\theta$ maximize $\ell$ and $\widetilde\theta$ maximize $\widetilde\ell$. Insert the approximate objective at both points:
+\begin{align*}
+ \ell(\widehat\theta)-\ell(\widetilde\theta)
+ &=\ell(\widehat\theta)-\widetilde\ell(\widehat\theta)
+  +\widetilde\ell(\widehat\theta)-\widetilde\ell(\widetilde\theta)\\
+ &\quad+\widetilde\ell(\widetilde\theta)-\ell(\widetilde\theta)
+ \leq2\epsilon.
+\end{align*}
+The middle term is nonpositive by approximate-objective maximization, and each outer term is at most $\epsilon$ by the uniform error bound. This proves a bound on the exact criterion loss without assuming the two maximizers are close in coordinates.
+
+If the negative exact log likelihood is strongly convex with curvature at least $m>0$ on the relevant convex region, its minimizer satisfies $\ell(\widehat\theta)-\ell(\theta)\geq\frac m2\|\theta-\widehat\theta\|^2$. Apply this at $\widetilde\theta$ and combine bounds:
+\[
+ \|\widetilde\theta-\widehat\theta\|\leq2\sqrt{\frac{\epsilon}{m}}.
+\]
+A small curvature makes the coordinate bound large. Along an exact likelihood ridge there is no positive lower curvature, so a criterion approximation can select distant equivalent parameter values at negligible loss. Tightening a solver can improve criterion accuracy and leave the economic equivalence unresolved. If a policy functional is constant along the ridge, its numerical answer can be stable across those unstable coordinates. A policy-sensitive ridge requires the additional identification or scope analysis developed in Chapter~\ref{ch:09}.
+
+For the local parameter bound, both maximizers must lie in the same curvature-controlled convex region. Evaluating criterion accuracy throughout the declared domain checks the premise used for the objective bound. A check at one maximum supplies information about that point.
+\end{referenceanswer}
+\begin{referenceanswer}{12.7}
+For independent observations with true mean $m$ and finite positive variance $v$, the expected Gaussian negative log density, up to a constant, is $\frac12\log q+\frac{1}{2q}\E(Y-\mu)^2$. Decompose the mean squared deviation as $v+(m-\mu)^2$. For fixed positive $q$, this expression is uniquely minimized at $\mu=m$. Substituting gives $\frac12\log q+\frac{v}{2q}$, whose derivative is $\frac1{2q}-\frac{v}{2q^2}$. It is zero at $q=v$, the unique positive minimum. Thus the Gaussian population likelihood target matches the true mean and variance under the stated finite-moment assumptions.
+
+For the sampling approximation, additionally require a finite fourth moment. With the mean known, the variance estimator is the sample mean of $(Y_t-m)^2$. Its centered summand has variance $\mu_4-v^2$, where $\mu_4=\E(Y-m)^4$. The independent-observation central limit theorem gives
+\[
+ \sqrt T(\widehat q-v)\Rightarrow N(0,\mu_4-v^2).
+\]
+The Gaussian information formula would give scaled variance $2v^2$. Equality holds when $\mu_4=3v^2$, as in the Gaussian law. Heavy-tailed laws with larger finite fourth moments give larger variance; a fourth moment below $3v^2$ gives a smaller value.
+
+The likelihood target remains the first-two-moment approximation in either case. The curvature formula alone uses the maintained Gaussian fourth-moment relation and can misstate sampling uncertainty under the true law. A sandwich covariance replaces that relation with the actual score variability. This correction estimates sampling dispersion around the pseudo-true target.
+
+For a distribution with finite variance and an infinite fourth moment, the Gaussian population target remains defined. The squared observations then have infinite variance, so this finite-variance central limit theorem does not apply.
+\end{referenceanswer}
+\begin{referenceanswer}{12.8}
+For positive nuisance curvature and an interior feasible optimum, the local log-likelihood loss is $\frac12[9(\Delta a)^2+12\Delta a\Delta\lambda+9(\Delta\lambda)^2]$. For a fixed target movement, nuisance optimization sets $12\Delta a+18\Delta\lambda=0$, so $\Delta\lambda^\star=-\frac23\Delta a$. Substitution gives profile curvature $9-\frac{6^2}{9}=5$. The fixed-nuisance slice has curvature nine. Standard errors are proportional to inverse square roots, so the profile-to-slice standard-error ratio is $\frac{3}{\sqrt5}>1$.
+
+The extra width reflects an admissible nuisance adjustment that partly offsets the observable effect of the target movement. It arises from the statistical feasible set with both optimizations solved exactly. A slice measures uncertainty conditional on a fixed nuisance value, and a profile allows that nuisance to vary within the model. They therefore answer different inferential questions.
+
+For a smooth one-to-one transformation $b=h(a)$, the likelihood-ratio set in the new coordinate is the image under $h$ of the original set. Its defining likelihood differences remain the same at corresponding parameter values. A symmetric Wald interval uses a tangent approximation and symmetry in the selected coordinate. Mapping it through a nonlinear $h$ generally yields asymmetric endpoints and differs from constructing a new symmetric interval using a transformed standard error. The likelihood-ratio comparison preserves the same fitted probability laws; its invariance therefore follows without approximating the coordinate map.
+
+At a boundary or singular nuisance block, profiling uses that constrained or singular local problem. Likelihood-ratio invariance concerns the same feasible probability laws after a one-to-one reparameterization. The chi-square calibration additionally uses the chapter's regular sampling conditions.
+\end{referenceanswer}
+
+\answerexerciseslink{12}

@@ -1,0 +1,417 @@
+<!doctype html>
+
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="宏观经济学结构估计教材：正文、习题、参考答案与 Python 交互实验。"><title>确定性政策实验与日本 | 宏观经济学中的结构估计</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="../../assets/vendor/katex/katex.min.js"></script><script defer src="../../assets/locale.js"></script><script defer src="../../assets/reader.js"></script>
+</head><body class="reader-page" data-chapter="18"><a class="skip-link" href="ch18.html#main">跳至正文</a>
+<header class="mobile-bar"><button class="icon-button" data-open-nav aria-controls="reading-sidebar" aria-expanded="false">目录</button><a href="../index.html">宏观经济学</a><a href="../../../interactive_html/index.html?lang=zh">课程</a><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch18.html">English</a></header>
+<aside class="reading-sidebar" id="reading-sidebar" aria-label="教材导航">
+  <div class="sidebar-top"><a class="book-home" href="../index.html">宏观经济学中的 <br><span>结构估计</span></a><button class="nav-close icon-button" type="button" data-close-nav aria-label="关闭教材导航">×</button></div>
+  <div class="sidebar-language"><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch18.html">English</a></div><label class="nav-search-label" for="nav-search">查找章节</label><input class="nav-search" id="nav-search" type="search" placeholder="章名或篇名" autocomplete="off" data-nav-search>
+  <p class="visually-hidden" role="status" data-nav-status></p><nav class="chapter-navigation" aria-label="章节"><details class="nav-part"><summary>问题、测量与均衡</summary><ol><li data-nav-item data-search="Structural questions and policy experiments Questions, measurement, and equilibrium 结构问题与政策实验 问题、测量与均衡 结构研究的对象 一个财政实验的完整推导 为什么均衡观测需要识别限制 从证据到估计后的实验 闭合政策预算与选择证据 数值工作坊：先恢复参数，再进行应用 延伸阅读 习题 参考文献"><a href="ch01.html"><span class="nav-number">01</span><span>结构问题与政策实验</span></a></li><li data-nav-item data-search="Macroeconomic data and measurement Questions, measurement, and equilibrium 宏观数据与测量 问题、测量与均衡 模型的核算边界 存量、流量与时间单位 构造的状态：资本与生产率 观测方程是一种统计模型 趋势、周期与信息日期 数值工作坊：测量审计 延伸阅读 习题 参考文献"><a href="ch02.html"><span class="nav-number">02</span><span>宏观数据与测量</span></a></li><li data-nav-item data-search="Growth and dynamic optimization Questions, measurement, and equilibrium 增长与动态优化 问题、测量与均衡 资源、增长与收敛 最优储蓄与无穷远处的边界 递归选择与精确解 增长、税收与平稳数量的识别内容 连续时间与数值步长 数值工作坊：三项独立求解核对 延伸阅读 习题 参考文献"><a href="ch03.html"><span class="nav-number">03</span><span>增长与动态优化</span></a></li><li data-nav-item data-search="Competitive equilibrium, welfare, and generations Questions, measurement, and equilibrium 竞争均衡、福利与世代 问题、测量与均衡 竞争交易与资源核算 私人状态与递归一致性 效率、社会权重与福利单位 有限寿命、储蓄与代际政策 分配归宿与政策总体 数值工作坊：均衡与世代核算 延伸阅读 习题 参考文献"><a href="ch04.html"><span class="nav-number">04</span><span>竞争均衡、福利与世代</span></a></li><li data-nav-item data-search="Uncertainty and recursive macroeconomics Questions, measurement, and equilibrium 不确定性与递归宏观经济学 问题、测量与均衡 信息、可容许计划与充分状态 概率转移与平稳风险 状态依存选择、资产价格与保险 贝尔曼迭代与数值证书 精确增长、预防性储蓄与可观测风险 数值工作坊：已知答案的期望计算 延伸阅读 习题 参考文献"><a href="ch05.html"><span class="nav-number">05</span><span>不确定性与递归宏观经济学</span></a></li></ol></details><details class="nav-part"><summary>宏观经济模型求解</summary><ol><li data-nav-item data-search="Local solutions and determinacy Solving macroeconomic models 局部解与均衡确定性 宏观经济模型求解 时序、稳态与导数单位 稳定路径与投影条件 广义矩阵束 RBC 政策与归一化脉冲反应 可观测矩与近似阶数 数值工作坊：先求解，再检验近似 延伸阅读 习题 参考文献"><a href="ch06.html"><span class="nav-number">06</span><span>局部解与均衡确定性</span></a></li><li data-nav-item data-search="Global methods and endogenous grids Solving macroeconomic models 全局方法与内生网格 宏观经济模型求解 储蓄问题与数值定义域 近似、政策评价与政策改进 内生节点与借贷约束分支 条件风险与期望精度 决策误差与估计误差 数值工作坊：控制精度的方法比较 延伸阅读 习题 参考文献"><a href="ch07.html"><span class="nav-number">07</span><span>全局方法与内生网格</span></a></li><li data-nav-item data-search="Transition paths and occasionally binding constraints Solving macroeconomic models 转移路径与偶尔绑定约束 宏观经济模型求解 宣布、继承状态与实验 有限边值问题与尾部 打靶法、稀疏系统与延续法 不可逆性与资本边际价值 互补区域、识别与价格 数值工作坊：求解路径与不等式 延伸阅读 习题 参考文献"><a href="ch08.html"><span class="nav-number">08</span><span>转移路径与偶尔绑定约束</span></a></li></ol></details><details class="nav-part"><summary>识别与统计推断</summary><ol><li data-nav-item data-search="Identification in structural macroeconomics Identification and statistical inference 结构宏观经济学中的识别 识别与统计推断 识别的对象是观测规律 联立决定的财政例子 完整的观测等价 局部导数与弱信息 弱识别与矩反演置信集合 测量、冲击与政策不变性 Python 工作坊：诊断脊线 延伸阅读 习题 参考文献"><a href="ch09.html"><span class="nav-number">09</span><span>结构宏观经济学中的识别</span></a></li><li data-nav-item data-search="Calibration, GMM, and simulated moments Identification and statistical inference 校准、广义矩估计与模拟矩 识别与统计推断 校准是一个经济逆问题 从经济限制到 GMM 模拟矩方法 间接推断与目标选择 Python 实践：受控的矩实验 用最小距离法匹配脉冲响应 RBC与新凯恩斯模型的受控比较 延伸阅读 习题 参考文献"><a href="ch10.html"><span class="nav-number">10</span><span>校准、广义矩估计与模拟矩</span></a></li><li data-nav-item data-search="State-space models and the Kalman likelihood Identification and statistical inference 状态空间模型与卡尔曼似然 识别与统计推断 从均衡动态到测量 预测与高斯条件分布 新息似然 预测及预测不确定性的来源 平滑使用完整样本 Python实践：似然与学习检验 延伸阅读 习题 参考文献"><a href="ch11.html"><span class="nav-number">11</span><span>状态空间模型与卡尔曼似然</span></a></li><li data-nav-item data-search="Maximum likelihood and frequentist uncertainty Identification and statistical inference 最大似然与频率学派不确定性 识别与统计推断 最大化的是哪个概率模型？ 结构模型的求逆需要雅可比 寻找并核对最大值 剖面、边界与自助法推断 嵌套求解与约束估计 Python实践：可复现的恢复研究 延伸阅读 习题 参考文献"><a href="ch12.html"><span class="nav-number">12</span><span>最大似然与频率学派不确定性</span></a></li><li data-nav-item data-search="Bayesian estimation and posterior diagnostics Identification and statistical inference 贝叶斯估计与后验诊断 识别与统计推断 后验及其经济支撑集 先验、单位与变换 从后验比率得到Metropolis–Hastings 预测检验与识别 后验政策分析与模型证据 边际似然的精确先验宽度实验 Python实践：从精确后验到RBC后验 延伸阅读 习题 参考文献"><a href="ch13.html"><span class="nav-number">13</span><span>贝叶斯估计与后验诊断</span></a></li><li data-nav-item data-search="Nonlinear filtering and particle methods Identification and statistical inference 非线性滤波与粒子方法 识别与统计推断 超出高斯分布的滤波问题 重要性采样与序贯权重 无偏似然与有偏对数似然 非线性详例：随机波动率 固定样本下的粒子对数似然方差测量 粒子参数估计与平滑 Python实践：非线性估计之前的精确基准 延伸阅读 习题 参考文献"><a href="ch14.html"><span class="nav-number">14</span><span>非线性滤波与粒子方法</span></a></li></ol></details><details class="nav-part" open><summary>结构宏观经济应用</summary><ol><li data-nav-item data-search="An estimated real business cycle model Structural macroeconomic applications 一个估计的真实经济周期模型 结构宏观经济应用 经济实验及其来源 稳态与增长约定 推导局部解 测量、恢复与识别 Python实践：求解、模拟、估计与评估 恢复与历史预测的数值证据 使用模拟测量的最大似然 独立模拟样本的后验 观测测量与留出预测 延伸阅读 习题 参考文献"><a href="ch15.html"><span class="nav-number">15</span><span>一个估计的真实经济周期模型</span></a></li><li data-nav-item data-search="New Keynesian models and monetary policy Structural macroeconomic applications 新凯恩斯模型与货币政策 结构宏观经济应用 RBC均衡框架的扩展 价格设定与菲利普斯曲线 政策规则与局部均衡确定性 什么识别货币政策参数？ 政策比较、福利与利率下限 Python实践：系数、根与干预 实践：估计简化三方程系统 延伸阅读 习题 参考文献"><a href="ch16.html"><span class="nav-number">16</span><span>新凯恩斯模型与货币政策</span></a></li><li data-nav-item data-search="Fiscal policy and the composition of public spending Structural macroeconomic applications 财政政策与公共支出构成 结构宏观经济应用 财政实验及其核算 偏好与公共服务价值 搜寻、工资支出与匹配剩余 可比乘数与再配置 教学经济中的生产性投资 识别与Python执行 延伸阅读 习题 参考文献"><a href="ch17.html"><span class="nav-number">17</span><span>财政政策与公共支出构成</span></a></li><li data-nav-item data-search="Deterministic policy experiments and Japan Structural macroeconomic applications 确定性政策实验与日本 结构宏观经济应用 历史实验、信息与继承状态 家庭价值、工时与税收日期 匹配流量、职位销毁与议价 作为双边界均衡的转移 定义并解释政策比较 Python执行与转移检验 延伸阅读 习题 参考文献"><a href="ch18.html" aria-current="page"><span class="nav-number">18</span><span>确定性政策实验与日本</span></a></li><li data-nav-item data-search="Growth, development, and business cycle accounting Structural macroeconomic applications 增长、发展与经济周期核算 结构宏观经济应用 生产边界与残差生产率 增长与发展分解 投资价格与安装资本 原型楔子与条件实验 测量与机制评估 Python 执行与独立核算检查 延伸阅读 习题 参考文献"><a href="ch19.html"><span class="nav-number">19</span><span>增长、发展与经济周期核算</span></a></li><li data-nav-item data-search="Search, matching, and labor market estimation Structural macroeconomic applications 搜寻、匹配与劳动市场估计 结构宏观经济应用 劳动市场对象、风险率与匹配 价值、议价与稳态进入 比较静态与招聘效率 转移证据与结构识别 动态价值与财政干预 Python执行与闭式基准 延伸阅读 习题 参考文献"><a href="ch20.html"><span class="nav-number">20</span><span>搜寻、匹配与劳动市场估计</span></a></li></ol></details><details class="nav-part"><summary>异质性与分布动态</summary><ol><li data-nav-item data-search="Incomplete markets and household heterogeneity Heterogeneity and distributional dynamics 不完全市场与家庭异质性 异质性与分布动态 家庭风险、资产与市场机会 最优储蓄、约束与预防性动机 内生网格与经济误差检查 稳态债券与资本市场均衡 家庭证据与结构识别 Python执行与精确储蓄比较 延伸阅读 习题 参考文献"><a href="ch21.html"><span class="nav-number">21</span><span>不完全市场与家庭异质性</span></a></li><li data-nav-item data-search="Stationary distributions and aggregate transitions Heterogeneity and distributional dynamics 稳态分布与总量转移 异质性与分布动态 人口输运与矩保持 稳态、混合与残差证书 分布统计量与比较静态 已宣布改革与均衡转移路径 原始人群的转移福利 Python执行与分布检查 延伸阅读 习题 参考文献"><a href="ch22.html"><span class="nav-number">22</span><span>稳态分布与总量转移</span></a></li><li data-nav-item data-search="Aggregate risk and the Krusell--Smith method Heterogeneity and distributional dynamics"><a href="ch23.html"><span class="nav-number">23</span><span>总量风险与Krusell–Smith方法</span></a></li><li data-nav-item data-search="Sequence-space methods and HANK Heterogeneity and distributional dynamics 序列空间方法与HANK 异质性与分布动态 逐期家庭反应与消息 分布导数与假消息构造 均衡组合与资本时序 单资产货币经济及财政账户 传导渠道与结构推断 Python执行与局部均衡精度 延伸阅读 习题 参考文献"><a href="ch24.html"><span class="nav-number">24</span><span>序列空间方法与HANK</span></a></li><li data-nav-item data-search="Firm dynamics, misallocation, and environmental policy Heterogeneity and distributional dynamics 企业动态、资源错配与环境政策 异质性与分布动态 给定价格的生产与继续经营决策 进入、占用测度与行业规模 再配置基准与生产率计量 环境收费、技术采用与财政归宿 调度约束与可再生能源进入价值 估计、实现与政策比较 不可逆采用、选择与企业面板信息 延伸阅读 习题 参考文献"><a href="ch25.html"><span class="nav-number">25</span><span>企业动态、资源错配与环境政策</span></a></li></ol></details><details class="nav-part"><summary>敏感性、政策评估与可复现性</summary><ol><li data-nav-item data-search="Derivatives, sensitivity, and surrogate models Sensitivity, policy assessment, and reproducibility 导数、敏感性与代理模型 敏感性、政策评估与可复现性 均衡映射与求导对象 残差、近似与经济精度预算 有限扰动与受控求导 自动导数、不动点与有效约束 近似误差如何进入估计与政策 代理与最终决策精度 均衡曲率与政策决策精度 延伸阅读 习题 参考文献"><a href="ch26.html"><span class="nav-number">26</span><span>导数、敏感性与代理模型</span></a></li><li data-nav-item data-search="Model assessment and policy uncertainty Sensitivity, policy assessment, and reproducibility 模型评估与政策不确定性 敏感性、政策评估与可复现性 哪些观测能评估拟合模型？ 预测分布与诊断比较 政策不变性与报告效应的识别 状态、冲击、参数与模型不确定性 预期损失、遗憾与信息价值 遵循证据的政策评估 明确有界模型模糊性下的政策选择 延伸阅读 习题 参考文献"><a href="ch27.html"><span class="nav-number">27</span><span>模型评估与政策不确定性</span></a></li><li data-nav-item data-search="Reproducible structural macroeconomics Sensitivity, policy assessment, and reproducibility 可复现的结构宏观经济学 敏感性、政策评估与可复现性 结果及其依赖结构 快照、日期与观测定义 移植时序、单位与频率 嵌套计算与可复现随机设计 独立检查与比较容差 重建与扩展研究记录 从投资决策到政策报告的完整解析基准 延伸阅读 习题 参考文献"><a href="ch28.html"><span class="nav-number">28</span><span>可复现的结构宏观经济学</span></a></li></ol></details></nav>
+  <nav class="reference-navigation" aria-label="参考资料"><h2>参考资料</h2><ul><li><a href="../appendices/mathematical-certificates.html">数学误差界及其适用范围</a></li><li><a href="../appendices/computational-record.html">计算实验</a></li><li><a href="../appendices/python-guide.html">使用与修改 Python 配套程序</a></li><li><a href="../appendices/references.html">参考文献</a></li><li><a href="../../../interactive_html/index.html?lang=zh">交互课程</a></li></ul></nav>
+</aside><button class="nav-scrim" data-close-nav aria-label="关闭教材导航" tabindex="-1"></button>
+<div class="reader-layout"><main class="reading-main" id="main"><header class="chapter-heading" id="ch:18"><p class="chapter-identity">第 18 章</p><h1>确定性政策实验与日本</h1><nav class="page-resources" aria-label="本页资源"><a href="../../../book/Structural_Estimation_in_Macroeconomics.pdf#page=347" title="在教材 PDF 中打开本节">PDF 第 315 页</a> <a href="../answers/ch18.html">参考答案</a> <a href="../../../notebooks/09_policy.ipynb" download>Python 笔记本</a> <a href="../../../latex/chapters/ch18/main.tex">LaTeX 源文件</a></nav></header>
+<article class="manuscript"><p>长期衰退使企业持有已安装资本，也让工人带着既有的就业历史进入转型期。因此评估替代财政路径必须从同样的继承状态与同样的生产率放缓出发：只要明确家庭与企业获知政策变化的日期，追踪储蓄、空缺与离职便可刻画该联合财政与信息实验下的就业演变。</p>
+<div class="learningobjectives">
+<div class="block-title">
+<p><strong>学习目标</strong></p>
+</div>
+<ul>
+<li><p>解释完全预见历史反事实，以及其作为因果证据的边界。</p></li>
+<li><p>推导包含随机搜寻与内生私人职位销毁、满足人数守恒的工人流量。</p></li>
+<li><p>通过家庭价值与议价，追踪消费税、劳动税和资本税。</p></li>
+<li><p>在明确融资与终端假设下，求解并验证双边界政策转移。</p></li>
+</ul>
+</div>
+<h2 id="the-historical-experiment-information-and-inherited-states"><span class="section-number">18.1</span> 历史实验、信息与继承状态</h2>
+<p>基准文献为 <span class="citation" data-cites="EstebanPretelMengTanaka2022">Esteban-Pretel et al. (<a href="ch18.html#ref-EstebanPretelMengTanaka2022" role="doc-biblioref">2022</a>)</span>，<em>Fiscal Policy Changes and Labor Market Dynamics in Japan’s Lost Decade</em>，<em>Macroeconomic Dynamics</em>，第 26 卷，第 7 期，第 1691–1730 页。其季度经济包含私人生产、生产性公共服务与公共资本、随机搜寻、内生私人岗位破坏，以及消费税、劳动税和资本税。从校准的 1991 年稳态出发，家庭与企业已知直至 2002 年的观测生产率、可工作工时与财政路径。总额税在每期平衡公共预算。求解这些决策即可得到已发表的完全预见基准。<a href="ch18.html#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>已发表的实验保持非财政驱动路径与校准参数固定。实验I将某一项政府支出份额固定在其初始值。实验II将总支出增量重新配置给某单一支出分项。实验III按比例下调某一项税率，并在其后维持下调后的税率。</p>
+<p>历史支出变动同时混合了工具的传导机制以及实现路径的规模与时序，而对固定总量扩张进行重新分配能分离构成效应，减税则改变了既定税基与边际激励。这些是本章所研究的已发表历史场景；相比之下，第 <a href="ch17.html#ch:17" data-reference-type="ref" data-reference="ch:17" title="Printed PDF page 295">17</a> 章中的随机支出新息定义了另一类政策实验。</p>
+<p>令 <span class="math inline">\(a_t\)</span> 汇集总量生产率、可工作时间、财政份额和税率。完全预见练习固定整个序列 <span class="math inline">\(\{a_t\}_{t\geq0}\)</span>，假设主体在选择初始前瞻决策时知道该序列。沿这一转移，不存在总量不确定性。个体职位成本仍可在匹配层面随机；匹配连续统使其分布决定总量流量，不产生总量抽样噪声。</p>
+<p>在完全预见下，家庭与企业的初始选择以完整实现总量路径为条件。在顺序宣布下，每次披露更新其条件预测，触发修订后的转移。因此，相同最终实现序列，在两种指定信息历史下可以产生不同的初始消费、投资和空缺。</p>
+<p>对初始经济的校准也有特定解释。原始应用将时期起点视为初始稳态，以后续外生路径驱动转移。初始资本、就业构成与价值函数因而都是该基准的限制。若经济已在对更早消息作调整，稳态初始化可能将继承变动归因于更晚外生路径。初始条件敏感性属于经济评估的一部分。</p>
+<p>表 <a href="ch18.html#tab:18-published-calibration" data-reference-type="ref" data-reference="tab:18-published-calibration" title="Printed PDF page 317">18.1</a> 记录已发表校准及其拟合目标。与就业获得、紧张度、失业和私人工时相关的四个参数，通过稳态系统联合选择。目标列重现它们在联合校准中报告的作用。参数与目标使用论文季度模型；报告的年度失业结果保留结果表采用的加总方式。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table id="tab:18-published-calibration">
+<caption>已发表日本校准：输入与稳态目标</caption>
+<thead>
+<tr>
+<th style="text-align: left;">参数</th>
+<th style="text-align: right;">参数值</th>
+<th style="text-align: left;">校准目标或作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="3" style="text-align: left;">固定输入与贴现因子</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\beta\)</span></td>
+<td style="text-align: right;">0.9957</td>
+<td style="text-align: left;">资本产出比7.83</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\sigma\)</span></td>
+<td style="text-align: right;">1.0000</td>
+<td style="text-align: left;">对数消费效用</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\omega_c^{J}\)</span></td>
+<td style="text-align: right;">0.7000</td>
+<td style="text-align: left;">私人消费权重</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\zeta\)</span></td>
+<td style="text-align: right;">2.0000</td>
+<td style="text-align: left;">CES替代参数</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\alpha\)</span></td>
+<td style="text-align: right;">0.3832</td>
+<td style="text-align: left;">私人资本份额</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\delta_p\)</span></td>
+<td style="text-align: right;">0.0281</td>
+<td style="text-align: left;">季度私人折旧</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\delta_g\)</span></td>
+<td style="text-align: right;">0.0141</td>
+<td style="text-align: left;">季度公共折旧</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\delta_g^n\)</span></td>
+<td style="text-align: right;">0.0039</td>
+<td style="text-align: left;">季度公共职位销毁</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\gamma\)</span></td>
+<td style="text-align: right;">0.1000</td>
+<td style="text-align: left;">公共资本生产弹性</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\xi\)</span></td>
+<td style="text-align: right;">0.5000</td>
+<td style="text-align: left;">工人议价权重</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\tau_n\)</span></td>
+<td style="text-align: right;">0.2800</td>
+<td style="text-align: left;">劳动所得税</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\tau_k\)</span></td>
+<td style="text-align: right;">0.4400</td>
+<td style="text-align: left;">资本所得税</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\tau_c\)</span></td>
+<td style="text-align: right;">0.0300</td>
+<td style="text-align: left;">消费税</td>
+</tr>
+<tr>
+<td colspan="3" style="text-align: left;">在稳态中联合选择的参数</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\bar\kappa^{J}\)</span></td>
+<td style="text-align: right;">1.1604</td>
+<td style="text-align: left;">季度就业获得概率0.41</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\chi_m^{J}\)</span></td>
+<td style="text-align: right;">0.3957</td>
+<td style="text-align: left;">劳动力市场紧张度1（归一化）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\iota_p\)</span></td>
+<td style="text-align: right;">0.9459</td>
+<td style="text-align: left;">初始失业率0.0213</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\chi_\ell^{J}\)</span></td>
+<td style="text-align: right;">0.1869</td>
+<td style="text-align: left;">1991年私人工时；数值水平未报告</td>
+</tr>
+</tbody>
+</table></div>
+<div class="minipage">
+<p>来源：<span class="citation" data-cites="EstebanPretelMengTanaka2022">Esteban-Pretel et al. (<a href="ch18.html#ref-EstebanPretelMengTanaka2022" role="doc-biblioref">2022</a>, Tables 1–2, p. 1709; calibration discussion, pp. 1707–1708)</span>。参数值重现已发表表格。1991年就业获得概率和失业率报告于第1696页，定义于第1697页图2；紧张度在第1708页归一化。论文列明私人工时目标，未报告其数值水平。论文写作 <span class="math inline">\(\lambda^g\)</span> 的公共分离概率，在这里为 <span class="math inline">\(\delta_g^n\)</span>；<span class="math inline">\(\bar\kappa^{J}\)</span> 表示服从指数分布的运营成本均值。下方四行重现表2在联合校准中的配对。</p>
+</div>
+<p>对比例劳动税削减，初始税率 <span class="math inline">\(0.28\)</span> 变为 <span class="math inline">\(0.28(1-0.10)=0.252\)</span>。下降量为税率单位的 <span class="math inline">\(0.028\)</span>，即 <span class="math inline">\(2.8\)</span> 个百分点。降低十个百分点会得到 <span class="math inline">\(0.18\)</span>。这些精确计算使用相同初始税率，说明仅凭“百分之十”一词无法恢复干预。初始消费税为 <span class="math inline">\(0.03\)</span> 时，相应百分之十比例削减为税率单位的 <span class="math inline">\(0.003\)</span>。税基测量决定每种情形的收入变化。</p>
+<p>信息实验可以用滤过形式化。令 <span class="math inline">\(\mathcal I_t\)</span> 为家庭在日期 <span class="math inline">\(t\)</span> 的信息，<span class="math inline">\(a_{0:H}\)</span> 为固定总量外生路径。完全预见以 <span class="math inline">\(a_{0:H}\in\mathcal I_0\)</span> 为条件。在顺序宣布设计中，只有部分未来分量属于 <span class="math inline">\(\mathcal I_0\)</span>，以后的宣布扩大信息集。欧拉方程使用 <span class="math inline">\(\E[\lambda_{t+1}R_{t+1}\mid\mathcal I_t]\)</span>。以完整路径为条件，消除总量预测不确定性，得到确定性递推。以较小信息集为条件，需要概率预测或指定的一系列修订确定性计划。</p>
+<p>因此，两种实现历史即使逐日期具有相同生产率和税收，也会隐含实施之前的不同选择。若未来劳动税削减可信且今日宣布，未来开始工作的空缺会将更低未来税收纳入预期剩余。若主体在实施日期才首次得知削减，较早招聘决策使用此前信息。区分实验所需数据既涉及实现的法定税率，也涉及宣布与可信度。缺少这些信息记录时，完全预见基准提供清晰的条件历史。</p>
+<p>在政策宣布时，设 <span class="math inline">\(K_0^p\)</span>、<span class="math inline">\(K_0^g\)</span> 与 <span class="math inline">\((n_0^p,n_0^g)\)</span> 分别记录已到位的私人资本、公共资本与就业。消费、招聘与延续价值可以立即对新闻作出响应。资本与就业随后通过各自的积累规律和匹配规律演变。若相关政策新闻早于历史起点，应将宣布时点前移，并在强加初始稳态之前检验隐含的继承存量。这一比较可以度量初始状态前提的影响。</p>
+<p>条件财政比较在不同情景中固定相同非财政外生路径和初始存量。将差异解释为历史政策效应，需要政策不变的行为方程，以及非财政路径对改革的指定响应。令 <span class="math inline">\(\mathcal S(\theta,s_0,a,\pi)\)</span> 表示给定参数、初始状态、非财政路径 <span class="math inline">\(a\)</span> 和政策路径 <span class="math inline">\(\pi\)</span> 的均衡转移。差异为 <span class="equation-wrap"><span class="math-anchor" id="eq:18-rev-policy-object"></span><span class="math display">\[\begin{equation}
+\tag{18.1}
+ \Delta q_t=q_t\{\mathcal S(\theta,s_0,a,\pi^1)\}
+ -q_t\{\mathcal S(\theta,s_0,a,\pi^0)\}.
+\end{equation}\]</span></span>。该式给出这些共同输入下的情景差异，假定的 <span class="math inline">\(a\)</span> 行为定义非财政条件路径。</p>
+<h2 id="household-values-hours-and-tax-dates"><span class="section-number">18.2</span> 家庭价值、工时与税收日期</h2>
+<p>家庭成员可以在私人部门工作、公共部门工作或失业。家庭内部收入完全归集，使个体就业风险可在家庭内部保险，支持代表性家庭预算。与第 <a href="ch17.html#ch:17" data-reference-type="ref" data-reference="ch:17" title="Printed PDF page 295">17</a> 章相同，设消费为私人商品和公共服务的CES聚合量。对数消费设定使用对数总消费，以及依赖可工作时间 <span class="math inline">\(\bar h_t\)</span>、按就业加权的闲暇项：<span class="equation-wrap"><span class="math-anchor" id="eq:18-utility"></span><span class="math display">\[\begin{equation}
+\tag{18.2}
+ U_t=\log C_t+\chi_\ell^{J} n_t^p\log(\bar h_t-h_t^p)
+                   +\chi_\ell^{J} n_t^g\log(\bar h_t-h_t^g),
+ \qquad h_t^i&lt;\bar h_t.
+\end{equation}\]</span></span>。若加入额外家庭生产或不工作效用项，必须一致纳入工人外部选项。<span class="math inline">\(\bar h_t\)</span> 下降改变给定工时安排的边际成本，其变化改变家庭的可行闲暇劳动权衡。</p>
+<p>消费税为 <span class="math inline">\(\tau_{c,t}\)</span>、劳动税为 <span class="math inline">\(\tau_{n,t}\)</span>、针对扣除折旧后资本所得的税为 <span class="math inline">\(\tau_{k,t}\)</span> 时，清晰的家庭预算为 <span class="equation-wrap"><span class="math-anchor" id="eq:18-budget"></span><span class="math display">\[\begin{align}
+\tag{18.3}
+ (1+\tau_{c,t})C_t^p+K_{t+1}^p
+ ={}&amp;(1-\tau_{n,t})(W_t^p+W_t^g)+\mathcal B_t+\Pi_t-T_t\\
+ &amp;+\left[1+(1-\tau_{k,t})(r_t^p-\delta_p)\right]K_t^p.\nonumber
+\end{align}\]</span></span>。这里 <span class="math inline">\(W_t^i\)</span> 为部门工资总额，<span class="math inline">\(\mathcal B_t\)</span> 按指定核算约定记录转移或其他收入。沿确定性内部路径，私人资源影子价值为 <span class="equation-wrap"><span class="math-anchor" id="eq:18-shadow"></span><span class="math display">\[\begin{equation}
+\tag{18.4}
+ \lambda_t=\frac{\frac{\partial\log C_t}{\partial C_t^p}}{1+\tau_{c,t}},
+ \qquad
+ \lambda_t=\beta\lambda_{t+1}
+ [1+(1-\tau_{k,t+1})(r_{t+1}^p-\delta_p)]
+\end{equation}\]</span></span>。</p>
+<p>在模型声明的税基下，劳动税进入就业回报与工资谈判。资本税进入储蓄回报以及可供未来岗位使用的资本。消费税改变效用与劳动的资源价值。恒定的消费税率在自身的跨期比率中相互约去，但仍保留在劳动激励与匹配价值中；变动的消费税率则还会改变该跨期比率。</p>
+<p>已发表校准使用对数消费效用和CES弹性 <span class="math inline">\(\zeta=2\)</span> <span class="citation" data-cites="EstebanPretelMengTanaka2022">(<a href="ch18.html#ref-EstebanPretelMengTanaka2022" role="doc-biblioref">Esteban-Pretel et al. 2022</a>, Table 1, p. 1709)</span>。对这里规定的CES聚合量与对数效用，第 <a href="ch17.html#ch:17" data-reference-type="ref" data-reference="ch:17" title="Printed PDF page 295">17</a> 章推导的交叉导数为负：固定私人消费时，额外公共服务降低私人消费边际效用。因此，在这一参数化中，局部服务渠道以负号进入。</p>
+<p>家庭影子价值将税收与剩余置于共同单位。用 <span class="math inline">\(u_p(C_t^p,C_t^g)\)</span> 表示消费税之前私人商品的边际效用。日期 <span class="math inline">\(t\)</span> 的一单位私人资源可购买 <span class="math inline">\(\frac1{1+\tau_{c,t}}\)</span> 单位该商品，因此 <span class="math inline">\(\lambda_t=\frac{u_p(C_t^p,C_t^g)}{1+\tau_{c,t}}\)</span>。将两个日期的表达式代入储蓄条件，得到 <span class="equation-wrap"><span class="math-anchor" id="eq:18-rev-tax-euler"></span><span class="math display">\[\begin{equation}
+\tag{18.5}
+ u_{p,t}=\underbrace{\beta\frac{1+\tau_{c,t}}{1+\tau_{c,t+1}}}_{
+ \text{time and consumption-tax factor}}
+ \underbrace{[1+(1-\tau_{k,t+1})(r_{t+1}^p-\delta_p)]}_{
+ \text{after-tax capital return}}u_{p,t+1}.
+\end{equation}\]</span></span>。该方程准确显示哪个日期的税进入回报，哪些日期的税进入消费价格比率。数值程序若将当前资本税用于下一期回报，实施的就是另一种储蓄激励。</p>
+<p>工时限制同样属于经济参数域限制。在方程 <a href="ch18.html#eq:18-utility" data-reference-type="eqref" data-reference="eq:18-utility" title="Printed PDF page 319">(18.2)</a> 的效用中，<span class="math inline">\(h_t^i&lt;\bar h_t\)</span> 保证闲暇为正。固定就业，对 <span class="math inline">\(\chi_\ell^{J}\log(\bar h_t-h_t^i)\)</span> 关于工时求导，得到 <span class="math inline">\(-\frac{\chi_\ell^{J}}{\bar h_t-h_t^i}\)</span>。可工作时间下降并接近所选工时时，边际效用成本绝对值上升。将税后工资乘以 <span class="math inline">\(\lambda_t\)</span>，得到额外一小时有酬劳动的边际效用收益，并受该部门议价或行政规则约束。因此，联合工资、消费与工时系统在可行域中包含可工作时间界。</p>
+<p>对对数总消费与 <span class="math inline">\(\zeta=2\)</span>，固定私人消费和消费税时，公共服务对 <span class="math inline">\(d\log\lambda_t\)</span> 的贡献为 <span class="math inline">\(-\frac12s_t^{g,C}d\log C_t^g\)</span>。这来自第 <a href="ch17.html#ch:17" data-reference-type="ref" data-reference="ch:17" title="Printed PDF page 295">17</a> 章确立的完整导数。税收变化增加 <span class="math inline">\(-d\log(1+\tau_{c,t})\)</span>，私人消费变化增加其自身CES贡献。因此，日本校准为局部服务渠道确定具体符号。影子价值方程将这三个带日期贡献结合为总边际价值响应。</p>
+<p>在家庭内部收入完全统筹下，家庭成员分担消费风险并使用共同的 <span class="math inline">\(\lambda_t\)</span>。新增一份工作仍会改变统筹资源与劳动负效用，因此工人价值度量的是对该家庭目标的边际贡献。若不同家庭彼此独立且缺乏保险，则需要各自的边际效用以及相应的加总论证。原始模型的收入统筹前提确立了其传导机制所使用的工人价值系统。</p>
+<h2 id="match-flows-destruction-and-bargaining"><span class="section-number">18.3</span> 匹配流量、职位销毁与议价</h2>
+<p>确定性日本应用使用统一随机搜寻市场，不同于前面随机例子的部门定向搜寻分配。总空缺为 <span class="math inline">\(v_t=v_t^p+v_t^g\)</span> 时，定义 <span class="equation-wrap"><span class="math-anchor" id="eq:18-matching"></span><span class="math display">\[\begin{equation}
+\tag{18.6}
+ m_t=\chi_m^{J} u_t^\mu v_t^{1-\mu},\qquad
+ q_t=\frac{m_t}{v_t},\qquad
+ p_t^i=\frac{m_t}{u_t}\frac{v_t^i}{v_t},\quad i\in\{p,g\}.
+\end{equation}\]</span></span>。数量 <span class="math inline">\(p_t^i\)</span> 是私人接受决策之前进入各部门的到达概率。公共与私人空缺竞争同一搜寻者群体。</p>
+<p>私人匹配抽取运营成本 <span class="math inline">\(x\)</span>，其分布为 <span class="math inline">\(F\)</span>。令 <span class="math inline">\(S_t(x)\)</span> 为联合延续剩余。在成本效应单调时，销毁临界值 <span class="math inline">\(\bar x_t\)</span> 满足 <span class="equation-wrap"><span class="math-anchor" id="eq:18-cutoff"></span><span class="math display">\[\begin{equation}
+\tag{18.7}
+ S_t(\bar x_t)=0,\qquad
+ S_t(x)\geq0\ \text{for }x\leq\bar x_t.
+\end{equation}\]</span></span>。成本高于临界值的匹配不运营。因此，私人分离概率 <span class="math inline">\(1-F(\bar x_t)\)</span> 内生响应生产率、税收、工资和未来机会。公共分离采用外生概率 <span class="math inline">\(\delta_g^n\)</span> 建模。</p>
+<p>采用如下时序：在 <span class="math inline">\(t\)</span> 进行的搜寻为 <span class="math inline">\(t+1\)</span> 产生潜在匹配，随后的成本抽样决定私人匹配是否投入运营。质量守恒的流量方程为 <span class="equation-wrap"><span class="math-anchor" id="eq:18-private-flow"></span><span class="math-anchor" id="eq:18-public-flow"></span><span class="math-anchor" id="eq:18-unemployment-flow"></span><span class="math display">\[\begin{align}
+ n_{t+1}^p&amp;=F(\bar x_{t+1})[n_t^p+p_t^pu_t],\tag{18.8}\\
+ n_{t+1}^g&amp;=(1-\delta_g^n)n_t^g+p_t^gu_t,\tag{18.9}\\
+ u_{t+1}&amp;=[1-p_t^pF(\bar x_{t+1})-p_t^g]u_t
+       +[1-F(\bar x_{t+1})]n_t^p+\delta_g^nn_t^g.
+       \tag{18.10}
+\end{align}\]</span></span> 每个潜在私人进入者都必须通过相同的接受阈值。若仅在失业流出项中使用接受因子，而将其排除在私人就业流入项之外，就会违背恒等式 <span class="math inline">\(n^p+n^g+u=1\)</span>。已发表的均衡限制将该接受条件一致应用于受影响的私人匹配 <span class="citation" data-cites="EstebanPretelMengTanaka2022">(<a href="ch18.html#ref-EstebanPretelMengTanaka2022" role="doc-biblioref">Esteban-Pretel et al. 2022</a>, Appendix C)</span>。</p>
+<div class="example">
+<div class="block-title">
+<p><strong>例 18.1（概率下降与招聘增加）。</strong></p>
+</div>
+<p><span id="example:18-flows" data-label="example:18-flows"></span> 在单部门存量流量基准中，令 <span class="math inline">\(f_t\)</span> 为失业工人找到工作的概率，<span class="math inline">\(d_t\)</span> 为分离概率。则 <span class="math inline">\(u_{t+1}=(1-f_t)u_t+d_t(1-u_t)\)</span>，稳态失业率为 <span class="math inline">\(u^\star=\frac d{d+f}\)</span>。总招聘为 <span class="math inline">\(f_tu_t\)</span>。<span class="math inline">\(f_t\)</span> 下降时，只要失业群体充分扩大，招聘就上升：<span class="math inline">\(f_2u_2&gt;f_1u_1\)</span> 当且仅当 <span class="math inline">\(\frac{u_2}{u_1}&gt;\frac{f_1}{f_2}\)</span>。</p>
+</div>
+<p>劳动状态转移始于处于风险集中的人口。将转移人数除以该人口得到转移概率；将概率乘以该人口即可重构流量。在使用数据前需将二者统一到模型的期长：季度到年度的转换遵循年内可能发生的一系列转移，从而保持模型匹配与离职方程所追踪的就业核算关系。</p>
+<p>就业方程可作为有限状态转移核对。设 <span class="math inline">\(a_{t+1}=F(\bar x_{t+1})\)</span>，令 <span class="math inline">\(d_g=\delta_g^n\)</span>，并将工人状态依次排列为私人就业、公共就业和失业。取 <span class="math inline">\(a_{t+1},d_g\in[0,1]\)</span>、非负部门到达概率和 <span class="math inline">\(a_{t+1}p_t^p+p_t^g\leq1\)</span>。每期一次到达的匹配解释还施加 <span class="math inline">\(p_t^p+p_t^g\leq1\)</span>。给定日期 <span class="math inline">\(t\)</span> 的选择与下一次接受临界值，行转移矩阵为 <span class="equation-wrap"><span class="math-anchor" id="eq:18-rev-flow-matrix"></span><span class="math display">\[\begin{equation}
+\tag{18.11}
+ Q_t=\begin{pmatrix}
+ a_{t+1}&amp;0&amp;1-a_{t+1}\\
+ 0&amp;1-d_g&amp;d_g\\
+ a_{t+1}p_t^p&amp;p_t^g&amp;1-a_{t+1}p_t^p-p_t^g
+ \end{pmatrix}.
+\end{equation}\]</span></span>。元素非负，每行和为一。将 <span class="math inline">\(Q_t^{\mathsf T}\)</span> 乘以列人口向量，精确得到方程 <a href="ch18.html#eq:18-private-flow" data-reference-type="eqref" data-reference="eq:18-private-flow" title="Printed PDF page 321">(18.8)</a>–<a href="ch18.html#eq:18-unemployment-flow" data-reference-type="eqref" data-reference="eq:18-unemployment-flow" title="Printed PDF page 321">(18.10)</a>。</p>
+<p>该矩阵区分被拒潜在招聘与已接受招聘。私人工作邀约以概率 <span class="math inline">\(p_t^p\)</span> 到来，以条件概率 <span class="math inline">\(a_{t+1}\)</span> 在下一日期运营。因此，接受流入为 <span class="math inline">\(a_{t+1}p_t^pu_t\)</span>。未成功私人邀约的概率留在失业中。现有私人职位若抽到不可接受运营成本，其工人也进入失业。这些事件的基数不同，计算总职位创造与销毁时应分别保留。</p>
+<p>精确构造的临界值例子有助于评估实现。设当期以商品单位计的联合运营剩余为 <span class="math inline">\(S(x)=A-x\)</span>，其中 <span class="math inline">\(A\in(0,\bar x)\)</span>，运营成本在 <span class="math inline">\([0,\bar x]\)</span> 上均匀分布。剩余非负时接受匹配，得到临界值 <span class="math inline">\(A\)</span> 与接受概率 <span class="math inline">\(\frac A{\bar x}\)</span>。给定接受，预期运营剩余为 <span class="math inline">\(\frac A2\)</span>。成本抽样前，预期正剩余为 <span class="math display">\[\int_0^A(A-x)\frac{dx}{\bar x}=\frac{A^2}{2\bar x}.\]</span>。概率与条件剩余是不同对象，乘积等于事前正剩余。使用条件价值的自由进入方程还需乘以接受概率；使用事前价值的自由进入方程已包含该因子。</p>
+<p>这一基准中的导数定位职位销毁边际。提高 <span class="math inline">\(A\)</span>，以速率 <span class="math inline">\(\frac1{\bar x}\)</span> 提高接受概率，以速率 <span class="math inline">\(\frac A{\bar x}\)</span> 提高事前剩余。临界值处边际匹配的剩余为零，因此积分求导的边界项为零。对具有密度与零剩余临界值的光滑内生销毁模型，这一包络性质很有用。运营成本存在点质量时，接受概率可能跳跃，导数需要方向或离散变化处理。</p>
+<p>已发表历史练习在更丰富延续剩余中使用变化的生产率与财政路径。同一核算原则适用：根据带日期信息求解剩余及其临界值，再将接受概率一致应用于受影响匹配。将临界值视为外生分离序列，分离了模型的一部分。在税收反事实中重新计算临界值，则加入使原始机制具有政策内容的内生销毁响应。</p>
+<p>取 <span class="math inline">\(0&lt;\xi&lt;1\)</span>、<span class="math inline">\(0\leq\tau_n&lt;1\)</span>、正工时，以及谈判阶段双方正剩余。令 <span class="math inline">\(\Delta N\)</span> 为工人的私人就业剩余，<span class="math inline">\(J\)</span> 为自由进入下的企业价值。对工资 <span class="math inline">\(w\)</span> 议价，最大化 <span class="math inline">\((\Delta N)^\xi J^{1-\xi}\)</span>。若边际工资支付使工人剩余增加 <span class="math inline">\((1-\tau_n)h\)</span>，企业价值减少 <span class="math inline">\(h\)</span>，工资一阶条件给出 <span class="equation-wrap"><span class="math-anchor" id="eq:18-tax-sharing"></span><span class="math display">\[\begin{equation}
+\tag{18.12}
+ \Delta N=\frac{\xi(1-\tau_n)}{1-\xi}J.
+\end{equation}\]</span></span>。对总剩余 <span class="math inline">\(S=\Delta N+J\)</span>，这意味着 <span class="equation-wrap"><span class="math-anchor" id="eq:18-surplus-shares"></span><span class="math display">\[\begin{equation}
+\tag{18.13}
+ \Delta N=\frac{\xi(1-\tau_n)}{1-\xi\tau_n}S,\qquad
+ J=\frac{1-\xi}{1-\xi\tau_n}S.
+\end{equation}\]</span></span>。无税份额 <span class="math inline">\((\xi,1-\xi)\)</span> 在 <span class="math inline">\(\tau_n=0\)</span> 时恢复。存在扭曲性劳动税时仍原样使用这些份额，会忽略工资转移对工人与企业具有不同边际价值。</p>
+<p>议价份额来自征收劳动税之后工资转移的边际效应。在指定单位下，对纳什目标取对数求导得到 <span class="math display">\[\frac{\xi(1-\tau_n)h}{\Delta N}
+ -\frac{(1-\xi)h}{J}=0.\]</span>。正工时与双方正剩余允许除以 <span class="math inline">\(h\)</span> 并交叉相乘。重排得到 <span class="math inline">\(\Delta N=\frac{\xi(1-\tau_n)}{1-\xi}J\)</span>，即上面的分享方程。两项剩余相加，写成 <span class="math inline">\(S=J[1+\frac{\xi(1-\tau_n)}{1-\xi}]\)</span>。括号等于 <span class="math inline">\(\frac{1-\xi\tau_n}{1-\xi}\)</span>。解出 <span class="math inline">\(J\)</span> 并代入，得到方程 <a href="ch18.html#eq:18-surplus-shares" data-reference-type="eqref" data-reference="eq:18-surplus-shares" title="Printed PDF page 323">(18.13)</a>。</p>
+<p>在指定参数域上，分母为正。固定总剩余时，工人份额随税率上升而下降，企业份额随税率上升而上升。求导得到 <span class="math display">\[\frac{d}{d\tau_n}\frac{\Delta N}{S}
+ =-\frac{\xi(1-\xi)}{(1-\xi\tau_n)^2},\qquad
+ \frac{d}{d\tau_n}\frac J S
+ =\frac{\xi(1-\xi)}{(1-\xi\tau_n)^2}.\]</span>。这些导数以 <span class="math inline">\(S\)</span> 为条件。政策通过税后就业回报、边际效用、空缺与融资改变总剩余。企业价值的全导数为份额导数乘以 <span class="math inline">\(S\)</span>，加上份额乘以 <span class="math inline">\(S_{\tau_n}\)</span>。保留两项，可以防止将给定匹配内的再分配解释为完整空缺响应。</p>
+<p>针对指定的初始税基和改革规模，将工资、消费、公共就业机会和融资方式与劳动决策一并求解。劳动税减税改变工作价值、岗位破坏阈值与空缺回报。资本税减税改变储蓄和未来劳动生产率。消费税改变资源的影子价值。在共同实验下，各类政策工具的量化排序由这些联合求解的传导渠道决定。</p>
+<h2 id="the-transition-as-a-two-boundary-equilibrium"><span class="section-number">18.4</span> 作为双边界均衡的转移</h2>
+<p>将预定存量汇集于 <span class="math inline">\(s_t\)</span>，跳跃变量于 <span class="math inline">\(j_t\)</span>，外生驱动变量于 <span class="math inline">\(a_t\)</span>。确定性均衡可写为 <span class="equation-wrap"><span class="math-anchor" id="eq:18-transition-system"></span><span class="math display">\[\begin{equation}
+\tag{18.14}
+ \mathcal F(s_{t+1},j_{t+1},s_t,j_t,a_{t+1},a_t;\theta)=0.
+\end{equation}\]</span></span>。初始存量 <span class="math inline">\(s_0\)</span> 由实验固定。远期政策与技术定义终端稳态或平衡增长路径。有限期数值问题对稳定终端流形施加近似。选择初始消费、空缺价值和临界值，使终端限制及全部中间均衡方程同时满足。</p>
+<p>转移过程具有继承初值边界和终端边界。打靶法猜测初始跳跃变量并沿路径向前递推，不稳定的方向可能在长期限内放大微小的初值误差。堆叠法利用相邻日期间的稀疏依赖关系，同时施加所有日期的方程。延拓法则通过一系列规模较小的已求解变化逐步逼近目标改革。这些表示方法为求解同一经济边值问题提供了不同的计算途径。</p>
+<p>家庭与企业前瞻决策，因此终端选择影响当期决策。延长期数和改变合理的样本后假设，可以检验近似。终端日期推远时，应检查早期配置稳定性，并改变定义终端经济的样本后政策。对每条返回路径，评估欧拉、资源、政府预算与工人流量残差。这些比较分别评估终端敏感性与方程求解。</p>
+<p>堆叠转移将边界问题写得足够明确，以便诊断。对期数 <span class="math inline">\(H\)</span>，将全部未知内部状态与跳跃变量汇集为向量 <span class="math inline">\(z\)</span>。初始状态作为常数代入，终端限制补足远端本会缺失的方程。残差向量 <span class="math inline">\(R_H(z)\)</span> 堆叠家庭欧拉条件、资源约束、工资和空缺方程、公共预算、临界值条件与就业流量。移除预定和外生对象后，其维数必须等于未知数数量。这是在求解前对闭合的代数检验。</p>
+<p>牛顿步求解 <span class="math inline">\(D R_H(z)\Delta z=-R_H(z)\)</span>，提出 <span class="math inline">\(z+\Delta z\)</span>。多数均衡方程只连接相邻日期，形成分块带状雅可比。求逆会将稀疏依赖转化为稠密矩阵。稀疏线性求解直接使用该结构。线搜索可选择保留正消费、可行工时、可行概率且降低残差范数的步长。延续法逐渐改变外生干预，以上一解作为下一初始向量。两种策略均求解相同的指定均衡方程。</p>
+<p>残差缩放决定数值容差的含义。商品约束除以基准产出，就业方程除以总人口，价值方程除以指定价值尺度。这样，各方程组的容差具有可识别经济单位。单个未缩放范数可能由较大资本存量方程主导，掩盖具有实质意义的就业流量差异。报告应保留各方程组最大残差及其尺度，以及最终总范数。</p>
+<p>终端近似与数值求解误差相互独立。设近似残差映射的雅可比局部可逆，其逆范数以 <span class="math inline">\(L_H\)</span> 为界。在满足线性近似所需正则条件下，范数为 <span class="math inline">\(\epsilon\)</span> 的局部方程扰动可产生 <span class="math inline">\(L_H\epsilon\)</span> 阶的配置误差。更准确地求解有限系统会降低 <span class="math inline">\(\epsilon\)</span>。移动终端日期会改变映射本身，进而改变其解。在期数 <span class="math inline">\(H\)</span> 与 <span class="math inline">\(2H\)</span> 下比较早期路径，可以评估第二种敏感性。</p>
+<p>精确对角鞍点系统说明这一区别。设 <span class="math inline">\(s_{t+1}=\lambda_ss_t\)</span>，其中 <span class="math inline">\(|\lambda_s|&lt;1\)</span>；并设 <span class="math inline">\(j_{t+1}=\lambda_uj_t\)</span>，其中 <span class="math inline">\(|\lambda_u|&gt;1\)</span>。给定 <span class="math inline">\(s_0\)</span> 和终端跳跃误差 <span class="math inline">\(j_H=e\)</span>，初始跳跃坐标为 <span class="math inline">\(\frac e{\lambda_u^H}\)</span>。因此，期数越长，有界终端误差对早期跳跃的影响越小。初始打靶误差 <span class="math inline">\(\epsilon\)</span> 向前增长为 <span class="math inline">\(\lambda_u^t\epsilon\)</span>。同一系统同时解释了远端条件为何能够近似稳定路径，以及无约束正向打靶为何数值敏感。</p>
+<p>进行终身福利比较时，需明确有限期之后的延续价值。假设剩余各期效用差以 <span class="math inline">\(M\)</span> 为上界（在 <span class="math inline">\(H\)</span> 之后）。对贴现尾部求和，可将遗漏效用界定在 <span class="math inline">\(\frac{M\beta^{H+1}}{1-\beta}\)</span> 以内。随后可通过延展路径或显式终端价值为候选配置评估该尾部项。仅定义至终点的统计量则评估其所声明的有限日期集合。</p>
+<h2 id="defining-and-interpreting-a-policy-comparison"><span class="section-number">18.5</span> 定义并解释政策比较</h2>
+<p>在固定支出份额规则下，实现 <span class="math inline">\(G_t^j=s_0^jY_t\)</span> 时使用反事实产出 <span class="math inline">\(Y_t\)</span>。政府购买随后随该产出变动而调整。固定真实水平规则则保持其商品数量不变。在求解转移路径之前，先将预期规则直接写入公共预算。该规则决定了所得政策比较中包含的支出反馈机制。</p>
+<p>减税需要融资闭合。定额调整、削减支出或先举债后征税，会产生不同财富与激励效应。显式引入债务时，一致实际预算为 <span class="equation-wrap"><span class="math-anchor" id="eq:18-debt"></span><span class="math display">\[\begin{equation}
+\tag{18.15}
+ B_{t+1}=R_t^B B_t+G_t^{\mathrm{total}}-
+ [\tau_{c,t}C_t^p+\tau_{n,t}(W_t^p+W_t^g)
+  +\tau_{k,t}(r_t^p-\delta_p)K_t^p+T_t],
+\end{equation}\]</span></span>，其中 <span class="math inline">\(R_t^B\)</span> 为指定公共债务总回报。终端债务条件或满足偿付能力的财政规则封闭跨期预算。规定赤字率并以总额税为残差，将剩余融资负担分配给各日期税收。</p>
+<p>税率百分比变化也必须与百分点变化区分。比例削减将 <span class="math inline">\(\tau\)</span> 映射为 <span class="math inline">\((1-a)\tau\)</span>；点数削减将其映射为 <span class="math inline">\(\tau-a\)</span>。对较低消费税，两项政策可以差异很大。跨税种比较应同时规定税率变化与隐含收入变化。对不同税率和税基施加相同比例削减，通常具有不同财政成本。</p>
+<p>将同一历史时期的生产率、工时与财政路径作为外生输入，历史基准在所选机制下评估其对劳动动态的联合推论。接近数据的拟合支持这一联合条件描述。历史归因需要对财政反馈、信贷、人口结构与预期作出相应限制，因为这些机制可能改变反事实路径。</p>
+<p>Python教学改编规定两个校准机制：由风格化生产率路径驱动的拉姆齐储蓄转移，以及由情景转移率驱动的独立私人公共就业流量块。拉姆齐块满足资源与欧拉条件。流量块使用加总规律计算就业和失业。图中将这两项计算与原始应用更大的历史均衡分析并列呈现。</p>
+<figure id="fig:18-japan" data-latex-placement="tbp">
+<img src="../../../results/figures/japan_transition.svg" alt="以日本为背景构造的独立确定性教学例子。给定简化的生产率路径，求解 Ramsey 调整，并配合保持人口总量不变的私人部门与公共部门就业模块。计算追踪所设定的生产率与转移率情景。">
+<figcaption><strong>图 18.1。</strong> 受日本问题启发的独立确定性教学改编。风格化生产率路径驱动拉姆齐调整，旁列独立、满足人数守恒的私人公共就业块。校准追踪指定的风格化生产率与转移率情景。</figcaption>
+</figure>
+<p>在共同报告期数下，终端失业差异汇总端点。两项财政政策可以具有相同最终就业率，在累积失业、私人公共构成和资本路径上不同。某项政策先创造职位、后失去职位，可能在一个报告日期显得有利，在另一个日期显得不利。应绘制完整路径，并说明累积就业指标计量人期、按比率取平均，还是贴现未来结果。</p>
+<p>外生路径也会相互作用。固定生产率历史，移除财政响应，提出的是财政边际的条件问题。通过基础设施、企业存续或测得效率产生的内生生产率响应，需要在干预中纳入相应结构方程。在非线性模型中，逐次改变一条外生路径的分解通常无法精确加总。交互作用较大时，移除顺序和参考路径都重要。</p>
+<p>在已发表完全预见路径、季度校准与逐期总额税融资下，历史均衡联合决定工资、销毁临界值、匹配和财政响应。<span class="citation" data-cites="EstebanPretelMengTanaka2022">Esteban-Pretel et al. (<a href="ch18.html#ref-EstebanPretelMengTanaka2022" role="doc-biblioref">2022</a>)</span> 的表3–5给出表 <a href="ch18.html#tab:18-published-unemployment" data-reference-type="ref" data-reference="tab:18-published-unemployment" title="Printed PDF page 328">18.2</a> 中的2002年失业水平。基准为模型报告的5.95%；观测历史失业率和独立教学情景是不同序列。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table id="tab:18-published-unemployment">
+<caption>已发表2002年失业结果，占劳动力的百分比</caption>
+<thead>
+<tr>
+<th style="text-align: left;">支出实验</th>
+<th style="text-align: right;">基准</th>
+<th style="text-align: right;">工资</th>
+<th style="text-align: right;">消费</th>
+<th style="text-align: right;">投资</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">I：固定初始份额</td>
+<td style="text-align: right;">5.95</td>
+<td style="text-align: right;">6.04</td>
+<td style="text-align: right;">7.17</td>
+<td style="text-align: right;">5.80</td>
+</tr>
+<tr>
+<td style="text-align: left;">II：再分配增量</td>
+<td style="text-align: right;">5.95</td>
+<td style="text-align: right;">6.38</td>
+<td style="text-align: right;">6.07</td>
+<td style="text-align: right;">5.68</td>
+</tr>
+<tr>
+<td style="text-align: left;">税收实验</td>
+<td style="text-align: right;">基准</td>
+<td style="text-align: right;">劳动</td>
+<td style="text-align: right;">资本</td>
+<td style="text-align: right;">消费</td>
+</tr>
+<tr>
+<td style="text-align: left;">III：按比例削减10%</td>
+<td style="text-align: right;">5.95</td>
+<td style="text-align: right;">5.07</td>
+<td style="text-align: right;">5.47</td>
+<td style="text-align: right;">5.93</td>
+</tr>
+</tbody>
+</table></div>
+<div class="minipage">
+<p>来源：<span class="citation" data-cites="EstebanPretelMengTanaka2022">Esteban-Pretel et al. (<a href="ch18.html#ref-EstebanPretelMengTanaka2022" role="doc-biblioref">2022</a>, Table 3, p. 1713; Table 4, p. 1715; Table 5, p. 1716)</span>。每行使用上面定义的干预与文献共同基准。各项均为这些表格所报告的水平。</p>
+</div>
+<p>在这些比较中，将政府消费固定于初始份额，在实验I中产生最大失业增加。将支出增量转向公共投资，在实验II中产生最低失业。实验III的比例减税中，劳动税削减产生最低失业。每项排序均在同一指定干预设计内比较同一个结果。</p>
+<p>固定水平与固定份额产生不同的反馈方程。在水平规则下，当保持支出路径固定而产出变化时，有 <span class="math inline">\(G_t^j=\bar G_t^j\)</span> 且 <span class="math inline">\(dG_t^j=0\)</span>。在份额规则下，则有 <span class="math inline">\(G_t^j=s_t^jY_t\)</span> 且 <span class="equation-wrap"><span class="math-anchor" id="eq:18-rev-share-rule"></span><span class="math display">\[\begin{equation}
+\tag{18.16}
+ dG_t^j=\underbrace{\bar Y_t\,ds_t^j}_{\text{direct share reform}}
+ +\underbrace{\bar s_t^j\,dY_t}_{\text{endogenous output feedback}}.
+\end{equation}\]</span></span> 在支出份额恒定时，第二项将产出变动传导至融资与资源约束。若在名义上的份额规则反事实中机械代入历史支出水平，就会丢弃这一反馈。</p>
+<p>历史外生路径分解也对交互作用敏感。对两种变化，令 <span class="math inline">\(Q_{00}\)</span> 为基准统计量，<span class="math inline">\(Q_{10}\)</span> 为仅第一种变化后的统计量，<span class="math inline">\(Q_{01}\)</span> 为仅第二种变化后的统计量，<span class="math inline">\(Q_{11}\)</span> 为两者共同变化后的统计量。交互项为 <span class="math inline">\(I=Q_{11}-Q_{10}-Q_{01}+Q_{00}\)</span>。两项相对基准的单独效应之和，等于联合效应减去 <span class="math inline">\(I\)</span>。对称双因素归因将 <span class="math inline">\(Q_{10}-Q_{00}+\frac I2\)</span> 分配给第一种变化，将 <span class="math inline">\(Q_{01}-Q_{00}+\frac I2\)</span> 分配给第二种变化。在所选平均约定下，这些贡献精确加总为联合效应。</p>
+<p>这种归因是描述模型计算的一种方式。因果分解还需规定对某个外生过程的干预，以及其他过程保留的行为。例如，改变公共基础设施的改革最终可以改变生产能力。固定生产率路径并另行处理公共资本，是按模型测量约定分别对不同渠道作条件化。模型必须规定测得生产率是否已包含公共资本贡献。否则，同一服务可能进入两次。</p>
+<p>就业比较使用共同分母与共同人口。若 <span class="math inline">\(u_t\)</span> 是规模固定为一的劳动力中的失业份额，<span class="math inline">\(\sum_{t=0}^H\Delta u_t\)</span> 的单位为每单位劳动力的人期。乘以每期长度，可转换为人年。劳动参与变化时，单独失业率会遗漏人口变动。单位人口模型固定该边际，因此失业反事实以所维持劳动力边界为条件。</p>
+<p>在配套程序指定的情景比率下，就业流量模块追踪每一项流入和流出如何转化为就业变化的时序与规模。最优化拉姆齐模块则追踪生产率路径如何传导至储蓄与资本。</p>
+<h2 id="python-execution-and-transition-checks"><span class="section-number">18.6</span> Python执行与转移检验</h2>
+<p>从单部门就业流量基准开始，将其稳态和加总恒等式与解析结果进行比较。利用 <a href="ch18.html#eq:18-private-flow" data-reference-type="eqref" data-reference="eq:18-private-flow" title="Printed PDF page 321">(18.8)</a>–<a href="ch18.html#eq:18-unemployment-flow" data-reference-type="eqref" data-reference="eq:18-unemployment-flow" title="Printed PDF page 321">(18.10)</a> 中的接受规律加入私人与公共就业。沿每条候选路径检验概率支撑集 <span class="math inline">\([0,1]\)</span>、非负资本以及可工作工时上限。这些条件确立了可供转移比较使用的可行情景。</p>
+<p>对双边界均衡版本，从经验证稳态初始化，构造确定性外生路径，求解堆叠残差。先运行不变情形，再依次引入生产率、工时与财政变化。按方程类型报告最大缩放残差，并在更长期数下比较结果。不同反事实的初始存量保持相同，除非政策在起始日期之前宣布，并明确建模更早调整。</p>
+<p>最后，在两种声明的融资规则下，比较固定份额政策、固定水平政策与税制调整。仅当效用函数和终端延续价值完全明确时，才计算就业存量、总招聘与总离职、公共资本以及福利。将原始文献报告的历史发现与新模拟的情景输出分开记录。</p>
+<p>有用的最终评估，是在保存解处重新计算原始均衡方程。从收入重建家庭资源，独立重建合并商品用途，使用精确税基核对政府预算。从私人和公共就业重建失业，并另用失业流量规律重建失业。从完整投资卷积重建公共资本。这些重建结果一致，就能核对保存解中的家庭资源、财政融资、人口核算与资本时序。</p>
+<p>总财政负担具有集约与扩展响应。将劳动税收入写为 <span class="math inline">\(\mathcal R_t^n=\tau_{n,t}(w_t^pn_t^ph_t^p+w_t^gn_t^gh_t^g)\)</span>。对小型税收改革，变化等于税率对原税基的直接效应，加上原税率乘以工资总额变化。工资总额变化本身包含工资、工时和就业边际。这些项可从保存均衡路径计算。固定税基给出机械收入计算；使用变化后的税基给出模型收入响应。条件明确时，两种计算都有用。</p>
+<p>资本所得收入需要与家庭预算相同的总额净额区分。在指定扣除折旧约定下，税基为 <span class="math inline">\((r_t^p-\delta_p)K_t^p\)</span>。总租赁支付约定会使用 <span class="math inline">\(r_t^pK_t^p\)</span>，并需另设折旧扣除规则。两种税基产生不同家庭回报与政府收入。跨来源比较应先转换税基，再比较税率，因为税率和税基共同规定税收工具。均衡核算检验使用储蓄方程中实际实现的精确税基。</p>
+<p>当期预算平衡与跨期偿付能力是不同政策前提。定额残差税逐日期平衡政府预算。债务规则允许带日期赤字，以未来初级盈余支持继承债务。固定赤字产出比同样产生反馈，因为允许赤字随反事实产出变化。评估该规则，应将赤字目标放入带日期预算，解出指定残差工具。分别独立规定税收、支出、债务和赤字率，可能使公共部门过度决定。</p>
+<p>在局部机械练习中，可使用共同回报路径，以现值单位比较减税成本。令 <span class="math inline">\(d_t\)</span> 为正贴现因子，<span class="math inline">\(\Delta\mathcal R_t\)</span> 为固定税基下的收入变化。财政成本为 <span class="math inline">\(-\sum_td_t\Delta\mathcal R_t\)</span>。对消费、劳动与资本税率施加相同比例削减，通常成本不同，因为税率与税基均不同。将每条拟议路径缩放到相同机械现值，得到共同规模的初始比较。完整均衡随后在各路径下重新计算收入、价格与融资。</p>
+<p>终端日期失业比较与转移福利比较，使用不同数学对象。终端失业取决于该日期状态和决策。家庭价值包含整条路径及延续中消费、公共服务和闲暇的贴现效用。某项政策可以给所有家庭带来早期资源成本，同时改善终端统计量。转移福利同时纳入早期成本与以后收益。若福利准则为收入归集下的代表性家庭效用，该成本通过消费与劳动负效用进入。若福利分布于独立家庭，还必须保留权重与归宿。</p>
+<p>消费等价比较需要缩放实验。在私人消费为对数、其他结果效用项加性的条件下，将整条基准私人消费流乘以 <span class="math inline">\(1+\lambda\)</span>，价值增加 <span class="math inline">\(\frac{\log(1+\lambda)}{1-\beta}\)</span>。令该增量等于已知改革价值收益，得到 <span class="math inline">\(\lambda=\exp\{(1-\beta)\Delta V\}-1\)</span>。在指定CES效用中，私人和公共消费联合加总。只缩放私人消费时，聚合量非同比例变化，因此，没有额外齐次性设定就不能使用简单对数公式。适当等价量通过沿保存基准配置求解指定效用方程得到。</p>
+<p>只有终端状态与政策接近所假定稳定环境时，终端效用计算才能使用稳态延续。若延续效用为 <span class="math inline">\(\bar U\)</span>，从日期 <span class="math inline">\(H+1\)</span> 起永久成立，其日期零价值为 <span class="math inline">\(\frac{\beta^{H+1}\bar U}{1-\beta}\)</span>。改革与基准的终端效用不同，就需要各自尾部。将有限和相减并静默删除不同尾部，会改变终身比较。将统计量明确为有限期效用差异，可避免歧义，其适用范围恰好为所报告期数。</p>
+<p>数据修订引入独立的历史不确定性。初始校准可能使用当时决策者无法获得的修订生产率、工时、支出或税收测量。在完全预见下使用修订路径，是修订数据的条件基准。实时政策评估需要各发布日期版本，以及每个日期实际可用信息。不同观测与宣布历史，在同一均衡模型内定义不同条件练习。</p>
+<p>外生驱动变量也需要说明内生政策反馈。历史支出路径可能曾响应衰退。在另一生产率路径下固定它，是在模型实验中将实现值视为外生序列。政策规则实验规定支出如何响应产出或失业，让其在新路径下调整。前者考察固定历史干预序列，后者考察替代规则。数值差异应按这些定义解释，并使用相同继承存量和融资限制。</p>
+<p>这些区分构成了一组循序渐进的重构练习。先重现无变化的稳态，再在原始财政规则下求解仅含生产率变化的转移路径，随后以生产率路径为条件求解历史财政序列。最后分别在水平定义和份额定义下求解政策变动。每一步均保存预算、时序、工人流量以及信息设定说明。</p>
+<p>求解器使用变换变量时，应在重建经济变量处评估转移残差。若消费表示为 <span class="math inline">\(C_t=\exp c_t\)</span>，求解器自动使其为正。欧拉残差在隐含的 <span class="math inline">\(C_t\)</span> 与带日期回报处计算边际效用。若概率使用逻辑斯蒂变换，工人流量检验将该概率乘以正确风险人口。仅检查变换后更新时，良好的变换变量目标可能掩盖错误经济映射。</p>
+<p>因此，初始与终端记录应同时包含求解变量和经济重建。资本按已安装单位保存，就业按人口份额保存，税收按税率水平保存，公共支出按指定商品单位保存。单独记录宣布日期与信息假设，因为这些输入并不会在每个转移方程中显示为额外时间序列列。全部记录使另一位读者能够重跑同一条件政策比较，并评估替代路径或边界引入的具体不确定性。</p>
+<p>政策结论来自在各已求解情景之间比较同一结果准则。若准则是累计失业，需使用相同的劳动力边界与报告期限。若准则是产出，需使用相同的私人与公共产出计价方式。若准则是效用，则需使用相同的家庭目标函数与延续价值。</p>
+<p>在固定继承状态、融资方式、政策干预及其宣布时点后，求解得到的转移路径即可支持定义明确的历史比较。下一章从观测配置出发，通过对资源方程和边际方程求逆来恢复生产率与原型楔子。相同的时序和核算边界延续至这一求逆过程。将某一机制归因于恢复出的残差，则需要能够区分不同竞争性来源的证据。</p>
+<h2 id="further-reading"><span class="section-number">18.7</span> 延伸阅读</h2>
+<p><span class="citation" data-cites="EstebanPretelMengTanaka2022">Esteban-Pretel et al. (<a href="ch18.html#ref-EstebanPretelMengTanaka2022" role="doc-biblioref">2022</a>)</span> 提供了本章使用的历史模型、校准、模拟设计与数值基准，其均衡附录列出了劳动力流动与财政约束；<span class="citation" data-cites="Judd1998">Judd (<a href="ch18.html#ref-Judd1998" role="doc-biblioref">1998</a>)</span> 则发展了动态转移问题的数值解法。</p>
+<h2 id="exercises:ch18"><span class="section-number">18.8</span> 习题</h2>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 18.1（流量与失业）。</strong></p>
+</div>
+<p><span id="ex:18-1" data-label="ex:18-1"></span><span class="sans-serif">[D] 难度 2</span> 将私人和公共就业方程相加，推导 <a href="ch18.html#eq:18-unemployment-flow" data-reference-type="eqref" data-reference="eq:18-unemployment-flow" title="Printed PDF page 321">(18.10)</a>。对单部门基准，推导 <span class="math inline">\(u^\star\)</span> 及其对 <span class="math inline">\(d\)</span> 与 <span class="math inline">\(f\)</span> 的导数。说明就业获得概率下降时，总招聘如何仍能上升。</p>
+<p><a href="../answers/ch18.html#answer:18-1" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 18.2（宣布与消费）。</strong></p>
+</div>
+<p><span id="ex:18-2" data-label="ex:18-2"></span><span class="sans-serif">[D] 难度 2</span> 两期家庭最大化 <span class="math inline">\(\log c_0+\beta\log c_1\)</span>，现值资源为 <span class="math inline">\(W=y_0-T_0+\frac{y_1-T_1}R&gt;0\)</span>，可按总回报 <span class="math inline">\(R\)</span> 自由储蓄或借款。求消费。未来增税 <span class="math inline">\(a\)</span> 被宣布时，日期零会发生什么？若同时给予当期转移 <span class="math inline">\(\frac aR\)</span> 呢？</p>
+<p><a href="../answers/ch18.html#answer:18-2" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 18.3（征税后的议价）。</strong></p>
+</div>
+<p><span id="ex:18-3" data-label="ex:18-3"></span><span class="sans-serif">[D] 难度 2</span> 从纳什议价推导 <a href="ch18.html#eq:18-tax-sharing" data-reference-type="eqref" data-reference="eq:18-tax-sharing" title="Printed PDF page 323">(18.12)</a> 和 <a href="ch18.html#eq:18-surplus-shares" data-reference-type="eqref" data-reference="eq:18-surplus-shares" title="Printed PDF page 323">(18.13)</a>。说明所假定的边际工资效应，解释该结果本身为什么无法决定减税对总就业的均衡响应。</p>
+<p><a href="../answers/ch18.html#answer:18-3" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 18.4（终端条件与打靶）。</strong></p>
+</div>
+<p><span id="ex:18-4" data-label="ex:18-4"></span><span class="sans-serif">[D] 难度 2</span> 在对角坐标中，线性鞍点系统为 <span class="math inline">\(s_{t+1}=\lambda_s s_t\)</span> 和 <span class="math inline">\(j_{t+1}=\lambda_u j_t\)</span>，其中 <span class="math inline">\(|\lambda_s|&lt;1&lt;|\lambda_u|\)</span>。给定 <span class="math inline">\(s_0\)</span>，施加终端跳跃坐标 <span class="math inline">\(j_T=e\)</span>。求 <span class="math inline">\(j_0\)</span>，以及初始数值误差 <span class="math inline">\(\epsilon\)</span> 对 <span class="math inline">\(j_t\)</span> 的影响。解释延长期数与残差检验为什么回答不同问题。</p>
+<p><a href="../answers/ch18.html#answer:18-4" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 18.5（接受矩阵）。</strong></p>
+</div>
+<p><span id="ex:18-5" data-label="ex:18-5"></span><span class="sans-serif">[D] 难度 1</span> 对 <a href="ch18.html#eq:18-rev-flow-matrix" data-reference-type="eqref" data-reference="eq:18-rev-flow-matrix" title="Printed PDF page 322">(18.11)</a> 的转移矩阵，令 <span class="math inline">\(a=0.9\)</span>、<span class="math inline">\(d_g=0.1\)</span>、<span class="math inline">\(p^p=0.2\)</span>、<span class="math inline">\(p^g=0.1\)</span>，当期人口为 <span class="math inline">\((0.6,0.1,0.3)\)</span>。计算下一期就业与失业、已接受私人招聘、私人职位销毁和公共分离。核对加总。指出私人招聘遗漏接受概率会造成的错误。</p>
+<p><a href="../answers/ch18.html#answer:18-5" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 18.6（均匀分布销毁门槛）。</strong></p>
+</div>
+<p><span id="ex:18-6" data-label="ex:18-6"></span><span class="sans-serif">[D] 难度 2</span> 潜在职位剩余为 <span class="math inline">\(S(x)=A-x\)</span>，其中 <span class="math inline">\(x\)</span> 在 <span class="math inline">\([0,\bar x]\)</span> 上均匀分布，且 <span class="math inline">\(0&lt;A&lt;\bar x\)</span>。推导接受概率、给定接受的期望剩余与事前正剩余。对最后一个量关于 <span class="math inline">\(A\)</span> 求导，解释边界项为零。若发布空缺成本为 <span class="math inline">\(\kappa\)</span>，潜在职位以概率 <span class="math inline">\(q\)</span> 到来，写出一致的自由进入方程。</p>
+<p><a href="../answers/ch18.html#answer:18-6" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 18.7（税率与征税日期）。</strong></p>
+</div>
+<p><span id="ex:18-7" data-label="ex:18-7"></span><span class="sans-serif">[D] 难度 2</span> 从家庭影子价值方程出发，推导 <a href="ch18.html#eq:18-rev-tax-euler" data-reference-type="eqref" data-reference="eq:18-rev-tax-euler" title="Printed PDF page 320">(18.5)</a>。以劳动税率 <span class="math inline">\(0.28\)</span> 为起点，分别计算按比例降低百分之十与降低十个百分点。固定税基，比较税收收入下降量。说明税基变化时所需的额外均衡计算。</p>
+<p><a href="../answers/ch18.html#answer:18-7" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 18.8（历史分解的交互作用）。</strong></p>
+</div>
+<p><span id="ex:18-8" data-label="ex:18-8"></span><span class="sans-serif">[I] 难度 2</span> 确定性模型给出 <span class="math inline">\(Q_{00}=0\)</span>、<span class="math inline">\(Q_{10}=2\)</span>、<span class="math inline">\(Q_{01}=3\)</span> 和 <span class="math inline">\(Q_{11}=7\)</span>。计算两项相对基准的单独效应、交互项、两种顺序的有序边际贡献和对称归因。解释哪些特征来自算术，哪些需要模型的政策不变性假设。</p>
+<p><a href="../answers/ch18.html#answer:18-8" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<p><a href="../answers/ch18.html#answers:ch18">阅读参考答案。</a></p>
+<h2 class="unnumbered" id="bibliography">参考文献</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-EstebanPretelMengTanaka2022" class="csl-entry" role="listitem">
+Esteban-Pretel, Julen, Xiangcai Meng, and Ryuichi Tanaka. 2022. <span>“Fiscal Policy Changes and Labor Market Dynamics in <span>Japan</span>’s Lost Decade.”</span> <em>Macroeconomic Dynamics</em> 26 (7): 1691–730. <a href="https://doi.org/10.1017/S136510052100002X">https://doi.org/10.1017/S136510052100002X</a>.
+</div>
+<div id="ref-Judd1998" class="csl-entry" role="listitem">
+Judd, Kenneth L. 1998. <em>Numerical Methods in Economics</em>. MIT Press.
+</div>
+</div>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>课程版本使用 <span class="math inline">\(5.16\)</span>%的基准和5%减税；发表版本使用 <span class="math inline">\(5.95\)</span>%和10%比例削减。<a href="ch18.html#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+</article>
+<nav class="page-turns" aria-label="继续阅读"><a rel="prev" href="ch17.html"><span>上一章</span>财政政策与公共支出构成</a><a rel="next" href="ch19.html"><span>下一章</span>增长、发展与经济周期核算</a></nav><footer class="reader-footer"><a href="../index.html">全部章节</a><a href="ch18.html#main">返回顶部</a><p>支持中英文与离线阅读。</p><div class="creator-credit"><span class="credit-lead">由</span> <strong>Jiacheng Zheng</strong><span class="credit-suffix"> 制作</span> <a href="https://karcen.github.io/zhengjiacheng.github.io/" target="_blank" rel="noopener"><strong>联系我</strong></a></div></footer></main>
+<aside class="on-this-page" aria-label="本页目录"><h2>本页目录</h2><nav><ol><li class="toc-level-2"><a href="ch18.html#the-historical-experiment-information-and-inherited-states">历史实验、信息与继承状态</a></li><li class="toc-level-2"><a href="ch18.html#household-values-hours-and-tax-dates">家庭价值、工时与税收日期</a></li><li class="toc-level-2"><a href="ch18.html#match-flows-destruction-and-bargaining">匹配流量、职位销毁与议价</a></li><li class="toc-level-2"><a href="ch18.html#the-transition-as-a-two-boundary-equilibrium">作为双边界均衡的转移</a></li><li class="toc-level-2"><a href="ch18.html#defining-and-interpreting-a-policy-comparison">定义并解释政策比较</a></li><li class="toc-level-2"><a href="ch18.html#python-execution-and-transition-checks">Python执行与转移检验</a></li><li class="toc-level-2"><a href="ch18.html#further-reading">延伸阅读</a></li><li class="toc-level-2"><a href="ch18.html#exercises:ch18">习题</a></li><li class="toc-level-2"><a href="ch18.html#bibliography">参考文献</a></li></ol></nav></aside></div><p class="visually-hidden" id="reader-status" role="status" aria-live="polite"></p></body></html>

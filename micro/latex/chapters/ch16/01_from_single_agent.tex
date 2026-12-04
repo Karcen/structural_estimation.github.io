@@ -1,0 +1,14 @@
+\section{Equilibrium values and policy probabilities}
+\label{sec:ch18-from-single-agent}
+\label{sec:ch18-markov-perfect}
+\label{sec:ch18-private-shocks}
+\label{sec:ch18-equilibrium-fixed-point}
+
+Whereas the single-agent models of Chapters~\ref{ch:dynamic-programming} through~\ref{ch:firm-dynamics} treat the controlled state transition law as an exogenous primitive conditional on the agent's own action and state, a dynamic game\idx{dynamic game} makes each firm's effective transition and payoff environment endogenous to its rivals' strategies. For firm $i$,
+\begin{equation}
+  x_{i,t+1}\sim P_\theta\!\bigl(x_{i,t+1}\mid\omega_{it},\mathbf{s}_t,a_{it},\mathbf{a}_{-it}\bigr).
+  \label{eq:ch18-endogenous-transition}
+\end{equation}
+A carrier may accumulate route experience by remaining active, while the profitability of doing so depends on which rivals remain. The transition kernel conditional on the full action profile can stay a primitive; its average conditional on one firm's action depends on the other firms' strategies.
+
+\citet{EricsonPakes1995} develop a recursive model of oligopolistic investment with firm-level states. \citet{AguirregabiriaMira2007} estimate dynamic games by pseudo-likelihood, \citet{BajariBenkardLevin2007} compare observed policies with deviations through forward simulation, and \citet{PesendorferSchmidtDengler2008} exploit equilibrium restrictions through asymptotic least squares. Their observable restrictions differ: pseudo-likelihood uses action probabilities, revealed preference uses value inequalities, and asymptotic least squares uses equilibrium equations.

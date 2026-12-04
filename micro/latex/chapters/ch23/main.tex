@@ -1,0 +1,17 @@
+\chapter{Machine learning surrogates for structural estimation}
+\label{ch:surrogates-ml}
+\chaptercode{23}
+
+\lettrine{T}{he} household economy in Chapter~\ref{chap:heterogeneous} must solve saving policies and propagate a distribution before its wealth moments can enter an estimator. With 500 wealth grid points, seven productivity states and aggregate uncertainty, repeating that calculation across many parameter candidates can be costly. A surrogate learns the parameter-to-moment mapping from a set of completed solves.
+
+Suppose the model is being used to explain a top-decile wealth share. An approximation that barely changes that share can still move a discount-factor estimate substantially if the moment map is flat in that direction. To assess that displacement, training error has to be read through the weighting matrix, parameter sensitivity and the criterion used for estimation. Neural likelihoods, posteriors and policy functions approximate different objects. Returning each candidate estimate to the reference solver connects prediction accuracy to the economic judgment the approximation is meant to support.
+
+\input{chapters/ch23/01_why_approximate.tex}
+\input{chapters/ch23/02_approximation_target.tex}
+\input{chapters/ch23/03_design_training.tex}
+\input{chapters/ch23/04_error_propagation.tex}
+\input{chapters/ch23/05_active_learning.tex}
+\input{chapters/ch23/06_sbi.tex}
+\input{chapters/ch23/07_ml_policies_values.tex}
+\input{chapters/ch23/08_validation.tex}
+\input{chapters/ch23/09_exercises_notes.tex}

@@ -1,0 +1,62 @@
+{
+  "adaptation": "Keep target shares and midpoint-normal law fixed; solve at each budget. Largest rule is a refinement reference, not an exact integration bound.",
+  "records": [
+    {
+      "R": 500,
+      "iterations": 83,
+      "contraction_residual": 8.901768211444505e-13,
+      "delta": [
+        -0.18232155679156214,
+        -0.18926803719713092,
+        -0.647116118022337
+      ],
+      "change": [
+        0.028183286576626332,
+        0.023486072147244685,
+        -0.08919140908349937,
+        0.03752205035962819
+      ],
+      "integration_refinement_difference": 3.41550325808071e-06
+    },
+    {
+      "R": 2000,
+      "iterations": 83,
+      "contraction_residual": 8.903988657493755e-13,
+      "delta": [
+        -0.18232155679156126,
+        -0.18922702255704027,
+        -0.6471830296855623
+      ],
+      "change": [
+        0.028184495395207343,
+        0.02348707949606238,
+        -0.08919100372941752,
+        0.037519428838147795
+      ],
+      "integration_refinement_difference": 7.939817776858593e-07
+    },
+    {
+      "R": 32000,
+      "iterations": 83,
+      "contraction_residual": 8.903988657493755e-13,
+      "delta": [
+        -0.18232155679156103,
+        -0.1892161079492778,
+        -0.647200135735138
+      ],
+      "change": [
+        0.028184839244929094,
+        0.023487366037497126,
+        -0.08919084013879633,
+        0.03751863485637011
+      ],
+      "integration_refinement_difference": 0.0
+    }
+  ],
+  "exercise": "7.14",
+  "seed": 20261719,
+  "evidence": "Deterministic artificial example",
+  "canonical": "Retained repository version and original outputs are separate.",
+  "source_sha256": "78a2b6a2d995d006bdc811082c5da867af11cba493ec9ee51825109868d722cf",
+  "runtime_seconds": 0.28047520798281766
+}

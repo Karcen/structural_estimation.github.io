@@ -1,0 +1,308 @@
+\chapter{Local solutions and determinacy}\label{ch:06}\chaptercode{06}
+
+\lettrine[lines=2]{A}{} productivity innovation arrives after capital is installed yet before the household chooses consumption and hours. Tracking that response around a stationary allocation requires a local solution, which estimation repeatedly evaluates across candidate parameter vectors. The matrix algebra derives its economic meaning from timing and boundaries: which states are inherited, which decisions adjust on impact, and which terminal condition selects a bounded path.
+
+With endogenous hours, the household's marginal conditions, the firm's input demands, and the resource account jointly determine local RBC policy coefficients. The matrix methods of \citet{BlanchardKahn1980,Klein2000,Sims2002} organize their simultaneous solution.
+
+\begin{learningobjectives}
+The reader should be able to linearize equilibrium equations with correct shares and timing; calculate a deterministic steady state; derive a stable policy rule; explain both eigenvalue and rank requirements for determinacy; construct impulse responses; and assess where a first-order solution loses economic accuracy.
+\end{learningobjectives}
+
+\section{Timing, the steady state, and derivative units}
+
+
+The representative household chooses consumption $c_t$, labor $n_t\in(0,1)$, and next capital $k_{t+1}$ after observing current productivity $z_t$. Its utility is $u(c_t)+\psi\log(1-n_t)$, where $u'(c)=c^{-\sigma}$, $\sigma>0$, $\psi>0$, and its discount factor is $0<\beta<1$. Production is $y_t=\exp(z_t)k_t^\alpha n_t^{1-\alpha}$ and depreciation is $\delta$. Productivity satisfies $z_{t+1}=\rho z_t+\sigma_z\epsilon_{t+1}$, with $|\rho|<1$ and unit-variance independent innovations.
+
+The competitive equilibrium obeys
+\begin{align}
+ y_t&=\exp(z_t)k_t^\alpha n_t^{1-\alpha},\label{eq:06-production}\\
+ c_t+k_{t+1}&=y_t+(1-\delta)k_t,\label{eq:06-resource}\\
+ \frac{\psi}{1-n_t}&=(1-\alpha)\frac{y_t}{n_t}c_t^{-\sigma},\label{eq:06-labor}\\
+ c_t^{-\sigma}&=\beta\E_t\left[c_{t+1}^{-\sigma}
+ \left(\alpha\frac{y_{t+1}}{k_{t+1}}+1-\delta\right)\right].\label{eq:06-euler}
+\end{align}
+Capital $k_t$ is predetermined, whereas hours $n_t$ adjust contemporaneously once productivity $z_t$—including today's innovation—is observed. Keeping predetermined stocks distinct from current-shock controls prevents shifting the impact response by one date.
+
+For the deterministic reference, set $z=0$ and innovations to zero. A nonlinear stochastic mean additionally integrates the state distribution. Let $\bar r=\alpha\frac{\bar y}{\bar k}$ be the rental return. The Euler equation gives $\bar r=\beta^{-1}-1+\delta$. Setting $\kappa=\frac{\bar k}{\bar n}$ yields
+\begin{equation}
+ \kappa=(\frac{\alpha}{\bar r})^{\frac{1}{1-\alpha}},\quad
+ \bar y=\kappa^\alpha\bar n,\quad
+ \bar c=(\kappa^\alpha-\delta\kappa)\bar n.\label{eq:06-steady}
+\end{equation}
+The labor condition determines $\bar n$. With log consumption utility, define $s_c=\frac{\bar c}{\bar y}=1-\delta\frac{\alpha}{\bar r}$. Then
+\[
+ \bar n=\frac{1-\alpha}{1-\alpha+\psi s_c}.
+\]
+Retain positive consumption and interior hours, and verify all four original equations after reconstructing any analytically eliminated variables.
+
+
+
+For a positive variable define $\widehat x_t=\log(\frac{x_t}{\bar x})$. Then $x_t\simeq\bar x(1+\widehat x_t)$ to first order. Products give sums of log deviations. Additive resource terms require their own steady-state weights. If $a=b+d$, its local approximation is $\bar a\widehat a=\bar b\widehat b+\bar d\widehat d$. Logging the sum as though it were a product would erase its resource shares.
+
+Applying this rule gives
+\begin{align}
+ \widehat y_t&=z_t+\alpha\widehat k_t+(1-\alpha)\widehat n_t,\label{eq:06-ll-production}\\
+ \widehat k_{t+1}&=(1-\delta)\widehat k_t
+ +\frac{\bar y}{\bar k}\widehat y_t
+ -\frac{\bar c}{\bar k}\widehat c_t,\label{eq:06-ll-resource}\\
+ \sigma\widehat c_t+
+ \left(\alpha+\frac{\bar n}{1-\bar n}\right)\widehat n_t
+ &=z_t+\alpha\widehat k_t.\label{eq:06-ll-labor}
+\end{align}
+The last equation includes the elasticity of inverse leisure, $\frac{\bar n}{1-\bar n}$. Replacing log leisure by minus log labor would omit that coefficient.
+
+Let $\widehat r_t=z_t+(\alpha-1)\widehat k_t+(1-\alpha)\widehat n_t$. The Euler equation becomes
+\begin{equation}
+ \sigma(\E_t\widehat c_{t+1}-\widehat c_t)
+ =\beta\bar r\,\E_t\widehat r_{t+1}.\label{eq:06-ll-euler}
+\end{equation}
+Only the rental part of the gross return varies, so its weight is $\frac{\bar r}{\bar r+1-\delta}=\beta\bar r$; confusing the rental return with the gross return changes the linearized Euler equation.
+
+A zero steady-state value cannot be used as the denominator of a log deviation. For each such variable, choose a level deviation or another defined scale. Productivity $z_t$ already records a log level; inflation deviations, net foreign assets, and multipliers can require other coordinates.
+
+
+The household begins with $k_t$ chosen on date-$t-1$ information. It then observes $z_t$ before choosing hours and saving. In the current state vector $(\widehat k_t,z_t)'$, capital therefore has no contemporaneous innovation loading and productivity does. Both coordinates describe the current economy, and their positions in the decision sequence determine which can respond to today's shock.
+
+The preference calibration can target steady-state hours and then solve for the leisure weight. Given an interior target $\bar n$, solve the Euler equation for the capital--labor ratio, compute output and consumption at that target, and use $\psi=(1-\alpha)\frac{\bar y}{\bar n}(1-\bar n)\bar c^{-\sigma}$. The hours target determines the leisure weight through the labor condition. It is the calibration restriction used for that weight. If the model changes purchases or growth normalization, recompute consumption and the associated leisure weight consistently with the hours target. A numerical comparison that silently keeps the old weight can change the intended baseline hours.
+
+Log linearization is a composition of a change of coordinates and differentiation. For a smooth residual $F(x)$ with positive reference $\bar x$, define $x_i=\bar x_i e^{\widehat x_i}$. The derivative with respect to $\widehat x_i$ at zero is $F_{x_i}(\bar x)\bar x_i$ by the chain rule. Thus a Jacobian with respect to levels and one with respect to log deviations differ by a diagonal scale matrix. Comparing them without that scale can make correct derivatives appear inconsistent. A mixed transformation uses the corresponding level scale for coordinates whose reference is zero.
+
+The labor derivative illustrates a nontrivial coordinate choice. Taking logarithms of $\frac{\psi}{1-n}=wc^{-\sigma}$ gives $\log\psi-\log(1-n)=\log w-\sigma\log c$. A perturbation in log hours has $dn=\bar n\,d\widehat n$, so $-d\log(1-n)=\frac{\bar n}{1-\bar n}d\widehat n$. The wage $w=(1-\alpha)e^zk^\alpha n^{-\alpha}$ has log derivative $d\widehat w=dz+\alpha d\widehat k-\alpha d\widehat n$. Combining these expressions gives the coefficient in equation~\eqref{eq:06-ll-labor}. Treating leisure and hours as negatives in logs would replace a real elasticity by an incorrect unit coefficient.
+
+The expected Euler derivative uses the deterministic reference to eliminate first-order products. Write $c_{t+1}^{-\sigma}\simeq\bar c^{-\sigma}(1-\sigma\widehat c_{t+1})$ and $R_{t+1}\simeq\bar R+\bar r\widehat r_{t+1}$, with $\bar R=\frac{1}{\beta}$. Multiplication gives the constant $\bar c^{-\sigma}\bar R$ and the first-order terms $\bar c^{-\sigma}[\bar r\widehat r_{t+1}-\sigma\bar R\widehat c_{t+1}]$. The product of the two deviations is second order. Taking conditional expectations and subtracting the stationary Euler equality yields equation~\eqref{eq:06-ll-euler}. This calculation establishes exactly why only the rental share of the gross return enters at first order.
+
+\section{Stable paths and the projection condition}
+
+
+First suppress productivity risk and hold labor fixed. Use level deviations $\widetilde k_t=k_t-\bar k$ and $\widetilde c_t=c_t-\bar c$. Set $R=\frac{1}{\beta}>1$ and
+\[
+ q=-\frac{\bar c f''(\bar k)}{\sigma R}>0.
+\]
+The linearized resource and Euler equations are
+\begin{equation}
+ \begin{pmatrix}\widetilde k_{t+1}\\\widetilde c_{t+1}\end{pmatrix}
+ =\begin{pmatrix}R&-1\\-qR&1+q\end{pmatrix}
+ \begin{pmatrix}\widetilde k_t\\\widetilde c_t\end{pmatrix}.
+ \label{eq:06-saddle}
+\end{equation}
+The characteristic polynomial is $p(\lambda)=\lambda^2-(R+1+q)\lambda+R$. Since $p(0)=R>0$, $p(1)=-q<0$, and $p(\lambda)\to\infty$, one root lies between zero and one and the other exceeds one. Their product is $R$.
+
+\begin{example}[The initial consumption jump]
+Let $\lambda_s\in(0,1)$ denote the stable root. A convergent path must satisfy
+\[
+ \widetilde c_t=(R-\lambda_s)\widetilde k_t,\qquad
+ \widetilde k_{t+1}=\lambda_s\widetilde k_t.
+\]
+Initial capital fixes $\widetilde k_0$. Initial consumption jumps to the value on this line, eliminating the explosive component. Setting initial consumption arbitrarily and iterating forward generally excites the unstable root. An initial jump with a nonzero unstable component produces the exploding path in this local linear system.
+\end{example}
+
+The stable root can be evaluated as $\frac{2R}{R+1+q+\sqrt{(R+1+q)^2-4R}}$, which avoids subtracting two close numbers. This elementary calculation provides a benchmark for a matrix routine. It also gives an economic interpretation: preferences and production curvature jointly determine how quickly capital adjusts after consumption has selected the stable path.
+
+
+
+For regular equations with the specified information and boundedness criterion, assume no eigenvalue lies on the unit circle. Let predetermined states be $x_t\in\R^{n_x}$ and freely adjusting variables be $j_t\in\R^{n_j}$. In a deterministic representation write
+\begin{equation}
+ \begin{pmatrix}x_{t+1}\\j_{t+1}\end{pmatrix}
+ =M\begin{pmatrix}x_t\\j_t\end{pmatrix}.\label{eq:06-linear-system}
+\end{equation}
+Use a consistent stability convention. A unique locally bounded solution for every nearby $x_0$ requires $n_x$ stable roots, equivalently $n_j$ unstable roots, together with a projection rank condition \citep{BlanchardKahn1980}.
+
+To make the latter explicit, collect a basis for the stable invariant subspace as
+\[
+ V_s=\begin{pmatrix}S\\J\end{pmatrix}.
+\]
+If the stable dimension is $n_x$ and $S$ is invertible, any initial state determines unique stable coordinates $a=S^{-1}x_0$. Hence $j_0=JS^{-1}x_0$. If $S$ is singular, some initial states cannot be represented and others can have multiple representations. The root count and invertible state projection jointly give the unique bounded jump rule.
+
+For a regular system away from unit roots, compare the unstable directions with the number of adjustable jumps. Too many unstable directions generically prevent a bounded path from arbitrary inherited states; too few leave free bounded directions. Unit roots, redundant restrictions, singular systems, and constrained forecast errors require the general treatment that follows. The numerical tolerance near the unit circle is applied after these economic and algebraic cases have been specified.
+
+When new information arrives, a jump variable can move away from its previous conditional forecast. The expectation equation requires the forecast error to have conditional mean zero. Equilibrium restricts how that error accommodates the model's fundamental innovations. General solution methods separate these objects when testing a particular shock-loading matrix \citep{Sims2002}, preserving the stochastic meaning of the jump equation.
+
+
+The scalar stable path can be derived from a quadratic in the consumption slope. Conjecture $\widetilde c_t=p\widetilde k_t$. Resources imply $\widetilde k_{t+1}=(R-p)\widetilde k_t$, so define $\lambda=R-p$. Requiring next consumption to lie on the same policy gives $p\lambda=-qR+(1+q)p$. Substitute $p=R-\lambda$ and rearrange to obtain the characteristic polynomial in the text. The two algebraic roots correspond to two invariant directions of the linearized system. The terminal boundedness condition selects the root in the unit interval for a nearby convergent transition.
+
+The stable root formula is obtained from the quadratic equation with $b=R+1+q$:
+\[
+ \lambda_s=\frac{b-\sqrt{b^2-4R}}{2}
+ =\frac{2R}{b+\sqrt{b^2-4R}}.
+\]
+The second form multiplies numerator and denominator by the conjugate and uses $b^2-(b^2-4R)=4R$. It avoids subtraction of nearly equal numbers when the smaller root is much smaller than the larger root. Both formulas represent the same exact root. Their numerical difference at finite precision is an arithmetic issue that can be checked before interpreting any change in the implied consumption slope.
+
+Root counts become an economic initial-condition statement through the stable-subspace projection. Suppose a basis $V_s$ has $n_x$ columns and write its upper state block as $S\in\R^{n_x\times n_x}$. A bounded initial vector has the form $V_sa$. The inherited state imposes $Sa=x_0$. An invertible $S$ yields exactly one coordinate vector and exactly one jump vector. A singular $S$ can exclude some initial states and leave others with multiple coordinates. The rank test therefore supplies the logical bridge from a dimension count to existence and uniqueness for the actual economic initial condition.
+
+The projection can be poorly conditioned before it becomes singular. If $S$ has a small singular value, small numerical perturbations in the stable basis or inherited state can produce a large change in $S^{-1}x_0$. Root separation and state-projection conditioning enter separately: a small projection singular value amplifies policy-coefficient sensitivity. Report a scale-aware conditioning diagnostic and check whether the sensitivity reflects an economic approach to a boundary or an avoidable units problem. Rescaling states can improve arithmetic conditioning without changing the invariant subspace or the economic solution.
+
+A technology trend supplies an admissible nonstationary level whose normalized representation can be stationary. A debt state needs a fiscal closure defining its long-run behavior. Specify these trends and terminal restrictions before classifying the roots of the transformed system. The determinacy calculation then selects paths for the intended economy, with the numerical tolerance recording how roots near the unit circle are classified.
+
+\section{The generalized matrix pencil}
+
+
+The linearized equations often have the form
+\begin{equation}
+ A\E_ty_{t+1}=By_t+D\varepsilon_t,\label{eq:06-pencil}
+\end{equation}
+where $A$ can be singular because some equations are static. Explicitly computing $A^{-1}B$ can fail or amplify numerical errors. The generalized Schur decomposition transforms the matrix pair. Write $Q^*AZ=S$ and $Q^*BZ=T$, with unitary $Q,Z$ and triangular $S,T$. Under this convention the dynamic roots are $\frac{T_{ii}}{S_{ii}}$. Reversing the order of the pair reverses this ratio.
+
+Under the ordered matrix convention in use, reorder the stable and unstable blocks, recover the invariant subspace, and solve its projection equations. Established Python linear algebra carries out these operations with the model's timing intact. The decomposition argument in \citet{Klein2000} establishes which subspace is required, and matching the sorting predicate to the ordered matrices selects that subspace in the numerical routine.
+
+Verification first compares derivatives with the nonlinear equations. After policy recovery, orthogonality and triangularization residuals test the decomposition, and substitution into the original linearized equations tests its equilibrium use.
+
+
+A generalized eigenvalue is determined by the ordered matrix pencil. For a deterministic candidate $y_t=v\lambda^t$ in $Ay_{t+1}=By_t$, substitution gives $(\lambda A-B)v=0$. Thus a root makes $\det(\lambda A-B)=0$ when the determinant representation is regular. Under the stated Schur convention, the transformed equation is $S\widetilde y_{t+1}=T\widetilde y_t$, so a scalar diagonal relation is $S_{ii}\widetilde y_{i,t+1}=T_{ii}\widetilde y_{it}$. This explains the ratio $\frac{T_{ii}}{S_{ii}}$ and the treatment of a zero denominator. Reversing the ordered matrix pair changes the convention and the sorting test together.
+
+A static hours or pricing equation can determine a current control without carrying its own future derivative. Its presence can make the leading matrix singular while leaving the equilibrium system solvable. The generalized decomposition includes it in the pencil. If its static Jacobian is nonsingular, substitution also removes it. Reconstructing the control and comparing both solutions provides an independent check of the reduction.
+
+Forecast errors must be separated from fundamental shocks in a rational-expectations system. A jump variable can differ from its previous conditional forecast when new information arrives. The forecast error has conditional mean zero relative to that previous information and is restricted by the equilibrium equations. A fundamental innovation is an exogenous input specified by the model's shock law. Existence requires the forecast-error adjustment to accommodate the fundamental shock loading within the admissible subspaces. A deterministic root classification alone omits that stochastic compatibility issue in singular systems; general methods such as \citet{Sims2002} formulate it explicitly.
+
+For a recovered linear policy, substitute each state basis vector into the original coefficient equations. Their linearity makes this a check of the full coefficient matrix. Reconstruct eliminated controls and inspect their static restrictions as well. The policy residual then measures equilibrium accuracy, while orthogonality and triangularization residuals measure the decomposition.
+
+\section{RBC policies and normalized impulse responses}
+
+
+For the RBC model let the current state be $(\widehat k_t,z_t)$ and conjecture
+\[
+ \widehat c_t=p_k\widehat k_t+p_z z_t,\qquad
+ \widehat k_{t+1}=g_k\widehat k_t+g_z z_t.
+\]
+Equation~\eqref{eq:06-ll-labor} gives hours as a linear function of these states and consumption. Substitute it into production and resources to express $g_k,g_z$ in terms of $p_k,p_z$. Substitute next-period policies into the expected Euler equation, using $\E_tz_{t+1}=\rho z_t$. Matching coefficients on current capital and productivity gives two equations for the consumption coefficients. This alternative derivation is convenient for a small model and an independent check of a Schur solution.
+
+Among the algebraic branches, the equilibrium boundary condition selects stable endogenous capital. Check every coefficient restriction on that branch. With productivity included, $g_k$ and $\rho$ both enter the path's persistence. Their relative magnitudes determine how a temporary productivity movement accumulates into capital and then fades from the response.
+
+For a solved state system $s_{t+1}=Ps_t+Q\epsilon_{t+1}$ and observables $d_t=Hs_t$, the response to an innovation at date zero is $HP^hQ$ at horizon $h$, when $s_0=Q\epsilon_0$ and the pre-shock state is zero. Inherited date-zero capital has zero impact loading. Consumption and hours respond on impact. A one-standard-deviation innovation and a one-percent productivity innovation require different scaling unless the shock standard deviation happens to be one percent.
+
+The computational illustration also includes lump-sum-financed purchases $G_t$. For this extension replace feasibility by $c_t+k_{t+1}+G_t=y_t+(1-\delta)k_t$ and add a Markov log-purchase state. The linear resource equation gains $-\left(\frac{\bar G}{\bar k}\right)\widehat G_t$, steady consumption becomes $\bar c=\bar y-\delta\bar k-\bar G$, and all coefficients use that revised steady state. Labor and Euler conditions retain their form. The resulting three-state solution, plotted in Figure~\ref{fig:06-rbc} and developed in Chapter~\ref{ch:15}, distinguishes a productivity innovation from a purchase innovation with a separate response to each.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{../results/figures/rbc_irf.pdf}
+\caption{Calibrated RBC impulse responses with endogenous labor and lump-sum-financed purchases. Left: a technology innovation. Right: a purchase innovation. Shock scales and parameters are recorded with the computational output. The plotted paths are simulated responses under this calibration.}\label{fig:06-rbc}
+\end{figure}
+
+
+For the small RBC economy, coefficient matching gives a direct calculation. Define the positive labor coefficient $D=\alpha+\frac{\bar n}{1-\bar n}$. Then hours and output satisfy
+\begin{align}
+ \widehat n_t&=\frac{\alpha\widehat k_t+z_t-\sigma\widehat c_t}{D},\notag\\
+ \widehat y_t&=\left[\alpha+\frac{(1-\alpha)\alpha}{D}\right]\widehat k_t
+ +\left[1+\frac{1-\alpha}{D}\right]z_t
+ -\frac{(1-\alpha)\sigma}{D}\widehat c_t.
+ \label{eq:06-rev-output-reduction}
+\end{align}
+Substitute this output expression into resources and define $a_k$, $a_z$, and $b$ by
+\begin{align*}
+ a_k&=1-\delta+\frac{\bar y}{\bar k}
+ \left[\alpha+\frac{(1-\alpha)\alpha}{D}\right],\\
+ a_z&=\frac{\bar y}{\bar k}\left[1+\frac{1-\alpha}{D}\right],\\
+ b&=\frac{\bar c}{\bar k}
+ +\frac{\bar y}{\bar k}\frac{(1-\alpha)\sigma}{D}.
+\end{align*}
+The capital law is $\widehat k_{t+1}=a_k\widehat k_t+a_zz_t-b\widehat c_t$. The coefficient $b$ includes both the direct resource use of consumption and the output response through labor. Omitting the second component would impose a fixed-hours response inside an endogenous-hours model.
+
+With consumption coefficients $p_k,p_z$, define $g_k=a_k-bp_k$ and $g_z=a_z-bp_z$. Rental-return coefficients are $r_k=\alpha-1+\frac{(1-\alpha)(\alpha-\sigma p_k)}{D}$ and $r_z=1+\frac{(1-\alpha)(1-\sigma p_z)}{D}$. Next consumption's conditional mean is $p_k(g_k\widehat k_t+g_zz_t)+p_z\rho z_t$, and next rental return has conditional mean $r_k(g_k\widehat k_t+g_zz_t)+r_z\rho z_t$. Matching the capital and productivity coefficients in the Euler equation gives
+\begin{align}
+ \sigma p_k(g_k-1)&=\beta\bar r\,r_kg_k,\notag\\
+ \sigma[p_kg_z+p_z(\rho-1)]
+ &=\beta\bar r(r_kg_z+r_z\rho).
+ \label{eq:06-rev-coefficient-system}
+\end{align}
+These two nonlinear algebraic equations determine candidate policy coefficients. The stable branch satisfies $|g_k|<1$, alongside $|\rho|<1$. Its selection and residual verification complete the solution.
+
+A fiscal state adds one coordinate through the resource equation. If log purchases follow their own stationary autoregression and are financed by lump-sum taxes, the direct capital-law loading is $-\frac{\bar G}{\bar k}\widehat G_t$. Consumption can respond to all three states, and the same coefficient-matching procedure produces three Euler coefficient equations. Every steady-state share must be recomputed using $\bar c=\bar y-\delta\bar k-\bar G$. For a zero-purchase boundary $\bar G=0$, use a level purchase shock or omit the log-purchase measurement, as implemented in the companion. Positive baseline purchases provide the reference for log deviations.
+
+The impulse response is a conditional derivative with a stated shock normalization. For normalized innovations of unit variance and state loading $Q$, a unit innovation to column $j$ gives state impact $Qe_j$. At horizon $h$ its deterministic propagation is $P^hQe_j$, and the observable response is $HP^hQe_j$. If $Q$ already contains the innovation standard deviation, this is a one-standard-deviation response. To study a one-percent log-productivity innovation, divide by that standard deviation and multiply by $0.01$. The calculation presumes a positive scale and the same linear coefficients; nonlinear state-dependent responses require a separately defined experiment.
+
+\section{Observable moments and approximation order}
+
+
+Around a deterministic steady state with fixed parameters and mean-zero additive innovations, first-order perturbation yields local marginal policy responses whose slope coefficients are invariant to shock variance. Although the innovation scale determines the covariance of realized allocations under that linear rule, shifts in average choices and stochastic means enter only at second and higher orders.
+
+For a welfare comparison driven by risk, use a consistent higher-order approximation or a verified nonlinear solution. The second-order method of \citet{SchmittGroheUribe2004} carries the necessary equilibrium terms together with utility curvature. For an intervention reaching a borrowing boundary or leaving the interior domain, solve the corresponding constrained or global equilibrium. The solution order and domain then match the welfare quantity being evaluated.
+
+At each parameter candidate, the household opportunities and stationary allocation change. Recompute the steady state, derivatives, admissible roots, and observation mapping before evaluating its likelihood. A candidate without a unique admissible solution has no likelihood under this equilibrium specification. Following the solution toward a determinacy boundary reveals sensitivity in the economic law itself, separately from a flat likelihood under a regular solution.
+
+
+
+To identify parameters from a unique linear equilibrium law, specify the observable system and compare its distribution across parameter values. Suppose the solution is $s_{t+1}=Ps_t+Q\epsilon_{t+1}$ and the researcher observes $d_t=Hs_t+v_t$. Joint changes in $P,Q,H$ can preserve the observable probability law across two parameter vectors. Determinacy selects a law within a model at a given parameter; identification asks whether different parameters can be separated by the distribution of the measured series.
+
+When all eigenvalues of $P$ lie strictly inside the unit circle and normalized innovations have identity covariance, the stationary state covariance satisfies $\Sigma=P\Sigma P'+QQ'$. Iterating this equation gives $\Sigma=\sum_{j\geq0}P^jQQ'(P')^j$. This expression makes the separate roles of impulse propagation and innovation scale explicit. Observed contemporaneous covariance is $H\Sigma H'+\Var(v)$ when measurement errors are independent over time and of the state process. At positive lag $h$ it is $HP^h\Sigma H'$ under the same independence conditions. These formulas create reproducible population moment targets for estimation or simulated recovery.
+
+In a deterministic linear system, stack $H,HP,\ldots,HP^{n_s-1}$ into the observability matrix. A full column rank lets a sufficiently long noiseless output history distinguish initial states. A deficient rank leaves a state direction invisible throughout that history. This reconstruction concerns the state under given coefficients. Structural identification also compares coefficient systems across parameter values, so it requires a further argument about the observable law.
+
+Shock identification adds another layer. If orthogonal innovations enter through $Q$, replacing $Q$ by $QU$ for an orthogonal matrix $U$ preserves $QQ'$ and the Gaussian state distribution. Calling one column a technology shock and another a policy shock requires economic restrictions that distinguish their loading patterns or information. The economic restrictions establish the causal interpretation of columns in a numerical covariance decomposition. This is why a model's individual impulse responses require more structure than its unconditional covariance.
+
+
+
+A formal perturbation can scale innovations by a bookkeeping parameter $\eta$ and expand the policy around $\eta=0$. At first order in a smooth model with zero-mean innovations, risk enters realized state movements at first order. Variance affects the policy constant through terms of second and higher order. At second order, products of innovations and state movements can change conditional means and the stochastic steady state. First-order covariances therefore carry innovation-scale information. Precautionary mean adjustments require the corresponding higher-order equations.
+
+Evaluating a first-order rule in the nonlinear model at a small deterministic state deviation checks derivative consistency. Simulating a second-order policy for a long horizon tests additional properties: stability of the first-order state matrix leaves the quadratic propagation terms to be assessed separately. Those terms can generate explosive numerical paths. Higher-order simulation propagates terms consistently with their perturbation orders. Such issues should be checked before using long-run simulated moments as an estimation objective.
+
+When two policy rules have nearly identical first-order responses and their welfare difference is driven by risk, the comparison depends on higher-order terms. Recompute it with a consistent higher-order or global solution and assess that approximation directly. More observations and a tighter linear tolerance improve other parts of the calculation. The terms governing the stated welfare estimand have to enter the solution before its ranking can be evaluated.
+
+Before taking a local rule to data or counterfactuals, check admissibility across the entire visited state region. A large shock can push a locally unique rule outside the positive-consumption domain, while a linear hours rule can exceed the time endowment. Such violations mark the approximation's boundary and motivate a global solver or smaller experiment rather than ex post clipping, which breaks both resource balance and marginal conditions.
+
+
+The stationary covariance formula can be proved by finite iteration. From $\Sigma=P\Sigma P'+QQ'$, substitute the equation for the covariance on the right repeatedly:
+\[
+ \Sigma=\sum_{j=0}^{H-1}P^jQQ'(P')^j+P^H\Sigma(P')^H.
+\]
+When every eigenvalue of $P$ is inside the unit circle, its powers converge to zero and the sum converges. The terminal term vanishes, establishing the infinite series. The terms are positive semidefinite and can be interpreted as contributions from innovations of different ages. At a positive lag $h$, independence of future innovations gives $\Cov(s_{t+h},s_t)=P^h\Sigma$. Multiplying by observation loadings produces the observable covariance stated in the text.
+
+A Gaussian observable law can be unchanged by rotating normalized innovations. For an orthogonal $U$, $(QU)(QU)'=QUU'Q'=QQ'$. A multivariate standard Gaussian innovation is invariant in distribution under the same rotation, so the state and observation distributions are unchanged. Individual impulse-response columns rotate. Their interpretation as technology or government disturbances therefore relies on the structural loading and information restrictions.
+
+First-order certainty equivalence is a statement about a perturbation order. Let the nonlinear expectation equation be expanded jointly in state deviations and an innovation-scale parameter $\eta$ around a deterministic reference. Zero-mean innovations have no linear contribution to the constant policy term because the expectation of their first-order term is zero. Their realized values move states linearly. Quadratic terms include their variances and covariance with future marginal utilities, generating policy-constant and stochastic-mean adjustments at second order. Covariance in the first-order model therefore supplies information about shock scale. Average-decision effects arise through the higher-order terms just derived.
+
+A residual scaling experiment must follow that joint expansion. Let a deterministic state perturbation be $h$ times a fixed vector and set future innovations to zero. Substitution of a correct first-order policy into a twice-differentiable deterministic residual leaves an error of order $h^2$. Halving $h$ should reduce its leading term by approximately four when rounding and solver errors are small. For an expected stochastic Euler residual, holding innovation variance fixed can leave an order-variance term at $h=0$. Scaling both state and innovation amplitude toward zero gives the corresponding joint perturbation test. The settings must state which of these two experiments was run.
+
+Accuracy for welfare can require terms absent from a first-order policy. If two regimes share the same deterministic allocation and have similar linear responses, their utility difference can be driven by variance and second-order mean effects. Inserting only first-order allocations into nonlinear utility computes some curvature effects and omits other terms at the same approximation order. A consistent second-order method or a verified global solution evaluates the full comparison at the intended order. Tightening the linear algebra residual changes arithmetic accuracy and does not create the missing economic approximation terms.
+
+Estimation repeats these checks over candidate parameters. A change in patience alters the steady-state return, shares, derivatives, and stable roots. Reusing an old linearization after that change leaves the likelihood based on equilibrium coefficients for the previous parameters. Record economic infeasibility for a candidate lacking an admissible selected equilibrium. Record a numerical failure separately when solving or scaling fails near a valid equilibrium. These statuses distinguish the economic parameter domain from computational failure.
+
+\section{Numerical workshop: solve, then challenge the approximation}
+
+
+Build a Python residual function for equations~\eqref{eq:06-production}--\eqref{eq:06-euler}, with expectations represented explicitly. Solve and verify the steady state. Compute derivatives analytically or by a controlled differentiation method, checking selected entries with centered finite differences at several step sizes. Recover policies by coefficient matching or ordered Schur decomposition and verify the linear equilibrium residuals for arbitrary test states.
+
+For the deterministic derivative test, set future innovations to zero and evaluate nonlinear resource, labor, and Euler residuals along small state deviations. Halve the deviation amplitude and inspect the quadratic scaling implied by a correct first-order rule with twice-differentiable residuals. For a stochastic expected-Euler test, scale state deviations and future innovation standard deviations together, with integration and roundoff errors controlled, and increase the disturbance until quadratic scaling no longer holds within the approximation tolerance.
+
+Save the determinacy classification, roots, projection conditioning, nonlinear residuals, and shock convention with the policy coefficients. These diagnostics explain whether a failed estimation candidate is economically inadmissible, poorly conditioned, or simply solved inaccurately. They are more informative than a single success flag.
+
+
+A practical verification file can retain the nonlinear residual function, the coordinate transformations, the computed derivative matrices, and the selected policy. Evaluate the derivative of the transformed residual at the steady state and compare selected entries with independent centered differences. Then evaluate the linear equilibrium residual on the full state basis. Finally reconstruct positive levels and evaluate the original nonlinear restrictions on a small set of controlled states.
+
+The verification domain should match the intended use. Small fluctuations around an interior steady state can remain within the log and leisure domains. A large fiscal contraction, an extreme productivity draw, or a counterfactual change in borrowing limits can approach a boundary absent from the local model. Record the size of these excursions and compare a global or constrained solution where the boundary matters. Verify resource balance, positive consumption, and the time endowment on every test path.
+
+\input{chapters/ch06/teaching_figure.tex}
+
+\section{Further reading}
+
+
+\citet{BlanchardKahn1980} develop the saddle-path argument, \citet{Klein2000} uses generalized Schur methods, and \citet{Sims2002} treats general linear rational-expectations systems. \citet{SchmittGroheUribe2004} extend the approximation order.
+
+
+\section{Exercises}
+\label{exercises:ch06}
+\begin{exercise}[Shares and timing]\label{ex:06-1}\exercisetag{D}{2}
+Derive equations~\eqref{eq:06-ll-resource}, \eqref{eq:06-ll-labor}, and \eqref{eq:06-ll-euler}. Explain why next period's return uses $k_{t+1}$ and why its coefficient is $\beta\bar r$.
+\end{exercise}
+\begin{exercise}[The stable root]\label{ex:06-2}\exercisetag{D}{3}
+For equation~\eqref{eq:06-saddle}, prove that exactly one root lies in $(0,1)$. Derive its policy slope and explain why a perturbation away from that slope eventually diverges in the linear approximation.
+\end{exercise}
+\begin{exercise}[A failed rank condition]\label{ex:06-3}\exercisetag{I}{2}
+There is one predetermined state and one jump. The only stable eigenvector is $(0,1)'$. Does one stable and one unstable root imply a unique bounded path for every initial state? Characterize the cases $x_0=0$ and $x_0\neq0$.
+\end{exercise}
+\begin{exercise}[Impulse response scaling]\label{ex:06-4}\exercisetag{D}{2}
+For $s_{t+1}=Ps_t+Q\epsilon_{t+1}$ and $d_t=Hs_t$, derive the impact and horizon-$h$ responses to a unit innovation at zero. Explain the difference between a unit normalized innovation and an innovation raising log productivity by $0.01$. State an appropriate nonlinear-residual check.
+\end{exercise}
+
+\begin{exercise}[Coefficient matching]\label{ex:06-5}\exercisetag{D}{3}
+Starting from the endogenous-hours linearized equations, derive $D,a_k,a_z,b$ and the two consumption coefficient restrictions in equation~\eqref{eq:06-rev-coefficient-system}. Explain the labor component of $b$ and the conditions selecting a stable branch.
+\end{exercise}
+\begin{exercise}[Stationary covariance]\label{ex:06-6}\exercisetag{D}{3}
+For a stable state law with independent unit-covariance innovations, derive the finite-iteration and infinite-series expressions for its stationary covariance. Derive positive-lag observable covariance with independent measurement noise. Explain how a rotation of Gaussian shocks preserves the observable law and changes individual impulse responses.
+\end{exercise}
+\begin{exercise}[A matrix-pencil convention]\label{ex:06-7}\exercisetag{D}{2}
+Substitute a deterministic mode $y_t=v\lambda^t$ into $Ay_{t+1}=By_t$. Derive the generalized eigenvalue equation and the root ratio under $Q^*AZ=S$, $Q^*BZ=T$. Explain why reversing the pair requires reversing the ratio used to classify stability.
+\end{exercise}
+\begin{exercise}[Approximation and the risk scale]\label{ex:06-8}\exercisetag{I}{2}
+A smooth equilibrium residual evaluated at a first-order policy has expansion $R(h,\eta)=a h^2+b\eta^2+o(h^2+\eta^2)$, where $h$ scales a state deviation and $\eta$ scales future innovation standard deviations. Compare halving $h$ alone with halving both scales. Explain the implication for validating a stochastic Euler equation and for welfare comparisons driven by risk.
+\end{exercise}
+
+\chapteranswers{06}

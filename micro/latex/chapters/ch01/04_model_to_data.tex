@@ -1,0 +1,33 @@
+Once the decision problem is specified, its outcome must be connected to what the researcher actually records. A structural model\idx{structural model} needs an observation rule\idx{observation rule} in addition to an economic choice rule. Whereas the decision maker acts on private information that never enters the dataset, the researcher typically observes only a noisy, censored, aggregated, or selected projection of the resulting economic outcome.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth,height=0.75\textheight,keepaspectratio]{../results/shared/model_to_data.pdf}
+\caption{\textbf{Method schematic.} A model-to-data map linking economic outcomes to recorded observations.}
+\label{fig:ch01-model-to-data}
+\end{figure}
+
+In the transit example, \(a\) denotes the commuter's action and \(Y\) captures the true travel choice and fare payment, whereas the recorded variable \(Z\) comes from a travel survey, smart-card ledger, or administrative tally. Because a household survey may underrepresent occasional riders while turnstile records omit non-transit alternatives altogether, the econometric likelihood or moment condition must be formulated for the observed record \(Z\) rather than the idealized outcome \(Y\).
+
+Under the standard interpretation, the unobserved utility term \(\varepsilon\) captures payoff-relevant information available to the commuter but absent from the researcher's data, which explains why an optimal choice can appear surprising given the recorded covariates alone. If limited attention, mistaken beliefs, or random consideration affect the policy target, those processes must be specified explicitly in the model.
+
+\begin{databox}{Model card}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Component & Question to answer \\
+\midrule
+Agent & Who makes the decision? \\
+Alternatives & Which actions are feasible for each agent? \\
+Timing & When are information, actions, and outcomes realized? \\
+Information & What does the agent know when choosing? \\
+Objective & What payoff or criterion is optimized? \\
+Latent variables & Which payoff-relevant objects are absent from the data? \\
+Behavior rule & How do payoffs and information produce an action? \\
+Observation rule & How does the economic outcome become a recorded observation? \\
+Policy entry point & Which payoff, constraint, information set, or feasible action changes? \\
+Target & Which distribution, welfare measure, or equilibrium outcome is reported? \\
+\bottomrule
+\end{tabularx}
+\end{databox}
+
+The model card\idx{model card} is short enough to complete before formal estimation. An empty row signals a missing piece of the data-generating process\idx{data-generating process}.

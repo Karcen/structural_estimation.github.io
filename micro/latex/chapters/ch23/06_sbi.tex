@@ -1,0 +1,80 @@
+\section{Simulation-based likelihood and posterior inference}
+\label{sec:ch26-sbi}
+
+A structural model\idx{structural model} may generate household histories without supplying a tractable density for the observed histories. Simulation-based inference\idx{simulation-based inference} uses those generated parameter-data pairs to construct an approximation to a likelihood or posterior, or an ABC acceptance rule. This differs from replacing a deterministic wealth-moment map, even when both approaches use neural networks.
+
+
+Approximate Bayesian Computation\idx{approximate bayesian computation} (ABC) is the oldest likelihood-free approach. Given
+observed data $y_{\text{obs}}$ and a distance function $d$, ABC generates proposals
+$\theta \sim \pi(\theta)$ from the prior, simulates artificial data $y_{\text{sim}} \sim p(\cdot \mid \theta)$,
+and retains proposals for which $d(S(y_{\text{sim}}), S(y_{\text{obs}})) < \varepsilon$,
+where $S$ is a vector of summary statistics and $\varepsilon$ is a tolerance. Accepted
+proposals form an approximate sample from the posterior $p(\theta \mid d(S(y), S(y_{\text{obs}})) < \varepsilon)$,
+which converges to the true posterior as $\varepsilon \to 0$ if $S$ is sufficient.
+
+ABC's summary statistics determine the information retained. Insufficient summaries distort the posterior, and sufficient summaries for complex structural models are generally unknown. Its tolerance also controls acceptance: most proposals can be rejected, with acceptance deteriorating rapidly as summary dimension grows.
+
+
+\citet{PapamakariosMurray2016} introduced neural posterior estimation\idx{neural posterior estimation} (NPE) as a
+direct amortized approach to posterior inference. NPE trains a conditional density estimator
+$q_\phi(\theta \mid y)$ to approximate the posterior $p(\theta \mid y)$ directly,
+using a training set of simulated pairs $(\theta_i, y_i)$ with $\theta_i \sim \pi$
+and $y_i \sim p(\cdot \mid \theta_i)$.
+
+The density estimator $q_\phi$ is typically a normalizing flow\idx{normalizing flow}: a sequence of
+invertible transformations that maps a simple base distribution (standard Gaussian)
+to a flexible approximating family \citep{PapamakariosEtAl2021}. The training
+objective is the expected log-likelihood of the parameters under the flow:
+\begin{equation}
+    \max_\phi \; \E_{(\theta, y) \sim \pi(\theta) p(y \mid \theta)}
+        \bigl[ \underbrace{\log q_\phi(\theta \mid y)}_{\text{conditional density fit}} \bigr].
+    \label{eq:npe-objective}
+\end{equation}
+The population objective can be rewritten by conditioning on simulated data:
+\[
+\begin{aligned}
+ \E_{\pi(\theta)p(y\mid\theta)}\log q_\phi(\theta\mid y)
+ &=\E_{p(y)}\E_{p(\theta\mid y)}\log q_\phi(\theta\mid y)\\
+ &=\E_{p(y)}\E_{p(\theta\mid y)}\log p(\theta\mid y)\\
+ &\quad-\E_{p(y)}\mathrm{KL}[p(\theta\mid y)\Vert q_\phi(\theta\mid y)].
+\end{aligned}
+\]
+The first term is independent of $\phi$. Thus maximizing the population training objective minimizes a prior-predictive average conditional KL discrepancy, subject to the density family and integrability conditions. Finite simulations and optimization leave further approximation error. Maximizing~\eqref{eq:npe-objective} over simulated pairs produces a flow that,
+at observed data $y_{\text{obs}}$, approximates the posterior $p(\theta \mid y_{\text{obs}})$.
+The amortized estimator $q_\phi(\cdot \mid y_{\text{obs}})$ is available
+for observed data supported by the training design, subject to calibration checks, because the flow conditions
+on the data as an input.
+
+
+Standard NPE trains on proposals from the prior, which may waste simulations on
+parameter regions with negligible posterior weight. Sequential NPE (SNPE)
+\citep{PapamakariosMurray2016} adapts the proposal distribution over multiple rounds.
+In round $r$, a proposal $\tilde{\pi}^{(r)}$ concentrates near the current posterior
+approximation $q_\phi^{(r-1)}$. Simulations from $\tilde{\pi}^{(r)}$ concentrate computation in its support. Proposal design must retain the posterior regions needed for the target inference.
+The method-specific correction accounts for the proposal change under its support
+and weighting conditions; density-estimation and calibration errors still require
+validation. Computational gains are model- and accuracy-dependent. Compare the
+number of simulations and total runtime at the same validated posterior accuracy;
+there is no universal tenfold saving.
+
+
+An alternative to approximating the posterior directly is approximating the likelihood
+$p(y \mid \theta)$ with a neural density estimator $q_\phi(y \mid \theta)$, trained
+on simulated pairs. This is neural likelihood estimation\idx{neural likelihood estimation} (NLE) \citep{PapamakariosSterrattMurray2019}.
+The surrogate likelihood $q_\phi(y_{\text{obs}} \mid \theta)$ can then be inserted
+into any posterior inference algorithm: MCMC, variational inference, or direct
+optimization. NLE is more flexible than NPE in that the same trained likelihood
+can be used with different priors without retraining.
+
+
+The surrogate approach of Sections~\ref{sec:ch26-approximation-target}
+through~\ref{sec:ch26-active-learning} and SBI approximate different statistical objects.
+Surrogate moment estimation replaces the model-implied moment function $f(\theta)$
+with a neural network approximation and then uses the surrogate in a standard
+SMM or Bayesian criterion. NPE learns a conditional posterior, while NLE learns a likelihood subsequently used in a posterior criterion. ABC uses a simulation acceptance kernel. The surrogate approach is most natural when
+the researcher has a specific set of moments in mind and the model is well-identified.
+SBI is more appropriate when the likelihood is intractable and the optimal summary
+statistics are unknown. In practice, the two approaches can be combined: a learned data compression can provide summaries for SBI. A map from parameters to expected moments is not itself a summary of observed data unless a separate data-to-summary map is specified.
+
+
+Given simulated parameter-data pairs, ABC and neural density estimation construct their approximations through different objectives. ABC uses a discrepancy kernel and tolerance; NPE trains a conditional density on parameter-data pairs. Assess the information retained by their summaries and compare calibration, repeated-dataset coverage, approximation sensitivity, and compute cost.

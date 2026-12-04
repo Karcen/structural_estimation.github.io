@@ -1,0 +1,169 @@
+\section{Exercises}
+\label{exercises:ch20}
+\label{sec:dsge-exercises}
+
+The exercises separate what the NK equations imply from what the aggregate data identify.
+
+\begin{exercise}[Taylor principle and determinacy]
+\label{ex:ch20:01}
+For a basic forward-looking NK model without smoothing, use the gross-rate log coordinates of Section~\ref{sec:dsge-linearization} and derive the conditions under which $\widetilde\phi_\pi > 1$ ensures determinacy. For the basic no-smoothing model with nonnegative output feedback, examine $\kappa_x(\widetilde\phi_\pi-1)+(1-\beta)\widetilde\phi_y>0$ and explain why $\widetilde\phi_\pi>1$ need not be necessary. Check full roots and rank in the chapter's smoothed model. Explain the self-reinforcing real-rate mechanism that can produce indeterminacy under weak feedback. Illustrate with a simple example: if expected next-period inflation rises by 1 percentage point and the central bank raises the normalized nominal-rate deviation by only 0.8 percentage points, what happens to the real interest rate and aggregate demand?
+\end{exercise}
+
+\begin{exercise}[Weak identification intuition]
+\label{ex:ch20:02}
+Which parameter combinations could be weakly identified from the chosen aggregate observables? Do not assume that $\xi_p$ is well identified without a sensitivity or rank calculation. Hint: Consider which observables are most sensitive to each parameter. Use the linearized system \eqref{eq:dsge-system-is}--\eqref{eq:dsge-system-tech} to trace how each parameter affects the data.
+\end{exercise}
+
+\begin{exercise}[Prior sensitivity]
+\label{ex:ch20:03}
+Suppose we change the prior mean for $\gamma$ from 2.0 to 4.0 while keeping the prior standard deviation fixed. How would the posterior mean change if (a) $\gamma$ is strongly identified, (b) $\gamma$ is weakly identified? Explain the limiting cases: as the likelihood becomes more informative, how much does the prior matter?
+\end{exercise}
+
+\begin{exercise}[Counterfactual validity]
+\label{ex:ch20:04}
+The counterfactual in Section \ref{sec:dsge-counterfactuals} assumes that $\xi_p$ (price stickiness) does not change when monetary policy changes. Under what conditions might this assumption fail? If firms expect higher inflation under $\phi_\pi = 1.2$, would they adjust prices more or less frequently? How would this affect the counterfactual?
+\end{exercise}
+
+\begin{exercise}[Phillips curve derivation]
+\label{ex:ch20:05}
+Derive the New Keynesian Phillips curve \eqref{eq:dsge-nkpc} from the firm's optimal pricing condition \eqref{eq:dsge-firm-foc} and the price aggregation equation \eqref{eq:dsge-price-aggregation}. Use log-linearization around zero inflation steady state. Show that the slope $\kappa = \frac{(1-\xi_p)(1-\beta\xi_p)}{\xi_p}$ decreases in $\xi_p$.
+\end{exercise}
+
+\begin{exercise}[Welfare loss function]
+\label{ex:ch20:06}
+Starting from the household utility function \eqref{eq:dsge-household-utility}, derive the quadratic approximation to welfare loss \eqref{eq:dsge-loss-function} around the efficient steady state (zero inflation, no price dispersion). Follow \citet[Chapter~6]{Woodford2003}. Derive the output-gap weight under the efficient-steady-state assumptions, distinguishing the marginal-cost Phillips-curve slope from the output-gap slope. Record the normalization of the loss index.
+\end{exercise}
+
+\begin{exercise}[Kalman gain interpretation]
+\label{ex:ch20:07}
+Show that the Kalman gain \eqref{eq:kf-gain} is the optimal linear projection coefficient: $K_t = \text{Cov}(\mathbf{s}_t, y_t \mid Y_{t-1}) \cdot [\text{Var}(y_t \mid Y_{t-1})]^{-1}$. Interpret this as a signal extraction problem: the forecast error $v_t$ is a noisy signal about the state innovation, and $K_t$ weights this signal by its precision.
+\end{exercise}
+
+\begin{exercise}[Lyapunov equation solution]
+\label{ex:ch20:08}
+The unconditional covariance $P_\infty$ satisfies the Lyapunov equation \eqref{eq:ss-lyapunov}:
+\[
+P_\infty = T P_\infty T^\top + R Q R^\top.
+\]
+Vectorize this equation to obtain a linear system $(I - T \otimes T) \text{vec}(P_\infty) = \text{vec}(R Q R^\top)$, where $\otimes$ is the Kronecker product. Implement a solver in Python using \codepath{numpy.linalg.solve} or \codepath{scipy.linalg.solve_discrete_lyapunov}.
+\end{exercise}
+
+\begin{exercise}[Validate simulated and observed NK likelihoods]
+\label{ex:ch20:09}
+Inspect the implemented RBC checkpoint and identify its states, shocks, and calibration. Verify the equilibrium residual and reproduce its IRFs. Inspect the separate reduced NK solution, simulate from it, and compare its Kalman likelihood with an independent joint Gaussian calculation. Reproduce the observed conditional fit before extending the more detailed equilibrium equations. An empirical extension should archive the exact FRED vintage and transformations before estimation. Report the resulting numerical evidence; no earlier printed table is a replication target.
+\end{exercise}
+
+\begin{exercise}[Extend the sample period]
+\label{ex:ch20:10}
+Re-estimate the model on 1985Q1--2019Q4, including the financial crisis and zero lower bound period. How do the estimates change? Specifically:
+\begin{enumerate}[label=(\alph*)]
+\item Does $\phi_\pi$ fall (the Taylor rule weakens at the ZLB)?
+\item Does $\sigma_m$ rise (larger policy shocks during the crisis)?
+\item Do posterior predictive checks fail (the model does not fit the ZLB period well)?
+\end{enumerate}
+Discuss whether the linearized model is appropriate for this extended sample.
+\end{exercise}
+
+\begin{exercise}[Sensitivity to priors]
+\label{ex:ch20:11}
+Construct a Bayesian extension with declared priors and a stated estimated parameter set; the six-parameter FRED likelihood has no baseline posterior or estimated $\gamma$. Then compare three alternative prior specifications:
+\begin{enumerate}[label=(\alph*)]
+\item Tight priors: Halve all prior standard deviations.
+\item Loose priors: Double all prior standard deviations.
+\item Misspecified prior: Set prior mean $\gamma = 5$ instead of $\gamma = 2$.
+\end{enumerate}
+For each specification, report posterior means and 90\% credible intervals. How much do the results change? Which parameters are most sensitive to prior specification?
+\end{exercise}
+
+\begin{exercise}[Proposal tuning]
+\label{ex:ch20:12}
+Implement adaptive Metropolis \citep{HaarioSaksmanTamminen2001}: during the burn-in phase, update the proposal covariance every 1,000 draws using the sample covariance of all chain states so far, including repeated states after rejection. Compare acceptance rates and mixing (autocorrelation, inefficiency factor) to the fixed-proposal RWMH in the text. Does adaptive tuning improve efficiency?
+\end{exercise}
+
+\begin{exercise}[Parallelization]
+\label{ex:ch20:13}
+The Kalman filter is inherently sequential (each $t$ depends on $t-1$), but RWMH can run multiple chains in parallel. Implement parallel RWMH using Python's \texttt{multiprocessing} or \texttt{joblib}:
+\begin{enumerate}[label=(\alph*)]
+\item Run 4 chains simultaneously on 4 CPU cores.
+\item Pool the chains (after discarding burn-in) to obtain a larger posterior sample.
+\item Compute the Gelman--Rubin diagnostic across chains.
+\item Measure wall-clock time versus single-chain RWMH. What is the speedup?
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Add a fourth observable]
+\label{ex:ch20:14}
+Extend the model to include hours worked $n_t$ as a fourth observable. The observation equation becomes:
+\[
+n_t^{\text{obs}} = \bar{n} + \widehat{n}_t + \eta_t^n,
+\]
+where $\widehat{n}_t = \widehat{y}_t - \widehat{a}_t$ from the production function. Download hours data (FRED series: HOANBS, nonfarm business hours). Re-estimate the model with 4 observables and 3 shocks. Is there stochastic singularity? If so, add a fourth shock (labor supply shock) or measurement error $\eta_t^n$.
+\end{exercise}
+
+\begin{exercise}[Marginal likelihood via Laplace approximation]
+\label{ex:ch20:15}
+Estimate the marginal likelihood $p(Y_T)$ using the Laplace approximation:
+\[
+p(Y_T) \approx p(Y_T \mid \widehat{\theta}) p(\widehat{\theta}) (2\pi)^{\frac{d}{2}} |\widehat{\Sigma}|^{\frac{1}{2}},
+\]
+where $\widehat{\theta}$ is the posterior mode (find via optimization of $\log p(\theta \mid Y_T)$), and $\widehat{\Sigma}$ is the inverse Hessian at the mode. Implement this in Python using \codepath{scipy.optimize.minimize} with \texttt{method='BFGS'} to find the mode and Hessian. Compare the estimated log marginal likelihood to a reference value (if available from bridge sampling or importance sampling).
+\end{exercise}
+
+\begin{exercise}[Add capital accumulation]
+\label{ex:ch20:16}
+Extend the model to include capital $k_t$ with law of motion:
+\[
+k_{t+1} = (1-\delta)k_t + I_t,
+\]
+where $I_t$ is investment and $\delta$ is depreciation. The resource constraint becomes $y_t = c_t + I_t$. Production is $y_t = A_t k_t^\alpha n_t^{1-\alpha}$. Derive the household's Euler equation for capital and the firm's capital demand. Log-linearize the extended system. How many additional state variables appear? Re-estimate the model and compare impulse responses to the baseline model without capital.
+\end{exercise}
+
+\begin{exercise}[Habit formation in consumption]
+\label{ex:ch20:17}
+Modify the utility function to include internal habit:
+\[
+u(c_t, c_{t-1}) = \frac{(c_t - h c_{t-1})^{1-\gamma}}{1-\gamma},
+\]
+where $h \in [0,1]$ is the habit parameter. Derive the new Euler equation (it includes $c_{t-1}$ and $\E_t[c_{t+2}]$). Log-linearize and solve. Estimate $h$ along with the other parameters. Does adding habit improve the model's fit to consumption persistence?
+\end{exercise}
+
+\begin{exercise}[Wage rigidity]
+\label{ex:ch20:18}
+Introduce Calvo wage stickiness: each period, a fraction $1-\xi_w$ of households can re-optimize their wage, and a fraction $\xi_w$ keep their wage unchanged. Follow \citet{ErcegHendersonLevin2000} to derive a wage Phillips curve analogous to the price Phillips curve. Add the real-wage evolution equation, labor demand and household optimality conditions needed to close the wage-setting system. Specify price and wage observations before estimating both $\xi_p$ (price stickiness) and $\xi_w$ (wage stickiness). Are they separately identified?
+\end{exercise}
+
+\begin{exercise}[Financial frictions]
+\label{ex:ch20:19}
+Add a financial accelerator \citep{BernankeGertlerGilchrist1999}: entrepreneurs borrow to finance capital, and the external finance premium depends on their net worth. The model includes an additional state (net worth) and shock (risk shock). Estimate the extended model on 1985Q1--2019Q4, including the financial crisis. Does adding financial frictions improve fit during 2007--09?
+\end{exercise}
+
+\begin{exercise}[Open economy]
+\label{ex:ch20:20}
+Extend to a two-country model with trade and exchange rates. Each country has its own Taylor rule, and the real exchange rate adjusts to clear goods markets. Estimate the model jointly on U.S. and Euro area data. How do foreign shocks affect domestic variables? What is the optimal monetary policy in an open economy?
+\end{exercise}
+
+\begin{exercise}[Nonlinear solution]
+\label{ex:ch20:21}
+Solve the model using second-order perturbation \citep{SchmittGroheUribe2004} instead of log-linearization. This captures precautionary savings, risk premia, and the effects of volatility on the steady state. Compare impulse responses from the linear and nonlinear solutions. How large are the nonlinear effects for typical shock sizes?
+\end{exercise}
+
+\begin{exercise}[Particle filter for nonlinear DSGE]
+\label{ex:ch20:22}
+Implement a bootstrap particle filter \citep{GordonSalmondSmith1993} to estimate a nonlinear version of the DSGE model with an occasionally binding zero lower bound: $i_t^{\mathrm{level}}=\max\{0,\bar i+rule_t^{\mathrm{deviation}}\}$, where the lower bound applies to the level rate. First solve the constrained equilibrium and specify its transition and measurement law. The particle filter approximates the filtering distribution $p(\mathbf{s}_t \mid Y_t)$ with a weighted sample of particles. Compare the estimated parameters and computational cost to the linear Kalman filter.
+\end{exercise}
+
+\begin{exercise}[DSGE-VAR]
+\label{ex:ch20:23}
+Following \citet{DelNegroSchorfheide2004}, combine the DSGE prior with a VAR likelihood:
+\[
+p(\theta, \Phi \mid Y_T) \propto p(Y_T \mid \Phi) \cdot p(\Phi \mid \theta, \lambda) \cdot p(\theta),
+\]
+where $\Phi$ are VAR coefficients and $\lambda$ controls the weight on the DSGE prior. Estimate $(\theta, \Phi, \lambda)$ jointly. Does the DSGE-VAR forecast better than the pure DSGE or pure VAR?
+\end{exercise}
+
+\begin{exercise}[Log-linearized equilibrium system]
+\label{ex:ch20:24}
+Starting from Section~\ref{sec:dsge-system}, (a) solve for the deterministic steady state $(\bar i,\bar n,\bar w)$; (b) log-linearize the Euler equation \eqref{eq:dsge-euler} to obtain \eqref{eq:dsge-lin-euler}; (c) derive \eqref{eq:dsge-firm-foc} from the firm objective \eqref{eq:dsge-firm-objective}, then use Exercise~\ref{ex:ch22:05} for the log-linearized price aggregation \eqref{eq:dsge-price-aggregation}, the reset-price relation $\xi_p\pi_t=(1-\xi_p)q_t$, and the NKPC slope; (d) derive real marginal cost and the inflation-equation coefficients; (e) rescale the Taylor rule \eqref{eq:dsge-taylor-rule}, collect the system \eqref{eq:dsge-system-is}--\eqref{eq:dsge-system-tech}, and write its state and control equations \eqref{eq:dsge-solution-state}--\eqref{eq:dsge-solution-control}.
+\end{exercise}
+
+\chapteranswers{20}

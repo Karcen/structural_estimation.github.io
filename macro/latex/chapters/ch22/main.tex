@@ -1,0 +1,271 @@
+\chapter{Stationary distributions and aggregate transitions}\label{ch:22}\chaptercode{22}
+
+\lettrine[lines=2]{A}{ household} selects tomorrow's assets taking today's wage and interest rate as given, yet by the following period different households have carried different asset choices through distinct earnings realizations. How the population settles across those states determines aggregate capital, consumption, tax revenue, and welfare weights—so evaluating any policy reform requires tracking both the immediate change in saving rules and the subsequent movement of households across the wealth distribution.
+
+\begin{learningobjectives}
+Build a mass-preserving distribution operator from household policies; characterize stationarity and convergence; differentiate an invariant distribution with its normalization; solve anticipated policy transitions by backward and forward recursion; and evaluate welfare using a common initial population.
+\end{learningobjectives}
+
+\section{Population transport and moment preservation}
+A saving policy gives the household's choice at each state, and the distribution gives the population weight of that choice. Together they determine aggregate saving and consumption. During a transition it records accumulated histories: a household's current wealth reflects past earnings and saving decisions, so a policy change can alter consumption long before the wealth distribution reaches its new stationary shape.
+
+Given household saving policies and earnings transitions, distribution methods transport population mass into aggregate asset demand \citep{Young2010}. This chapter constructs that operator and uses it for stationarity and reform dynamics. A transfer changes consumption and saving at the announcement; later distributions and prices reflect those choices.
+
+The stationary calculation and the transition calculation answer different policy questions. Comparing two steady states gives a long-run comparison for two different populations of wealth positions. A reform announced today affects the people who hold today's assets, including those who lose during the adjustment. Evaluating them requires the entire transition and an explicit initial distribution.
+
+
+Let assets lie on nodes $a_1<\cdots<a_N$ and earnings take values $e_1,\ldots,e_J$. At current state $(a_i,e_j)$, the household chooses $g(a_i,e_j)$. The earnings process has row transition probabilities $P_{jk}$. If chosen assets lie between adjacent nodes, $a_\ell\leq g\leq a_{\ell+1}$, distribute next-period mass using weights
+\begin{equation}\label{eq:22-lottery}
+\omega=\frac{a_{\ell+1}-g}{a_{\ell+1}-a_\ell},\qquad
+1-\omega=\frac{g-a_\ell}{a_{\ell+1}-a_\ell}.
+\end{equation}
+The row transition matrix $Q$ sends current-state mass to $(a_\ell,e_k)$ with probability $\omega P_{jk}$ and to $(a_{\ell+1},e_k)$ with probability $(1-\omega)P_{jk}$. Every row sums to one and every element is nonnegative.
+
+These interpolation weights preserve the first asset moment conditional on the current state: $\omega a_\ell+(1-\omega)a_{\ell+1}=g$. The finite-grid operator assigns next assets to two nodes and therefore introduces artificial dispersion around the deterministic chosen asset. Preserving aggregate assets fixes the first moment. The altered dispersion changes nonlinear statistics. Refining the distribution grid can matter for a constrained share, a Gini coefficient, or a nonlinear tax base more than for the asset mean.
+
+Store the distribution as a column vector $d$. Then
+\begin{equation}\label{eq:22-forward}
+d_{t+1}=Q_t^{\mathsf T}d_t,\qquad \boldsymbol 1^{\mathsf T}d_t=1.
+\end{equation}
+A common programming error uses $Qd$ with a row-stochastic matrix; total mass then need not be preserved. Check normalization after every forward step and trace any failure to its transition or state-ordering source. Renormalization can hide a missing destination, clipped asset choice, or mismatch between state ordering in the policy and distribution arrays.
+
+
+The lottery construction preserves a specific moment and changes others in a known way. Let adjacent asset nodes be $\ell<h$ and let the exact choice be $g\in[\ell,h]$. The high-node probability is $p=\frac{g-\ell}{h-\ell}$, and the low-node probability is $1-p$. Its mean is $(1-p)\ell+ph=g$. Its conditional variance is
+\begin{equation}\label{eq:22-rev-lottery-variance}
+ (1-p)(\ell-g)^2+p(h-g)^2=(g-\ell)(h-g).
+\end{equation}
+Substitute $p$ into the two squared-distance terms, factor $(g-\ell)(h-g)$, and use $(g-\ell)+(h-g)=h-\ell$ to obtain the equality. The variance is zero at either endpoint and at most $\frac{(h-\ell)^2}{4}$ within the interval. This gives an exact measure of the artificial dispersion introduced by that row of the discretization.
+
+For a convex function $\psi$, Jensen's inequality gives $(1-p)\psi(\ell)+p\psi(h)\geq\psi(g)$. Thus the lottery weakly raises a convex asset statistic conditional on the current state. If $\psi$ is twice differentiable and $|\psi''|\leq M$ on the interval, Taylor expansion around $g$ makes the first-order term cancel by mean preservation and bounds the absolute interpolation error by $\frac M2(g-\ell)(h-g)$. The bound is at most $\frac{M(h-\ell)^2}{8}$. A fine grid near economically important curvature can therefore improve a nonlinear statistic without a large change in the asset mean.
+
+Combining the asset lottery with earnings requires the earnings transition conditional on the current state and any action affecting mobility. In the benchmark, the earnings transition depends only on current earnings and is independent of the interpolation lottery. A row assigns the product of its asset weight and $P_{jk}$ to each destination. For earnings mobility that depends on chosen assets or employment choices, the action-specific conditional matrix gives the destination earnings probabilities. A product of unconditional probabilities would erase the dependence that the economic model introduced.
+
+The matrix orientation follows from origin and destination labels. The entry $Q_{ij}$ is the probability of destination $j$ given origin $i$. If current mass is a column $d$, destination $j$ receives $\sum_iQ_{ij}d_i$, which is component $j$ of $Q^{\mathsf T}d$. Summing destinations gives $\sum_i d_i\sum_jQ_{ij}=\sum_id_i$. Nonnegative entries preserve nonnegative mass. These algebraic properties can be tested on a single origin state before applying the operator to a large population.
+
+State ordering is part of the numerical definition. One layout stacks all asset nodes for the low earnings state, followed by all nodes for the high state. Another alternates earnings states at each asset node. Either layout is valid if policies, probabilities, value vectors, and aggregate weights use the same order. A wrong permutation preserves row sums and changes the states receiving those probabilities. A single-state transition test and a first-asset-moment test identify whether the intended destinations received that probability.
+
+Before assigning a chosen asset to distribution nodes, check that the policy lies within the grid. An above-grid choice moved to the endpoint changes intended saving and can accumulate artificial top-node mass. Expand the domain and compare desired choices, endpoint mass, and aggregates. Record the economic borrowing bound separately from the numerical ceiling. Stationarity and unit mass then describe the policy actually being approximated.
+
+
+\section{Stationarity, mixing, and residual certificates}
+An invariant distribution solves
+\begin{equation}\label{eq:22-stationary}
+(I-Q^{\mathsf T})d=0,\qquad
+\boldsymbol 1^{\mathsf T}d=1,\qquad d\geq0.
+\end{equation}
+For a finite irreducible chain there is one invariant distribution. Aperiodicity also ensures convergence from any initial distribution. A chain with one closed recurrent class and transient states also has a unique invariant distribution. Policy-induced chains often contain unreachable asset regions, so demanding irreducibility of every grid node is unnecessarily strong. With multiple closed classes, the stationary outcome can depend on the initial population.
+
+Forward iteration repeatedly applies $Q^{\mathsf T}$. It is easy to implement and works well when mixing is fast. When an eigenvalue other than the unit eigenvalue is close to one, convergence can be slow. An alternative solves the normalized linear system. If $u$ is any probability vector and the invariant distribution is unique, then
+\begin{equation}\label{eq:22-normalized}
+[I-Q^{\mathsf T}+u\boldsymbol 1^{\mathsf T}]d=u.
+\end{equation}
+Premultiplication by $\boldsymbol 1^{\mathsf T}$ enforces normalization, leaving the stationarity equation. A sparse solver avoids materializing a dense transition matrix for a large asset grid.
+
+For the fixed discretized chain, hold its policy and asset grid constant and assume that the distribution operator contracts zero-mass vectors in a norm with factor $\rho<1$. Its invariant-distribution error then satisfies
+\begin{equation}\label{eq:22-errorbound}
+\|\widehat d-d^*\|\leq
+\frac{\|Q^{\mathsf T}\widehat d-\widehat d\|}{1-\rho}.
+\end{equation}
+The proof writes the error as a residual plus a contracted error and rearranges. A small residual can correspond to a larger distribution error when mixing is slow. If contraction holds only after several steps, apply the argument to that power of the operator. Policy and grid refinements evaluate the separate approximation of this fixed chain to the economic model.
+
+
+For a unique invariant direction, set $A=I-Q^{\mathsf T}$ and choose probability vector $u$. If $d$ solves $(A+u\boldsymbol1^{\mathsf T})d=u$, premultiplication by $\boldsymbol1^{\mathsf T}$ uses $Q\boldsymbol1=\boldsymbol1$ to eliminate $\boldsymbol1^{\mathsf T}A$ and obtain $\boldsymbol1^{\mathsf T}d=1$. Substituting back yields $Ad=0$. Conversely, normalized invariance solves the square system. A homogeneous solution has zero mass and lies in the unique invariant direction, so it vanishes. These steps establish nonsingularity of the normalized stationary system.
+
+An explicit contraction coefficient supplies a distribution-error certificate in the total-variation metric. For a row-stochastic finite matrix, define
+\[
+ \delta(Q)=\frac12\max_{i,j}\sum_k|Q_{ik}-Q_{jk}|.
+\]
+The coefficient $\delta(Q)$ measures the largest total-variation distance between two rows. For probability vectors $d,e$, the transition satisfies $\|Q^{\mathsf T}(d-e)\|_1\leq\delta(Q)\|d-e\|_1$. One way to see the bound is to decompose a zero-mass vector into positive and negative parts with equal total mass, normalize those parts into probability vectors, and compare their row mixtures. The distance between any two row mixtures is bounded by the largest pairwise row distance. If $\delta(Q)<1$, the invariant iteration contracts and the residual certificate in \eqref{eq:22-errorbound} holds with that coefficient.
+
+A chain with a one-step coefficient equal to one can mix after several steps if a power of its transition has overlapping destination probabilities. Some origins may have disjoint one-period destination support. A power $Q^m$ can have overlapping support and coefficient below one. Applying the residual bound to that power gives $\|\widehat d-d^*\|_1\leq\frac{\|(Q^{\mathsf T})^m\widehat d-\widehat d\|_1}{1-\delta(Q^m)}$. This check separates a missing one-step overlap from a genuine lack of mixing. In a large grid, computing the exact worst-row coefficient can be costly, so the bound should be reported only when its claimed coefficient has actually been established.
+
+A two-state chain makes the distinction between uniqueness and convergence explicit. Its nonunit eigenvalue is $\lambda_2=1-p-q$. For $0<p,q<1$, its absolute value is below one, so deviations from the invariant population decay geometrically. At $p=q=1$, the invariant mass is unique and deviations alternate with eigenvalue minus one. At $p=q=0$, every distribution is invariant. These cases are exact finite-state classifications and give useful unit tests for a stationary routine's interpretation of its stopping criterion.
+
+For the same stationary operator, solve the sparse system and iterate a population forward. Check each result's stationarity, mass, and signs before comparing them. Tiny negative entries are assessed against tolerance and conditioning; substantial negative mass identifies an invalid probability solution. If clipping and renormalization are applied, evaluate stationarity again for that changed vector. Agreement then provides an independent numerical check of the invariant population.
+
+
+\section{Distributional statistics and comparative statics}
+Aggregate assets are $K=\sum_{ij}a_i d_{ij}$ and aggregate consumption is $C=\sum_{ij}c_{ij}d_{ij}$. Means require normalized masses; conditional moments require renormalizing within the conditioning group. A constrained share counts households whose current saving choice equals the borrowing limit. The two groups can differ when an earnings realization induces an exit from the limit.
+
+For a smooth parameter $\vartheta$, take a differentiable transition matrix with a locally unique invariant direction. Differentiate stationarity:
+\begin{equation}\label{eq:22-stationaryderivative}
+(I-Q^{\mathsf T})d_\vartheta
+=Q_\vartheta^{\mathsf T}d,\qquad
+\boldsymbol 1^{\mathsf T}d_\vartheta=0.
+\end{equation}
+The unnormalized matrix is singular because distributions sum to one. The derivative belongs to the zero-mass subspace, and its right side has zero total mass because transition rows always sum to one. Replacing one equation by the zero-sum restriction, or using the normalized system, yields the derivative on that normalized subspace.
+
+For consumption,
+\begin{equation}\label{eq:22-momentderivative}
+C_\vartheta=\sum_{ij}(c_\vartheta)_{ij}d_{ij}
++\sum_{ij}c_{ij}(d_\vartheta)_{ij}.
+\end{equation}
+The first term changes behavior at fixed population weights. The second changes the weights. At equilibrium there is a further price response unless prices were included in $\vartheta$'s effect on policies and transitions. Holding the interest rate fixed defines a household-block derivative. Solving market clearing adds the equilibrium price derivative.
+
+At an economic borrowing threshold, a change of regime can create a meaningful policy kink. At an interior distribution-grid node, changing lottery cells can create a numerical kink. Compare directional derivatives under grid refinement with the underlying constraint conditions. This locates whether a threshold belongs to household opportunities or to the finite representation of population transport.
+
+
+Two economies can share an invariant wealth distribution and differ in household mobility through those states. In the two-state example, multiplying both transition probabilities by the same factor preserves the ratio $\frac pq$ and stationary shares. The common factor changes the second eigenvalue and wealth-position durations. A policy that helps currently low-wealth households can have different transition and welfare effects in those economies.
+
+This distinction matters empirically. Repeated cross sections measure dated distributions. A panel follows the same households and supplies observations on individual transitions. A panel can reveal mobility, subject to attrition and measurement error. Noisy wealth reports can exaggerate movement between quantiles; selective attrition can remove precisely the households with unstable earnings or debt. A structural estimate using wealth mobility therefore needs an observation process as well as an economic transition.
+
+Aggregate convergence can also conceal heterogeneous persistence. Let a distribution perturbation be an eigenvector of the linearized transition with eigenvalue close to one. If its asset-weighted sum is zero, mean capital barely changes along that direction. The perturbation can also change the mass near a borrowing constraint, the tax base, or marginal-utility-weighted consumption. Checking only the capital path can therefore miss a slowly adjusting component important for welfare or another policy.
+
+A practical refinement compares several projections of the distribution: the asset mean, the share choosing the borrowing limit, a lower-tail consumption statistic, and a distance between current and terminal masses. Each is chosen for an economic reason. A global distance weights all included states according to its norm. An aggregate moment projects the distribution onto one outcome. Comparing several policy-relevant projections reveals the composition that either individual statistic can miss. The numerical question is whether unresolved distributional directions change the claimed policy outcome.
+
+For an announced reform, retain the date-zero grouping of households when reporting heterogeneous effects. Subsequent membership in a low-wealth group is itself endogenous. Comparing different people before and after a reform can make a compositional change look like an improvement for the original poor. Fixed initial groups and state-contingent values allow the researcher to distinguish that change from the fortunes of the people initially exposed to the policy.
+
+
+A stationary derivative can be computed on the normalized subspace. Suppose $Q(\vartheta)$ is differentiable, the invariant distribution is unique locally, and the normalized system remains nonsingular. Differentiating $d=Q^{\mathsf T}d$ gives $(I-Q^{\mathsf T})d_\vartheta=Q_\vartheta^{\mathsf T}d$. Differentiating total mass gives $\boldsymbol1^{\mathsf T}d_\vartheta=0$. Add $u\boldsymbol1^{\mathsf T}d_\vartheta=0$ to the left and solve
+\begin{equation}\label{eq:22-rev-normalized-derivative}
+ d_\vartheta=(I-Q^{\mathsf T}+u\boldsymbol1^{\mathsf T})^{-1}
+ Q_\vartheta^{\mathsf T}d.
+\end{equation}
+The row sums of $Q_\vartheta$ are zero because transition probabilities sum to one at every parameter, making the right-hand side a zero-mass forcing term.
+
+The same system gives an exact comparison between two discrete stationary laws. Let $d_0$ be invariant for $Q_0$ and $d_1$ for $Q_1$, each normalized, and let the normalized $Q_1$ system be nonsingular. Subtracting stationarity yields $(I-Q_1^{\mathsf T})(d_1-d_0)=(Q_1^{\mathsf T}-Q_0^{\mathsf T})d_0$. Since the difference has zero mass, the normalized inverse maps this forcing into $d_1-d_0$. A slowly mixing matrix can amplify a small policy-induced change in transition rows into a material stationary redistribution. The conditioning of this inverse is therefore economically relevant for a comparative static.
+
+An aggregate statistic also has a policy and a weight response. For two finite allocations $(c_0,d_0)$ and $(c_1,d_1)$,
+\[
+ C_1-C_0=(c_1-c_0)^{\mathsf T}d_0
+ +c_0^{\mathsf T}(d_1-d_0)
+ +(c_1-c_0)^{\mathsf T}(d_1-d_0).
+\]
+The first term changes behavior at baseline weights; the second changes weights at the baseline policy; the third is their interaction. Dropping the last term is a local first-order approximation. A symmetric finite decomposition assigns half the interaction to each of the two margins. Equal splitting preserves exact adding up and gives each component its behavioral or distributional interpretation.
+
+Inequality statistics need their own domain. For nonnegative asset levels with positive mean $K$ and normalized masses, the finite Gini coefficient is $\frac1{2K}\sum_{i,j}d_id_j|a_i-a_j|$. The numerator averages the absolute difference between two independently drawn households and the denominator scales by twice mean assets. If assets can be negative, the interpretation and possible range need separate discussion; the usual zero-to-one bound no longer follows from nonnegativity. A computed Gini should therefore accompany its asset concept and any treatment of negative positions.
+
+Define the constrained share from the saving policy as $\sum_id_i\boldsymbol1\{g_i=\underline a\}$ under an exact or stated numerical boundary rule. A household at the lowest current node can save above the boundary after a high earnings realization. A household at a higher current node can run down assets and choose the boundary. The state mass at the lowest node and the share choosing the limit consequently measure different objects. Their distinction matters for transfer responses and for validation of grid resolution near the policy kink.
+
+At fixed policies, let $Q^{\mathsf T}v=\lambda v$ with $\boldsymbol1^{\mathsf T}v=0$. An initial mass change along $v$ evolves as $\lambda^tv$, contributing $a^{\mathsf T}v\lambda^t$ to capital and $c^{\mathsf T}v\lambda^t$ to consumption. With $a^{\mathsf T}v=0$ and $c^{\mathsf T}v\ne0$, capital is unchanged while consumption moves. The slow mode therefore matters according to its loading on the reported statistic.
+
+
+\section{Announced reforms and equilibrium transition paths}
+For continuous-time transitions, \citet{AchdouEtAl2022} solve the forward population equation together with backward household equations.
+
+Suppose the economy begins in a stationary equilibrium with distribution $d_0$ and capital $K_0$. At date zero a permanent tax or technology reform is unexpectedly announced and then follows a known path. The announced aggregate path is known throughout the experiment. Idiosyncratic earnings continue to follow their stochastic transition. Households know future prices when choosing saving, and take those prices as given individually.
+
+Capital is inherited at date zero. During $t$, prices depend on $K_t$, current technology, and labor. After observing $e_t$ and the announcement, households choose consumption and $a_{t+1}$. Equation~\eqref{eq:22-forward} transports their choices into tomorrow's population. Goods, labor, assets, and the public budget then close the dated economy. A tax reform specifies the transfer, tax, or debt adjustment that finances it.
+
+The computational solution uses backward household recursion and forward distribution recursion. First solve the new stationary equilibrium and its continuation value. Choose a long terminal date and guess the intervening capital or price path, keeping initial capital fixed. Given the guessed prices and the terminal continuation, solve household policies backward. Starting from the same $d_0$, propagate distributions forward and compute implied capital. Update the trial path until asset-market residuals are small at every interior date.
+
+One implementation uses damped time-path iteration; another solves the stacked residual with a Newton or quasi-Newton method. Both solve the same economic equations if terminal conditions agree. A path update that changes $K_0$ erases the initial distributional inheritance. A forward pass that uses the stationary distribution at every date erases transition dynamics.
+
+
+For a steady-state terminal continuation, require the end-of-horizon population and policies to be close to that environment. Extend the horizon and inspect changes in early consumption, investment, and welfare. Check the terminal distribution and household policies together with capital to assess the continuation approximation.
+
+Slow wealth adjustment can require a longer continuation tail than output. A near-unit eigenvalue of the distribution operator describes a slowly decaying composition effect. Aggregate capital can converge faster if that direction has little loading on the asset mean. Its welfare and inequality loadings determine the contribution to those reports. Save at least one distributional distance alongside aggregate path residuals, and compare policies near the borrowing constraint as well as mean capital.
+
+Resource accounting provides a separate check. In the simplest production economy, $C_t+K_{t+1}-(1-\delta)K_t=Y_t$. With government purchases add $G_t$; with adjustment costs add their resource use. Transfers change individual budgets and cancel from consolidated goods use when payer and recipient accounts are combined. The period-by-period resource residual helps locate a wrong return convention or a missing fiscal term that asset-market clearing alone can miss.
+
+Transition convergence also depends on the update direction. Increasing guessed capital changes wages and returns and can alter saving at many future dates. A fixed damping factor that works in one calibration may oscillate after a tax change. Reducing damping, using a line search on residual norms, or applying sequence-space derivatives can improve computation. None substitutes for checking the original nonlinear equilibrium after convergence.
+
+
+The backward and forward passes solve different conditional objects. At a guessed price path, the backward pass finds optimal consumption and saving for every household state and date using the terminal continuation. The forward pass holds those rules fixed and moves the original mass through the induced transitions. Their output is desired aggregate assets at the next dates. Equilibrium requires those assets to equal the trial productive capital or the specified supply of financial claims, with fiscal terms included.
+
+The market residual should be indexed by the asset date. At date $t$, policy $g_t$ chooses $a_{t+1}$. Integrating it against $d_t$ gives next assets, and propagating $d_{t+1}=Q_t^{\mathsf T}d_t$ gives the same asset mean under first-moment-preserving transport. Compare both with $K_{t+1}$ in a one-asset closed production economy. The date-zero mean $K_0$ comes from $d_0$ and is fixed. A residual comparing date-$t$ desired next assets with $K_t$ shifts the market by one period and solves a different transition.
+
+A full transition also carries a resource restriction that is implied by correctly aggregated individual and public budgets under market clearing. Reconstructing it supplies an independent diagnostic. Reconstruct $C_t$, investment $K_{t+1}-(1-\delta)K_t$, purchases, and any adjustment costs in their original goods units. Their sum should equal output. A transfer affects which household consumes and cancels in total private-public resources. An interest payment on government debt similarly cancels after the payer's financing is included. The budget check assesses the return convention independently of the numerical asset-clearing residual.
+
+For the companion's partial-equilibrium experiment, keep the original stationary population and fixed wages, and impose the return path. Solve household choices backward and transport mass forward to obtain desired assets. Chapter~\ref{ch:24} adds a linear capital-market closure. A nonlinear reform also solves firm prices and fiscal rules with these household and distribution equations at every date.
+
+
+\section{Transition welfare for the original population}
+Let $V^{\mathrm{reform}}_0(a,e)$ be the value under the announcement and its transition, and let $V^{\mathrm{base}}(a,e)$ be the value of remaining in the original stationary economy. Compare both at the original states and weights $d_0$. Averaging the reform value over its new stationary distribution evaluates a population reweighted to the reform's long-run wealth positions.
+
+
+For log utility and a stated baseline, scale consumption by $1+\lambda>0$ while fixing the other baseline utility terms. Each date adds $\log(1+\lambda)$, and the discounted sum is $\frac{\log(1+\lambda)}{1-\beta}$. Equating that addition to the reform value gain gives equation~\eqref{eq:22-cev}. If only private consumption is scaled inside a CES aggregate, solve its equivalent directly under that utility function. The scaling definition determines the compensation being reported.
+
+For logarithmic consumption utility with other utility terms held fixed under proportional consumption scaling, the state-specific consumption-equivalent gain $\lambda(a,e)$ solves
+\begin{equation}\label{eq:22-cev}
+\lambda(a,e)=\exp\{(1-\beta)[V^{\mathrm{reform}}_0(a,e)-V^{\mathrm{base}}(a,e)]\}-1.
+\end{equation}
+It scales the entire baseline consumption stream at that initial state. For a value difference including changed leisure or public-service utility, define which utility components the proportional consumption experiment scales. The value comparison then uses that scaling rule and all policy-induced utility changes. For nonlogarithmic preferences, derive the equivalent from the corresponding utility scaling equation.
+
+Averaging state-specific percentage equivalents differs from converting the average value difference into one common consumption equivalent because exponentiation is nonlinear. State which statistic is reported. Grouping households by initial liquid wealth gives a fixed comparison; grouping by final wealth can mix policy-induced movements with welfare differences. A utilitarian average reports gains under its stated population weights. State-specific gains assess which modeled households benefit; a Pareto comparison checks every member of that population.
+
+For pure CRRA consumption utility $u(c)=\frac{c^{1-\sigma}}{1-\sigma}$ with $\sigma\ne1$, multiplying a positive consumption path by $1+\lambda$ multiplies its expected value by $(1+\lambda)^{1-\sigma}$. If both values refer only to that utility and their ratio is positive, the state-specific equivalent is $(\frac{V_1}{V_0})^{\frac1{1-\sigma}}-1$. Apply the formula to the consumption-dependent value component with any normalization constant handled consistently. An added constant shifts the raw values and leaves choices unchanged. Solving the specified utility scaling equation directly gives the equivalent for other normalizations or components.
+
+A common equivalent and the mean of individual equivalents answer distinct questions. Let $\Delta V_i$ be state-specific log-utility value gains under initial weights $d_{0i}$. The common equivalent is $\exp\{(1-\beta)\sum_id_{0i}\Delta V_i\}-1$. The mean of individual equivalents is $\sum_id_{0i}[\exp\{(1-\beta)\Delta V_i\}-1]$. Convexity of the exponential makes the second weakly larger. Equality holds when the value gain is constant across all positively weighted initial states. The convexity comparison uses the fixed initial welfare weights.
+
+Following the households originally exposed to a reform requires grouping them by date-zero assets or earnings, holding membership fixed, and integrating value gains over that initial conditional distribution. By contrast, grouping by terminal assets describes who occupies each wealth position after adjustment, answering a question about a different population.
+
+
+
+\begin{example}\label{ex:22-worked}
+Consider a constructed transition matrix for low and high wealth states,
+\[
+Q=\begin{pmatrix}1-p&p\\q&1-q\end{pmatrix},\qquad 0<p,q<1.
+\]
+Stationarity implies $p d_L=q d_H$, so $d_H=\frac p{p+q}$ and $d_L=\frac q{p+q}$. For wealth levels $a_L=0$ and $a_H=2$, aggregate assets are $K=\frac{2p}{p+q}$. Holding $q$ fixed, $K_p=\frac{2q}{(p+q)^2}$.
+
+Take $p=0.1$ and $q=0.2$ before a reform, then change $p$ permanently to $0.2$. The initial high-state share is $\frac13$ and the new stationary share is $\frac12$. After the announcement,
+\[
+d_{H,t}=\frac12+\left(\frac13-\frac12\right)(0.6)^t.
+\]
+The new transition matrix acts immediately on the inherited distribution. Successive applications move that distribution gradually toward its new invariant law. Replacing it by its new invariant distribution at date zero would create an immediate asset jump absent from the actual law of motion.
+\end{example}
+
+\section{Python execution and distributional checks}
+Build $Q$ as a sparse row-stochastic matrix. Test each row sum, the probability signs, and conditional first-moment preservation. Solve for $d$ by both forward iteration and a normalized linear system. The methods should agree within their stated tolerances; the comparison is informative because their numerical failure modes differ. A mass-preserving operator with the wrong asset ordering passes row-sum tests. Its action on a single known state checks the destination mapping.
+
+At fixed wages and from the stationary initial population, announce a temporary return increase. Solve household choices backward from the continuation, then move the population forward with those choices. The companion's asset path records desired saving under that imposed price sequence. It isolates household behavior and population propagation within the stated fixed-price experiment.
+
+As an extension, solve a permanent productivity or tax change in the full Aiyagari economy. Save initial and terminal stationary objects separately, update the trial capital path, and record asset-market and resource residuals by date. Repeat with a longer horizon and a finer distribution grid. The extension uses the full equilibrium iteration described above to determine its prices and fiscal path.
+
+For interpretation, decompose the consumption change into a policy change at initial weights and the effect of changed weights. Over a finite change an interaction term remains, so use a stated ordering or symmetric attribution. Compare stationary welfare with transition welfare for households grouped by initial assets. The comparison attributes the announcement-date welfare result to the transition experienced by each original household group.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{../results/figures/wealth_distribution.pdf}
+\caption{A stationary wealth distribution in a calibrated incomplete-market economy. Grid and interpolation choices affect the numerical distribution and are checked separately from equilibrium clearing.}\label{fig:22-distribution}
+\end{figure}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{../results/figures/ha_transition.pdf}
+\caption{Calibrated partial-equilibrium household transition after an announced temporary return increase, with wages fixed. Under these imposed prices, backward household decisions and forward distribution propagation determine desired assets.}\label{fig:22-transition}
+\end{figure}
+
+
+A transition laboratory can inspect the policy-weight distinction directly. Save baseline and reform consumption rules and distributions for each date. Calculate the first policy term, the first distribution term, and their interaction using the exact finite decomposition above. Confirm their sum equals the independently computed aggregate consumption difference. The terms identify how much of the dated response comes from changed decisions at common weights and how much from the evolving population. Their numerical accuracy depends on the household grid and the distribution operator, which should be refined for the statistic at issue.
+
+For stationary sensitivity, compare the normalized-system derivative with centered differences of independently solved stationary distributions. Align states and normalization across the two solves, use steps that remain inside the same economic regime, and inspect the derivative's zero total mass. A derivative that changes sharply at an interior grid node can be a lottery-interpolation effect. Refining the grid or evaluating one-sided perturbations helps distinguish that numerical feature from a true change in constraint status.
+
+For welfare sensitivity, retain the same initial population and terminal policy and extend the horizon. Compare state-specific value gains, their common equivalent, and the distribution of gains across original groups. A slow distribution mode with a utility loading can affect welfare after its output and capital projections have become small.
+
+The reform's transport law carries changed household choices into the dated weights used by aggregate and welfare calculations. Chapter~\ref{ch:23} adds a common aggregate shock, after which tomorrow's prices depend on the population reached. Conditional on that shock, the transport law still applies. Households now have to forecast its price consequences when choosing today's saving.
+
+
+\input{chapters/ch22/teaching_figure.tex}
+
+\section{Further reading}
+\citet{Young2010} develops a distribution-based approach to simulation in heterogeneous-agent models. \citet{Reiter2009} combines distributional approximation with perturbation. \citet{BoppartKrusellMitman2018} connect deterministic transition responses to local aggregate derivatives.
+
+\section{Exercises}\label{exercises:ch22}
+\begin{exercise}\label{ex:22-1}\exercisetag{D}{1}
+A household chooses assets $g=1.3$ on the grid $\{0,1,2\}$, and next earnings are low or high with probabilities $0.4$ and $0.6$. List all nonzero next-state probabilities. Verify their sum and the conditional first asset moment. Calculate the artificial conditional asset variance.
+\end{exercise}
+\begin{exercise}\label{ex:22-2}\exercisetag{D}{2}
+For the two-state matrix in the worked example, derive the invariant distribution and its derivative with respect to $p$. Find the second eigenvalue. Explain the cases $p=q=0$ and $p=q=1$.
+\end{exercise}
+\begin{exercise}\label{ex:22-3}\exercisetag{D}{2}
+Prove the residual bound \eqref{eq:22-errorbound} under its contraction assumption. If $\rho=0.99$ and the residual norm is $10^{-7}$, give the error bound. Explain why this does not bound the error of a continuous-state economic model.
+\end{exercise}
+\begin{exercise}\label{ex:22-4}\exercisetag{I}{2}
+Two equally weighted initial household groups have log-utility value gains $0$ and $2$, with $\beta=0.95$. Compute the average of their consumption equivalents and the common consumption equivalent obtained from their average value gain. Explain the difference and specify which initial weights a transition evaluation uses.
+\end{exercise}
+
+\begin{exercise}[Lottery error for a nonlinear statistic]\label{ex:22-5}\exercisetag{D}{2}
+Let exact assets $g\in[\ell,h]$ be replaced by the mean-preserving lottery on adjacent grid nodes. Derive its variance and maximum variance over the interval. For twice differentiable $\psi$ with $|\psi''|\leq M$, bound its conditional expectation error. State the sign when $\psi$ is convex.
+\end{exercise}
+\begin{exercise}[The normalized derivative]\label{ex:22-6}\exercisetag{D}{3}
+Suppose $Q(\vartheta)$ is differentiable, row-stochastic, and has a locally unique invariant distribution with nonsingular normalized system. Derive \eqref{eq:22-rev-normalized-derivative}. Prove the forcing term has zero mass and that the derivative sums to zero. Explain why an ordinary inverse of $I-Q^{\mathsf T}$ is unavailable.
+\end{exercise}
+\begin{exercise}[A finite policy-weight decomposition]\label{ex:22-7}\exercisetag{D}{1}
+Baseline consumption is $c_0=(1,2)^{\mathsf T}$ and mass is $d_0=(0.5,0.5)^{\mathsf T}$. Reform consumption is $c_1=(1.2,2.1)^{\mathsf T}$ and mass is $d_1=(0.6,0.4)^{\mathsf T}$. Calculate the aggregate change, baseline-weight policy term, baseline-policy distribution term, and interaction. Give a symmetric two-margin attribution.
+\end{exercise}
+\begin{exercise}[A distribution mode invisible in capital]\label{ex:22-8}\exercisetag{D}{3}
+In a finite model, let a zero-mass vector $v$ satisfy $Q^{\mathsf T}v=\lambda v$, with $|\lambda|<1$, $a^{\mathsf T}v=0$, and $c^{\mathsf T}v\ne0$. An admissible initial distribution differs from the invariant mass by $\epsilon v$. Derive its capital and consumption paths at fixed policies. Calculate the cumulative discounted consumption difference for $0<\beta<1$. Explain the implication for checking transition accuracy using only capital.
+\end{exercise}
+
+\chapteranswers{22}

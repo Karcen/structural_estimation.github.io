@@ -1,0 +1,92 @@
+\section{Chapter 19: Growth, development, and business cycle accounting}\label{answers:ch19}
+\begin{referenceanswer}{19.1}
+Hicks-neutral growth is $g_Z=0.025-0.4(0.04)-0.6(0.005)=0.006$. Labor-augmenting growth is $g_A=\frac{0.006}{0.6}=0.01$. Since $\Delta\log(\frac KY)=0.04-0.025=0.015$, the capital-output contribution is $(\frac{0.4}{0.6})(0.015)=0.01$. Thus $0.025=0.01+0.005+0.01$. The direct capital contribution is $0.016$; its difference from $0.01$ reflects the different attribution convention.
+
+To retain the conventions, first write the direct per-hour equation as $\Delta\log\frac Y L=\alpha\Delta\log\frac K L+(1-\alpha)\Delta\log h+\Delta\log Z$. Insert the supplied numbers to obtain $0.025=0.4(0.04)+0.6(0.005)+\Delta\log Z$. The capital term is $0.016$ and the human-capital term is $0.003$, leaving $0.006$. Labor-augmenting productivity satisfies $Z=A^{1-\alpha}$, so its growth is $\frac{0.006}{0.6}=0.01$. The numbers are exact accounting inputs for this exercise.
+
+For the alternative decomposition, the capital-output growth is $\Delta\log\frac K Y=\Delta\log\frac K L-\Delta\log\frac Y L=0.015$. Multiplying by $\frac\alpha{1-\alpha}=\frac23$ gives $0.01$. Add human-capital growth $0.005$ and labor-augmenting growth $0.01$ to reconstruct $0.025$. The capital contribution changes from $0.016$ to $0.01$ because the second representation attributes capital accumulation associated with output growth differently. Both reconstruct the same output change under the same production function. A policy comparison additionally specifies how the intervention changes capital and the remaining equilibrium inputs.
+
+
+\end{referenceanswer}
+\begin{referenceanswer}{19.2}
+For square-integrable components and strictly positive output variance, take the covariance of $y=x_K+x_h+x_A$ with $y$. Linearity gives $\Var(y)=\Cov(x_K,y)+\Cov(x_h,y)+\Cov(x_A,y)$; dividing by the positive variance proves the formula. Expanding the variance of the sum gives $\Var(y)=\sum_q\Var(x_q)+2\sum_{q<r}\Cov(x_q,x_r)$. Therefore the pairwise covariance sum is $0.15\Var(y)$. Separate component variances miss these covariance terms. A negative covariance is possible, so even nonnegative component variances do not define independent explanatory shares.
+
+Covariance is linear for square-integrable variables, so it can be applied to the exact identity without an approximation. Let all variables be centered by their own means. The centered output is the sum of the centered components. Multiplying by centered output and taking expectations gives the covariance identity. Dividing by strictly positive output variance proves the stated adding-up result. If output variance were zero, these ratios would be undefined and no variance decomposition in these units would be available.
+
+Expanding the square of the sum of centered components yields all three squared terms and twice each of the three cross products. The supplied sum of component variances is $0.7\Var(y)$. The remaining $0.3\Var(y)$ must therefore equal twice the sum of pairwise covariances, giving $0.15\Var(y)$. Each covariance contribution to the first decomposition contains a component's own variance plus its covariances with the other two. This explains how its three contributions add to one. They are descriptions of joint variation. A negative contribution is possible when one component covaries negatively enough with output, and none of these arithmetic shares independently establishes a causal mechanism.
+
+
+\end{referenceanswer}
+\begin{referenceanswer}{19.3}
+The implied net labor wedge is
+\[
+1-\tau^L=\frac{\chi C L^{1+\varphi}}{(1-\alpha)Y}
+=\frac{2(1.2)(0.6)^2}{(\frac23)2}=0.648,
+\]
+so $\tau^L=0.352$. Substituting $L=\frac{\widetilde L}2$ into disutility gives $\widetilde\chi=\frac\chi{2^{1+\varphi}}=0.5$. Production expressed in new units also changes its productivity normalization. The wedge formula uses $\widetilde\chi\widetilde L^{1+\varphi}=\chi L^{1+\varphi}$, so the same $0.352$ results. Changing labor units with $\chi=2$ fixed changes the preference normalization and produces a spurious wedge change.
+
+The labor condition is $\chi L^\varphi C=(1-\tau^L)(1-\alpha)\frac YL$. Multiplying by $L$ isolates the power $L^{1+\varphi}$. At the stated values the numerator is $2\times1.2\times0.36=0.864$ and the denominator is $\frac23\times2=\frac43$. Their ratio is $0.648$, yielding the prototype tax-equivalent wedge $0.352$. The interpretation is conditional on the preference coefficient, curvature, capital elasticity, and measurement units given in the problem.
+
+For the unit conversion, substitute $L=\frac{\widetilde L}{2}$ into disutility $\chi\frac{L^{1+\varphi}}{1+\varphi}$. This gives $\frac{\chi}{2^{1+\varphi}}\frac{\widetilde L^{1+\varphi}}{1+\varphi}$ and therefore the transformed coefficient $0.5$. Its product with transformed labor squared is $0.5(1.2)^2=0.72$, identical to $2(0.6)^2$. Multiplication by consumption and division by the unchanged output and capital-share term thus recover the same wedge. The production coefficient must also be transformed to represent unchanged effective labor services. A change in a numerical labor unit is economically neutral only when every equation and parameter using that unit is translated consistently.
+
+
+\end{referenceanswer}
+\begin{referenceanswer}{19.4}
+The individual changes are $Q(0.1,0)=0.1$ and $Q(0,0.2)=0.2$. The joint change is $0.1+0.2+2(0.1)(0.2)=0.34$, leaving interaction $0.04$. Insertion order $a$ then $b$ assigns $(0.1,0.24)$; order $b$ then $a$ assigns $(0.14,0.2)$. Averaging assigns $0.12$ to $a$ and $0.22$ to $b$, which sum to $0.34$. This is an attribution rule for a specified mapping. A policy interpretation requires a feasible intervention mapping into $a$ and $b$ and behavioral equations that remain valid under that intervention.
+
+The interaction term in $Q(a,b)=a+b+2ab$ vanishes when either argument is zero. At $a=0.1$ and $b=0.2$, it equals $0.04$. Starting at the origin, changing $a$ first adds $0.1$; changing $b$ afterward adds $0.34-0.1=0.24$. Reversing the order adds $0.2$ for $b$ first and $0.34-0.2=0.14$ for $a$ afterward. Both paths reach the same final statistic and distribute the interaction differently.
+
+A symmetric attribution averages each factor's marginal effect across the two orders. Factor $a$ receives $\frac{0.1+0.14}{2}=0.12$ and factor $b$ receives $\frac{0.24+0.2}{2}=0.22$. The contributions sum to the joint change by construction. The averaging places half the interaction with each factor under this two-factor convention. It is a transparent accounting rule for a known mapping. Applying it to a policy requires a structural model in which the intervention can generate the proposed changes and the mapping remains valid under them. Recovered wedge paths alone supply the arguments of an experiment; they leave the policy-to-wedge relation to be explained.
+
+
+\end{referenceanswer}
+
+\begin{referenceanswer}{19.5}
+Substitution gives $K_1=(1-\delta)K_0+I_0$ and $K_2=(1-\delta)^2K_0+(1-\delta)I_0+I_1$. Inductively, multiplying the date-$t$ formula by $1-\delta$ and adding $I_t$ produces the date-$t+1$ formula, establishing \eqref{eq:19-rev-inventory} for every nonnegative integer date. Differentiate each finite term to obtain
+\[
+ K_{t,\delta}=-t(1-\delta)^{t-1}K_0
+ -\sum_{j=0}^{t-2}(t-1-j)(1-\delta)^{t-2-j}I_j.
+\]
+For $t=0$ the derivative is zero under a fixed initial stock. For positive dates the expression is nonpositive when capital and investment are nonnegative.
+
+The difference of two reconstructions obeys $e_{t+1}=(1-\delta)e_t$, so $e_t=(1-\delta)^te_0$. Hicks-neutral log productivity is $\log Z_t=\log Y_t-\alpha\log K_t-(1-\alpha)\log H_t$. At fixed investment, depreciation, true output, effective labor, and elasticity, its first-order error is $-\alpha\frac{e_t}{K_t}=-\alpha\frac{(1-\delta)^te_0}{K_t}$. An overstated initial stock understates the residual. The level-stock error decays geometrically; its relative importance also depends on the true capital path. The common investment and depreciation inputs isolate initial-stock error.
+
+To assess an initial-stock sensitivity in code, construct both capital paths with the same investment and depreciation series and compare their difference with the exact geometric formula. Then recompute the residual from each stock. Agreement with the first-order log formula is expected for a small stock perturbation; the exact log difference is $-\alpha\log(1+\frac{e_t}{K_t})$. This comparison separates the approximation in the log expansion from the exact accumulation identity.
+\end{referenceanswer}
+\begin{referenceanswer}{19.6}
+The log Hicks-neutral residual contains the same output error $\epsilon_t$ because its output coefficient is one. Its growth error is $z_t^\epsilon=\epsilon_t-\epsilon_{t-1}$. Independence and equal variance give $\Var(z_t^\epsilon)=v+v=2v$. At lag one,
+\[
+ \Cov(z_t^\epsilon,z_{t-1}^\epsilon)
+ =\Cov(\epsilon_t-\epsilon_{t-1},\epsilon_{t-1}-\epsilon_{t-2})=-v.
+\]
+All other cross terms vanish by independence. Dividing by the common variance $2v$ gives lag-one correlation $-\frac12$. Nonoverlapping differences have covariance zero. The calculation supplies a complete statistical pattern generated by measurement error alone.
+
+Measured productivity growth combines true productivity growth and this error. Its observed serial covariance therefore depends on both processes and any correlation between them. With serially independent true innovations, the measurement component can generate a negative empirical lag-one covariance. Estimating technology persistence needs a measurement model or additional observations that separate the components. Increasing the sample length estimates the covariance more precisely and does not identify its economic source by itself.
+
+Changing to labor-augmenting productivity multiplies the log residual and its growth error by $\frac1{1-\alpha}$. Its variance and covariance therefore multiply by $\frac1{(1-\alpha)^2}$, and its lag-one correlation remains $-\frac12$. This is another way to distinguish a normalization from a change in stochastic dynamics. The same measurement artifact can appear with different numerical variances under the two productivity conventions.
+\end{referenceanswer}
+\begin{referenceanswer}{19.7}
+Under an interior feasible capital choice, positive $q_t$ and consumption, and the stated terminal or transversality restriction, eliminate expenditure using $I_t=\frac{K_{t+1}-(1-\delta)K_t}{q_t}$. A marginal increase in $K_{t+1}$ reduces current consumption by $\frac1{q_t}$ and raises next consumption by $F_K(K_{t+1})+\frac{1-\delta}{q_{t+1}}$. Multiply by marginal utilities and equate discounted benefits and costs to obtain
+\[
+ \frac{u'(C_t)}{q_t}=\beta\E_t\left[u'(C_{t+1})
+ \left(F_K(K_{t+1})+\frac{1-\delta}{q_{t+1}}\right)\right].
+\]
+The equality is the resulting interior Euler condition. A constant $q$ can be normalized into capital units; a changing $q_t$ enters both dated asset prices.
+
+For balanced growth with fixed labor, the installed investment flow grows at $g_q+g_y$, giving $g_k=g_q+g_y$. Production gives $g_y=\alpha g_k+(1-\alpha)g_A$. Substitution yields $(1-\alpha)g_y=\alpha g_q+(1-\alpha)g_A$ and hence $g_y=g_A+\frac{\alpha}{1-\alpha}g_q$. The quantity ratio $\frac K Y$ grows at $g_k-g_y=g_q$. Its value ratio $\frac{p^IK}{Y}$ has growth rate $-g_q+g_k-g_y=0$, because $p^I=\frac1q$. The numeraire and the capital-service convention are part of both statements.
+
+The capital-price Euler equation can be checked at constant $q=1$. It reduces to the standard condition $u'(C_t)=\beta\E_t[u'(C_{t+1})(F_K+1-\delta)]$. At changing $q_t$, expressing an asset price in consumption units is necessary because utility is attached to consumption. Omitting either dated price changes the marginal cost or resale payoff. The balanced-growth calculation separately assumes the accumulation and production growth restrictions are satisfied throughout the constant-growth path.
+\end{referenceanswer}
+\begin{referenceanswer}{19.8}
+The allocation restriction is $w=(1-t)m$. Since $1-t>0$, all admissible pairs are
+\[
+ \{(t,\frac{w}{1-t}):0\leq t<1\}.
+\]
+At $t=0$, the factor is $w$. As $t$ approaches one, the required factor diverges. Each pair gives the same marginal condition at the observed allocation. The prototype alone therefore identifies the product and leaves a one-dimensional equivalence set for its two components.
+
+If independent records fix $t=t_0<1$, then $m=\frac w{1-t_0}$. That inversion uses the accuracy and economic coverage of the tax measure. Assessing the interpretation of $m$ requires observations implied by the proposed mechanism. A markup model predicts relationships involving prices, marginal costs, and market power. A bargaining model predicts wage and match-surplus responses and recruiting behavior. An aggregation explanation predicts patterns in household marginal utilities, earnings, and employment composition. A wage series locates the wedge. The additional mechanism-specific predictions distinguish the proposed structural explanations. Their additional restrictions turn the accounting factor into an assessable structural explanation.
+
+If independent tax records also have error, the recovered factor inherits it through the denominator. The local sensitivity is $\frac{dm}{dt}=\frac{w}{(1-t)^2}$ at fixed wedge, so inference can become sensitive when the measured tax approaches one. The derivative is conditional on the fixed wedge in the algebraic inversion. A tax intervention changes the wedge and allocation through the specified equilibrium equations.
+\end{referenceanswer}
+
+\answerexerciseslink{19}

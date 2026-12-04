@@ -1,0 +1,17 @@
+\chapter{Differentiable structural estimation}
+\label{ch:differentiable-structural}
+\chaptercode{22}
+
+\lettrine{I}{n} an illustrative BLP application with 100 products and 1000 markets, each random-coefficient update requires inverting market shares to recover mean utilities. The outer criterion depends on those recovered utilities, so repeated evaluations repeat the share calculation. Central finite differences require $2\cdot\dim(\theta)$ perturbed evaluations for one gradient; an implicit derivative can reuse the solved share system.
+
+An outer gradient must follow the recovered mean utilities through every dependence of the criterion. Household policies and stationary distributions in Chapter~\ref{chap:heterogeneous} create the same dependence. The implicit function theorem differentiates a regular solved residual; unrolled differentiation follows the finite numerical calculation. Their agreement depends on smoothness, active constraints and solution accuracy, which independent perturbed solves can assess before the gradient guides an optimizer or posterior sampler.
+
+\input{chapters/ch22/01_why_gradients.tex}
+\input{chapters/ch22/02_implicit_function.tex}
+\input{chapters/ch22/03_fixed_points.tex}
+\input{chapters/ch22/04_kkt_envelope.tex}
+\input{chapters/ch22/05_ad_unrolling.tex}
+\input{chapters/ch22/06_nonsmoothness.tex}
+\input{chapters/ch22/07_estimation_inference.tex}
+\input{chapters/ch22/08_validation.tex}
+\input{chapters/ch22/09_exercises_notes.tex}

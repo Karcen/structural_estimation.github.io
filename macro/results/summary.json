@@ -1,0 +1,371 @@
+{
+  "growth": {
+    "iterations": 405,
+    "bellman_residual": 9.669065548223443e-10,
+    "value_error_bound": 1.933813109644687e-08,
+    "interior_policy_error": 0.0016123360484305016
+  },
+  "rbc": {
+    "true_parameters": [
+      0.85,
+      0.7,
+      0.007,
+      0.01
+    ],
+    "fit": {
+      "parameters": [
+        0.8423660580114725,
+        0.6979317056921558,
+        0.007689152801975083,
+        0.009668262326606591
+      ],
+      "loglikelihood": 3895.2697186739706,
+      "success": true,
+      "starts": [
+        {
+          "success": true,
+          "loglikelihood": 3895.2697186739706,
+          "parameters": [
+            0.8423660580114725,
+            0.6979317056921558,
+            0.007689152801975083,
+            0.009668262326606591
+          ]
+        },
+        {
+          "success": true,
+          "loglikelihood": 3895.269718673947,
+          "parameters": [
+            0.842366025668561,
+            0.6979317876451757,
+            0.007689154236813768,
+            0.00966825993892845
+          ]
+        },
+        {
+          "success": true,
+          "loglikelihood": 3895.2697186738046,
+          "parameters": [
+            0.842366047164599,
+            0.6979319674756174,
+            0.007689154942127185,
+            0.009668271343366001
+          ]
+        }
+      ]
+    },
+    "spectral_radius": 0.95092032989852,
+    "coefficient_residual": 1.3877787807814457e-17,
+    "periods": 240,
+    "seed": 20261107,
+    "measurement_sd": 0.0015
+  },
+  "kalman": {
+    "periods": 120,
+    "missing_observations": 5,
+    "seed": 82,
+    "loglikelihood": -28.012328516627658,
+    "filter_rmse": 0.12921751897617428,
+    "smooth_rmse": 0.10678291714184159
+  },
+  "posterior": {
+    "diagnostics": [
+      {
+        "rhat": 1.0035965524127943,
+        "bulk_ess": 1414.5748688580763,
+        "mean": 0.7769473005316393,
+        "sd": 0.040071356248715
+      },
+      {
+        "rhat": 1.0027503471786123,
+        "bulk_ess": 2371.61298273906,
+        "mean": 0.02878367614979619,
+        "sd": 0.0013450013922839455
+      }
+    ],
+    "acceptance": [
+      0.294,
+      0.292,
+      0.28225,
+      0.32725
+    ],
+    "quantiles": [
+      [
+        0.6988754721333337,
+        0.026270343271025887
+      ],
+      [
+        0.7771260290265379,
+        0.028714476085915326
+      ],
+      [
+        0.8549313460366071,
+        0.03156801538235397
+      ]
+    ],
+    "true_parameters": [
+      0.8,
+      0.03
+    ],
+    "data_seed": 37,
+    "mcmc_seed": 71,
+    "warmup_per_chain": 1500,
+    "draws_per_chain": 4000
+  },
+  "particles": {
+    "exact_loglikelihood": -29.07223994980596,
+    "replicate_loglikelihood_mean": -29.129673172679063,
+    "replicate_loglikelihood_sd": 0.19357587573963808,
+    "mean_state_discrepancy": 0.0032508245485673368
+  },
+  "observed_gdp": {
+    "rho_z": 0.9676977215254012,
+    "sd_z": 0.003686302067178698,
+    "success": true,
+    "train_mean_log_growth": 0.00791649278630987,
+    "training_observations": 68,
+    "holdout_observations": 24,
+    "rbc_training_loglikelihood": 260.4981743274072,
+    "rbc_holdout_logscore": 97.94514939766202,
+    "ar_holdout_logscore": 98.5041003898238,
+    "rbc_holdout_rmse": 0.0037082244656188273,
+    "ar_holdout_rmse": 0.003595408263043997,
+    "ar_intercept": 0.006067625331986137,
+    "ar_slope": 0.22806682436490308,
+    "holdout_start_index": 68
+  },
+  "nk": {
+    "residual": 1.0842021724855044e-19,
+    "determinacy_margin": 0.051250000000000004
+  },
+  "fiscal": {
+    "residual": 1.501773150817178e-15,
+    "finite_horizon_utility_gain": 0.9684965076766832,
+    "total_purchases": 0.2942454610015318,
+    "old_investment_share": 0.2,
+    "new_investment_share": 0.4
+  },
+  "japan": {
+    "transition_residual": 5.845600837452627e-15,
+    "mass_error": 1.2212453270876722e-15
+  },
+  "matching": {
+    "tightness": 0.7923062929471718,
+    "finding_rate": 0.2670347662107791,
+    "unemployment": 0.08560624587401348,
+    "wage": 0.948076573236793,
+    "residual": 0.0
+  },
+  "aiyagari": {
+    "capital": 6.943478835001337,
+    "net_return": 0.024158123358247713,
+    "wage": 1.2857239556114692,
+    "market_residual": -2.589599645830276e-10,
+    "distribution_residual": 9.709594239737385e-13,
+    "gini": 0.4133676904671776,
+    "top_grid_mass": 0.0,
+    "interior_euler_error": 0.00012026905899853446,
+    "asset_points": 220,
+    "asset_max": 70.0,
+    "transition_mass_error": 2.220446049250313e-14
+  },
+  "ks": {
+    "coefficients_used": [
+      [
+        0.1419209677490273,
+        0.925747808376606
+      ],
+      [
+        0.1496126199012747,
+        0.9239720850481428
+      ]
+    ],
+    "fitted_coefficients": [
+      [
+        0.1420190109623943,
+        0.9256861471709209
+      ],
+      [
+        0.14979449871523692,
+        0.9238899460041675
+      ]
+    ],
+    "r_squared": [
+      0.9999989346052173,
+      0.9999990032488753
+    ],
+    "max_log_forecast_error": [
+      4.9442894578533014e-05,
+      5.450430660025596e-05
+    ],
+    "max_fitted_log_residual": [
+      2.8861009613967425e-05,
+      3.019991508201869e-05
+    ],
+    "max_log_forecast_error_all": [
+      8.598909363333185e-05,
+      5.450430660025596e-05
+    ],
+    "household_policy_change": 1.9862257971681174e-07,
+    "mass_error": 4.707345624410664e-14,
+    "iterations": 10,
+    "coefficient_change": 0.00018187881396222738,
+    "coefficient_tolerance": 0.0003,
+    "converged": true,
+    "trace": [
+      {
+        "iteration": 1,
+        "coefficient_change": 0.07483887076551773,
+        "max_log_forecast_error": 0.003762709216120097
+      },
+      {
+        "iteration": 2,
+        "coefficient_change": 0.03692512295433545,
+        "max_log_forecast_error": 0.002078106125720902
+      },
+      {
+        "iteration": 3,
+        "coefficient_change": 0.01890210675669618,
+        "max_log_forecast_error": 0.0011858929837809118
+      },
+      {
+        "iteration": 4,
+        "coefficient_change": 0.009797580204133183,
+        "max_log_forecast_error": 0.0006907511321259108
+      },
+      {
+        "iteration": 5,
+        "coefficient_change": 0.005094615623656817,
+        "max_log_forecast_error": 0.00041018946513604604
+      },
+      {
+        "iteration": 6,
+        "coefficient_change": 0.002645666025334781,
+        "max_log_forecast_error": 0.00024950364330300623
+      },
+      {
+        "iteration": 7,
+        "coefficient_change": 0.0013685495883537235,
+        "max_log_forecast_error": 0.0001569386035060738
+      },
+      {
+        "iteration": 8,
+        "coefficient_change": 0.0007038372948113825,
+        "max_log_forecast_error": 0.00010343922062383548
+      },
+      {
+        "iteration": 9,
+        "coefficient_change": 0.000359290222475106,
+        "max_log_forecast_error": 7.246026622831359e-05
+      },
+      {
+        "iteration": 10,
+        "coefficient_change": 0.00018187881396222738,
+        "max_log_forecast_error": 5.450430660025596e-05
+      }
+    ]
+  },
+  "ssj": {
+    "closure_residual": 2.0816681711721685e-17,
+    "condition_number": 1.8868760149593375,
+    "step": 0.0001
+  },
+  "firms": {
+    "wage": 0.5554276315456163,
+    "entry_mass": 0.062041477586803125,
+    "free_entry_residual": 3.8058445284150366e-13,
+    "labor_market_residual": 0.0,
+    "bellman_residual": 7.561951065326866e-12
+  },
+  "sensitivity": {
+    "exact_derivative": 29.908988664262097,
+    "minimum_relative_error": 4.629185923477053e-12
+  },
+  "policy_uncertainty": {
+    "draws": 1000,
+    "selection_seed": 321,
+    "phi_1_5_interval": [
+      -0.9620162811481999,
+      -0.6487645591126767,
+      -0.4715677032168919
+    ],
+    "phi_2_0_interval": [
+      -0.6495685255557961,
+      -0.489861996879236,
+      -0.381593994497918
+    ]
+  },
+  "rbc_bayes": {
+    "periods": 120,
+    "data_seed": 11107,
+    "parameter_order": [
+      "rho_z",
+      "rho_g",
+      "sd_z",
+      "sd_g"
+    ],
+    "diagnostics": [
+      {
+        "rhat": 1.0073580314554533,
+        "bulk_ess": 1061.6490631771987,
+        "mean": 0.8548296674241064,
+        "sd": 0.006167587560918029
+      },
+      {
+        "rhat": 1.0041404905306657,
+        "bulk_ess": 1031.4420378570137,
+        "mean": 0.7558302929502208,
+        "sd": 0.03546234079879583
+      },
+      {
+        "rhat": 1.0055395784094827,
+        "bulk_ess": 1091.3998412102192,
+        "mean": 0.008059921432455302,
+        "sd": 0.0005098870301900173
+      },
+      {
+        "rhat": 1.0036234912905786,
+        "bulk_ess": 1204.0650407764458,
+        "mean": 0.009785798988576675,
+        "sd": 0.0006577127242760747
+      }
+    ],
+    "acceptance": [
+      0.3475,
+      0.32075,
+      0.29575,
+      0.27325
+    ],
+    "quantiles": [
+      [
+        0.841899684666302,
+        0.681270705058701,
+        0.007115904881146297,
+        0.008631027183091795
+      ],
+      [
+        0.8550228787985837,
+        0.7581379100381229,
+        0.008051277558701109,
+        0.009730934115196016
+      ],
+      [
+        0.8660790392702868,
+        0.8184656352053272,
+        0.009109978326523466,
+        0.01128788396199528
+      ]
+    ],
+    "true_parameters": [
+      0.85,
+      0.7,
+      0.007,
+      0.01
+    ],
+    "warmup_per_chain": 1500,
+    "draws_per_chain": 4000,
+    "prior": "Independent Beta(8,2) persistence conditioned on (0,.995); normal log scales with SD .5 and centers log(.007),log(.01), conditioned on [-10,-2]",
+    "maximum_rhat": 1.0073580314554533,
+    "minimum_bulk_ess": 1031.4420378570137
+  }
+}

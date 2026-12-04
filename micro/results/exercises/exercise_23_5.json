@@ -1,0 +1,48 @@
+{
+  "adaptation": "Scalar linear-Gaussian state-space model with stationary initialization. The Kalman filter supplies the exact likelihood; the bootstrap particle filter supplies repeated Monte Carlo estimates at two particle counts.",
+  "exact_log_likelihood": -149.47789435319822,
+  "exercise": "23.5",
+  "parameters": {
+    "data_seed": 20260905,
+    "periods": 100,
+    "phi": 0.8,
+    "sigma_epsilon": 1.0,
+    "sigma_eta": 0.5
+  },
+  "particle_runs": {
+    "100": {
+      "jensen_gap": 1.89448859410777,
+      "log_of_mean_likelihood": -149.75866308087348,
+      "mean_effective_sample_fraction": 0.43263647364968866,
+      "mean_effective_sample_size": 43.26364736496887,
+      "mean_likelihood_ratio": 0.7552029728322275,
+      "mean_log_likelihood": -151.372382947306,
+      "particle_seeds_first_last": [
+        20261101,
+        20261200
+      ],
+      "particles": 100,
+      "repetitions": 100,
+      "sd_log_likelihood": 2.0575688578193763,
+      "se_likelihood_ratio": 0.188465192233855
+    },
+    "1000": {
+      "jensen_gap": 0.04883069795238271,
+      "log_of_mean_likelihood": -149.40195859384198,
+      "mean_effective_sample_fraction": 0.4322958028190071,
+      "mean_effective_sample_size": 432.29580281900706,
+      "mean_likelihood_ratio": 1.0788932631332355,
+      "mean_log_likelihood": -149.5267250511506,
+      "particle_seeds_first_last": [
+        20261101,
+        20261200
+      ],
+      "particles": 1000,
+      "repetitions": 100,
+      "sd_log_likelihood": 0.4993446613977546,
+      "se_likelihood_ratio": 0.05731895138534079
+    }
+  },
+  "runtime_seconds": 1.5124687920324504,
+  "seed": 20260905
+}

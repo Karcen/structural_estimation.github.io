@@ -1,0 +1,361 @@
+\chapter{Deterministic policy experiments and Japan}\label{ch:18}\chaptercode{18}
+
+\lettrine[lines=2]{A}{ prolonged} recession leaves firms holding installed capital and workers carrying accumulated employment histories. Evaluating an alternative fiscal path therefore starts from those same inherited positions and the same productivity slowdown: once households' and firms' information dates are specified, tracing saving, vacancies, and separations maps out employment under that joint fiscal and information experiment.
+
+\begin{learningobjectives}
+\begin{itemize}
+\item Explain a perfect-foresight historical counterfactual and its limits as causal evidence.
+\item Derive mass-conserving worker flows with random search and endogenous private job destruction.
+\item Trace consumption, labor, and capital taxes through household values and bargaining.
+\item Solve and validate a two-boundary policy transition with explicit financing and terminal assumptions.
+\end{itemize}
+\end{learningobjectives}
+
+\section{The historical experiment, information, and inherited states}
+
+The benchmark is \citet{EstebanPretelMengTanaka2022}, \emph{Fiscal Policy Changes and Labor Market Dynamics in Japan's Lost Decade}, \emph{Macroeconomic Dynamics}, volume 26, issue 7, pages 1691--1730. Its quarterly economy includes private production, productive public services and capital, random search, endogenous private job destruction, and consumption, labor, and capital taxes. Starting from its calibrated 1991 steady state, households and firms know the measured productivity, workable-hours, and fiscal paths through 2002. Lump-sum taxes balance each period's public budget. Solving those decisions yields the published perfect-foresight benchmark.\footnote{The lecture version uses a $5.16$ percent benchmark and 5\% tax cuts; the published version uses $5.95$ percent and 10\% proportional cuts.}
+
+The published experiments hold nonfiscal forcing paths and calibrated parameters fixed. Experiment I fixes one government-expenditure share at its initial value. Experiment II reallocates the aggregate expenditure increase to one component. Experiment III reduces one tax rate proportionally and maintains the reduced rate thereafter.
+
+Historical expenditure changes combine an instrument's transmission with the scale and timing of its realized path, whereas reallocating a fixed aggregate expansion isolates composition and tax reductions alter specific tax bases and marginal incentives. These are the published historical scenarios studied here; by contrast, the stochastic spending innovations in Chapter~\ref{ch:17} define separate policy experiments.
+
+
+
+Let $a_t$ collect aggregate productivity, workable hours, fiscal shares, and tax rates. A perfect-foresight exercise fixes an entire sequence $\{a_t\}_{t\geq0}$ and assumes agents know it when they choose their initial forward-looking decisions. Aggregate uncertainty is absent along that transition. Idiosyncratic job costs can remain random at the match level; with a continuum of matches, their distribution determines aggregate flows without aggregate sampling noise.
+
+Under perfect foresight, households and firms condition their initial choices on the complete realized aggregate path. Under sequential announcements, each revelation updates their conditional forecasts and triggers a revised transition. The same final realized sequence can therefore generate different initial consumption, investment, and vacancies under the two specified information histories.
+
+Calibration to the initial economy also has a particular interpretation. The source treats the start of the period as an initial steady state and uses the subsequent exogenous paths to drive a transition. Initial capital, employment composition, and value functions are then restrictions of that benchmark. If the economy was already adjusting to earlier news, a steady-state initialization can attribute inherited movements to later forcing paths. Sensitivity to the initial condition is part of the economic assessment.
+
+
+Table~\ref{tab:18-published-calibration} records the published calibration and its fitting targets. The four parameters associated with job finding, tightness, unemployment, and private hours are selected jointly from the steady-state system. The target column reproduces their reported roles in that joint calibration. Parameters and targets use the paper's quarterly model; reported annual unemployment outcomes retain the aggregation used in its results tables.
+
+\input{../results/tables/referee_japan_targets.tex}
+
+For a proportional labor-tax reduction, an initial rate of $0.28$ becomes $0.28(1-0.10)=0.252$. The reduction is $0.028$ in rate units, or $2.8$ percentage points. A ten-percentage-point cut would produce $0.18$. These exact calculations use the same initial rate and show why the intervention cannot be recovered from the phrase ``ten percent'' alone. With an initial consumption tax of $0.03$, the corresponding ten-percent proportional cut is $0.003$ in rate units. Tax-base measurements determine the revenue change in each case.
+
+The information experiment can be formalized with a filtration. Let $\mathcal I_t$ be the household's information at date $t$ and let $a_{0:H}$ be a fixed aggregate forcing path. Perfect foresight conditions on $a_{0:H}\in\mathcal I_0$. In a sequential-announcement design, only a subset of future components belongs to $\mathcal I_0$, and later announcements enlarge the information set. The Euler equation uses $\E[\lambda_{t+1}R_{t+1}\mid\mathcal I_t]$. Conditioning on the entire path removes aggregate forecast uncertainty and gives the deterministic recursion. Conditioning on the smaller set requires a probabilistic forecast or a specified sequence of revised deterministic plans.
+
+Two realized histories can therefore share productivity and taxes date by date and imply different choices before implementation. If a future labor-tax reduction is credible and announced today, a vacancy whose job starts in the future incorporates the lower future tax into its expected surplus. If the reduction is first learned on its implementation date, earlier recruiting decisions use the earlier information. The data needed to distinguish these experiments concern announcements and credibility as well as realized statutory rates. The perfect-foresight benchmark is a transparent conditional history when those information records are unavailable.
+
+At announcement, let $K_0^p$, $K_0^g$, and $(n_0^p,n_0^g)$ record private capital, public capital, and employment already in place. Consumption, recruiting, and continuation values can respond to the news immediately. Capital and employment then move through their accumulation and matching laws. If relevant news predates the historical starting point, move the announcement back and examine the implied inherited stocks before imposing a starting steady state. This comparison measures the influence of that initial-state premise.
+
+For a conditional fiscal comparison, hold nonfiscal forcing paths and initial stocks common across scenarios. Interpreting the difference as a historical policy effect requires policy-invariant behavioral equations and the specified response of the nonfiscal path to the reform. Let $\mathcal S(\theta,s_0,a,\pi)$ denote the equilibrium transition given parameters, initial states, nonfiscal path $a$, and policy path $\pi$. Its difference is
+\begin{equation}\label{eq:18-rev-policy-object}
+ \Delta q_t=q_t\{\mathcal S(\theta,s_0,a,\pi^1)\}
+ -q_t\{\mathcal S(\theta,s_0,a,\pi^0)\}.
+\end{equation}
+The expression gives the scenario difference at those common inputs, with the assumed behavior of $a$ defining the nonfiscal conditioning path.
+
+
+\section{Household values, hours, and tax dates}
+
+Household members can work privately, work publicly, or be unemployed. Complete within-household income pooling makes individual employment risk insurable inside the household and supports a representative household budget. Let consumption be a CES aggregate of private goods and public services, as in Chapter~\ref{ch:17}. The log-consumption specification uses log aggregate consumption and employment-weighted leisure terms depending on workable hours $\bar h_t$:
+\begin{equation}\label{eq:18-utility}
+ U_t=\log C_t+\chi_\ell^{J} n_t^p\log(\bar h_t-h_t^p)
+                   +\chi_\ell^{J} n_t^g\log(\bar h_t-h_t^g),
+ \qquad h_t^i<\bar h_t.
+\end{equation}
+Additional home-production or nonwork utility terms, if included, must enter the worker outside option consistently. A decline in $\bar h_t$ changes the marginal cost of a given hours schedule. Its change alters the household's feasible leisure and work tradeoff.
+
+With consumption tax $\tau_{c,t}$, labor tax $\tau_{n,t}$, and capital-income tax net of depreciation $\tau_{k,t}$, a transparent household budget is
+\begin{align}\label{eq:18-budget}
+ (1+\tau_{c,t})C_t^p+K_{t+1}^p
+ ={}&(1-\tau_{n,t})(W_t^p+W_t^g)+\mathcal B_t+\Pi_t-T_t\\
+ &+\left[1+(1-\tau_{k,t})(r_t^p-\delta_p)\right]K_t^p.\nonumber
+\end{align}
+Here $W_t^i$ is the sectoral wage bill and $\mathcal B_t$ records transfers or other income according to the stated accounting convention. The shadow value of private resources is
+\begin{equation}\label{eq:18-shadow}
+ \lambda_t=\frac{\frac{\partial\log C_t}{\partial C_t^p}}{1+\tau_{c,t}},
+ \qquad
+ \lambda_t=\beta\lambda_{t+1}
+ [1+(1-\tau_{k,t+1})(r_{t+1}^p-\delta_p)]
+\end{equation}
+along a deterministic interior path.
+
+Under the model's stated tax bases, a labor tax enters the reward to employment and the wage bargain. A capital tax enters saving returns and the capital available to future jobs. A consumption tax changes the resource value of utility and work. A constant consumption-tax rate cancels in its own intertemporal ratio and remains in labor incentives and match values; a changing rate also moves that ratio.
+
+The published calibration uses log consumption utility and CES elasticity $\zeta=2$ \citep[][Table~1, p.~1709]{EstebanPretelMengTanaka2022}. For the CES aggregate and logarithmic utility stated here, the cross derivative derived in Chapter~\ref{ch:17} is negative: extra public services lower the marginal utility of private consumption at fixed private consumption. The partial service channel therefore enters with that negative sign in this parameterization.
+
+
+The household's shadow value places taxes and surplus in common units. Write $u_p(C_t^p,C_t^g)$ for marginal utility of the private good before its consumption tax. A date-$t$ private resource purchases $\frac1{1+\tau_{c,t}}$ units of that good, so $\lambda_t=\frac{u_p(C_t^p,C_t^g)}{1+\tau_{c,t}}$. Substitute this expression at both dates in the saving condition to obtain
+\begin{equation}\label{eq:18-rev-tax-euler}
+ u_{p,t}=\underbrace{\beta\frac{1+\tau_{c,t}}{1+\tau_{c,t+1}}}_{
+ \text{time and consumption-tax factor}}
+ \underbrace{[1+(1-\tau_{k,t+1})(r_{t+1}^p-\delta_p)]}_{
+ \text{after-tax capital return}}u_{p,t+1}.
+\end{equation}
+The equation shows exactly which tax date enters the return and which tax dates enter the consumption-price ratio. A numerical routine that uses the current capital tax for next period's return implements a different saving incentive.
+
+Hours restrictions are also economic domain restrictions. In the utility in equation~\eqref{eq:18-utility}, $h_t^i<\bar h_t$ ensures positive leisure. At fixed employment, differentiating $\chi_\ell^{J}\log(\bar h_t-h_t^i)$ with respect to hours gives $-\frac{\chi_\ell^{J}}{\bar h_t-h_t^i}$. The absolute marginal utility cost rises as workable hours fall toward chosen hours. Multiplying the after-tax wage by $\lambda_t$ gives the marginal utility gain from an extra paid hour, subject to the sector's bargaining or administrative rule. The joint wage, consumption, and hours system therefore includes the workable-hours bound in its feasible domain.
+
+For log aggregate consumption and $\zeta=2$, the public-service contribution to $d\log\lambda_t$ at fixed private consumption and consumption tax is $-\frac12s_t^{g,C}d\log C_t^g$. This follows from the full derivative established in Chapter~\ref{ch:17}. A tax change adds $-d\log(1+\tau_{c,t})$, and a private-consumption change adds its own CES contribution. The Japan calibration therefore determines a specific sign for the partial service channel. The shadow-value equation combines these three dated contributions into the total marginal-value response.
+
+With complete income pooling inside the household, members share consumption risk and use a common $\lambda_t$. An additional job still changes pooled resources and work disutility, so worker values measure marginal contributions to that household objective. Separate uninsured families would require their own marginal utilities and an aggregation argument. The source model's pooling premise establishes the worker-value system used in its transmission mechanism.
+
+
+\section{Match flows, destruction, and bargaining}
+
+The deterministic Japan application uses a unified random-search market. This differs from the sector-directed search allocation of the preceding stochastic example. With total vacancies $v_t=v_t^p+v_t^g$, define
+\begin{equation}\label{eq:18-matching}
+ m_t=\chi_m^{J} u_t^\mu v_t^{1-\mu},\qquad
+ q_t=\frac{m_t}{v_t},\qquad
+ p_t^i=\frac{m_t}{u_t}\frac{v_t^i}{v_t},\quad i\in\{p,g\}.
+\end{equation}
+The quantities $p_t^i$ are arrival probabilities into the sector before any private acceptance decision. Public and private vacancies compete for the same pool of searchers.
+
+A private match draws an operating cost $x$ from distribution $F$. Let $S_t(x)$ be its joint continuation surplus. Under a monotone cost effect, the destruction cutoff $\bar x_t$ satisfies
+\begin{equation}\label{eq:18-cutoff}
+ S_t(\bar x_t)=0,\qquad
+ S_t(x)\geq0\ \text{for }x\leq\bar x_t.
+\end{equation}
+Matches with costs above the cutoff do not operate. This makes the private separation probability $1-F(\bar x_t)$ an endogenous response to productivity, taxes, wages, and future opportunities. Public separation is modeled with an exogenous probability $\delta_g^n$.
+
+Use the timing in which searches at $t$ produce potential matches for $t+1$, and the next cost draw determines whether a private match operates. The mass-conserving flow equations are
+\begin{align}
+ n_{t+1}^p&=F(\bar x_{t+1})[n_t^p+p_t^pu_t],\label{eq:18-private-flow}\\
+ n_{t+1}^g&=(1-\delta_g^n)n_t^g+p_t^gu_t,\label{eq:18-public-flow}\\
+ u_{t+1}&=[1-p_t^pF(\bar x_{t+1})-p_t^g]u_t
+       +[1-F(\bar x_{t+1})]n_t^p+\delta_g^nn_t^g.
+       \label{eq:18-unemployment-flow}
+\end{align}
+Every potential private entrant must pass the same acceptance threshold. Using the acceptance factor only in unemployment outflows and excluding it from private inflows violates the identity $n^p+n^g+u=1$. The published equilibrium restrictions apply the acceptance condition to the affected private matches \citep[][Appendix~C]{EstebanPretelMengTanaka2022}.
+
+\begin{example}[A lower probability with more hires]\label{example:18-flows}
+In a one-sector stock-flow benchmark, let $f_t$ be the probability an unemployed worker finds a job and $d_t$ the separation probability. Then $u_{t+1}=(1-f_t)u_t+d_t(1-u_t)$ and the steady unemployment rate is $u^\star=\frac d{d+f}$. Total hires are $f_tu_t$. At a falling $f_t$, hires rise if the unemployment pool grows sufficiently: $f_2u_2>f_1u_1$ exactly when $\frac{u_2}{u_1}>\frac{f_1}{f_2}$.
+\end{example}
+
+A labor transition begins with people at risk. Dividing moves by that population gives a probability; multiplying the probability by the population reconstructs the flow. Match both to the model's period before using the data: quarterly-to-annual conversion follows the sequence of possible transitions within the year, preserving the employment account that the model's matching and separation equations track.
+
+
+The employment equations can be checked as a finite-state transition. Set $a_{t+1}=F(\bar x_{t+1})$, let $d_g=\delta_g^n$, and order worker states as private employment, public employment, and unemployment. Take $a_{t+1},d_g\in[0,1]$, nonnegative sectoral arrival probabilities, and $a_{t+1}p_t^p+p_t^g\leq1$. A one-arrival-per-period matching interpretation also imposes $p_t^p+p_t^g\leq1$. Conditional on date-$t$ choices and the next acceptance cutoff, the row transition matrix is
+\begin{equation}\label{eq:18-rev-flow-matrix}
+ Q_t=\begin{pmatrix}
+ a_{t+1}&0&1-a_{t+1}\\
+ 0&1-d_g&d_g\\
+ a_{t+1}p_t^p&p_t^g&1-a_{t+1}p_t^p-p_t^g
+ \end{pmatrix}.
+\end{equation}
+Its entries are nonnegative and each row sums to one. Multiplying $Q_t^{\mathsf T}$ by a column population vector gives precisely equations~\eqref{eq:18-private-flow}--\eqref{eq:18-unemployment-flow}.
+
+This matrix separates a rejected potential hire from an accepted hire. A private offer arrives with probability $p_t^p$ and operates next date with conditional probability $a_{t+1}$. Its accepted inflow is therefore $a_{t+1}p_t^pu_t$. The probability of an unsuccessful private offer remains in unemployment. A worker whose existing private job draws an unacceptable operating cost also enters unemployment. These events have different bases and should be retained separately when computing gross job creation and destruction.
+
+An exact constructed cutoff example helps assess an implementation. Suppose current joint operating surplus in goods units is $S(x)=A-x$, with $A\in(0,\bar x)$ and operating cost uniformly distributed on $[0,\bar x]$. Accepting a match when surplus is nonnegative gives cutoff $A$ and acceptance probability $\frac A{\bar x}$. Conditional on acceptance, expected operating surplus is $\frac A2$. Before the cost draw, expected positive surplus is
+\[
+ \int_0^A(A-x)\frac{dx}{\bar x}=\frac{A^2}{2\bar x}.
+\]
+The probability and conditional surplus are distinct objects. Their product equals the ex ante positive surplus. A free-entry equation using the conditional value also multiplies it by acceptance; a free-entry equation using the ex ante value already contains that factor.
+
+The derivatives in this benchmark locate the destruction margin. An increase in $A$ raises acceptance at rate $\frac1{\bar x}$ and raises ex ante surplus at rate $\frac A{\bar x}$. The marginal match has zero surplus at the cutoff, so the boundary term in differentiation of the integral is zero. This envelope property is useful in smooth endogenous-destruction models with a density and a zero-surplus cutoff. At a mass point in operating costs, the acceptance probability can jump, and the derivative needs a directional or discrete-change treatment.
+
+The published historical exercises use changing productivity and fiscal paths in a richer continuation surplus. The same accounting principle applies: solve the surplus and its cutoff under the dated information, then apply the acceptance probability consistently to the affected matches. Treating the cutoff as an exogenous separation sequence isolates one part of the model. Recomputing it under a tax counterfactual adds the endogenous-destruction response that gives the source mechanism its policy content.
+
+
+
+
+Take $0<\xi<1$, $0\leq\tau_n<1$, positive hours, and positive party surpluses at the negotiation stage. Let $\Delta N$ be the worker's private employment surplus and $J$ the firm's value under free entry. Bargaining over wage $w$ maximizes $(\Delta N)^\xi J^{1-\xi}$. If a marginal wage payment raises worker surplus by $(1-\tau_n)h$ and reduces firm value by $h$, the wage first-order condition gives
+\begin{equation}\label{eq:18-tax-sharing}
+ \Delta N=\frac{\xi(1-\tau_n)}{1-\xi}J.
+\end{equation}
+For total surplus $S=\Delta N+J$, this implies
+\begin{equation}\label{eq:18-surplus-shares}
+ \Delta N=\frac{\xi(1-\tau_n)}{1-\xi\tau_n}S,\qquad
+ J=\frac{1-\xi}{1-\xi\tau_n}S.
+\end{equation}
+The untaxed shares $(\xi,1-\xi)$ are recovered at $\tau_n=0$. Using those shares unchanged with a distortionary labor tax neglects the different marginal values of a wage transfer to worker and firm.
+
+
+The bargaining shares follow from the marginal effect of a wage transfer after labor taxation. Under the stated units, differentiating the log Nash objective gives
+\[
+ \frac{\xi(1-\tau_n)h}{\Delta N}
+ -\frac{(1-\xi)h}{J}=0.
+\]
+Positive hours and positive party surpluses permit division by $h$ and cross multiplication. Rearranging gives $\Delta N=\frac{\xi(1-\tau_n)}{1-\xi}J$, the sharing equation above. Add the two surpluses to write $S=J[1+\frac{\xi(1-\tau_n)}{1-\xi}]$. The bracket equals $\frac{1-\xi\tau_n}{1-\xi}$. Solving for $J$ and substituting back gives equation~\eqref{eq:18-surplus-shares}.
+
+The denominator is positive on the stated parameter domain. At a fixed total surplus, the worker's share falls with the tax rate and the firm's share rises. Differentiation yields
+\[
+ \frac{d}{d\tau_n}\frac{\Delta N}{S}
+ =-\frac{\xi(1-\xi)}{(1-\xi\tau_n)^2},\qquad
+ \frac{d}{d\tau_n}\frac J S
+ =\frac{\xi(1-\xi)}{(1-\xi\tau_n)^2}.
+\]
+These derivatives condition on $S$. A policy changes the total surplus through after-tax employment returns, marginal utility, vacancies, and financing. Its full firm-value derivative is the share derivative times $S$ plus the share times $S_{\tau_n}$. Keeping both terms prevents a redistribution within a given match from being interpreted as the complete vacancy response.
+
+For specified initial tax bases and reform sizes, solve wages, consumption, public opportunities, and financing together with the labor decisions. A labor-tax cut changes the value of work, destruction thresholds, and vacancy returns. A capital-tax cut changes saving and future labor productivity. Consumption taxes move the shadow value of resources. Their quantitative ranking follows from these jointly solved channels under the common experiment.
+
+
+\section{The transition as a two-boundary equilibrium}
+
+Collect predetermined stocks in $s_t$, jump variables in $j_t$, and exogenous forcing variables in $a_t$. The deterministic equilibrium can be written as
+\begin{equation}\label{eq:18-transition-system}
+ \mathcal F(s_{t+1},j_{t+1},s_t,j_t,a_{t+1},a_t;\theta)=0.
+\end{equation}
+Initial stocks $s_0$ are fixed by the experiment. Far-future policies and technology define a terminal steady state or balanced-growth path. A finite-horizon numerical problem imposes an approximation to the stable terminal manifold. Initial consumption, vacancy values, and cutoff values are chosen to satisfy that terminal restriction as well as every intermediate equilibrium equation.
+
+The transition has an inherited boundary and a terminal boundary. Shooting guesses initial jumps and follows the path, allowing unstable directions to amplify a small initial error over a long horizon. A stacked method imposes all dates jointly using their sparse neighboring dependence. Continuation reaches the reform through smaller solved changes. These representations provide separate ways to compute the same economic boundary problem.
+
+Terminal choices affect current decisions because households and firms are forward looking. Extending the horizon and varying plausible post-sample assumptions tests the approximation. Check early-period allocations for stability as the terminal date moves farther away, and vary the post-sample policy defining the terminal economy. Evaluate Euler, resource, government-budget, and worker-flow residuals at each returned path. These comparisons assess terminal sensitivity and equation solution separately.
+
+
+A stacked transition makes the boundary problem explicit enough to diagnose. For a horizon $H$, collect all unknown interior states and jump variables into vector $z$. Initial states are inserted as constants and terminal restrictions supply the equations otherwise missing at the far end. The residual vector $R_H(z)$ stacks household Euler conditions, resource constraints, wage and vacancy equations, public budgets, cutoff conditions, and employment flows. Its dimension must equal the number of unknowns after predetermined and exogenous objects have been removed. This count is an algebraic check on closure before solving.
+
+A Newton step solves $D R_H(z)\Delta z=-R_H(z)$ and proposes $z+\Delta z$. Most equilibrium equations connect only adjacent dates, giving a block-banded Jacobian. Inversion can turn this sparse dependence into a dense matrix. A sparse linear solve uses that structure directly. A line search can select a step that preserves positive consumption, feasible hours, admissible probabilities, and a smaller residual norm. Continuation changes the exogenous intervention gradually, using the previous solution as the next starting vector. Both strategies solve the same declared equilibrium equations.
+
+Residual scaling determines what a numerical tolerance means. Divide goods constraints by baseline output, employment equations by total population, and value equations by a stated value scale. Then a tolerance has a recognizable economic unit within each equation family. A single unscaled norm can be dominated by a large capital-stock equation and hide a material employment-flow discrepancy. The report should retain the maximum residual in each family and its scale, together with the final aggregate norm.
+
+Terminal approximation and numerical solution error are separate. Suppose an approximate residual map has a locally invertible Jacobian with inverse norm bounded by $L_H$. A local perturbation to equations of norm $\epsilon$ can then create an allocation error of order $L_H\epsilon$, under the regularity needed for the linear approximation. Solving the finite system more accurately reduces $\epsilon$. Moving the terminal date changes the map itself, and therefore its solution. Comparing early paths at horizons $H$ and $2H$ evaluates that second sensitivity.
+
+An exact diagonal saddle system illustrates the distinction. Let $s_{t+1}=\lambda_ss_t$ with $|\lambda_s|<1$, and $j_{t+1}=\lambda_uj_t$ with $|\lambda_u|>1$. Given $s_0$ and a terminal jump error $j_H=e$, the initial jump coordinate is $\frac e{\lambda_u^H}$. A bounded terminal error therefore influences early jumps less at longer horizons. An initial shooting error $\epsilon$ grows forward to $\lambda_u^t\epsilon$. The same system explains both why distant terminal conditions can approximate the stable path and why unrestricted forward shooting is numerically sensitive.
+
+For a lifetime comparison, specify the continuation after the finite horizon. Suppose remaining period-utility differences are bounded by $M$ after $H$. Summing the discount tail bounds omitted utility by $\frac{M\beta^{H+1}}{1-\beta}$. An extended path or explicit terminal value then assesses that tail for the candidate allocation. A statistic defined only through the endpoint evaluates its stated finite set of dates.
+
+
+\section{Defining and interpreting a policy comparison}
+
+With a fixed spending-share rule, implement $G_t^j=s_0^jY_t$ using counterfactual output $Y_t$. Purchases then move as that output changes. A fixed real-level rule keeps their goods amount constant. Put the intended rule directly into the public budget before solving the transition. The rule determines the spending feedback contained in the resulting policy comparison.
+
+Tax reductions require a financing closure. Lump-sum adjustment, reduced spending, or debt followed by later taxes give different wealth and incentive effects. If debt is explicit, a consistent real budget is
+\begin{equation}\label{eq:18-debt}
+ B_{t+1}=R_t^B B_t+G_t^{\mathrm{total}}-
+ [\tau_{c,t}C_t^p+\tau_{n,t}(W_t^p+W_t^g)
+  +\tau_{k,t}(r_t^p-\delta_p)K_t^p+T_t],
+\end{equation}
+where $R_t^B$ is the declared gross return on public debt. A terminal debt condition or solvent fiscal rule closes the intertemporal budget. A prescribed deficit ratio with residual lump-sum taxes assigns the remaining financing burden to those dated taxes.
+
+Percentage changes in tax rates must also be distinguished from percentage-point changes. A proportional reduction maps $\tau$ to $(1-a)\tau$; a point reduction maps it to $\tau-a$. The two policies can differ greatly for a low consumption tax. A comparison across tax instruments specifies both the rate change and the implied revenue change. Equal proportional reductions applied to different rates and bases generally have different fiscal costs.
+
+
+
+With productivity, hours, and fiscal paths from the same episode imposed as exogenous inputs, the historical benchmark evaluates their joint implications for labor dynamics under the chosen mechanisms. A close fit supports that joint conditional description. Historical attribution requires the corresponding restrictions on fiscal feedback, credit, demographics, and expectations, because these mechanisms can alter the counterfactual path.
+
+The Python teaching adaptation specifies two calibrated mechanisms: a Ramsey saving transition driven by a stylized productivity path and a separate private-public employment-flow block driven by scenario transition rates. The Ramsey block satisfies its resource and Euler conditions. The flow block uses the adding-up law to calculate employment and unemployment. Their figure presents these two computations alongside the source's larger historical equilibrium analysis.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{../results/figures/japan_transition.pdf}
+\caption{Independent deterministic teaching adaptation motivated by Japan. A stylized productivity path drives a Ramsey adjustment, alongside a separate mass-conserving private-public employment block. The calibration traces the declared stylized productivity and transition-rate scenarios.}\label{fig:18-japan}
+\end{figure}
+
+
+
+For a common reporting horizon, a terminal unemployment difference summarizes its endpoint. Two fiscal policies can share the same final employment rate and differ in cumulative unemployment, private-public composition, and capital paths. A policy that creates jobs early and loses them later can look favorable at one reporting date and unfavorable at another. Plot the whole path and state whether a cumulative employment measure counts person-periods, averages rates, or discounts future outcomes.
+
+The forcing paths can also interact. At a fixed productivity history, removing a fiscal response asks a conditional question about the fiscal margin. Endogenous productivity responses through infrastructure, firm survival, or measured efficiency require their corresponding structural equations in the intervention. A decomposition that changes one forcing path at a time generally fails to add exactly in a nonlinear model. The order of removal and the reference path matter when interactions are substantial.
+
+Under the published perfect-foresight paths, quarterly calibration, and period-by-period lump-sum financing, the historical equilibrium jointly determines wages, the destruction cutoff, matching, and fiscal responses. Tables~3--5 of \citet{EstebanPretelMengTanaka2022} give the 2002 unemployment levels in Table~\ref{tab:18-published-unemployment}. The benchmark is the model's reported 5.95 percent; the observed historical rate and the independent teaching scenarios are distinct series.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Published 2002 unemployment outcomes, percent of the labor force}\label{tab:18-published-unemployment}
+\begin{tabular}{lrrrr}
+\toprule
+Spending experiment & Benchmark & Wage & Consumption & Investment\\
+\midrule
+I: fix the initial share & 5.95 & 6.04 & 7.17 & 5.80\\
+II: reallocate the increase & 5.95 & 6.38 & 6.07 & 5.68\\
+\midrule
+Tax experiment & Benchmark & Labor & Capital & Consumption\\
+\midrule
+III: proportional 10\% cut & 5.95 & 5.07 & 5.47 & 5.93\\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize
+Source: \citet[][Table~3, p.~1713; Table~4, p.~1715; Table~5, p.~1716]{EstebanPretelMengTanaka2022}. Each row uses the intervention defined above and the publication's common benchmark. Entries are reported levels from those tables.
+\end{minipage}
+\end{table}
+
+Within these comparisons, holding government consumption at its initial share gives the largest unemployment increase in Experiment I. Directing the expenditure increase to public investment gives the lowest unemployment in Experiment II. The labor-tax cut gives the lowest unemployment among the proportional tax reductions in Experiment III. Each ranking compares the same outcome within one stated intervention design.
+
+
+Fixed levels and fixed shares generate different feedback equations. Under a level rule, $G_t^j=\bar G_t^j$ and $dG_t^j=0$ when output changes holding the path fixed. Under a share rule, $G_t^j=s_t^jY_t$ and
+\begin{equation}\label{eq:18-rev-share-rule}
+ dG_t^j=\underbrace{\bar Y_t\,ds_t^j}_{\text{direct share reform}}
+ +\underbrace{\bar s_t^j\,dY_t}_{\text{endogenous output feedback}}.
+\end{equation}
+At a constant spending share, the second term transmits output changes into financing and resources. A counterfactual that mechanically inserts historical spending levels in a supposed share rule drops this feedback.
+
+A historical forcing-path decomposition is also sensitive to interactions. For two changes, let $Q_{00}$ be the baseline statistic, $Q_{10}$ the statistic after only the first change, $Q_{01}$ after only the second, and $Q_{11}$ after both. The interaction is $I=Q_{11}-Q_{10}-Q_{01}+Q_{00}$. The sum of the two baseline-relative separate effects equals the joint effect minus $I$. A symmetric two-factor attribution assigns $Q_{10}-Q_{00}+\frac I2$ to the first change and $Q_{01}-Q_{00}+\frac I2$ to the second. These contributions sum exactly to the joint effect under the chosen averaging convention.
+
+That attribution is a way to describe a model calculation. A causal decomposition additionally specifies the intervention on one forcing process and the behavior retained for the others. For example, a reform that changes public infrastructure can eventually alter productive capacity. Holding the productivity path fixed conditions on one channel and public capital on another according to the model's measurement convention. The model must specify whether measured productivity already incorporates the public-capital contribution. Otherwise the same service can enter twice.
+
+Employment comparisons use a common denominator and a common population. If $u_t$ is the unemployment share of a fixed labor force of mass one, $\sum_{t=0}^H\Delta u_t$ has units of person-periods per unit labor force. Multiplying by the period length converts it to person-years. If labor-force participation changes, an unemployment rate alone omits that population movement. The unit-mass model holds that margin fixed, so its unemployment counterfactual is conditional on the maintained labor-force boundary.
+
+Under the companion's specified scenario rates, the employment-flow block follows each inflow and outflow into the timing and size of employment changes. The optimizing Ramsey block follows the productivity path into saving and capital.
+
+
+\section{Python execution and transition checks}
+
+Start with the single-sector employment-flow benchmark and compare its steady state and adding-up identity with the analytic result. Add private and public employment using the acceptance laws in \eqref{eq:18-private-flow}--\eqref{eq:18-unemployment-flow}. Check probability support $[0,1]$, nonnegative capital, and the workable-hours limit along each proposed path. These conditions establish the feasible scenarios available for the transition comparison.
+
+For a two-boundary equilibrium version, initialize from a verified steady state, construct a deterministic forcing path, and solve the stacked residuals. Begin with no change, then introduce productivity, hours, and fiscal changes one at a time. Report maximum scaled residuals by equation type and compare results at longer horizons. Keep initial stocks identical across counterfactuals unless the policy announcement precedes the starting date and an earlier adjustment is explicitly modeled.
+
+Finally compare a fixed-share policy, a fixed-level policy, and a tax change under two declared financing rules. Calculate employment stocks, gross hires and separations, public capital, and welfare only when the utility and terminal continuation are fully specified. Record source-reported historical findings separately from newly simulated scenario outputs.
+
+
+A useful final assessment recomputes the original equilibrium equations at the saved solution. Reconstruct household resources from incomes, independently reconstruct consolidated goods use, and check the government budget using the exact tax bases. Reconstruct unemployment from private and public employment and separately from the unemployment flow law. Reconstruct public capital from the full investment convolution. Agreement across these reconstructions checks household resources, fiscal financing, population accounting, and capital timing in the saved solution.
+
+
+
+The aggregate fiscal burden has an intensive and an extensive response. Write labor-tax revenue as $\mathcal R_t^n=\tau_{n,t}(w_t^pn_t^ph_t^p+w_t^gn_t^gh_t^g)$. For a small tax reform, its change is the direct rate effect on the original base plus the original rate times the change in the wage bill. The wage-bill change itself contains wages, hours, and employment margins. These terms can be evaluated from the saved equilibrium path. Holding the base fixed supplies a mechanical revenue calculation; using the changed base supplies the model's revenue response. Both calculations are useful when their conditioning is explicit.
+
+Capital-income revenue needs the same gross-net distinction as the household budget. In the stated net-of-depreciation convention, the base is $(r_t^p-\delta_p)K_t^p$. A gross-rental convention would use $r_t^pK_t^p$ and an additional depreciation allowance rule. The two tax bases produce different household returns and government receipts. A comparison across sources should translate the base before comparing rates, because the rate and its base jointly specify the tax instrument. The equilibrium accounting check uses the exact base implemented in the saving equation.
+
+Current budget balance and intertemporal solvency are different policy premises. A lump-sum residual tax balances the government budget each date. A debt rule allows dated deficits and uses future primary surpluses to support the inherited debt. A fixed deficit-to-output ratio also creates feedback because its permitted deficit changes with counterfactual output. To evaluate that rule, put the deficit target into the dated budget and solve for the designated residual instrument. Prescribing taxes, spending, debt, and the deficit ratio independently can overdetermine the public sector.
+
+The cost of a tax cut can be compared in present-value units using a common return path for a local mechanical exercise. Let $d_t$ be positive discount factors and let $\Delta\mathcal R_t$ be the revenue change at fixed bases. The fiscal cost is $-\sum_td_t\Delta\mathcal R_t$. Equal proportional cuts to consumption, labor, and capital rates generally give different costs because both the rates and bases differ. Scaling each proposed path to the same mechanical present value produces a common-sized starting comparison. The full equilibrium then recomputes revenue, prices, and financing under each path.
+
+An unemployment comparison at a terminal date and a transition welfare comparison use different mathematical objects. Terminal unemployment depends on the states and decisions at that date. Household value includes the discounted utility of consumption, public services, and leisure over the entire path and continuation. A policy with an early resource cost for all households can improve a terminal statistic. Transition welfare includes both the early cost and later gains. If the welfare criterion is representative-household utility under pooling, that cost enters through consumption and work disutility. If welfare is distributed across separate households, the weights and incidence must also be retained.
+
+A consumption-equivalent comparison requires a scaling experiment. Under log private consumption with an additive utility term for other outcomes, multiplying the entire baseline private-consumption stream by $1+\lambda$ adds $\frac{\log(1+\lambda)}{1-\beta}$ to value. Equating this amount to a known reform value gain gives $\lambda=\exp\{(1-\beta)\Delta V\}-1$. In the stated CES utility, private and public consumption are aggregated jointly. Scaling only private consumption then changes the aggregate nonproportionally, so the simple log formula does not apply without an additional homogeneity specification. The appropriate equivalent solves the stated utility equation along the saved baseline allocation.
+
+The terminal utility calculation can use a steady-state continuation only when the terminal state and policy are close to the asserted steady environment. If continuation utility is $\bar U$ forever from date $H+1$, its date-zero value is $\frac{\beta^{H+1}\bar U}{1-\beta}$. A reform and baseline with different terminal utilities need separate tails. Subtracting their finite sums and silently discarding their different tails changes the lifetime comparison. Declaring the statistic as a finite-horizon utility difference avoids that ambiguity and has exactly the reported horizon as its scope.
+
+A data revision introduces a distinct historical uncertainty. The initial calibration may use revised productivity, hours, expenditure, or tax measurements that were unavailable to decision makers during the episode. Using those revised paths under perfect foresight is a revised-data conditional benchmark. A real-time policy assessment requires the release vintages and the information actually available on each date. Their distinct observations and announcement histories define different conditional exercises within the same equilibrium model.
+
+Forcing variables also need a statement about endogenous policy feedback. A historical spending path can have responded to the recession. Holding it fixed under another productivity path treats its realized values as an exogenous sequence in the model experiment. A policy-rule experiment specifies how expenditure responds to output or unemployment and lets it adjust under the new path. The first asks about a fixed historical intervention sequence; the second asks about an alternative rule. Their numerical differences should be interpreted through those definitions, with the same inherited stocks and financing restrictions.
+
+These distinctions make a useful sequence of reconstruction exercises. Reproduce the no-change steady state, then a productivity-only transition with the original fiscal rule, then the historical fiscal sequence conditional on the productivity path. Finally solve a policy change under both a level and a share definition. At each step save budgets, timing, worker flows, and the information statement.
+
+
+
+For a solver using transformed variables, evaluate transition residuals at the reconstructed economic variables. If consumption is represented by $C_t=\exp c_t$, the solver automatically keeps it positive. The Euler residual evaluates marginal utility at the implied $C_t$ and the dated return. If a probability is represented by a logistic transform, the worker-flow check multiplies that probability by the correct at-risk population. A good transformed-variable objective can conceal a wrong economic mapping if only transformed updates are inspected.
+
+The initial and terminal records should therefore contain both solved variables and their economic reconstruction. Store capital in installed units, employment as population shares, taxes as rate levels, and public spending in its declared goods units. Keep a separate record of announcement dates and information assumptions because those inputs do not appear as an additional time-series column in every transition equation. Together the records allow another reader to rerun the same conditional policy comparison and assess the particular uncertainty introduced by an alternative path or boundary.
+
+A policy conclusion follows after comparing the same outcome criterion across the solved scenarios. If the criterion is cumulative unemployment, use the same labor-force boundary and reporting horizon. If it is output, use the same private and public-output valuation. If it is utility, use the same household objective and continuation.
+
+With inherited states, financing, the intervention, and its announcement fixed, the solved transition supports the defined historical comparison. The next chapter begins from measured allocations and inverts the resource and marginal equations to recover productivity and prototype wedges. The same timing and accounting boundaries carry into that inversion. Assigning a mechanism to the recovered residual then requires evidence that distinguishes its competing sources.
+
+
+\section{Further reading}
+
+\citet{EstebanPretelMengTanaka2022} provide the historical model, calibration, simulation design, and numerical benchmark used in this chapter. Its equilibrium appendix states the labor-flow and fiscal restrictions. \citet{Judd1998} develops numerical methods for dynamic transition problems.
+
+\section{Exercises}\label{exercises:ch18}
+\begin{exercise}[Flows and unemployment]\label{ex:18-1}\exercisetag{D}{2}
+Add the private and public employment equations and derive \eqref{eq:18-unemployment-flow}. For the one-sector benchmark, derive $u^\star$ and its derivatives with respect to $d$ and $f$. Show how total hires can rise when the job-finding probability falls.
+\end{exercise}
+\begin{exercise}[Announcement and consumption]\label{ex:18-2}\exercisetag{D}{2}
+A two-period household maximizes $\log c_0+\beta\log c_1$ with present-value resources $W=y_0-T_0+\frac{y_1-T_1}R>0$ and free saving or borrowing at gross return $R$. Solve for consumption. What happens at date zero when a future tax increase $a$ is announced? What if it is accompanied by a current transfer $\frac aR$?
+\end{exercise}
+\begin{exercise}[Taxed bargaining]\label{ex:18-3}\exercisetag{D}{2}
+Derive \eqref{eq:18-tax-sharing} and \eqref{eq:18-surplus-shares} from Nash bargaining. State which marginal wage effects are assumed and explain why the result alone does not determine the total equilibrium employment response to a tax cut.
+\end{exercise}
+\begin{exercise}[Terminal conditions and shooting]\label{ex:18-4}\exercisetag{D}{2}
+In diagonal coordinates, a linear saddle system has $s_{t+1}=\lambda_s s_t$ and $j_{t+1}=\lambda_u j_t$, with $|\lambda_s|<1<|\lambda_u|$. Given $s_0$, impose terminal jump coordinate $j_T=e$. Find $j_0$ and the effect of an initial numerical error $\epsilon$ on $j_t$. Explain why horizon extension and residual checks answer different questions.
+\end{exercise}
+
+\begin{exercise}[The acceptance matrix]\label{ex:18-5}\exercisetag{D}{1}
+For the transition matrix in \eqref{eq:18-rev-flow-matrix}, let $a=0.9$, $d_g=0.1$, $p^p=0.2$, $p^g=0.1$, and current population $(0.6,0.1,0.3)$. Calculate next employment and unemployment, accepted private hires, private destruction, and public separations. Verify adding up. Identify the error from omitting acceptance on private hires.
+\end{exercise}
+\begin{exercise}[A uniform destruction threshold]\label{ex:18-6}\exercisetag{D}{2}
+A potential job has surplus $S(x)=A-x$, with $x$ uniform on $[0,\bar x]$ and $0<A<\bar x$. Derive acceptance, expected surplus conditional on acceptance, and ex ante positive surplus. Differentiate the last quantity with respect to $A$ and explain the zero boundary term. If posting costs $\kappa$ and a potential job arrives with probability $q$, write a consistent free-entry equation.
+\end{exercise}
+\begin{exercise}[Tax rates and tax dates]\label{ex:18-7}\exercisetag{D}{2}
+Starting from the household shadow-value equation, derive \eqref{eq:18-rev-tax-euler}. Calculate a ten-percent proportional reduction and a ten-percentage-point reduction from labor-tax rate $0.28$. For fixed tax bases, compare the revenue reductions. State the additional equilibrium calculation needed when tax bases change.
+\end{exercise}
+\begin{exercise}[Interactions in a historical decomposition]\label{ex:18-8}\exercisetag{I}{2}
+A deterministic model yields $Q_{00}=0$, $Q_{10}=2$, $Q_{01}=3$, and $Q_{11}=7$. Calculate the two baseline-relative separate effects, the interaction, the ordered marginal contributions for both orders, and the symmetric attribution. Explain which features follow from arithmetic and which require the model's policy-invariance assumptions.
+\end{exercise}
+
+\chapteranswers{18}

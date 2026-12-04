@@ -1,0 +1,57 @@
+{
+  "adaptation": "Self-contained balanced panel with no exit: simultaneity is present and the selected conditional mean is unnecessary. Investment is an exact function of (k, omega), so the polynomial control recovers the composite control; labor carries an independent input-demand disturbance.",
+  "bias": {
+    "ols_beta_k": -0.0428082731783504,
+    "ols_beta_l": 0.3576984907710664,
+    "proxy_beta_k": -0.0061559251009243865,
+    "proxy_beta_l": 0.007726095726835247
+  },
+  "exercise": "19.8",
+  "first_stage": {
+    "beta_l": 0.6077260957268352
+  },
+  "ols": {
+    "beta_k": 0.2571917268216496,
+    "beta_l": 0.9576984907710664,
+    "constant": -0.5397046727825471
+  },
+  "periods": 8,
+  "plants": 400,
+  "runtime_seconds": 0.19896845903713256,
+  "second_stage": {
+    "beta_k": 0.2938440748990756,
+    "innovation_sd_at_estimate": 0.10033564012524802,
+    "innovation_sd_at_truth": 0.10033682858962423,
+    "moment_at_estimate": 8.247371040072592e-18,
+    "moment_at_truth": -0.00014883325219207513,
+    "roots": [
+      0.2938440748990756
+    ]
+  },
+  "seed": 20261902,
+  "support": {
+    "minimum_investment": 0.2917305898249437,
+    "minimum_labor": 1.0489986349992928,
+    "observations": 3200,
+    "zero_investment_rows": 0
+  },
+  "truth": {
+    "beta_k": 0.3,
+    "beta_l": 0.6,
+    "delta": 0.15,
+    "investment_policy": [
+      0.2,
+      0.1,
+      0.3
+    ],
+    "labor_rule": [
+      1.0,
+      0.3,
+      0.5
+    ],
+    "rho": 0.7,
+    "sigma_epsilon": 0.05,
+    "sigma_eta": 0.1,
+    "sigma_nu": 0.15
+  }
+}

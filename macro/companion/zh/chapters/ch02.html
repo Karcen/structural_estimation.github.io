@@ -1,0 +1,210 @@
+<!doctype html>
+
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="宏观经济学结构估计教材：正文、习题、参考答案与 Python 交互实验。"><title>宏观数据与测量 | 宏观经济学中的结构估计</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="../../assets/vendor/katex/katex.min.js"></script><script defer src="../../assets/locale.js"></script><script defer src="../../assets/reader.js"></script>
+</head><body class="reader-page" data-chapter="02"><a class="skip-link" href="ch02.html#main">跳至正文</a>
+<header class="mobile-bar"><button class="icon-button" data-open-nav aria-controls="reading-sidebar" aria-expanded="false">目录</button><a href="../index.html">宏观经济学</a><a href="../../../interactive_html/index.html?lang=zh">课程</a><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch02.html">English</a></header>
+<aside class="reading-sidebar" id="reading-sidebar" aria-label="教材导航">
+  <div class="sidebar-top"><a class="book-home" href="../index.html">宏观经济学中的 <br><span>结构估计</span></a><button class="nav-close icon-button" type="button" data-close-nav aria-label="关闭教材导航">×</button></div>
+  <div class="sidebar-language"><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch02.html">English</a></div><label class="nav-search-label" for="nav-search">查找章节</label><input class="nav-search" id="nav-search" type="search" placeholder="章名或篇名" autocomplete="off" data-nav-search>
+  <p class="visually-hidden" role="status" data-nav-status></p><nav class="chapter-navigation" aria-label="章节"><details class="nav-part" open><summary>问题、测量与均衡</summary><ol><li data-nav-item data-search="Structural questions and policy experiments Questions, measurement, and equilibrium 结构问题与政策实验 问题、测量与均衡 结构研究的对象 一个财政实验的完整推导 为什么均衡观测需要识别限制 从证据到估计后的实验 闭合政策预算与选择证据 数值工作坊：先恢复参数，再进行应用 延伸阅读 习题 参考文献"><a href="ch01.html"><span class="nav-number">01</span><span>结构问题与政策实验</span></a></li><li data-nav-item data-search="Macroeconomic data and measurement Questions, measurement, and equilibrium 宏观数据与测量 问题、测量与均衡 模型的核算边界 存量、流量与时间单位 构造的状态：资本与生产率 观测方程是一种统计模型 趋势、周期与信息日期 数值工作坊：测量审计 延伸阅读 习题 参考文献"><a href="ch02.html" aria-current="page"><span class="nav-number">02</span><span>宏观数据与测量</span></a></li><li data-nav-item data-search="Growth and dynamic optimization Questions, measurement, and equilibrium 增长与动态优化 问题、测量与均衡 资源、增长与收敛 最优储蓄与无穷远处的边界 递归选择与精确解 增长、税收与平稳数量的识别内容 连续时间与数值步长 数值工作坊：三项独立求解核对 延伸阅读 习题 参考文献"><a href="ch03.html"><span class="nav-number">03</span><span>增长与动态优化</span></a></li><li data-nav-item data-search="Competitive equilibrium, welfare, and generations Questions, measurement, and equilibrium 竞争均衡、福利与世代 问题、测量与均衡 竞争交易与资源核算 私人状态与递归一致性 效率、社会权重与福利单位 有限寿命、储蓄与代际政策 分配归宿与政策总体 数值工作坊：均衡与世代核算 延伸阅读 习题 参考文献"><a href="ch04.html"><span class="nav-number">04</span><span>竞争均衡、福利与世代</span></a></li><li data-nav-item data-search="Uncertainty and recursive macroeconomics Questions, measurement, and equilibrium 不确定性与递归宏观经济学 问题、测量与均衡 信息、可容许计划与充分状态 概率转移与平稳风险 状态依存选择、资产价格与保险 贝尔曼迭代与数值证书 精确增长、预防性储蓄与可观测风险 数值工作坊：已知答案的期望计算 延伸阅读 习题 参考文献"><a href="ch05.html"><span class="nav-number">05</span><span>不确定性与递归宏观经济学</span></a></li></ol></details><details class="nav-part"><summary>宏观经济模型求解</summary><ol><li data-nav-item data-search="Local solutions and determinacy Solving macroeconomic models 局部解与均衡确定性 宏观经济模型求解 时序、稳态与导数单位 稳定路径与投影条件 广义矩阵束 RBC 政策与归一化脉冲反应 可观测矩与近似阶数 数值工作坊：先求解，再检验近似 延伸阅读 习题 参考文献"><a href="ch06.html"><span class="nav-number">06</span><span>局部解与均衡确定性</span></a></li><li data-nav-item data-search="Global methods and endogenous grids Solving macroeconomic models 全局方法与内生网格 宏观经济模型求解 储蓄问题与数值定义域 近似、政策评价与政策改进 内生节点与借贷约束分支 条件风险与期望精度 决策误差与估计误差 数值工作坊：控制精度的方法比较 延伸阅读 习题 参考文献"><a href="ch07.html"><span class="nav-number">07</span><span>全局方法与内生网格</span></a></li><li data-nav-item data-search="Transition paths and occasionally binding constraints Solving macroeconomic models 转移路径与偶尔绑定约束 宏观经济模型求解 宣布、继承状态与实验 有限边值问题与尾部 打靶法、稀疏系统与延续法 不可逆性与资本边际价值 互补区域、识别与价格 数值工作坊：求解路径与不等式 延伸阅读 习题 参考文献"><a href="ch08.html"><span class="nav-number">08</span><span>转移路径与偶尔绑定约束</span></a></li></ol></details><details class="nav-part"><summary>识别与统计推断</summary><ol><li data-nav-item data-search="Identification in structural macroeconomics Identification and statistical inference 结构宏观经济学中的识别 识别与统计推断 识别的对象是观测规律 联立决定的财政例子 完整的观测等价 局部导数与弱信息 弱识别与矩反演置信集合 测量、冲击与政策不变性 Python 工作坊：诊断脊线 延伸阅读 习题 参考文献"><a href="ch09.html"><span class="nav-number">09</span><span>结构宏观经济学中的识别</span></a></li><li data-nav-item data-search="Calibration, GMM, and simulated moments Identification and statistical inference 校准、广义矩估计与模拟矩 识别与统计推断 校准是一个经济逆问题 从经济限制到 GMM 模拟矩方法 间接推断与目标选择 Python 实践：受控的矩实验 用最小距离法匹配脉冲响应 RBC与新凯恩斯模型的受控比较 延伸阅读 习题 参考文献"><a href="ch10.html"><span class="nav-number">10</span><span>校准、广义矩估计与模拟矩</span></a></li><li data-nav-item data-search="State-space models and the Kalman likelihood Identification and statistical inference 状态空间模型与卡尔曼似然 识别与统计推断 从均衡动态到测量 预测与高斯条件分布 新息似然 预测及预测不确定性的来源 平滑使用完整样本 Python实践：似然与学习检验 延伸阅读 习题 参考文献"><a href="ch11.html"><span class="nav-number">11</span><span>状态空间模型与卡尔曼似然</span></a></li><li data-nav-item data-search="Maximum likelihood and frequentist uncertainty Identification and statistical inference 最大似然与频率学派不确定性 识别与统计推断 最大化的是哪个概率模型？ 结构模型的求逆需要雅可比 寻找并核对最大值 剖面、边界与自助法推断 嵌套求解与约束估计 Python实践：可复现的恢复研究 延伸阅读 习题 参考文献"><a href="ch12.html"><span class="nav-number">12</span><span>最大似然与频率学派不确定性</span></a></li><li data-nav-item data-search="Bayesian estimation and posterior diagnostics Identification and statistical inference 贝叶斯估计与后验诊断 识别与统计推断 后验及其经济支撑集 先验、单位与变换 从后验比率得到Metropolis–Hastings 预测检验与识别 后验政策分析与模型证据 边际似然的精确先验宽度实验 Python实践：从精确后验到RBC后验 延伸阅读 习题 参考文献"><a href="ch13.html"><span class="nav-number">13</span><span>贝叶斯估计与后验诊断</span></a></li><li data-nav-item data-search="Nonlinear filtering and particle methods Identification and statistical inference 非线性滤波与粒子方法 识别与统计推断 超出高斯分布的滤波问题 重要性采样与序贯权重 无偏似然与有偏对数似然 非线性详例：随机波动率 固定样本下的粒子对数似然方差测量 粒子参数估计与平滑 Python实践：非线性估计之前的精确基准 延伸阅读 习题 参考文献"><a href="ch14.html"><span class="nav-number">14</span><span>非线性滤波与粒子方法</span></a></li></ol></details><details class="nav-part"><summary>结构宏观经济应用</summary><ol><li data-nav-item data-search="An estimated real business cycle model Structural macroeconomic applications 一个估计的真实经济周期模型 结构宏观经济应用 经济实验及其来源 稳态与增长约定 推导局部解 测量、恢复与识别 Python实践：求解、模拟、估计与评估 恢复与历史预测的数值证据 使用模拟测量的最大似然 独立模拟样本的后验 观测测量与留出预测 延伸阅读 习题 参考文献"><a href="ch15.html"><span class="nav-number">15</span><span>一个估计的真实经济周期模型</span></a></li><li data-nav-item data-search="New Keynesian models and monetary policy Structural macroeconomic applications 新凯恩斯模型与货币政策 结构宏观经济应用 RBC均衡框架的扩展 价格设定与菲利普斯曲线 政策规则与局部均衡确定性 什么识别货币政策参数？ 政策比较、福利与利率下限 Python实践：系数、根与干预 实践：估计简化三方程系统 延伸阅读 习题 参考文献"><a href="ch16.html"><span class="nav-number">16</span><span>新凯恩斯模型与货币政策</span></a></li><li data-nav-item data-search="Fiscal policy and the composition of public spending Structural macroeconomic applications 财政政策与公共支出构成 结构宏观经济应用 财政实验及其核算 偏好与公共服务价值 搜寻、工资支出与匹配剩余 可比乘数与再配置 教学经济中的生产性投资 识别与Python执行 延伸阅读 习题 参考文献"><a href="ch17.html"><span class="nav-number">17</span><span>财政政策与公共支出构成</span></a></li><li data-nav-item data-search="Deterministic policy experiments and Japan Structural macroeconomic applications 确定性政策实验与日本 结构宏观经济应用 历史实验、信息与继承状态 家庭价值、工时与税收日期 匹配流量、职位销毁与议价 作为双边界均衡的转移 定义并解释政策比较 Python执行与转移检验 延伸阅读 习题 参考文献"><a href="ch18.html"><span class="nav-number">18</span><span>确定性政策实验与日本</span></a></li><li data-nav-item data-search="Growth, development, and business cycle accounting Structural macroeconomic applications 增长、发展与经济周期核算 结构宏观经济应用 生产边界与残差生产率 增长与发展分解 投资价格与安装资本 原型楔子与条件实验 测量与机制评估 Python 执行与独立核算检查 延伸阅读 习题 参考文献"><a href="ch19.html"><span class="nav-number">19</span><span>增长、发展与经济周期核算</span></a></li><li data-nav-item data-search="Search, matching, and labor market estimation Structural macroeconomic applications 搜寻、匹配与劳动市场估计 结构宏观经济应用 劳动市场对象、风险率与匹配 价值、议价与稳态进入 比较静态与招聘效率 转移证据与结构识别 动态价值与财政干预 Python执行与闭式基准 延伸阅读 习题 参考文献"><a href="ch20.html"><span class="nav-number">20</span><span>搜寻、匹配与劳动市场估计</span></a></li></ol></details><details class="nav-part"><summary>异质性与分布动态</summary><ol><li data-nav-item data-search="Incomplete markets and household heterogeneity Heterogeneity and distributional dynamics 不完全市场与家庭异质性 异质性与分布动态 家庭风险、资产与市场机会 最优储蓄、约束与预防性动机 内生网格与经济误差检查 稳态债券与资本市场均衡 家庭证据与结构识别 Python执行与精确储蓄比较 延伸阅读 习题 参考文献"><a href="ch21.html"><span class="nav-number">21</span><span>不完全市场与家庭异质性</span></a></li><li data-nav-item data-search="Stationary distributions and aggregate transitions Heterogeneity and distributional dynamics 稳态分布与总量转移 异质性与分布动态 人口输运与矩保持 稳态、混合与残差证书 分布统计量与比较静态 已宣布改革与均衡转移路径 原始人群的转移福利 Python执行与分布检查 延伸阅读 习题 参考文献"><a href="ch22.html"><span class="nav-number">22</span><span>稳态分布与总量转移</span></a></li><li data-nav-item data-search="Aggregate risk and the Krusell--Smith method Heterogeneity and distributional dynamics"><a href="ch23.html"><span class="nav-number">23</span><span>总量风险与Krusell–Smith方法</span></a></li><li data-nav-item data-search="Sequence-space methods and HANK Heterogeneity and distributional dynamics 序列空间方法与HANK 异质性与分布动态 逐期家庭反应与消息 分布导数与假消息构造 均衡组合与资本时序 单资产货币经济及财政账户 传导渠道与结构推断 Python执行与局部均衡精度 延伸阅读 习题 参考文献"><a href="ch24.html"><span class="nav-number">24</span><span>序列空间方法与HANK</span></a></li><li data-nav-item data-search="Firm dynamics, misallocation, and environmental policy Heterogeneity and distributional dynamics 企业动态、资源错配与环境政策 异质性与分布动态 给定价格的生产与继续经营决策 进入、占用测度与行业规模 再配置基准与生产率计量 环境收费、技术采用与财政归宿 调度约束与可再生能源进入价值 估计、实现与政策比较 不可逆采用、选择与企业面板信息 延伸阅读 习题 参考文献"><a href="ch25.html"><span class="nav-number">25</span><span>企业动态、资源错配与环境政策</span></a></li></ol></details><details class="nav-part"><summary>敏感性、政策评估与可复现性</summary><ol><li data-nav-item data-search="Derivatives, sensitivity, and surrogate models Sensitivity, policy assessment, and reproducibility 导数、敏感性与代理模型 敏感性、政策评估与可复现性 均衡映射与求导对象 残差、近似与经济精度预算 有限扰动与受控求导 自动导数、不动点与有效约束 近似误差如何进入估计与政策 代理与最终决策精度 均衡曲率与政策决策精度 延伸阅读 习题 参考文献"><a href="ch26.html"><span class="nav-number">26</span><span>导数、敏感性与代理模型</span></a></li><li data-nav-item data-search="Model assessment and policy uncertainty Sensitivity, policy assessment, and reproducibility 模型评估与政策不确定性 敏感性、政策评估与可复现性 哪些观测能评估拟合模型？ 预测分布与诊断比较 政策不变性与报告效应的识别 状态、冲击、参数与模型不确定性 预期损失、遗憾与信息价值 遵循证据的政策评估 明确有界模型模糊性下的政策选择 延伸阅读 习题 参考文献"><a href="ch27.html"><span class="nav-number">27</span><span>模型评估与政策不确定性</span></a></li><li data-nav-item data-search="Reproducible structural macroeconomics Sensitivity, policy assessment, and reproducibility 可复现的结构宏观经济学 敏感性、政策评估与可复现性 结果及其依赖结构 快照、日期与观测定义 移植时序、单位与频率 嵌套计算与可复现随机设计 独立检查与比较容差 重建与扩展研究记录 从投资决策到政策报告的完整解析基准 延伸阅读 习题 参考文献"><a href="ch28.html"><span class="nav-number">28</span><span>可复现的结构宏观经济学</span></a></li></ol></details></nav>
+  <nav class="reference-navigation" aria-label="参考资料"><h2>参考资料</h2><ul><li><a href="../appendices/mathematical-certificates.html">数学误差界及其适用范围</a></li><li><a href="../appendices/computational-record.html">计算实验</a></li><li><a href="../appendices/python-guide.html">使用与修改 Python 配套程序</a></li><li><a href="../appendices/references.html">参考文献</a></li><li><a href="../../../interactive_html/index.html?lang=zh">交互课程</a></li></ul></nav>
+</aside><button class="nav-scrim" data-close-nav aria-label="关闭教材导航" tabindex="-1"></button>
+<div class="reader-layout"><main class="reading-main" id="main"><header class="chapter-heading" id="ch:02"><p class="chapter-identity">第 2 章</p><h1>宏观数据与测量</h1><nav class="page-resources" aria-label="本页资源"><a href="../../../book/Structural_Estimation_in_Macroeconomics.pdf#page=51" title="在教材 PDF 中打开本节">PDF 第 19 页</a> <a href="../answers/ch02.html">参考答案</a> <a href="../../../notebooks/01_growth.ipynb" download>Python 笔记本</a> <a href="../../../latex/chapters/ch02/main.tex">LaTeX 源文件</a></nav></header>
+<article class="manuscript"><p>经济在整个季度中持续生产商品，其统计发布则在之后到达，并附带支出类别、价格指数、人口计数与修订历史。由于家庭与企业在汇编这份记录之前便已作出决策，将模型选择与公布数据联结起来需要一条显式观测方程，其定义与变换决定了估计量能够看到的经济变动。</p>
+<p>季度储蓄选择在不同报告日程上留下投资流量与资本存量：公布的流量可能经过年化处理，而存量可能按年末时点记录，因此将任一序列引入模型都需要重构统一的单位与时序。本章在引入估计量之前先建立这一核算基础，将国民账户边界与实测要素投入及增长核算连接起来<span class="citation" data-cites="Solow1957">(<a href="ch02.html#ref-Solow1957" role="doc-biblioref">Solow 1957</a>)</span>。</p>
+<div class="learningobjectives">
+<div class="block-title">
+<p><strong>学习目标</strong></p>
+</div>
+<p>读者应能协调模型资源约束与国民账户；一致换算存量、流量和比率；构造并诊断资本与生产率度量；推导观测方程；解释滤波与测量误差如何改变估计所用信息。</p>
+</div>
+<h2 id="an-accounting-boundary-for-the-model"><span class="section-number">2.1</span> 模型的核算边界</h2>
+<p>在含政府购买的单一商品封闭经济中，消费、总投资和购买均衡量一个模型期内同一种商品的流量。资本为期初存量。资源与积累恒等式为<span class="equation-wrap"><span class="math-anchor" id="eq:02-accounts"></span><span class="math display">\[\begin{equation}
+ Y_t=C_t+I_t+G_t,\qquad
+ K_{t+1}=(1-\delta)K_t+I_t.\tag{2.1}
+\end{equation}\]</span></span>投资包含重置投资，因此若在代入资本积累方程之前先从<span class="math inline">\(I_t\)</span>中扣除折旧，便会重复计算折旧。政府转移在家庭与政府预算之间再分配购买力，而不在资源约束中直接消耗实物商品。</p>
+<p>在开放经济中，商品作为净出口跨越核算边界；在经济体内部，存货积累、住房与耐用品各自都迫使建模者决定状态向量追踪哪些资产。将耐用品购买视为投资会改变与效用相配对的消费流，而对企业资本建模则需要基于同一资产边界界定投资序列；一旦确定了这些边界，任何核算差异都标志着观测方程必须予以刻画的类别。</p>
+<p>按当期价格计，名义支出分项之和恰好等于总支出；而当相对价格波动时，分别平减的各分项使用的是不同期的价格权重。由于链式数量指数在相邻期间逐期更新权重，链式美元分项在参考年份之外通常不加总为实际 GDP<span class="citation" data-cites="BEANIPAHandbook">(<a href="ch02.html#ref-BEANIPAHandbook" role="doc-biblioref">U.S. Bureau of Economic Analysis n.d.</a>)</span>。单一商品模型对该记录施加了共同相对价格约束，利用名义支出获取分项份额、利用物量指数获取真实增长，并将指数关系通过观测方程带入模型。</p>
+<p>福利计算将范围拓展至 GDP 生产边界之外：模型人口除市场商品外还重视闲暇、公共服务与环境质量，并通过偏好与损害函数为非市场收益与成本定价。</p>
+<h2 id="stocks-flows-and-time-units"><span class="section-number">2.2</span> 存量、流量与时间单位</h2>
+<p>设季度 GDP 以年率报告，为<span class="math inline">\(Y_t^{\mathrm{ann}}=4Y_t^{q}\)</span>，资本按存量测量。转为模型季度单位得到<span class="equation-wrap"><span class="math-anchor" id="eq:02-stockflow"></span><span class="math display">\[\begin{equation}
+ \frac{K_t}{Y_t^{q}}=4\frac{K_t}{Y_t^{\mathrm{ann}}}.\tag{2.2}
+\end{equation}\]</span></span>三年的资本产出比对应十二个季度，这一换算进入稳态租金回报与贴现因子校准，而两个年化流量之比则因年化因子相互抵消而不受影响。</p>
+<p>复利遵循非线性规律。对季度实际总回报<span class="math inline">\(R_q\)</span>，年化总回报为<span class="math inline">\(R_q^4\)</span>；对固定季度折旧率<span class="math inline">\(\delta_q\)</span>，年度折旧比例等于<span class="math inline">\(1-(1-\delta_q)^4\)</span>，因而将年率简单除以四只是一阶近似。同样，<span class="math inline">\(400\Delta\log Y_t\)</span>给出连续复利年化百分比增长，而精确的离散年化增长率为<span class="math inline">\(100[(\frac{Y_t}{Y_{t-1}})^4-1]\)</span>。</p>
+<p>人口分母决定了被建模的劳动边际，因为当就业人数或平均工时变动时，人均产出、每名就业者产出与每小时产出各不相同。设人口为<span class="math inline">\(N_t\)</span>、总工时为<span class="math inline">\(H_t\)</span>，有<span class="math display">\[\Delta\log(\frac{Y_t}{N_t})
+ =\Delta\log(\frac{Y_t}{H_t})+\Delta\log(\frac{H_t}{N_t}),\]</span>因此用人口除以总工时在第二项中同时保留了广延与集约劳动边际，而用就业人数作分母则只分离出在业人员的平均工时。</p>
+<p>产出<span class="math inline">\(Y_t\)</span>由已经到位的期初资本<span class="math inline">\(K_t\)</span>生产，而<span class="math inline">\(t\)</span>期投资用于建设下一期的<span class="math inline">\(K_{t+1}\)</span>。公布的年末资本存量记录的是该时序中更靠后的时点，因此对存量取平均或插值隐含地构造了另一条测量方程。</p>
+<p>在封闭的单一商品经济中，总投资与产出的其他用途共享同一期间。家庭账户记录工资、资产收益、税收、转移支付、消费与储蓄。公共账户记录税收与转移支付的另一端。将各账户相加，经济体内部的支付相互抵消，使生产等于其资源用途。转移支付改变谁能够支出和储蓄，而并不直接使用商品。将其计入政府消费，刻画的则是产出的不同用途以及不同的干预。</p>
+<p>两部门例子说明加总不能省略价格。令<span class="math inline">\(q_{1t}\)</span>与<span class="math inline">\(q_{2t}\)</span>为产出，对应正价格<span class="math inline">\(p_{1t}\)</span>与<span class="math inline">\(p_{2t}\)</span>。名义产出为<span class="math inline">\(V_t=p_{1t}q_{1t}+p_{2t}q_{2t}\)</span>。采用基期价格定义特定固定价格数量总量<span class="math inline">\(Y_t^0=p_{10}q_{1t}+p_{20}q_{2t}\)</span>，其增长取决于选定价格权重。与<span class="math inline">\(Y_t^0\)</span>匹配的单一商品生产模型，通过这些权重解释再配置。政策若显著改变相对价格，维持的加总方式可同时影响测得生产率与实际支出比较。多部门模型能明确保留两个数量与相对价格。</p>
+<p>购买汽车会形成在购买日期之后持续提供服务的耐用品存量。若效用取决于这些服务，模型便需要该存量的运动规律以及从记录购买到服务的映射。将这笔支出直接视为当期消费，则定义了另一种近似。所选边界随后决定了实测非耐用品消费、家庭储蓄以及进入欧拉方程的回报。住房、存货与政府资本同样需要使记录支出与模型所使用的资产或服务相一致。</p>
+<p>人均归一化也改变积累方程。设总资本服从<span class="math inline">\(K_{t+1}=(1-\delta)K_t+I_t\)</span>，人口满足<span class="math inline">\(N_{t+1}=G_NN_t\)</span>且<span class="math inline">\(G_N&gt;0\)</span>。定义<span class="math inline">\(k_t=\frac{K_t}{N_t}\)</span>和<span class="math inline">\(i_t=\frac{I_t}{N_t}\)</span>。总量规律除以<span class="math inline">\(N_{t+1}\)</span>得到<span class="equation-wrap"><span class="math-anchor" id="eq:02-rev-percapita-capital"></span><span class="math display">\[\begin{equation}
+\tag{2.3}
+ \underbrace{G_N k_{t+1}}_{\text{next capital for a growing population}}
+ =\underbrace{(1-\delta)k_t}_{\text{surviving current capital}}
+ +\underbrace{i_t}_{\text{current investment per person}}.
+\end{equation}\]</span></span>。投资分母为当期人口，因为流量归属于当期决策者。分母采用次年人口的数据集需要额外换算。因此，每个人均数据文件的参考人口决定递推中的人口换算。</p>
+<h2 id="constructed-states-capital-and-productivity"><span class="section-number">2.3</span> 构造的状态：资本与生产率</h2>
+<p>对折旧率固定为<span class="math inline">\(0&lt;\delta&lt;1\)</span>的同质资产，须指定初始存量及价格一致的总投资序列。一步递推为<span class="math inline">\(K_1=(1-\delta)K_0+I_0\)</span>，两步为<span class="math display">\[K_2=(1-\delta)^2K_0+(1-\delta)I_0+I_1.\]</span>。继续代入得到<span class="equation-wrap"><span class="math-anchor" id="eq:02-pim"></span><span class="math display">\[\begin{equation}
+ \widehat K_t=(1-\delta)^t\widehat K_0
+ +\sum_{j=0}^{t-1}(1-\delta)^{t-1-j}I_j.\tag{2.4}
+\end{equation}\]</span></span>。每项投资流量的存续权重由其年龄决定。稳态初始化依据该校准赋定<span class="math inline">\(\widehat K_0\)</span>。投资与折旧正确时，初始误差按<span class="math inline">\((1-\delta)^t(\widehat K_0-K_0)\)</span>演化。加总使用寿命与价格变化不同的资产，需要相应资产专属积累输入。低折旧使初始化影响持久。预热期按上述几何速率降低初始化误差。投资测量与资产边界需要分别提供证据。</p>
+<p>在投入测量正确、没有额外生产楔子的柯布—道格拉斯生产下，产出与对数技术残差满足<span class="equation-wrap"><span class="math-anchor" id="eq:02-tfp"></span><span class="math display">\[\begin{equation}
+ Y_t=Z_tK_t^\alpha H_t^{1-\alpha},\qquad
+ z_t=\log Y_t-\alpha\log K_t-(1-\alpha)\log H_t.\tag{2.5}
+\end{equation}\]</span></span>。利用率变化、劳动质量改变、加成或加总误差存在时，同一构造残差会混合这些来源。将其创新解释为外生技术冲击，还须规定随机过程及相对主体信息的排除限制。</p>
+<p>对可微生产<span class="math inline">\(Y=F(K,H,t)\)</span>，全微分给出增长核算。竞争性要素定价与规模报酬不变使投入系数对应收入份额。导数为<span class="equation-wrap"><span class="math-anchor" id="eq:02-growth-account"></span><span class="math display">\[\begin{equation}
+ \frac{\dot Y}{Y}=\frac{F_t}{Y}
+ +\frac{F_K\,K}{Y}\frac{\dot K}{K}
+ +\frac{F_H\,H}{Y}\frac{\dot H}{H}.\tag{2.6}
+\end{equation}\]</span></span>。在竞争性要素定价与规模报酬不变下，系数为要素收入份额<span class="math inline">\(\frac{rK}{Y}\)</span>与<span class="math inline">\(\frac{wH}{Y}\)</span>。扣除这些加权投入变化便定义残差。将其解释为纯技术变化，需要生产表示以及定价和测量假设。</p>
+<p>劳动增进型技术为<span class="math inline">\(Y=K^\alpha(AH)^{1-\alpha}\)</span>时，希克斯中性残差为<span class="math inline">\(Z=A^{1-\alpha}\)</span>，因此<span class="math inline">\(\Delta\log Z=(1-\alpha)\Delta\log A\)</span>。混淆这两种技术约定，会改变估计创新方差及其到产出反应的换算。要素份额用于约束生产弹性前，还须处理自雇收入、税收与经济利润。</p>
+<p>折旧随日期变化时，定义<span class="math inline">\(s_t=1-\delta_t\)</span>并假定<span class="math inline">\(0\leq s_t\leq1\)</span>。相同代入得到<span class="equation-wrap"><span class="math-anchor" id="eq:02-rev-varying-survival"></span><span class="math display">\[\begin{equation}
+\tag{2.7}
+ K_t=\left(\prod_{j=0}^{t-1}s_j\right)K_0
+ +\sum_{i=0}^{t-1}\left(\prod_{j=i+1}^{t-1}s_j\right)I_i,
+\end{equation}\]</span></span>，其中空乘积等于一。在规定时序下，新安装流量<span class="math inline">\(I_{t-1}\)</span>进入<span class="math inline">\(K_t\)</span>，不再附加存续因子。投资须经过建设延迟才生产的模型，会移动这一索引。该索引细节同时改变推断资本，以及公共投资冲击开始提高生产的日期。</p>
+<p>投资误差的积累方式不同于初始误差。设重构投资为<span class="math inline">\(I_t+\xi_t\)</span>，真实折旧率已知且恒定，初始误差为<span class="math inline">\(e_0\)</span>。用测量递推减去真实递推得<span class="math display">\[e_{t+1}=(1-\delta)e_t+\xi_t,
+ \qquad
+ e_t=(1-\delta)^t e_0+\sum_{j=0}^{t-1}(1-\delta)^{t-1-j}\xi_j.\]</span>一次性投资误差在发生后按几何速率衰减，而重复误差每期都会注入新偏差。若<span class="math inline">\(\xi_t\)</span>为方差<span class="math inline">\(\sigma_\xi^2\)</span>的独立零均值噪声且<span class="math inline">\(0&lt;\delta&lt;1\)</span>，其对资本误差方差的平稳贡献为<span class="math inline">\(\frac{\sigma_\xi^2}{1-(1-\delta)^2}\)</span>，因此低折旧率会使资本存量成为投资测量噪声的持久积累器。延长样本前预热期能缩小初始误差，而持续的投资噪声仍通过每一笔新流量进入存量。</p>
+<p>生产率残差继承了全部投入测度假设。在柯布—道格拉斯设定下，设记录对数满足<span class="math inline">\(\log\widehat Y=\log Y+e_Y\)</span>、<span class="math inline">\(\log\widehat K=\log K+e_K\)</span>与<span class="math inline">\(\log\widehat H=\log H+e_H\)</span>。固定真实产出弹性得到<span class="equation-wrap"><span class="math-anchor" id="eq:02-rev-tfp-measurement-error"></span><span class="math display">\[\begin{equation}
+\tag{2.8}
+ \widehat z-z
+ =\underbrace{e_Y}_{\text{output recording error}}
+ -\underbrace{\alpha e_K}_{\text{capital contribution}}
+ -\underbrace{(1-\alpha)e_H}_{\text{hours contribution}}.
+\end{equation}\]</span></span>这些误差项的协方差决定了<span class="math inline">\(\widehat z-z\)</span>的方差与持续性：产出与工时的共同填报误差可能部分抵消，而经由<span class="math inline">\(K_t\)</span>传递的投资噪声则会给实测生产率制造持久波动。将构造出的残差视为外生技术新息，因而依赖于排除或单独建模这些测量误差的限制。</p>
+<p>在投入度量精确、构造弹性为<span class="math inline">\(\widehat\alpha\)</span>时，将残差与真实<span class="math inline">\(\alpha\)</span>下的值比较。二者之差为<span class="math display">\[\widehat z_t-z_t
+ =-(\widehat\alpha-\alpha)(\log K_t-\log H_t).\]</span>。因此，具有趋势的资本劳动比可使常数弹性误差产生趋势性偏差。弹性误差与投入误差同时存在时，各项组合，还包括弹性误差与记录投入误差的乘积。因此，构造残差的持续性依赖生产弹性与要素份额假设。</p>
+<h2 id="the-observation-equation-is-a-statistical-model"><span class="section-number">2.4</span> 观测方程是一种统计模型</h2>
+<p>令<span class="math inline">\(\widehat y_t\)</span>表示模型产出偏离平稳参考值的对数偏离。若观测人均产出对数带有确定性趋势<span class="math inline">\(a+gt\)</span>，简单观测方程为<span class="equation-wrap"><span class="math-anchor" id="eq:02-level-observation"></span><span class="math display">\[\begin{equation}
+ d_t=a+gt+\widehat y_t+v_t.\tag{2.9}
+\end{equation}\]</span></span>常数<span class="math inline">\(a\)</span>与<span class="math inline">\(g\)</span>可联合估计、依据外部证据固定或经变换消除，而每种选择利用数据的方式各异。一阶差分得到<span class="math display">\[\Delta d_t=g+\widehat y_t-\widehat y_{t-1}+v_t-v_{t-1},\]</span>将独立的水平测量误差转化为增长率中的移动平均误差，因此对差分序列套用独立误差似然会改变统计模型。</p>
+<p>求得局部模型解后，将记录序列写为<span class="math inline">\(d_t=a+Bs_t+v_t\)</span>。<span class="math inline">\(B\)</span>的每一行将求解状态映射为具体可观测量——消费、人均产出或百分比偏离——而零元素排除了遗漏状态的直接贡献，共同的物价平减指数或调查来源则表现为跨行相关的测量误差。</p>
+<p>每当通过可逆映射<span class="math inline">\(\varepsilon_t=h(d_t;\theta)\)</span>恢复冲击时，数据密度中都包含一个雅可比项：<span class="equation-wrap"><span class="math-anchor" id="eq:02-jacobian"></span><span class="math display">\[\begin{equation}
+ p(d_t\mid\theta)=p_\varepsilon(h(d_t;\theta)\mid\theta)
+ \left|\det\frac{\partial h(d_t;\theta)}{\partial d_t'}\right|.\tag{2.10}
+\end{equation}\]</span></span>略去依赖参数的行列式会改变似然：例如若<span class="math inline">\(d=\sigma\varepsilon\)</span>且<span class="math inline">\(\varepsilon\)</span>为标准正态，密度<span class="math inline">\(\frac{1}{\sigma}\phi(\frac{d}{\sigma})\)</span>依靠雅可比因子<span class="math inline">\(\frac{1}{\sigma}\)</span>来惩罚过大的尺度，因此有效的似然始终把冲击密度与变量替换行列式成对使用。</p>
+<div class="example">
+<div class="block-title">
+<p><strong>例 2.1（含噪观测下的持久活动）。</strong></p>
+</div>
+<p>令潜在活动满足<span class="math inline">\(x_t=\rho x_{t-1}+\epsilon_t\)</span>、<span class="math inline">\(|\rho|&lt;1\)</span>，观测为<span class="math inline">\(d_t=x_t+v_t\)</span>。创新与测量误差彼此独立、跨期独立，方差为<span class="math inline">\(q\)</span>与<span class="math inline">\(r\)</span>。在平稳状态令<span class="math inline">\(S=\frac{q}{1-\rho^2}\)</span>，则<span class="math display">\[\gamma_d(0)=S+r,\quad \gamma_d(1)=\rho S,\quad
+ \gamma_d(2)=\rho^2S.\]</span>。<span class="math inline">\(d_t\)</span>对自身滞后回归估计<span class="math inline">\(\frac{\rho S}{S+r}\)</span>，向零衰减。在<span class="math inline">\(\gamma_d(1)\neq0\)</span>时，总体自协方差识别<span class="math display">\[\rho=\frac{\gamma_d(2)}{\gamma_d(1)},\quad
+ S=\frac{\gamma_d(1)}{\rho},\quad r=\gamma_d(0)-S.\]</span>。在<span class="math inline">\(\rho=0\)</span>处，潜在活动与记录误差是独立白噪声；其和识别<span class="math inline">\(q+r\)</span>，各自方差仍未识别。</p>
+</div>
+<p>线性数据变换可逆、且雅可比项得到一致处理时，它保留完整似然。设<span class="math inline">\(d\in\R^T\)</span>具有密度<span class="math inline">\(p_d(d;\theta)\)</span>，令<span class="math inline">\(\widetilde d=Ld\)</span>，其中<span class="math inline">\(L\)</span>为已知非奇异矩阵。变换后密度为<span class="math display">\[p_{\widetilde d}(\widetilde d;\theta)
+ =p_d(L^{-1}\widetilde d;\theta)|\det L|^{-1}.\]</span>。若<span class="math inline">\(L\)</span>独立于<span class="math inline">\(\theta\)</span>，对数行列式在优化中为常数，最大化参数不变。数据值、协方差及初始条件处理须共同变换。删除观测或去除拟合趋势通常形成不可逆映射及不同统计实验。该改变可出于研究目的，其信息损失须在拟合前说明。</p>
+<p>去均值说明了这一区分。令<span class="math inline">\(M=I-\frac{1}{T}\boldsymbol1\boldsymbol1'\)</span>与<span class="math inline">\(\widetilde d=Md\)</span>，则<span class="math inline">\(M\boldsymbol1=0\)</span>，因此<span class="math inline">\(M\)</span>的秩为<span class="math inline">\(T-1\)</span>，变换后的向量位于超平面<span class="math inline">\(\boldsymbol1'\widetilde d=0\)</span>上。它不存在定义在整个空间上的非奇异<span class="math inline">\(T\)</span>维高斯密度，该空间为<span class="math inline">\(\R^T\)</span>。适当处理可以在似然中保留截距，采用合适的<span class="math inline">\(T-1\)</span>维变换，或使用条件方法。将去均值观测输入为不受约束、相互独立的水平值设计的似然，会对其协方差与自由度施加不同假设。</p>
+<p>增长变换需要初始观测。对日期零至<span class="math inline">\(T\)</span>，定义<span class="math inline">\(\Delta d_t=d_t-d_{t-1}\)</span>，其中<span class="math inline">\(t=1,\ldots,T\)</span>。从<span class="math inline">\((d_0,d_1,\ldots,d_T)\)</span>到<span class="math inline">\((d_0,\Delta d_1,\ldots,\Delta d_T)\)</span>的映射可逆，行列式为一。仅保留<span class="math inline">\(T\)</span>个增长率的映射删除初始水平。增长似然可条件于该水平、在初始规律下将其积分消去，或采用平稳差分表示。每种选择决定早期条件密度。经济增长模型与数据变换须说明所用初始信息。</p>
+<p>独立水平测量噪声在差分后变得相关。若<span class="math inline">\(v_t\)</span>方差为<span class="math inline">\(r\)</span>且跨期独立，令<span class="math inline">\(u_t=v_t-v_{t-1}\)</span>，则<span class="math inline">\(\Var(u_t)=2r\)</span>、<span class="math inline">\(\Cov(u_t,u_{t-1})=-r\)</span>，且<span class="math inline">\(\Cov(u_t,u_{t-j})=0\)</span>，适用于<span class="math inline">\(j\geq2\)</span>。滞后一阶协方差可由展开<span class="math display">\[\E[(v_t-v_{t-1})(v_{t-1}-v_{t-2})]
+ =-\E[v_{t-1}^2]=-r.\]</span>得到。将增长噪声设为独立且方差为<span class="math inline">\(2r\)</span>的似然，给出正确的单期方差及错误的跨期协方差。将滞后噪声加入状态可保留精确变换表示。</p>
+<p>混合频率观测也可按同样规范书写。设月度潜在状态服从<span class="math inline">\(x_m=\rho x_{m-1}+\epsilon_m\)</span>，创新独立且方差为<span class="math inline">\(q\)</span>。季末观测每隔三个月抽样一个状态：<span class="math display">\[x_{3t}=\rho^3x_{3t-3}
+ +\rho^2\epsilon_{3t-2}+\rho\epsilon_{3t-1}+\epsilon_{3t}.\]</span>。其季度转移系数为<span class="math inline">\(\rho^3\)</span>，创新方差为<span class="math inline">\(q(1+\rho^2+\rho^4)\)</span>。三个月状态的季度平均，对初始状态与创新采用不同组合，因此需要不同观测方程。频率转换同时涉及决策时序、加总权重与参数幂次。</p>
+<p>含噪活动例还可完整检验识别。在<span class="math inline">\(S=\frac{q}{1-\rho^2}\)</span>下，独立性给出<span class="math inline">\(\gamma_d(j)=\rho^jS\)</span>，适用于<span class="math inline">\(j\geq1\)</span>和<span class="math inline">\(\gamma_d(0)=S+r\)</span>。若<span class="math inline">\(\gamma_d(1)\ne0\)</span>，比值<span class="math inline">\(\frac{\gamma_d(2)}{\gamma_d(1)}\)</span>恢复<span class="math inline">\(\rho\)</span>。所隐含的<span class="math inline">\(S\)</span>、<span class="math inline">\(q\)</span>及<span class="math inline">\(r\)</span>须满足非负性、<span class="math inline">\(|\rho|&lt;1\)</span>及其余自协方差限制。任意样本协方差估计会因抽样变异而违反这些限制。受约束状态空间似然遵守参数域，并使用所有日期。在长模拟样本中，两种方法的一致是共同维持假设下的实现比较。</p>
+<h2 id="trends-cycles-and-information-dates"><span class="section-number">2.5</span> 趋势、周期与信息日期</h2>
+<p>对于平衡增长经济，估计需要说明记录到的长期变动如何与平稳决策相联系。对增长建模直接使用变动量。加入趋势状态可在水平值中分离长期成分与周期成分。应用滤波器则定义了一个具有自身协方差与信息时序的变换后观测。每种选择都为同一个基础经济问题提供不同的观测系统。</p>
+<p>给定<span class="math inline">\(T\geq3\)</span>、对数数据<span class="math inline">\(d\in\R^T\)</span>与<span class="math inline">\(\lambda\geq0\)</span>，Hodrick–Prescott 趋势最小化<span class="math display">\[\begin{equation}
+ \sum_{t=1}^{T}(d_t-\tau_t)^2
+ +\lambda\sum_{t=2}^{T-1}(\tau_{t+1}-2\tau_t+\tau_{t-1})^2.
+\end{equation}\]</span>。Hodrick–Prescott 变换可由其二次目标函数推导。对于固定的<span class="math inline">\(T\geq3\)</span>与<span class="math inline">\(\lambda\geq0\)</span>，将目标写为<span class="math inline">\((d-\tau)'(d-\tau)+\lambda\tau'D'D\tau\)</span>。其关于<span class="math inline">\(\tau\)</span>的导数为<span class="math inline">\(-2d+2\tau+2\lambda D'D\tau\)</span>。令其为零可得<span class="math inline">\((I+\lambda D'D)\tau=d\)</span>。对任意非零向量<span class="math inline">\(v\)</span>，有<span class="math display">\[v'(I+\lambda D'D)v=v'v+\lambda(Dv)'Dv&gt;0,\]</span>，因此该矩阵正定且解唯一。在给定样本长度与平滑参数下，确定性周期矩阵<span class="math inline">\(F=I-(I+\lambda D'D)^{-1}\)</span>在靠近样本端点处的行不同于其内部各行，因为差分惩罚在端点处相邻项较少。周期协方差为<span class="math inline">\(F\Sigma_dF'\)</span>。为将滤波后数据与模型矩作比较，须对模拟观测数据施加相同的滤波器、样本长度与端点处理。</p>
+<p>在历史政策制定日，未来的统计发布尚未到达。由于双边滤波器利用未来观测重构当期趋势且后期修订会改写历史，预测或政策信息研究必须采用决策当日可得的数据版本，或对信息缺口显式建模<span class="citation" data-cites="OrphanidesVanNorden2002">(<a href="ch02.html#ref-OrphanidesVanNorden2002" role="doc-biblioref">Orphanides and Norden 2002</a>)</span>。</p>
+<p>在同一季度内，月度序列既可能取三月平均，也可能按季末抽样，二者在月度新息上的载荷不同，而季节调整还会对记录路径作进一步变换。</p>
+<p>确定性趋势假设一旦系数已知，长期增长路径便随之固定，而随机趋势允许永久性冲击，从而带来不同的预测误差以及对持久波动的不同解释。设观测对数产出满足<span class="math inline">\(d_t=\tau_t+x_t+v_t\)</span>，其中<span class="math inline">\(\tau_t=\tau_{t-1}+g+\eta_t\)</span>且<span class="math inline">\(x_t=\rho x_{t-1}+\epsilon_t\)</span>（<span class="math inline">\(|\rho|&lt;1\)</span>）：对<span class="math inline">\(x_t\)</span>的冲击随时间衰减，而对<span class="math inline">\(\tau_t\)</span>的冲击则会永久移动长期水平。</p>
+<p>水平值似然把趋势与周期同时放入状态向量，而增长率似然中的差分消去了趋势水平并改变了剩余项的序列相关结构。在将持久位移归因于永久收入而非缓慢周期之前，应先比较不同趋势设定隐含的样本外预测。</p>
+<p>数据修订增加了另一重维度。设<span class="math inline">\(d_t^{(r)}\)</span>表示信息日期<span class="math inline">\(r\)</span>发布的数值：最新修订历史不同于政策制定者在日期<span class="math inline">\(t\)</span>所见的数据。实证规则研究因而可能需要两条观测方程——一条刻画决策日所见的实时发布集<span class="math inline">\(\mathcal R_t\)</span>，另一条刻画最终结果版本——因为若以事后修订完的终值替换当时版本，便等于赋予决策者后见之明并会扭曲估计的规则系数。</p>
+<p>当新的源信息修订一整段历史数据时，修订会将不同日期的测量值联系起来。重新分类则可能将不同支出类别联系起来。修订模型会明确刻画这些依赖关系。对于历史结果比较，一个一致的最新数据版本便可固定实测记录。对于关注当时所掌握信息的问题，则由各时点共同可得的实时数据版本来固定决策者所看到的记录。具体选择服从于所研究的信息实验。</p>
+<p>在仅有年度资本观测时，插值会在记录存量之间赋定一条季度路径。所得各点共享这一构造方式。将季度状态直接联结到年度均值或年末测量值，则保留了证据的实际频率。调查中断或口径重定义同样需要明确的水平位移模型或可比样本。元数据与经济问题共同决定进入似然函数的测量形式。</p>
+<p>测量惯例可通过定义记录单位的参数影响识别。将每个产出观测乘以未知常数，可吸收到水平参数中，并保持增长反应不变。工时缩放若没有同步缩放时间禀赋，就会改变劳动负效用系数及 Frisch 弹性解释。因此，归一化须连同其改变的参数一起记录。跨研究参数比较采用共同单位归一化及相应参数变换。</p>
+<p>位于<span class="math inline">\(D\)</span>零空间的确定性趋势不受曲率惩罚。对线性序列<span class="math inline">\(d_t=a+bt\)</span>，有<span class="math inline">\(Dd=0\)</span>，唯一解为<span class="math inline">\(\tau=d\)</span>，周期为零。随机周期输入经<span class="math inline">\(F\)</span>后未必继续独立。即使协方差为<span class="math inline">\(\sigma^2I\)</span>的白噪声，也会变为协方差为<span class="math inline">\(\sigma^2FF'\)</span>的序列。将其滤波后自相关匹配到未滤波模型，会把部分诱发依赖归因于经济传导。对模型模拟观测施加相同有限样本变换，可建立同口径矩比较。</p>
+<p>实时信息集可表示为已发布测量的集合。令<span class="math inline">\(\mathcal R_t\)</span>只包含决策日期<span class="math inline">\(t\)</span>之前发布的数值及其当时版本。即使基础历史生产相同，基于<span class="math inline">\(\mathcal R_t\)</span>的政策规则也可不同于基于最新修订历史<span class="math inline">\(\mathcal R_T\)</span>的规则。相关条件预测为<span class="math inline">\(\E[Y_{t+h}\mid\mathcal R_t]\)</span>。替换为条件于<span class="math inline">\(\mathcal R_T\)</span>的事后平滑状态，会改变预测的信息。实证问题涉及政策反应、预测误差或主体信念时，这一区分必不可少。</p>
+<p>在给定维持信息后，缺失性与未建模结果条件独立时，令<span class="math inline">\(S_t\)</span>在日期<span class="math inline">\(t\)</span>从<span class="math inline">\(d_t=a+Bx_t+v_t\)</span>中选择已知的被观测行。观测系统为<span class="math display">\[d_t^{\mathrm{obs}}=S_ta+S_tBx_t+S_tv_t,
+ \qquad \Var(S_tv_t)=S_t\Var(v_t)S_t'.\]</span>。没有任何行被观测时，状态按转移演化，不作测量更新。调查参与若取决于未观测收入，是否响应这一事件就携带信息，需要联合选择模型。</p>
+<p>生产季度与其公布日期定位的是不同事件。GDP 在季度内生产，而在之后公布；政策决策可能落在这两者之间。仅按生产季度将 GDP 与利率连接，可能会把当时尚未公布的信息赋予政策方程。将发布日历与模型的决策日期对齐，即可恢复预期的先后顺序。GDP 练习使用一致的修订后历史快照开展留出样本预测比较；附录<a href="../appendices/computational-record.html#app:record" data-reference-type="ref" data-reference="app:record" title="Printed PDF page 511">B</a>记录了其样本与证据范围。</p>
+<h2 id="numerical-workshop-a-measurement-audit"><span class="section-number">2.6</span> 数值工作坊：测量审计</h2>
+<p>创建一个资本、投资、产出与人口均已知的合成季度经济，同时存储每季实际流量及年化流量。从相同初始资本出发，用方程<a href="ch02.html#eq:02-pim" data-reference-type="eqref" data-reference="eq:02-pim" title="Printed PDF page 22">(2.4)</a>重构存量；随后故意将年化投资输入季度递推。比较资源残差及隐含资本产出比。合成路径提供这一受控单位实验的已知资本基准。</p>
+<p>随后模拟完整示例中的含噪自回归。在重复样本中比较普通回归系数与自协方差比值估计。第一阶自协方差很小时，比值可能表现不佳，应检查其在各次重复中的抽样分布。观测方程与转移方程明确后，状态空间似然提供另一种估计途径。</p>
+<p>将原始记录与其变换后序列分开保存。在变换函数中明确频率、年化方式、价格基期、人口分母与数据版本。在连接各序列之前先校验发布日期，并记录连接后剩余的样本，以便遗漏日期或尚未发布的版本在测量阶段即清晰可见。</p>
+<p>有效的审计从预期值可由核算关系推出的断言开始。由季度投资重构资本路径，核对<span class="math inline">\(K_{t+1}-(1-\delta)K_t-I_t\)</span>在舍入精度内为零。将产出与投资分别表示为实际季度流量与年率，再换算回来，比较变换值。为资本明确记录期初或期末标记。这些检查检验变换本身，除赋定的折旧约定外，无须任何估计的经济参数。</p>
+<p>准确追踪每项变换消耗的观测数：一阶差分用到两个相邻水平值，四季度对数差分跨越五个季度日期，中心化滤波器则会前瞻未来各期。记录首末有效日期及被剔除的观测；在留出样本预测比较中，仅在训练窗口内估计中心化与趋势参数并在样本外保持固定，以确保检验只使用预测者当时可用的信息。</p>
+<p>运行滤波器前，按记录序列的精确单位写出观测行——无论是对数偏离、季度对数增长、年化百分比增长还是人均水平——并用已知的合成状态路径进行测试。百分之一的阶跃上升随后保持恒定水平，应当仅在阶跃当期产生非零增长，从而在缩放或滞后错误进入似然之前将其暴露出来。</p>
+<h2 id="further-reading"><span class="section-number">2.7</span> 延伸阅读</h2>
+<p><span class="citation" data-cites="BEANIPAHandbook">U.S. Bureau of Economic Analysis (<a href="ch02.html#ref-BEANIPAHandbook" role="doc-biblioref">n.d.</a>)</span>说明测量边界背后的国民账户概念与指数惯例。<span class="citation" data-cites="Harvey1989">Harvey (<a href="ch02.html#ref-Harvey1989" role="doc-biblioref">1989</a>)</span>发展明确包含不可观测组成部分的模型，<span class="citation" data-cites="OrphanidesVanNorden2002">Orphanides and Norden (<a href="ch02.html#ref-OrphanidesVanNorden2002" role="doc-biblioref">2002</a>)</span>说明事后与实时产出缺口为何不同。第<a href="ch11.html#ch:11" data-reference-type="ref" data-reference="ch:11" title="Printed PDF page 171">11</a>章讨论线性观测系统的似然计算。</p>
+<h2 id="exercises:ch02"><span class="section-number">2.8</span> 习题</h2>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 2.1（频率一致性）。</strong></p>
+</div>
+<p><span id="ex:02-1" data-label="ex:02-1"></span><span class="sans-serif">[D] 难度 1</span> 资本为 300，年化季度产出为 100，年化季度投资为 20。求以季度为单位的资本产出比及实际季度投资。若年度折旧率为<span class="math inline">\(0.08\)</span>，计算精确季度折旧率与下期资本存量。</p>
+<p><a href="../answers/ch02.html#answer:02-1" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 2.2（初始化与残差）。</strong></p>
+</div>
+<p><span id="ex:02-2" data-label="ex:02-2"></span><span class="sans-serif">[D] 难度 2</span> 说明初始资本误差如何在永续盘存法下传播。对柯布—道格拉斯技术，推导仅资本测量有误时，测得与真实对数生产率之差。解释资本高估时该差的符号。</p>
+<p><a href="../answers/ch02.html#answer:02-2" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 2.3（分离活动与噪声）。</strong></p>
+</div>
+<p><span id="ex:02-3" data-label="ex:02-3"></span><span class="sans-serif">[I] 难度 2</span> 在完整示例中，设<span class="math inline">\(\gamma_d(0)=3\)</span>、<span class="math inline">\(\gamma_d(1)=1\)</span>与<span class="math inline">\(\gamma_d(2)=0.5\)</span>。恢复<span class="math inline">\(\rho,q,r\)</span>及总体滞后回归系数。解释<span class="math inline">\(\rho=0\)</span>处的识别失败。</p>
+<p><a href="../answers/ch02.html#answer:02-3" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 2.4（可逆观测映射）。</strong></p>
+</div>
+<p><span id="ex:02-4" data-label="ex:02-4"></span><span class="sans-serif">[D] 难度 2</span> 假定<span class="math inline">\(d_t=\mu+\sigma\epsilon_t\)</span>，其中<span class="math inline">\(\epsilon_t\)</span>为相互独立的标准正态变量，且<span class="math inline">\(\sigma&gt;0\)</span>。推导对数似然及<span class="math inline">\(\mu\)</span>和<span class="math inline">\(\sigma^2\)</span>的内点极大似然估计量。说明遗漏雅可比项会发生什么。</p>
+<p><a href="../answers/ch02.html#answer:02-4" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 2.5（差分后的记录噪声）。</strong></p>
+</div>
+<p><span id="ex:02-5" data-label="ex:02-5"></span><span class="sans-serif">[D] 难度 2</span> 令相互独立的水平测量误差<span class="math inline">\(v_t\)</span>均值为零、方差为<span class="math inline">\(r\)</span>。推导<span class="math inline">\(u_t=v_t-v_{t-1}\)</span>的方差与全部非零自协方差。构造<span class="math inline">\((u_1,u_2,u_3)'\)</span>的协方差矩阵。解释独立增长噪声似然如何改变这一观测模型。</p>
+<p><a href="../answers/ch02.html#answer:02-5" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 2.6（月度活动的季度抽样）。</strong></p>
+</div>
+<p><span id="ex:02-6" data-label="ex:02-6"></span><span class="sans-serif">[D] 难度 2</span> 给定<span class="math inline">\(x_m=\rho x_{m-1}+\epsilon_m\)</span>，创新相互独立且方差为<span class="math inline">\(q\)</span>。推导季末活动<span class="math inline">\(X_t=x_{3t}\)</span>的转移规律与创新方差。随后推导季度平均<span class="math inline">\(\bar X_t=\frac{x_{3t-2}+x_{3t-1}+x_{3t}}{3}\)</span>，条件为<span class="math inline">\(x_{3t-3}\)</span>。解释其创新为何与季末转移创新相关。</p>
+<p><a href="../answers/ch02.html#answer:02-6" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 2.7（二次趋势变换）。</strong></p>
+</div>
+<p><span id="ex:02-7" data-label="ex:02-7"></span><span class="sans-serif">[D] 难度 3</span> 从一阶条件推导 Hodrick–Prescott 趋势矩阵，并对<span class="math inline">\(\lambda\geq0\)</span>证明唯一性。证明严格线性的输入具有零估计周期。若输入协方差为<span class="math inline">\(\Sigma\)</span>，推导周期协方差，并给出可逆变换保留基于似然的参数估计所需条件。</p>
+<p><a href="../answers/ch02.html#answer:02-7" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 2.8（累积投资误差）。</strong></p>
+</div>
+<p><span id="ex:02-8" data-label="ex:02-8"></span><span class="sans-serif">[D] 难度 2</span> 假定重构投资与真实投资之差为相互独立、均值为零的<span class="math inline">\(\xi_t\)</span>，方差为<span class="math inline">\(\sigma_\xi^2\)</span>；折旧率正确且固定在<span class="math inline">\((0,1)\)</span>内，初始存量精确。推导日期<span class="math inline">\(t\)</span>的资本测量误差及其方差。求平稳方差，并解释该误差如何进入柯布—道格拉斯生产率残差。</p>
+<p><a href="../answers/ch02.html#answer:02-8" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<p><a href="../answers/ch02.html#answers:ch02">阅读参考答案。</a></p>
+<h2 class="unnumbered" id="bibliography">参考文献</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-Harvey1989" class="csl-entry" role="listitem">
+Harvey, Andrew C. 1989. <em>Forecasting, Structural Time Series Models and the <span>Kalman</span> Filter</em>. Cambridge University Press. <a href="https://doi.org/10.1017/CBO9781107049994">https://doi.org/10.1017/CBO9781107049994</a>.
+</div>
+<div id="ref-OrphanidesVanNorden2002" class="csl-entry" role="listitem">
+Orphanides, Athanasios, and Simon van Norden. 2002. <span>“The Unreliability of Output-Gap Estimates in Real Time.”</span> <em>Review of Economics and Statistics</em> 84 (4): 569–83. <a href="https://doi.org/10.1162/003465302760556422">https://doi.org/10.1162/003465302760556422</a>.
+</div>
+<div id="ref-Solow1957" class="csl-entry" role="listitem">
+Solow, Robert M. 1957. <span>“Technical Change and the Aggregate Production Function.”</span> <em>The Review of Economics and Statistics</em> 39 (3): 312–20. <a href="https://doi.org/10.2307/1926047">https://doi.org/10.2307/1926047</a>.
+</div>
+<div id="ref-BEANIPAHandbook" class="csl-entry" role="listitem">
+U.S. Bureau of Economic Analysis. n.d. <em>Concepts and Methods of the <span>U.S.</span> National Income and Product Accounts</em>. <a href="https://www.bea.gov/resources/methodologies/nipa-handbook">https://www.bea.gov/resources/methodologies/nipa-handbook</a>.
+</div>
+</div>
+</article>
+<nav class="page-turns" aria-label="继续阅读"><a rel="prev" href="ch01.html"><span>上一章</span>结构问题与政策实验</a><a rel="next" href="ch03.html"><span>下一章</span>增长与动态优化</a></nav><footer class="reader-footer"><a href="../index.html">全部章节</a><a href="ch02.html#main">返回顶部</a><p>支持中英文与离线阅读。</p><div class="creator-credit"><span class="credit-lead">由</span> <strong>Jiacheng Zheng</strong><span class="credit-suffix"> 制作</span> <a href="https://karcen.github.io/zhengjiacheng.github.io/" target="_blank" rel="noopener"><strong>联系我</strong></a></div></footer></main>
+<aside class="on-this-page" aria-label="本页目录"><h2>本页目录</h2><nav><ol><li class="toc-level-2"><a href="ch02.html#an-accounting-boundary-for-the-model">模型的核算边界</a></li><li class="toc-level-2"><a href="ch02.html#stocks-flows-and-time-units">存量、流量与时间单位</a></li><li class="toc-level-2"><a href="ch02.html#constructed-states-capital-and-productivity">构造的状态：资本与生产率</a></li><li class="toc-level-2"><a href="ch02.html#the-observation-equation-is-a-statistical-model">观测方程是一种统计模型</a></li><li class="toc-level-2"><a href="ch02.html#trends-cycles-and-information-dates">趋势、周期与信息日期</a></li><li class="toc-level-2"><a href="ch02.html#numerical-workshop-a-measurement-audit">数值工作坊：测量审计</a></li><li class="toc-level-2"><a href="ch02.html#further-reading">延伸阅读</a></li><li class="toc-level-2"><a href="ch02.html#exercises:ch02">习题</a></li><li class="toc-level-2"><a href="ch02.html#bibliography">参考文献</a></li></ol></nav></aside></div><p class="visually-hidden" id="reader-status" role="status" aria-live="polite"></p></body></html>

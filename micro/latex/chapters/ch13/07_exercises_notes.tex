@@ -1,0 +1,112 @@
+\section{Exercises}
+\label{sec:ch16-exercises}\label{exercises:ch13}
+
+\subsection*{Concepts}
+
+\begin{exercise}[Bellman equation for labor supply with participation]\label{ex:ch13:01}
+Consider a two-action model where $d \in \{0,1\}$ denotes non-participation and participation. When $d=0$, the agent receives home production value $b(a_t; \theta)$ and assets evolve as $a_{t+1} = (1+r)(a_t - e_t)$, where $e_t$ is consumption. When $d=1$, the agent receives wage $w_t$ and chooses hours $h_t \in [0, \bar{h}]$; assets evolve as $a_{t+1} = (1+r)(a_t + w_t h_t - e_t)$. The wage $w_t$ follows a Markov process. Flow utility is $\log(e_t) - \frac{\phi h_t^{1+\gamma}}{1+\gamma}$ for participants and $\log(e_t) + b(a_t; \theta)$ for non-participants, plus i.i.d.\ Type I extreme-value shocks $\varepsilon_t(d)$.
+
+(a) Write the Bellman equations for $W(0, x_t)$ and $W(1, x_t)$ where $x_t = (a_t, w_t)$. Be explicit about which variables are integrated over and which are control variables.
+
+(b) Write the first-order condition for hours $h_t$ given $d_t = 1$. Express it as an Euler equation that equates the marginal cost of working an extra hour to the marginal value of the additional savings.
+
+(c) Write the first-order condition for consumption $e_t$ for each discrete action. Show that the Euler equation for consumption is the same across discrete actions up to the transition law, and explain why this does not mean the consumption policies are the same.
+\end{exercise}
+
+\begin{exercise}[Observed participation and selected hours]\label{ex:ch13:02}
+Using the factorization in \eqref{eq:ch16-lik-factor}, write the period contribution for (a) a participant observed with hours and (b) a nonparticipant. Explain why a deterministic continuous policy gives a point mass rather than a density, and what additional assumption restores a nondegenerate likelihood. State which parameters the discrete participation term and the conditional continuous term can separately identify, and why an additive discrete taste shock alone does not generate continuous outcome variation.
+\end{exercise}
+
+\subsection*{Algebra and identification}
+
+\begin{exercise}[Two-period EGM by hand]\label{ex:ch13:03}
+Consider \eqref{eq:deaton-bellman} with $T = 2$, log utility, no income risk ($\sigma = 0$), and $y_2$ known. The terminal policy is $c_2(w) = w$.
+
+(a) Write the Euler equation for period 1. Show that it implies $c_1 = \frac{w_1}{1+\beta}$ when $y_2 = 0$ and $c_1 = \frac{w_1(1+r)+y_2}{1+\beta} \cdot (1+r)^{-1}$ in general, and explain the role of $\beta(1+r)$.
+
+(b) Construct the endogenous grid: fix savings $s$, compute $w_1 = s + c_1(s)$, and check that the resulting pairs $(w_1, c_1)$ trace the same policy that part (a) gives.
+
+(c) Locate the wealth level below which the borrowing constraint binds, that is, the largest $w_1$ at which $c_1 = w_1$. Show that the constrained region expands as $y_2$ rises, because higher future income increases the desire to borrow today.
+\end{exercise}
+
+\begin{exercise}[Selection bias in an hours regression]\label{ex:ch13:04}
+Suppose the true model has optimal hours $h^* = \alpha_0 + \alpha_1 w + u$, where $u$ is a worker-specific unobservable, and participation occurs when $\gamma_0 + \gamma_1 w + v \geq 0$, where $v$ is the participation error. Assume $(u, v) \sim \mathcal{N}(0, \Sigma)$ with $\operatorname{Var}(v)=1$ and $\text{Cov}(u,v) = \sigma_{uv} \neq 0$.
+
+(a) Derive the expression for $\E[h^* \mid w, d=1]$ and show that it equals $\alpha_0 + \alpha_1 w + \sigma_{uv} \lambda(\gamma_0 + \gamma_1 w)$, where $\lambda(\cdot) = \frac{\phi(\cdot)}{\Phi(\cdot)}$ is the inverse Mills ratio.
+
+(b) Show that OLS regression of observed hours on wages, ignoring selection, produces a biased estimate of $\alpha_1$ when $\sigma_{uv} \neq 0$ and the wage enters the selection equation. What is the sign of the bias when higher-wage workers are both more likely to participate and have higher unobserved productivity ($\sigma_{uv} > 0$)?
+
+(c) Propose a two-step correction following \citet{Heckman1979}. What additional identification assumption does this correction require beyond what is needed for OLS?
+\end{exercise}
+
+\begin{exercise}[EGM for a savings-labor model]\label{ex:ch13:05}
+Consider the model in Exercise~\ref{ex:ch16:01}. Suppose the continuous choices are $e_t$ (consumption for non-participants) and $(e_t, h_t)$ (consumption and hours for participants), with $a_{t+1}$ determined by the budget constraint.
+
+(a) Show that the EGM can be applied to the savings decision in each discrete action separately. For action $d=0$, the first-order condition for $e_t$ gives $u_e = \beta (1+r) \E[\frac{\partial V^*}{\partial a}]$, where the expectation is over $w'$. Explain how to use this condition to recover the endogenous grid $\{a^j(0)\}$ from a fixed grid $\{a'^j\}$ on next-period assets.
+
+(b) For action $d=1$, there are two control variables, $e_t$ and $h_t$. Show that conditional on $e_t$, the first-order condition for $h_t$ can be solved in closed form when the disutility of work is $\frac{\phi h^{1+\gamma}}{1+\gamma}$. Describe a two-step EGM that first solves for $h^*$ given $e$ and then applies the one-dimensional EGM to the savings decision.
+
+(c) Set the taste-shock scale to zero. At a switching threshold $a^*$ where $W(0, a^*, w) = W(1, a^*, w)$, the deterministic value $V^*(a,w)=\max_d W(d,a,w)$ can have a kink when the branch derivatives differ. Explain why the derivative $\frac{\partial V^*}{\partial a}$ is discontinuous at $a^*$, and describe how DC-EGM handles this when computing the endogenous grid.
+\end{exercise}
+
+\begin{exercise}[DC-EGM in a two-period example]\label{ex:ch13:06}
+Consider a two-period model ($T=2$) with $d_t \in \{0,1\}$, assets $a_t$, and continuous choice $a_{t+1}$ (next-period assets). There is no labor income: $d=0$ is autarky with $u(0, a_2, a_1) = \log(a_1 - \frac{a_2}{1+r})$, and $d=1$ is an investment action that costs $\kappa > 0$ in period 1 and yields $\theta \sqrt{a_2}$ in period 2, so $u(1, a_2, a_1) = \log(a_1 - \kappa - \frac{a_2}{1+r}) + \beta \theta \sqrt{a_2}$, with $\theta>0$ and $a_1 > \kappa + \frac{a_2}{1+r}$ required for the action to be feasible. The terminal value is $V_2(a_2) = \log(a_2)$ for all agents. (The cost $\kappa$ is essential: without it $u(1,\cdot)$ differs from $u(0,\cdot)$ only by the non-negative term $\beta\theta\sqrt{a_2}$, so $d=1$ would weakly dominate $d=0$ for every $a_1$ and no interior switching threshold would exist.)
+
+(a) Compute $W(d, a_1)$ for $d \in \{0,1\}$ and find the optimal savings $a_2^*(d, a_1)$ for each action analytically.
+
+(b) Implement the EGM for each action: fix a grid $\{a_2^1, \ldots, a_2^n\}$ and recover $\{a_1^j(d)\}$ for $d \in \{0,1\}$.
+
+(c) Find the switching threshold $a_1^*$ where $W(0, a_1^*) = W(1, a_1^*)$, and verify that $\frac{\partial V^*}{\partial a_1}$ has a kink at $a_1^*$ by computing the two one-sided derivatives. Explain why the upper-envelope step matters at that point. (Because the continuation value $V_2(a_2) = \log(a_2)$ is smooth and action-independent, each action's endogenous grid is strictly increasing in this two-period model: the fold-back non-monotonicity requires a kink in the continuation value that EGM inverts, and is therefore a multi-period phenomenon, illustrated in part (c) of Exercise~\ref{ex:ch16:05}.)
+\end{exercise}
+
+\subsection*{Computation}
+
+\begin{exercise}[Precautionary saving]\label{ex:ch13:07}
+In the canonical Deaton implementation, set \texttt{sigma = 0} and then \texttt{sigma = 0.25}, adjusting the log-income intercept by $-\frac{\sigma^2}{2}$ in the risky case to hold expected income fixed. Compare the period-1 consumption rules. 
+
+(a) Compare consumption on a common wealth grid. Report where the risky and riskless policies differ, where a borrowing constraint makes them coincide, and where the consumption gap is largest.
+
+(b) Relate the policy difference to prudence, $u'''(c)>0$, and the borrowing constraint. Explain why a mean-preserving spread raises expected marginal utility at a fixed saving level under log utility, and how that changes an interior saving choice.
+\end{exercise}
+
+\begin{exercise}[Buffer-stock dynamics]\label{ex:ch13:08}
+Simulate the model at the baseline calibration for 500 households. Report the share of households whose wealth falls below 1 at some age, and the median terminal wealth. Explain in one paragraph why wealth remains positive on average even though $\beta(1+r) < 1$ makes the household impatient.
+\end{exercise}
+
+\begin{exercise}[Euler and policy checks for the Deaton calibration]\label{ex:ch13:09}
+Use the Deaton calibration of Section~\ref{sec:ch16-deaton}: $T=25$, $\beta=0.95$, $r=0.05$, log utility, $\sigma=0.25$, and the stated log-income coefficients.
+\begin{enumerate}[label=(\alph*)]
+ \item Solve the model by the endogenous grid method. Report the largest wealth below which the borrowing constraint binds in periods 1 and 10, the period-1 consumption and saving rate at wealth $5$, $20$, and $50$, and the period-1 marginal propensity to consume at those wealth levels.
+ \item Verify the Euler equation \eqref{eq:deaton-euler} on the period-1 endogenous grid and at fixed wealth points. Report the maximum absolute residual in each case, and explain the difference.
+ \item Retain the risky baseline $\sigma_0=0.25$ and log-income intercept $\iota_0=0.75$. For the riskless comparison set $\sigma=0$ and increase the intercept by $\frac{\sigma_0^2}{2}$, so that analytical expected income is unchanged at every age. Report the maximum consumption gap between the two policies, the wealth at which it occurs, and the gap at wealth $5$ and $20$. Relate the sign to prudence and to the borrowing constraint.
+ \item Simulate 500 households from the baseline with the recorded seed and initial wealth uniform on $[0,30]$. Report the share whose wealth falls below 1 at some age and the median wealth entering the last period.
+\end{enumerate}
+
+\end{exercise}
+
+\subsection*{Research design}
+
+\begin{exercise}[An exclusion restriction for participation]\label{ex:ch13:10}
+A fixed participation cost shifter is a candidate exclusion restriction for the participation--hours model.
+\begin{enumerate}[label=(\alph*)]
+ \item State the conditions under which it changes the participation comparison without changing the conditional hours optimum in the full dynamic problem, and explain why non-labor income fails.
+ \item Design the data collection and estimation strategy that would separately identify the hours preference parameters and the participation cost. Name the variation, the observation rule, and the maintained distribution of latent errors.
+ \item State how to report the estimate if support is weak, and what evidence would falsify the exclusion.
+\end{enumerate}
+\end{exercise}
+
+\chapteranswers{13}
+
+\section{Notes and further reading}
+
+Dynamic labor-supply models connect participation, observed hours, and the resources carried into future periods. Consumption-saving models provide the Euler restrictions used by EGM.
+
+\citet{EcksteinWolpin1989} model married women's labor-force participation and endogenous work experience, linking today's work decision to later wages. \citet{KeaneWolpin1997} extended this to an occupational choice model with continuous wage outcomes. These applications concern discrete participation or occupation decisions with continuous wage outcomes; the wage outcome is not itself an optimized continuous control. \citet{BlundellMaCurdy1999} survey the static and dynamic labor supply literature with particular attention to identification and selection.
+
+\citet{Heckman1979} introduced the sample selection correction that bears his name and showed that the inverse Mills ratio absorbs the selection bias under joint normality of the errors. \citet{Heckman1990} reviews selection bias, and \citet{HeckmanHonore1990} analyze the empirical content of the Roy model. In the dynamic structural context, the selection problem was discussed by \citet{Rust1994} in his survey of structural estimation; he noted that the dynamic model handles selection internally through the equilibrium participation probability.
+
+\citet{Carroll2006} introduced the EGM for buffer-stock savings models, showing that the saving first-order condition can be inverted to map a fixed grid on next-period assets to an endogenous grid on current-period assets. The method reduces the per-iteration cost of policy function iteration by replacing root-finding with matrix-vector multiplication. \citet{BarillasFernandezVillaverde2007} combine EGM with value-function iteration for problems with multiple controls.
+
+\citet{IskhakovEtAl2017} introduced the DC-EGM extension that handles the kinks created by discrete choices. Nonconcave conditional choice problems can produce non-monotone endogenous grids; an upper-envelope step removes dominated candidate branches within each discrete action. In the zero taste-shock limit, maximization across actions can also produce a switching kink. With positive extreme-value taste shocks, the integrated value instead uses logsum across the optimized action values. These are distinct envelope operations. Their online appendix provides detailed pseudocode and a MATLAB implementation. \citet{Fella2014} and \citet{DruedahlJorgensen2017} provide related treatments of the nonconvexity problem in savings models.
+
+Full-information maximum likelihood for DDCC models follows the same nested fixed-point logic as \citet{Rust1987}, extended to include the continuous policy as an additional inner-loop object. The two-step approach for the discrete choice component follows \citet{HotzMiller1993} and is described in Chapter~\ref{ch:ccp-policy-iteration}. For the continuous choice conditional moment, the connection to the Euler equation GMM estimator of \citet{HansenSingleton1982} is direct: the structural Euler equation~(\ref{eq:ch16-euler-moment}) is zero in conditional expectation at truth under the stated interior-choice, information, and innovation restrictions. A realized Euler residual need not be zero, and a binding constraint gives an inequality.

@@ -1,0 +1,74 @@
+Strategies in a dynamic game depend on the maintained current state. Omitting a historical variable therefore excludes strategies that use it, while including a payoff-relevant history variable can enlarge the state.
+
+Consider $N$ firms indexed by $i=1,\ldots,N$. Time is discrete, $t=0,1,\ldots$. At the beginning of period $t$, firm $i$ observes the public state vector $\symbfit{\omega}_t$, including its own productivity, capacity, or installed base $\omega_{it}$. The common industry state $\mathbf{s}_t=(s_t^1,\ldots,s_t^K)$ can include aggregate shocks, the number of active firms, or a summary of firm states. Its private information\idx{private information} is the current action-shock vector $\varepsilon_{it}=(\varepsilon_{it}(a):a\in\mathcal{A})$. The common industry-state vector has support $\mathcal S$.
+
+Firm $i$ chooses action $a_{it}\in\mathcal{A}$ (e.g., invest/not invest, stay/exit, price level) and receives flow profit
+\begin{equation}
+\underbrace{\pi_i(a_{it}, \omega_{it}, \mathbf{s}_t, \mathbf{a}_{-i,t};\theta)}_{\text{deterministic profit}} + \underbrace{\varepsilon_{it}(a_{it})}_{\text{private shock}},
+\label{eq:ch18-flow-profit}
+\end{equation}
+where $\mathbf{a}_{-i,t}=(a_{1t},\ldots,a_{i-1,t},a_{i+1,t},\ldots,a_{Nt})$ denotes rivals' actions and $\theta$ are structural parameters.
+
+After all firms act, firm $i$'s state evolves according to
+\begin{equation}
+\omega_{i,t+1}\sim P_i(\cdot\mid \omega_{it}, a_{it}, \mathbf{s}_t, \mathbf{a}_{-i,t}),
+\label{eq:ch18-firm-transition}
+\end{equation}
+and the industry state evolves as
+\begin{equation}
+\mathbf{s}_{t+1}\sim Q(\cdot\mid \mathbf{s}_t, \boldsymbol{\omega}_t, \mathbf{a}_t),
+\label{eq:ch18-industry-transition}
+\end{equation}
+where $\boldsymbol{\omega}_t=(\omega_{1t},\ldots,\omega_{Nt})$ and $\mathbf{a}_t=(a_{1t},\ldots,a_{Nt})$.
+
+The industry state must contain enough public information to determine rivals' policies and the joint transition. A summary such as the number of active firms is sufficient only under an aggregation restriction. If rivals' productivity is private, beliefs become additional states and the equilibrium concept must be adjusted. Conditional on the public state, private shocks are independent across firms and over time in the logit specification below. Firms maximize expected discounted profits with discount factor $\beta\in(0,1)$.
+
+A Markov strategy for firm $i$ is a mapping $\sigma_i:\Omega\times\mathcal S\times\R^{|\mathcal{A}|}\to\mathcal{A}$ that assigns an action to each $(\omega_i,\mathbf{s},\varepsilon_i)$. A Markov-perfect equilibrium\idx{markov perfect equilibrium} (MPE) is a profile $\boldsymbol{\sigma}=(\sigma_1,\ldots,\sigma_N)$ such that each $\sigma_i$ is a best response to $\boldsymbol{\sigma}_{-i}$ in every subgame starting from any state $(\boldsymbol{\omega},\mathbf{s})$.
+
+Formally, define firm $i$'s integrated value function as
+\begin{equation}
+\begin{aligned}
+ V_i(\omega_i,\mathbf{s};\boldsymbol{\sigma})
+ &=\E_{\varepsilon_i}\Bigl[\max_{a_i\in\mathcal A}\Bigl\{
+   \underbrace{\pi_i(a_i,\omega_i,\mathbf{s},\boldsymbol{\sigma}_{-i};\theta)}_{\text{expected flow profit}}
+   +\varepsilon_i(a_i)\\
+ &\qquad+\beta\E[V_i(\omega'_i,\mathbf{s}';\boldsymbol{\sigma})
+       \mid\omega_i,\mathbf{s},a_i,\boldsymbol{\sigma}_{-i}]
+       \Bigr\}\Bigr].
+\end{aligned}
+\label{eq:ch18-integrated-value}
+\end{equation}
+
+The continuation value in \eqref{eq:ch18-integrated-value} depends on $\boldsymbol{\sigma}_{-i}$ because rivals' strategies determine the distribution of $\mathbf{a}_{-i}$, which enters both transition laws \eqref{eq:ch18-firm-transition} and \eqref{eq:ch18-industry-transition}. An MPE requires that for each $i$, the strategy $\sigma_i$ attains the maximum in \eqref{eq:ch18-integrated-value} when rivals follow $\boldsymbol{\sigma}_{-i}$, so the profile must be a best response to itself.
+
+\begin{theorem}[Existence in a finite-state specification]\label{thm:ch18-mpe-existence}
+Let the complete public state space and every firm's action space be finite and nonempty, deterministic payoffs bounded, and $0\leq\beta<1$. Fix stochastic joint state transitions conditional on the public state and action profile. Conditional on the public state, private shock vectors have fixed distributions, are independent across firms and dates, and are independent of the next-state innovation given current actions. At every public state, suppose $\E\max_a|\varepsilon_i(a)|<\infty$ and every difference $\varepsilon_i(a)-\varepsilon_i(b)$, $a\ne b$, has an atomless distribution. Then a stationary equilibrium in conditional choice probabilities exists.
+\end{theorem}
+\begin{proof}
+Write $x$ for the complete public state, including any firm states needed to predict rivals' policies. Let $\mathcal P$ be the product of firms' statewise action-probability simplices. It is a nonempty compact convex subset of a finite-dimensional Euclidean space. Fix rivals' policies $p_{-i}\in\mathcal P_{-i}$. Averaging the primitive profits and joint transition probabilities over rivals' independent actions gives $\bar\pi_i^{p_{-i}}(x,a_i)$ and a stochastic row $P_i^{p_{-i}}(\cdot\mid x,a_i)$. These averages are finite sums of products of policy probabilities and hence continuous in $p_{-i}$.
+
+The optimal-response Bellman operator is
+\[
+ (T_i^{p_{-i}}V)(x)
+ =\E_{\varepsilon_i\mid x}\max_{a_i}
+ \left\{\bar\pi_i^{p_{-i}}(x,a_i)+\varepsilon_i(a_i)
+       +\beta\sum_{x'}P_i^{p_{-i}}(x'\mid x,a_i)V(x')\right\}.
+\]
+Integrability of the maximum shock makes this a finite vector. The maximum inequality from Chapter~\ref{ch:dynamic-programming} and stochastic transition rows give
+\[
+ \|T_i^{p_{-i}}V-T_i^{p_{-i}}W\|_\infty
+ \leq\beta\|V-W\|_\infty.
+\]
+Thus the operator has a unique fixed point $V_i^{p_{-i}}$. For rivals' policies $p_{-i}$ and $q_{-i}$, add and subtract $T_i^{p_{-i}}V_i^{q_{-i}}$ to obtain
+\begin{align*}
+ (1-\beta)\|V_i^{p_{-i}}-V_i^{q_{-i}}\|_\infty
+ &\leq\|T_i^{p_{-i}}V_i^{q_{-i}}
+           -T_i^{q_{-i}}V_i^{q_{-i}}\|_\infty.
+\end{align*}
+At fixed $q_{-i}$, the right side tends to zero as $p_{-i}\to q_{-i}$: the finite payoff and transition averages are continuous, and the maximum inequality bounds their effects independently of the shocks. Since $1-\beta>0$, the optimal value and each deterministic choice-specific value are continuous in rivals' policies.
+
+For any fixed pair of actions, a tie requires their private-shock difference to equal one deterministic number. Atomlessness makes this event have probability zero. There are finitely many action pairs, so the maximizing action is unique almost surely. Along a converging sequence of rivals' policies, continuity of the choice-specific values therefore makes each action-choice indicator converge except on a null set. Indicators are bounded by one; dominated convergence gives continuity of each optimal-response probability. The resulting map $B:\mathcal P\to\mathcal P$ is continuous. Brouwer's finite-dimensional fixed-point theorem gives $p^*=B(p^*)$. At that profile every firm's policy is optimal against its rivals after every public state, which establishes stationary equilibrium.
+\end{proof}
+The atomless shock differences establish continuity of response probabilities; a firm's realized discrete action need not vary continuously with payoffs. Independent Gumbel shocks in the next specification satisfy these conditions. The result establishes existence, not uniqueness or convergence of a chosen equilibrium algorithm. With positive-probability ties, one would instead need an appropriate best-response correspondence and verify the conditions of a set-valued fixed-point theorem. A continuous-state model also requires conditions on its infinite-dimensional strategy space.
+
+Computing one selected equilibrium requires a joint update of all firms' values and policies. Value-and-policy iteration follows \citet{Pakes1994}, within the recursive industry framework of \citet{EricsonPakes1995}: current values determine each firm's policy through \eqref{eq:ch18-integrated-value}, and the joint policy profile enters every firm's next value update (Algorithm~\ref{alg:ch18-policy-iteration}). For independent monopolists the update contracts; in a game, rivals' policy responses enter it, so both value and policy residuals must be evaluated at the returned profile.

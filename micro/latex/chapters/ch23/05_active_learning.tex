@@ -1,0 +1,46 @@
+Current candidates depend on the first surrogate, so training around those candidates requires independent exploration to examine alternative fits. An initial wealth-moment surrogate can spend much of its training budget far from a good fit. Reallocate exact solves near current candidates to target local accuracy, and retain independent exploration across the admissible domain.
+
+
+Begin with $\mathcal T_0=\{(\theta_i,f(\theta_i))\}_{i=1}^{N_0}$ from a space-filling design such as Latin hypercube sampling, and fit $g_\phi^{(0)}$. At round $t$, use the current surrogate in an MCMC run targeting $\widetilde p^{(t)}(\theta\mid y)$. Its draws supply high-density candidate points $\{\theta_j^*\}$, which are passed to the reference solver. Update the training set by
+\[
+ \mathcal T_{t+1}=\mathcal T_t\cup\{(\theta_j^*,f(\theta_j^*))\},
+\]
+refit $g_\phi^{(t+1)}$, and repeat the sampling and reference-solve cycle. The simulation rounds target different surrogate posteriors while the training data are being changed, so stabilization must be assessed before production inference.
+
+Convergence is assessed by comparing the surrogate posterior across successive rounds:
+if the posterior changes negligibly between rounds $t$ and $t+1$, the surrogate output has stabilized. Exact-model checks and exploration outside the current surrogate posterior are still needed, because a missed mode can remain missed in every round.
+
+
+Because a surrogate can create or hide modes and distort tail probabilities, combine posterior-focused acquisition with independent exploration across the admissible domain. Check accuracy with exact log-likelihood or covariance-weighted moment discrepancies. Freeze the final surrogate for production sampling, or use a justified adaptive or exact-correction sampler.
+
+
+Several acquisition functions can be used to select new training points during candidate acquisition.
+
+One acquisition rule draws candidates from the current posterior approximation. Draw new points directly from the surrogate
+posterior $\tilde{p}^{(t)}$. This concentrates new points where the posterior has
+mass, which is exactly the region where surrogate accuracy matters. Implementation
+is straightforward using the current surrogate chain.
+
+Another rule uses estimated approximation uncertainty. If the surrogate is a Gaussian process or a deep
+ensemble that provides uncertainty estimates, add points where the predicted variance
+is largest within the high-posterior-density region. This targets regions of high posterior density that are poorly
+approximated by the current surrogate.
+
+For point optimization with a probabilistic surrogate and noiseless reference evaluations, use the best criterion value obtained from the reference solver as the improvement threshold. A posterior-mode objective includes the likelihood and the prior. Compute expected improvement under the surrogate's predictive distribution and add the point with the largest expected gain. This acquisition targets the criterion's optimizer.
+
+
+Posterior stabilization and local approximation accuracy answer different questions. Compare the 5th, 50th and 95th percentiles across rounds against the chosen tolerance, then run exact solves at sampled high-density candidates. Their relative RMSE must be read in criterion or likelihood units. Independent exploration examines regions that the current surrogate chain never visits.
+
+
+New training points added in each active learning round can be parallelized.
+If the exact model solves are embarrassingly parallel, the researcher can run
+many new evaluations simultaneously on a cluster and add them to the training
+set in a single batch. The surrogate is then refitted on the enlarged training
+set using the same architecture and optimizer as before, warm-started from the
+previous parameter values $\phi^{(t)}$ to reduce retraining cost.
+
+The initial training set size $N_0$ should be large enough that the first surrogate
+posterior $\tilde{p}^{(0)}$ is reasonable. A surrogate posterior with no overlap
+with the true posterior will direct all subsequent training effort to the wrong region.
+A conservative choice is $N_0 = 5d$ to $10d$, supplemented by design points near
+any preliminary estimates.

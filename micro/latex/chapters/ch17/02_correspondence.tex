@@ -1,0 +1,163 @@
+The difference between entrant identity and entry count determines how observational consistency must be defined. A market configuration can be consistent with several payoff vectors and several selection rules. The identified set\idx{identified set} collects the parameter vectors that can reproduce the observed distribution under at least one admissible rule. Its size records the observational distinctions supplied by the data and the maintained model.
+
+Let $\theta \in \Theta$ denote the structural parameter vector and let $P$ denote the distribution
+of observables. A parameter value $\theta$ is \textit{observationally consistent} with $P$ if
+there exists a selection rule $\sigma$ such that the model with parameters $\theta$ and selection
+rule $\sigma$ generates the observed distribution $P$. The \textit{identified set} is:
+
+\begin{equation}
+  \label{eq:ch20-identified-set}
+  \begin{aligned}
+  \Theta_0(P) = \bigl\{ \theta \in \Theta :\;& \exists\, \sigma \text{ such that }\Prb_{\theta,\sigma}(\text{outcome})\\
+    &= P(\text{outcome}) \text{ for all outcomes}\bigr\}.
+  \end{aligned}
+\end{equation}
+
+Projecting the observationally consistent parameter--selection pairs onto the structural parameter space gives the sharp identified set\idx{sharp identified set}: it
+collects all $\theta$ that can rationalize the data distribution under at least one selection rule.
+Even if equilibrium is unique at every parameter, different parameters can imply the same distribution. Point identification additionally requires that the parameter-to-observable mapping be injective on the supported variation. When some regions of the parameter space generate
+multiple equilibria, the identified set may be an interval, a multi-dimensional region, or a
+union of disconnected pieces.
+
+Return to the binary entry game of Section~\ref{sec:ch20-why-separate}. Let $X$ denote observable
+market characteristics (population, income, distance from the nearest other market) observed
+by the econometrician and entering profits. The profit function is:
+
+\begin{equation}
+  \label{eq:ch20-profit-x}
+  \pi_i(1,a_{-i};X)=X'\gamma-\beta a_{-i}+\epsilon_i,\qquad \pi_i(0,a_{-i};X)=0,
+\end{equation}
+so the probability that ``exactly one firm is present'' becomes
+\begin{equation}
+  \label{eq:ch20-pr-one}
+  \begin{aligned}
+  \Prb(\text{one firm} \mid X)
+    &=\Prb(\text{unique equilibrium is one-firm})\\
+    &\quad+\Prb(\text{multiplicity, one firm selected}).
+  \end{aligned}
+\end{equation}
+The first term is the probability that the market falls in the unique-equilibrium region; because strategic substitution implies that every equilibrium inside the multiplicity region has one entrant, the second term equals the entire multiplicity probability, with selection assigning entrant identity inside that single-entrant event. Thus, for any selection rule $\sigma$ assigning probability $\lambda(X,\theta)\in[0,1]$ to \((1,0)\) whenever both asymmetric equilibria exist, the sharp identified set when observing only the binary count indicator \(\mathbf1\{N=1\}\) is
+\begin{equation}
+  \label{eq:ch20-identified-set-entry}
+  \Theta_0(P) = \bigl\{ \theta : \exists\, \lambda(\cdot) \in [0,1]^{\mathcal{X}}
+    \text{ such that \eqref{eq:ch20-pr-one} holds for all } X \bigr\}.
+\end{equation}
+
+Selection-robust probability bounds compare events in which an outcome must occur with events in which it can occur. For the one-entrant event, illustrative outer bounds are
+an upper bound and a lower bound on $\Prb(\text{one firm} \mid X)$, that hold for all selection
+rules simultaneously:
+
+\begin{align}
+  \label{eq:ch20-sharp-bounds}
+  \Prb(\text{unique one-firm equilibrium} \mid X;\theta) &\leq \Prb(\text{one firm} \mid X) \\
+  \Prb(\text{one-firm or no-firm equilibrium} \mid X;\theta) &\geq \Prb(\text{one firm} \mid X).
+\end{align}
+
+Maintain selection among pure-strategy Nash equilibria and, conditional on $X$, independent identically distributed shocks with continuous CDF $F$. For Exercise~\ref{ex:ch20:02}, the parameter domain is $\{(\alpha,\beta):\alpha>\beta>0\}$. The count calculation requires only $\beta>0$ and therefore also applies when the index $\alpha=X'\gamma$ varies outside that domain. Continuity makes payoff-indifference thresholds null events and permits flat stretches of $F$. The displayed inequalities are \textit{valid outer bounds} for the specification in \eqref{eq:ch20-profit-x}. The lower bound uses the event in which only the one-firm equilibrium exists; the upper bound uses the event in which some equilibrium with one firm or no firm exists. The number of entrants is deterministic given $(\epsilon_1,\epsilon_2)$. Write $\alpha=X'\gamma$, $a=F(-\alpha)$, $b = F(\beta-\alpha)$, $r = (1-a)b$ and $s = b-a$. The pure-strategy Nash equilibria of the two-player game are
+
+\begin{align*}
+  (0,0) \;&\iff\; \epsilon_1 \leq -\alpha \text{ and } \epsilon_2 \leq -\alpha, \\
+  (1,1) \;&\iff\; \epsilon_1 \geq \beta-\alpha \text{ and } \epsilon_2 \geq \beta-\alpha, \\
+  (1,0) \;&\iff\; \epsilon_1 \geq -\alpha \text{ and } \epsilon_2 \leq \beta-\alpha, \\
+  (0,1) \;&\iff\; \epsilon_2 \geq -\alpha \text{ and } \epsilon_1 \leq \beta-\alpha.
+\end{align*}
+
+The only positive-measure multiplicity arises when $(1,0)$ and $(0,1)$ hold simultaneously, that
+is, when both $\epsilon_1$ and $\epsilon_2$ lie in $[-\alpha,\beta-\alpha]$. Both of those
+equilibria have exactly one entrant, so the selection rule cannot move the entry count: the count
+is a deterministic function of $(\epsilon_1,\epsilon_2)$. Since the event ``a one-firm equilibrium
+exists'' is the union of the events $(1,0)$ and $(0,1)$ and coincides with ``exactly one firm
+enters'' up to null sets, the exact probability is
+
+\begin{equation}
+  \label{eq:ch20-exact-pr-one}
+  \Prb(\text{one firm} \mid X) = \underbrace{2r}_{\text{two asymmetric regions}} - \underbrace{s^2}_{\text{overlap counted twice}} = 1 - a^2 - (1-b)^2.
+\end{equation}
+
+The equality of the two expressions follows from the definitions of $r$ and $s$:
+\[
+\begin{aligned}
+ 2r-s^2&=2(1-a)b-(b-a)^2\\
+ &=2b-2ab-b^2+2ab-a^2\\
+ &=1-a^2-(1-b)^2.
+\end{aligned}
+\]
+Independence makes the probability of the multiplicity square equal to $[F(\beta-\alpha)-F(-\alpha)]^2=s^2$; continuity removes its boundary from the calculation. The probabilities of zero and two entrants follow from the first two equilibrium regions:
+\[
+  \Prb(N=0\mid X)=a^2,\qquad
+  \Prb(N=2\mid X)=(1-b)^2.
+\]
+To compute the displayed outer bounds, each asymmetric-equilibrium region has probability
+$r$, and their intersection has probability $s^2$. Removing that intersection from both
+regions gives the unique-one probability $L=2r-2s^2$. The event that a zero- or one-entrant
+equilibrium exists excludes only the two-entrant region, giving $U=1-(1-b)^2$.
+Writing $p_1=2r-s^2$, the bounds and their exact slack are
+\[
+  L=2r-2s^2\leq p_1\leq U=1-(1-b)^2=p_1+a^2,
+  \qquad p_1-L=s^2,\qquad U-p_1=a^2.
+\]
+The lower bound omits the multiplicity square, where one entrant is still certain; the upper
+bound includes the zero-entrant region, where one entrant is impossible. Either slack can
+vanish under a continuous CDF, depending on the probability assigned to those regions.
+
+The individual best-response bounds in Section~\ref{sec:ch20-moment-inequalities} also imply
+the count-mean bounds $2(1-b)\leq\E[N\mid X]\leq2(1-a)$. The exact count law gives
+\[
+  \E[N\mid X]=p_1+2(1-b)^2=1-a^2+(1-b)^2.
+\]
+Consequently their lower and upper slack are, respectively,
+\[
+  \E[N\mid X]-2(1-b)=b^2-a^2=s(a+b),\qquad
+  2(1-a)-\E[N\mid X]=s(2-a-b).
+\]
+These mean bounds are necessary restrictions on a full count law, whose three probabilities
+contain more information than its mean alone.
+
+The sharp identified set for a record containing only the binary event $\mathbf1\{N=1\}$ is the level set
+
+\begin{equation}
+  \label{eq:ch20-sharp-set}
+  \Theta_0(P)=\{\theta:1-a(X;\theta)^2-[1-b(X;\theta)]^2=p_{\mathrm{obs}}(X)\ \text{for every supported }X\},
+\end{equation}
+
+At a single covariate value this equality generally defines a level set; rich covariate
+variation can impose additional equalities. If the observed object is the full count
+$N\in\{0,1,2\}$, write its conditional probabilities as $q_0(X),q_1(X),q_2(X)$.
+Observational consistency then requires the joint equalities
+\[
+  \begin{aligned}
+  q_0(X)&=a(X;\theta)^2,\\
+  q_1(X)&=1-a(X;\theta)^2-[1-b(X;\theta)]^2,\\
+  q_2(X)&=[1-b(X;\theta)]^2.
+  \end{aligned}
+\]
+Their necessity follows because every admissible equilibrium has the same count at a given
+shock realization, outside the null indifference boundaries.
+
+These equalities are also sufficient: construct a pure selector by choosing $(0,0)$ when it
+is an equilibrium, then $(1,1)$ when it is an equilibrium, then $(1,0)$ when it is an
+equilibrium, and $(0,1)$ otherwise. The threshold regions cover the shock space when
+$\beta>0$, and this priority rule always chooses an equilibrium. Its regions are measurable
+because they are defined by finitely many inequalities in $(X,\epsilon)$, so it is an
+admissible measurable selector. Integrating its count over the maintained shock law gives
+the three displayed probabilities. Thus one selector jointly reproduces the full observed
+count law whenever those equalities hold. The same construction proves sufficiency for
+the binary-event level set in \eqref{eq:ch20-sharp-set}.
+
+Using the outer bounds in \eqref{eq:ch20-sharp-bounds} as a sharp characterization would overstate
+under-identification in the two-player entry game for the one-entrant event.
+For the binary observation, the sharp identified set is the level set
+\eqref{eq:ch20-sharp-set} of the exact probability \eqref{eq:ch20-exact-pr-one}; observing
+the full count law requires the three equalities above. Continuity of $F$ alone does not
+allow unique inversion of its values: distinct payoff thresholds may lie on a flat stretch.
+Point identification requires that the maintained parameter-to-observation map be injective.
+Sharpness establishes population feasibility. Sampling inference needs a coverage target and
+valid calibration. A numerical grid needs an approximation assessment. A unique policy
+prediction needs the policy target to agree across the feasible parameters and admissible
+policy selection rules.
+
+Computing the sharp identified set for arbitrary
+games requires characterizing the full set of feasible selection rules, which can be computationally
+demanding when the game has more than two players or asymmetric payoffs. The approach of
+\citet{CilibertoTamer2009} generalizes the bounds to an oligopoly entry game with heterogeneous
+firms, where outcome-probability bounds accommodate multiplicity. A sharp characterization in a general game requires joint feasibility of all observed probabilities, which can be tested through a selection-probability linear program; separate bounds need not be sharp.

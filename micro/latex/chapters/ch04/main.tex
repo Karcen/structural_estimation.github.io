@@ -1,0 +1,690 @@
+\chapter{Extremum estimation: likelihood, moments, and simulation}
+\label{ch:estimation}
+\chaptercode{04}
+\input{../results/ch04/estimator_comparison/values.tex}
+
+\section{From an economic restriction to a sampling distribution}
+\label{sec:ch04-opening}
+\label{sec:ch04-criterion-chain}
+\label{sec:ch04-extremum-consistency}
+\label{sec:ch04-separation-bound}
+\label{sec:ch04-asymptotic-normality}
+
+
+\lettrine{T}{he} 1975 BART comparison placed three pieces of evidence side by side: a realized BART share, a realized total transit share, and variation in the attributes facing commuters. Although the pre-BART model tracked the BART share closely, it missed total transit by more; McFadden's retrospective traced the wider miss to how travelers were allocated across modes, particularly alternatives with walk access \citep{McFadden2000BART}.\footnote{The calculations reuse the Chapter~\ref{ch:multinomial-logit} MNL numerical record.}
+
+The choice of estimator determines which features of the empirical record discipline the structural parameters. Whereas maximum likelihood scores the complete probability distribution assigned to every observed choice, a moment estimator\idx{moment estimator} asks the model to match selected aggregate shares, orthogonality conditions, or conditional responses, and a simulation estimator approximates those analytical expectations when closed-form integrals are unavailable. The same behavioral model can therefore support multiple estimators that weight the data differently.
+
+This distinction becomes especially consequential when the maintained model is only an approximation: a full-information likelihood may penalize the parameters for missing distributional details that are peripheral to the policy question, whereas an overly narrow moment vector may discard variation that pins down the policy target. Simulation methods expand the class of tractable models, but they also introduce draw-dependent Monte Carlo noise into the sample criterion.
+
+The historical BART evidence motivates the estimator comparison. The numerical comparison uses the Chapter~\ref{ch:multinomial-logit} multinomial logit (MNL) project: 20,000 simulated people, three neutrally labeled alternatives, and seed 20260831.
+
+
+Whereas identification characterizes what the population distribution reveals about the structure, estimation translates those population restrictions into an operational rule whose output varies across finite samples.
+For a parameter \(\theta\in\ThetaSpace\), write the population criterion as \(Q(\theta)\) and the sample criterion as \(Q_N(\theta)\).
+The ideal sample estimator is
+\begin{equation}
+  \widehat\theta_N
+  \in\argmin_{\theta\in\ThetaSpace}\underbrace{Q_N(\theta)}_{\text{sample discrepancy}}.
+  \label{eq:ch04-extremum-estimator}
+\end{equation}
+
+By flipping the sign of the average log likelihood, \cref{eq:ch04-extremum-estimator} encompasses maximum likelihood alongside generalized method of moments\idx{generalized method of moments}, minimum distance, and many simulation estimators. Although they share this common minimization form, their population criteria can target different features of the distribution.
+
+In computation, code actually evaluates a third object,
+\begin{equation}
+  \widetilde Q_{N,a_N,R}(\theta),
+  \label{eq:ch04-computed-criterion-preview}
+\end{equation}
+where \(a_N\) collects deterministic approximation controls and \(R\) counts simulation draws. Chapter~\ref{ch:computation-uncertainty} examines the gap between \(Q_N\) and \(\widetilde Q_{N,a_N,R}\); here the sample criterion is treated as exact.
+
+Consistency requires two properties: the population criterion must isolate a single minimizer, and the sample criterion must stay uniformly close to it across the parameter space.
+
+The next result is the minimization version of \citet{NeweyMcFadden1994}, Theorem 2.1, with its approximate-optimizer extension. The criteria and estimator are measurable, and the reported estimate belongs to the maintained parameter set.
+
+\begin{theorem}[Consistency of an approximate extremum estimator]
+\label{thm:ch04-extremum-consistency}
+Suppose that \(\ThetaSpace\) is compact, \(Q:\ThetaSpace\rightarrow\R\) is continuous, and \(Q\) has the unique global minimizer \(\theta_0\).
+Suppose also that
+\begin{equation}
+  \underbrace{\sup_{\theta\in\ThetaSpace}
+  \left|Q_N(\theta)-Q(\theta)\right|}_{\text{uniform sampling discrepancy}}
+  \xrightarrow{p}0,
+  \label{eq:ch04-uniform-convergence}
+\end{equation}
+and that the estimator satisfies
+\begin{equation}
+  Q_N(\widehat\theta_N)
+  \leq
+  \inf_{\theta\in\ThetaSpace}Q_N(\theta)+\underbrace{o_p(1)}_{\text{vanishing optimization error}}.
+  \label{eq:ch04-approximate-minimizer}
+\end{equation}
+Then \(\widehat\theta_N\xrightarrow{p}\theta_0\).
+\end{theorem}
+
+\begin{proof}
+Fix \(\epsilon>0\) and set \(C_\epsilon=\{\theta\in\ThetaSpace:\norm{\theta-\theta_0}\geq\epsilon\}\). If this set is empty, the desired probability is already zero. Otherwise compactness, continuity, and uniqueness give
+\[
+ \delta_\epsilon=\min_{\theta\in C_\epsilon}
+       \{Q(\theta)-Q(\theta_0)\}>0.
+\]
+Let \(u_N=\sup_{\ThetaSpace}|Q_N-Q|\), and write the nonnegative optimization error in \cref{eq:ch04-approximate-minimizer} as \(a_N=o_p(1)\). Add and subtract the sample criterion at both parameter values:
+\begin{align*}
+ Q(\widehat\theta_N)-Q(\theta_0)
+ &=\{Q(\widehat\theta_N)-Q_N(\widehat\theta_N)\}
+   +\{Q_N(\widehat\theta_N)-Q_N(\theta_0)\}\\
+ &\quad +\{Q_N(\theta_0)-Q(\theta_0)\}\\
+ &\leq u_N+a_N+u_N.
+\end{align*}
+The first and last differences are bounded by uniform convergence, including at the random estimate. The middle difference is at most \(a_N\), since the sample infimum is no larger than \(Q_N(\theta_0)\). Therefore
+\begin{equation}
+ Q(\widehat\theta_N)-Q(\theta_0)\leq \underbrace{2u_N}_{\text{two criterion errors}}+\underbrace{a_N}_{\text{optimization error}}.
+ \label{eq:ch04-separation-bound}
+\end{equation}
+If \(\widehat\theta_N\in C_\epsilon\), the left side is at least \(\delta_\epsilon\). Consequently
+\[
+ \Prb(\norm{\widehat\theta_N-\theta_0}\geq\epsilon)
+ \leq\Prb(2u_N+a_N\geq\delta_\epsilon)\longrightarrow0.
+\]
+Both errors tend to zero in probability, whereas the positive separation constant is fixed. This proves consistency for every \(\epsilon>0\).
+\end{proof}
+
+Uniformity controls the criterion throughout the estimator's search region. Take \(Q(\theta)=\theta^2\) on \([0,1]\), constants \(0<a<b<1\), and \(C>b^2\). Draw \(U_N\) uniformly on \([a,b]\), let \(r_N\downarrow0\), and use the continuous bump \(B(t)=\max\{1-|t|,0\}\). For sufficiently small \(r_N\), define
+\[
+ Q_N(\theta)=\theta^2-CB\{\frac{\theta-U_N}{r_N}\}.
+\]
+At a fixed \(\theta\), the probability that the bump reaches it is at most \(\frac{2r_N}{b-a}\), so \(Q_N(\theta)\to_p Q(\theta)\). At the bump's center, \(Q_N(U_N)=U_N^2-C<0\). The criterion outside the bump is nonnegative. Every minimizer follows the bump and remains at least \(a-r_N\) from zero. The uniform error remains \(C\). Exact minimization is inconsistent in this sequence.
+
+In the one-fare example, the criterion has several population minimizers along the equivalence line because it matches only the baseline share. The uniqueness condition of the consistency theorem is unavailable. Uniform convergence can carry an estimator toward the minimizing set. Selecting one population value requires additional variation or restrictions before an algorithm is chosen.
+
+
+The separation proof puts the estimate near its population target. A sampling distribution also needs the slope and curvature of the criterion there. The following form of \citet{NeweyMcFadden1994}, Theorem 3.1, states those local requirements in the minimization convention.
+
+\begin{theorem}[An interior extremum limit]
+\label{thm:ch04-extremum-normality}
+Let the measurable estimator \(\widehat\theta_N\) be consistent for an interior point \(\theta_0\). On a fixed open neighborhood \(\mathcal N\) of \(\theta_0\), suppose that \(Q_N\) is twice continuously differentiable with probability approaching one. Suppose
+\[
+ \sqrt N\nabla Q_N(\theta_0)\Rightarrow\mathcal N(0,B),
+ \qquad
+ \sup_{\theta\in\mathcal N}
+ \norm{\nabla^2Q_N(\theta)-H(\theta)}\to_p0,
+\]
+where the deterministic \(H(\theta)\) is continuous at \(\theta_0\) and \(H=H(\theta_0)\) is nonsingular. For every estimator covered by this statement, also suppose \(\sqrt N\nabla Q_N(\widehat\theta_N)\to_p0\). An exact differentiable interior extremum satisfies this condition with a zero gradient. Then
+\begin{equation}
+ \sqrt N(\widehat\theta_N-\theta_0)
+ \Rightarrow\mathcal N(0,\underbrace{H^{-1}BH^{-\top}}_{\text{asymptotic covariance}}).
+ \label{eq:ch04-extremum-normality}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Consistency puts the segment from \(\theta_0\) to \(\widehat\theta_N\) inside \(\mathcal N\) with probability approaching one. Apply the fundamental theorem of calculus to the gradient along that segment:
+\[
+ \nabla Q_N(\widehat\theta_N)=\nabla Q_N(\theta_0)
+      +\overline H_N(\widehat\theta_N-\theta_0),\qquad
+ \overline H_N=\int_0^1\nabla^2Q_N\{\theta_0+t(\widehat\theta_N-\theta_0)\}\,dt.
+\]
+Uniform convergence and continuity imply \(\overline H_N\to_p H\). Its inverse therefore converges to \(H^{-1}\), with probability approaching one. Rearrangement gives the explicit linearization
+\[
+ \sqrt N(\widehat\theta_N-\theta_0)
+ =-\overline H_N^{-1}\sqrt N\nabla Q_N(\theta_0)
+  +\overline H_N^{-1}\sqrt N\nabla Q_N(\widehat\theta_N).
+\]
+The second term tends to zero in probability by the assumed gradient condition. The first converges to \(-H^{-1}Z\) for \(Z\sim\mathcal N(0,B)\), by Slutsky's theorem. A linear transformation has covariance \(H^{-1}B(H^{-1})^{\top}=H^{-1}BH^{-\top}\), giving \cref{eq:ch04-extremum-normality}.
+\end{proof}
+
+With a vector parameter, no single intermediate point works for every component of the gradient, so the expansion integrates the Hessian along the segment. Whereas an exact differentiable interior optimum sets the sample gradient to zero, an approximate optimizer must still keep its gradient error of order \(o_p(N^{-\frac{1}{2}})\)—the \(o_p(1)\) objective bound that yields consistency is too loose for asymptotic normality. The matrix in \cref{eq:ch04-extremum-normality} describes the \(\sqrt{N}\)-scaled limit, so the estimator's finite-sample covariance is approximated by dividing that matrix by \(N\).
+
+A boundary changes the argument. Minimize \((\theta-\frac{Z}{\sqrt N})^2\) on \([0,M]\), for fixed \(M>0\) and nondegenerate centered normal \(Z\). At the true boundary \(\theta_0=0\), the estimator is \(\min\{M,\max\{0,\frac{Z}{\sqrt N}\}\}\). Its root-\(N\) limit is \(\max\{0,Z\}\), with probability mass at zero. A zero projected gradient at a binding constraint does not supply the interior normal limit.
+
+\section{Likelihood and the induced distribution of choices}
+\label{sec:ch04-likelihood}
+\label{sec:ch04-mnl-information}
+
+
+Suppose the structural model and observation process imply a density \(f_\theta(z)\) for one observed record \(Z\).
+For independent records, the average log likelihood is
+\begin{equation}
+  \ell_N(\theta)
+  :=\underbrace{\frac{1}{N}\sum_{i=1}^N\log f_\theta(Z_i)}_{\text{average observed log score}},
+  \qquad
+  \widehat\theta_{\mathrm{ML}}
+  \in\argmax_{\theta\in\ThetaSpace}\ell_N(\theta).
+  \label{eq:ch04-mle}
+\end{equation}
+Maximum likelihood estimation\idx{maximum likelihood} (MLE) must use the density of the records that were observed.
+For dependent markets, panels, or histories, specify the joint or conditional density at the appropriate sampling unit before forming the likelihood product in \cref{eq:ch04-mle}.
+
+Let \(P_0=P_{\theta_0}\) under correct specification. Assume \(\E_0[|\log f_{\theta_0}(Z)|]<\infty\) and an integrable log density ratio for the parameter values under consideration.
+The population log likelihood is \(\ell(\theta)=\E_0[\log f_\theta(Z)]\). Both expectations are finite because \(\log f_\theta=\log f_{\theta_0}-\log\frac{f_{\theta_0}}{f_\theta}\); integrability of the ratio alone would not make their difference well defined.
+
+\begin{proposition}[Likelihood and Kullback-Leibler distance]
+\label{prop:ch04-kl}
+For densities defined relative to a common dominating measure,
+\begin{equation}
+  \ell(\theta_0)-\ell(\theta)
+  =\underbrace{D_{\mathrm{KL}}(P_{\theta_0}\Vert P_\theta)}_{\text{population log-score loss}}
+  \geq0.
+  \label{eq:ch04-kl-gap}
+\end{equation}
+Equality holds exactly when the two densities agree almost everywhere.
+If the model is point identified at \(\theta_0\), then \(\theta_0\) is the unique maximizer of \(\ell\).
+\end{proposition}
+
+\begin{proof}
+Taking the expectation under \(P_{\theta_0}\) gives
+\[
+  \ell(\theta_0)-\ell(\theta)
+  =\E_0\!\left[\log\frac{f_{\theta_0}(Z)}{f_\theta(Z)}\right],
+\]
+which is the Kullback-Leibler divergence.
+To establish the inequality, let \(\mu\) denote the common dominating measure, write \(f_0=f_{\theta_0}\), and let \(A=\{z:f_0(z)>0\}\), and set \(q(z)=\frac{f_\theta(z)}{f_0(z)}\) on \(A\). Integrability of the log ratio ensures \(q>0\) almost surely under \(P_0\). For \(x>0\), the function \(h(x)=x-1-\log x\) has derivative \(h'(x)=1-\frac{1}{x}\); it decreases up to one and increases thereafter, with \(h(1)=0\). Hence \(-\log x\geq1-x\), with equality only at one. Applying this inequality gives
+\[
+ D_{\mathrm{KL}}(P_0\Vert P_\theta)
+ =\E_0[-\log q]
+ \geq 1-\E_0[q]
+ =1-\int_A f_\theta(z)\,d\mu(z)\geq0.
+\]
+If the divergence is zero, both inequalities are equalities. The nonnegative \(h(q)\) then has expectation zero, so \(q=1\) \(P_0\)-almost surely; also \(f_\theta\) has total mass one on \(A\). Thus \(f_\theta=f_0\) almost everywhere relative to the common dominating measure, including outside \(A\). Conversely, equal densities give zero divergence. Point identification makes this equality possible only at \(\theta_0\).
+\end{proof}
+
+Observationally equivalent parameter values have the same population log likelihood. Identification therefore remains necessary for a unique likelihood target.
+The economic defense of \(f_\theta\) must cover its shock distribution, dependence structure, selection rule, and measurement process.
+
+Latent heterogeneity often turns likelihood evaluation into an integration problem:
+\begin{equation}
+  f_\theta(z)
+  =\int \underbrace{f_\theta(z\mid\nu)}_{\text{conditional observation density}}\,dF_\theta(\nu).
+  \label{eq:ch04-latent-likelihood}
+\end{equation}
+Integrating over latent heterogeneity changes how the likelihood is computed rather than changing the definition of maximum likelihood.
+
+When the data record only market shares, use a sampling model for the aggregate records or a criterion built from aggregate moments. The individual choices remain unobserved; the criterion must match what the aggregate records observe.
+
+
+The travel example uses a conditional probability law, \(P_j(X;\theta)\), for a person's choice given all three alternatives' attributes. Chapter~\ref{ch:multinomial-logit} already derived this probability map and its score. Conditional likelihood trusts that map and the independent-person observation process; it does not require a parametric model for the marginal distribution of \(X\). Alternative 0 normalizes the constant. Its match quality and positive price remain in the choice comparison.
+
+For the common four coefficients, write \(x_{ij}\) for the feature vector and \(\bar x_i=\sum_jP_{ij}x_{ij}\). The person score and conditional information are
+\begin{equation}
+ \begin{aligned}
+ s_i(\theta)&=\underbrace{x_{i,Y_i}}_{\text{chosen attributes}}-\underbrace{\bar x_i}_{\text{conditional mean attributes}},\\
+ I_i(\theta)&=\sum_jP_{ij}(x_{ij}-\bar x_i)(x_{ij}-\bar x_i)^{\top}.
+ \end{aligned}
+ \label{eq:ch04-mnl-information}
+\end{equation}
+At the correct conditional law, \(\E[s_i\mid X_i]=0\) and \(\E[s_is_i^{\top}\mid X_i]=I_i\); differentiating the finite alternative sum also gives the negative log-likelihood Hessian \(I_i\). Finite second moments permit averaging over \(X\). If \(I=\E[I_i(\theta_0)]\) is positive definite and the consistency, interior, and local smoothness conditions of \cref{thm:ch04-extremum-normality} hold, the root-\(N\) covariance is \(I^{-1}\).
+
+In the canonical synthetic law, independent nondegenerate match and price variation supplies full rank. A direction with zero information would make its utility increment identical across all alternatives almost surely. Variation in the two differences first forces its common match and price coefficients to zero; the two alternative constants must then also be zero. On a compact coefficient domain, polynomial covariate envelopes bound the score and its derivatives. The normal match features and clipped normal prices have the required finite moments. These features support the local averaging conditions as well as identification.
+
+\section{Conditional restrictions and moment estimation}
+\label{sec:ch04-gmm}
+\label{sec:ch04-eight-moments}
+
+
+Suppose the model and an exogeneity condition imply
+\begin{equation}
+  g(\theta_0)
+  :=\underbrace{\E[m(Z_i,\theta_0)]}_{\text{population discrepancy}}=0,
+  \label{eq:ch04-population-moments}
+\end{equation}
+where \(\theta\in\ThetaSpace\subseteq\R^k\), \(g(\theta)\in\R^q\), and the moment Jacobian \(G=\frac{\partial g}{\partial\theta^{\top}}\) is \(q\) by \(k\). The weight matrices are \(q\) by \(q\).
+The sample moments are
+\begin{equation}
+  \bar g_N(\theta)
+  :=\underbrace{\frac{1}{N}\sum_{i=1}^N m(Z_i,\theta)}_{\text{sample discrepancy vector}}.
+  \label{eq:ch04-sample-moments}
+\end{equation}
+The generalized method of moments (GMM) estimator solves
+\begin{equation}
+  \widehat\theta_{\mathrm{GMM}}
+  \in\argmin_{\theta\in\ThetaSpace}
+  \underbrace{\bar g_N(\theta)^{\top}W_N\bar g_N(\theta)}_{\text{weighted sample discrepancy}},
+  \label{eq:ch04-gmm}
+\end{equation}
+where \(W_N\) is a positive semidefinite weighting matrix\idx{weighting matrix}.
+
+\begin{proposition}[Identification through the moment map]
+\label{prop:ch04-gmm-zero-set}
+Suppose \(W\) is positive definite and the population zero set is nonempty.
+Then
+\begin{equation}
+  \argmin_{\theta\in\ThetaSpace}g(\theta)^{\top}Wg(\theta)
+  =\{\theta\in\ThetaSpace:g(\theta)=0\}.
+  \label{eq:ch04-gmm-zero-set}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Positive definiteness implies \(x^{\top}Wx\geq0\), with equality only for \(x=0\).
+The criterion therefore reaches its minimum value zero exactly on the moment zero set.
+\end{proof}
+
+An overidentified system has more moments than parameters, yet its Jacobian can still lose rank whenever those extra moments impose redundant restrictions; even an exactly identified system achieves a unique global solution only when the economic variation and shape of \(g(\theta)\) support it.
+
+Conditional restrictions produce many possible moments.
+If
+\[
+  \E[\rho(Z_i,\theta_0)\mid X_i]=0,
+\]
+then any admissible instrument function \(h(X_i)\) gives
+\begin{equation}
+  \E[\underbrace{h(X_i)}_{\text{instrument function}}\underbrace{\rho(Z_i,\theta_0)}_{\text{conditional-mean residual}}]=0.
+  \label{eq:ch04-instrumented-moment}
+\end{equation}
+Instrument choice affects identification and precision.
+Every chosen function needs an economic or sampling argument; a long moment vector is not a substitute for one.
+
+
+To use the same person record through conditional moments, set \(r_{ij}(\theta)=\ind\{Y_i=j\}-P_j(X_i;\theta)\), for \(j=1,2\). Let \(q_j,p_j\) be the match and positive-price features, let \(c_j\) be the difference between alternative \(j\)'s base price and alternative 0's base price, and define
+\begin{equation}
+ h_j(X)=\left(1,\frac{q_j-q_0}{\sqrt2},
+        \frac{p_j-p_0-c_j}{d},
+        \left[\frac{p_j-p_0-c_j}{d}\right]^2\right)^{\top},
+ \qquad d=0.12\sqrt2.
+ \label{eq:ch04-eight-instruments}
+\end{equation}
+The noise scale and base prices come from the retained generator. The scale \(d\) fixes instrument units; clipping prices means it need not equal the actual standard deviation of their difference. Stack the four instruments for each nonreference alternative:
+\[
+ m_i(\theta)=\begin{pmatrix}r_{i1}(\theta)h_1(X_i)\\r_{i2}(\theta)h_2(X_i)\end{pmatrix}.
+\]
+All eight moments have conditional mean zero at the true coefficient.
+
+\begin{proposition}[Identification with the eight conditional moments]
+\label{prop:ch04-eight-moment-identification}
+Suppose the normalized MNL conditional law is correct, its common four-dimensional coefficient lies in the maintained set, the covariate design gives positive definite expected conditional information, and the displayed moments and derivatives are integrable. Then the population zero set of these eight moments is the single true coefficient. Their population Jacobian has full column rank there.
+\end{proposition}
+
+\begin{proof}
+A fixed linear combination of the moments gives the four person scores. The two constant scores are the first moment in each block. The match score is \(\sqrt2\) times the sum of the second moments. The price score is \(c_1m_{i1}+d m_{i3}+c_2m_{i5}+d m_{i7}\), using positions in the stacked eight-vector. Hence \(Cm_i=s_i\) for a fixed matrix \(C\).
+
+With the moment order just defined, the matrix is
+\[
+ C=\begin{pmatrix}
+ 1&0&0&0&0&0&0&0\\
+ 0&0&0&0&1&0&0&0\\
+ 0&\sqrt2&0&0&0&\sqrt2&0&0\\
+ c_1&0&d&0&c_2&0&d&0
+ \end{pmatrix}.
+\]
+It maps the eight residual-instrument products into the four scores. For example, the price-score contribution for alternative \(j\) is \(r_{ij}(p_{ij}-p_{i0})=c_jr_{ij}+\frac{d r_{ij}(p_{ij}-p_{i0}-c_j)}{d}\). The matrix \(C\) is \(4\) by \(8\). A zero population moment is a zero expected score. The separating linear-in-parameters logit design makes expected log likelihood strictly concave, so this zero is unique. The correct conditional law makes all eight moments vanish at the true coefficient. Differentiating the score identity gives \(CG=-I\), where \(G=\E[\frac{\partial m_i}{\partial\theta^{\top}}]\); nonsingularity of \(I\) forces full column rank of \(G\).
+\end{proof}
+
+Use the fixed weight \(W=I_8\) in these units. With independent person records, finite moment covariance \(\Omega_c=\operatorname{Var}(m_i)\), a consistent interior estimate, and the local derivative averaging conditions of \cref{thm:ch04-extremum-normality}, the root-\(N\) covariance is
+\begin{equation}
+ \mathcal V(G,W,\Omega_c)
+ =\underbrace{(G^{\top}WG)^{-1}G^{\top}W}_{\text{moment sensitivity}}\Omega_c WG(G^{\top}WG)^{-1}.
+ \label{eq:ch04-gmm-covariance}
+\end{equation}
+For the half-quadratic criterion, the first-order random term is \(G^{\top}W\sqrt N\bar g_N(\theta_0)\) and the limiting Hessian is \(G^{\top}WG\). Full column rank and positive definite \(W\) make that Hessian invertible.
+
+To see how the moment covariance reaches the parameter covariance, expand the first-order condition around \(\theta_0\):
+\[
+ \begin{aligned}
+ 0&=G^{\top}W\{\bar g_N(\theta_0)
+       +G(\widehat\theta-\theta_0)\}+o_p(N^{-\frac{1}{2}}),\\
+ \sqrt N(\widehat\theta-\theta_0)
+ &=-\underbrace{(G^{\top}WG)^{-1}G^{\top}W}_{\text{moment-to-parameter sensitivity}}
+       \sqrt N\bar g_N(\theta_0)+o_p(1).
+ \end{aligned}
+\]
+The \(8\) by \(8\) covariance \(\Omega_c\) of the moment fluctuation is multiplied on the left by this \(4\) by \(8\) sensitivity and on the right by its transpose. This multiplication gives \cref{eq:ch04-gmm-covariance}. If \(\Omega_c\) is nonsingular, setting \(W=\Omega_c^{-1}\) simplifies the matrix. The present numerical comparison uses its declared fixed weight.
+
+The score identity establishes a common population target. In a finite sample, four coefficients generally cannot set all eight discrepancies to zero, so their weighted compromise can differ from the MLE. The retained-record table compares the estimates.
+
+\section{Simulated moments and the additional sampling problem}
+\label{sec:ch04-smm}
+\label{sec:ch04-global-smm-variance}
+
+
+Let the data moment be \(\mu_0=\E_0[\psi(Z)]\).
+The model implies
+\begin{equation}
+  \mu(\theta)=\underbrace{\E_\theta[\psi(Z^{\mathrm{sim}})]}_{\text{model-implied expectation}},
+  \label{eq:ch04-model-moment}
+\end{equation}
+The expectation may lack a closed form.
+With \(R\) simulated draws, let \(\widehat\mu_R^{\mathrm{sim}}(\theta)\) approximate it.
+The simulated method of moments\idx{simulated method of moments} (SMM) criterion is
+\begin{equation}
+  Q_{N,R}^{\mathrm{SMM}}(\theta)
+  =
+  \underbrace{\left[\widehat\mu_N^{\mathrm{data}}
+  -\widehat\mu_R^{\mathrm{sim}}(\theta)\right]^{\top}}_{\text{data-minus-simulation discrepancy}}
+  W_{N,R}
+  \left[\widehat\mu_N^{\mathrm{data}}
+  -\widehat\mu_R^{\mathrm{sim}}(\theta)\right].
+  \label{eq:ch04-smm}
+\end{equation}
+
+Observation-level and global simulation designs have very different large-sample behavior: drawing \(\nu_{ir}\) separately per observation \(i\) averages simulation noise across individuals, whereas simulating a single economy of size \(R\) leaves common simulation noise intact even as \(N\) grows.
+
+Common random numbers\idx{common random numbers} keep nearby parameter evaluations tied to the same underlying draws:
+\begin{equation}
+  Z_r^{\mathrm{sim}}(\theta)=G(\theta,\underbrace{\nu_r}_{\text{fixed underlying draw}}),
+  \qquad r=1,\ldots,R.
+  \label{eq:ch04-common-random-numbers}
+\end{equation}
+That coupling removes Monte Carlo jitter across candidate values of \(\theta\) without altering the underlying model of behavior, though checking against an independent seed remains necessary because any single fixed draw array can be atypical.
+
+For example, let the simulated price coefficient be
+\[
+  \beta_{p,i}=\bar\beta_p+\sigma_p\nu_i,
+  \qquad \nu_i\sim\mathcal N(0,1).
+\]
+Choice probabilities now integrate the logit probability over \(\nu_i\).
+An SMM implementation may match aggregate shares and price-conditioned shares using draws from the stated normal distribution.
+The simulated extension of the teaching model is not an empirical claim about heterogeneity among BART riders.
+
+
+The new simulator keeps the MNL conditional law and samples from its known synthetic covariate law. Define the unconditional data and model vectors
+\begin{equation}
+ \psi(Z)=\underbrace{\begin{pmatrix}\ind\{Y=1\}h_1(X)\\\ind\{Y=2\}h_2(X)\end{pmatrix}}_{\text{realized outcome moments}},
+ \qquad
+ \phi(X;\theta)=\underbrace{\begin{pmatrix}P_1(X;\theta)h_1(X)\\P_2(X;\theta)h_2(X)\end{pmatrix}}_{\text{conditional model means}}.
+ \label{eq:ch04-global-smm-objects}
+\end{equation}
+An independent global draw of \(R\) covariate records approximates \(\E_X[\phi(X;\theta)]\), and SMM matches \(\bar\psi_N-\bar\phi_R(\theta)\). The simulator analytically averages over the categorical choice shock, a Rao--Blackwellization, while simulating the covariates. Common random numbers hold those covariates fixed within each fit. Thus the simulated moment is smooth in the coefficient. The known marginal covariate law is an additional restriction of this synthetic experiment.
+
+\begin{proposition}[Two independent samples in global SMM]
+\label{prop:ch04-global-smm-limit}
+Suppose the data and simulation samples are independent and i.i.d. within each sample, share the correct covariate law, and have finite second moments for \(\psi\) and \(\phi\). Let \(N,R\to\infty\) with \(\frac{N}{R}\to\kappa<\infty\). Suppose the common population moment has a unique zero, \(D=\E[\frac{\partial\phi}{\partial\theta^{\top}}]\) has full column rank, the estimate is consistent and interior, the weight is fixed and positive definite, and local smoothness, uniform derivative convergence, and negligible numerical-gradient conditions in \cref{thm:ch04-extremum-normality} hold. Its root-\(N\) covariance is \(\mathcal V(D,W,\Omega_s)\), where
+\begin{equation}
+ \Omega_s=\underbrace{\operatorname{Var}_0(\psi)}_{\text{data variation}}
+        +\underbrace{\kappa\operatorname{Var}_X(\phi)}_{\text{simulation variation}}.
+ \label{eq:ch04-global-smm-covariance}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The two independent central limit theorems give the covariance in \cref{eq:ch04-global-smm-covariance} for \(\sqrt N(\bar\psi_N-\bar\phi_R(\theta_0))\).
+
+Writing their common mean as \(\mu_0\) makes the two scales explicit:
+\[
+ \sqrt N(\bar\psi_N-\bar\phi_R)
+ =\underbrace{\sqrt N(\bar\psi_N-\mu_0)}_{\text{data fluctuation}}
+ -\underbrace{\sqrt{\frac{N}{R}}\,\sqrt R(\bar\phi_R-\mu_0)}_{\text{simulation fluctuation}}.
+\]
+Independence removes their cross covariance, and \(\frac{N}{R}\to\kappa\) gives the coefficient on the simulation variance. The moment Jacobian tends to \(-D\). The half-quadratic gradient therefore has limiting covariance \(D^{\top}W\Omega_s WD\) and Hessian \(D^{\top}WD\). Apply \cref{thm:ch04-extremum-normality}. The negative sign in the Jacobian cancels from the covariance.
+\end{proof}
+
+At the correct model, \(\psi=m+\phi\) and \(\E[m\mid X]=0\), so the cross covariance vanishes.
+
+Indeed, \(\phi\) is a function of \(X\), so iterated expectation gives
+\[
+ \E[m\phi^{\top}]
+ =\E\{\E[m\mid X]\phi^{\top}\}=0,
+ \qquad
+ \operatorname{Var}(\psi)
+ =\Omega_c+\operatorname{Var}_X(\phi).
+\]
+Adding the independent simulated-covariate variance gives
+\begin{equation}
+ \Omega_s=\underbrace{\Omega_c}_{\text{conditional choice noise}}+\underbrace{(1+\kappa)\operatorname{Var}_X(\phi)}_{\text{covariate-mix variation}}.
+ \label{eq:ch04-smm-mixing-component}
+\end{equation}
+The unconditional data moment already varies with the covariate mix. Even when \(\frac{R}{N}\to\infty\), that data component remains; conditional GMM and global SMM differ by more than simulation noise alone. The numerical comparison uses equally sized data and simulation samples and a fresh independent simulation economy in every repetition. Holding one economy fixed across all repetitions would instead measure uncertainty conditional on that economy. The smooth argument here applies to the probability average in \cref{eq:ch04-global-smm-objects}; simulated choice indicators require other regularity arguments.
+
+\section{Comparing estimators on the same record}
+\label{sec:ch04-worked-thread}
+\label{sec:ch04-three-estimators}
+\label{sec:ch04-repeated-samples}
+
+
+In the Chapter~\ref{ch:multinomial-logit} simulated sample, \(N=20{,}000\) and seed 20260831.
+The observed share vector is
+\begin{equation}
+  \widehat s^{\mathrm{data}}
+  =(0.3979,0.4459,0.1562)^{\top}.
+  \label{eq:ch04-simulated-shares}
+\end{equation}
+The estimated MNL coefficients are
+\begin{equation}
+  \widehat\beta
+  =(0.5702,-0.2955,0.9111,-1.0633)^{\top}.
+  \label{eq:ch04-simulated-estimate}
+\end{equation}
+Both equations report simulated evidence.
+
+For an alternative-specific constant \(\alpha_j\), the MNL score is
+\begin{equation}
+  \frac{\partial\ell_N}{\partial\alpha_j}
+  =\frac{1}{N}\sum_{i=1}^N
+  \left[\underbrace{\ind\{Y_i=j\}}_{\text{realized choice}}-\underbrace{P_{ij}(\beta)}_{\text{fitted probability}}\right].
+  \label{eq:ch04-share-score}
+\end{equation}
+At an interior MLE, this score equals zero.
+The fitted aggregate share therefore equals the observed aggregate share for each alternative with an estimated constant.
+The fit to the simulated sample in Chapter~\ref{ch:multinomial-logit} gives shares of 0.397900000022, 0.445900000014, and 0.156199999964.
+Their agreement with \cref{eq:ch04-simulated-shares} is an algebraic consequence of the score equations, up to numerical error.
+
+The same equations can be used as GMM moments.
+If GMM contains the full MNL score vector and the score has a unique zero, its root coincides with the MLE root regardless of the positive definite weight.
+If GMM contains only the two independent aggregate-share moments, it cannot identify all four coefficients in \cref{eq:ch04-simulated-estimate}.
+Conditional moments involving match quality and price are needed to expose the remaining parameter directions.
+
+At \(\widehat\beta\), multiplying the simulated price of alternative 1 by 1.1 lowers its fitted share from 0.4459 to 0.4173.
+Expected payment receipts per simulated person rise from 0.6213 to 0.6391, and mean consumer surplus changes by \(-0.0601\) in the artificial price unit.
+The outputs use the complete fitted MNL probability map, while recovering the price response additionally requires moments that use price variation under the identifying restrictions.
+
+
+The comparison keeps the canonical conditional MLE and adds the eight-moment conditional GMM and global SMM just derived. All three use the same retained person records and coefficient units. Their mathematical comparison domain is the compact box \([-5,5]^3\times[-5,-10^{-2}]\), containing the generating coefficient in its interior. The canonical unconstrained BFGS fit is accepted when it lies inside that box and passes the summed-score and curvature guards. A separately flagged bounded fallback handles unresolved or domain-outside candidates; a binding-boundary fit receives a projected-gradient check and no ordinary interior Wald interval.
+
+\begin{table}[htbp]
+\centering\small
+\caption{What the three estimators use. Method schematic.}
+\label{tab:ch04-estimator-restrictions}
+\begin{tabularx}{\linewidth}{lXXXX}
+\toprule
+Method & Trusted restriction & Inputs and conditions & Root-\(N\) covariance & Failure to diagnose\\
+\midrule
+MLE & Conditional choice law and observation process & Person \(Y,X\); independent records, smooth full-rank law & \(I^{-1}\) under information equality & Wrong choice law or unresolved score\\
+GMM & Conditional residual means and valid instruments & Residuals and \(h(X)\); fixed \(W\), full-rank \(G\) & \(\mathcal V(G,W,\Omega_c)\) & Invalid moments or deficient rank\\
+SMM & Model moments and synthetic covariate law & Independent synthetic \(X\) draws; known law, growing \(R\), full-rank \(D\) & \(\mathcal V(D,W,\Omega_s)\) & Wrong simulated law or omitted variance component\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\input{../results/ch04/estimator_comparison/comparison_table.tex}
+\input{../results/ch04/estimator_comparison/reporting/status.tex}
+
+The implementations use analytic derivatives, fixed instrument scaling, and a fixed identity weight. Likelihood stopping refers to the summed score; the moment fits use the gradient of a mean half-quadratic criterion. Raw optimizer messages, numerical acceptance, covariance validity, and interior status are separate fields in the retained outputs. The distinct likelihood and moment objective levels have different units and are not a common goodness-of-fit scale. The policy column evaluates the existing price intervention on the same empirical covariates, holding the choice set and nonprice attributes fixed.
+
+
+The companion repeats the same declared synthetic population for \ChFourAttempts{} complete attempts, with all three estimators fitted to each person record. Data and simulation substreams are independent within an attempt; the simulation draws stay fixed only during that attempt's SMM optimization. Each repetition retains both full-size samples, or their exact seed/source/input-hash binding, along with every start, numerical residual\idx{numerical residual}, boundary flag, covariance and failure reason. Failed fits are not replaced by new samples.
+
+\input{../results/ch04/estimator_comparison/coverage_table.tex}
+
+The numerical-fit counts are \ChFourMLEFitted{} for MLE, \ChFourGMMFitted{} for GMM, and \ChFourSMMFitted{} for SMM. The valid interior-interval denominators are respectively \ChFourMLEValid{}, \ChFourGMMValid{}, and \ChFourSMMValid{}. The table's empirical variance uses the fitted-estimate denominator, while its mean estimated variance and coverage use the stated valid-interval denominator. Operational coverage counts an unavailable interval as noncoverage over all \ChFourAttempts{} attempts: it equals valid-interval coverage multiplied by the valid fraction. Both coverage summaries, bias, variance comparisons, and their actual Monte Carlo standard errors are retained by the companion.
+
+A coverage frequency\idx{coverage frequency} varies across Monte Carlo samples too. For a displayed frequency \(\widehat c\) based on \(M\) valid intervals, its Monte Carlo standard error is \(\left\{\frac{\widehat c(1-\widehat c)}{M}\right\}^{\frac{1}{2}}\). This measures the precision of the repeated-sample calculation; it does not change the nominal interval construction. Separate operational denominators expose numerical failures that an accepted-only summary would hide. Agreement or disagreement between empirical and estimated variance must be read alongside those denominators and the interior conditions of the limit theorem.
+
+\section{The population target when the model is an approximation}
+\label{sec:ch04-misspecification}
+\label{sec:ch04-kl-projection}
+\label{sec:ch04-misspecified-weights}
+\label{sec:ch04-misspecified-covariance}
+\label{sec:ch04-return}
+\label{sec:ch04-established}
+
+
+Allow the true distribution to lie outside the chosen model family. If the estimator has a population limit, its criterion defines that limit.
+
+\begin{definition}[Pseudo-true parameter]
+For a population criterion \(Q(\theta;P_0)\), a pseudo-true parameter\idx{pseudo-true parameter} is any value
+\begin{equation}
+  \theta^*(Q,P_0)
+  \in\argmin_{\theta\in\ThetaSpace}\underbrace{Q(\theta;P_0)}_{\text{criterion under the true law}}.
+  \label{eq:ch04-pseudo-true}
+\end{equation}
+\end{definition}
+
+Misspecified MLE selects the member of the model family with the smallest Kullback-Leibler divergence\idx{kullback-leibler divergence} from \(P_0\) \citep{White1982}.
+Misspecified GMM selects the parameter that trades off nonzero population moments according to \(W\).
+Under misspecification\idx{misspecification}, a different reasonable GMM weight can change both the pseudo-true parameter and its variance \citep{HallInoue2003}.
+
+Under potential misspecification, the estimation criterion and the counterfactual policy target can pull the fitted parameters in different directions. Maximum likelihood naturally prioritizes high-probability cells in the baseline data, which may leave a thinner substitution margin poorly approximated even when that margin governs a product-removal or fare counterfactual. While a GMM estimator targeted to the relevant conditional response can protect that specific margin, its focus necessarily depends on which moments are included and how they are weighted. Choosing an estimator is therefore inseparable from deciding which variation in the data is most credible for the policy decision at hand.
+
+
+To make the approximation concrete, return to Chapter~\ref{ch:structural-questions}'s two fare-response types, with intercept/slope pairs \((0.5,0.5)\) and \((2,2)\), each receiving equal population weight. In this separate artificial population, three equally likely observed fares are \(1,\frac{3}{2},2\). Write \(t_\ell\) for the mixture's true share at fare \(p_\ell\), and fit a single logit \(s_\ell(\theta)=\Lambda(\alpha-\beta p_\ell)\), \(\beta>0\). The policy fare is \(\frac{5}{2}\). The script computes every expectation as an exact finite sum over fare and binary-choice cells.
+
+In the finite sum below, \(\pi_\ell=\Prb(p=p_\ell)=\frac{1}{3}\) is the design weight of fare cell \(\ell\), \(t_\ell\) is its mixture choice probability, and \(s_\ell(\theta)\) is the fitted single-logit probability. Both binary outcomes contribute to its conditional Kullback-Leibler loss \(K(\theta)\).
+
+The cross-entropy difference from the true conditional entropy is
+\begin{equation}
+ K(\theta)=\sum_\ell\pi_\ell\left[
+ \underbrace{t_\ell\log\frac{t_\ell}{s_\ell(\theta)}}_{\text{choice-one contribution}}
+ +\underbrace{(1-t_\ell)\log\frac{1-t_\ell}{1-s_\ell(\theta)}}_{\text{choice-zero contribution}}\right].
+ \label{eq:ch04-fare-kl-projection}
+\end{equation}
+Its minimizer is the criterion-defined projection of the mixture. Under i.i.d. records on a common dominating measure, compactness, continuity, an integrable log-likelihood envelope and a unique KL minimizer, \citet{White1982}, Theorem 2.2, supplies consistency for the KL target. Here the finite support, interior true cell probabilities and predeclared compact fitted domain make the envelope conditions direct. Distinct fares give strict cross-entropy curvature. An interior stationary solution is therefore its global minimizer on the box; the script verifies its interior location.
+
+
+The three fare-cell moments are \(m_\ell(Z;\theta)=\ind\{p=p_\ell\}\{Y-s_\ell(\theta)\}\). Their means are \(g_\ell(\theta)=\pi_\ell\{t_\ell-s_\ell(\theta)\}\). The script checks the incompatibility of their common zero by inspecting the log odds of the three true shares. A single logit requires those log odds to be affine in fare.
+
+Compare the half-quadratic criteria with fixed \(W=I_3\) and \(W=\operatorname{diag}(1,1,4)\), in the same fare-cell units. Increasing the weight on the highest observed fare changes the trade-off in \(G^{\top}Wg=0\) when the discrepancies cannot all vanish. The actual parameter difference is \ChFourWeightDifference{} in the maximum norm. This is the fixed-weight phenomenon discussed by \citet{HallInoue2003}; the derivatives and covariance below are derived directly for this finite example.
+
+\input{../results/ch04/estimator_comparison/misspecification_table.tex}
+
+Candidate selection uses fixed optimizer starts and the predeclared numerical guards. The separately retained grid profiles inspect the criterion and play no role in selecting candidates. They provide no global-minimum certificate. Each reported candidate passes the guards; failed incompatibility, weight-difference and information diagnostics retain their computed values.
+
+
+At the KL projection, set \(x_\ell=(1,-p_\ell)^{\top}\). The average negative Hessian and true score covariance are
+\begin{equation}
+ H=\underbrace{\sum_\ell\pi_\ell s_\ell(1-s_\ell)x_\ell x_\ell^{\top}}_{\text{expected fitted curvature}},
+ \qquad B=\underbrace{\operatorname{Var}_0[x_p\{Y-s_p(\theta^*)\}]}_{\text{true score variation}}.
+ \label{eq:ch04-misspecified-information}
+\end{equation}
+The finite sum for \(B\) uses true probabilities and centers the score. The total mean score is zero at the interior projection; the score need not have zero mean within each fare cell. In this design the largest entrywise difference between \(H\) and \(B\) is \ChFourKLInformationDifference{}. The root-\(N\) covariance is \(H^{-1}BH^{-\top}\), not generally \(H^{-1}\).
+
+\citet{White1982}, Theorem 3.2, requires consistency and an interior target, differentiability, integrable Hessian and score-product envelopes, nonsingular score covariance, and regular expected curvature. The finite supported model permits direct checks of these local quantities. The information equality\idx{information equality} in Theorem 3.3 additionally uses correct specification and valid differentiation under a parameter-independent support. A misspecified family can break that equality; it is the computed \(H-B\) here that establishes the difference in this example.
+
+For fixed-weight GMM with \(g\ne0\), the correctly specified covariance in \cref{eq:ch04-gmm-covariance} omits two terms. Differentiating the half-quadratic criterion gives its limiting Hessian
+\begin{equation}
+ A=\underbrace{G^{\top}WG}_{\text{Jacobian curvature}}+\underbrace{\sum_r(Wg)_r\nabla^2g_r}_{\text{residual curvature}}.
+ \label{eq:ch04-misspecified-gmm-bread}
+\end{equation}
+The empirical gradient also fluctuates because its estimated Jacobian multiplies a nonzero population moment. Its mean-zero person contribution is
+\begin{equation}
+ a_i=\underbrace{G^{\top}W(m_i-g)}_{\text{moment noise}}+\underbrace{(J_i-G)^{\top}Wg}_{\text{Jacobian noise}},
+ \qquad J_i=\frac{\partial m_i}{\partial\theta^{\top}}.
+ \label{eq:ch04-misspecified-gmm-influence}
+\end{equation}
+
+For fixed weights, maintain consistency, an interior target, a CLT for the contributions, uniform local Hessian convergence and nonsingularity of \(A\). Expand the sample gradient jointly in the sample moments and their Jacobian. Put \(\bar J_N=N^{-1}\sum_iJ_i\) and \(\bar m_N=N^{-1}\sum_i m_i\). Then
+\[
+ \begin{aligned}
+ \bar J_N^{\top}W\bar m_N-G^{\top}Wg
+ &=G^{\top}W(\bar m_N-g)+(\bar J_N-G)^{\top}Wg\\
+ &\quad +(\bar J_N-G)^{\top}W(\bar m_N-g).
+ \end{aligned}
+\]
+In this finite-cell example the two centered averages are of order \(O_p(N^{-\frac{1}{2}})\), so their product is negligible after multiplication by \(\sqrt N\). Averaging the first two terms gives \(N^{-1}\sum_i a_i\). At the interior target the projection \(G^{\top}Wg=0\) holds; the residual vector \(g\) can be nonzero. Here \(J_i\) and \(G\) are \(3\) by \(2\) matrices, \(g\) has three entries, and \(a_i\) has two.
+The expansion and \cref{thm:ch04-extremum-normality} give \(A^{-1}\operatorname{Var}(a_i)A^{-\top}\). The script retains both the residual-curvature and random-Jacobian terms and checks them by exact cell sums. The retained calculation uses the fixed weights specified above.
+
+The true mixture's policy-fare share is \ChFourMixturePolicyShare{}. The table shows how the likelihood and moment projections predict that same target. Receipts follow by multiplying share by the policy fare. The two latent types have different money coefficients, so their common aggregate response alone does not justify the homogeneous money-metric welfare formula used for the Chapter~\ref{ch:multinomial-logit} MNL calculation.
+
+% SE_CONTINUATION_BEGIN_CH04
+
+
+The choice of criterion determines how the available record disciplines the fare response. A likelihood trusts an induced probability law for observed records; a moment criterion states which discrepancies receive weight. Under misspecification, that choice can change the policy answer even when both estimators converge and both computations are accurate.
+
+The mathematical estimator in \cref{eq:ch04-extremum-estimator} therefore needs two kinds of justification. The observation process, institutional variation, and policy target support its population restrictions. Integration rules, derivatives, tolerances, and stopping conditions establish how accurately the program solves the corresponding sample problem.
+
+% SE_CONTINUATION_END_CH04
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../results/ch04/estimator_comparison.pdf}
+\caption{Simulated data and an analytical variance comparison. With independent data and global simulation means of unit variance, the standard-error ratio is $\sqrt{1+\frac{N}{R}}$. The lower panel reads the price estimates and reported standard errors from the matched 20,000-person MNL sample; the bars are 1.96 standard errors on each side. These are estimator-specific intervals, not repeated simulation estimates.}
+\label{fig:ch04-estimator-comparison}
+\end{figure}
+
+\FloatBarrier
+\section{Exercises}\label{exercises:ch04}
+\label{sec:ch04-exercises}
+
+
+\subsection*{Interpretation}
+
+
+  \begin{exercise}\label{ex:ch04:01}
+ A dataset contains individual choices, while a public report contains only route shares. Explain why the two sources do not generally have the same likelihood.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch04:02}
+ For the BART comparison, propose one likelihood object, one moment object, and one untargeted fact. State what extra data each would require.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch04:03}
+ Explain why a positive definite GMM weight changes efficiency under correct specification but may change the pseudo-true parameter under misspecification.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch04:04}
+ Distinguish observation-level simulation from a single global simulated economy. Which error can averaging over observed people reduce?
+
+\end{exercise}
+
+
+\subsection*{Derivation}
+
+
+  \begin{exercise}\label{ex:ch04:05}
+ Prove \cref{thm:ch04-extremum-consistency} with an explicit separation constant for \(C_\epsilon\).
+
+\end{exercise}
+\begin{exercise}\label{ex:ch04:06}
+ Derive \cref{eq:ch04-kl-gap}. Explain where point identification enters and where it does not.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch04:07}
+ Prove \cref{prop:ch04-gmm-zero-set}. Construct a two-parameter moment map with three moments but rank one at every parameter value.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch04:08}
+ Starting from an MNL likelihood, derive \cref{eq:ch04-share-score}. Show why alternative constants force aggregate fitted shares to match observed shares at an interior optimum.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch04:09}
+ For \(\beta_{p,i}=\bar\beta_p+\sigma_p\nu_i\), write an observation-level simulator for choice probabilities and a global SMM criterion for aggregate shares.
+
+\end{exercise}
+
+
+\subsection*{Computation and reproducibility}
+
+
+  \begin{exercise}\label{ex:ch04:10}
+ {\raggedright Run the canonical MNL-output generator. Use the retained MNL manifest to verify \cref{eq:ch04-simulated-shares}, \cref{eq:ch04-simulated-estimate}, and the 10\% price outputs. \par}
+
+\end{exercise}
+\begin{exercise}\label{ex:ch04:11}
+ Estimate the simulated MNL by maximizing the likelihood and by solving its full score vector as GMM moments. Compare estimates, objective values, and first-order residuals.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch04:12}
+ Reestimate with only aggregate-share moments. Profile two parameter directions and explain the resulting lack of identification.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch04:13}
+ Implement the one-dimensional random-price-coefficient simulator with common random numbers. Plot the SMM criterion along \(\sigma_p\) under fixed and freshly redrawn seeds. Label every output as simulated.
+
+\end{exercise}
+\begin{exercise}\label{ex:ch04:14}
+ Repeat the SMM calculation with three increasing values of \(R\). Report the change in the parameter estimate and in the 10\% price counterfactual.
+
+\end{exercise}
+
+
+\chapteranswers{04}
+
+\section{Notes and further reading}
+\label{sec:ch04-reading}
+
+
+\citet{NeweyMcFadden1994} give a unified treatment of extremum estimation, consistency, and asymptotic distribution theory.
+\citet{Hansen1982} develops GMM and efficient weighting under its stated moment conditions.
+\citet{McFadden1989} and \citet{PakesPollard1989} establish influential simulation-based estimation results for discrete-response and nonsmooth settings.
+\citet{Train2009} treats likelihood and simulation in random utility models.
+\citet{White1982} studies maximum likelihood under misspecification, and \citet{HallInoue2003} study misspecified moment models.
+The BART forecast record used in this chapter comes from \citet{McFadden2000BART}.

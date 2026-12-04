@@ -1,0 +1,197 @@
+\section{Exercises}\label{exercises:ch17}
+\label{sec:ch20-exercises-notes}
+
+\subsection*{Concepts}
+
+\begin{exercise}[What selection can and cannot move]\label{ex:ch17:01}
+Return to the two-firm substitutes game \eqref{eq:ch20-profit} and the observations in
+Section~\ref{sec:ch20-why-separate}.
+  \begin{enumerate}
+    \item Consider three observed objects: the number of entrants $N$, the identity of the
+      entrant, and the conditional mean count $\E[N\mid X]$. State which of these can change
+      across equilibria of the same realized game and which cannot, and explain why.
+    \item Suppose a different game has two equilibria whose counts differ. What object must the
+      model specify before a likelihood is defined, and what does the identified set
+      \eqref{eq:ch20-identified-set} retain instead?
+    \item A large identified set is sometimes read as evidence that the selection mechanism is
+      irrelevant. Explain why that reading is wrong, using the definition
+      \eqref{eq:ch20-identified-set}.
+  \end{enumerate}
+\end{exercise}
+
+\subsection*{Algebra and identification}
+
+\begin{exercise}[Identified set for a two-by-two entry game]\label{ex:ch17:02}
+Two symmetric firms consider entering
+  a single market. Profit from being the sole entrant is $\pi_1 = \alpha + \epsilon_i$; profit
+  from entering when the rival also enters is $\pi_2 = \alpha - \beta + \epsilon_i$, where
+  $\epsilon_i \sim F$ is i.i.d.\ with a continuous CDF and observed by both firms in the
+  complete-information game. Maintain selection among pure-strategy Nash equilibria and
+  the parameter domain $\alpha>\beta>0$ throughout this exercise. The econometrician observes the number of
+  entrants but not which firm entered.
+
+  \begin{enumerate}
+    \item For the case $\alpha > \beta > 0$, characterize all pure-strategy Nash equilibria as a
+      function of $(\epsilon_1, \epsilon_2)$.
+    \item Derive the upper and lower bounds on $\Prb(\text{one firm enters})$ as functions of
+      $(\alpha, \beta)$ and $F$.
+    \item Using only the observed frequency of the one-entrant event, give the exact probability
+      $\Prb(\text{one firm enters})$ and hence characterize the
+      \textit{sharp} identified set $\Theta_0$ as the level set
+      $\{(\alpha,\beta) : 2r - s^2 = p_{\text{obs}}\}$. Explain why the two bounds of part (b) are
+      only an outer characterization rather than the sharp set, and identify their slack.
+      Then use the full observed distribution on zero, one, and two entrants: state the joint
+      matching conditions and construct a measurable pure-equilibrium selector proving
+      their sufficiency. Explain why continuity of $F$ alone does not guarantee point
+      identification.
+  \end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Illustrative moment inequality estimator for entry counts]\label{ex:ch17:03}
+Consider a dataset of $M$
+  isolated markets, each characterized by population $X_m$ and a count outcome $N_m \in \{0,1,2\}$
+  recording the number of firms present in an unselected sample. If zero-entry markets are omitted, the sampling-selection rule must be modeled before applying unconditional bounds. The profit function is $\pi(N, X) = X\gamma
+  - \beta(N-1)$, where $\beta > 0$ captures the competitive effect of the second firm.
+  This is the deterministic part of entering profit; add a payoff shock for each firm,
+  independent across firms conditional on $X$, and select a pure-strategy Nash equilibrium.
+
+  \begin{enumerate}
+    \item Write the moment inequalities that bound $\E[N_m \mid X_m]$ from above and
+      below as functions of $(\gamma, \beta)$ under the assumption that $\epsilon_i \sim
+      \mathcal{N}(0,1)$.
+    \item Describe the grid-search procedure for computing the sample identified set
+      $\hat\Theta_n$.
+    \item How does the width of the identified set for $\beta$ change as the number of markets
+      $M$ grows? Does the identified set shrink to a point in the limit? Explain.
+  \end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Which count objects point-identify the payoffs]\label{ex:ch17:04}
+Fix a covariate value and write $a=F(-\alpha)$ and $b=F(\beta-\alpha)$, with
+$\alpha=X'\gamma$, $\beta>0$, and $F$ a known continuous CDF. The model implies the count
+probabilities $q_0=a^2$, $q_1=1-a^2-(1-b)^2$, and $q_2=(1-b)^2$.
+  \begin{enumerate}
+    \item Show that observing the full count law $(q_0,q_1,q_2)$ implies $a^2=q_0$ and
+      $(1-b)^2=q_2$.
+    \item Suppose $F$ is strictly increasing and $q_0,q_2\in(0,1)$. Derive $\alpha$ and $\beta$
+      as functions of $(q_0,q_2)$ and $F^{-1}$. Conclude that the full count law
+      point-identifies $(\alpha,\beta)$ at a single covariate value.
+    \item Suppose instead that $F$ is constant on an interval $[u,v]$. Construct two parameter
+      pairs that produce the same count law, and describe the resulting identified set in
+      $(\alpha,\beta)$.
+    \item Now suppose only $p_1=\Prb(N=1)$ is observed and the covariate is a scalar $X$ with
+      $\alpha=X\gamma$ and no intercept. Show that one covariate value gives one equation in
+      two unknowns. Write the system of equalities \eqref{eq:ch20-sharp-set} that must hold at
+      each supported $X$ when two values are observed, and explain when that system can
+      overidentify $(\gamma,\beta)$.
+  \end{enumerate}
+\end{exercise}
+
+\subsection*{Computation}
+
+\begin{exercise}[Identified set under two selection rules]\label{ex:ch17:05}
+For the entry game in Exercise~\ref{ex:ch20:02} with
+  $\alpha = 1$ and $\beta = 1.5$, compute the identified set under two different assumptions
+  about selection. These stated values use the same game with $\beta>0$, without the
+  $\alpha>\beta$ restriction imposed in Exercise~\ref{ex:ch20:02}:
+
+  \begin{enumerate}
+    \item Selection rule A: when multiple equilibria exist, each is selected with equal probability.
+    \item Selection rule B: when multiple equilibria exist, the equilibrium in which the higher
+      outside option firm (determined by a market-level observable $Z_m$) enters is selected.
+    \item Compare the two identified sets. Do the two rules induce the same distribution of the
+      number of entrants, and do the identified sets coincide? Which, if either, requires the
+      stronger identifying assumption?
+  \end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Grid feasibility set for entry counts]\label{ex:ch17:06}
+Simulate $M=60{,}000$ isolated markets. Each market draws
+$X_m\in\{0.5,1.0,1.5,2.0,2.5,3.0\}$ with equal probability and
+$\epsilon_{im}\sim\mathcal N(0,1)$ independently across the two firms. The generating values are
+$(\gamma_0,\beta_0)=(0.8,1.2)$, so $\alpha_m=X_m\gamma_0$. The count comes from the
+pure-equilibrium priority selector of Section~\ref{sec:ch20-correspondence}: choose $(0,0)$ if
+it is an equilibrium, otherwise $(1,1)$, otherwise $(1,0)$, otherwise $(0,1)$. Use seed
+$20262001$.
+
+  \begin{enumerate}
+    \item Report the observed count frequencies and the mean count in each $X$ cell.
+    \item On the grid with $\gamma\in[0.4,1.2]$ in steps of $0.005$ and
+      $\beta\in[0.4,2.0]$ at $241$ equally spaced grid points, retain a grid point if the sample count-mean
+      bounds $2\Phi(X\gamma-\beta)\le\widehat{\E}[N\mid X]\le2\Phi(X\gamma)$ hold in every cell.
+      Report the feasible ranges of $\gamma$ and $\beta$ and the number of feasible grid points.
+      Is the generating value in the set?
+    \item Repeat the search with the exact count law: retain a grid point if, in every cell,
+      each of $q_0=a^2$, $q_1=1-a^2-\tilde b^2$, and $q_2=\tilde b^2$, with
+      $a=\Phi(-X\gamma)$ and $\tilde b=\Phi(X\gamma-\beta)$, lies within two binomial standard
+      errors of the corresponding sample frequency. Report the ranges and the count of grid
+      points, and compare with part (b).
+    \item Which set uses the full count law? Distinguish its matching conditions from
+      \eqref{eq:ch20-sharp-set}, which uses only the binary event $\mathbf1\{N=1\}$.
+      Explain why the count-mean inequalities in part (b) are valid but not sharp.
+  \end{enumerate}
+\end{exercise}
+
+\subsection*{Research design}
+
+\begin{exercise}[Exclusion restriction and identified set]\label{ex:ch17:07}
+Suppose the entry game profit function
+  is
+  \begin{equation*}
+  \pi_i(a_i,a_{-i};X,Z_i)=X'\gamma-\beta a_{-i}+\delta Z_i+\epsilon_i,
+  \end{equation*}
+  where
+  $Z_i$ is a firm-specific variable (the firm's distance from its headquarters to the market)
+  that shifts firm $i$'s profit but is uncorrelated with the selection mechanism conditional on
+  $X$.
+
+  \begin{enumerate}
+    \item Distinguish the stated exclusion from the selection mechanism from an exclusion out of a rival's profit. Explain why a conditional independence assumption is needed and why it is not established by describing $Z_i$ as headquarters distance.
+    \item Write the additional moment inequalities that use variation in $Z_i$ to sharpen the
+      identified set.
+    \item Under what conditions does the exclusion restriction achieve point identification of
+      $(\gamma, \beta, \delta)$? State the conditions precisely.
+  \end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Reporting a policy counterfactual under multiplicity]\label{ex:ch17:08}
+An agency asks you to predict the change in the number of firms in each market after a policy
+that lowers the competitive cost $\beta$ to $0.8\beta$, using an estimate that is set-identified
+as in Section~\ref{sec:ch20-moment-inequalities}.
+  \begin{enumerate}
+    \item State the two sources of ambiguity that remain after estimating $\theta$: parameter-set
+      ambiguity and selection-rule ambiguity. Which one is settled by the policy specification
+      and which one by the data?
+    \item Describe how to report the counterfactual when the policy environment keeps the same
+      selection rule as the baseline, and how the report changes when selection may respond to
+      the policy.
+    \item Give one condition under which the sign of the predicted change is identified even
+      though $\theta$ is not point identified, and one condition under which it is not.
+    \item State what a confidence region for the counterfactual must cover, and why the coverage
+      target \eqref{eq:ch20-coverage} does not by itself deliver it.
+  \end{enumerate}
+\end{exercise}
+
+\chapteranswers{17}
+
+\section{Notes and further reading}
+
+The identification problem in entry games is formalized in \citet{Tamer2003}, who
+introduces the concept of the identified set for incomplete models and derives the sharp bounds
+for a binary entry game. The empirical study that motivated the problem is \citet{BresnahanReiss1991},
+who estimate entry thresholds for retail and service industries in small U.S.\ markets and document
+that the per-firm threshold population rises consistently with the number of entrants.
+
+\citet{CilibertoTamer2009} extend the partial identification approach to a multi-firm entry model
+of U.S.\ airline markets with heterogeneous carriers. Their implementation derives moment inequalities
+from the best-response conditions of each carrier and computes the identified set by grid search over
+a high-dimensional parameter space. \citet{BajariHongRyan2010} study parametric estimation of complete-information games with explicit equilibrium selection.
+
+The general framework for moment inequality estimation in games is developed in
+\citet{PakesEtAl2015}, who show how to construct inequalities from best-response conditions
+under stated information and payoff-error restrictions. Inference methods for partially identified models
+require special critical values; \citet{ChernozhukovHongTamer2007} provide a general approach
+based on inverting a test of the moment inequalities, \citet{AndrewsSoares2010} develop
+generalized moment selection procedures, and \citet{RomanoShaikhWolf2014} develop a bootstrap inference procedure under stated conditions. Choose the statistic and bootstrap calibration for the stated sampling law and coverage target. A comprehensive treatment of partial
+identification more broadly is \citet{Tamer2010}, who surveys the literature from entry
+games through treatment effects.

@@ -1,0 +1,40 @@
+Following the tariff through the economy requires explicit household budgets, firm technologies and market clearing, because welfare depends on ownership and budget equations as well as production.
+
+Each household $h \in \mathcal{H}$ has a utility function $U^h(c^h)$ defined over a consumption bundle $c^h \in \R^G_+$, where $G$ is the number of goods. The household is endowed with quantities $\omega^h \in \R^G_+$ of goods, or equivalently with time that can be supplied as labor and assets that generate capital income. Given a price vector $p \in \R^G_{++}$, the household's budget constraint is
+\begin{equation}
+    \underbrace{p \cdot c^h}_{\text{consumption expenditure}} \leq \underbrace{p \cdot \omega^h}_{\text{endowment income}} + \underbrace{\sum_j \theta^h_j \pi_j}_{\text{ownership income}},
+    \label{eq:ge-budget}
+\end{equation}
+where $\theta^h_j$ is household $h$'s share of firm $j$'s profits $\pi_j$. The household chooses $c^h$ to maximize $U^h(c^h)$ subject to \eqref{eq:ge-budget}. The solution gives demand functions $c^h(p, I^h)$, where $I^h = p \cdot \omega^h + \sum_j \theta^h_j \pi_j$ is full income.
+
+Firm $j$ uses inputs $z_j \in \R^G_+$ to produce outputs using a production possibility set $Y_j \subset \R^G$. A production plan $y_j \in Y_j$ is a net output vector: positive components are outputs and negative components are inputs. Profit maximization gives
+\begin{equation}
+    \pi_j(p) = \max_{y_j \in Y_j} \underbrace{p \cdot y_j}_{\text{plan profit}}.
+    \label{eq:ge-profit}
+\end{equation}
+The supply correspondence is $y_j(p) = \arg\max_{y_j \in Y_j} p \cdot y_j$. Convexity alone need not give a unique or differentiable supply function. Those conclusions require further strict-curvature and regularity conditions; otherwise retain the supply correspondence.
+
+An equilibrium is a price vector $p^*$ and allocation $(c^{h*},y^{j*})$ at which each household chooses $c^{h*}=c^h(p^*,I^{h*})$, each firm chooses $y^{j*}\in y_j(p^*)$, and all choices clear markets. For each good $g$,
+    \begin{equation}
+        \underbrace{\sum_h c^h_g}_{\text{consumption demand}} - \underbrace{\sum_h \omega^h_g}_{\text{endowments}} - \underbrace{\sum_j y^j_g}_{\text{net production}} = 0.
+        \label{eq:ge-market-clearing}
+    \end{equation}
+
+\citet{ArrowDebreu1954} showed that this framework extends to uncertainty and time by indexing goods by date and state of the world. A unit delivered next period in one state is a different good from a unit delivered in another, and equilibrium prices are prices for these contingent commodities. Under the first welfare theorem's assumptions, including local nonsatiation, competitive behavior, and absence of externalities, a complete-markets competitive allocation is Pareto efficient. That result is the foundation for using GE models to evaluate policy: any wedge between the equilibrium and the first-best represents a potential welfare gain from intervention.
+
+Define the excess demand\idx{excess demand} vector as
+\begin{equation}
+    z(p) = \sum_h c^h(p) - \sum_h \omega^h - \sum_j y_j(p).
+    \label{eq:ge-excess-demand}
+\end{equation}
+Walras's law\idx{walras's law} states that $p \cdot z(p) = 0$ for all $p$. Summing the budget constraints \eqref{eq:ge-budget} over households, using profit maximization and $\sum_h\theta_j^h=1$, gives
+\[
+\begin{aligned}
+ p\cdot z(p)
+ &=\sum_h p\cdot c^h-\sum_h p\cdot\omega^h-\sum_j p\cdot y_j\\
+ &=\sum_h\left(p\cdot\omega^h+\sum_j\theta_j^h\pi_j\right)
+   -\sum_h p\cdot\omega^h-\sum_j\pi_j\\
+ &=\sum_j\left(\sum_h\theta_j^h-1\right)\pi_j=0.
+\end{aligned}
+\]
+If $G-1$ markets clear, so that $z_g(p^*) = 0$ for $g = 1, \ldots, G-1$, Walras's law reduces to $p_G^*z_G(p^*)=0$. When $p_G^*>0$, division by that price gives $z_G(p^*)=0$, and the remaining market clears. Thus one market-clearing equation is redundant in a strictly positive-price equilibrium; a positive-price good can be chosen as numeraire because only relative prices are determined. At a zero price, the product equality does not require zero excess demand. The complementarity formulation below allows excess supply of a zero-price good.

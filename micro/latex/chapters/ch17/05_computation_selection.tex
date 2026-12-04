@@ -1,0 +1,95 @@
+The population inequalities now have to be evaluated on a parameter domain and related to sample uncertainty. A numerical feasibility region approximates the maintained moment restrictions; a confidence region additionally accounts for sampling error and declares what object it covers.
+
+\begin{table}[htbp]
+\centering\small
+\caption{\textbf{Method schematic.} Estimation targets in the two-firm entry model.}
+\label{tab:ch20-estimation-targets}
+\begin{tabularx}{\textwidth}{@{}p{0.22\textwidth}XX@{}}
+\toprule
+Observed object & Model restriction & Computational target \\
+\midrule
+Entry count & Both asymmetric equilibria have one entrant & Exact count-probability level set under the specified payoff-error law \\
+Entrant identity & A selection rule distributes probability over asymmetric equilibria & Joint payoff and selection likelihood, with an injectivity check \\
+Necessary entry bounds & Best responses bound marginal entry probabilities & Sample moment-feasibility region; check whether the restrictions are sharp \\
+Sampling uncertainty & A declared parameter or whole-set coverage target & Test inversion with a critical-value construction valid for that target \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The most direct computational approach is grid search. Discretize the parameter space $\Theta$
+into a fine grid, and at each grid point $\theta^{(j)}$, evaluate whether all moment inequalities
+are satisfied:
+
+\begin{equation}
+  \label{eq:ch20-check}
+  \hat\Theta_n = \bigl\{ \theta^{(j)} : \hat g_k(\theta^{(j)}) \leq 0 \text{ for all } k = 1,
+    \ldots, K \bigr\},
+\end{equation}
+
+where $\hat g_k(\theta)$ is the sample analog of the $k$-th moment inequality. This is the grid-based sample feasibility set. First-stage error, sampling noise, and grid resolution separate it from both the population identified set and a confidence region. For a parameter vector $\theta$ with $d$ dimensions and $G$ grid points per dimension, grid search requires $G^d$ evaluations. Its feasibility depends on the grid resolution, cost per evaluation and available computational budget.
+
+For moderate-dimensional problems, the grid can be replaced by a random draw from the parameter
+space (Monte Carlo sampling) or by a structured search that concentrates evaluations in regions
+where inequalities are nearly binding. Projection methods can be used to compute the identified
+set for any one-dimensional subspace of $\theta$ by optimizing over the remaining dimensions.
+
+Unlike a standard confidence ellipse, the identified set from moment inequalities can have an
+irregular shape: it may be nonconvex, disconnected, or elongated along one dimension while tightly
+bounded along another. This shape reflects the structure of the moment inequalities and the
+variation in the data. Even a small, roughly elliptical estimate requires inference by the
+binding-moment and sampling restrictions. When it is large or
+nonconvex, standard tools for summarizing uncertainty, like reporting a point estimate and
+standard error, are inadequate.
+
+The shape of the identified set can inform model diagnostics. A very large identified set suggests
+that the data have limited power to discriminate among parameter values, through weak
+identification or insufficient variation. A researcher
+who obtains a large set should examine which inequalities are nearly slack for all candidate
+parameters, so they carry no binding information, and consider adding
+instruments or reformulating the model.
+
+Two coverage targets must be distinguished: coverage of the unknown true parameter and simultaneous coverage of the entire identified set. The following display states the stronger, simultaneous whole-set target. Let $\Theta_0(P)$ denote the true identified set and $\hat\Theta_n$
+the estimated set. A valid $1-\alpha$ confidence region $\mathcal{C}_n$ satisfies:
+
+\begin{equation}
+  \label{eq:ch20-coverage}
+  \liminf_{n\to\infty} \Prb\bigl(\Theta_0(P) \subseteq \mathcal{C}_n\bigr) \geq 1-\alpha.
+\end{equation}
+
+Several methods achieve this coverage guarantee. The projection approach of
+\citet{ChernozhukovHongTamer2007} computes a confidence interval for each scalar projection of
+$\theta$ by inverting a test of the moment inequalities along each direction. \citet{AndrewsSoares2010}
+develop a generalized moment selection procedure that selects a subset of binding inequalities and
+forms critical values using bootstrap or simulation. \citet{RomanoShaikhWolf2014} provide a
+practically oriented bootstrap method for forming confidence regions under their stated sampling and asymptotic conditions.
+
+Applied work often uses the \citet{ChernozhukovHongTamer2007} method, which forms
+a confidence region as:
+
+\begin{equation}
+  \label{eq:ch20-cr}
+  \mathcal{C}_n = \bigl\{ \theta : \underbrace{T_n(\theta)}_{\text{violation statistic}} \leq \underbrace{\hat c_{1-\alpha}(\theta)}_{\text{critical value}} \bigr\},
+\end{equation}
+
+where $T_n(\theta)$ is a test statistic measuring how much the moment inequalities are violated at
+$\theta$ and $\hat c_{1-\alpha}(\theta)$ is a critical value obtained by bootstrap. Validity depends on the statistic, critical-value construction, coverage target, and uniformity conditions. For the whole-set target, calibrate the procedure to control simultaneous coverage across the admissible parameters.
+
+When the data are informative, the identified set may be small relative to the prior support.
+A singleton identified set does not, by itself, make an inequality model regular. Binding moments, weak identification, and boundary parameters can still produce nonstandard limiting distributions.
+For entry games with symmetric firms and rich variation in market characteristics, the
+identified set for the competitive effect $\beta$ is often substantially narrower than the prior
+support. The bounds in \eqref{eq:ch20-ineq-upper}--\eqref{eq:ch20-ineq-lower} then provide
+economically meaningful restrictions on the parameter even without a selection assumption.
+
+\citet{CilibertoTamer2009} demonstrate the narrow bounds in U.S.\ airline markets. Their
+application to simultaneous entry across many routes with heterogeneous firms and multiple
+carriers generates moment inequalities that place tight bounds on the competitive effect of entry.
+Their policy experiment studies repeal of the Wright Amendment, which restricted service from Dallas Love Field, and predicts additional markets served from that airport.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../results/ch20/entry_parameter_regions.pdf}
+\caption{Simulated data, Exercise~20.6. The shaded region satisfies the count-mean inequalities on the declared grid. The dark points match all three count frequencies within the stated two-standard-error bands; the cross marks the generating parameter. The wider region reaches the upper competition grid boundary. These sample sets are not confidence regions or claims of sharp population identification.}
+\label{fig:ch20-entry-parameter-regions}
+\end{figure}

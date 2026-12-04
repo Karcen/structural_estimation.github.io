@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Numerical status on the retained MNL record. Simulated data.}
+\label{tab:ch04-retained-status}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}*{3}{>{\raggedright\arraybackslash}X}@{}}
+\toprule
+Diagnostic & MLE & GMM & SMM\\
+\midrule
+Gradient units & summed negative log-likelihood & mean half-quadratic moment criterion & mean half-quadratic moment criterion \\
+$\|\nabla Q\|_\infty$ & \(8.859902\times10^{-7}\) & \(2.795323\times10^{-11}\) & \(9.160353\times10^{-11}\) \\
+Raw success & Yes & Yes & Yes \\
+Numerical fit & Yes & Yes & Yes \\
+Interior & Yes & Yes & Yes \\
+Valid covariance & Yes & Yes & Yes \\
+\bottomrule
+\end{tabularx}
+\begin{minipage}{0.96\linewidth}\small
+Each flag is read from the selected retained fit. Raw success is the optimizer's status; numerical fit records the declared domain, gradient and curvature checks. Interior records an in-domain point away from the declared boundary margin. Covariance validity records the rank and matrix guards. Residuals are displayed in scientific notation with six decimal places in the mantissa, using the stated sum or mean criterion units.
+\end{minipage}
+\end{table}

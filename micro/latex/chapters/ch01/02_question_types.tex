@@ -1,0 +1,32 @@
+The disagreement between these two forecasts arises because the observed record is being asked to answer a question about an unseen environment. Specifying the extra evidence needed begins by separating that counterfactual question from description and prediction inside the baseline regime. Different empirical questions place progressively stronger demands on the data: an opening-day rider count describes a realized outcome and a weekday ridership forecast extrapolates stable patterns within the same regime, whereas estimating the causal effect of an implemented fare change requires variation that isolates price from concurrent shocks, and forecasting ridership on an unbuilt railway goes further still by requiring an explicit model of how travelers evaluate a new alternative. \Cref{tab:ch01-question-types} distinguishes these four tasks.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Method schematic.} Four questions that require different evidence}
+\label{tab:ch01-question-types}
+\small
+\begin{tabularx}{\textwidth}{@{}
+  >{\raggedright\arraybackslash}p{0.16\textwidth}
+  >{\raggedright\arraybackslash}p{0.24\textwidth}
+  >{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}X@{}}
+\toprule
+Question & Fare example & What observed data constrain & Additional requirement \\
+\midrule
+Description & Who uses transit at \(p^0\)? & The baseline distribution & A precise population and variable definition \\
+Prediction & Who will use transit in another sample drawn from the same environment? & Conditional patterns under \(e^0\) & Stability within the baseline environment \\
+Causal treatment effect & What was the effect of an implemented fare change on an exposed population? & Variation created or justified by a research design & Assumptions that identify the treatment effect \\
+Structural policy counterfactual & What would happen under an unobserved fare and policy rule? & Behavior observed under available environments & A behavioral model and restrictions that connect the observed and proposed environments \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Whereas description summarizes realized data and within-regime prediction relies on stable conditional correlations without attaching policy-invariant meaning to individual coefficients, causal research designs target the effect of an observed intervention. A structural counterfactual\idx{counterfactual}, by contrast, predicts behavior under a new policy environment—often outside the historical support of prices or under an altered set of feasible actions and equilibrium constraints.
+
+Experimental or quasi-experimental variation can identify a component of a structural model. The model can then organize treatment-effect heterogeneity or extrapolate to a policy that the design did not implement. State which part of the answer comes from each source of evidence. Discussions in \citet{Marschak1953}, \citet{HeckmanVytlacil2007}, and \citet{Heckman2010} develop related distinctions between policy prediction, causal effects, and economic models.
+
+\begin{methodbox}{Write the target before the estimator}
+Define the target by its population, baseline environment, policy environment, time horizon, and outcome before choosing an estimator.
+\end{methodbox}
+
+If the target is a local effect covered by credible variation, a narrower design may be sufficient. More structure becomes useful when the question changes prices, constraints, available actions, expectations, or equilibrium objects beyond those covered by the observed design.

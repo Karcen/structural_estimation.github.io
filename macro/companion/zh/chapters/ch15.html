@@ -1,0 +1,904 @@
+<!doctype html>
+
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="宏观经济学结构估计教材：正文、习题、参考答案与 Python 交互实验。"><title>一个估计的真实经济周期模型 | 宏观经济学中的结构估计</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="../../assets/vendor/katex/katex.min.js"></script><script defer src="../../assets/locale.js"></script><script defer src="../../assets/reader.js"></script>
+</head><body class="reader-page" data-chapter="15"><a class="skip-link" href="ch15.html#main">跳至正文</a>
+<header class="mobile-bar"><button class="icon-button" data-open-nav aria-controls="reading-sidebar" aria-expanded="false">目录</button><a href="../index.html">宏观经济学</a><a href="../../../interactive_html/index.html?lang=zh">课程</a><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch15.html">English</a></header>
+<aside class="reading-sidebar" id="reading-sidebar" aria-label="教材导航">
+  <div class="sidebar-top"><a class="book-home" href="../index.html">宏观经济学中的 <br><span>结构估计</span></a><button class="nav-close icon-button" type="button" data-close-nav aria-label="关闭教材导航">×</button></div>
+  <div class="sidebar-language"><a class="language-switch" data-language-to="en" lang="en" hreflang="en" href="../../chapters/ch15.html">English</a></div><label class="nav-search-label" for="nav-search">查找章节</label><input class="nav-search" id="nav-search" type="search" placeholder="章名或篇名" autocomplete="off" data-nav-search>
+  <p class="visually-hidden" role="status" data-nav-status></p><nav class="chapter-navigation" aria-label="章节"><details class="nav-part"><summary>问题、测量与均衡</summary><ol><li data-nav-item data-search="Structural questions and policy experiments Questions, measurement, and equilibrium 结构问题与政策实验 问题、测量与均衡 结构研究的对象 一个财政实验的完整推导 为什么均衡观测需要识别限制 从证据到估计后的实验 闭合政策预算与选择证据 数值工作坊：先恢复参数，再进行应用 延伸阅读 习题 参考文献"><a href="ch01.html"><span class="nav-number">01</span><span>结构问题与政策实验</span></a></li><li data-nav-item data-search="Macroeconomic data and measurement Questions, measurement, and equilibrium 宏观数据与测量 问题、测量与均衡 模型的核算边界 存量、流量与时间单位 构造的状态：资本与生产率 观测方程是一种统计模型 趋势、周期与信息日期 数值工作坊：测量审计 延伸阅读 习题 参考文献"><a href="ch02.html"><span class="nav-number">02</span><span>宏观数据与测量</span></a></li><li data-nav-item data-search="Growth and dynamic optimization Questions, measurement, and equilibrium 增长与动态优化 问题、测量与均衡 资源、增长与收敛 最优储蓄与无穷远处的边界 递归选择与精确解 增长、税收与平稳数量的识别内容 连续时间与数值步长 数值工作坊：三项独立求解核对 延伸阅读 习题 参考文献"><a href="ch03.html"><span class="nav-number">03</span><span>增长与动态优化</span></a></li><li data-nav-item data-search="Competitive equilibrium, welfare, and generations Questions, measurement, and equilibrium 竞争均衡、福利与世代 问题、测量与均衡 竞争交易与资源核算 私人状态与递归一致性 效率、社会权重与福利单位 有限寿命、储蓄与代际政策 分配归宿与政策总体 数值工作坊：均衡与世代核算 延伸阅读 习题 参考文献"><a href="ch04.html"><span class="nav-number">04</span><span>竞争均衡、福利与世代</span></a></li><li data-nav-item data-search="Uncertainty and recursive macroeconomics Questions, measurement, and equilibrium 不确定性与递归宏观经济学 问题、测量与均衡 信息、可容许计划与充分状态 概率转移与平稳风险 状态依存选择、资产价格与保险 贝尔曼迭代与数值证书 精确增长、预防性储蓄与可观测风险 数值工作坊：已知答案的期望计算 延伸阅读 习题 参考文献"><a href="ch05.html"><span class="nav-number">05</span><span>不确定性与递归宏观经济学</span></a></li></ol></details><details class="nav-part"><summary>宏观经济模型求解</summary><ol><li data-nav-item data-search="Local solutions and determinacy Solving macroeconomic models 局部解与均衡确定性 宏观经济模型求解 时序、稳态与导数单位 稳定路径与投影条件 广义矩阵束 RBC 政策与归一化脉冲反应 可观测矩与近似阶数 数值工作坊：先求解，再检验近似 延伸阅读 习题 参考文献"><a href="ch06.html"><span class="nav-number">06</span><span>局部解与均衡确定性</span></a></li><li data-nav-item data-search="Global methods and endogenous grids Solving macroeconomic models 全局方法与内生网格 宏观经济模型求解 储蓄问题与数值定义域 近似、政策评价与政策改进 内生节点与借贷约束分支 条件风险与期望精度 决策误差与估计误差 数值工作坊：控制精度的方法比较 延伸阅读 习题 参考文献"><a href="ch07.html"><span class="nav-number">07</span><span>全局方法与内生网格</span></a></li><li data-nav-item data-search="Transition paths and occasionally binding constraints Solving macroeconomic models 转移路径与偶尔绑定约束 宏观经济模型求解 宣布、继承状态与实验 有限边值问题与尾部 打靶法、稀疏系统与延续法 不可逆性与资本边际价值 互补区域、识别与价格 数值工作坊：求解路径与不等式 延伸阅读 习题 参考文献"><a href="ch08.html"><span class="nav-number">08</span><span>转移路径与偶尔绑定约束</span></a></li></ol></details><details class="nav-part"><summary>识别与统计推断</summary><ol><li data-nav-item data-search="Identification in structural macroeconomics Identification and statistical inference 结构宏观经济学中的识别 识别与统计推断 识别的对象是观测规律 联立决定的财政例子 完整的观测等价 局部导数与弱信息 弱识别与矩反演置信集合 测量、冲击与政策不变性 Python 工作坊：诊断脊线 延伸阅读 习题 参考文献"><a href="ch09.html"><span class="nav-number">09</span><span>结构宏观经济学中的识别</span></a></li><li data-nav-item data-search="Calibration, GMM, and simulated moments Identification and statistical inference 校准、广义矩估计与模拟矩 识别与统计推断 校准是一个经济逆问题 从经济限制到 GMM 模拟矩方法 间接推断与目标选择 Python 实践：受控的矩实验 用最小距离法匹配脉冲响应 RBC与新凯恩斯模型的受控比较 延伸阅读 习题 参考文献"><a href="ch10.html"><span class="nav-number">10</span><span>校准、广义矩估计与模拟矩</span></a></li><li data-nav-item data-search="State-space models and the Kalman likelihood Identification and statistical inference 状态空间模型与卡尔曼似然 识别与统计推断 从均衡动态到测量 预测与高斯条件分布 新息似然 预测及预测不确定性的来源 平滑使用完整样本 Python实践：似然与学习检验 延伸阅读 习题 参考文献"><a href="ch11.html"><span class="nav-number">11</span><span>状态空间模型与卡尔曼似然</span></a></li><li data-nav-item data-search="Maximum likelihood and frequentist uncertainty Identification and statistical inference 最大似然与频率学派不确定性 识别与统计推断 最大化的是哪个概率模型？ 结构模型的求逆需要雅可比 寻找并核对最大值 剖面、边界与自助法推断 嵌套求解与约束估计 Python实践：可复现的恢复研究 延伸阅读 习题 参考文献"><a href="ch12.html"><span class="nav-number">12</span><span>最大似然与频率学派不确定性</span></a></li><li data-nav-item data-search="Bayesian estimation and posterior diagnostics Identification and statistical inference 贝叶斯估计与后验诊断 识别与统计推断 后验及其经济支撑集 先验、单位与变换 从后验比率得到Metropolis–Hastings 预测检验与识别 后验政策分析与模型证据 边际似然的精确先验宽度实验 Python实践：从精确后验到RBC后验 延伸阅读 习题 参考文献"><a href="ch13.html"><span class="nav-number">13</span><span>贝叶斯估计与后验诊断</span></a></li><li data-nav-item data-search="Nonlinear filtering and particle methods Identification and statistical inference 非线性滤波与粒子方法 识别与统计推断 超出高斯分布的滤波问题 重要性采样与序贯权重 无偏似然与有偏对数似然 非线性详例：随机波动率 固定样本下的粒子对数似然方差测量 粒子参数估计与平滑 Python实践：非线性估计之前的精确基准 延伸阅读 习题 参考文献"><a href="ch14.html"><span class="nav-number">14</span><span>非线性滤波与粒子方法</span></a></li></ol></details><details class="nav-part" open><summary>结构宏观经济应用</summary><ol><li data-nav-item data-search="An estimated real business cycle model Structural macroeconomic applications 一个估计的真实经济周期模型 结构宏观经济应用 经济实验及其来源 稳态与增长约定 推导局部解 测量、恢复与识别 Python实践：求解、模拟、估计与评估 恢复与历史预测的数值证据 使用模拟测量的最大似然 独立模拟样本的后验 观测测量与留出预测 延伸阅读 习题 参考文献"><a href="ch15.html" aria-current="page"><span class="nav-number">15</span><span>一个估计的真实经济周期模型</span></a></li><li data-nav-item data-search="New Keynesian models and monetary policy Structural macroeconomic applications 新凯恩斯模型与货币政策 结构宏观经济应用 RBC均衡框架的扩展 价格设定与菲利普斯曲线 政策规则与局部均衡确定性 什么识别货币政策参数？ 政策比较、福利与利率下限 Python实践：系数、根与干预 实践：估计简化三方程系统 延伸阅读 习题 参考文献"><a href="ch16.html"><span class="nav-number">16</span><span>新凯恩斯模型与货币政策</span></a></li><li data-nav-item data-search="Fiscal policy and the composition of public spending Structural macroeconomic applications 财政政策与公共支出构成 结构宏观经济应用 财政实验及其核算 偏好与公共服务价值 搜寻、工资支出与匹配剩余 可比乘数与再配置 教学经济中的生产性投资 识别与Python执行 延伸阅读 习题 参考文献"><a href="ch17.html"><span class="nav-number">17</span><span>财政政策与公共支出构成</span></a></li><li data-nav-item data-search="Deterministic policy experiments and Japan Structural macroeconomic applications 确定性政策实验与日本 结构宏观经济应用 历史实验、信息与继承状态 家庭价值、工时与税收日期 匹配流量、职位销毁与议价 作为双边界均衡的转移 定义并解释政策比较 Python执行与转移检验 延伸阅读 习题 参考文献"><a href="ch18.html"><span class="nav-number">18</span><span>确定性政策实验与日本</span></a></li><li data-nav-item data-search="Growth, development, and business cycle accounting Structural macroeconomic applications 增长、发展与经济周期核算 结构宏观经济应用 生产边界与残差生产率 增长与发展分解 投资价格与安装资本 原型楔子与条件实验 测量与机制评估 Python 执行与独立核算检查 延伸阅读 习题 参考文献"><a href="ch19.html"><span class="nav-number">19</span><span>增长、发展与经济周期核算</span></a></li><li data-nav-item data-search="Search, matching, and labor market estimation Structural macroeconomic applications 搜寻、匹配与劳动市场估计 结构宏观经济应用 劳动市场对象、风险率与匹配 价值、议价与稳态进入 比较静态与招聘效率 转移证据与结构识别 动态价值与财政干预 Python执行与闭式基准 延伸阅读 习题 参考文献"><a href="ch20.html"><span class="nav-number">20</span><span>搜寻、匹配与劳动市场估计</span></a></li></ol></details><details class="nav-part"><summary>异质性与分布动态</summary><ol><li data-nav-item data-search="Incomplete markets and household heterogeneity Heterogeneity and distributional dynamics 不完全市场与家庭异质性 异质性与分布动态 家庭风险、资产与市场机会 最优储蓄、约束与预防性动机 内生网格与经济误差检查 稳态债券与资本市场均衡 家庭证据与结构识别 Python执行与精确储蓄比较 延伸阅读 习题 参考文献"><a href="ch21.html"><span class="nav-number">21</span><span>不完全市场与家庭异质性</span></a></li><li data-nav-item data-search="Stationary distributions and aggregate transitions Heterogeneity and distributional dynamics 稳态分布与总量转移 异质性与分布动态 人口输运与矩保持 稳态、混合与残差证书 分布统计量与比较静态 已宣布改革与均衡转移路径 原始人群的转移福利 Python执行与分布检查 延伸阅读 习题 参考文献"><a href="ch22.html"><span class="nav-number">22</span><span>稳态分布与总量转移</span></a></li><li data-nav-item data-search="Aggregate risk and the Krusell--Smith method Heterogeneity and distributional dynamics"><a href="ch23.html"><span class="nav-number">23</span><span>总量风险与Krusell–Smith方法</span></a></li><li data-nav-item data-search="Sequence-space methods and HANK Heterogeneity and distributional dynamics 序列空间方法与HANK 异质性与分布动态 逐期家庭反应与消息 分布导数与假消息构造 均衡组合与资本时序 单资产货币经济及财政账户 传导渠道与结构推断 Python执行与局部均衡精度 延伸阅读 习题 参考文献"><a href="ch24.html"><span class="nav-number">24</span><span>序列空间方法与HANK</span></a></li><li data-nav-item data-search="Firm dynamics, misallocation, and environmental policy Heterogeneity and distributional dynamics 企业动态、资源错配与环境政策 异质性与分布动态 给定价格的生产与继续经营决策 进入、占用测度与行业规模 再配置基准与生产率计量 环境收费、技术采用与财政归宿 调度约束与可再生能源进入价值 估计、实现与政策比较 不可逆采用、选择与企业面板信息 延伸阅读 习题 参考文献"><a href="ch25.html"><span class="nav-number">25</span><span>企业动态、资源错配与环境政策</span></a></li></ol></details><details class="nav-part"><summary>敏感性、政策评估与可复现性</summary><ol><li data-nav-item data-search="Derivatives, sensitivity, and surrogate models Sensitivity, policy assessment, and reproducibility 导数、敏感性与代理模型 敏感性、政策评估与可复现性 均衡映射与求导对象 残差、近似与经济精度预算 有限扰动与受控求导 自动导数、不动点与有效约束 近似误差如何进入估计与政策 代理与最终决策精度 均衡曲率与政策决策精度 延伸阅读 习题 参考文献"><a href="ch26.html"><span class="nav-number">26</span><span>导数、敏感性与代理模型</span></a></li><li data-nav-item data-search="Model assessment and policy uncertainty Sensitivity, policy assessment, and reproducibility 模型评估与政策不确定性 敏感性、政策评估与可复现性 哪些观测能评估拟合模型？ 预测分布与诊断比较 政策不变性与报告效应的识别 状态、冲击、参数与模型不确定性 预期损失、遗憾与信息价值 遵循证据的政策评估 明确有界模型模糊性下的政策选择 延伸阅读 习题 参考文献"><a href="ch27.html"><span class="nav-number">27</span><span>模型评估与政策不确定性</span></a></li><li data-nav-item data-search="Reproducible structural macroeconomics Sensitivity, policy assessment, and reproducibility 可复现的结构宏观经济学 敏感性、政策评估与可复现性 结果及其依赖结构 快照、日期与观测定义 移植时序、单位与频率 嵌套计算与可复现随机设计 独立检查与比较容差 重建与扩展研究记录 从投资决策到政策报告的完整解析基准 延伸阅读 习题 参考文献"><a href="ch28.html"><span class="nav-number">28</span><span>可复现的结构宏观经济学</span></a></li></ol></details></nav>
+  <nav class="reference-navigation" aria-label="参考资料"><h2>参考资料</h2><ul><li><a href="../appendices/mathematical-certificates.html">数学误差界及其适用范围</a></li><li><a href="../appendices/computational-record.html">计算实验</a></li><li><a href="../appendices/python-guide.html">使用与修改 Python 配套程序</a></li><li><a href="../appendices/references.html">参考文献</a></li><li><a href="../../../interactive_html/index.html?lang=zh">交互课程</a></li></ul></nav>
+</aside><button class="nav-scrim" data-close-nav aria-label="关闭教材导航" tabindex="-1"></button>
+<div class="reader-layout"><main class="reading-main" id="main"><header class="chapter-heading" id="ch:15"><p class="chapter-identity">第 15 章</p><h1>一个估计的真实经济周期模型</h1><nav class="page-resources" aria-label="本页资源"><a href="../../../book/Structural_Estimation_in_Macroeconomics.pdf#page=279" title="在教材 PDF 中打开本节">PDF 第 247 页</a> <a href="../answers/ch15.html">参考答案</a> <a href="../../../notebooks/02_rbc.ipynb" download>Python 笔记本</a> <a href="../../../latex/chapters/ch15/main.tex">LaTeX 源文件</a></nav></header>
+<article class="manuscript"><p>家庭在季度初带着已安装资本入场，观测生产率与公共购买后决定消费、工时和下期资本；同时企业雇用其劳动、租用其资本，并将产出分配到消费、投资与政府使用。计量经济学家顺着这些相互关联的决策进入总量序列，检验它们的共移究竟揭示了哪些冲击参数。</p>
+<p>周期共移的均衡分析建立在<span class="citation" data-cites="KydlandPrescott1982">Kydland and Prescott (<a href="ch15.html#ref-KydlandPrescott1982" role="doc-biblioref">1982</a>)</span>之上。一旦双冲击 RBC 经济及其测量规律被完整规定，每个候选参数向量都会生成家庭策略、潜状态转移以及观测序列的分布。本章从均衡条件追踪至 Python 实现，既用模拟记录验证参数恢复，也在明确测量假设下利用历史数据进行实证估计与预测检验。</p>
+<div class="learningobjectives">
+<div class="block-title">
+<p><strong>学习目标</strong></p>
+</div>
+<ul>
+<li><p>明确资本时序，推导RBC均衡及其内部稳态。</p></li>
+<li><p>根据劳动、资源与欧拉限制构造线性政策系数。</p></li>
+<li><p>区分模拟参数恢复、外部校准输入与观测数据示例。</p></li>
+<li><p>在模型测量和信息假设的条件下，解释估计冲击过程与脉冲响应。</p></li>
+</ul>
+</div>
+<h2 id="the-economic-experiment-and-its-provenance"><span class="section-number">15.1</span> 经济实验及其来源</h2>
+<p>原始校准以美国矩为目标。其贝叶斯实验生成人工观测数据，并以消费增长和政府支出增长作为测量变量，估计生成这些数据的经济模型。Johannes Pfeifer的原始实现附带GPL声明发布 <span class="citation" data-cites="PfeiferDSGE">(<a href="ch15.html#ref-PfeiferDSGE" role="doc-biblioref">Pfeifer n.d.</a>)</span>。</p>
+<p>Python配套程序独立实现均衡方程。默认教学基准平稳，保留内生工时和对数闲暇，使用两个AR(1)扰动。模拟恢复练习使用产出、消费、工时和政府支出的观测对数偏离，并明确加入正测量噪声。四序列对数偏离实验采用的观测系统不同于原始来源的两个增长序列。另设的观测GDP增长拟合是受约束的实证示例，其数据来源、样本与预测设计必须随结果报告。</p>
+<p>将这些对象区分开来，可以明确成功的含义。校准脉冲响应描述所选输入下的机制。模拟数据恢复检验模型生成样本时，估计程序能否学得选定参数。观测数据拟合以历史观测评估所维持的经济与测量设定。</p>
+<p>在日期 <span class="math inline">\(t\)</span> 开始时，预定资本 <span class="math inline">\(k_t\)</span> 已可用。家庭观察生产率 <span class="math inline">\(z_t\)</span> 与政府支出状态 <span class="math inline">\(g_t\)</span>，再选择消费 <span class="math inline">\(c_t\)</span>、工时 <span class="math inline">\(l_t\)</span> 与下一期资本 <span class="math inline">\(k_{t+1}\)</span>。在平稳基准中，偏好为 <span class="equation-wrap"><span class="math-anchor" id="eq:15-preferences"></span><span class="math display">\[\begin{equation}
+\tag{15.1}
+ \E_0\sum_{t\geq0}\beta^t
+ \left[\frac{c_t^{1-\sigma}-1}{1-\sigma}
+       +\psi\log(1-l_t)+v(G_t)\right],
+\end{equation}\]</span></span>，其中 <span class="math inline">\(\sigma=1\)</span> 使用对数极限。家庭视公共支出为外生，其效用贡献为加性。预算与资本规律合并为 <span class="equation-wrap"><span class="math-anchor" id="eq:15-budget"></span><span class="math display">\[\begin{equation}
+\tag{15.2}
+ c_t+k_{t+1}=w_tl_t+(r_t+1-\delta)k_t-T_t.
+\end{equation}\]</span></span>。政府通过总额税 <span class="math inline">\(T_t=G_t\)</span> 平衡预算。在所研究内部均衡中，不存在绑定的借贷约束。</p>
+<p>竞争企业生产 <span class="math inline">\(y_t=e^{z_t}k_t^\alpha l_t^{1-\alpha}\)</span>，并按边际产品支付报酬，<span class="equation-wrap"><span class="math-anchor" id="eq:15-prices"></span><span class="math display">\[\begin{equation}
+\tag{15.3}
+ w_t=(1-\alpha)\frac{y_t}{l_t},\qquad
+ r_t=\alpha\frac{y_t}{k_t}.
+\end{equation}\]</span></span>。租赁回报率 <span class="math inline">\(r_t\)</span> 为每期资本支付。欧拉方程使用一期资本总回报 <span class="math inline">\(r_{t+1}+1-\delta\)</span>。</p>
+<p>均衡条件是内部解处的局部一阶限制。横截条件及相关凹性与可行性假设，将其与无限期最优配置联系起来。完全折旧的精确例子在特例中提供直接验证。所维持的局部教学模型研究可行确定性稳态附近的摄动，并核对相应稳定解。接近时间禀赋或消费边界的大规模改革，需要对经济参数域作新的非线性分析。</p>
+<p>家庭条件可用带日期的边际效用乘子推导。令 <span class="math inline">\(\lambda_t\)</span> 为当期冲击被观察后商品预算上的乘子。对内部消费选择求导得到 <span class="math inline">\(\lambda_t=c_t^{-\sigma}\)</span>。对内部工时选择，<span class="math inline">\(\psi\log(1-l_t)\)</span> 的导数为 <span class="math inline">\(-\frac{\psi}{1-l_t}\)</span>，劳动收入的导数为 <span class="math inline">\(\lambda_tw_t\)</span>。二者之和为零，因此 <span class="math inline">\(\frac{\psi c_t^\sigma}{1-l_t}=w_t\)</span>。限制 <span class="math inline">\(0&lt;l_t&lt;1\)</span> 使闲暇及其边际效用有明确定义。</p>
+<p>在 <span class="math inline">\(t\)</span> 选择的一单位边际已安装资本，耗费一单位当期商品，并在下一期支付 <span class="math inline">\(r_{t+1}+1-\delta\)</span>。先对 <span class="math inline">\(k_{t+1}\)</span> 求导，再取条件期望。欧拉条件为 <span class="math inline">\(\lambda_t=\beta\E_t[\lambda_{t+1}(r_{t+1}+1-\delta)]\)</span>。信息集包含当期生产率和支出状态，以及已知转移规律。家庭不知道下一期标准化新息。这一时序解释了未来租赁回报为何位于期望内部，以及已安装资本选择为何属于当期信息。</p>
+<p>企业视要素价格与生产率为给定，选择当期投入。其利润为 <span class="math inline">\(e^{z_t}k_t^\alpha l_t^{1-\alpha}-r_tk_t-w_tl_t\)</span>。求导得到边际产品价格。将价格乘以投入，得到 <span class="math inline">\(r_tk_t=\alpha y_t\)</span> 和 <span class="math inline">\(w_tl_t=(1-\alpha)y_t\)</span>。规模报酬不变使二者之和等于产出。将这些支付与平衡预算的总额税代入家庭预算，得到资源约束。因此，均衡通过同一生产恒等式连接最优选择与商品核算。</p>
+<p>家庭一阶条件与总量资源约束为 <span class="equation-wrap"><span class="math-anchor" id="eq:15-euler"></span><span class="math-anchor" id="eq:15-labor"></span><span class="math-anchor" id="eq:15-resource"></span><span class="math display">\[\begin{align}
+ c_t^{-\sigma}&amp;=\beta\E_t[c_{t+1}^{-\sigma}
+                       (r_{t+1}+1-\delta)],\tag{15.4}\\
+ \frac{\psi c_t^\sigma}{1-l_t}&amp;=w_t,\tag{15.5}\\
+ c_t+k_{t+1}-(1-\delta)k_t+G_t&amp;=y_t.\tag{15.6}
+\end{align}\]</span></span>。横截条件排除通过无限累积未使用财富来满足局部条件的路径。外生规律为 <span class="equation-wrap"><span class="math-anchor" id="eq:15-shocks"></span><span class="math display">\[\begin{equation}
+\tag{15.7}
+ z_t=\rho_z z_{t-1}+s_z\varepsilon_{zt},\qquad
+ g_t=\rho_g g_{t-1}+s_g\varepsilon_{gt},\qquad
+ G_t=\bar G e^{g_t},
+\end{equation}\]</span></span>，基准中的新息相互独立且服从标准正态分布。相关扰动需要额外协方差设定，并会改变冲击归因。</p>
+<p>由于家庭把<span class="math inline">\(G_t\)</span>当作外生给定，加性项<span class="math inline">\(v(G_t)\)</span>从私人一阶条件中消去。因此，任何只缩放<span class="math inline">\(v(G_t)\)</span>的参数都会进入福利评估却无法从私人配置中被识别——这直接说明为何拟合出配置规律并不等于识别了福利排序所需的全部输入。</p>
+<p>总额税同样是一项实质性前提：家庭仅仅针对公共购买融资的纯财富效应作出反应，期内条件中并不存在边际劳动所得税楔子。若改用扭曲税为同一支出路径融资，则会引入额外的边际楔子，因而本基准下的财政乘数始终以总额税融资和决定现值资源抽离的声明冲击持续性为前提。</p>
+<p>例如，让<span class="math inline">\(v(G)=\omega\log G\)</span>以加性形式进入效用而<span class="math inline">\(G_t\)</span>取为外生，则所有私人边际条件与配置规则均对<span class="math inline">\(\omega\)</span>保持不变。尽管私人数量对<span class="math inline">\(\omega\)</span>的似然贡献为零，支出—福利比较仍须重视公共品，因而必须从外部偏好证据或明确的社会目标中引入这一福利权重。</p>
+<h2 id="steady-state-and-the-growth-convention"><span class="section-number">15.2</span> 稳态与增长约定</h2>
+<p>将稳态生产率归一化为一。对目标工时 <span class="math inline">\(\bar l\)</span> 与政府份额 <span class="math inline">\(s_G\)</span>，平稳稳态满足 <span class="equation-wrap"><span class="math-anchor" id="eq:15-steady-capital"></span><span class="math-anchor" id="eq:15-steady-flows"></span><span class="math-anchor" id="eq:15-steady-psi"></span><span class="math display">\[\begin{align}
+ \bar r&amp;=\beta^{-1}-1+\delta,\qquad
+ \frac{\bar k}{\bar l}=\left(\frac\alpha{\bar r}\right)^{\frac{1}{1-\alpha}},
+ \tag{15.8}\\
+ \bar y&amp;=\bar k^\alpha\bar l^{1-\alpha},\quad
+ \bar G=s_G\bar y,\quad \bar i=\delta\bar k,\quad
+ \bar c=(1-s_G)\bar y-\delta\bar k,\tag{15.9}\\
+ \psi&amp;=(1-\alpha)\frac{\bar y}{\bar l}
+                \frac{1-\bar l}{\bar c^\sigma}.\tag{15.10}
+\end{align}\]</span></span>。消费为正是必要的可行性检验。通过 <span class="math inline">\(\psi\)</span> 匹配工时是一项校准限制，因此重现 <span class="math inline">\(\bar l\)</span> 是核算上的成功。工时波动及其与消费的联动仍是模型推论。</p>
+<p>在对数消费增长约定下，课程使用 <span class="math inline">\(\Gamma k_{t+1}=(1-\delta)k_t+i_t\)</span>，其中 <span class="math inline">\(\Gamma=(1+n)(1+x)\)</span>，欧拉因子为 <span class="math inline">\(\frac\beta\Gamma\)</span>。配套程序实现了这些变换后的单位。在非对数效用下，定义欧拉方程前必须一并推导人口权重与消费归一化。平稳默认设定为本文展开的曲率情形固定参考配置。</p>
+<p>不同软件中的时序表面上有所不同。原始期末变量capital以滞后形式进入当期生产；这里 <span class="math inline">\(k_t\)</span> 直接表示同一经济上预定的存量。所有方程一致改变时，重命名无害。生产使用当期决策之前安装的资本；通过积累方程选择的资本在下一期可用。</p>
+<p>资本工时比来自正边际产品的求逆。在指定参数域内，稳态欧拉方程给出 <span class="math inline">\(\bar r=\frac1\beta-1+\delta&gt;0\)</span>。由于 <span class="math inline">\(\bar r=\alpha(\frac{\bar k}{\bar l})^{\alpha-1}\)</span>，将 <span class="math inline">\(\frac{\alpha}{\bar r}\)</span> 取 <span class="math inline">\(\frac1{1-\alpha}\)</span> 次幂即可得到该比率。每工时产出随后为 <span class="math inline">\((\frac{\bar k}{\bar l})^\alpha\)</span>，产出、资本和消费水平随目标工时成比例缩放。按这一顺序，可以在调用动态求根器之前解析计算稳态。</p>
+<p>将资源约束除以产出，并使用 <span class="math inline">\(\frac{\bar k}{\bar y}=\frac{\alpha}{\bar r}\)</span>。消费份额为 <span class="equation-wrap"><span class="math-anchor" id="eq:15-rev-consumption-share"></span><span class="math display">\[\begin{equation}
+\tag{15.11}
+ \frac{\bar c}{\bar y}
+ =\underbrace{1-s_G}_{\text{output available privately}}
+ -\underbrace{\frac{\delta\alpha}{\bar r}}_{\text{replacement investment share}}.
+\end{equation}\]</span></span>。因此，消费为正要求 <span class="math inline">\(s_G&lt;1-\frac{\delta\alpha}{\bar r}\)</span>。只要重置投资为正，这一条件就比 <span class="math inline">\(s_G&lt;1\)</span> 更严格。它仅用校准输入即可检验。候选参数若不满足该条件，则这一内部基准不存在正稳态消费，应在构造对数政策系统之前将其排除。</p>
+<p>工时目标与闲暇权重定义校准关系。在固定工时目标下改变消费曲率，会改变隐含 <span class="math inline">\(\psi\)</span>。这些不同参数对重现相同稳态工时，无需重现相同动态响应。固定家庭偏好的反事实保持 <span class="math inline">\(\psi\)</span> 不变，在永久财政变化后求解新的稳态工时。通过新 <span class="math inline">\(\psi\)</span> 重新匹配原工时，会改变偏好设定，回答另一种比较问题。便于使用的参数对象若将目标作为校准输入保存，这一区别尤其重要。</p>
+<p>对参考稳态附近的小型随机支出新息，全部结构偏好参数保持不变。劳动条件允许当期工时通过工资与消费变化作出响应。政府购买持续性影响预期财富变化的大小，并可改变该响应。基准工时目标只选择一次闲暇权重，响应计算在不同日期保持同一偏好设定。</p>
+<p>在比较不同实现之前，先将资本与投资映射到相同的经济日期和增长归一化单位。平稳基准在参考配置中不含确定性增长。原始设定使用增长调整后的积累方程及相应欧拉因子。将两种定义转换到共同单位后，其稳态回报率与政策系数才具有可比性。</p>
+<h2 id="deriving-the-local-solution"><span class="section-number">15.3</span> 推导局部解</h2>
+<p>对于局部劳动条件，在对数坐标下对非线性条件取全微分。正变量 <span class="math inline">\(X_t\)</span> 的一阶偏离为 <span class="math inline">\(\widehat X_t=\frac{X_t-\bar X}{\bar X}\)</span>。对 <span class="math inline">\(\frac{\psi c_t^\sigma}{1-l_t}=w_t\)</span> 取对数得到 <span class="math inline">\(\sigma\widehat c_t+\frac{\bar l}{1-\bar l}\widehat l_t=\widehat w_t\)</span>，工资方程给出 <span class="math inline">\(\widehat w_t=z_t+\alpha\widehat k_t-\alpha\widehat l_t\)</span>。合并工时项得到 <span class="math inline">\(D_l\widehat l_t=z_t+\alpha\widehat k_t-\sigma\widehat c_t\)</span>，其中正系数为 <span class="math inline">\(D_l\)</span>。这一计算将闲暇与工资响应纳入同一局部限制。</p>
+<p>用帽号表示相对确定性稳态的对数偏离。线性化生产与劳动条件得到 <span class="equation-wrap"><span class="math-anchor" id="eq:15-linear-labor"></span><span class="math display">\[\begin{equation}
+\tag{15.12}
+ \widehat y_t=z_t+\alpha\widehat k_t+(1-\alpha)\widehat l_t,
+ \qquad
+ \widehat l_t=\frac{z_t+\alpha\widehat k_t-\sigma\widehat c_t}{D_l},
+ \quad D_l=\alpha+\frac{\bar l}{1-\bar l}.
+\end{equation}\]</span></span> 对指定的工时边际负效用求导，得到系数 <span class="math inline">\(\frac{\bar l}{1-\bar l}\)</span>，从而将工时目标与局部总量响应联系起来。</p>
+<p>资源线性化使用水平份额，因为原方程相加的是商品数量。对每个正稳态数量求微分得到 <span class="math inline">\(\bar c\widehat c_t+\bar k\widehat k_{t+1}-(1-\delta)\bar k\widehat k_t+\bar Gg_t=\bar y\widehat y_t\)</span>。公共支出偏离为 <span class="math inline">\(g_t\)</span>，因为 <span class="math inline">\(G_t=\bar G e^{g_t}\)</span>。除以 <span class="math inline">\(\bar k\)</span> 得到转移矩阵第一行。遗漏水平乘数，会将消费和资本相同百分比变化视为相同商品数量，从而改变积累规律。</p>
+<p>对平稳基准，资源线性化得到 <span class="equation-wrap"><span class="math-anchor" id="eq:15-linear-resource"></span><span class="math display">\[\begin{equation}
+\tag{15.13}
+ \bar k\widehat k_{t+1}=(1-\delta)\bar k\widehat k_t
+ +\bar y\widehat y_t-\bar c\widehat c_t-\bar Gg_t.
+\end{equation}\]</span></span>。欧拉近似采用不同归一化。在稳态，<span class="math inline">\(1=\beta(\bar r+1-\delta)\)</span>。边际效用的一阶变化给出 <span class="math inline">\(-\sigma\widehat c_t=\E_t[-\sigma\widehat c_{t+1}+\beta\bar r\widehat r_{t+1}]\)</span>。重排得到 <span class="math inline">\(\sigma\E_t(\widehat c_{t+1}-\widehat c_t)=\beta\bar r\E_t\widehat r_{t+1}\)</span>。这里 <span class="math inline">\(\widehat r\)</span> 是租赁支付的对数偏离，其系数是该支付对总回报的贡献。未折旧资本部分为常数，一阶变化为零。</p>
+<p>线性化欧拉方程为 <span class="equation-wrap"><span class="math-anchor" id="eq:15-linear-euler"></span><span class="math display">\[\begin{equation}
+\tag{15.14}
+ \sigma\E_t(\widehat c_{t+1}-\widehat c_t)
+ =\chi\E_t\left[z_{t+1}+(\alpha-1)\widehat k_{t+1}
+                      +(1-\alpha)\widehat l_{t+1}\right],
+ \quad \chi=\frac{\beta\alpha\bar y}{\bar k}.
+\end{equation}\]</span></span>。未来租赁回报率的对数偏离乘以其在资本总回报中的份额。将 <span class="math inline">\(\chi\)</span> 替换为一，会夸大租赁回报率变化对消费增长的影响。</p>
+<p>令 <span class="math inline">\(x_t=(\widehat k_t,z_t,g_t)'\)</span>，猜测 <span class="math inline">\(\widehat c_t=f x_t\)</span>，其中 <span class="math inline">\(f\)</span> 为行向量。方程 <a href="ch15.html#eq:15-linear-labor" data-reference-type="eqref" data-reference="eq:15-linear-labor" title="Printed PDF page 252">(15.12)</a> 给出工时系数行 <span class="math inline">\(h(f)\)</span>，生产给出 <span class="math inline">\(j(f)\)</span>，资源给出转移矩阵 <span class="math inline">\(A(f)\)</span> 的第一行。其余两行为 <span class="math inline">\((0,\rho_z,0)\)</span> 与 <span class="math inline">\((0,0,\rho_g)\)</span>。全部系数行都可根据猜测消费行 <span class="math inline">\(f\)</span> 显式构造。记 <span class="math inline">\(e_k=(1,0,0)\)</span>、<span class="math inline">\(e_z=(0,1,0)\)</span> 和 <span class="math inline">\(e_g=(0,0,1)\)</span>。定义 <span class="equation-wrap"><span class="math-anchor" id="eq:15-rev-hours-row"></span><span class="math display">\[\begin{align}
+ h(f)&amp;=\frac{\alpha e_k+e_z-\sigma f}{D_l},\tag{15.15}\\
+ j(f)&amp;=\alpha e_k+e_z+(1-\alpha)h(f),\nonumber\\
+ a_k(f)&amp;=(1-\delta)e_k+\frac{\bar y}{\bar k}j(f)
+       -\frac{\bar c}{\bar k}f-\frac{\bar G}{\bar k}e_g.\nonumber
+\end{align}\]</span></span>。转移矩阵堆叠 <span class="math inline">\(a_k(f)\)</span>、<span class="math inline">\(\rho_ze_z\)</span> 和 <span class="math inline">\(\rho_ge_g\)</span>，每个都是三列行向量。租赁行是 <span class="math inline">\((\alpha-1)e_k+e_z+(1-\alpha)h(f)\)</span>。代入期望欧拉方程，对 <span class="math inline">\(f\)</span> 的三个元素得到三个标量限制。<span class="math inline">\(f\)</span> 与转移矩阵相乘，形成非线性系数问题，其解定义线性状态规律。</p>
+<p>将这些对象代入 <a href="ch15.html#eq:15-linear-euler" data-reference-type="eqref" data-reference="eq:15-linear-euler" title="Printed PDF page 252">(15.14)</a>，得到三个系数限制：<span class="equation-wrap"><span class="math-anchor" id="eq:15-coefficient-euler"></span><span class="math display">\[\begin{equation}
+\tag{15.16}
+ \sigma[fA(f)-f]
+ -\chi\left[(\alpha-1,1,0)+(1-\alpha)h(f)\right]A(f)=0.
+\end{equation}\]</span></span>。求解这些方程，并选择具有所需稳定性与均衡性质的解。分别检验系数欧拉残差、转移根和其他可行解。残差评估系数限制，求根计算评估所选均衡的稳定性。</p>
+<p>转移为 <span class="math inline">\(x_{t+1}=Ax_t+B\varepsilon_{t+1}\)</span>，冲击载荷仅位于外生状态行。资本在 <span class="math inline">\(t\)</span> 选择，因此给定该日期完整经济状态后已知。当期生产率新息立即改变工时与产出；已安装资本通过以后的投资作出响应。</p>
+<p>冲击载荷矩阵第一行为零，第二行为 <span class="math inline">\((s_z,0)\)</span>，第三行为 <span class="math inline">\((0,s_g)\)</span>。新到来的冲击改变当期生产率或购买以及当期控制变量，已安装资本通过针对下一日期的决策响应。过去冲击经转移行进入资本，可以使其平稳协方差为正。这一解释为模拟与脉冲响应数组提供独立时序核对。</p>
+<p>下文的完全折旧、对数效用基准使用 <span class="math inline">\(G=0\)</span>，不含对数政府购买测量，因此 <span class="math inline">\(\log G\)</span> 的四序列测量行在该处无定义。验证运行在使用这一精确特例前，应移除财政测量及其不存在的冲击参数。配套程序在该边界上比较配置恒等式，并在正购买内部域计算四序列似然。</p>
+<div class="example">
+<div class="block-title">
+<p><strong>例 15.1（完全折旧与对数效用）。</strong></p>
+</div>
+<p><span id="example:15-exact" data-label="example:15-exact"></span> 设 <span class="math inline">\(G=0\)</span>、<span class="math inline">\(\delta=1\)</span> 和 <span class="math inline">\(\sigma=1\)</span>，并使用外生马尔可夫生产率。为推导储蓄份额，猜测价值函数的资本系数为 <span class="math inline">\(b\log k\)</span>。贝尔曼方程给出 <span class="math inline">\(b=\alpha(1+\beta b)\)</span>，因此 <span class="math inline">\(b=\frac{\alpha}{1-\alpha\beta}\)</span>。随后在 <span class="math inline">\(c\)</span> 与 <span class="math inline">\(k'\)</span> 之间分配产出，得到储蓄份额 <span class="math inline">\(\frac{\beta b}{1+\beta b}=\alpha\beta\)</span>。劳动一阶条件给出所述固定工时。</p>
+<p>所得内部配置为 <span class="equation-wrap"><span class="math-anchor" id="eq:15-exact"></span><span class="math display">\[\begin{equation}
+\tag{15.17}
+ k_{t+1}=\alpha\beta y_t,\qquad
+ c_t=(1-\alpha\beta)y_t,\qquad
+ l_t=\frac{1-\alpha}{1-\alpha+\psi(1-\alpha\beta)}.
+\end{equation}\]</span></span>。</p>
+</div>
+<p>资本在这里创造传播渠道：下一期对数资本取决于 <span class="math inline">\(\alpha\log k_t\)</span> 和当期生产率。在这些偏好和完全折旧下，劳动条件固定工时：收入与消费的同比例变化在条件两侧约去。该例子为求解程序提供精确非线性检验，并说明关于工时放大的一般陈述必须明确折旧与偏好结构。</p>
+<p>对于这一配置，<span class="math inline">\(\frac{y_{t+1}}{c_{t+1}}=\frac{1}{1-\alpha\beta}\)</span> 在每个未来状态均成立。将其代入欧拉条件，该比率在条件期望内部约去。在劳动条件中，工资与消费按相同比例随产出缩放，从而固定工时。这些直接代入验证了精确政策背后的跨期与期内决策。</p>
+<h2 id="measurement-recovery-and-identification"><span class="section-number">15.4</span> 测量、恢复与识别</h2>
+<p>默认模拟观测方程堆叠产出、消费、工时与公共支出的对数偏离：<span class="equation-wrap"><span class="math-anchor" id="eq:15-measurement"></span><span class="math display">\[\begin{equation}
+\tag{15.18}
+ y_t^{\mathrm{obs}}=Z(\theta)x_t+\nu_t,\qquad
+ Z=\begin{pmatrix}j(f)\\f\\h(f)\\0\ \ 0\ \ 1\end{pmatrix},
+ \qquad \nu_t\sim N(0,R),\quad R&gt;0.
+\end{equation}\]</span></span>。这里 <span class="math inline">\(R&gt;0\)</span> 表示正定。其大小是恢复练习中的明确假设。卡尔曼似然使用平稳初始协方差，对潜在状态积分。每个候选 <span class="math inline">\((\rho_z,\rho_g,s_z,s_g)\)</span> 都需要新的均衡解和平稳协方差。</p>
+<p>在固定偏好与生产参数并明确测量方程后，观测到的政府购买可定位财政过程。消费、工时与产出的联合响应进而提供区分两类扰动的信息。检验这一受限观测规律的秩与似然剖面。经济载荷与数值诊断共同确立估计所使用的识别分离。</p>
+<p>历史支出类别也需要与模型衔接。家庭耐用品购买可以类似于投资服务。记录的政府消费可以包含劳动报酬和公共生产的其他投入。简单RBC资源方程使用一种私人消费品和一个外生吸收项。在不改变定义的情况下重新分类观测序列，会破坏核算对应。小型观测数据练习应说明所选衔接方式，将更广泛的国民账户调和留给包含所需类别的模型。</p>
+<p>原始一阶差分观测系统可以通过加入滞后水平增广状态来构造。差分减少低频信息，并在信号与测量误差中引入不同频谱特征。它不等价于将增长数据输入为对数偏离设计的观测矩阵。观测定义必须与其状态空间表示同时改变。</p>
+<p>对类型 <span class="math inline">\(j\)</span> 的一个标准差冲击，观测在期数 <span class="math inline">\(h\)</span> 的线性响应为 <span class="math inline">\(ZA^hB e_j\)</span>，其中 <span class="math inline">\(e_j\)</span> 为相应单位向量。冲击尺度已包含在 <span class="math inline">\(B\)</span> 中。再乘一次估计标准差会重复缩放。若采用百分之一的技术新息，应明确替换该列的归一化。将产出对数响应乘以一百，可以读作近似百分比偏离。</p>
+<p>生产率改善拓展生产机会并移动工作与储蓄激励，而更高的政府购买在总额税融资下抽离私人资源、通过负财富效应抬升劳动供给，具体幅度取决于冲击持续性、劳动偏好与资本调整。<span class="citation" data-cites="KingRebelo1999">King and Rebelo (<a href="ch15.html#ref-KingRebelo1999" role="doc-biblioref">1999</a>)</span>在 RBC 框架中分析了消费、投资以及技术冲击的传播机制。</p>
+<figure id="fig:15-irf" data-latex-placement="tbp">
+<img src="../../../results/figures/rbc_irf.svg" alt="给定校准下的 RBC 脉冲响应，由独立的 Python 实现求解。计算采用指定的冲击归一化、资本时序和双冲击过程。">
+<figcaption><strong>图 15.1。</strong> 独立Python解给出的校准RBC脉冲响应示例。响应遵循指定冲击归一化和资本时序，使用校准均衡与指定双冲击规律。</figcaption>
+</figure>
+<p>对稳定的 <span class="math inline">\(A\)</span>，平稳状态协方差解 <span class="math inline">\(P=APA'+BB'\)</span>，也具有级数表示 <span class="math inline">\(P=\sum_{j\geq0}A^jBB'(A^j)'\)</span>。测量误差独立时，观测协方差为 <span class="math inline">\(ZPZ'+R\)</span>，滞后 <span class="math inline">\(h\)</span> 的协方差在 <span class="math inline">\(h\geq1\)</span> 下为 <span class="math inline">\(ZA^hPZ'\)</span>。无需蒙特卡洛模拟，这些公式即可生成持续性、相对波动率与交叉相关目标。将其与长模拟样本比较，可独立核对冲击尺度和时序。</p>
+<p>尽管<span class="math inline">\(B\)</span>中资本对应的当期冲击行为零，资本仍通过转移矩阵不断积累历史技术与支出冲击而拥有正的平稳方差。若仅因当期冲击载荷为零就把资本平稳方差设为零，无异于抹除其传播历史；同样，将稳态资本与平稳外生冲击拼在一起也会制造不一致的初始联合分布，因此平稳恢复实验必须从联合不变协方差中抽取完整状态向量。</p>
+<p>结构扰动独立时，分解 <span class="math inline">\(BB'=\sum_jb_jb_j'\)</span>，其中 <span class="math inline">\(b_j\)</span> 为载荷列。对每个扰动分别求解 <span class="math inline">\(P_j=AP_jA'+b_jb_j'\)</span>。随后，<span class="math inline">\(P=\sum_jP_j\)</span>，且 <span class="math inline">\(ZP_jZ'\)</span> 给出其对无条件观测方差的贡献。测量噪声另行贡献 <span class="math inline">\(R\)</span>。这一核算可以看出，拟合序列由经济冲击解释，还是主要由施加的测量差异解释。</p>
+<p>对从已知完整状态开始的预测，在期数 <span class="math inline">\(H\)</span>，冲击 <span class="math inline">\(j\)</span> 的贡献为 <span class="math inline">\(\sum_{h=0}^{H-1}ZA^hb_jb_j'(A^h)'Z'\)</span>。从不完全观测数据作实时预测，还包含当前状态的不确定性。将该预测不确定性的每部分都称为未来结构冲击份额，会混淆状态学习与新到来的新息。任何方差分解都应附带预测期与信息集。</p>
+<p>若冲击相关，非对角协方差项使按命名扰动进行唯一可加分配需要额外约定。正交化在指定排序或旋转条件下产生可加分量。课程基准的独立性假设决定了对命名冲击的加性归因。</p>
+<p>线性化使用的确定性稳态通常不等于随机非线性经济的均值。在非退化零均值高斯对数波动下，取指数得到的期望水平高于确定性参考值。一阶解有意忽略产生储蓄、福利和平均配置风险修正的曲率项。一阶似然用于局部动态。由风险修正驱动的问题，需要保留这些曲率项的解。</p>
+<p>比较校准份额与经验平均值时，这一区别有实际作用。稳态投资产出比、实现投资产出比的平均值，以及平均投资与平均产出之比，是不同对象。在小幅波动教学经济中，它们的差异来自被忽略的非线性项，其大小取决于方差和曲率。观测与校准约定应说明哪个对象提供目标。对观测与模拟水平都施加HP滤波会引入另一对象，应明确纳入比较。</p>
+<p>同样的边界适用于政策反事实。外生支出中的微小新息可以用线性化规律处理，而政府份额的大幅永久性上升不仅会移动参考稳态、改变所有政策系数，还可能逼近消费非正或工时碰触时间禀赋的可行性边界——此时必须重新求解平稳配置并在必要时使用非线性转移路径，而不是把局部脉冲响应等比例放大。</p>
+<p>估计冲击过程通过传播和测量共同决定观测分布。生产率具有直接产出载荷，以及间接劳动与储蓄效应。购买进入资源吸收与财政观测行。固定其他结构参数时，不同载荷与持续性模式可以区分选定的四个冲击参数。允许未知消费曲率、灵活偏好扰动或不受限的相关观测误差，会扩大参数空间，并可能产生弱方向或等价方向。四参数似然使用指定固定曲率、冲击结构与测量协方差。</p>
+<p>一个标准差脉冲响应使用 <span class="math inline">\(B\)</span> 中含冲击尺度的列。若研究者需要固定的百分之一技术变化，应在冲击期将 <span class="math inline">\(s_ze_z\)</span> 替换为 <span class="math inline">\(0.01e_z\)</span>。若财政乘数以商品单位表示，应使用各自稳态尺度，将产出水平变化除以购买水平变化。对数响应之比是弹性，需要乘以 <span class="math inline">\(\frac{\bar y}{\bar G}\)</span> 转换。购买接近零的期数，即使响应路径准确，也可能得到不稳定的逐期比率。累积乘数需要明确期数与贴现约定。</p>
+<p>无条件方差分解来自李雅普诺夫方程的线性性。若结构新息独立，一个载荷列生成的每项协方差 <span class="math inline">\(P_j\)</span> 满足各自方程，将这些方程求和得到 <span class="math inline">\(P\)</span> 的方程。稳定性下的唯一性给出 <span class="math inline">\(P=\sum_jP_j\)</span>。对载荷行为 <span class="math inline">\(z_y\)</span> 的观测标量，其贡献为 <span class="math inline">\(z_yP_jz_y'\)</span>。若目标为记录序列，观测方差份额的分母包含测量噪声方差。潜在产出份额使用另一分母。这一区别决定拟合模型将大部分记录波动归于经济冲击还是观测差异。</p>
+<p>预测方差分解还具有信息条件。从已知状态出发，未来冲击贡献累积其脉冲载荷平方。从滤波状态出发，当前资本和生产率的不确定性贡献 <span class="math inline">\(ZA^HP_{t|t}(A^H)'Z'\)</span>，对应期数 <span class="math inline">\(H\)</span>。这一继承成分并非未来新息。实时政策练习若以预测区间为目标，应保留它。历史分解使用平滑状态与新息，以以后观测为条件。其解释对应另一种信息实验。</p>
+<p>一阶解将对数偏离中心设在确定性稳态。若标量对数偏离服从方差为 <span class="math inline">\(v\)</span> 的高斯分布，取指数使期望水平乘以 <span class="math inline">\(e^{\frac v2}\)</span>。这一基本计算解释了确定性参考水平与随机均值差异的一个来源。局部一阶解遗漏了改变真实非线性储蓄规则与稳态分布的风险修正。小冲击脉冲响应仍能为局部动态提供信息；由这些遗漏项驱动的福利或预防性储蓄结论，需要高阶或全局计算。</p>
+<p>对于永久性改革，在选择求解方法前，先明确改革幅度、宣布日期以及消费与工时的可行域。保持深层偏好固定，求解新的平稳配置，并重新计算政策系数与转移矩阵。局部方法描述参考点附近的内部变化；触及消费或时间禀赋边界的改革则需要相应的非线性解。</p>
+<h2 id="python-workshop-solve-simulate-estimate-assess"><span class="section-number">15.5</span> Python实践：求解、模拟、估计与评估</h2>
+<p>从平稳配置开始练习，检验其非线性边际条件与资源核算。求解局部系数系统，并独立计算资源残差、欧拉残差以及转移矩阵谱半径。在完全折旧情形下，将政策与解析解比较。二者一致可在进入似然计算前确立均衡求解的正确性。</p>
+<p>生成平稳模拟，记录参数向量、测量协方差与观测定义。从若干起点估计四个冲击参数，保留全部最终准则与收敛状态。结合有限样本波动，将估计与生成值比较。使用重复独立样本评估偏差与区间覆盖率，并报告蒙特卡洛不确定性。</p>
+<p>对后验或基于似然的脉冲响应区间带，应在每个参数抽样值下重新求解均衡，保留冲击单位。用非目标矩与标准化新息检验测量误差是否掩盖模型差异。独立的观测GDP增长示例应保留已记录数据版本与留出预测样本。其单序列似然在固定经济与测量输入的条件下估计选定冲击参数。</p>
+<p>实践可用解析矩区分模拟误差和估计误差。从已求解转移计算平稳协方差，再由载荷计算观测协方差。长模拟样本应在蒙特卡洛波动下趋近这些矩。短样本似然可与由相同协方差块构造的多元高斯直接密度比较。无论优化器能否在某个样本中恢复生成冲击参数，这些检验都可独立验证已求解的线性观测规律。</p>
+<p>只要论断涉及偏误或覆盖率，参数恢复本质上就是重复样本问题。单次模拟数据集检验的是求解—模拟—估计链条上的一个样本实现，而哪怕估计量完全无偏，普通抽样噪声也可能让单个估计值偏离真值。评估覆盖率因此必须模拟大量独立样本，对每个样本运行相同的优化与区间规则，并将失败运行一并保留在计算记录的分母之中。</p>
+<p>在实测 GDP 应用中，训练期变换本身就是拟合模型的一部分：严格使用训练样本估计平均增长率并在评价留出日期时将其固定，新到来的测试季度仅用于下一期预测的滤波更新，而不拿未来结果去重新中心化样本。基准自回归必须匹配相同的信息日历与目标定义。修订后的历史数据支持这种回顾性留出比较，而真正的实时预测则离不开同期发布的数据版本。</p>
+<p>下文每个实验均使用其声明的样本、先验和观测系统：单次极大似然运行与独立的后验模拟在已知生成记录上展示估计链条，独立重复实验评估偏误与覆盖率，历史练习则拟合仅含GDP与多序列测量并评估留出样本预测。</p>
+<h2 id="sec:15-numerical"><span class="section-number">15.6</span> 恢复与历史预测的数值证据</h2>
+<p>在已知模拟输入下，重复估计度量参数恢复、后验表现与区间覆盖率。在历史测量系统下，拟合与留出预测评估记录经济。按这一顺序追踪计算，使每项结论的证据保持清晰可见。附录 <a href="../appendices/computational-record.html#app:record" data-reference-type="ref" data-reference="app:record" title="Printed PDF page 511">B</a> 记录了计算与数据来源。</p>
+<h3 id="sec:15-mle"><span class="section-number">15.6.1</span> 使用模拟测量的最大似然</h3>
+<p>恢复样本包含240个模拟季度。产出、消费、工时和政府支出均以对数偏离观测，每个方程具有独立高斯测量噪声，已知标准差为0.0015。固定偏好、生产参数与测量方差后，似然估计 <span class="math inline">\((\rho_z,\rho_g,s_z,s_g)\)</span>。表 <a href="ch15.html#tab:15-mle" data-reference-type="ref" data-reference="tab:15-mle" title="Printed PDF page 260">15.1</a> 将估计与生成参数比较。</p>
+<div class="center">
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table id="tab:15-mle">
+<caption>从240项模拟RBC观测恢复冲击参数。测量噪声与其余经济参数固定在生成值。</caption>
+<thead>
+<tr>
+<th style="text-align: left;">参数</th>
+<th style="text-align: right;">数据生成值</th>
+<th style="text-align: right;">MLE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\rho_z\)</span></td>
+<td style="text-align: right;">0.85000</td>
+<td style="text-align: right;">0.84237</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\rho_g\)</span></td>
+<td style="text-align: right;">0.70000</td>
+<td style="text-align: right;">0.69793</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(s_z\)</span></td>
+<td style="text-align: right;">0.00700</td>
+<td style="text-align: right;">0.00769</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(s_g\)</span></td>
+<td style="text-align: right;">0.01000</td>
+<td style="text-align: right;">0.00967</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>三个优化起点均达到约3895.270的最大化对数似然。持续性估计接近生成值。技术新息尺度较高，支出新息尺度较低。不同起点一致，核对了这一样本的数值最大化。估计向量及其与生成值的差异，描述已知测量方差和四个观测序列下的这一个240季度样本。</p>
+<h3 id="sec:15-bayes"><span class="section-number">15.6.2</span> 独立模拟样本的后验</h3>
+<p>贝叶斯实验使用相同四项测量及已知测量噪声尺度，独立生成120个季度。持续性先验为相互独立的 <span class="math inline">\(\operatorname{Beta}(8,2)\)</span> 分布，并以 <span class="math inline">\(0&lt;\rho_i&lt;0.995\)</span> 为条件，其中 <span class="math inline">\(i\in\{z,g\}\)</span>。独立地，对数尺度先验为 <span class="math inline">\(N(\log 0.007,0.5^2)\)</span>，对应 <span class="math inline">\(\log s_z\)</span>；另一个为 <span class="math inline">\(N(\log 0.01,0.5^2)\)</span>，对应 <span class="math inline">\(\log s_g\)</span>，各自以 <span class="math inline">\(-10\leq\log s_i\leq-2\)</span> 为条件。正态位置参数描述截断之前的分布。先验与卡尔曼似然均在实际采样坐标中求值。</p>
+<div class="center">
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table id="tab:15-bayes">
+<caption>独立120季度RBC模拟得到的中央95%后验区间。按所示参数顺序，生成向量为 <span class="math inline">\((0.85,0.70,0.007,0.010)\)</span>。</caption>
+<thead>
+<tr>
+<th style="text-align: left;">参数</th>
+<th style="text-align: right;">2.5%</th>
+<th style="text-align: right;">中位数</th>
+<th style="text-align: right;">97.5%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\rho_z\)</span></td>
+<td style="text-align: right;">0.84190</td>
+<td style="text-align: right;">0.85502</td>
+<td style="text-align: right;">0.86608</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\rho_g\)</span></td>
+<td style="text-align: right;">0.68127</td>
+<td style="text-align: right;">0.75814</td>
+<td style="text-align: right;">0.81847</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(s_z\)</span></td>
+<td style="text-align: right;">0.00712</td>
+<td style="text-align: right;">0.00805</td>
+<td style="text-align: right;">0.00911</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(s_g\)</span></td>
+<td style="text-align: right;">0.00863</td>
+<td style="text-align: right;">0.00973</td>
+<td style="text-align: right;">0.01129</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>四条链各自在1,500次预热迭代后保留4,000个抽样。最大秩归一化分链 <span class="math inline">\(\widehat R\)</span> 为1.00736，最小主体有效样本量约为1,031。图 <a href="ch15.html#fig:15-posterior" data-reference-type="ref" data-reference="fig:15-posterior" title="Printed PDF page 262">15.2</a> 展示持续性密度与四条技术持续性轨迹。诊断量化四条链对这一模拟样本的探索。</p>
+<p>其中，<span class="math inline">\(s_z\)</span> 的中央区间约为 <span class="math inline">\([0.00712,0.00911]\)</span>，未包含生成值0.007。这一完整RBC似然也不同于第 <a href="ch13.html#ch:13" data-reference-type="ref" data-reference="ch:13" title="Printed PDF page 207">13</a> 章中模拟标量冲击过程完全可见的简单例子。</p>
+<figure id="fig:15-posterior" data-latex-placement="tbp">
+<img src="../../../results/figures/rbc_posterior.svg" alt="固定测量噪声并采用指定先验，对独立模拟的 120 期季度样本估计完整 RBC 后验。各图显示持续性参数的后验密度，以及技术持续性参数的四条链在保留抽样阶段的轨迹。">
+<figcaption><strong>图 15.2。</strong> 120个独立模拟季度的完整RBC后验。各图显示持续性后验密度和技术持续性的四条保留链。这些是指定先验与固定测量噪声下的模拟数据估计。</figcaption>
+</figure>
+<h3 id="sec:15-observed"><span class="section-number">15.6.3</span> 观测测量与留出预测</h3>
+<p>历史练习使用1984Q4至2007Q4的93个BEA/FRED实际GDP水平。原始快照于2026年十月2日获取。观测为修订历史数据；实时预测需要决策日期可用的独立数据版本。季度对数差分产生92项未年化观测。前68项用于估计平均增长率与 <span class="math inline">\((\rho_z,s_z)\)</span>；最后24项留出。</p>
+<p>观测方程通过加入滞后状态增广状态，以测量产出增长。测量噪声标准差固定为0.002，全部其余经济参数和政府冲击参数固定。条件估计为 <span class="math inline">\(\widehat\rho_z=0.96770\)</span> 和 <span class="math inline">\(\widehat s_z=0.00369\)</span>。评估期间，参数与训练均值保持固定。每次一步预测只使用预测日期之前可用的观测。</p>
+<div class="center">
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table id="tab:15-observed">
+<caption>对24项留出GDP增长观测的一步预测。RMSE以季度对数增长单位表示；对数评分对同一组留出观测的预测对数密度求和。</caption>
+<thead>
+<tr>
+<th style="text-align: left;">预测</th>
+<th style="text-align: right;">RMSE（对数增长）</th>
+<th style="text-align: right;">留出对数评分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">受约束RBC</td>
+<td style="text-align: right;">0.003708</td>
+<td style="text-align: right;">97.945</td>
+</tr>
+<tr>
+<td style="text-align: left;">AR(1)</td>
+<td style="text-align: right;">0.003595</td>
+<td style="text-align: right;">98.504</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table id="tab:15-gdp-noise">
+<caption>观测数据：不同测量噪声尺度下仅含GDP的估计结果与留出样本RMSE。其余模型限制与预测日期均相同。</caption>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(s_e\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\widehat\rho_z\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\widehat s_z\)</span></th>
+<th style="text-align: right;">留出样本RMSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">0.96597</td>
+<td style="text-align: right;">0.00388</td>
+<td style="text-align: right;">0.003711</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.002</td>
+<td style="text-align: right;">0.96770</td>
+<td style="text-align: right;">0.00369</td>
+<td style="text-align: right;">0.003708</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.003</td>
+<td style="text-align: right;">0.96979</td>
+<td style="text-align: right;">0.00331</td>
+<td style="text-align: right;">0.003706</td>
+</tr>
+</tbody>
+</table></div>
+<p>仅含GDP的持续性估计 <span class="math inline">\(0.96770\)</span> 与前文总量多序列估计 <span class="math inline">\(0.86770\)</span> 分别由各自的观测规律重现。二者差异源于加入消费和工时，并联合估计生产份额与测量噪声。</p>
+<p>对于仅含GDP的设定，在相同留出损失上比较各模型。配对检验在平方损失下给出 <span class="math inline">\(p=0.522\)</span>，在负对数评分下给出 <span class="math inline">\(p=0.329\)</span>，且分块区间跨越零。表 <a href="ch15.html#tab:15-observed" data-reference-type="ref" data-reference="tab:15-observed" title="Printed PDF page 262">15.3</a> 记录显示AR(1)具有更低的实现RMSE和更高的实现对数评分；检验并未拒绝同等预测精度。图 <a href="ch15.html#fig:15-observed" data-reference-type="ref" data-reference="fig:15-observed" title="Printed PDF page 263">15.3</a> 展示相应的增长预测。下文多序列实验使用扩展后的观测系统。</p>
+<figure id="fig:15-observed" data-latex-placement="tbp">
+<img src="../../../results/figures/observed_gdp.svg" alt="采用受限 RBC 模型预测 BEA/FRED 的观测 GDP 增长。留出最后 24 个增长观测，评估一步预测表现。回顾性比较采用 2026 年 10 月 2 日取得的修订数据快照。">
+<figcaption><strong>图 15.3。</strong> 受约束RBC对观测BEA/FRED GDP增长的预测。最后24项增长观测留出用于一步预测评估。回顾性比较使用2026年十月2日获取的修订数据快照。</figcaption>
+</figure>
+<h4 id="observed-multiseries-estimation-and-specification-tests"><span class="section-number">15.6.3.1</span> 观测多序列估计与设定检验</h4>
+<p>沿用教学练习遗传的 1984Q4–2007Q4 作为基准窗口，并将样本延伸至 2019Q4，恰好止步于单独的后-2020 年压力比较之前，两个端点均不视为估计出的结构断点。原始 BEA/FRED GDP 记录于 2026年10月2日 获取，FRED 消费（PCECC96）、非农商业部门工时（HOANBS）及下文序列则于 2026年11月13日 获取；交叉核对两次下载可在重叠区间完全复现原始 GDP 数据，扩展练习的所有观测均统一取自 11 月这一版本。</p>
+<p>在总量设计中，非农商业部门工时作为全经济劳动的代理变量，不强加部门或人口核算恒等式，季度 GDP 与消费取未经年化的对数差分。去均值增长率与去趋势对数工时均严格在各训练样本上估计——对数工时剔除线性趋势、增长率减去样本均值——而在留出的最后 24 个观测上保持上述训练变换固定不变。</p>
+<p>以 <span class="math inline">\(j\)</span>、<span class="math inline">\(f\)</span> 和 <span class="math inline">\(h\)</span> 表示均衡解给出的产出、消费与工时载荷行，并将状态增广为 <span class="math inline">\(\xi_t=(x_t',x_{t-1}')'\)</span>。联合观测方程为 <span class="equation-wrap"><span class="math-anchor" id="eq:15-observed-multiseries"></span><span class="math display">\[\begin{equation}
+\tag{15.19}
+ \begin{pmatrix}\Delta\log Y_t-\bar g_Y\\
+ \Delta\log C_t-\bar g_C\\ \log H_t-\widehat a_H-\widehat b_Ht\end{pmatrix}
+ =\begin{pmatrix}j&amp;-j\\f&amp;-f\\h&amp;0\end{pmatrix}\xi_t+e_t,
+ \qquad \operatorname{Var}(e_t)=s_e^2 I_3.
+\end{equation}\]</span></span>。三项测量扰动在方程间与日期间均独立。其共同尺度是设定的一部分。因此，消费与工时为同一潜在均衡状态增加限制。在每个候选生产份额处，工时目标仍用于选择闲暇权重。</p>
+<p>放开额外参数之前，固定其余校准值，在基准校准处检查 <span class="math inline">\((\rho_z,\log s_z,\alpha,\log s_e)\)</span> 的局部信息。计算以训练变换为条件。对堆叠的零均值高斯观测，令 <span class="math inline">\(V\)</span> 为协方差，<span class="math inline">\(V_i\)</span> 为某个参数坐标中的导数。对高斯对数密度求导并取期望得到 <span class="equation-wrap"><span class="math-anchor" id="eq:15-observed-information"></span><span class="math display">\[\begin{equation}
+\tag{15.20}
+ I_{ij}=\frac12\operatorname{tr}(V^{-1}V_iV^{-1}V_j).
+\end{equation}\]</span></span>。使用坐标尺度 <span class="math inline">\((0.1,1,0.1,1)\)</span>，并先按对角元素归一化信息，再检查特征值。用第 <a href="ch09.html#ch:09" data-reference-type="ref" data-reference="ch:09" title="Printed PDF page 131">9</a> 章的舒尔补剖面化两个冲击坐标。以两种步长的中心差分核对导数计算。这是所维持模型上的局部协方差信息诊断，数值秩阈值为 <span class="math inline">\(10^{-7}\)</span>。</p>
+<p>保持贴现、折旧、消费曲率、工时目标、政府份额和财政冲击过程固定。将信息筛选应用于两个冲击坐标以及提议的生产份额和测量尺度坐标。基准归一化信息矩阵的最小特征值为 0.1678，归一化舒尔补的最小特征值为 0.3334。两个新增方向均通过既定局部筛选。极大化因此使用四个自由坐标。</p>
+<p>初始拟合使用了较窄的生产份额区间，并选在其上端点。表 <a href="ch15.html#tab:15-multiseries" data-reference-type="ref" data-reference="tab:15-multiseries" title="Printed PDF page 265">15.5</a> 记录了这一早期受限练习。下文扩展后的似然剖面与独立结构放松练习，将评估该结果中哪一部分源于所施加的区间限制，哪一部分在更宽的搜索范围下依然存在。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table id="tab:15-multiseries">
+<caption>受约束的多序列RBC估计。基准窗口使用 1984Q4–2007Q4；扩展窗口终止于 2019Q4。两次下载的GDP数据版本在基准日期上完全一致，因此合并重复列。在每个窗口中，<span class="math inline">\(\alpha=0.55\)</span> 均为上界解。</caption>
+<thead>
+<tr>
+<th style="text-align: left;">参数</th>
+<th style="text-align: right;">基准</th>
+<th style="text-align: right;">截至2019年</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\rho_z\)</span></td>
+<td style="text-align: right;">0.86770</td>
+<td style="text-align: right;">0.89477</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(s_z\)</span></td>
+<td style="text-align: right;">0.00702</td>
+<td style="text-align: right;">0.01170</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\alpha\)</span></td>
+<td style="text-align: right;">0.55000</td>
+<td style="text-align: right;">0.55000</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(s_e\)</span></td>
+<td style="text-align: right;">0.00554</td>
+<td style="text-align: right;">0.00719</td>
+</tr>
+</tbody>
+</table></div>
+<p>对每个预测系统，将参数固定在训练集估计值，并在相同日期上预测相同的下一季度GDP增长观测。结构滤波器使用过去的GDP、消费与工时；自回归模型仅使用GDP。针对这些指定的预测变量集计算配对损失差异。下文方法评估其抽样不确定性，并将实现的预测差距与关于预测精度的推断联系起来。</p>
+<h5 id="checking-units-and-statistical-coverage."><span class="section-number">15.6.3.1.1</span> 核对单位与统计覆盖范围。</h5>
+<p>平稳家庭模型描述人均消费与劳动。前面的总量设定将全经济GDP和家庭消费与非农商业工时结合，总个人消费支出还包含耐用品购买。BLS非农商业部门不含一般政府、私人家庭、非营利机构以及自有住房的住房服务。<a href="ch15.html#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> 这些定义要求分别核对人口缩放、消费流量和产出工时的覆盖范围。</p>
+<p>令 <span class="math inline">\(N_t\)</span> 为16岁及以上平民非机构人口的月度数据季度均值，CNP16OV以千人为单位。该序列保留来源中的人口控制调整。GDP与支出水平为季节调整年率，以十亿美元计；GDPDEF为基期100的GDP价格指数。对主要修订设定，定义 <span class="equation-wrap"><span class="math-anchor" id="eq:15-person-measurements"></span><span class="math display">\[\begin{equation}
+\tag{15.21}
+ \begin{aligned}
+ Y_t^*&amp;=\frac{10^6\,\mathrm{GDPC1}_t}{4N_t},\\[2pt]
+ C_t^*&amp;=\frac{10^6\,100(\mathrm{PCND}_t+\mathrm{PCESV}_t)}
+ {4\,\mathrm{GDPDEF}_tN_t},\\[2pt]
+ H_t^*&amp;=\mathrm{HOANBS}_t\frac{N_0}{N_t}.
+ \end{aligned}
+\end{equation}\]</span></span>。PCND与PCESV衡量名义非耐用品及服务支出，其和以当期美元计具有可加性。用GDPDEF平减该和，将支出流量表达为每人每季度的GDP价格单位。这一选择使价格单位与模型单一资源约束一致。它将非耐用品与服务作为消费流量代理，排除耐用品购买。在这一全经济设定中，人均非农商业工时仍为劳动代理。<a href="ch15.html#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p>测量比较在重新估计前固定四种设计。设计A重现上述总量设定。设计B将GDP、总实际消费与工时除以人口。设计C使用 <a href="ch15.html#eq:15-person-measurements" data-reference-type="eqref" data-reference="eq:15-person-measurements" title="Printed PDF page 266">(15.21)</a> 中的消费流量与人口缩放，是主要修订宏观设定。设计D将非农商业实际增加值产出OUTNFB与HOANBS配对，二者均除以人口。其观测方程选择 <a href="ch15.html#eq:15-observed-multiseries" data-reference-type="eqref" data-reference="eq:15-observed-multiseries" title="Printed PDF page 264">(15.19)</a> 的产出和工时行。该部门配对排除总量家庭消费，使两个测量量覆盖同一生产部门。<a href="ch15.html#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<p>在不同设计之间保持历史窗口及其训练集变换一致。更宽范围的搜索保留原始持续性与尺度界限，同时扩大生产份额区间。对资本份额求取剖面似然，在每个网格点上极大化所有讨厌坐标。图 <a href="ch15.html#fig:15-wide-profiles" data-reference-type="ref" data-reference="fig:15-wide-profiles" title="Printed PDF page 267">15.4</a> 比较四种测量规律下的剖面形态；每条曲线均按各自极大值归一化。</p>
+<figure id="fig:15-wide-profiles" data-latex-placement="tbp">
+<img src="../../../results/figures/rbc_wide_profiles.svg" alt="观测数据：四种测量设计下的剖面对数似然。实线采用基线窗口，虚线采用扩展窗口，垂直点线标出原先的生产份额上界。干扰参数在每个网格点重新估计。">
+<figcaption><strong>图 15.4。</strong> 观测数据：四种测量设计下的剖面对数似然。实线使用基准窗口，虚线使用扩展窗口。垂直点线标出先前的生产份额上界。讨厌参数在每个网格点处重新估计。</figcaption>
+</figure>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table id="tab:15-measurement-audit">
+<caption>观测数据：放宽生产份额界限后的多序列RBC估计。窗口始于 1984Q4，止于 2007Q4（基准）或 2019Q4（扩展）。</caption>
+<thead>
+<tr>
+<th style="text-align: left;">设计</th>
+<th style="text-align: left;">窗口</th>
+<th style="text-align: right;"><span class="math inline">\(\rho_z\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(100s_z\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\alpha\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(100s_e\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">基准</td>
+<td style="text-align: right;">0.8677</td>
+<td style="text-align: right;">0.748</td>
+<td style="text-align: right;">0.6449</td>
+<td style="text-align: right;">0.552</td>
+</tr>
+<tr>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">扩展</td>
+<td style="text-align: right;">0.8916</td>
+<td style="text-align: right;">1.252</td>
+<td style="text-align: right;">0.6958</td>
+<td style="text-align: right;">0.707</td>
+</tr>
+<tr>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">基准</td>
+<td style="text-align: right;">0.8648</td>
+<td style="text-align: right;">0.795</td>
+<td style="text-align: right;">0.6531</td>
+<td style="text-align: right;">0.564</td>
+</tr>
+<tr>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">扩展</td>
+<td style="text-align: right;">0.8922</td>
+<td style="text-align: right;">1.260</td>
+<td style="text-align: right;">0.6997</td>
+<td style="text-align: right;">0.715</td>
+</tr>
+<tr>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">基准</td>
+<td style="text-align: right;">0.8559</td>
+<td style="text-align: right;">0.809</td>
+<td style="text-align: right;">0.6607</td>
+<td style="text-align: right;">0.513</td>
+</tr>
+<tr>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">扩展</td>
+<td style="text-align: right;">0.8898</td>
+<td style="text-align: right;">1.273</td>
+<td style="text-align: right;">0.7051</td>
+<td style="text-align: right;">0.708</td>
+</tr>
+<tr>
+<td style="text-align: left;">D</td>
+<td style="text-align: left;">基准</td>
+<td style="text-align: right;">0.8653</td>
+<td style="text-align: right;">0.845</td>
+<td style="text-align: right;">0.6612</td>
+<td style="text-align: right;">0.585</td>
+</tr>
+<tr>
+<td style="text-align: left;">D</td>
+<td style="text-align: left;">扩展</td>
+<td style="text-align: right;">0.9005</td>
+<td style="text-align: right;">1.296</td>
+<td style="text-align: right;">0.7149</td>
+<td style="text-align: right;">0.757</td>
+</tr>
+</tbody>
+</table></div>
+<p>对于设计C，在保持其余深层限制不变的前提下，分别比较三种放松设定。自由折旧改变稳态投资份额。自回归劳动楔子在家庭劳动条件中将工资乘以指数扰动。二次安装支出与已安装资本以及投资资本比偏离折旧率的平方成正比，从而改变投资的跨期回报。其确定性稳态成本为零。每个扩展政策解都在新增摩擦消失时与原始求解器核对；摄动后的非线性劳动、资源和欧拉方程则用于核对新增政策系数。</p>
+<p>使用训练集估计值在相同留出日期上进行一步预测。配对比较遵循第 <a href="ch15.html#sec:15-forecast-inference" data-reference-type="ref" data-reference="sec:15-forecast-inference" title="Printed PDF page 273">15.6.3</a> 节。完整的设计特定估计值与配对损失随作图源数据一并提供；表 <a href="ch15.html#tab:15-measurement-forecast" data-reference-type="ref" data-reference="tab:15-measurement-forecast" title="Printed PDF page 268">15.7</a> 给出主要消费流量设计的结果。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table id="tab:15-measurement-forecast">
+<caption>观测数据：设计C的独立结构放松结果。RMSE列以 <span class="math inline">\(100\Delta\log Y_t^*\)</span> 为单位；HLN检验使用配对平方损失。</caption>
+<thead>
+<tr>
+<th style="text-align: left;">窗口</th>
+<th style="text-align: left;">模型</th>
+<th style="text-align: right;"><span class="math inline">\(\alpha\)</span></th>
+<th style="text-align: right;">RBC</th>
+<th style="text-align: right;">AR</th>
+<th style="text-align: right;">HLN <span class="math inline">\(p\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">基准</td>
+<td style="text-align: left;">更宽界限</td>
+<td style="text-align: right;">0.661</td>
+<td style="text-align: right;">1.176</td>
+<td style="text-align: right;">0.387</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+<tr>
+<td style="text-align: left;">基准</td>
+<td style="text-align: left;">自由折旧</td>
+<td style="text-align: right;">0.900</td>
+<td style="text-align: right;">0.884</td>
+<td style="text-align: right;">0.387</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+<tr>
+<td style="text-align: left;">基准</td>
+<td style="text-align: left;">劳动楔子</td>
+<td style="text-align: right;">0.482</td>
+<td style="text-align: right;">0.413</td>
+<td style="text-align: right;">0.387</td>
+<td style="text-align: right;">0.120</td>
+</tr>
+<tr>
+<td style="text-align: left;">基准</td>
+<td style="text-align: left;">调整成本</td>
+<td style="text-align: right;">0.661</td>
+<td style="text-align: right;">1.176</td>
+<td style="text-align: right;">0.387</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+<tr>
+<td style="text-align: left;">扩展</td>
+<td style="text-align: left;">更宽界限</td>
+<td style="text-align: right;">0.705</td>
+<td style="text-align: right;">0.429</td>
+<td style="text-align: right;">0.390</td>
+<td style="text-align: right;">0.579</td>
+</tr>
+<tr>
+<td style="text-align: left;">扩展</td>
+<td style="text-align: left;">自由折旧</td>
+<td style="text-align: right;">0.900</td>
+<td style="text-align: right;">0.395</td>
+<td style="text-align: right;">0.390</td>
+<td style="text-align: right;">0.921</td>
+</tr>
+<tr>
+<td style="text-align: left;">扩展</td>
+<td style="text-align: left;">劳动楔子</td>
+<td style="text-align: right;">0.525</td>
+<td style="text-align: right;">0.372</td>
+<td style="text-align: right;">0.390</td>
+<td style="text-align: right;">0.601</td>
+</tr>
+<tr>
+<td style="text-align: left;">扩展</td>
+<td style="text-align: left;">调整成本</td>
+<td style="text-align: right;">0.705</td>
+<td style="text-align: right;">0.429</td>
+<td style="text-align: right;">0.390</td>
+<td style="text-align: right;">0.579</td>
+</tr>
+</tbody>
+</table></div>
+<p>在更宽的搜索区间下，设计C在基准窗口选择 <span class="math inline">\(\widehat\alpha=0.6607\)</span>，在扩展窗口选择 <span class="math inline">\(0.7051\)</span>。其基准RBC的RMSE为 <span class="math inline">\(1.1760\)</span>，而自回归模型为 <span class="math inline">\(0.3866\)</span>。加入劳动楔子后，生产份额移至 <span class="math inline">\(0.4822\)</span> 与 <span class="math inline">\(0.5246\)</span>，结构RMSE移至 <span class="math inline">\(0.4131\)</span> 与 <span class="math inline">\(0.3720\)</span>。相应的配对平方损失检验给出 <span class="math inline">\(p=0.120\)</span> 与 <span class="math inline">\(p=0.601\)</span>。这些检验对劳动楔子设定未拒绝同等预测精度。</p>
+<p>在自由折旧下，基准解达到搜索端点 <span class="math inline">\(\alpha=0.900\)</span> 与 <span class="math inline">\(\delta=0.005\)</span>。安装成本系数位于其下端点 <span class="math inline">\(0.000\)</span>。无摩擦拟合先前的边界解是由狭窄搜索区间强加的；放宽区间后，偏高的生产份额与欠佳的基准预测依然存在。劳动楔子吸收了无摩擦家庭限制原本归因于技术和资本的波动。</p>
+<p>对于使用修订历史数据的后-2020 年压力比较，将设计C估计至 2019Q4。将其训练集变换向前延用并保持参数固定。对 2020Q1 至 2025Q3 的 23 个季度作一步预测。FRED 数据快照获取于 2026年11月14日。2025年10月 的人口数据尚不可用，因此连续完整季度记录终止于该缺失季度之前。无摩擦模型与劳动楔子模型的RMSE分别为 <span class="math inline">\(2.287\)</span> 与 <span class="math inline">\(2.440\)</span>，而AR(1)为 <span class="math inline">\(2.731\)</span>，单位均为 <span class="math inline">\(100\Delta\log Y_t^*\)</span>。其配对HLN检验分别给出 <span class="math inline">\(p=0.376\)</span> 与 <span class="math inline">\(p=0.405\)</span>。</p>
+<h4 id="sec:15-repeated-recovery"><span class="section-number">15.6.3.2</span> 参数恢复、设定偏误与先验预测校准</h4>
+<p>对于平稳内生工时经济，将产出、消费、工时和政府购买观测为带有独立高斯测量误差的对数偏离。估计 <span class="math display">\[\theta=(\rho_z,\rho_g,s_z,s_g,\alpha,s_e),
+ \qquad
+ \eta=(\rho_z,\rho_g,\log s_z,\log s_g,\alpha,\log s_e).\]</span> 固定校准实验使用基准生产份额与冲击过程，仅在数据生成过程中固定测量标准差。在每个候选生产份额处，稳态工时目标决定闲暇权重。每次拟合均估计全部六个坐标。初始状态服从精确平稳高斯分布。</p>
+<p>两个数据生成规律共享相同的深层参数：正确设定使用无摩擦投资，而存在偏误的规律加入观测数据设定检验所定义的安装成本并用无摩擦似然来拟合。二者对照直接给出遗漏投资摩擦时的经验覆盖率。</p>
+<p>似然实验抽取独立季度样本，从两个起点出发极大化高斯似然，并利用中心有限差分求变换坐标下的观测海塞矩阵。凡通过正定海塞检查与减半步长方差稳定性检查的内点极值，经由<span class="math display">\[J=\operatorname{diag}(1,1,\widehat s_z,\widehat s_g,1,\widehat s_e)\]</span>将协方差映射回自然坐标以构造计入有效区间分母的瓦尔德区间；偏误与 RMSE 统计同样基于这批有效拟合，源表格同时记录了覆盖全部尝试次数的是否有效且覆盖真值的频率。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table id="tab:referee-mle-recovery">
+<caption>模拟数据：正确DGP与含安装成本DGP下的六参数极大似然恢复。括号内为蒙特卡洛标准误。覆盖率使用有效拟合中自然坐标下的名义 95% 瓦尔德区间。尺度参数的偏误与RMSE均乘以 <span class="math inline">\(10^3\)</span>。</caption>
+<thead>
+<tr>
+<th style="text-align: left;">DGP</th>
+<th style="text-align: left;">参数</th>
+<th style="text-align: right;">偏误 (MCSE)</th>
+<th style="text-align: right;">RMSE (MCSE)</th>
+<th style="text-align: right;">覆盖率 (MCSE)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">正确</td>
+<td style="text-align: left;"><span class="math inline">\(\rho_z\)</span></td>
+<td style="text-align: right;">-0.0007 (0.0005)</td>
+<td style="text-align: right;">0.0079 (0.0003)</td>
+<td style="text-align: right;">0.957 (0.012)</td>
+</tr>
+<tr>
+<td style="text-align: left;">正确</td>
+<td style="text-align: left;"><span class="math inline">\(\rho_g\)</span></td>
+<td style="text-align: right;">-0.0012 (0.0020)</td>
+<td style="text-align: right;">0.0342 (0.0015)</td>
+<td style="text-align: right;">0.957 (0.012)</td>
+</tr>
+<tr>
+<td style="text-align: left;">正确</td>
+<td style="text-align: left;"><span class="math inline">\(10^3s_z\)</span></td>
+<td style="text-align: right;">-0.0367 (0.0182)</td>
+<td style="text-align: right;">0.3164 (0.0128)</td>
+<td style="text-align: right;">0.967 (0.010)</td>
+</tr>
+<tr>
+<td style="text-align: left;">正确</td>
+<td style="text-align: left;"><span class="math inline">\(10^3s_g\)</span></td>
+<td style="text-align: right;">-0.0228 (0.0270)</td>
+<td style="text-align: right;">0.4674 (0.0197)</td>
+<td style="text-align: right;">0.950 (0.013)</td>
+</tr>
+<tr>
+<td style="text-align: left;">正确</td>
+<td style="text-align: left;"><span class="math inline">\(\alpha\)</span></td>
+<td style="text-align: right;">-0.0016 (0.0008)</td>
+<td style="text-align: right;">0.0139 (0.0006)</td>
+<td style="text-align: right;">0.940 (0.014)</td>
+</tr>
+<tr>
+<td style="text-align: left;">正确</td>
+<td style="text-align: left;"><span class="math inline">\(10^3s_e\)</span></td>
+<td style="text-align: right;">-0.0028 (0.0027)</td>
+<td style="text-align: right;">0.0464 (0.0019)</td>
+<td style="text-align: right;">0.953 (0.012)</td>
+</tr>
+<tr>
+<td style="text-align: left;">含成本DGP</td>
+<td style="text-align: left;"><span class="math inline">\(\rho_z\)</span></td>
+<td style="text-align: right;">0.1437 (0.0000)</td>
+<td style="text-align: right;">0.1437 (0.0000)</td>
+<td style="text-align: right;">0.000 (0.000)</td>
+</tr>
+<tr>
+<td style="text-align: left;">含成本DGP</td>
+<td style="text-align: left;"><span class="math inline">\(\rho_g\)</span></td>
+<td style="text-align: right;">0.2283 (0.0007)</td>
+<td style="text-align: right;">0.2286 (0.0006)</td>
+<td style="text-align: right;">0.000 (0.000)</td>
+</tr>
+<tr>
+<td style="text-align: left;">含成本DGP</td>
+<td style="text-align: left;"><span class="math inline">\(10^3s_z\)</span></td>
+<td style="text-align: right;">0.2578 (0.0228)</td>
+<td style="text-align: right;">0.4660 (0.0180)</td>
+<td style="text-align: right;">0.877 (0.019)</td>
+</tr>
+<tr>
+<td style="text-align: left;">含成本DGP</td>
+<td style="text-align: left;"><span class="math inline">\(10^3s_g\)</span></td>
+<td style="text-align: right;">0.2720 (0.0293)</td>
+<td style="text-align: right;">0.5693 (0.0262)</td>
+<td style="text-align: right;">0.928 (0.015)</td>
+</tr>
+<tr>
+<td style="text-align: left;">含成本DGP</td>
+<td style="text-align: left;"><span class="math inline">\(\alpha\)</span></td>
+<td style="text-align: right;">0.1087 (0.0041)</td>
+<td style="text-align: right;">0.1296 (0.0032)</td>
+<td style="text-align: right;">0.192 (0.023)</td>
+</tr>
+<tr>
+<td style="text-align: left;">含成本DGP</td>
+<td style="text-align: left;"><span class="math inline">\(10^3s_e\)</span></td>
+<td style="text-align: right;">0.2385 (0.0070)</td>
+<td style="text-align: right;">0.2664 (0.0075)</td>
+<td style="text-align: right;">0.089 (0.017)</td>
+</tr>
+</tbody>
+</table></div>
+<p>对于贝叶斯恢复，保留本章独立的截断Beta持续性先验与对数冲击尺度的正态先验。在此基础上扩展资本份额的Beta先验与对数测量噪声的正态先验。生产份额先验的支撑集位于单位区间内部，允许围绕经济上不同的技术存在显著离散度。测量噪声先验的中心高于固定校准生成噪声，并允许跨越一个数量级的范围。随实验提供的配置文件明确了每个先验的支撑集与超参数。</p>
+<p>两条独立的Metropolis–Hastings链使用以后验众数为中心、具有逆海塞形状的初始Student-<span class="math inline">\(t\)</span>独立提议分布。接受概率包含正向与反向提议密度。等尾后验分位数提供可信区间。每次计算均报告秩归一化分裂与折叠 <span class="math inline">\(\widehat R\)</span>、主体有效样本量以及接受率。所有区间计算均保留在数值记录中，并单独报告通过链诊断的次数。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table id="tab:referee-bayes-recovery">
+<caption>模拟数据：六参数贝叶斯恢复。括号内为蒙特卡洛标准误。覆盖率使用等尾名义 95% 可信区间；点估计为后验均值。尺度参数的偏误与RMSE均乘以 <span class="math inline">\(10^3\)</span>。</caption>
+<thead>
+<tr>
+<th style="text-align: left;">DGP</th>
+<th style="text-align: left;">参数</th>
+<th style="text-align: right;">偏误 (MCSE)</th>
+<th style="text-align: right;">RMSE (MCSE)</th>
+<th style="text-align: right;">覆盖率 (MCSE)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">正确</td>
+<td style="text-align: left;"><span class="math inline">\(\rho_z\)</span></td>
+<td style="text-align: right;">-0.0041 (0.0012)</td>
+<td style="text-align: right;">0.0126 (0.0010)</td>
+<td style="text-align: right;">0.960 (0.020)</td>
+</tr>
+<tr>
+<td style="text-align: left;">正确</td>
+<td style="text-align: left;"><span class="math inline">\(\rho_g\)</span></td>
+<td style="text-align: right;">-0.0027 (0.0049)</td>
+<td style="text-align: right;">0.0483 (0.0039)</td>
+<td style="text-align: right;">0.990 (0.010)</td>
+</tr>
+<tr>
+<td style="text-align: left;">正确</td>
+<td style="text-align: left;"><span class="math inline">\(10^3s_z\)</span></td>
+<td style="text-align: right;">-0.0005 (0.0467)</td>
+<td style="text-align: right;">0.4642 (0.0392)</td>
+<td style="text-align: right;">0.950 (0.022)</td>
+</tr>
+<tr>
+<td style="text-align: left;">正确</td>
+<td style="text-align: left;"><span class="math inline">\(10^3s_g\)</span></td>
+<td style="text-align: right;">-0.0024 (0.0667)</td>
+<td style="text-align: right;">0.6635 (0.0471)</td>
+<td style="text-align: right;">0.930 (0.026)</td>
+</tr>
+<tr>
+<td style="text-align: left;">正确</td>
+<td style="text-align: left;"><span class="math inline">\(\alpha\)</span></td>
+<td style="text-align: right;">-0.0014 (0.0020)</td>
+<td style="text-align: right;">0.0195 (0.0014)</td>
+<td style="text-align: right;">0.940 (0.024)</td>
+</tr>
+<tr>
+<td style="text-align: left;">正确</td>
+<td style="text-align: left;"><span class="math inline">\(10^3s_e\)</span></td>
+<td style="text-align: right;">0.0106 (0.0068)</td>
+<td style="text-align: right;">0.0687 (0.0044)</td>
+<td style="text-align: right;">0.950 (0.022)</td>
+</tr>
+<tr>
+<td style="text-align: left;">含成本DGP</td>
+<td style="text-align: left;"><span class="math inline">\(\rho_z\)</span></td>
+<td style="text-align: right;">0.1430 (0.0001)</td>
+<td style="text-align: right;">0.1430 (0.0001)</td>
+<td style="text-align: right;">0.000 (0.000)</td>
+</tr>
+<tr>
+<td style="text-align: left;">含成本DGP</td>
+<td style="text-align: left;"><span class="math inline">\(\rho_g\)</span></td>
+<td style="text-align: right;">0.2226 (0.0021)</td>
+<td style="text-align: right;">0.2236 (0.0020)</td>
+<td style="text-align: right;">0.000 (0.000)</td>
+</tr>
+<tr>
+<td style="text-align: left;">含成本DGP</td>
+<td style="text-align: left;"><span class="math inline">\(10^3s_z\)</span></td>
+<td style="text-align: right;">0.2979 (0.0518)</td>
+<td style="text-align: right;">0.5953 (0.0408)</td>
+<td style="text-align: right;">0.880 (0.032)</td>
+</tr>
+<tr>
+<td style="text-align: left;">含成本DGP</td>
+<td style="text-align: left;"><span class="math inline">\(10^3s_g\)</span></td>
+<td style="text-align: right;">0.5798 (0.0794)</td>
+<td style="text-align: right;">0.9799 (0.0637)</td>
+<td style="text-align: right;">0.840 (0.037)</td>
+</tr>
+<tr>
+<td style="text-align: left;">含成本DGP</td>
+<td style="text-align: left;"><span class="math inline">\(\alpha\)</span></td>
+<td style="text-align: right;">0.1199 (0.0096)</td>
+<td style="text-align: right;">0.1531 (0.0060)</td>
+<td style="text-align: right;">0.290 (0.045)</td>
+</tr>
+<tr>
+<td style="text-align: left;">含成本DGP</td>
+<td style="text-align: left;"><span class="math inline">\(10^3s_e\)</span></td>
+<td style="text-align: right;">0.2209 (0.0146)</td>
+<td style="text-align: right;">0.2641 (0.0161)</td>
+<td style="text-align: right;">0.340 (0.047)</td>
+</tr>
+</tbody>
+</table></div>
+<p>基于模拟的校准为每个独立数据集从同一先验中抽取新的参数向量。以该抽样为条件进行模拟，拟合后验，并在稀疏化后的后验抽样中定位生成坐标的秩。图 <a href="ch15.html#fig:15-sbc-ranks" data-reference-type="ref" data-reference="fig:15-sbc-ranks" title="Printed PDF page 272">15.5</a> 展示随机化秩频率。参考带是以数据集为独立单元、在均匀秩假设下构造的逐点二项抽样带。相关后验抽样与不完全链收敛通过配套诊断指标加以评估。</p>
+<figure id="fig:15-sbc-ranks" data-latex-placement="tbp">
+<img src="../../../results/figures/sbc_six_ranks.svg" alt="模拟先验预测数据：全部六个估计坐标的随机化后验秩。虚线为均匀秩的期望分箱计数，阴影为逐点 95% 二项参考带。每个直方图使用全部已完成的秩计算。">
+<figcaption><strong>图 15.5。</strong> 模拟先验预测数据：全部六个估计坐标的随机化后验秩。虚线为均匀秩下的期望分箱计数；阴影为逐点 95% 二项参考带。每个直方图均使用全部已完成的秩计算结果。</figcaption>
+</figure>
+<p>极大似然实验对每个DGP使用 300 个各含 240 个季度的样本；贝叶斯实验对每个DGP使用 100 个各含 120 个季度的样本。生成向量为 <span class="math inline">\((0.85,0.70,0.007,0.010,0.33,0.0015)\)</span>，存在设定偏误的安装系数为 <span class="math inline">\(10\)</span>。每个后验初始使用 2 条链，每条链舍弃 750 次抽样并保留 2,000 次抽样。未通过收敛准则的计算使用每条链保留 <span class="math inline">\(20{,}000\)</span> 次独立提议抽样重新运行。仍未通过的计算则使用对称高斯随机游走，每条链包含 <span class="math inline">\(5{,}000\)</span> 次舍弃的调优抽样与 <span class="math inline">\(50{,}000\)</span> 次保留抽样，且在保留前冻结调优参数。持续性先验为独立的 <span class="math inline">\(\operatorname{Beta}(8,2)\)</span>，限制在 <span class="math inline">\((0,0.995)\)</span> 上；对数冲击尺度采用中心位于 <span class="math inline">\(\log0.007\)</span> 与 <span class="math inline">\(\log0.010\)</span>、标准差为 <span class="math inline">\(0.5\)</span>、支撑集为 <span class="math inline">\([-10,-2]\)</span> 的正态先验。资本份额先验为 <span class="math inline">\(\operatorname{Beta}(2,2)\)</span>，限制在 <span class="math inline">\((0.08,0.9)\)</span> 上；对数测量噪声采用中心位于 <span class="math inline">\(\log0.003\)</span>、标准差为 <span class="math inline">\(0.7\)</span>、支撑集为 <span class="math inline">\([\log0.00005,\log0.04]\)</span> 的正态先验。提议分布具有五自由度和尺度因子 <span class="math inline">\(1.15\)</span>。收敛要求 <span class="math inline">\(\widehat R\leq1.01\)</span> 且主体ESS至少为 <span class="math inline">\(400\)</span>。</p>
+<p>正确DGP下的MLE在 300 个样本中提供了 300 个有效区间；0 次计算未通过区间检验。含安装成本DGP下的MLE在 300 个样本中提供了 292 个有效区间；8 次计算未通过区间检验。正确DGP下的贝叶斯估计在 100 个样本中提供了 100 个有效区间；0 次计算未通过区间检验。其中 100 次通过了收敛准则。含安装成本DGP下的贝叶斯估计在 100 个样本中提供了 100 个有效区间；0 次计算未通过区间检验。其中 100 次通过了收敛准则。先验预测校准使用 500 个独立数据集，在名义覆盖率下的设计MCSE为 0.0097。它提供了 500 次区间计算，其中 500 次通过了收敛准则。其覆盖率介于 0.942 与 0.952 之间。最大的秩归一化R-hat为 1.0086，最小的主体ESS为 420.1。在正确的固定校准下，每个覆盖率条目的精确二项抽样区间均包含名义概率。在含安装成本DGP下，无摩擦区间系统性地偏离生成持续性参数。</p>
+<h4 id="sec:15-forecast-inference"><span class="section-number">15.6.3.3</span> 预测差异及抽样不确定性</h4>
+<p>实证比较采用GDP增长、消费增长和工时的三序列拟合。自回归使用GDP历史，结构滤波器使用全部三项历史；预测日期和目标相同。其估计参数向量和测量假设，不同于前面的固定校准恢复实验。在基准训练样本中，资本份额达到施加上界 <span class="math inline">\(\alpha=0.55\)</span>；预测比较评估这一约束拟合。每次预测均提前一个季度，参数固定在训练样本估计值，状态更新只使用被预测观测之前可用的信息。留出均包含24个季度：基准为2002Q1–2007Q4，扩展样本为2014Q1–2019Q4。推断以这些拟合预测规则为条件。主要零滞后检验假定损失差异无序列相关；Bartlett加权敏感性检验与区块自助法允许平稳短程依赖。</p>
+<p>令 <span class="math inline">\(e_{R,t}\)</span> 和 <span class="math inline">\(e_{A,t}\)</span> 为真实经济周期模型与自回归的预测误差。在平方损失下，定义 <span class="math display">\[d_t=e_{R,t}^2-e_{A,t}^2,
+\qquad
+\overline d=\frac1T\sum_{t=1}^T d_t.\]</span>。正值支持自回归基准。遵循 <span class="citation" data-cites="DieboldMariano1995">Diebold and Mariano (<a href="ch15.html#ref-DieboldMariano1995" role="doc-biblioref">1995</a>)</span>，原假设为 <span class="math inline">\(E[d_t]=0\)</span>。在 <span class="math inline">\(h=1\)</span> 下，主要长期方差估计使用滞后 <span class="math inline">\(h-1=0\)</span>，<span class="math display">\[\widehat\gamma_0=\frac1T\sum_t(d_t-\overline d)^2,
+\qquad
+DM=\frac{\overline d}{\sqrt{\frac{\widehat\gamma_0}{T}}}.\]</span>。<span class="citation" data-cites="HarveyLeybourneNewbold1997">Harvey et al. (<a href="ch15.html#ref-HarveyLeybourneNewbold1997" role="doc-biblioref">1997</a>)</span> 修正给出 <span class="math display">\[DM_{\mathrm{HLN}}
+=\left[\frac{T+1-2h+\frac{h(h-1)}{T}}{T}\right]^{\frac{1}{2}}DM.\]</span>。双侧 <span class="math inline">\(p\)</span> 值使用Student-<span class="math inline">\(t\)</span> 参考分布，自由度为 <span class="math inline">\(T-1\)</span>。一步、零滞后时，该统计量等于配对损失 <span class="math inline">\(t\)</span> 统计量。Bartlett加权的一至四阶滞后给出依赖敏感性计算。</p>
+<p>循环区块自助法对同一配对损失差异序列重抽样。区块长度为三，即 <span class="math inline">\(T^{\frac13}\)</span> 的向上取整；均匀抽取的起始日期在24项观测上循环。拼接区块后截取24个日期。50,000个重抽样均值的第2.5和第97.5百分位数构成区间。长度二、四和六的区块提供敏感性计算。这一重抽样固定训练估计与预测规则。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table id="tab:referee-primary-forecast">
+<caption>三序列模型的主要GDP预测比较。RMSE以季度对数增长的百分点表示。平均平方损失差异及其95%循环区块区间乘以 <span class="math inline">\(10^6\)</span>。正差异支持AR基准。每行使用24次一步预测。</caption>
+<thead>
+<tr>
+<th style="text-align: left;">样本</th>
+<th style="text-align: right;">RBC RMSE</th>
+<th style="text-align: right;">AR RMSE</th>
+<th style="text-align: right;"><span class="math inline">\(10^6\overline d\)</span></th>
+<th style="text-align: right;">HLN <span class="math inline">\(p\)</span></th>
+<th style="text-align: right;">区块区间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">2002–2007</td>
+<td style="text-align: right;">1.131</td>
+<td style="text-align: right;">0.360</td>
+<td style="text-align: right;">115.016</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;0.001\)</span></td>
+<td style="text-align: right;">[76.459, 153.771]</td>
+</tr>
+<tr>
+<td style="text-align: left;">2014–2019</td>
+<td style="text-align: right;">0.465</td>
+<td style="text-align: right;">0.393</td>
+<td style="text-align: right;">6.126</td>
+<td style="text-align: right;">0.387</td>
+<td style="text-align: right;">[-3.050, 15.165]</td>
+</tr>
+</tbody>
+</table></div>
+<p>基准留出期的平均平方损失差异为 <span class="math inline">\(1.15016\times10^{-4}\)</span>，修正统计量为 <span class="math inline">\(6.687\)</span>，双侧 <span class="math inline">\(p\)</span> 值为 <span class="math inline">\(8.03\times10^{-7}\)</span>。自助区间为 <span class="math inline">\([7.646\times10^{-5},1.538\times10^{-4}]\)</span>。两项计算均支持该比较中AR预测的期望平方损失更低。扩展留出期的均值差异为 <span class="math inline">\(6.126\times10^{-6}\)</span>，修正统计量为 <span class="math inline">\(0.882\)</span>，且 <span class="math inline">\(p=0.387\)</span>；区间为 <span class="math inline">\([-3.050\times10^{-6},1.517\times10^{-5}]\)</span>。扩展平方损失比较不拒绝预测精度相等。因此，对相同实现RMSE排序，两个样本给出的证据强度不同。</p>
+<p>对负高斯对数评分，同一配对程序比较完整预测密度。基准平均损失差异为 <span class="math inline">\(1.04255\)</span>，修正统计量为 <span class="math inline">\(11.029\)</span>，<span class="math inline">\(p=1.17\times10^{-10}\)</span>，区块区间为 <span class="math inline">\([0.84101,1.22537]\)</span>。扩展均值为 <span class="math inline">\(0.91548\)</span>，统计量为 <span class="math inline">\(9.803\)</span>，<span class="math inline">\(p=1.11\times10^{-9}\)</span>，区间为 <span class="math inline">\([0.64973,1.07454]\)</span>。在指定比较下，自回归预测密度在两个留出期均具有更低期望负对数评分。</p>
+<h5 id="the-earlier-gdp-only-illustration."><span class="section-number">15.6.3.3.1</span> 前面的仅GDP示例。</h5>
+<p>前面的双参数仅GDP拟合使用相同的基准24季度留出期和不同观测系统。应用完全相同的配对损失程序，得到平均平方损失差异 <span class="math inline">\(8.240\times10^{-7}\)</span>、修正统计量 <span class="math inline">\(0.651\)</span> 和 <span class="math inline">\(p=0.522\)</span>。区块区间为 <span class="math inline">\([-1.257\times10^{-6},2.897\times10^{-6}]\)</span>。对负对数评分，均值差异为 <span class="math inline">\(0.02329\)</span>，<span class="math inline">\(p=0.329\)</span>，区间为 <span class="math inline">\([-0.01580,0.06088]\)</span>。这些检验在仅GDP示例中仍不拒绝预测精度相等。该示例的实现排序提供描述性比较，三序列练习提供主要实证检验。</p>
+<h2 id="further-reading"><span class="section-number">15.7</span> 延伸阅读</h2>
+<p><span class="citation" data-cites="PfeiferDSGE">Pfeifer (<a href="ch15.html#ref-PfeiferDSGE" role="doc-biblioref">n.d.</a>)</span> 记录原始校准和模拟贝叶斯实现。<span class="citation" data-cites="KingRebelo1999">King and Rebelo (<a href="ch15.html#ref-KingRebelo1999" role="doc-biblioref">1999</a>)</span> 展开RBC机制与量化比较。<span class="citation" data-cites="AnSchorfheide2007">An and Schorfheide (<a href="ch15.html#ref-AnSchorfheide2007" role="doc-biblioref">2007</a>)</span> 和 <span class="citation" data-cites="HerbstSchorfheide2015">Herbst and Schorfheide (<a href="ch15.html#ref-HerbstSchorfheide2015" role="doc-biblioref">2015</a>)</span> 解释已求解均衡模型的似然与贝叶斯估计。</p>
+<h2 id="exercises:ch15"><span class="section-number">15.8</span> 习题</h2>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 15.1（稳态校准）。</strong></p>
+</div>
+<p><span id="ex:15-1" data-label="ex:15-1"></span><span class="sans-serif">[D] 难度 2</span> 推导 <a href="ch15.html#eq:15-steady-capital" data-reference-type="eqref" data-reference="eq:15-steady-capital" title="Printed PDF page 250">(15.8)</a>–<a href="ch15.html#eq:15-steady-psi" data-reference-type="eqref" data-reference="eq:15-steady-psi" title="Printed PDF page 250">(15.10)</a>。求稳态消费为正所需的 <span class="math inline">\(s_G\)</span> 上界，条件是给定 <span class="math inline">\(\beta,\delta,\alpha\)</span>。解释匹配工时为什么无法将 <span class="math inline">\(\sigma\)</span> 与 <span class="math inline">\(\psi\)</span> 分别识别。</p>
+<p><a href="../answers/ch15.html#answer:15-1" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 15.2（劳动与欧拉方程线性化）。</strong></p>
+</div>
+<p><span id="ex:15-2" data-label="ex:15-2"></span><span class="sans-serif">[D] 难度 2</span> 推导 <a href="ch15.html#eq:15-linear-labor" data-reference-type="eqref" data-reference="eq:15-linear-labor" title="Printed PDF page 252">(15.12)</a> 和 <a href="ch15.html#eq:15-linear-euler" data-reference-type="eqref" data-reference="eq:15-linear-euler" title="Printed PDF page 252">(15.14)</a>。解释欧拉方程中的租赁回报率偏离为什么乘以 <span class="math inline">\(\chi\)</span>，以及 <span class="math inline">\(k_{t+1}\)</span> 为什么出现在下一期生产中。</p>
+<p><a href="../answers/ch15.html#answer:15-2" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 15.3（完全折旧的精确解）。</strong></p>
+</div>
+<p><span id="ex:15-3" data-label="ex:15-3"></span><span class="sans-serif">[D] 难度 3</span> 直接用资源约束、劳动条件和欧拉方程验证 <a href="ch15.html#eq:15-exact" data-reference-type="eqref" data-reference="eq:15-exact" title="Printed PDF page 254">(15.17)</a> 中的政策。推导对数资本转移，并在生产率为AR(1)时指出其两个持续性来源。</p>
+<p><a href="../answers/ch15.html#answer:15-3" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 15.4（一阶差分测量）。</strong></p>
+</div>
+<p><span id="ex:15-4" data-label="ex:15-4"></span><span class="sans-serif">[D] 难度 2</span> 设已求解模型为 <span class="math inline">\(x_{t+1}=Ax_t+B\varepsilon_{t+1}\)</span>，对数水平可观测量为 <span class="math inline">\(v_t=Hx_t\)</span>。为观测增长 <span class="math inline">\(\Delta v_t\)</span> 构造增广状态空间模型，包括可能存在的平均增长 <span class="math inline">\(\mu\)</span>。若对数水平测量误差跨期独立，其一阶差分会出现什么依赖？</p>
+<p><a href="../answers/ch15.html#answer:15-4" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 15.5（固定偏好的财政比较）。</strong></p>
+</div>
+<p><span id="ex:15-5" data-label="ex:15-5"></span><span class="sans-serif">[D] 难度 2</span> 在平稳配置处，令 <span class="math inline">\(\chi_c=1-s_G-\frac{\delta\alpha}{\bar r}&gt;0\)</span> 和 <span class="math inline">\(Q=\frac{\bar k}{\bar l}\)</span>，其中 <span class="math inline">\(\bar r\)</span> 由欧拉条件固定。固定 <span class="math inline">\(\psi\)</span> 及其他偏好，让 <span class="math inline">\(s_G\)</span> 变化。推导稳态工时的隐式方程及其对 <span class="math inline">\(s_G\)</span> 的导数。解释这与用新的闲暇权重重新匹配工时有何区别。</p>
+<p><a href="../answers/ch15.html#answer:15-5" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 15.6（系数构造）。</strong></p>
+</div>
+<p><span id="ex:15-6" data-label="ex:15-6"></span><span class="sans-serif">[D] 难度 3</span> 推导行 <span class="math inline">\(h(f)\)</span>、<span class="math inline">\(j(f)\)</span> 和 <span class="math inline">\(a_k(f)\)</span>，见 <a href="ch15.html#eq:15-rev-hours-row" data-reference-type="eqref" data-reference="eq:15-rev-hours-row" title="Printed PDF page 253">(15.15)</a>。写出标准化新息下的冲击载荷矩阵，推导三行系数欧拉限制。说明持续性参数变化时必须重建哪些对象。</p>
+<p><a href="../answers/ch15.html#answer:15-6" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 15.7（方差份额与信息）。</strong></p>
+</div>
+<p><span id="ex:15-7" data-label="ex:15-7"></span><span class="sans-serif">[D] 难度 2</span> 对稳定的 <span class="math inline">\(A\)</span> 和独立冲击列 <span class="math inline">\(b_j\)</span>，证明平稳协方差为各个李雅普诺夫解 <span class="math inline">\(P_j\)</span> 之和。对测量方差为 <span class="math inline">\(r_y\)</span> 的标量观测产出，分别定义潜在量和记录量的结构方差份额。解释滤波状态预测为什么多一个成分。</p>
+<p><a href="../answers/ch15.html#answer:15-7" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<div class="exercise">
+<div class="block-title">
+<p><strong>习题 15.8（冲击归一化与乘数单位）。</strong></p>
+</div>
+<p><span id="ex:15-8" data-label="ex:15-8"></span><span class="sans-serif">[D] 难度 2</span> 设线性财政脉冲产生的产出对数响应为 <span class="math inline">\(a_h\)</span>、购买对数响应为 <span class="math inline">\(g_h\)</span>，期数为 <span class="math inline">\(h\)</span>，正参考水平为 <span class="math inline">\(\bar y,\bar G\)</span>。在指定贴现权重下，推导商品单位乘数和有限期累积乘数。说明哪些冲击重新缩放会约去，解释接近零的购买分母为什么使比率不稳定。</p>
+<p><a href="../answers/ch15.html#answer:15-8" class="exercise-answer-link" title="Solved exercise">阅读参考答案</a></p>
+</div>
+<p><a href="../answers/ch15.html#answers:ch15">阅读参考答案。</a></p>
+<h2 class="unnumbered" id="bibliography">参考文献</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-AnSchorfheide2007" class="csl-entry" role="listitem">
+An, Sungbae, and Frank Schorfheide. 2007. <span>“<span>Bayesian</span> Analysis of <span>DSGE</span> Models.”</span> <em>Econometric Reviews</em> 26 (2–4): 113–72. <a href="https://doi.org/10.1080/07474930701220071">https://doi.org/10.1080/07474930701220071</a>.
+</div>
+<div id="ref-DieboldMariano1995" class="csl-entry" role="listitem">
+Diebold, Francis X., and Roberto S. Mariano. 1995. <span>“Comparing Predictive Accuracy.”</span> <em>Journal of Business &amp; Economic Statistics</em> 13 (3): 253–63. <a href="https://doi.org/10.1080/07350015.1995.10524599">https://doi.org/10.1080/07350015.1995.10524599</a>.
+</div>
+<div id="ref-HarveyLeybourneNewbold1997" class="csl-entry" role="listitem">
+Harvey, David, Stephen Leybourne, and Paul Newbold. 1997. <span>“Testing the Equality of Prediction Mean Squared Errors.”</span> <em>International Journal of Forecasting</em> 13 (2): 281–91. <a href="https://doi.org/10.1016/S0169-2070(96)00719-4">https://doi.org/10.1016/S0169-2070(96)00719-4</a>.
+</div>
+<div id="ref-HerbstSchorfheide2015" class="csl-entry" role="listitem">
+Herbst, Edward P., and Frank Schorfheide. 2015. <em><span>Bayesian</span> Estimation of <span>DSGE</span> Models</em>. Princeton University Press.
+</div>
+<div id="ref-KingRebelo1999" class="csl-entry" role="listitem">
+King, Robert G., and Sergio T. Rebelo. 1999. <span>“Resuscitating Real Business Cycles.”</span> Chap. 14 in <em>Handbook of Macroeconomics</em>, edited by John B. Taylor and Michael Woodford, vol. 1B. Elsevier. <a href="https://doi.org/10.1016/S1574-0048(99)10022-3">https://doi.org/10.1016/S1574-0048(99)10022-3</a>.
+</div>
+<div id="ref-KydlandPrescott1982" class="csl-entry" role="listitem">
+Kydland, Finn E., and Edward C. Prescott. 1982. <span>“Time to Build and Aggregate Fluctuations.”</span> <em>Econometrica</em> 50 (6): 1345–70. <a href="https://doi.org/10.2307/1913386">https://doi.org/10.2307/1913386</a>.
+</div>
+<div id="ref-PfeiferDSGE" class="csl-entry" role="listitem">
+Pfeifer, Johannes. n.d. <em><span class="nocase">DSGE_mod</span>: Collection of Dynamic Stochastic General Equilibrium Model Implementations</em>. <a href="https://github.com/JohannesPfeifer/DSGE_mod">https://github.com/JohannesPfeifer/DSGE_mod</a>.
+</div>
+</div>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>统计覆盖范围遵循 <a href="https://www.bls.gov/opub/hom/opt/concepts.htm">BLS生产率概念</a>。测量比较使用的源序列于2026年十一月13日从FRED获取。<a href="ch15.html#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>FRED序列定义：<a href="https://fred.stlouisfed.org/series/CNP16OV">CNP16OV</a>、<a href="https://fred.stlouisfed.org/series/PCND">PCND</a>、<a href="https://fred.stlouisfed.org/series/PCESV">PCESV</a> 和 <a href="https://fred.stlouisfed.org/series/GDPDEF">GDPDEF</a>。<a href="ch15.html#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>部门产出指数为 <a href="https://fred.stlouisfed.org/series/OUTNFB">OUTNFB</a>；其归一化被对数差分吸收。<a href="ch15.html#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+</article>
+<nav class="page-turns" aria-label="继续阅读"><a rel="prev" href="ch14.html"><span>上一章</span>非线性滤波与粒子方法</a><a rel="next" href="ch16.html"><span>下一章</span>新凯恩斯模型与货币政策</a></nav><footer class="reader-footer"><a href="../index.html">全部章节</a><a href="ch15.html#main">返回顶部</a><p>支持中英文与离线阅读。</p><div class="creator-credit"><span class="credit-lead">由</span> <strong>Jiacheng Zheng</strong><span class="credit-suffix"> 制作</span> <a href="https://karcen.github.io/zhengjiacheng.github.io/" target="_blank" rel="noopener"><strong>联系我</strong></a></div></footer></main>
+<aside class="on-this-page" aria-label="本页目录"><h2>本页目录</h2><nav><ol><li class="toc-level-2"><a href="ch15.html#the-economic-experiment-and-its-provenance">经济实验及其来源</a></li><li class="toc-level-2"><a href="ch15.html#steady-state-and-the-growth-convention">稳态与增长约定</a></li><li class="toc-level-2"><a href="ch15.html#deriving-the-local-solution">推导局部解</a></li><li class="toc-level-2"><a href="ch15.html#measurement-recovery-and-identification">测量、恢复与识别</a></li><li class="toc-level-2"><a href="ch15.html#python-workshop-solve-simulate-estimate-assess">Python实践：求解、模拟、估计与评估</a></li><li class="toc-level-2"><a href="ch15.html#sec:15-numerical">恢复与历史预测的数值证据</a></li><li class="toc-level-3"><a href="ch15.html#sec:15-mle">使用模拟测量的最大似然</a></li><li class="toc-level-3"><a href="ch15.html#sec:15-bayes">独立模拟样本的后验</a></li><li class="toc-level-3"><a href="ch15.html#sec:15-observed">观测测量与留出预测</a></li><li class="toc-level-2"><a href="ch15.html#further-reading">延伸阅读</a></li><li class="toc-level-2"><a href="ch15.html#exercises:ch15">习题</a></li><li class="toc-level-2"><a href="ch15.html#bibliography">参考文献</a></li></ol></nav></aside></div><p class="visually-hidden" id="reader-status" role="status" aria-live="polite"></p></body></html>
